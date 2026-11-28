@@ -845,8 +845,9 @@ function getSpinWheelAdminStatistics() {
 import { GoogleGenAI } from "@google/genai";
 import fs from "fs";
 import path from "path";
+import os from "os";
 var jobsMap = /* @__PURE__ */ new Map();
-var DATA_DIR = path.join(process.cwd(), "data");
+var DATA_DIR = process.env.VERCEL ? path.join(os.tmpdir(), "data") : path.join(process.cwd(), "data");
 var JOBS_FILE = path.join(DATA_DIR, "generation_jobs.json");
 function ensureDataDir() {
   try {
@@ -5379,29 +5380,52 @@ async function startServer() {
       }
       let modulesData = [];
       let lessonsData = [];
+      const warnings = [];
       try {
         const [modulesRes, lessonsRes] = await Promise.all([
           client.from("modules").select("*").order("order", { ascending: true }),
           client.from("lessons").select("*").order("order_index", { ascending: true })
         ]);
+        if (modulesRes.error) warnings.push(`modules: ${modulesRes.error.message}`);
+        if (lessonsRes.error) warnings.push(`lessons: ${lessonsRes.error.message}`);
         modulesData = modulesRes.data || [];
         lessonsData = lessonsRes.data || [];
       } catch (queryErr) {
         console.warn("[Curriculum Query Warning]:", queryErr);
+        warnings.push(`query threw: ${queryErr?.message || queryErr}`);
       }
       if (modulesData.length === 0) {
         const mRetry = await client.from("modules").select("*");
+        if (mRetry.error) warnings.push(`modules retry: ${mRetry.error.message}`);
         modulesData = mRetry.data || [];
       }
       if (lessonsData.length === 0) {
         const lRetry = await client.from("lessons").select("*");
+        if (lRetry.error) warnings.push(`lessons retry: ${lRetry.error.message}`);
         lessonsData = lRetry.data || [];
+      }
+      if (lessonsData.length === 0 && modulesData.length > 0) {
+        const perModule = await Promise.all(
+          modulesData.map(async (m) => {
+            const r = await client.from("lessons").select("*").eq("module_id", m.id);
+            if (r.error) warnings.push(`lessons[${m.id}]: ${r.error.message}`);
+            return r.data || [];
+          })
+        );
+        lessonsData = perModule.flat();
+      }
+      if (warnings.length > 0) {
+        console.warn("[Curriculum Warnings]:", warnings);
+      }
+      if (modulesData.length > 0 && lessonsData.length === 0) {
+        console.warn("[Curriculum] modules loaded but lessons table returned 0 rows for this Supabase project.");
       }
       const responsePayload = {
         success: true,
         modules: modulesData,
         lessons: lessonsData
       };
+      if (warnings.length > 0) responsePayload.warnings = warnings;
       if (lessonsData.length > 0) {
         await redis?.set("curriculum_data", JSON.stringify(responsePayload), "EX", CACHE_TTL).catch((err) => logProductionError("redis_set", "server.ts", "network", err));
       }

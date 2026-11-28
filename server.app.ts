@@ -558,33 +558,60 @@ async function startServer() {
 
       let modulesData: any[] = [];
       let lessonsData: any[] = [];
+      const warnings: string[] = [];
 
       try {
         const [modulesRes, lessonsRes] = await Promise.all([
           client.from("modules").select("*").order("order", { ascending: true }),
           client.from("lessons").select("*").order("order_index", { ascending: true })
         ]);
+        if (modulesRes.error) warnings.push(`modules: ${modulesRes.error.message}`);
+        if (lessonsRes.error) warnings.push(`lessons: ${lessonsRes.error.message}`);
         modulesData = modulesRes.data || [];
         lessonsData = lessonsRes.data || [];
       } catch (queryErr) {
         console.warn("[Curriculum Query Warning]:", queryErr);
+        warnings.push(`query threw: ${(queryErr as any)?.message || queryErr}`);
       }
 
       // Retry without ordering if ordering failed or returned empty
       if (modulesData.length === 0) {
         const mRetry = await client.from("modules").select("*");
+        if (mRetry.error) warnings.push(`modules retry: ${mRetry.error.message}`);
         modulesData = mRetry.data || [];
       }
       if (lessonsData.length === 0) {
         const lRetry = await client.from("lessons").select("*");
+        if (lRetry.error) warnings.push(`lessons retry: ${lRetry.error.message}`);
         lessonsData = lRetry.data || [];
       }
 
-      const responsePayload = {
+      // Last resort: one big "select *" on lessons (large JSONB) can time out.
+      // Fetch module by module instead.
+      if (lessonsData.length === 0 && modulesData.length > 0) {
+        const perModule = await Promise.all(
+          modulesData.map(async (m: any) => {
+            const r = await client.from("lessons").select("*").eq("module_id", m.id);
+            if (r.error) warnings.push(`lessons[${m.id}]: ${r.error.message}`);
+            return r.data || [];
+          })
+        );
+        lessonsData = perModule.flat();
+      }
+
+      if (warnings.length > 0) {
+        console.warn("[Curriculum Warnings]:", warnings);
+      }
+      if (modulesData.length > 0 && lessonsData.length === 0) {
+        console.warn("[Curriculum] modules loaded but lessons table returned 0 rows for this Supabase project.");
+      }
+
+      const responsePayload: any = {
         success: true,
         modules: modulesData,
         lessons: lessonsData
       };
+      if (warnings.length > 0) responsePayload.warnings = warnings;
 
       if (lessonsData.length > 0) {
         await redis?.set('curriculum_data', JSON.stringify(responsePayload), 'EX', CACHE_TTL).catch(err => logProductionError('redis_set', 'server.ts', 'network', err));

@@ -253,6 +253,9 @@ export async function fetchProductionCurriculum(): Promise<{ aiModules: Module[]
         if (json && json.success && Array.isArray(json.modules) && json.modules.length > 0) {
           modulesData = json.modules;
           lessonsData = Array.isArray(json.lessons) ? json.lessons : [];
+          if (lessonsData.length === 0) {
+            console.warn('[fetchProductionCurriculum] API returned modules but 0 lessons', json.warnings || '');
+          }
         }
       }
     } catch (apiErr) {
@@ -260,7 +263,7 @@ export async function fetchProductionCurriculum(): Promise<{ aiModules: Module[]
     }
 
     // 2. Direct Supabase fallback if API wasn't available and supabase is configured
-    if (modulesData.length === 0 && supabase) {
+    if ((modulesData.length === 0 || lessonsData.length === 0) && supabase) {
       try {
         const { data: worlds, error: worldError } = await supabase
           .from('worlds')
@@ -268,8 +271,13 @@ export async function fetchProductionCurriculum(): Promise<{ aiModules: Module[]
           .order('world_number');
 
         if (!worldError && worlds && worlds.length > 0) {
-          modulesData = worlds.flatMap((w: any) => w.modules || []);
-          lessonsData = modulesData.flatMap((m: any) => m.lessons || []);
+          const directModules = worlds.flatMap((w: any) => w.modules || []);
+          const directLessons = directModules.flatMap((m: any) => m.lessons || []);
+          // Don't replace API modules with a lesson-less direct result
+          if (directModules.length > 0 && (directLessons.length > 0 || modulesData.length === 0)) {
+            modulesData = directModules;
+            lessonsData = directLessons;
+          }
         }
       } catch (sbErr) {
         console.warn('[fetchProductionCurriculum] Supabase direct query failed:', sbErr);

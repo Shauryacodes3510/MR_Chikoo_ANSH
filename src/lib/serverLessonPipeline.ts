@@ -1,6 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 import fs from "fs";
 import path from "path";
+import os from "os";
 import { Challenge, Lesson, UnitStoryBible, LessonMemory } from "./curriculumTypes.ts";
 
 export type GenerationStage = 
@@ -50,7 +51,8 @@ export interface GenerationJob {
 const jobsMap = new Map<string, GenerationJob>();
 
 // Persistence File Path
-const DATA_DIR = path.join(process.cwd(), 'data');
+// Vercel's filesystem is read-only except /tmp
+const DATA_DIR = process.env.VERCEL ? path.join(os.tmpdir(), 'data') : path.join(process.cwd(), 'data');
 const JOBS_FILE = path.join(DATA_DIR, 'generation_jobs.json');
 
 // Initialize Storage
