@@ -233,28 +233,52 @@ async function startServer() {
     }
   }
 
+  // Why a request was NOT treated as admin. Safe to log: no token / key / email is ever included.
+  type AdminDenyReason =
+    | 'no_bearer_header'
+    | 'empty_token'
+    | 'no_supabase_client'
+    | 'anon_key_fallback_rls_blocks_profiles'
+    | 'invalid_or_expired_token'
+    | 'profile_query_error'
+    | 'no_profile_row'
+    | 'is_admin_false'
+    | 'exception';
+
   async function isAdmin(req: express.Request): Promise<boolean> {
+    const deny = (reason: AdminDenyReason, extra?: string): false => {
+      (req as any).adminDenyReason = reason;
+      console.warn(`[isAdmin] DENY reason=${reason}${extra ? ' ' + extra : ''} path=${req.path}`);
+      return false;
+    };
+
     // 1. Strict Supabase Bearer token verification
     const authHeader = req.headers.authorization;
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
-      return false;
+      return deny('no_bearer_header');
     }
 
     const token = authHeader.replace(/^Bearer\s+/i, '').trim();
     if (!token) {
-      return false;
+      return deny('empty_token');
     }
 
     const client = getSupabaseServer();
     if (!client) {
-      return false;
+      return deny('no_supabase_client');
+    }
+
+    // Without the service-role key the server falls back to the anon key,
+    // and then RLS hides every profile row (profiles are only visible to their owner).
+    if (!process.env.SUPABASE_SERVICE_ROLE_KEY && !process.env.SUPABASE_SERVICE_KEY) {
+      console.warn("[isAdmin] SUPABASE_SERVICE_ROLE_KEY is missing - using anon key, profiles lookup will fail under RLS");
     }
 
     try {
       // Cryptographically verify user identity using server-side Supabase Auth
       const { data: { user }, error: authErr } = await client.auth.getUser(token);
       if (authErr || !user || !user.id) {
-        return false;
+        return deny('invalid_or_expired_token', authErr ? `authErr=${authErr.message}` : undefined);
       }
 
       // Query database profile strictly by verified authenticated user ID
@@ -264,14 +288,21 @@ async function startServer() {
         .eq("id", user.id)
         .maybeSingle();
 
-      if (profErr || !profile) {
-        return false;
+      if (profErr) {
+        return deny('profile_query_error', `code=${profErr.code} msg=${profErr.message}`);
+      }
+      if (!profile) {
+        const noService = !process.env.SUPABASE_SERVICE_ROLE_KEY && !process.env.SUPABASE_SERVICE_KEY;
+        return deny(noService ? 'anon_key_fallback_rls_blocks_profiles' : 'no_profile_row', `uid=${user.id}`);
+      }
+      if (profile.is_admin !== true) {
+        return deny('is_admin_false', `uid=${user.id}`);
       }
 
-      return profile.is_admin === true;
+      return true;
     } catch (authErr) {
       console.warn("[isAdmin] Supabase auth check exception:", authErr);
-      return false;
+      return deny('exception');
     }
   }
 

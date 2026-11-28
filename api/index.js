@@ -3108,7 +3108,8 @@ var defaultAdapter = () => {
 var registerCopilotRoutes = (app, deps) => {
   const handle = (name, fn) => async (req, res) => {
     if (!await deps.isAdmin(req)) {
-      return res.status(403).json({ success: false, error: "Unauthorized: Admin access required" });
+      const why = process.env.ADMIN_DEBUG === "1" ? req.adminDenyReason : void 0;
+      return res.status(403).json({ success: false, error: "Unauthorized: Admin access required", ...why ? { reason: why } : {} });
     }
     const llm = (deps.adapterFactory ?? defaultAdapter)();
     if (!llm) return res.status(500).json({ success: false, error: "GEMINI_API_KEY is missing." });
@@ -5131,31 +5132,46 @@ async function startServer() {
     }
   }
   async function isAdmin(req) {
+    const deny = (reason, extra) => {
+      req.adminDenyReason = reason;
+      console.warn(`[isAdmin] DENY reason=${reason}${extra ? " " + extra : ""} path=${req.path}`);
+      return false;
+    };
     const authHeader = req.headers.authorization;
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
-      return false;
+      return deny("no_bearer_header");
     }
     const token = authHeader.replace(/^Bearer\s+/i, "").trim();
     if (!token) {
-      return false;
+      return deny("empty_token");
     }
     const client = getSupabaseServer();
     if (!client) {
-      return false;
+      return deny("no_supabase_client");
+    }
+    if (!process.env.SUPABASE_SERVICE_ROLE_KEY && !process.env.SUPABASE_SERVICE_KEY) {
+      console.warn("[isAdmin] SUPABASE_SERVICE_ROLE_KEY is missing - using anon key, profiles lookup will fail under RLS");
     }
     try {
       const { data: { user }, error: authErr } = await client.auth.getUser(token);
       if (authErr || !user || !user.id) {
-        return false;
+        return deny("invalid_or_expired_token", authErr ? `authErr=${authErr.message}` : void 0);
       }
       const { data: profile, error: profErr } = await client.from("profiles").select("is_admin").eq("id", user.id).maybeSingle();
-      if (profErr || !profile) {
-        return false;
+      if (profErr) {
+        return deny("profile_query_error", `code=${profErr.code} msg=${profErr.message}`);
       }
-      return profile.is_admin === true;
+      if (!profile) {
+        const noService = !process.env.SUPABASE_SERVICE_ROLE_KEY && !process.env.SUPABASE_SERVICE_KEY;
+        return deny(noService ? "anon_key_fallback_rls_blocks_profiles" : "no_profile_row", `uid=${user.id}`);
+      }
+      if (profile.is_admin !== true) {
+        return deny("is_admin_false", `uid=${user.id}`);
+      }
+      return true;
     } catch (authErr) {
       console.warn("[isAdmin] Supabase auth check exception:", authErr);
-      return false;
+      return deny("exception");
     }
   }
   const aiRateLimitMap = /* @__PURE__ */ new Map();

@@ -27,7 +27,8 @@ export const registerCopilotRoutes = (app: express.Express, deps: CopilotRouteDe
     (name: string, fn: (llm: LlmAdapter, body: any) => Promise<unknown>) =>
     async (req: express.Request, res: express.Response) => {
       if (!(await deps.isAdmin(req))) {
-        return res.status(403).json({ success: false, error: 'Unauthorized: Admin access required' });
+        const why = process.env.ADMIN_DEBUG === '1' ? (req as any).adminDenyReason : undefined;
+        return res.status(403).json({ success: false, error: 'Unauthorized: Admin access required', ...(why ? { reason: why } : {}) });
       }
       const llm = (deps.adapterFactory ?? defaultAdapter)();
       if (!llm) return res.status(500).json({ success: false, error: 'GEMINI_API_KEY is missing.' });
