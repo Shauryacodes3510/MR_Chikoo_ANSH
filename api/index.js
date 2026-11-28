@@ -3117,8 +3117,9 @@ var registerCopilotRoutes = (app, deps) => {
       return res.json({ success: true, ...data });
     } catch (e) {
       if (e instanceof CopilotInputError) return res.status(e.status).json({ success: false, error: e.message });
-      console.error(`[copilot/${name}]`, e?.message || e);
-      return res.status(502).json({ success: false, error: "The AI request failed. Please try again." });
+      const detail = String(e?.message || e).replace(/key=[^&\s"]+/gi, "key=***").replace(/\s+/g, " ").slice(0, 300);
+      console.error(`[copilot/${name}]`, detail);
+      return res.status(502).json({ success: false, error: `The AI request failed: ${detail}` });
     }
   };
   app.post("/api/copilot/ask", handle("ask", (llm, b) => runAsk(llm, b)));

@@ -36,8 +36,13 @@ export const registerCopilotRoutes = (app: express.Express, deps: CopilotRouteDe
         return res.json({ success: true, ...(data as object) });
       } catch (e: any) {
         if (e instanceof CopilotInputError) return res.status(e.status).json({ success: false, error: e.message });
-        console.error(`[copilot/${name}]`, e?.message || e);
-        return res.status(502).json({ success: false, error: 'The AI request failed. Please try again.' });
+        const detail = String(e?.message || e)
+          .replace(/key=[^&\s"]+/gi, 'key=***')
+          .replace(/\s+/g, ' ')
+          .slice(0, 300);
+        console.error(`[copilot/${name}]`, detail);
+        // Admin-only route: include the reason so failures are debuggable without server logs.
+        return res.status(502).json({ success: false, error: `The AI request failed: ${detail}` });
       }
     };
 
