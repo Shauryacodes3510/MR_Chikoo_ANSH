@@ -3074,7 +3074,10 @@ function AppContent() {
                   navigateTo('/app');
                 }}
                 onSkip={() => {
-                  // Patch 4 puts the "Do you really wanna skip?" dialog in front of this
+                  // Patch 4: the "Do you really wanna skip?" dialog now sits in front of this (skipped_at is saved there)
+                  // TODO(Patch 4, item 7 'return later'): add a "Get your certificate" entry on home/profile that re-sets
+                  // certResult/certIdentity from localStorage (chikoo_ai_test_result_{email}, chikoo_cert_identity_{email}).
+                  // Skipped for now: it touches the profile/home screens.
                   markCertificateFlowDone(cleanEmail);
                   setCertResult(null);
                   setCertIdentity(null);

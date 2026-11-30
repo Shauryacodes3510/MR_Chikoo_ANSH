@@ -280,6 +280,24 @@ export function markCertificateFlowDone(email: string) {
   } catch (_) {}
 }
 
+/**
+ * Records that the user confirmed "Yes, skip" (certificates.skipped_at = now()).
+ * Updates ONLY the user's own row (RLS) and never throws / never blocks the flow.
+ * The DB trigger ignores any attempt to touch paid fields, so this cannot unlock anything.
+ */
+export async function markCertificateSkipped(email: string): Promise<void> {
+  try {
+    localStorage.setItem(`chikoo_cert_skipped_${email.toLowerCase().trim()}`, new Date().toISOString());
+  } catch (_) {}
+  try {
+    const uid = await getAuthUid();
+    if (!uid || !supabase) return;
+    await supabase.from('certificates').update({ skipped_at: new Date().toISOString() }).eq('user_id', uid);
+  } catch (_) {
+    /* silent by design */
+  }
+}
+
 export function formatIssueDate(iso: string): string {
   try {
     return new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
