@@ -105,13 +105,10 @@ export function DesktopLandingPage({
     if (finalName) {
       localStorage.setItem('chikoo_student_name', finalName);
     }
-    try {
-      localStorage.setItem('chikoo_flow_intent', 'test');
-    } catch (_) {}
     if (isAuthenticated && onContinueToApp) {
-      onContinueToApp();
+      onContinueToApp(); // Existing user already logged in -> Direct into App!
     } else {
-      onStartAdventure();
+      onStartAdventure(); // New user -> Go to Signup flow
     }
   }, [previewName, isAuthenticated, onContinueToApp, onStartAdventure]);
 

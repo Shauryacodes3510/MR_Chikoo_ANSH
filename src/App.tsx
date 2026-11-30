@@ -326,17 +326,14 @@ function AppContent() {
     setSessionUser(cleanEmail);
     setOnboardingVersion(prev => prev + 1);
 
-    const wantsTest = typeof localStorage !== 'undefined' && localStorage.getItem('chikoo_flow_intent') === 'test';
     const isTestDone = localStorage.getItem(`chikoo_ai_test_done_${cleanEmail}`) === 'true';
-    if (wantsTest || (isNewSignup && !isTestDone)) {
-      if (wantsTest) {
-        localStorage.removeItem('chikoo_flow_intent');
-      }
+    if (isNewSignup && !isTestDone) {
       setCertResult(null);
       setCertIdentity(null);
       setShowAITest(true);
       navigateTo('/test');
     } else {
+      // Existing user in DB -> Direct into App!
       setView('home');
       navigateTo('/app');
     }
@@ -2990,15 +2987,11 @@ function AppContent() {
         <Suspense fallback={<div className="fixed inset-0 w-full h-full bg-[#FCFDFE]" />}>
           <DesktopLandingPage
             onStartAdventure={() => {
-              try {
-                localStorage.setItem('chikoo_flow_intent', 'test');
-              } catch (_) {}
-              setCertResult(null);
-              setCertIdentity(null);
               if (!showAuthView && hasLocalUserCache && sessionUser) {
-                setShowAITest(true);
-                navigateTo('/test');
+                // Existing user already logged in -> Go straight into App!
+                navigateTo('/app');
               } else {
+                // New user -> Go to Signup flow
                 navigateTo('/signup');
               }
             }}
@@ -3006,13 +2999,8 @@ function AppContent() {
               navigateTo('/login');
             }}
             onContinueToApp={() => {
-              try {
-                localStorage.setItem('chikoo_flow_intent', 'test');
-              } catch (_) {}
-              setCertResult(null);
-              setCertIdentity(null);
-              setShowAITest(true);
-              navigateTo('/test');
+              // Existing user -> Go straight into App!
+              navigateTo('/app');
             }}
             isAuthenticated={!showAuthView && !isCheckingUserStatus && !!sessionUser}
             username={username || sessionUser || 'Explorer'}
@@ -3100,16 +3088,8 @@ function AppContent() {
       );
     }
     if (!showAuthView && hasLocalUserCache) {
-      const wantsTest = typeof localStorage !== 'undefined' && localStorage.getItem('chikoo_flow_intent') === 'test';
-      if (wantsTest) {
-        localStorage.removeItem('chikoo_flow_intent');
-        setCertResult(null);
-        setCertIdentity(null);
-        setShowAITest(true);
-        navigateTo('/test');
-      } else {
-        navigateTo('/app');
-      }
+      // Existing user session already exists -> Direct into App!
+      navigateTo('/app');
     } else {
       return (
         <ErrorBoundary>
