@@ -63,7 +63,7 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
   const [errorMsg, setErrorMsg] = useState<string>('');
 
   // Form states
-  const [name, setName] = useState<string>('');
+  const [name, setName] = useState<string>(() => (typeof localStorage !== 'undefined' ? localStorage.getItem('chikoo_student_name') || '' : ''));
   const [school, setSchool] = useState<string>('');
   const [grade, setGrade] = useState<string>('');
   const [learningStyle, setLearningStyle] = useState<string>('');
@@ -558,7 +558,7 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
     return (
       <ChikooOnboarding
         email={email || onboardingEmail || ''}
-        initialName={name}
+        initialName={name || (typeof localStorage !== 'undefined' ? localStorage.getItem('chikoo_student_name') || '' : '')}
         onComplete={handleOnboardingComplete}
         onBackToAuth={() => {
           if (onboardingEmail && isSupabaseConfigured && supabase) {

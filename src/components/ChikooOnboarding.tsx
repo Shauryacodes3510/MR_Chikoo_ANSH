@@ -190,14 +190,6 @@ export default function ChikooOnboarding({ email, initialName = '', onComplete, 
         return 'What topics sound exciting to you?';
 
       case 5:
-        if (learningStyle === 'Learn by playing') return 'Gaming mode activated! We will learn through quests & games!';
-        if (learningStyle === 'Solve challenges') return "Puzzle solver! I'll craft challenging quests for you!";
-        if (learningStyle === 'Understand concepts') return "Visual learner! I'll break down concepts with cool guides!";
-        if (learningStyle === 'Build things') return "Creator mode! We'll focus on hands-on building!";
-        if (learningStyle === 'A mix of everything') return 'The ultimate mix! Variety keeps every day exciting!';
-        return 'How do you like learning best?';
-
-      case 6:
         if (goal === 'Understand how AI works') return 'Awesome goal! Demystifying AI is super empowering!';
         if (goal === 'Use AI confidently') return "Fantastic! You'll use AI like a natural pro!";
         if (goal === 'Build AI projects') return 'Exciting! Your portfolio is going to look incredible!';
@@ -205,7 +197,7 @@ export default function ChikooOnboarding({ email, initialName = '', onComplete, 
         if (goal === 'Explore AI across different fields') return 'Endless possibilities! Let\'s explore them all!';
         return 'What do you want to do with AI?';
 
-      case 7:
+      case 6:
         return `Awesome, ${formattedName}! Here is your personalized AI journey.`;
 
       default:
@@ -243,7 +235,7 @@ export default function ChikooOnboarding({ email, initialName = '', onComplete, 
 
   const handleNextStep = () => {
     soundManager.play('click');
-    if (step < 7) {
+    if (step < 6) {
       setStep(prev => prev + 1);
     }
   };
@@ -278,7 +270,7 @@ export default function ChikooOnboarding({ email, initialName = '', onComplete, 
       knowledge,
       dailyTime,
       interests,
-      learningStyle,
+      learningStyle: 'Interactive & balanced',
       goal
     });
   };
@@ -289,15 +281,14 @@ export default function ChikooOnboarding({ email, initialName = '', onComplete, 
       case 2: return !knowledge;
       case 3: return !dailyTime;
       case 4: return interests.length === 0;
-      case 5: return !learningStyle;
-      case 6: return !goal;
-      case 7: return false;
+      case 5: return !goal;
+      case 6: return false;
       default: return true;
     }
   };
 
   const handleFooterClick = () => {
-    if (step === 7) {
+    if (step === 6) {
       handleCompleteJourney();
     } else {
       handleNextStep();
@@ -573,58 +564,10 @@ export default function ChikooOnboarding({ email, initialName = '', onComplete, 
               </motion.div>
             )}
 
-            {/* STEP 5: LEARNING STYLE */}
+            {/* STEP 5: GOAL */}
             {step === 5 && (
               <motion.div
                 key="step-5"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.18 }}
-                className="space-y-3"
-              >
-                <div className="space-y-3">
-                  {styleOptions.map((opt) => {
-                    const isSelected = learningStyle === opt.id;
-                    const IconComp = opt.icon;
-                    return (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        onClick={() => handleSelectOption(setLearningStyle, opt.id)}
-                        className={`w-full px-4.5 py-3.5 sm:py-4 rounded-[1.35rem] border-2 text-left transition-all cursor-pointer flex items-center justify-between min-h-[58px] sm:min-h-[62px] ${
-                          isSelected 
-                            ? 'bg-sky-50/95 border-sky-400 text-sky-950 font-extrabold shadow-sm ring-4 ring-sky-200/50 scale-[1.01]' 
-                            : 'bg-white/90 hover:bg-white border-slate-200/90 hover:border-amber-300 text-slate-800 shadow-xs hover:shadow-sm'
-                        }`}
-                      >
-                        <div className="flex items-center gap-3.5 min-w-0 pr-2">
-                          <div className={`w-9.5 h-9.5 rounded-2xl flex items-center justify-center shrink-0 transition-all ${
-                            isSelected ? 'bg-emerald-500 text-white shadow-xs' : 'bg-gradient-to-br from-amber-100 to-sky-100 text-amber-800 border border-amber-200/70'
-                          }`}>
-                            <IconComp size={19} className="stroke-[2.2]" />
-                          </div>
-                          <span className="font-extrabold text-base sm:text-[17px] leading-tight text-slate-800">{opt.label}</span>
-                        </div>
-
-                        {isSelected ? (
-                          <div className="w-6.5 h-6.5 rounded-full bg-sky-500 text-white flex items-center justify-center shrink-0 ml-3 shadow-xs">
-                            <Check size={16} className="stroke-[3]" />
-                          </div>
-                        ) : (
-                          <div className="w-6.5 h-6.5 rounded-full border-2 border-slate-300 bg-slate-50/80 shrink-0 ml-3" />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              </motion.div>
-            )}
-
-            {/* STEP 6: GOAL */}
-            {step === 6 && (
-              <motion.div
-                key="step-6"
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
@@ -669,10 +612,10 @@ export default function ChikooOnboarding({ email, initialName = '', onComplete, 
               </motion.div>
             )}
 
-            {/* STEP 7: PERSONALIZED JOURNEY PLAN */}
-            {step === 7 && (
+            {/* STEP 6: PERSONALIZED JOURNEY PLAN */}
+            {step === 6 && (
               <motion.div
-                key="step-7"
+                key="step-6"
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.98 }}
@@ -738,8 +681,8 @@ export default function ChikooOnboarding({ email, initialName = '', onComplete, 
                 : 'bg-slate-200/90 text-slate-400 border-2 border-slate-300/80 cursor-not-allowed opacity-60'
             }`}
           >
-            <span>{step === 7 ? 'Start Learning with Chikoo' : 'Next'}</span>
-            {step === 7 ? (
+            <span>{step === 6 ? 'Start AI Skills Test 🚀' : 'Next'}</span>
+            {step === 6 ? (
               <Sparkles size={20} className="fill-white" />
             ) : (
               <ArrowRight size={20} className="stroke-[2.5]" />

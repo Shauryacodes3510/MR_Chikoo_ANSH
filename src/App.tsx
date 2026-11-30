@@ -42,6 +42,7 @@ const AuthScreen = lazy(() => import('./components/AuthScreen'));
 const ChikooCinematicModal = lazy(() => import('./components/ChikooCinematicModal'));
 const CookieWheel = lazy(() => import('./components/CookieWheel'));
 const DesktopLandingPage = lazy(() => import('./components/desktop/DesktopLandingPage'));
+const AITestView = lazy(() => import('./components/AITestView'));
 import { DesktopLeftSidebar } from './components/desktop/DesktopLeftSidebar';
 import { DesktopRightPanel } from './components/desktop/DesktopRightPanel';
 import { generateSpinReference, rpcSyncEnergy, rpcAdjustEnergy } from './lib/supabaseRewards';
@@ -178,6 +179,15 @@ function AppContent() {
   const isDesktop = useViewport();
   const { currentPath, navigateTo } = useNavigation();
 
+  const [showAITest, setShowAITest] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    const cleanEmail = (localStorage.getItem('CHIKOO_SESSION_USER') || '').toLowerCase().trim();
+    if (!cleanEmail) return false;
+    const isTestDone = localStorage.getItem(`chikoo_ai_test_done_${cleanEmail}`) === 'true';
+    const isNew = localStorage.getItem(`chikoo_new_signup_${cleanEmail}`) === 'true';
+    return isNew && !isTestDone;
+  });
+
   const isSeoPath = (pathname: string) => {
     const p = pathname.toLowerCase().split('?')[0].replace(/\/+$/, '') || '/';
     return p === '/what-is-chikoo' || p === '/about' || p === '/privacy-policy' || p === '/delete-account' || p.startsWith('/units') || p.startsWith('/features') || p.startsWith('/learn');
@@ -277,17 +287,21 @@ function AppContent() {
     localStorage.setItem(`chikoo_onboarding_completed_${cleanEmail}`, 'true');
     if (isNewSignup) {
       localStorage.setItem(`chikoo_new_signup_${cleanEmail}`, 'true');
-      setShowWelcomeCinematic(true);
+      setShowWelcomeCinematic(false);
     }
     localStorage.setItem('CHIKOO_SESSION_USER', cleanEmail);
     setSessionUser(cleanEmail);
     setOnboardingVersion(prev => prev + 1);
-    setView('home');
-    if (window.innerWidth >= 1024) {
-      window.history.pushState(null, '', '/app');
+
+    const isTestDone = localStorage.getItem(`chikoo_ai_test_done_${cleanEmail}`) === 'true';
+    if (isNewSignup && !isTestDone) {
+      setShowAITest(true);
+      navigateTo('/test');
+    } else {
+      setView('home');
       navigateTo('/app');
     }
-  }, [setSessionUser]);
+  }, [setSessionUser, navigateTo]);
 
   const handleWelcomeVideoComplete = useCallback(async () => {
     setShowWelcomeCinematic(false);
@@ -2938,7 +2952,14 @@ function AppContent() {
           <DesktopLandingPage
             onStartAdventure={() => {
               if (!showAuthView && hasLocalUserCache) {
-                navigateTo('/app');
+                const cleanEmail = (sessionUser || '').toLowerCase().trim();
+                const isTestDone = cleanEmail && localStorage.getItem(`chikoo_ai_test_done_${cleanEmail}`) === 'true';
+                if (cleanEmail && !isTestDone) {
+                  setShowAITest(true);
+                  navigateTo('/test');
+                } else {
+                  navigateTo('/app');
+                }
               } else {
                 navigateTo('/signup');
               }
@@ -2947,12 +2968,51 @@ function AppContent() {
               navigateTo('/login');
             }}
             onContinueToApp={() => {
-              navigateTo('/app');
+              const cleanEmail = (sessionUser || '').toLowerCase().trim();
+              const isTestDone = cleanEmail && localStorage.getItem(`chikoo_ai_test_done_${cleanEmail}`) === 'true';
+              if (cleanEmail && !isTestDone) {
+                setShowAITest(true);
+                navigateTo('/test');
+              } else {
+                navigateTo('/app');
+              }
             }}
             isAuthenticated={!showAuthView && !isCheckingUserStatus && !!sessionUser}
             username={username || sessionUser || 'Explorer'}
             onNavigateSeo={(path) => navigateTo(path)}
           />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
+  if (showAITest || cleanPath === '/test') {
+    const cleanEmail = (sessionUser || (typeof localStorage !== 'undefined' ? localStorage.getItem('CHIKOO_SESSION_USER') : null) || 'explorer@chikoo.ai').toLowerCase().trim();
+    const currentName = username || (typeof localStorage !== 'undefined' ? localStorage.getItem(`CHIKOO_USER_NICKNAME_${cleanEmail}`) : '') || cleanEmail.split('@')[0];
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<ChikooReachingLoader fullScreen={true} />}>
+          <div className="fixed inset-0 w-full h-full bg-[#FFFDF5] text-[#172033] bg-dots-pattern overflow-y-auto z-[999]">
+            <AITestView
+              user={{
+                name: currentName,
+                email: cleanEmail,
+              }}
+              onFinishTest={(result) => {
+                localStorage.setItem(`chikoo_ai_test_done_${cleanEmail}`, 'true');
+                localStorage.setItem(`chikoo_ai_test_result_${cleanEmail}`, JSON.stringify(result));
+                setShowAITest(false);
+                setView('home');
+                navigateTo('/app');
+              }}
+              onExit={() => {
+                localStorage.setItem(`chikoo_ai_test_done_${cleanEmail}`, 'true');
+                setShowAITest(false);
+                setView('home');
+                navigateTo('/app');
+              }}
+            />
+          </div>
         </Suspense>
       </ErrorBoundary>
     );
@@ -2978,7 +3038,6 @@ function AppContent() {
                 initialMode={cleanPath === '/login' ? 'login' : 'signup'}
                 onLoginSuccess={(email, isNew) => {
                   handleLoginSuccess(email, isNew);
-                  navigateTo('/app');
                 }} 
                 onboardingEmail={sessionUser || undefined}
                 onBackToLanding={() => navigateTo('/landing')}
@@ -3007,7 +3066,6 @@ function AppContent() {
                 initialMode={cleanPath === '/login' ? 'login' : 'signup'}
                 onLoginSuccess={(email, isNew) => {
                   handleLoginSuccess(email, isNew);
-                  navigateTo('/app');
                 }} 
                 onboardingEmail={sessionUser || undefined}
                 onBackToLanding={() => navigateTo('/landing')}
