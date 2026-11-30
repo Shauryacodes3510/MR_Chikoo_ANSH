@@ -326,8 +326,14 @@ function AppContent() {
     setSessionUser(cleanEmail);
     setOnboardingVersion(prev => prev + 1);
 
+    const wantsTest = typeof localStorage !== 'undefined' && localStorage.getItem('chikoo_flow_intent') === 'test';
     const isTestDone = localStorage.getItem(`chikoo_ai_test_done_${cleanEmail}`) === 'true';
-    if (isNewSignup && !isTestDone) {
+    if (wantsTest || (isNewSignup && !isTestDone)) {
+      if (wantsTest) {
+        localStorage.removeItem('chikoo_flow_intent');
+      }
+      setCertResult(null);
+      setCertIdentity(null);
       setShowAITest(true);
       navigateTo('/test');
     } else {
@@ -2984,15 +2990,14 @@ function AppContent() {
         <Suspense fallback={<div className="fixed inset-0 w-full h-full bg-[#FCFDFE]" />}>
           <DesktopLandingPage
             onStartAdventure={() => {
-              if (!showAuthView && hasLocalUserCache) {
-                const cleanEmail = (sessionUser || '').toLowerCase().trim();
-                const isTestDone = cleanEmail && localStorage.getItem(`chikoo_ai_test_done_${cleanEmail}`) === 'true';
-                if (cleanEmail && !isTestDone) {
-                  setShowAITest(true);
-                  navigateTo('/test');
-                } else {
-                  navigateTo('/app');
-                }
+              try {
+                localStorage.setItem('chikoo_flow_intent', 'test');
+              } catch (_) {}
+              setCertResult(null);
+              setCertIdentity(null);
+              if (!showAuthView && hasLocalUserCache && sessionUser) {
+                setShowAITest(true);
+                navigateTo('/test');
               } else {
                 navigateTo('/signup');
               }
@@ -3001,14 +3006,13 @@ function AppContent() {
               navigateTo('/login');
             }}
             onContinueToApp={() => {
-              const cleanEmail = (sessionUser || '').toLowerCase().trim();
-              const isTestDone = cleanEmail && localStorage.getItem(`chikoo_ai_test_done_${cleanEmail}`) === 'true';
-              if (cleanEmail && !isTestDone) {
-                setShowAITest(true);
-                navigateTo('/test');
-              } else {
-                navigateTo('/app');
-              }
+              try {
+                localStorage.setItem('chikoo_flow_intent', 'test');
+              } catch (_) {}
+              setCertResult(null);
+              setCertIdentity(null);
+              setShowAITest(true);
+              navigateTo('/test');
             }}
             isAuthenticated={!showAuthView && !isCheckingUserStatus && !!sessionUser}
             username={username || sessionUser || 'Explorer'}
@@ -3096,7 +3100,16 @@ function AppContent() {
       );
     }
     if (!showAuthView && hasLocalUserCache) {
-      navigateTo('/app');
+      const wantsTest = typeof localStorage !== 'undefined' && localStorage.getItem('chikoo_flow_intent') === 'test';
+      if (wantsTest) {
+        localStorage.removeItem('chikoo_flow_intent');
+        setCertResult(null);
+        setCertIdentity(null);
+        setShowAITest(true);
+        navigateTo('/test');
+      } else {
+        navigateTo('/app');
+      }
     } else {
       return (
         <ErrorBoundary>

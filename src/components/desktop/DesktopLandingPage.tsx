@@ -105,6 +105,9 @@ export function DesktopLandingPage({
     if (finalName) {
       localStorage.setItem('chikoo_student_name', finalName);
     }
+    try {
+      localStorage.setItem('chikoo_flow_intent', 'test');
+    } catch (_) {}
     if (isAuthenticated && onContinueToApp) {
       onContinueToApp();
     } else {
