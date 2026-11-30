@@ -328,8 +328,6 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
             const hasCompletedLessons = Array.isArray(profile?.completed_lessons) && profile.completed_lessons.length > 0;
             const hasXp = typeof profile?.xp === 'number' && profile.xp > 0;
             const hasStreak = typeof profile?.streak === 'number' && profile.streak > 0;
-            const hasTrophies = typeof profile?.trophies === 'number' && profile.trophies > 0;
-            const hasGems = typeof profile?.gems === 'number' && profile.gems > 0;
             const hasMetadataOnboarding = userMeta?.onboarding_completed === true;
 
             const isExistingUser = 
@@ -338,8 +336,6 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
               hasCompletedLessons ||
               hasXp ||
               hasStreak ||
-              hasTrophies ||
-              hasGems ||
               localStorage.getItem(`chikoo_onboarding_completed_${cleanEmail}`) === 'true' ||
               !!localStorage.getItem(`CHIKOO_USER_REASON_${cleanEmail}`);
 

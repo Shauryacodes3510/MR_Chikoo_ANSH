@@ -420,7 +420,7 @@ export const CertificateCard = forwardRef<HTMLDivElement, { data: CertificateCar
         >
           Scan to Get Certified <span style={{ fontSize: 28, lineHeight: 1 }}>→</span>
         </div>
-        <div style={{ fontSize: 24, fontWeight: 800, marginTop: 8 }}>chikoo.ai</div>
+        <div style={{ fontSize: 24, fontWeight: 800, marginTop: 8 }}>mrchikoo.com</div>
       </div>
 
       {/* signature */}

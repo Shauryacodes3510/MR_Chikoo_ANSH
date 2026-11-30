@@ -2891,13 +2891,13 @@ function AppContent() {
     if (profile && profile.email === cleanEmail) {
       if (profile.onboarding_completed === true) return true;
       
-      // Returning legacy user with actual learning activity
+      // Returning legacy user with actual learning activity.
+      // NOTE: gems/trophies are NOT checked - a brand new profile starts with gems=50, trophies=45,
+      // which wrongly made new email signups look like existing users and skipped onboarding + AI test.
       const hasCompletedLessons = Array.isArray(profile.completed_lessons) && profile.completed_lessons.length > 0;
       const hasXp = typeof profile.xp === 'number' && profile.xp > 0;
       const hasStreak = typeof profile.streak === 'number' && profile.streak > 0;
-      const hasTrophies = typeof profile.trophies === 'number' && profile.trophies > 0;
-      const hasGems = typeof profile.gems === 'number' && profile.gems > 0;
-      if (hasCompletedLessons || hasXp || hasStreak || hasTrophies || hasGems) {
+      if (hasCompletedLessons || hasXp || hasStreak) {
         localStorage.setItem(`chikoo_onboarding_completed_${cleanEmail}`, 'true');
         return true;
       }

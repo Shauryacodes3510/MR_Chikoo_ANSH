@@ -231,14 +231,14 @@ export async function renderStoryPng(certificatePng: Blob): Promise<Blob> {
   ctx.drawImage(cert, x, y, w, h);
   ctx.restore();
 
-  // footer: BFF tag + chikoo.ai
+  // footer: BFF tag + mrchikoo.com
   const footerTop = y + h + 50;
   if (tag) ctx.drawImage(tag, (STORY_W - 210) / 2, footerTop, 210, 210);
   ctx.fillStyle = '#4C1FA8';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.font = "900 56px 'Nunito', system-ui, sans-serif";
-  ctx.fillText('chikoo.ai', STORY_W / 2, footerTop + (tag ? 210 + 56 : 40));
+  ctx.fillText('mrchikoo.com', STORY_W / 2, footerTop + (tag ? 210 + 56 : 40));
 
   return new Promise<Blob>((resolve, reject) =>
     canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Could not create the story image'))), 'image/png')

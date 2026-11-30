@@ -68,7 +68,7 @@ export function roleInfoForScore(scorePercent: number): RoleInfo {
  * Pricing
  * ──────────────────────────────────────────────────────────────────────────── */
 export const CERTIFICATE_PRICE_RUPEES = 9;
-export const CERTIFICATE_VERIFY_BASE = 'https://chikoo.ai';
+export const CERTIFICATE_VERIFY_BASE = 'https://mrchikoo.com';
 
 /* ────────────────────────────────────────────────────────────────────────────
  * Certificate record

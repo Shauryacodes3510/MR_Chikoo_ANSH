@@ -9,7 +9,7 @@ import { CERTIFICATE_VERIFY_BASE } from './certificate';
  * Until then native/TWA builds use the web paths below (Chrome-based TWAs support Web Share with files).
  */
 
-export const CERTIFICATE_SHARE_URL = CERTIFICATE_VERIFY_BASE; // https://chikoo.ai
+export const CERTIFICATE_SHARE_URL = CERTIFICATE_VERIFY_BASE; // https://mrchikoo.com
 
 export interface CaptionInput {
   scorePercent: number;
