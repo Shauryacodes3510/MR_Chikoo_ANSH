@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, Trophy, RotateCw, CheckCircle2, Zap, Star, Clock, AlertCircle } from 'lucide-react';
-import cookiesIcon from '@/cookies.webp';
+import chestImage from '@/chest1.webp';
 import { soundManager } from '../lib/sounds';
 import { useCelebration } from './CelebrationProvider';
 import { rewardService, SpinWheelDailyStatus } from '../lib/rewardService';
@@ -669,21 +669,21 @@ export default function CookieWheel({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[99999] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+            className="fixed inset-0 z-[99999] flex items-end justify-center p-4 pb-8 pointer-events-none"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.9, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 15 }}
               transition={{ type: "spring", stiffness: 380, damping: 26 }}
-              className="relative w-full max-w-sm bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 rounded-3xl shadow-[0_25px_60px_rgba(0,0,0,0.8),0_0_40px_rgba(245,158,11,0.3)] border-2 border-amber-400 overflow-hidden text-center p-6 space-y-5 my-auto"
+              className="relative w-full max-w-xs bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 rounded-3xl shadow-[0_25px_60px_rgba(0,0,0,0.8),0_0_40px_rgba(245,158,11,0.3)] border-2 border-amber-400 overflow-hidden text-center p-6 space-y-5 my-auto pointer-events-auto"
             >
               {/* Top Glow Ray */}
               <div className="absolute -top-16 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full bg-amber-500/20 blur-3xl pointer-events-none" />
 
               <div className="inline-flex items-center gap-1.5 bg-amber-500/20 text-amber-300 border border-amber-500/40 px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest font-mono">
                 <Sparkles size={14} className="text-amber-400 animate-spin" />
-                <span>VICTORY! COOKIE BOUNTY</span>
+                <span>VICTORY! REWARD UNLOCKED</span>
               </div>
 
               {/* Big 3D Cookie Badge */}
@@ -693,7 +693,7 @@ export default function CookieWheel({
                   transition={{ duration: 0.6 }}
                   className="w-28 h-28 rounded-full bg-gradient-to-tr from-amber-500 to-amber-300 p-1.5 shadow-[0_10px_30px_rgba(245,158,11,0.5)] border-4 border-white flex items-center justify-center"
                 >
-                  <img src={cookiesIcon} alt="Cookie Reward" className="w-20 h-20 object-contain drop-shadow-lg" />
+                  <img src={chestImage} alt="Reward Chest" className="w-20 h-20 object-contain drop-shadow-lg" />
                 </motion.div>
 
                 <h3 className="text-4xl font-black font-display text-white mt-3 tracking-tight">

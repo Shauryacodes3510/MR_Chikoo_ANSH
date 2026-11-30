@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Sparkles, Flame, CheckCircle2, ArrowRight, Lightbulb, HelpCircle } from 'lucide-react';
 import { Question, UserProfile, UserTestResult } from '../typesLandingTest';
 import { AI_TEST_QUESTIONS } from '../data/questions';
-import { ChikooMascot, ChikooPose } from './ChikooMascot';
 import { playSuccessChime, playGentleWrongSound, playPopSound } from '../utils/soundFx';
 
 interface AITestViewProps {
@@ -91,13 +90,6 @@ export const AITestView: React.FC<AITestViewProps> = ({
     }
   };
 
-  // Determine Mascot emotion
-  let mascotPose: ChikooPose = 'thinking';
-  if (isSubmitted) {
-    mascotPose = selectedOption === currentQ.correctIndex ? 'celebrating' : 'encouraging';
-  } else if (streak >= 3) {
-    mascotPose = 'scholar';
-  }
 
   return (
     <div className="min-h-[90vh] py-6 px-4 sm:px-6 max-w-4xl mx-auto flex flex-col justify-between select-none">
@@ -155,7 +147,11 @@ export const AITestView: React.FC<AITestViewProps> = ({
         {/* Mascot Speech / Question Header */}
         <div className="flex items-start gap-4 bg-white rounded-3xl border-2 border-[#172033] p-5 sm:p-7 shadow-[4px_4px_0px_#172033]">
           <div className="shrink-0 hidden sm:block">
-            <ChikooMascot pose={mascotPose} size="md" animate={!isSubmitted} />
+            <img
+              src="/assets/mascot-floating.webp"
+              alt="Chikoo Mascot"
+              className={`w-16 h-16 object-contain ${!isSubmitted ? 'animate-bounce' : ''}`}
+            />
           </div>
 
           <div className="space-y-2 flex-1">

@@ -117,6 +117,10 @@ export interface SupabaseUserProfile {
   claimed_rewards?: string[];
   welcome_video_seen?: boolean;
   onboarding_completed?: boolean;
+  /** Editable display name (defaults to Google full name). Shown on profile, leaderboard & certificate. */
+  display_name?: string | null;
+  /** https photo URL (defaults to Google photo). Shown on profile, leaderboard & certificate. */
+  avatar_url?: string | null;
 }
 
 export type UserProfile = SupabaseUserProfile;
@@ -708,6 +712,8 @@ async function getProfileNoCache(email: string, knownAuthUserId?: string | null)
             energy,
             accuracy,
             avatar_id,
+            display_name,
+            avatar_url,
             theme_id,
             best_streak,
             is_admin,
@@ -815,6 +821,8 @@ async function getProfileNoCache(email: string, knownAuthUserId?: string | null)
           total_chests_claimed: Number(rowData.total_chests_claimed ?? 0),
           total_steps_claimed: Number(rowData.total_steps_claimed ?? 0),
           trophies: Number(rowData.trophies ?? 0),
+          display_name: rowData.display_name ?? null,
+          avatar_url: rowData.avatar_url ?? null,
           created_at: rowData.created_at || defaultProfile.created_at,
           last_chest_claimed_at: rowData.last_chest_claimed_at ?? null,
           last_streak_date: rowData.last_streak_date ?? null,
@@ -1065,6 +1073,8 @@ export async function updateProfile(email: string, updates: Partial<SupabaseUser
       if (updates.energy !== undefined) payload.energy = updates.energy;
       if (updates.accuracy !== undefined) payload.accuracy = updates.accuracy;
       if (updates.avatar_id !== undefined) payload.avatar_id = updates.avatar_id;
+      if (updates.display_name !== undefined) payload.display_name = updates.display_name ? String(updates.display_name).trim().slice(0, 60) : null;
+      if (updates.avatar_url !== undefined) payload.avatar_url = updates.avatar_url && /^https:\/\//i.test(updates.avatar_url) ? updates.avatar_url : null;
       if (updates.theme_id !== undefined) payload.theme_id = updates.theme_id;
       if (updates.best_streak !== undefined) payload.best_streak = updates.best_streak;
       // Explicitly disallow client-side modification of is_admin (privilege escalation prevention)

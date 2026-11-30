@@ -42,6 +42,40 @@ describe('contentHandler (content_screen / visual_lesson_screen)', () => {
     expect(r.next?.explanation_concept).toBe('Smart machines learn from examples.');
   });
 
+  it('mirrors question and title if they equaled the old heading', () => {
+    const screen = {
+      ...baseScreen(),
+      question: 'Welcome to AI',
+      title: 'Welcome to AI',
+    };
+    const r = contentHandler.plan(screen, {
+      heading: 'Intro to Artificial Intelligence',
+    });
+    expect(r.errors).toEqual([]);
+    expect(r.next?.heading).toBe('Intro to Artificial Intelligence');
+    expect(r.next?.question).toBe('Intro to Artificial Intelligence');
+    expect(r.next?.title).toBe('Intro to Artificial Intelligence');
+    expect(r.mirrorsWritten).toContain('question');
+    expect(r.mirrorsWritten).toContain('title');
+  });
+
+  it('updates subheading, badge, quote, bottomMessage, mascotMessage', () => {
+    const screen = baseScreen();
+    const r = contentHandler.plan(screen, {
+      subheading: 'New Subheading',
+      badge: 'Concept Card',
+      quote: 'New Quote',
+      bottomMessage: 'Keep going!',
+      mascotMessage: 'Hi Explorer!',
+    });
+    expect(r.errors).toEqual([]);
+    expect(r.diff).toHaveLength(5);
+    expect(r.next?.contentScreen?.badge).toBe('Concept Card');
+    expect(r.next?.contentScreen?.bottomMessage).toBe('Keep going!');
+    expect(r.next?.mascotMessage).toBe('Hi Explorer!');
+    expect(r.spokenTextChanged).toBe(true);
+  });
+
   it('rejects locked fields like quoteAuthor and audio fields', () => {
     const screen = baseScreen();
     const r = contentHandler.plan(screen, { quoteAuthor: 'Famous Author' });

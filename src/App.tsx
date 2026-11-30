@@ -1,4 +1,7 @@
 import { useState, useEffect, useMemo, useRef, useCallback, lazy, Suspense, startTransition } from 'react';
+import { syncGoogleIdentityToProfile } from './lib/googleIdentity';
+import type { UserTestResult } from './typesLandingTest';
+import { certFlowDoneKey, markCertificateFlowDone } from './lib/certificate';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Trophy, Star, Award, Home, BarChart2, User, CheckCircle2, Target, Settings2, Palette, Image as ImageIcon, ChevronRight, Zap, Diamond, Sparkles, Brain, Lock, LogOut, Gift, Building2, Heart } from 'lucide-react';
 import { SchoolProvider, useSchool } from './features/student/context/SchoolContext';
@@ -43,6 +46,8 @@ const ChikooCinematicModal = lazy(() => import('./components/ChikooCinematicModa
 const CookieWheel = lazy(() => import('./components/CookieWheel'));
 const DesktopLandingPage = lazy(() => import('./components/desktop/DesktopLandingPage'));
 const AITestView = lazy(() => import('./components/AITestView'));
+const CertificateIdentityStep = lazy(() => import('./components/CertificateIdentityStep'));
+const CertificatePaywallScreen = lazy(() => import('./components/certificate/CertificatePaywallScreen'));
 import { DesktopLeftSidebar } from './components/desktop/DesktopLeftSidebar';
 import { DesktopRightPanel } from './components/desktop/DesktopRightPanel';
 import { generateSpinReference, rpcSyncEnergy, rpcAdjustEnergy } from './lib/supabaseRewards';
@@ -142,6 +147,25 @@ const isUserAdmin = (email: string | null) => {
          lower === 'shauryagaikwad514@gmail.com';
 };
 
+/** Patch 3: if the user finished the quiz but has not finished (unlocked/continued or skipped) the certificate step, resume it. */
+function loadCertResume(): { result: UserTestResult; identity: { name: string; photoUrl: string | null } | null } | null {
+  try {
+    if (typeof localStorage === 'undefined') return null;
+    const email = (localStorage.getItem('CHIKOO_SESSION_USER') || '').toLowerCase().trim();
+    if (!email) return null;
+    if (localStorage.getItem(certFlowDoneKey(email)) === 'true') return null;
+    const rawResult = localStorage.getItem(`chikoo_ai_test_result_${email}`);
+    if (!rawResult) return null;
+    const result = JSON.parse(rawResult) as UserTestResult;
+    if (typeof result?.scorePercent !== 'number') return null;
+    const rawIdentity = localStorage.getItem(`chikoo_cert_identity_${email}`);
+    const identity = rawIdentity ? JSON.parse(rawIdentity) : null;
+    return { result, identity: identity?.name ? identity : null };
+  } catch (_) {
+    return null;
+  }
+}
+
 export default function App() {
   return (
     <AuthProvider>
@@ -171,6 +195,12 @@ function AppContentWrapper() {
 function AppContent() {
   const { activeCelebration, triggerCelebration, addSocialActivity } = useCelebration();
   const { sessionUser, authUserId, setSessionUser, isRestoringSession, logout } = useAuth();
+
+  // Patch 1: copy Google name + photo into profiles (only fills empty fields, never overwrites edits)
+  useEffect(() => {
+    if (!authUserId || isRestoringSession) return;
+    syncGoogleIdentityToProfile().catch(() => {});
+  }, [authUserId, isRestoringSession]);
   const { showOnboarding, setShowOnboarding, showWelcomeCinematic, setShowWelcomeCinematic } = useSession();
   const { isSchoolAdminActive, setIsSchoolAdminActive, schoolInfo, setSchoolInfo, isSchoolAccount, setIsSchoolAccount } = useSchool();
   const [isDbAdmin, setIsDbAdmin] = useState<boolean>(false);
@@ -179,12 +209,16 @@ function AppContent() {
   const isDesktop = useViewport();
   const { currentPath, navigateTo } = useNavigation();
 
+  // Patch 2: quiz result waiting for the user to confirm name + photo for the certificate
+  const [certResult, setCertResult] = useState<UserTestResult | null>(() => loadCertResume()?.result ?? null);
+  const [certIdentity, setCertIdentity] = useState<{ name: string; photoUrl: string | null } | null>(() => loadCertResume()?.identity ?? null);
   const [showAITest, setShowAITest] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     const cleanEmail = (localStorage.getItem('CHIKOO_SESSION_USER') || '').toLowerCase().trim();
     if (!cleanEmail) return false;
     const isTestDone = localStorage.getItem(`chikoo_ai_test_done_${cleanEmail}`) === 'true';
     const isNew = localStorage.getItem(`chikoo_new_signup_${cleanEmail}`) === 'true';
+    if (loadCertResume()) return true; // finished quiz but certificate step not finished yet
     return isNew && !isTestDone;
   });
 
@@ -534,7 +568,7 @@ function AppContent() {
   const [curriculumLoaded, setCurriculumLoaded] = useState(false);
   const [localCurriculumError, setLocalCurriculumError] = useState<any>(null);
   const [assetsLoaded, setAssetsLoaded] = useState(false);
-  const [showAppSplash, setShowAppSplash] = useState(true);
+  const [showAppSplash, setShowAppSplash] = useState(false);
   const [isQuestDetailsOpen, setIsQuestDetailsOpen] = useState(false);
   const isCompletingLessonRef = useRef<string | null>(null);
 
@@ -2993,25 +3027,63 @@ function AppContent() {
       <ErrorBoundary>
         <Suspense fallback={<ChikooReachingLoader fullScreen={true} />}>
           <div className="fixed inset-0 w-full h-full bg-[#FFFDF5] text-[#172033] bg-dots-pattern overflow-y-auto z-[999]">
-            <AITestView
-              user={{
-                name: currentName,
-                email: cleanEmail,
-              }}
-              onFinishTest={(result) => {
-                localStorage.setItem(`chikoo_ai_test_done_${cleanEmail}`, 'true');
-                localStorage.setItem(`chikoo_ai_test_result_${cleanEmail}`, JSON.stringify(result));
-                setShowAITest(false);
-                setView('home');
-                navigateTo('/app');
-              }}
-              onExit={() => {
-                localStorage.setItem(`chikoo_ai_test_done_${cleanEmail}`, 'true');
-                setShowAITest(false);
-                setView('home');
-                navigateTo('/app');
-              }}
-            />
+            {!certResult ? (
+              <AITestView
+                user={{
+                  name: currentName,
+                  email: cleanEmail,
+                }}
+                onFinishTest={(result) => {
+                  localStorage.setItem(`chikoo_ai_test_done_${cleanEmail}`, 'true');
+                  localStorage.setItem(`chikoo_ai_test_result_${cleanEmail}`, JSON.stringify(result));
+                  setCertIdentity(null);
+                  setCertResult(result);
+                }}
+                onExit={() => {
+                  localStorage.setItem(`chikoo_ai_test_done_${cleanEmail}`, 'true');
+                  setShowAITest(false);
+                  setView('home');
+                  navigateTo('/app');
+                }}
+              />
+            ) : !certIdentity ? (
+              <CertificateIdentityStep
+                email={cleanEmail}
+                fallbackName={currentName}
+                scorePercent={certResult.scorePercent}
+                onConfirmed={(identity) => {
+                  // Confirmed name becomes the player name everywhere
+                  setUsername(identity.name);
+                  try {
+                    localStorage.setItem(`chikoo_cert_identity_done_${cleanEmail}`, 'true');
+                  } catch (_) {}
+                  setCertIdentity(identity);
+                }}
+              />
+            ) : (
+              <CertificatePaywallScreen
+                email={cleanEmail}
+                result={certResult}
+                identity={certIdentity}
+                onContinue={() => {
+                  markCertificateFlowDone(cleanEmail);
+                  setCertResult(null);
+                  setCertIdentity(null);
+                  setShowAITest(false);
+                  setView('home');
+                  navigateTo('/app');
+                }}
+                onSkip={() => {
+                  // Patch 4 puts the "Do you really wanna skip?" dialog in front of this
+                  markCertificateFlowDone(cleanEmail);
+                  setCertResult(null);
+                  setCertIdentity(null);
+                  setShowAITest(false);
+                  setView('home');
+                  navigateTo('/app');
+                }}
+              />
+            )}
           </div>
         </Suspense>
       </ErrorBoundary>

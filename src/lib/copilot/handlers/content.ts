@@ -83,6 +83,17 @@ const plan = (screen: ScreenLike, fields: Record<string, unknown>): HandlerOutco
       spokenTextChanged = true;
     }
 
+    if (field === 'heading') {
+      if (typeof screen.question === 'string' && (screen.question === oldVal || !screen.heading)) {
+        next.question = val;
+        mirrorsWritten.push('question');
+      }
+      if (typeof screen.title === 'string' && screen.title === oldVal) {
+        next.title = val;
+        mirrorsWritten.push('title');
+      }
+    }
+
     if (field === 'contentBody') {
       const exp = withExplanationText(next, val);
       next = exp.screen;

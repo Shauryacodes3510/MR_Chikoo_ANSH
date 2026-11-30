@@ -13,6 +13,8 @@
     "build:api": "esbuild server.vercel.ts --bundle --platform=node --packages=external --format=esm --outfile=api/index.js"
   },
   "dependencies": {
+    "@fontsource/dancing-script": "^5.3.0",
+    "@fontsource/nunito": "^5.3.0",
     "@google/genai": "^2.32.0",
     "@supabase/supabase-js": "^2.108.2",
     "@tailwindcss/vite": "^4.1.14",
@@ -26,6 +28,7 @@
     "ioredis": "^6.0.0",
     "lucide-react": "^0.546.0",
     "pixi.js": "^8.22.0",
+    "qrcode": "^1.5.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "recharts": "^3.8.1",
@@ -38,6 +41,7 @@
     "@types/express": "^4.17.21",
     "@types/ioredis": "^5.0.0",
     "@types/node": "^22.14.0",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "autoprefixer": "^10.4.21",
