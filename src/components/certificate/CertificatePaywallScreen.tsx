@@ -6,6 +6,7 @@ import { ScaledCertificate, CertificateCardData } from './CertificateCard';
 import { ChikooBffTag } from '../ChikooBffTag';
 import { CertificateUnlockedActions } from './CertificateUnlockedActions';
 import { CertificateSkipDialog } from './CertificateSkipDialog';
+import { CertificateIdentityEditor } from './CertificateIdentityEditor';
 import {
   CERTIFICATE_PRICE_RUPEES,
   CertificateRecord,
@@ -17,12 +18,23 @@ import {
   unlockCertificate,
 } from '../../lib/certificate';
 import { trackEvent } from '../../lib/intelligence';
+import {
+  CertificateIdentity,
+  cleanPlayerName,
+  getIdentitySuggestion,
+  saveCertificateIdentity,
+  validatePlayerName,
+} from '../../lib/certificateIdentity';
 import type { UserTestResult } from '../../typesLandingTest';
 
 interface CertificatePaywallScreenProps {
   email: string;
   result: UserTestResult;
-  identity: { name: string; photoUrl: string | null };
+  /** Name/photo chosen earlier (cached). null on a first visit: we start from `fallbackName` and refine in the background. */
+  identity: CertificateIdentity | null;
+  fallbackName: string;
+  /** Fired after a successful unlock so the app can use the confirmed name everywhere. */
+  onIdentityConfirmed: (identity: CertificateIdentity) => void;
   /** User has the unlocked certificate and taps "Continue to app". */
   onContinue: () => void;
   /** User confirms "Yes" in the skip dialog (the dialog sits in front of this). */
@@ -44,7 +56,9 @@ function fireConfetti() {
 export const CertificatePaywallScreen: React.FC<CertificatePaywallScreenProps> = ({
   email,
   result,
-  identity,
+  identity: initialIdentity,
+  fallbackName,
+  onIdentityConfirmed,
   onContinue,
   onSkip,
 }) => {
@@ -55,44 +69,60 @@ export const CertificatePaywallScreen: React.FC<CertificatePaywallScreenProps> =
   const [showSkipDialog, setShowSkipDialog] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
 
+  // Name + photo are edited right here (no separate screen). Starts instantly from the cache / fallback name,
+  // then the saved profile / Google account refines it in the background (only until the user edits).
+  const [identity, setIdentity] = useState<CertificateIdentity>(
+    initialIdentity ?? { name: cleanPlayerName(fallbackName) || 'AI Explorer', photoUrl: null }
+  );
+  const touched = useRef(!!initialIdentity);
+
   const role = roleInfoForScore(result.scorePercent);
 
-  // Create (or refresh while unpaid) the certificate row as soon as this screen opens.
   useEffect(() => {
     let alive = true;
-    (async () => {
-      const existing = await getMyCertificate(email);
-      // A paid certificate is frozen: never overwrite it.
-      if (existing?.paid) {
-        if (alive) setRecord(existing);
-        return;
-      }
-      const rec = await saveCertificateDraft({
-        email,
-        name: identity.name,
-        photoUrl: identity.photoUrl,
-        scorePercent: result.scorePercent,
-        correctCount: result.correctCount,
-        totalQuestions: result.totalQuestions,
-        certCode: result.certificateId,
-      });
-      if (alive) setRecord(rec);
-    })();
+    // 1) A paid certificate is frozen: show it as soon as we know. (Unpaid users see the page immediately.)
+    getMyCertificate(email).then((existing) => {
+      if (alive && existing?.paid) setRecord(existing);
+    });
+    // 2) Refine the suggested identity in the background.
+    if (!touched.current) {
+      getIdentitySuggestion(email, fallbackName)
+        .then((s) => {
+          if (alive && !touched.current) setIdentity(s);
+        })
+        .catch(() => {});
+    }
     return () => {
       alive = false;
     };
-  }, [email, identity.name, identity.photoUrl, result.scorePercent, result.correctCount, result.totalQuestions, result.certificateId]);
+  }, [email, fallbackName]);
+
+  const cacheIdentity = useCallback(() => {
+    try {
+      localStorage.setItem(`chikoo_cert_identity_${email.toLowerCase().trim()}`, JSON.stringify(identity));
+    } catch (_) {}
+  }, [email, identity]);
 
   const paid = !!record?.paid;
 
-  // What the card shows. Prefer the saved record (source of truth), fall back to the live result.
-  const cardData: CertificateCardData = {
-    name: record?.holderName || identity.name,
-    photoUrl: record ? record.holderPhotoUrl : identity.photoUrl,
-    scorePercent: record?.scorePercent ?? result.scorePercent,
-    certCode: record?.certCode || result.certificateId,
-    issuedAtIso: record?.issuedAtIso || result.dateIso,
-  };
+  // Until the payment is confirmed the preview is a blurred PLACEHOLDER: no real name, photo, score or code is
+  // rendered, so nothing can be read from the screen or the DOM. The real certificate exists only after paying.
+  const cardData: CertificateCardData =
+    paid && record
+      ? {
+          name: record.holderName,
+          photoUrl: record.holderPhotoUrl,
+          scorePercent: record.scorePercent,
+          certCode: record.certCode,
+          issuedAtIso: record.issuedAtIso,
+        }
+      : {
+          name: 'Your Name Here',
+          photoUrl: null,
+          scorePercent: 75,
+          certCode: 'CHIKOO-XXXXX',
+          issuedAtIso: new Date().toISOString(),
+        };
 
   /** Re-reads the DB record. If it is not paid, the screen drops back to the blurred paywall. */
   const verifyPaid = useCallback(async (): Promise<boolean> => {
@@ -109,15 +139,32 @@ export const CertificatePaywallScreen: React.FC<CertificatePaywallScreenProps> =
     onSkip();
   };
 
+  const nameProblem = validatePlayerName(identity.name);
+
   const handleUnlock = async () => {
-    if (busy || !record) return;
+    if (busy) return;
+    if (nameProblem) {
+      setError(nameProblem);
+      return;
+    }
     setBusy(true);
     setError(null);
+    const chosen: CertificateIdentity = { name: cleanPlayerName(identity.name), photoUrl: identity.photoUrl };
     try {
+      // The certificate row is created now (with the name/photo chosen on this page), right before paying.
+      const draft = await saveCertificateDraft({
+        email,
+        name: chosen.name,
+        photoUrl: chosen.photoUrl,
+        scorePercent: result.scorePercent,
+        correctCount: result.correctCount,
+        totalQuestions: result.totalQuestions,
+        certCode: result.certificateId,
+      });
       const pay = await startCertificatePayment({
         amountRupees: CERTIFICATE_PRICE_RUPEES,
         email,
-        certCode: record.certCode,
+        certCode: draft.certCode,
       });
       if (!pay.ok) {
         if (!pay.cancelled) setError('Payment did not go through. Please try again.');
@@ -128,6 +175,11 @@ export const CertificatePaywallScreen: React.FC<CertificatePaywallScreenProps> =
         setRecord(unlocked);
         fireConfetti();
         setShowCongrats(true);
+        // Confirmed name becomes the player name everywhere. Profile sync runs in the background (never blocks).
+        saveCertificateIdentity(email, chosen).catch((err) =>
+          console.warn('[CertificateIdentity] profile sync failed, local copy kept:', err)
+        );
+        onIdentityConfirmed(chosen);
       } else {
         setError('Could not unlock your certificate. Please try again.');
       }
@@ -153,10 +205,12 @@ export const CertificatePaywallScreen: React.FC<CertificatePaywallScreenProps> =
           <img src="/auth_mascot.webp" alt="Mr. Chikoo" className="w-16 h-16 object-contain shrink-0" />
           <div className="min-w-0">
             <p className="text-[10px] font-black uppercase tracking-widest text-indigo-500">
-              You scored {cardData.scorePercent}% • {role.title}
+              {paid ? `You scored ${cardData.scorePercent}% • ${role.title}` : 'Test complete!'}
             </p>
             <p className="text-sm font-bold text-[#172033] leading-snug">
-              {paid ? `Congrats ${firstName}! Your certificate is ready. 🎉` : role.screenLine}
+              {paid
+                ? `Congrats ${firstName}! Your certificate is ready. 🎉`
+                : 'Your result is ready. Unlock to see your score and get your certificate.'}
             </p>
           </div>
         </motion.div>
@@ -178,13 +232,28 @@ export const CertificatePaywallScreen: React.FC<CertificatePaywallScreenProps> =
         {/* Actions */}
         {!paid ? (
           <div className="space-y-3">
+            <CertificateIdentityEditor
+              name={identity.name}
+              photoUrl={identity.photoUrl}
+              disabled={busy}
+              onNameChange={(name) => {
+                touched.current = true;
+                setError(null);
+                setIdentity((cur) => ({ ...cur, name }));
+              }}
+              onPhotoChange={(photoUrl) => {
+                touched.current = true;
+                setIdentity((cur) => ({ ...cur, photoUrl }));
+              }}
+              onCommit={cacheIdentity}
+            />
             <button
               type="button"
               onClick={handleUnlock}
-              disabled={busy || !record}
+              disabled={busy || !!nameProblem}
               className="w-full btn-3d btn-3d-blue py-4 text-base font-black uppercase tracking-wider flex items-center justify-center gap-2 disabled:opacity-60"
             >
-              {busy || !record ? <Loader2 size={18} className="animate-spin" /> : <Lock size={16} />}
+              {busy ? <Loader2 size={18} className="animate-spin" /> : <Lock size={16} />}
               Unlock for ₹{CERTIFICATE_PRICE_RUPEES}
             </button>
             <p className="text-center text-[11px] font-semibold text-slate-500">

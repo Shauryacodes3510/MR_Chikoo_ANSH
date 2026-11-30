@@ -46,7 +46,6 @@ const ChikooCinematicModal = lazy(() => import('./components/ChikooCinematicModa
 const CookieWheel = lazy(() => import('./components/CookieWheel'));
 const DesktopLandingPage = lazy(() => import('./components/desktop/DesktopLandingPage'));
 const AITestView = lazy(() => import('./components/AITestView'));
-const CertificateIdentityStep = lazy(() => import('./components/CertificateIdentityStep'));
 const CertificatePaywallScreen = lazy(() => import('./components/certificate/CertificatePaywallScreen'));
 import { DesktopLeftSidebar } from './components/desktop/DesktopLeftSidebar';
 import { DesktopRightPanel } from './components/desktop/DesktopRightPanel';
@@ -3046,12 +3045,13 @@ function AppContent() {
                   navigateTo('/app');
                 }}
               />
-            ) : !certIdentity ? (
-              <CertificateIdentityStep
+            ) : (
+              <CertificatePaywallScreen
                 email={cleanEmail}
+                result={certResult}
+                identity={certIdentity}
                 fallbackName={currentName}
-                scorePercent={certResult.scorePercent}
-                onConfirmed={(identity) => {
+                onIdentityConfirmed={(identity) => {
                   // Confirmed name becomes the player name everywhere
                   setUsername(identity.name);
                   try {
@@ -3059,12 +3059,6 @@ function AppContent() {
                   } catch (_) {}
                   setCertIdentity(identity);
                 }}
-              />
-            ) : (
-              <CertificatePaywallScreen
-                email={cleanEmail}
-                result={certResult}
-                identity={certIdentity}
                 onContinue={() => {
                   markCertificateFlowDone(cleanEmail);
                   setCertResult(null);

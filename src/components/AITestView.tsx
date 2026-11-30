@@ -1,8 +1,22 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Sparkles, Flame, CheckCircle2, ArrowRight, Lightbulb, HelpCircle } from 'lucide-react';
 import { Question, UserProfile, UserTestResult } from '../typesLandingTest';
 import { AI_TEST_QUESTIONS } from '../data/questions';
 import { playSuccessChime, playGentleWrongSound, playPopSound } from '../utils/soundFx';
+
+/** Same mascot poses the lessons use (public/mascot). */
+const MASCOT = {
+  still: '/mascot/still.webp',
+  talk1: '/mascot/talk1.webp',
+  talk2: '/mascot/talk2.webp',
+  wink: '/mascot/wink.webp',
+  handOnHead: '/mascot/hand_on_head1.webp',
+  shock: '/mascot/shock.webp',
+  sarcastic: '/mascot/sarcastic.webp',
+} as const;
+
+const IDLE_POSES = [MASCOT.talk1, MASCOT.still, MASCOT.talk2];
+const WRONG_POSES = [MASCOT.handOnHead, MASCOT.shock, MASCOT.sarcastic];
 
 interface AITestViewProps {
   user: UserProfile;
@@ -28,6 +42,29 @@ export const AITestView: React.FC<AITestViewProps> = ({
   // We can present 10 high-value questions for a fast, punchy 3-minute quiz
   const questions: Question[] = AI_TEST_QUESTIONS;
   const currentQ: Question = questions[currentIndex] || questions[0];
+
+  // Warm things up while the user answers, so the page after the last question opens without a loader:
+  // the ₹9 / certificate screen chunk and the mascot poses used below.
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      import('./certificate/CertificatePaywallScreen').catch(() => {});
+      Object.values(MASCOT).forEach((src) => {
+        const img = new Image();
+        img.src = src;
+      });
+    }, 1200);
+    return () => window.clearTimeout(t);
+  }, []);
+
+  const isCorrectNow = isSubmitted && selectedOption === currentQ.correctIndex;
+  // Mood: correct -> wink, wrong -> hand-on-head / shock / sarcastic, hint open -> talking, else idle poses
+  const mascotSrc = isSubmitted
+    ? isCorrectNow
+      ? MASCOT.wink
+      : WRONG_POSES[currentIndex % WRONG_POSES.length]
+    : showHint
+    ? MASCOT.talk2
+    : IDLE_POSES[currentIndex % IDLE_POSES.length];
 
   const handleSelectOption = (idx: number) => {
     if (isSubmitted) return;
@@ -146,11 +183,12 @@ export const AITestView: React.FC<AITestViewProps> = ({
         
         {/* Mascot Speech / Question Header */}
         <div className="flex items-start gap-4 bg-white rounded-3xl border-2 border-[#172033] p-5 sm:p-7 shadow-[4px_4px_0px_#172033]">
-          <div className="shrink-0 hidden sm:block">
+          <div className={`shrink-0 ${!isSubmitted && !showHint ? 'animate-bounce' : ''}`}>
             <img
-              src="/assets/mascot-floating.webp"
+              key={mascotSrc}
+              src={mascotSrc}
               alt="Chikoo Mascot"
-              className={`w-16 h-16 object-contain ${!isSubmitted ? 'animate-bounce' : ''}`}
+              className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl border-2 border-[#172033] object-cover object-[50%_27%] bg-[#FFE9B8] animate-pop-in"
             />
           </div>
 
