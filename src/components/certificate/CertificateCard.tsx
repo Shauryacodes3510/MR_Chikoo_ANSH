@@ -1,5 +1,6 @@
 import React, { forwardRef, useEffect, useMemo, useRef, useState } from 'react';
 import QRCode from 'qrcode';
+import { Trophy } from 'lucide-react';
 // Fonts are bundled (not fetched from Google) so the certificate looks identical everywhere
 // and the PNG export in the download step never waits on / fails from a cross-origin font.
 import '@fontsource/nunito/latin-600.css';
@@ -16,7 +17,10 @@ export const CERT_H = 1284;
 
 export interface CertificateCardData {
   name: string;
-  photoUrl: string | null;
+  /** Legacy (paid flow). The certificate no longer shows a photo, so this is ignored. */
+  photoUrl?: string | null;
+  /** Shown as "Class N" under the name (free test certificates). */
+  classLevel?: number;
   scorePercent: number;
   certCode: string;
   issuedAtIso: string;
@@ -116,7 +120,6 @@ const BoltLogo: React.FC<{ size: number }> = ({ size }) => (
 export const CertificateCard = forwardRef<HTMLDivElement, { data: CertificateCardData }>(({ data }, ref) => {
   const role = roleInfoForScore(data.scorePercent);
   const [qr, setQr] = useState<string>('');
-  const [photoBroken, setPhotoBroken] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -138,8 +141,9 @@ export const CertificateCard = forwardRef<HTMLDivElement, { data: CertificateCar
     return Math.max(40, Math.min(78, 78 - Math.max(0, len - 13) * 2.4));
   }, [data.name]);
 
-  const showPhoto = !!data.photoUrl && !photoBroken;
-  const initial = (data.name.trim()[0] || 'A').toUpperCase();
+  // The "Class N" line takes room under the name; without it the rows below move up so legacy cards look the same.
+  const hasClass = typeof data.classLevel === 'number';
+  const dy = hasClass ? 0 : -40;
 
   return (
     <div
@@ -211,61 +215,25 @@ export const CertificateCard = forwardRef<HTMLDivElement, { data: CertificateCar
         <div style={{ width: 200, height: 2, background: 'linear-gradient(90deg, #6D4BE8, rgba(109,75,232,0))' }} />
       </div>
 
-      {/* photo */}
-      <Sparkle size={40} style={{ left: 342, top: 342 }} />
-      <Sparkle size={24} style={{ left: 342, top: 388 }} />
-      <div
-        style={{
-          position: 'absolute',
-          left: 394,
-          top: 308,
-          width: 250,
-          height: 250,
-          borderRadius: '50%',
-          padding: 6,
-          background: 'linear-gradient(135deg,#8B5CF6,#C4B5FD 60%,#8B5CF6)',
-          boxSizing: 'border-box',
-        }}
-      >
-        <div style={{ width: '100%', height: '100%', borderRadius: '50%', background: '#fff', padding: 5, boxSizing: 'border-box' }}>
-          <div
-            style={{
-              width: '100%',
-              height: '100%',
-              borderRadius: '50%',
-              overflow: 'hidden',
-              background: 'linear-gradient(135deg,#EDE9FE,#DDD6FE)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-          >
-            {showPhoto ? (
-              <img
-                src={data.photoUrl!}
-                alt=""
-                crossOrigin="anonymous"
-                referrerPolicy="no-referrer"
-                onError={() => setPhotoBroken(true)}
-                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-              />
-            ) : (
-              <span style={{ fontSize: 120, fontWeight: 800, color: '#8B5CF6' }}>{initial}</span>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* mascot */}
+      {/* mascot (centre) */}
+      <Sparkle size={40} style={{ left: 430, top: 352 }} />
+      <Sparkle size={24} style={{ left: 478, top: 306 }} />
+      <Sparkle size={40} style={{ left: 756, top: 352 }} />
+      <Sparkle size={24} style={{ left: 710, top: 306 }} />
       <img
         src="/auth_mascot.webp"
         alt=""
-        style={{ position: 'absolute', left: 626, top: 296, height: 282, width: 'auto', objectFit: 'contain' }}
+        data-cert-mascot
+        style={{
+          position: 'absolute',
+          left: '50%',
+          top: 292,
+          height: 248,
+          width: 'auto',
+          transform: 'translateX(-50%)',
+          objectFit: 'contain',
+        }}
       />
-      <svg width="64" height="64" viewBox="0 0 64 64" style={{ position: 'absolute', left: 868, top: 322 }} aria-hidden="true">
-        <path d="M8 40 L24 26" stroke="#FFC83D" strokeWidth="7" strokeLinecap="round" />
-        <path d="M30 18 L40 6" stroke="#FFC83D" strokeWidth="7" strokeLinecap="round" />
-      </svg>
 
       {/* name */}
       <div
@@ -273,8 +241,8 @@ export const CertificateCard = forwardRef<HTMLDivElement, { data: CertificateCar
           position: 'absolute',
           left: 112,
           right: 112,
-          top: 566,
-          height: 96,
+          top: 546,
+          height: 88,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -285,13 +253,32 @@ export const CertificateCard = forwardRef<HTMLDivElement, { data: CertificateCar
         </span>
       </div>
 
+      {/* class */}
+      {hasClass && (
+        <div
+          style={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            top: 632,
+            textAlign: 'center',
+            fontSize: 34,
+            fontWeight: 800,
+            color: PURPLE_DEEP,
+            lineHeight: 1.1,
+          }}
+        >
+          Class {data.classLevel}
+        </div>
+      )}
+
       {/* role pill */}
       <div
         style={{
           position: 'absolute',
           left: 0,
           right: 0,
-          top: 662,
+          top: 684 + dy,
           display: 'flex',
           justifyContent: 'center',
         }}
@@ -325,7 +312,7 @@ export const CertificateCard = forwardRef<HTMLDivElement, { data: CertificateCar
         style={{
           position: 'absolute',
           left: 245,
-          top: 742,
+          top: 764 + dy,
           width: 734,
           height: 110,
           borderRadius: 30,
@@ -349,7 +336,7 @@ export const CertificateCard = forwardRef<HTMLDivElement, { data: CertificateCar
         style={{
           position: 'absolute',
           left: 168,
-          top: 876,
+          top: 886 + dy,
           width: 888,
           height: 96,
           borderRadius: 48,
@@ -362,7 +349,7 @@ export const CertificateCard = forwardRef<HTMLDivElement, { data: CertificateCar
           boxSizing: 'border-box',
         }}
       >
-        <span style={{ fontSize: 56, lineHeight: 1 }}>🏆</span>
+        <Trophy size={52} color="#E08A00" strokeWidth={2.2} aria-hidden="true" style={{ flexShrink: 0 }} />
         <p style={{ margin: 0, fontSize: 27, lineHeight: 1.2, fontStyle: 'italic', fontWeight: 600, textAlign: 'left' }}>
           <b style={{ fontWeight: 800 }}>{role.praiseHead}</b> {role.praiseBody}
         </p>
@@ -373,7 +360,7 @@ export const CertificateCard = forwardRef<HTMLDivElement, { data: CertificateCar
 
       {/* QR */}
       <div style={{ position: 'absolute', left: 68, top: 1030, width: 172, height: 172, background: '#fff', borderRadius: 10, padding: 8, boxSizing: 'border-box' }}>
-        {qr && <img src={qr} alt="" style={{ width: '100%', height: '100%', display: 'block' }} />}
+        {qr && <img src={qr} alt="" data-cert-qr style={{ width: '100%', height: '100%', display: 'block' }} />}
         <div
           style={{
             position: 'absolute',
@@ -398,7 +385,7 @@ export const CertificateCard = forwardRef<HTMLDivElement, { data: CertificateCar
       <div style={{ position: 'absolute', left: 276, top: 1034, width: 2, height: 184, background: INK, opacity: 0.85 }} />
 
       {/* CTA copy */}
-      <div style={{ position: 'absolute', left: 318, top: 1030, width: 560 }}>
+      <div style={{ position: 'absolute', left: 318, top: 1030, width: 500 }}>
         <div style={{ fontSize: 33, fontWeight: 800, letterSpacing: -0.5 }}>Want your own AI Certificate?</div>
         <div style={{ fontSize: 24, fontWeight: 600, lineHeight: 1.25, marginTop: 6 }}>
           Learn with <b style={{ fontWeight: 800 }}>Mr. Chikoo.</b> Take the AI Challenge and create your personalized certificate!
@@ -423,17 +410,34 @@ export const CertificateCard = forwardRef<HTMLDivElement, { data: CertificateCar
         <div style={{ fontSize: 24, fontWeight: 800, marginTop: 8 }}>mrchikoo.com</div>
       </div>
 
-      {/* signature */}
-      <div style={{ position: 'absolute', right: 62, top: 1056, width: 250, textAlign: 'center', whiteSpace: 'nowrap' }}>
-        <div style={{ fontFamily: "'Dancing Script', 'Brush Script MT', cursive", fontWeight: 700, fontSize: 70, lineHeight: 1.05, transform: 'rotate(-5deg)' }}>
+      {/* signature + certificate ID */}
+      <div style={{ position: 'absolute', right: 52, top: 1040, width: 340, textAlign: 'center', whiteSpace: 'nowrap' }}>
+        <div style={{ fontFamily: "'Dancing Script', 'Brush Script MT', cursive", fontWeight: 700, fontSize: 64, lineHeight: 1.05, transform: 'rotate(-5deg)' }}>
           Mr Chikoo
         </div>
-        <svg width="210" height="14" viewBox="0 0 210 14" style={{ display: 'block', margin: '4px auto 0' }} aria-hidden="true">
+        <svg width="210" height="14" viewBox="0 0 210 14" style={{ display: 'block', margin: '2px auto 0' }} aria-hidden="true">
           <path d="M4 10 C 50 2, 130 2, 206 8" fill="none" stroke={INK} strokeWidth="3" strokeLinecap="round" />
         </svg>
-        <div style={{ fontSize: 22, fontWeight: 700, marginTop: 8 }}>Issued by Mr Chikoo</div>
-        <div style={{ fontSize: 16, fontWeight: 600, color: '#6B6B8A', marginTop: 4, letterSpacing: 0.3 }}>
-          {data.certCode} · {formatIssueDate(data.issuedAtIso)}
+        <div style={{ fontSize: 22, fontWeight: 700, marginTop: 6 }}>Issued by Mr Chikoo</div>
+        <div
+          data-cert-id
+          style={{
+            display: 'inline-block',
+            marginTop: 12,
+            padding: '8px 18px',
+            borderRadius: 14,
+            background: '#F1EBFF',
+            border: '2px solid #C3B3F7',
+            fontSize: 25,
+            fontWeight: 900,
+            letterSpacing: 0.4,
+            color: '#2B1B7A',
+          }}
+        >
+          ID: {data.certCode}
+        </div>
+        <div style={{ fontSize: 22, fontWeight: 700, color: '#3D3D5C', marginTop: 8 }}>
+          Issued {formatIssueDate(data.issuedAtIso)}
         </div>
       </div>
     </div>

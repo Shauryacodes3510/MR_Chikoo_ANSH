@@ -47,10 +47,10 @@ export const AITestView: React.FC<AITestViewProps> = ({
   const currentQ: Question = questions[currentIndex] || questions[0];
 
   // Warm things up while the user answers, so the page after the last question opens without a loader:
-  // the ₹9 / certificate screen chunk and the mascot poses used below.
+  // the free certificate screen chunk and the mascot poses used below.
   useEffect(() => {
     const t = window.setTimeout(() => {
-      import('./certificate/CertificatePaywallScreen').catch(() => {});
+      import('./freetest/FreeCertificateScreen').catch(() => {});
       Object.values(MASCOT).forEach((src) => {
         const img = new Image();
         img.src = src;

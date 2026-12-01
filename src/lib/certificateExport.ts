@@ -9,8 +9,9 @@ import { toBlob } from 'html-to-image';
  *   transform/filter on the clone, in case the node is ever moved under a styled parent.
  * - renderStoryPng(): composes a 1080x1920 Instagram-Story image from the certificate PNG.
  *
- * Callers MUST check the paid state first (see CertificateUnlockedActions). Nothing here talks to the network
- * except fetching the (already-displayed) profile photo, which is skipped / falls back to initials on failure.
+ * The free certificate has no photo and no payment step. The old paid flow (CertificateUnlockedActions) still checks
+ * the paid state before calling these. Nothing here talks to the network except fetching a cross-origin image
+ * (only the legacy photo; the mascot and QR are local), which falls back to initials on failure.
  */
 
 export const STORY_W = 1080;
@@ -106,6 +107,24 @@ async function prepareImagesForExport(node: HTMLElement, fallbackInitial: string
   return () => undo.reverse().forEach((fn) => fn());
 }
 
+/**
+ * The QR code is generated asynchronously and the mascot is a normal <img>. A PNG taken before they are ready would
+ * miss them, so wait (up to timeoutMs) until both are loaded. Never throws and never hangs.
+ */
+export async function waitForCertificateAssets(node: HTMLElement, timeoutMs = 4000): Promise<void> {
+  const started = Date.now();
+  const ready = () => {
+    const qr = node.querySelector<HTMLImageElement>('img[data-cert-qr]');
+    const mascot = node.querySelector<HTMLImageElement>('img[data-cert-mascot]');
+    const qrOk = !qr || (qr.complete && qr.naturalWidth > 0);
+    const mascotOk = !mascot || mascot.complete;
+    return !!qr && qrOk && mascotOk;
+  };
+  while (!ready() && Date.now() - started < timeoutMs) {
+    await new Promise((r) => setTimeout(r, 60));
+  }
+}
+
 /* ── certificate PNG ──────────────────────────────────────────────────────── */
 
 export async function renderCertificatePng(node: HTMLElement, opts: RenderOptions = {}): Promise<Blob> {
@@ -114,6 +133,7 @@ export async function renderCertificatePng(node: HTMLElement, opts: RenderOption
   const height = node.offsetHeight || 1284;
 
   await document.fonts.ready;
+  await waitForCertificateAssets(node);
   await Promise.all(Array.from(node.querySelectorAll('img')).map(waitForImage));
 
   const restore = await prepareImagesForExport(node, opts.fallbackInitial || 'A');

@@ -45,7 +45,7 @@ const AuthScreen = lazy(() => import('./components/AuthScreen'));
 const ChikooCinematicModal = lazy(() => import('./components/ChikooCinematicModal'));
 const CookieWheel = lazy(() => import('./components/CookieWheel'));
 const DesktopLandingPage = lazy(() => import('./components/desktop/DesktopLandingPage'));
-const AITestView = lazy(() => import('./components/AITestView'));
+const FreeTestFlow = lazy(() => import('./components/freetest/FreeTestFlow'));
 const CertificatePaywallScreen = lazy(() => import('./components/certificate/CertificatePaywallScreen'));
 import { DesktopLeftSidebar } from './components/desktop/DesktopLeftSidebar';
 import { DesktopRightPanel } from './components/desktop/DesktopRightPanel';
@@ -3100,69 +3100,42 @@ function AppContent() {
   }
 
   if (showAITest || cleanPath === '/test') {
-    const cleanEmail = (sessionUser || (typeof localStorage !== 'undefined' ? localStorage.getItem('CHIKOO_SESSION_USER') : null) || 'explorer@chikoo.ai').toLowerCase().trim();
-    const currentName = username || (typeof localStorage !== 'undefined' ? localStorage.getItem(`CHIKOO_USER_NICKNAME_${cleanEmail}`) : '') || cleanEmail.split('@')[0];
+    // Free flow (no login, no payment): onboarding -> 15 questions -> free certificate.
+    // The legacy paid screens (CertificatePaywallScreen etc.) are intentionally not routed from here anymore.
+    const storedSessionEmail = (sessionUser || (typeof localStorage !== 'undefined' ? localStorage.getItem('CHIKOO_SESSION_USER') : null) || '').toLowerCase().trim();
+    const finishFreeTestForLoggedInUser = () => {
+      if (storedSessionEmail) {
+        try {
+          localStorage.setItem(`chikoo_ai_test_done_${storedSessionEmail}`, 'true');
+        } catch (_) {}
+      }
+    };
     return (
       <ErrorBoundary>
         <Suspense fallback={<ChikooReachingLoader fullScreen={true} />}>
           <div className="fixed inset-0 w-full h-full bg-[#FFFDF5] text-[#172033] bg-dots-pattern overflow-y-auto z-[999]">
-            {!certResult ? (
-              <AITestView
-                user={{
-                  name: currentName,
-                  email: cleanEmail,
-                }}
-                onFinishTest={(result) => {
-                  // Count this test in the DB (score checked + role derived server-side). Never blocks the flow.
-                  recordQuizAttempt(result.correctCount, result.totalQuestions);
-                  localStorage.setItem(`chikoo_ai_test_done_${cleanEmail}`, 'true');
-                  localStorage.setItem(`chikoo_ai_test_result_${cleanEmail}`, JSON.stringify(result));
-                  setCertIdentity(null);
-                  setCertResult(result);
-                }}
-                onExit={() => {
-                  localStorage.setItem(`chikoo_ai_test_done_${cleanEmail}`, 'true');
+            <FreeTestFlow
+              onExit={() => {
+                if (storedSessionEmail) {
+                  finishFreeTestForLoggedInUser();
                   setShowAITest(false);
                   setView('home');
                   navigateTo('/app');
-                }}
-              />
-            ) : (
-              <CertificatePaywallScreen
-                email={cleanEmail}
-                result={certResult}
-                identity={certIdentity}
-                fallbackName={currentName}
-                onIdentityConfirmed={(identity) => {
-                  // Confirmed name becomes the player name everywhere
-                  setUsername(identity.name);
-                  try {
-                    localStorage.setItem(`chikoo_cert_identity_done_${cleanEmail}`, 'true');
-                  } catch (_) {}
-                  setCertIdentity(identity);
-                }}
-                onContinue={() => {
-                  markCertificateFlowDone(cleanEmail);
-                  setCertResult(null);
-                  setCertIdentity(null);
+                } else {
+                  navigateTo('/');
+                }
+              }}
+              onGoToApp={() => {
+                if (storedSessionEmail) {
+                  finishFreeTestForLoggedInUser();
                   setShowAITest(false);
                   setView('home');
                   navigateTo('/app');
-                }}
-                onSkip={() => {
-                  // Patch 4: the "Do you really wanna skip?" dialog now sits in front of this (skipped_at is saved there)
-                  // TODO(Patch 4, item 7 'return later'): add a "Get your certificate" entry on home/profile that re-sets
-                  // certResult/certIdentity from localStorage (chikoo_ai_test_result_{email}, chikoo_cert_identity_{email}).
-                  // Skipped for now: it touches the profile/home screens.
-                  markCertificateFlowDone(cleanEmail);
-                  setCertResult(null);
-                  setCertIdentity(null);
-                  setShowAITest(false);
-                  setView('home');
-                  navigateTo('/app');
-                }}
-              />
-            )}
+                } else {
+                  navigateTo('/signup');
+                }
+              }}
+            />
           </div>
         </Suspense>
       </ErrorBoundary>

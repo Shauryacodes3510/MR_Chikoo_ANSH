@@ -15,9 +15,19 @@ export interface CaptionInput {
   scorePercent: number;
   /** e.g. "AI Maker" (RoleInfo.title) */
   roleTitle: string;
+  /** Free test certificate: adds the public verify link and says the challenge is free. */
+  certCode?: string;
 }
 
-export function buildShareCaption({ scorePercent, roleTitle }: CaptionInput): string {
+export function buildShareCaption({ scorePercent, roleTitle, certCode }: CaptionInput): string {
+  if (certCode) {
+    return (
+      `I just scored ${scorePercent}% on the AI Skills Test with Mr. Chikoo and became an ${roleTitle}! ` +
+      `Verify my certificate: ${CERTIFICATE_SHARE_URL}/verify/${encodeURIComponent(certCode)} ` +
+      `Take the free AI Challenge at ${CERTIFICATE_SHARE_URL} ` +
+      `#ChikooAI #AISkills #MrChikoo`
+    );
+  }
   return (
     `I just scored ${scorePercent}% on the AI Skills Test with Mr. Chikoo and became an ${roleTitle}! ` +
     `Want your own AI Certificate? Take the AI Challenge at ${CERTIFICATE_SHARE_URL} ` +
@@ -44,6 +54,9 @@ export function downloadBlob(blob: Blob, filename: string) {
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
+
+/** wa.me link that opens WhatsApp with the caption ready to send (text only; WhatsApp cannot attach files from a link). */
+export const whatsappTextUrl = (text: string) => `https://wa.me/?text=${encodeURIComponent(text)}`;
 
 export async function copyText(text: string): Promise<boolean> {
   try {
