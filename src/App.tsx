@@ -106,6 +106,7 @@ import {
   saveStoredLessonCompletion,
   onLessonProgressUpdated 
 } from './lib/lessonProgressStorage';
+import { recordActiveDayInStorageAndCookies } from './lib/streakCalendarStorage';
 
 // Bottom Navbar WebP Icons for Universal Compatibility
 import homeIcon from '@/home_icon.webp';
@@ -823,7 +824,7 @@ function AppContent() {
   const userRank = useMemo(() => {
     const sorted = [...weeklyLeaderboard].sort((a, b) => b.xp - a.xp);
     const idx = sorted.findIndex(e => e.isCurrentUser);
-    return idx !== -1 ? idx + 1 : 12;
+    return idx !== -1 ? idx + 1 : 0;
   }, [weeklyLeaderboard]);
   
   // Customization State
@@ -950,9 +951,6 @@ function AppContent() {
       const combinedCompleted = [...new Set([
         ...localStored,
         ...(profile.completed_lessons || []),
-        ...(profile.completed_lessons || []).map(id => id.startsWith('practice_') ? id : `practice_${id}`),
-        ...(profile.completed_daily_challenges || []).map(id => id.startsWith('practice_') ? id : `practice_${id}`),
-        ...(profile.completed_daily_challenges || []).map(id => id.replace(/^practice_/, ''))
       ])];
       saveStoredCompletedLessonsBatch(combinedCompleted, sessionUser);
       setCompletedLessons(combinedCompleted);
@@ -968,6 +966,25 @@ function AppContent() {
       setTrophies(profile.trophies ?? 0);
       setIsDbAdmin(!!profile.is_admin);
       setUsername(profile.username || 'Shaurya Talks');
+
+      // Hydrate earned badges from claimed_rewards ('badge_b1'..) and local storage
+      try {
+        const cleanEmail = (sessionUser || '').toLowerCase().trim();
+        const storedRaw = cleanEmail ? localStorage.getItem(`CHIKOO_EARNED_BADGES_${cleanEmail}`) : null;
+        const storedBadges = storedRaw ? JSON.parse(storedRaw) : [];
+        const rewardBadges = (profile.claimed_rewards || [])
+          .filter((r: string) => typeof r === 'string' && r.startsWith('badge_'))
+          .map((r: string) => r.slice(6));
+        const mergedBadges = Array.from(new Set([
+          ...(Array.isArray(storedBadges) ? storedBadges : []),
+          ...rewardBadges,
+        ])).filter((id): id is string => typeof id === 'string' && id.length > 0);
+        if (mergedBadges.length > 0) {
+          setEarnedBadges((prev) => Array.from(new Set([...(prev || []), ...mergedBadges])));
+        }
+      } catch {
+        // Ignore storage errors
+      }
 
       // Keep leaderboard entry in sync with confirmed profile weekly_xp
       setWeeklyLeaderboard(prev => {
@@ -1702,7 +1719,7 @@ function AppContent() {
   const lastRank = useRef<number | null>(null);
   useEffect(() => {
     if (!dataLoaded) return;
-    if (lastRank.current !== null && userRank < lastRank.current && celebrationsArmedRef.current) {
+    if (lastRank.current !== null && userRank > 0 && lastRank.current > 0 && userRank < lastRank.current && celebrationsArmedRef.current) {
       const placesGained = lastRank.current - userRank;
       triggerCelebration('new_rank', {
         title: `🥇 Rank Promotion!`,
@@ -1710,8 +1727,68 @@ function AppContent() {
         rewardText: `Current Rank: #${userRank} in Elite Division`
       });
     }
-    lastRank.current = userRank;
+    if (userRank > 0) lastRank.current = userRank;
   }, [userRank, dataLoaded, triggerCelebration]);
+
+  // Observer: Auto-sync objective achievements (b1..b6, b8) so badges never stay locked at 100%
+  const grantedBadgesSessionRef = useRef<Set<string>>(new Set());
+  useEffect(() => {
+    if (!dataLoaded || !sessionUser) return;
+    const uniqueCount = new Set(
+      (completedLessons || [])
+        .map((id) => String(id).replace(/^practice_/, ''))
+        .filter((id) => (
+          id.length > 0 &&
+          !id.startsWith('treasure_') &&
+          !id.startsWith('chest_') &&
+          !id.startsWith('challenge_') &&
+          !id.startsWith('guardian_') &&
+          !id.startsWith('daily_')
+        ))
+    ).size;
+    const maxStreak = Math.max(streak || 0, bestAnswerStreak || 0);
+    const objectiveChecks: Array<[string, boolean]> = [
+      ['b1', uniqueCount >= 3],
+      ['b2', maxStreak >= 5],
+      ['b3', uniqueCount >= 10],
+      ['b4', uniqueCount >= 5 && (accuracy ?? 0) >= 0.8],
+      ['b5', Math.max(xp || 0, uniqueCount * 100) >= 1000],
+      ['b6', (totalChestsClaimed || 0) >= 3],
+      ['b8', (bookmarkedLessons || []).length >= 5],
+    ];
+
+    const missing = objectiveChecks
+      .filter(([id, met]) => met && !(earnedBadges || []).includes(id))
+      .map(([id]) => id);
+
+    if (missing.length === 0) return;
+
+    const nextBadges = Array.from(new Set([...(earnedBadges || []), ...missing]));
+    setEarnedBadges(nextBadges);
+    try {
+      const cleanEmail = sessionUser.toLowerCase().trim();
+      localStorage.setItem(`CHIKOO_EARNED_BADGES_${cleanEmail}`, JSON.stringify(nextBadges));
+    } catch {
+      // Ignore storage errors
+    }
+
+    missing.forEach(async (badgeId) => {
+      if (grantedBadgesSessionRef.current.has(badgeId) || rewardService.isClaimed(`badge_${badgeId}`)) return;
+      grantedBadgesSessionRef.current.add(badgeId);
+      const claimRes = await rewardService.grantReward({
+        claimId: `badge_${badgeId}`,
+        amount: 100,
+        xpReward: 100,
+        rewardType: 'badge',
+        metadata: { badgeId },
+      });
+      if (claimRes.granted) {
+        if (claimRes.newBalance !== undefined) setGems(claimRes.newBalance);
+        if (typeof (claimRes as any).xp === 'number') setXp((claimRes as any).xp);
+        if (typeof (claimRes as any).weekly_xp === 'number') setWeeklyXp((claimRes as any).weekly_xp);
+      }
+    });
+  }, [dataLoaded, sessionUser, completedLessons, streak, bestAnswerStreak, accuracy, xp, totalChestsClaimed, bookmarkedLessons, earnedBadges]);
 
   // Energy Regeneration Logic
   useEffect(() => {
@@ -2402,6 +2479,7 @@ function AppContent() {
         completedAt: new Date().toISOString()
       }, sessionUser);
       saveStoredCompletedLessonsBatch(newCompleted, sessionUser);
+      recordActiveDayInStorageAndCookies(new Date(), sessionUser, totalEarnedXp);
 
       if (sessionUser) {
         try {
@@ -2549,18 +2627,39 @@ function AppContent() {
       };
 
       const nextStreak = (streak || 0) + 1;
+      const uniqueCompletedCount = new Set(
+        newCompleted
+          .map((id) => String(id).replace(/^practice_/, ''))
+          .filter((id) => (
+            id.length > 0 &&
+            !id.startsWith('treasure_') &&
+            !id.startsWith('chest_') &&
+            !id.startsWith('challenge_') &&
+            !id.startsWith('guardian_') &&
+            !id.startsWith('daily_')
+          ))
+      ).size;
+      const nextAvgAccuracy = ((accuracy || 1) + sessionAccuracy) / 2;
 
-      checkBadge('b1', newCompleted.length >= 3);
-      checkBadge('b2', nextStreak >= 5);
-      checkBadge('b3', newCompleted.length >= 10);
-      checkBadge('b4', newCompleted.some(id => typeof id === 'string' && id.includes('ethics')));
-      checkBadge('b5', (xp || 0) >= 1000);
+      checkBadge('b1', uniqueCompletedCount >= 3);
+      checkBadge('b2', Math.max(nextStreak, bestAnswerStreak || 0) >= 5);
+      checkBadge('b3', uniqueCompletedCount >= 10);
+      checkBadge('b4', uniqueCompletedCount >= 5 && nextAvgAccuracy >= 0.8);
+      checkBadge('b5', Math.max(xp || 0, uniqueCompletedCount * 100) >= 1000);
       checkBadge('b6', (totalChestsClaimed || 0) >= 3);
       checkBadge('b7', sessionAccuracy === 1);
       checkBadge('b8', (bookmarkedLessons || []).length >= 5);
 
       if (newlyEarned.length > 0) {
         setEarnedBadges(newBadges);
+        try {
+          const cleanEmail = (sessionUser || '').toLowerCase().trim();
+          if (cleanEmail) {
+            localStorage.setItem(`CHIKOO_EARNED_BADGES_${cleanEmail}`, JSON.stringify(newBadges));
+          }
+        } catch {
+          // Ignore storage errors
+        }
         newlyEarned.forEach(async (badgeId) => {
           const badgeDetails = ALL_BADGES.find(b => b.id === badgeId);
           if (badgeDetails) {
@@ -2820,30 +2919,13 @@ function AppContent() {
                 isSchoolAccount={isSchoolAccount}
                 schoolInfo={isSchoolAccount ? schoolInfo : null}
                 onOpenSchoolAdmin={isSchoolAccount && schoolInfo ? () => setIsSchoolAdminActive(true) : undefined}
-                onGrantBadgeXp={async (badgeId: string) => {
-                  try {
-                    const res = await rewardService.grantReward({
-                      claimId: `badge_${badgeId}`,
-                      amount: 100,
-                      xpReward: 100,
-                      rewardType: 'badge',
-                      metadata: { badgeId }
-                    });
-                    if (res?.granted) {
-                      if (typeof res.newBalance === 'number') {
-                        setGems(res.newBalance);
-                      }
-                      if (typeof res.xp === 'number') {
-                        setXp(res.xp);
-                      }
-                      if (typeof res.weekly_xp === 'number') {
-                        setWeeklyXp(res.weekly_xp);
-                      }
-                    }
-                  } catch (err) {
-                    console.error("Error granting badge XP:", err);
-                  }
-                }}
+                userRank={userRank}
+                weeklyXp={weeklyXp}
+                trophies={trophies}
+                totalChestsClaimed={totalChestsClaimed}
+                totalLessonsCount={adventureModules.reduce((sum, m) => sum + (m.lessons?.length || 0), 0)}
+                onOpenCertificatePaywall={(result) => { setCertIdentity(null); setCertResult(result); setShowAITest(true); navigateTo('/test'); }}
+                onTakeAITest={() => { setCertIdentity(null); setCertResult(null); setShowAITest(true); navigateTo('/test'); }}
               />
             </div>
           </motion.div>

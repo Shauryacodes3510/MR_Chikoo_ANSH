@@ -1,9 +1,229 @@
 // server.app.ts
 import express from "express";
-import crypto2 from "crypto";
+
+// server_payments.ts
+import crypto2 from "node:crypto";
+var CERTIFICATE_AMOUNT_PAISE = 900;
+var ORDER_REUSE_WINDOW_MS = 30 * 60 * 1e3;
+var MAX_ORDERS_PER_HOUR = 10;
+var RZP_API = "https://api.razorpay.com/v1";
+function razorpayConfig() {
+  const keyId = (process.env.RAZORPAY_KEY_ID || "").trim();
+  const keySecret = (process.env.RAZORPAY_KEY_SECRET || "").trim();
+  const hasServiceKey = !!(process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY);
+  return { keyId, keySecret, ok: !!keyId && !!keySecret && hasServiceKey, hasServiceKey };
+}
+function safeEqualHex(a, b) {
+  try {
+    const ba = Buffer.from(a, "hex");
+    const bb = Buffer.from(b, "hex");
+    return ba.length > 0 && ba.length === bb.length && crypto2.timingSafeEqual(ba, bb);
+  } catch (_) {
+    return false;
+  }
+}
+function hmacHex(secret, data) {
+  return crypto2.createHmac("sha256", secret).update(data).digest("hex");
+}
+async function rzp(method, path3, body) {
+  const { keyId, keySecret } = razorpayConfig();
+  const auth = Buffer.from(`${keyId}:${keySecret}`).toString("base64");
+  const r = await fetch(`${RZP_API}${path3}`, {
+    method,
+    headers: { Authorization: `Basic ${auth}`, "Content-Type": "application/json" },
+    body: body ? JSON.stringify(body) : void 0
+  });
+  const json = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    const err = new Error(json?.error?.description || `Razorpay error ${r.status}`);
+    err.status = r.status;
+    throw err;
+  }
+  return json;
+}
+async function getAuthedUser(req, client) {
+  const header = req.headers.authorization;
+  if (!header || !header.startsWith("Bearer ")) return null;
+  const token = header.replace(/^Bearer\s+/i, "").trim();
+  if (!token) return null;
+  try {
+    const { data, error } = await client.auth.getUser(token);
+    if (error || !data?.user?.id) return null;
+    return { id: data.user.id, email: data.user.email ?? null };
+  } catch (_) {
+    return null;
+  }
+}
+function registerPaymentRoutes(app, getSupabaseServer) {
+  app.post("/api/payments/create-order", async (req, res) => {
+    const cfg = razorpayConfig();
+    if (!cfg.ok) {
+      console.error("[Payments] create-order: payments are not configured (missing Razorpay keys or service role key)");
+      return res.status(503).json({ success: false, error: "Payments are not available right now." });
+    }
+    const client = getSupabaseServer();
+    if (!client) return res.status(503).json({ success: false, error: "Database not configured" });
+    const user = await getAuthedUser(req, client);
+    if (!user) return res.status(401).json({ success: false, error: "Please sign in again." });
+    try {
+      const { data: cert, error: certErr } = await client.from("certificates").select("id, cert_code, paid").eq("user_id", user.id).maybeSingle();
+      if (certErr) throw certErr;
+      if (!cert) {
+        return res.status(409).json({ success: false, error: "No certificate found. Finish the test first." });
+      }
+      if (cert.paid) {
+        return res.status(409).json({ success: false, error: "Certificate is already unlocked.", alreadyPaid: true });
+      }
+      const hourAgo = new Date(Date.now() - 60 * 60 * 1e3).toISOString();
+      const { count } = await client.from("payments").select("id", { count: "exact", head: true }).eq("user_id", user.id).gte("created_at", hourAgo);
+      if ((count ?? 0) >= MAX_ORDERS_PER_HOUR) {
+        return res.status(429).json({ success: false, error: "Too many attempts. Please try again later." });
+      }
+      const since = new Date(Date.now() - ORDER_REUSE_WINDOW_MS).toISOString();
+      const { data: existing } = await client.from("payments").select("gateway_order_id, amount_paise").eq("certificate_id", cert.id).eq("status", "created").gte("created_at", since).order("created_at", { ascending: false }).limit(1).maybeSingle();
+      let orderId = existing?.gateway_order_id ?? null;
+      if (!orderId) {
+        const order = await rzp("POST", "/orders", {
+          amount: CERTIFICATE_AMOUNT_PAISE,
+          currency: "INR",
+          receipt: `cert_${String(cert.id).replace(/-/g, "").slice(0, 24)}`,
+          notes: { user_id: user.id, cert_code: cert.cert_code }
+        });
+        orderId = order.id;
+        const { data: attempt } = await client.from("quiz_attempts").select("id").eq("user_id", user.id).order("created_at", { ascending: false }).limit(1).maybeSingle();
+        const { error: insErr } = await client.from("payments").insert({
+          user_id: user.id,
+          certificate_id: cert.id,
+          attempt_id: attempt?.id ?? null,
+          amount_paise: CERTIFICATE_AMOUNT_PAISE,
+          status: "created",
+          gateway: "razorpay",
+          gateway_order_id: orderId
+        });
+        if (insErr) throw insErr;
+      }
+      return res.json({
+        success: true,
+        orderId,
+        amount: CERTIFICATE_AMOUNT_PAISE,
+        currency: "INR",
+        keyId: cfg.keyId,
+        // public key id, safe for the browser
+        certCode: cert.cert_code,
+        email: user.email
+      });
+    } catch (err) {
+      console.error("[Payments] create-order failed:", err?.message || err);
+      return res.status(500).json({ success: false, error: "Could not start the payment. Please try again." });
+    }
+  });
+  app.post("/api/payments/verify", async (req, res) => {
+    const cfg = razorpayConfig();
+    if (!cfg.ok) return res.status(503).json({ success: false, error: "Payments are not available right now." });
+    const client = getSupabaseServer();
+    if (!client) return res.status(503).json({ success: false, error: "Database not configured" });
+    const user = await getAuthedUser(req, client);
+    if (!user) return res.status(401).json({ success: false, error: "Please sign in again." });
+    const orderId = String(req.body?.razorpay_order_id || "");
+    const paymentId = String(req.body?.razorpay_payment_id || "");
+    const signature = String(req.body?.razorpay_signature || "");
+    if (!orderId || !paymentId || !signature) {
+      return res.status(400).json({ success: false, error: "Missing payment details." });
+    }
+    try {
+      const { data: pay, error: payErr } = await client.from("payments").select("id, user_id, amount_paise, status").eq("gateway_order_id", orderId).maybeSingle();
+      if (payErr) throw payErr;
+      if (!pay || pay.user_id !== user.id) {
+        return res.status(404).json({ success: false, error: "Order not found." });
+      }
+      const expected = hmacHex(cfg.keySecret, `${orderId}|${paymentId}`);
+      if (!safeEqualHex(expected, signature)) {
+        console.warn("[Payments] verify: bad signature for order", orderId);
+        return res.status(400).json({ success: false, error: "Payment could not be verified." });
+      }
+      let payment = await rzp("GET", `/payments/${encodeURIComponent(paymentId)}`);
+      if (payment.order_id !== orderId) {
+        return res.status(400).json({ success: false, error: "Payment does not match the order." });
+      }
+      if (payment.status === "authorized") {
+        payment = await rzp("POST", `/payments/${encodeURIComponent(paymentId)}/capture`, {
+          amount: payment.amount,
+          currency: payment.currency || "INR"
+        });
+      }
+      if (payment.status !== "captured") {
+        return res.status(409).json({ success: false, error: "Payment is not completed yet.", status: payment.status });
+      }
+      const { data: cert, error: rpcErr } = await client.rpc("mark_certificate_paid", {
+        p_order_id: orderId,
+        p_payment_id: paymentId,
+        p_amount_paise: Number(payment.amount)
+      });
+      if (rpcErr) throw rpcErr;
+      const row = Array.isArray(cert) ? cert[0] : cert;
+      return res.json({ success: true, paid: !!row?.paid });
+    } catch (err) {
+      console.error("[Payments] verify failed:", err?.message || err);
+      return res.status(500).json({ success: false, error: "Could not confirm the payment. If money was deducted it will unlock shortly." });
+    }
+  });
+  app.post("/api/payments/razorpay-webhook", async (req, res) => {
+    const webhookSecret = (process.env.RAZORPAY_WEBHOOK_SECRET || "").trim();
+    const client = getSupabaseServer();
+    if (!webhookSecret || !client || !razorpayConfig().hasServiceKey) {
+      console.error("[Payments] webhook: not configured (RAZORPAY_WEBHOOK_SECRET / service role key)");
+      return res.status(503).send("not configured");
+    }
+    const raw = Buffer.isBuffer(req.body) ? req.body : null;
+    const signature = String(req.headers["x-razorpay-signature"] || "");
+    if (!raw || !signature) {
+      console.warn("[Payments] webhook: missing raw body or signature header");
+      return res.status(400).send("bad request");
+    }
+    if (!safeEqualHex(hmacHex(webhookSecret, raw), signature)) {
+      console.warn("[Payments] webhook: invalid signature");
+      return res.status(400).send("invalid signature");
+    }
+    let event;
+    try {
+      event = JSON.parse(raw.toString("utf8"));
+    } catch (_) {
+      return res.status(400).send("bad json");
+    }
+    try {
+      const entity = event?.payload?.payment?.entity;
+      if (event?.event === "payment.captured" && entity?.id && entity?.order_id) {
+        const { error } = await client.rpc("mark_certificate_paid", {
+          p_order_id: entity.order_id,
+          p_payment_id: entity.id,
+          p_amount_paise: Number(entity.amount)
+        });
+        if (error) {
+          if (error.code === "P0002" || error.code === "22023") {
+            console.error("[Payments] webhook: rejected", entity.order_id, error.code);
+            return res.status(200).send("ignored");
+          }
+          throw error;
+        }
+      } else if (event?.event === "payment.failed" && entity?.order_id) {
+        await client.from("payments").update({
+          status: "failed",
+          failure_reason: String(entity.error_description || entity.error_reason || "failed").slice(0, 200),
+          updated_at: (/* @__PURE__ */ new Date()).toISOString()
+        }).eq("gateway_order_id", entity.order_id).eq("status", "created");
+      }
+      return res.status(200).send("ok");
+    } catch (err) {
+      console.error("[Payments] webhook processing failed:", err?.message || err);
+      return res.status(500).send("error");
+    }
+  });
+}
+
+// server.app.ts
+import crypto3 from "crypto";
 import path2 from "path";
 import fs2 from "fs";
-import { createServer as createViteServer } from "vite";
 import { GoogleGenAI as GoogleGenAI4, Type } from "@google/genai";
 import dotenv from "dotenv";
 import { createClient as createClient2 } from "@supabase/supabase-js";
@@ -846,8 +1066,9 @@ function getSpinWheelAdminStatistics() {
 import { GoogleGenAI } from "@google/genai";
 import fs from "fs";
 import path from "path";
+import os from "os";
 var jobsMap = /* @__PURE__ */ new Map();
-var DATA_DIR = path.join(process.cwd(), "data");
+var DATA_DIR = process.env.VERCEL ? path.join(os.tmpdir(), "data") : path.join(process.cwd(), "data");
 var JOBS_FILE = path.join(DATA_DIR, "generation_jobs.json");
 function ensureDataDir() {
   try {
@@ -2351,6 +2572,16 @@ var plan2 = (screen, fields) => {
     if (field === "heading" || field === "contentBody" || field === "subheading" || field === "mascotMessage") {
       spokenTextChanged = true;
     }
+    if (field === "heading") {
+      if (typeof screen.question === "string" && (screen.question === oldVal || !screen.heading)) {
+        next.question = val;
+        mirrorsWritten.push("question");
+      }
+      if (typeof screen.title === "string" && screen.title === oldVal) {
+        next.title = val;
+        mirrorsWritten.push("title");
+      }
+    }
     if (field === "contentBody") {
       const exp = withExplanationText(next, val);
       next = exp.screen;
@@ -3108,7 +3339,8 @@ var defaultAdapter = () => {
 var registerCopilotRoutes = (app, deps) => {
   const handle = (name, fn) => async (req, res) => {
     if (!await deps.isAdmin(req)) {
-      return res.status(403).json({ success: false, error: "Unauthorized: Admin access required" });
+      const why = process.env.ADMIN_DEBUG === "1" ? req.adminDenyReason : void 0;
+      return res.status(403).json({ success: false, error: "Unauthorized: Admin access required", ...why ? { reason: why } : {} });
     }
     const llm = (deps.adapterFactory ?? defaultAdapter)();
     if (!llm) return res.status(500).json({ success: false, error: "GEMINI_API_KEY is missing." });
@@ -3117,8 +3349,9 @@ var registerCopilotRoutes = (app, deps) => {
       return res.json({ success: true, ...data });
     } catch (e) {
       if (e instanceof CopilotInputError) return res.status(e.status).json({ success: false, error: e.message });
-      console.error(`[copilot/${name}]`, e?.message || e);
-      return res.status(502).json({ success: false, error: "The AI request failed. Please try again." });
+      const detail = String(e?.message || e).replace(/key=[^&\s"]+/gi, "key=***").replace(/\s+/g, " ").slice(0, 300);
+      console.error(`[copilot/${name}]`, detail);
+      return res.status(502).json({ success: false, error: `The AI request failed: ${detail}` });
     }
   };
   app.post("/api/copilot/ask", handle("ask", (llm, b) => runAsk(llm, b)));
@@ -5033,13 +5266,13 @@ async function startServer() {
     res.setHeader("X-Content-Type-Options", "nosniff");
     const cspDirectives = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://apis.google.com https://accounts.google.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://apis.google.com https://accounts.google.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://checkout.razorpay.com",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' data: https://fonts.gstatic.com",
       "img-src 'self' data: blob: https:",
       "media-src 'self' data: blob: https:",
       "connect-src 'self' https: wss: ws:",
-      "frame-src 'self' https://accounts.google.com https://*.google.com https://*.firebaseapp.com",
+      "frame-src 'self' https://accounts.google.com https://*.google.com https://*.firebaseapp.com https://api.razorpay.com https://checkout.razorpay.com",
       "frame-ancestors 'self' https://*.google.com https://*.aistudio.google.com https://aistudio.google.com https://*.run.app https://*.web.app https://*.firebaseapp.com",
       "object-src 'none'",
       "base-uri 'self'",
@@ -5052,7 +5285,7 @@ async function startServer() {
     res.setHeader("X-XSS-Protection", "1; mode=block");
     res.setHeader(
       "Permissions-Policy",
-      "camera=(), geolocation=(), microphone=(self), payment=(), usb=()"
+      'camera=(), geolocation=(), microphone=(self), payment=(self "https://checkout.razorpay.com" "https://api.razorpay.com"), usb=()'
     );
     res.setHeader("X-DNS-Prefetch-Control", "off");
     next();
@@ -5068,6 +5301,9 @@ async function startServer() {
   ]);
   app.use(async (req, res, next) => {
     const cleanPath = req.path.replace(/\/+$/, "") || "/";
+    if (req.method === "POST" && cleanPath === "/api/payments/razorpay-webhook") {
+      return express.raw({ type: "*/*", limit: "200kb" })(req, res, next);
+    }
     if (req.method === "POST" && approvedLargePayloadPaths.has(cleanPath)) {
       const authHeader = req.headers.authorization;
       if (!authHeader || !authHeader.startsWith("Bearer ")) {
@@ -5130,31 +5366,46 @@ async function startServer() {
     }
   }
   async function isAdmin(req) {
+    const deny = (reason, extra) => {
+      req.adminDenyReason = reason;
+      console.warn(`[isAdmin] DENY reason=${reason}${extra ? " " + extra : ""} path=${req.path}`);
+      return false;
+    };
     const authHeader = req.headers.authorization;
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
-      return false;
+      return deny("no_bearer_header");
     }
     const token = authHeader.replace(/^Bearer\s+/i, "").trim();
     if (!token) {
-      return false;
+      return deny("empty_token");
     }
     const client = getSupabaseServer();
     if (!client) {
-      return false;
+      return deny("no_supabase_client");
+    }
+    if (!process.env.SUPABASE_SERVICE_ROLE_KEY && !process.env.SUPABASE_SERVICE_KEY) {
+      console.warn("[isAdmin] SUPABASE_SERVICE_ROLE_KEY is missing - using anon key, profiles lookup will fail under RLS");
     }
     try {
       const { data: { user }, error: authErr } = await client.auth.getUser(token);
       if (authErr || !user || !user.id) {
-        return false;
+        return deny("invalid_or_expired_token", authErr ? `authErr=${authErr.message}` : void 0);
       }
       const { data: profile, error: profErr } = await client.from("profiles").select("is_admin").eq("id", user.id).maybeSingle();
-      if (profErr || !profile) {
-        return false;
+      if (profErr) {
+        return deny("profile_query_error", `code=${profErr.code} msg=${profErr.message}`);
       }
-      return profile.is_admin === true;
+      if (!profile) {
+        const noService = !process.env.SUPABASE_SERVICE_ROLE_KEY && !process.env.SUPABASE_SERVICE_KEY;
+        return deny(noService ? "anon_key_fallback_rls_blocks_profiles" : "no_profile_row", `uid=${user.id}`);
+      }
+      if (profile.is_admin !== true) {
+        return deny("is_admin_false", `uid=${user.id}`);
+      }
+      return true;
     } catch (authErr) {
       console.warn("[isAdmin] Supabase auth check exception:", authErr);
-      return false;
+      return deny("exception");
     }
   }
   const aiRateLimitMap = /* @__PURE__ */ new Map();
@@ -5171,7 +5422,7 @@ async function startServer() {
       throw new Error("CRITICAL: IP_HASH_SECRET environment variable is missing or too short (< 16 chars) in production.");
     }
     const fallbackSecret = secret || "chikoo-dev-fallback-secret-key-do-not-use-in-production";
-    const hashed = crypto2.createHmac("sha256", fallbackSecret).update(cleanIp).digest("hex").substring(0, 16);
+    const hashed = crypto3.createHmac("sha256", fallbackSecret).update(cleanIp).digest("hex").substring(0, 16);
     return hashed;
   }
   async function checkDistributedAiRateLimit(req, res, maxRequests = 30) {
@@ -5223,6 +5474,7 @@ async function startServer() {
     return true;
   }
   const checkAiRateLimitAndAuth = checkDistributedAiRateLimit;
+  registerPaymentRoutes(app, getSupabaseServer);
   app.get("/api/health", (req, res) => {
     res.setHeader("Content-Type", "application/json");
     res.json({ status: "ok", timestamp: (/* @__PURE__ */ new Date()).toISOString() });
@@ -5380,29 +5632,52 @@ async function startServer() {
       }
       let modulesData = [];
       let lessonsData = [];
+      const warnings = [];
       try {
         const [modulesRes, lessonsRes] = await Promise.all([
           client.from("modules").select("*").order("order", { ascending: true }),
           client.from("lessons").select("*").order("order_index", { ascending: true })
         ]);
+        if (modulesRes.error) warnings.push(`modules: ${modulesRes.error.message}`);
+        if (lessonsRes.error) warnings.push(`lessons: ${lessonsRes.error.message}`);
         modulesData = modulesRes.data || [];
         lessonsData = lessonsRes.data || [];
       } catch (queryErr) {
         console.warn("[Curriculum Query Warning]:", queryErr);
+        warnings.push(`query threw: ${queryErr?.message || queryErr}`);
       }
       if (modulesData.length === 0) {
         const mRetry = await client.from("modules").select("*");
+        if (mRetry.error) warnings.push(`modules retry: ${mRetry.error.message}`);
         modulesData = mRetry.data || [];
       }
       if (lessonsData.length === 0) {
         const lRetry = await client.from("lessons").select("*");
+        if (lRetry.error) warnings.push(`lessons retry: ${lRetry.error.message}`);
         lessonsData = lRetry.data || [];
+      }
+      if (lessonsData.length === 0 && modulesData.length > 0) {
+        const perModule = await Promise.all(
+          modulesData.map(async (m) => {
+            const r = await client.from("lessons").select("*").eq("module_id", m.id);
+            if (r.error) warnings.push(`lessons[${m.id}]: ${r.error.message}`);
+            return r.data || [];
+          })
+        );
+        lessonsData = perModule.flat();
+      }
+      if (warnings.length > 0) {
+        console.warn("[Curriculum Warnings]:", warnings);
+      }
+      if (modulesData.length > 0 && lessonsData.length === 0) {
+        console.warn("[Curriculum] modules loaded but lessons table returned 0 rows for this Supabase project.");
       }
       const responsePayload = {
         success: true,
         modules: modulesData,
         lessons: lessonsData
       };
+      if (warnings.length > 0) responsePayload.warnings = warnings;
       if (lessonsData.length > 0) {
         await redis?.set("curriculum_data", JSON.stringify(responsePayload), "EX", CACHE_TTL).catch((err) => logProductionError("redis_set", "server.ts", "network", err));
       }
@@ -6184,7 +6459,8 @@ Strict Requirements:
   app.use("/exaplaination_screens", express.static(path2.join(process.cwd(), "exaplaination_screens")));
   app.get("/sw.js", (req, res) => {
     res.setHeader("Content-Type", "application/javascript");
-    res.sendFile(path2.join(process.cwd(), "sw.js"));
+    const swPublic = path2.join(process.cwd(), "public", "sw.js");
+    res.sendFile(fs2.existsSync(swPublic) ? swPublic : path2.join(process.cwd(), "sw.js"));
   });
   app.get("/manifest.json", (req, res) => {
     res.setHeader("Content-Type", "application/manifest+json");
@@ -9072,9 +9348,13 @@ Return your response as a JSON object with a single "messages" field which is an
     }
     next(err);
   });
+  if (process.env.VERCEL) {
+    return app;
+  }
   const isProdBundle = import.meta.url.includes("/dist/") || typeof __filename !== "undefined" && __filename.endsWith(".cjs");
   const isProduction = process.env.NODE_ENV === "production" || isProdBundle;
   if (!isProduction) {
+    const { createServer: createViteServer } = await import("vite");
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: "spa"
@@ -9155,7 +9435,14 @@ Return your response as a JSON object with a single "messages" field which is an
       console.error("Failed to seed server-side analytical events:", se);
     }
   });
+  return app;
 }
-startServer().catch((err) => {
+var appReady = startServer().catch((err) => {
   console.error("Failed to start custom express server:", err);
+  throw err;
 });
+appReady.catch(() => {
+});
+export {
+  appReady
+};

@@ -84,7 +84,10 @@ async function resizeToSquareJpeg(file: File, size = 512): Promise<Blob> {
   });
 }
 
-/** Uploads a custom photo to storage bucket `avatars/<uid>/...` and returns its public https URL. */
+/** One fixed file per user, so replacing a photo overwrites it and no old files pile up. */
+const AVATAR_FILE_NAME = 'avatar.jpg';
+
+/** Uploads a custom photo to `avatars/<uid>/avatar.jpg` (overwrites) and returns its public https URL. */
 export async function uploadCertificatePhoto(file: File): Promise<string> {
   if (!file.type.startsWith('image/')) throw new Error('Please choose an image file');
   if (file.size > 10 * 1024 * 1024) throw new Error('Image is too large (max 10 MB)');
@@ -95,16 +98,29 @@ export async function uploadCertificatePhoto(file: File): Promise<string> {
   if (!uid) throw new Error('Please sign in again to upload a photo');
 
   const blob = await resizeToSquareJpeg(file);
-  const path = `${uid}/avatar-${Date.now()}.jpg`;
+  const path = `${uid}/${AVATAR_FILE_NAME}`;
 
   const { error } = await supabase.storage
     .from('avatars')
-    .upload(path, blob, { contentType: 'image/jpeg', upsert: true, cacheControl: '31536000' });
+    .upload(path, blob, { contentType: 'image/jpeg', upsert: true, cacheControl: '3600' });
   if (error) throw new Error(error.message || 'Upload failed');
 
   const { data } = supabase.storage.from('avatars').getPublicUrl(path);
   if (!data?.publicUrl) throw new Error('Could not get photo link');
-  return data.publicUrl;
+  // Same path every time, so add a version to the URL to bypass browser/CDN caches.
+  return `${data.publicUrl}?v=${Date.now()}`;
+}
+
+/** Deletes the user's uploaded photo file (no-op if they never uploaded one). */
+export async function removeProfilePhoto(): Promise<void> {
+  if (!isSupabaseConfigured || !supabase) throw new Error('Photos are not available right now');
+
+  const { data: { session } } = await supabase.auth.getSession();
+  const uid = session?.user?.id;
+  if (!uid) throw new Error('Please sign in again to remove your photo');
+
+  const { error } = await supabase.storage.from('avatars').remove([`${uid}/${AVATAR_FILE_NAME}`]);
+  if (error) throw new Error(error.message || 'Could not remove photo');
 }
 
 /**

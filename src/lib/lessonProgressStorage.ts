@@ -140,14 +140,14 @@ function hydrateUserCache(email?: string | null): UserLessonProgressCache {
         }
       }
 
-      // Ensure every completed lesson ID has at least a baseline record
+      // Ensure every completed lesson ID has at least a baseline record (without faking today's timestamp)
       const nowIso = new Date().toISOString();
       for (const id of completedLessons) {
         if (!records[id]) {
           records[id] = {
             lessonId: id,
             completed: true,
-            completedAt: nowIso,
+            completedAt: '',
             updatedAt: nowIso
           };
         }
@@ -386,7 +386,7 @@ export function saveStoredCompletedLessonsBatch(
       cache.records[id] = {
         lessonId: id,
         completed: true,
-        completedAt: nowIso,
+        completedAt: '',
         updatedAt: nowIso
       };
       hasChanges = true;

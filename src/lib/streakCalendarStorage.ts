@@ -1,7 +1,8 @@
 import { 
   format, 
   subDays, 
-  isSameDay, 
+  addDays,
+  startOfWeek,
   isToday, 
   parseISO, 
   isValid, 
@@ -49,8 +50,8 @@ export function syncVerifiedStreakData(
       setCookie(COOKIE_KEY_LAST_ACTIVE, String(lastStreakDate), 30);
     }
 
-    // 2. Sync LocalStorage active days record if lastStreakDate is provided
-    if (lastStreakDate && typeof localStorage !== 'undefined') {
+    // 2. Sync LocalStorage active days record ONLY for this user's email
+    if (lastStreakDate && cleanEmail && typeof localStorage !== 'undefined') {
       let dateKey = lastStreakDate;
       if (lastStreakDate.includes('T')) {
         const parsed = parseISO(lastStreakDate);
@@ -71,7 +72,6 @@ export function syncVerifiedStreakData(
         if (!existingEntry) {
           storedList.push({ date: dateKey, lessons: 1, cookies: 15 });
           localStorage.setItem(storageKey, JSON.stringify(storedList));
-          localStorage.setItem('chikoo_active_days', JSON.stringify(storedList));
         }
       }
     }
@@ -117,58 +117,50 @@ export function setCookie(name: string, value: string, days = 30): void {
 }
 
 /**
- * Retrieve active date strings from both cookies and localStorage
+ * Retrieve active date records strictly scoped to the signed-in user so
+ * un-scoped cookies or other accounts in the same browser never leak stats.
  */
 export function getStoredActiveDates(sessionUser?: string): Map<string, { lessons: number; cookies: number; source: 'cookie' | 'localStorage' }> {
   const activeMap = new Map<string, { lessons: number; cookies: number; source: 'cookie' | 'localStorage' }>();
   const cleanEmail = (sessionUser || '').toLowerCase().trim();
+  const hasUserEmail = Boolean(cleanEmail && cleanEmail !== 'guest');
 
-  // 1. Read from Cookies
-  try {
-    const rawCookie = getCookie(COOKIE_KEY_ACTIVE_DAYS);
-    if (rawCookie) {
-      let parsed: any;
-      try {
-        parsed = JSON.parse(rawCookie);
-      } catch {
-        // May be comma-delimited string
-        parsed = rawCookie.split(',').map(s => s.trim());
+  // Only read un-scoped cookies for anonymous/guest browsing
+  if (!hasUserEmail) {
+    try {
+      const rawCookie = getCookie(COOKIE_KEY_ACTIVE_DAYS);
+      if (rawCookie) {
+        let parsed: any;
+        try {
+          parsed = JSON.parse(rawCookie);
+        } catch {
+          parsed = rawCookie.split(',').map(s => s.trim());
+        }
+        if (Array.isArray(parsed)) {
+          parsed.forEach(item => {
+            if (typeof item === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(item)) {
+              activeMap.set(item, { lessons: 1, cookies: 15, source: 'cookie' });
+            } else if (item && typeof item === 'object' && item.date) {
+              activeMap.set(item.date, {
+                lessons: item.lessons || 1,
+                cookies: item.cookies || 15,
+                source: 'cookie'
+              });
+            }
+          });
+        }
       }
-      if (Array.isArray(parsed)) {
-        parsed.forEach(item => {
-          if (typeof item === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(item)) {
-            activeMap.set(item, { lessons: 1, cookies: 15, source: 'cookie' });
-          } else if (item && typeof item === 'object' && item.date) {
-            activeMap.set(item.date, { 
-              lessons: item.lessons || 1, 
-              cookies: item.cookies || 15, 
-              source: 'cookie' 
-            });
-          }
-        });
-      }
+    } catch (err) {
+      console.warn('[StreakCalendar] Error parsing active days from cookies:', err);
     }
-
-    const lastActiveCookie = getCookie(COOKIE_KEY_LAST_ACTIVE) || getCookie(COOKIE_KEY_LAST_STREAK_DATE);
-    if (lastActiveCookie && /^\d{4}-\d{2}-\d{2}$/.test(lastActiveCookie)) {
-      if (!activeMap.has(lastActiveCookie)) {
-        activeMap.set(lastActiveCookie, { lessons: 1, cookies: 15, source: 'cookie' });
-      }
-    }
-  } catch (err) {
-    console.warn('[StreakCalendar] Error parsing active days from cookies:', err);
   }
 
-  // 2. Read from LocalStorage
+  // Read email-scoped active days from LocalStorage
   if (typeof localStorage !== 'undefined') {
     try {
-      // 2a. Direct active days array in localStorage
-      const storageKeys = [
-        `CHIKOO_ACTIVE_DAYS_${cleanEmail}`,
-        'CHIKOO_ACTIVE_DAYS',
-        'chikoo_active_days',
-        `chikoo_active_days_${cleanEmail}`
-      ];
+      const storageKeys = hasUserEmail
+        ? [`CHIKOO_ACTIVE_DAYS_${cleanEmail}`, `chikoo_active_days_${cleanEmail}`]
+        : ['CHIKOO_ACTIVE_DAYS', 'chikoo_active_days'];
 
       for (const key of storageKeys) {
         const raw = localStorage.getItem(key);
@@ -181,8 +173,8 @@ export function getStoredActiveDates(sessionUser?: string): Map<string, { lesson
                 if (dateKey && /^\d{4}-\d{2}-\d{2}$/.test(dateKey)) {
                   const existing = activeMap.get(dateKey);
                   activeMap.set(dateKey, {
-                    lessons: Math.max(existing?.lessons || 1, item?.lessons || 1),
-                    cookies: Math.max(existing?.cookies || 15, item?.cookies || 15),
+                    lessons: Math.max(existing?.lessons || 0, Number(item?.lessons) || 1),
+                    cookies: Math.max(existing?.cookies || 0, Number(item?.cookies) || 15),
                     source: 'localStorage'
                   });
                 }
@@ -191,59 +183,6 @@ export function getStoredActiveDates(sessionUser?: string): Map<string, { lesson
           } catch {
             // ignore
           }
-        }
-      }
-
-      // 2b. Lesson completion records with ISO timestamps from CHIKOO_LESSON_PROGRESS_V1_*
-      const progressKey = `CHIKOO_LESSON_PROGRESS_V1_${cleanEmail}`;
-      const rawProgress = localStorage.getItem(progressKey);
-      if (rawProgress) {
-        try {
-          const parsed = JSON.parse(rawProgress);
-          if (parsed?.records && typeof parsed.records === 'object') {
-            Object.values(parsed.records).forEach((rec: any) => {
-              if (rec?.completed && rec.completedAt) {
-                const parsedDate = parseISO(rec.completedAt);
-                if (isValid(parsedDate)) {
-                  const dateKey = format(parsedDate, 'yyyy-MM-dd');
-                  const existing = activeMap.get(dateKey);
-                  activeMap.set(dateKey, {
-                    lessons: (existing?.lessons || 0) + 1,
-                    cookies: (existing?.cookies || 0) + (rec.cookiesEarned || 15),
-                    source: 'localStorage'
-                  });
-                }
-              }
-            });
-          }
-        } catch {
-          // ignore
-        }
-      }
-
-      // 2c. Assessment quiz results timestamps
-      const rawAssessments = localStorage.getItem('chikoo_assessment_results');
-      if (rawAssessments) {
-        try {
-          const parsedAssessments = JSON.parse(rawAssessments);
-          if (Array.isArray(parsedAssessments)) {
-            parsedAssessments.forEach(item => {
-              if (item?.timestamp) {
-                const d = new Date(item.timestamp);
-                if (isValid(d)) {
-                  const dateKey = format(d, 'yyyy-MM-dd');
-                  const existing = activeMap.get(dateKey);
-                  activeMap.set(dateKey, {
-                    lessons: (existing?.lessons || 0) + 1,
-                    cookies: (existing?.cookies || 0) + 20,
-                    source: 'localStorage'
-                  });
-                }
-              }
-            });
-          }
-        } catch {
-          // ignore
         }
       }
     } catch (err) {
@@ -255,7 +194,7 @@ export function getStoredActiveDates(sessionUser?: string): Map<string, { lesson
 }
 
 /**
- * Record an activity date into BOTH cookies and localStorage
+ * Record an activity date into email-scoped LocalStorage (and cookies only when unauthenticated).
  */
 export function recordActiveDayInStorageAndCookies(
   date: Date = new Date(),
@@ -264,34 +203,36 @@ export function recordActiveDayInStorageAndCookies(
 ): void {
   const dateKey = format(date, 'yyyy-MM-dd');
   const cleanEmail = (sessionUser || '').toLowerCase().trim();
+  const hasUserEmail = Boolean(cleanEmail && cleanEmail !== 'guest');
 
-  // 1. Update Cookie
-  try {
-    let currentCookiesDays: string[] = [];
-    const raw = getCookie(COOKIE_KEY_ACTIVE_DAYS);
-    if (raw) {
-      try {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) currentCookiesDays = parsed;
-      } catch {
-        currentCookiesDays = raw.split(',').map(s => s.trim());
+  // 1. Update Cookie only when unauthenticated to avoid cross-account bleed
+  if (!hasUserEmail) {
+    try {
+      let currentCookiesDays: string[] = [];
+      const raw = getCookie(COOKIE_KEY_ACTIVE_DAYS);
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) currentCookiesDays = parsed;
+        } catch {
+          currentCookiesDays = raw.split(',').map(s => s.trim());
+        }
       }
+      if (!currentCookiesDays.includes(dateKey)) {
+        currentCookiesDays.push(dateKey);
+        if (currentCookiesDays.length > 30) currentCookiesDays = currentCookiesDays.slice(-30);
+        setCookie(COOKIE_KEY_ACTIVE_DAYS, JSON.stringify(currentCookiesDays), 30);
+      }
+      setCookie(COOKIE_KEY_LAST_ACTIVE, dateKey, 30);
+    } catch (e) {
+      console.warn('[StreakCalendar] Failed to record active day to cookie:', e);
     }
-    if (!currentCookiesDays.includes(dateKey)) {
-      currentCookiesDays.push(dateKey);
-      // Keep last 30 days
-      if (currentCookiesDays.length > 30) currentCookiesDays = currentCookiesDays.slice(-30);
-      setCookie(COOKIE_KEY_ACTIVE_DAYS, JSON.stringify(currentCookiesDays), 30);
-    }
-    setCookie(COOKIE_KEY_LAST_ACTIVE, dateKey, 30);
-  } catch (e) {
-    console.warn('[StreakCalendar] Failed to record active day to cookie:', e);
   }
 
-  // 2. Update LocalStorage
+  // 2. Update email-scoped LocalStorage
   if (typeof localStorage !== 'undefined') {
     try {
-      const storageKey = `CHIKOO_ACTIVE_DAYS_${cleanEmail}`;
+      const storageKey = hasUserEmail ? `CHIKOO_ACTIVE_DAYS_${cleanEmail}` : 'chikoo_active_days';
       let storedList: Array<{ date: string; lessons: number; cookies: number }> = [];
       const raw = localStorage.getItem(storageKey);
       if (raw) {
@@ -310,7 +251,6 @@ export function recordActiveDayInStorageAndCookies(
         storedList.push({ date: dateKey, lessons: 1, cookies: cookiesEarned });
       }
       localStorage.setItem(storageKey, JSON.stringify(storedList));
-      localStorage.setItem('chikoo_active_days', JSON.stringify(storedList));
     } catch (e) {
       console.warn('[StreakCalendar] Failed to record active day to localStorage:', e);
     }
@@ -378,4 +318,164 @@ export function getSevenDayCircularCalendar(
   });
 
   return result;
+}
+
+export interface HeatmapDay extends DayActivityRecord {
+  intensity: 0 | 1 | 2 | 3;
+}
+
+/**
+ * Computes a multi-day activity heatmap ending today, reusing stored active-day
+ * sources and backfilling the active streak across the requested window.
+ */
+export function getHeatmapCalendar(
+  sessionUser: string | undefined,
+  currentStreak: number,
+  daysCount = 28
+): HeatmapDay[] {
+  const safeDaysCount = Math.max(1, Math.floor(daysCount));
+  const today = startOfDay(new Date());
+  const activeMap = getStoredActiveDates(sessionUser);
+  const streakBackfillKeys = new Set<string>();
+
+  if (currentStreak > 0) {
+    for (let i = 0; i < currentStreak && i < safeDaysCount; i++) {
+      const streakDate = subDays(today, i);
+      const streakKey = format(streakDate, 'yyyy-MM-dd');
+      if (!activeMap.has(streakKey)) {
+        streakBackfillKeys.add(streakKey);
+      }
+    }
+  }
+
+  const startDate = subDays(today, safeDaysCount - 1);
+  const daysInterval = eachDayOfInterval({ start: startDate, end: today });
+
+  return daysInterval.map((currentDate) => {
+    const dateKey = format(currentDate, 'yyyy-MM-dd');
+    const storedData = activeMap.get(dateKey);
+    const isStreakBackfilled = streakBackfillKeys.has(dateKey);
+    const isActive = !!storedData || isStreakBackfilled;
+    const lessonsCompleted = storedData ? storedData.lessons : (isActive ? 1 : 0);
+    const intensity: 0 | 1 | 2 | 3 =
+      lessonsCompleted <= 0
+        ? 0
+        : lessonsCompleted === 1
+          ? 1
+          : lessonsCompleted === 2
+            ? 2
+            : 3;
+
+    return {
+      date: currentDate,
+      dateKey,
+      dayLabel: format(currentDate, 'EEE'),
+      dayInitial: format(currentDate, 'EEEEE'),
+      dayNumber: format(currentDate, 'd'),
+      formattedDate: format(currentDate, 'EEEE, MMM d'),
+      isActive,
+      isToday: isToday(currentDate),
+      isFuture: isAfter(currentDate, today),
+      lessonsCompleted,
+      cookiesEarned: storedData ? storedData.cookies : (isActive ? 15 : 0),
+      source: storedData ? storedData.source : (isActive ? 'streak_sync' : 'none'),
+      intensity
+    };
+  });
+}
+
+/**
+ * Computes the current Monday–Sunday week calendar for the Streak card.
+ */
+export function getThisWeekCalendar(
+  sessionUser: string | undefined,
+  currentStreak: number
+): HeatmapDay[] {
+  const today = startOfDay(new Date());
+  const weekStart = startOfWeek(today, { weekStartsOn: 1 });
+  const weekEnd = addDays(weekStart, 6);
+  const activeMap = getStoredActiveDates(sessionUser);
+  const streakBackfillKeys = new Set<string>();
+
+  if (currentStreak > 0) {
+    for (let i = 0; i < currentStreak && i < 7; i++) {
+      const streakDate = subDays(today, i);
+      const streakKey = format(streakDate, 'yyyy-MM-dd');
+      if (!activeMap.has(streakKey)) {
+        streakBackfillKeys.add(streakKey);
+      }
+    }
+  }
+
+  return eachDayOfInterval({ start: weekStart, end: weekEnd }).map((currentDate) => {
+    const dateKey = format(currentDate, 'yyyy-MM-dd');
+    const isFutureDay = isAfter(currentDate, today);
+    const storedData = !isFutureDay ? activeMap.get(dateKey) : undefined;
+    const isStreakBackfilled = !isFutureDay && streakBackfillKeys.has(dateKey);
+    const isActive = !!storedData || isStreakBackfilled;
+    const lessonsCompleted = storedData ? storedData.lessons : (isActive ? 1 : 0);
+    const intensity: 0 | 1 | 2 | 3 =
+      lessonsCompleted <= 0
+        ? 0
+        : lessonsCompleted === 1
+          ? 1
+          : lessonsCompleted === 2
+            ? 2
+            : 3;
+
+    return {
+      date: currentDate,
+      dateKey,
+      dayLabel: format(currentDate, 'EEE'),
+      dayInitial: format(currentDate, 'EEEEE'),
+      dayNumber: format(currentDate, 'd'),
+      formattedDate: format(currentDate, 'EEEE, MMM d'),
+      isActive,
+      isToday: isToday(currentDate),
+      isFuture: isFutureDay,
+      lessonsCompleted,
+      cookiesEarned: storedData ? storedData.cookies : (isActive ? 15 : 0),
+      source: storedData ? storedData.source : (isActive ? 'streak_sync' : 'none'),
+      intensity
+    };
+  });
+}
+
+export interface WeeklyActivitySummary {
+  lessonsThisWeek: number;
+  activeDaysThisWeek: number;
+  isSundayInIST: boolean;
+}
+
+/**
+ * Summarizes the current Monday–Sunday week activity and whether today is Sunday in IST.
+ */
+export function getWeeklyActivitySummary(
+  sessionUser: string | undefined,
+  currentStreak: number
+): WeeklyActivitySummary {
+  const days = getThisWeekCalendar(sessionUser, currentStreak);
+  let lessonsThisWeek = 0;
+  let activeDaysThisWeek = 0;
+
+  for (const day of days) {
+    if (!day.isFuture && (day.isActive || day.lessonsCompleted > 0)) {
+      activeDaysThisWeek += 1;
+    }
+    if (!day.isFuture) {
+      lessonsThisWeek += day.lessonsCompleted;
+    }
+  }
+
+  const isSundayInIST =
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Kolkata',
+      weekday: 'short'
+    }).format(new Date()) === 'Sun';
+
+  return {
+    lessonsThisWeek,
+    activeDaysThisWeek,
+    isSundayInIST
+  };
 }

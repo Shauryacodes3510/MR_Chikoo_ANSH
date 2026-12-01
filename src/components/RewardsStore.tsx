@@ -23,6 +23,14 @@ import { isSupabaseConfigured, supabase } from '../lib/supabase';
 import { rewardService } from '../lib/rewardService';
 import { useCelebration } from './CelebrationProvider';
 import { useTranslation } from '../lib/translation/TranslationContext';
+import {
+  AVATAR_FRAMES as SHOP_AVATAR_FRAMES,
+  SHOP_TITLES as SHOP_HONOR_TITLES,
+  getOwnedCosmetics,
+  unlockCosmeticLocal,
+  getEquippedFrameId,
+  setEquippedFrameId
+} from '../lib/profileCosmetics';
 
 interface RewardsStoreProps {
   xp: number;
@@ -369,6 +377,18 @@ const HolographicStarburstBadge = memo(() => {
   );
 });
 
+const getEquippedTitleStorageKey = (email: string) =>
+  `chikoo_equipped_title_${(email || '').trim().toLowerCase() || 'guest'}`;
+
+const getSavedEquippedTitleId = (email: string): string | null => {
+  if (typeof window === 'undefined') return null;
+  try {
+    return window.localStorage?.getItem(getEquippedTitleStorageKey(email)) ?? null;
+  } catch {
+    return null;
+  }
+};
+
 function RewardsStore({ 
   xp, 
   gems, 
@@ -392,6 +412,11 @@ function RewardsStore({
   const [redemptions, setRedemptions] = useState<RedemptionRequest[]>(() => getRedemptionRequests());
   const [activeHeroRewardId, setActiveHeroRewardId] = useState<string>('spot-ather');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [ownedCosmetics, setOwnedCosmetics] = useState<string[]>(() => getOwnedCosmetics(userEmail));
+  const [equippedFrame, setEquippedFrame] = useState<string>(() => getEquippedFrameId(userEmail));
+  const [equippedTitle, setEquippedTitle] = useState<string | null>(() => getSavedEquippedTitleId(userEmail));
+  const [buyingCosmeticId, setBuyingCosmeticId] = useState<string | null>(null);
+  const [cosmeticFeedback, setCosmeticFeedback] = useState<{ text: string; tone: 'success' | 'info' } | null>(null);
 
   // Interactive feedback and mystery chest state
   const [customModal, setCustomModal] = useState<{
@@ -516,8 +541,26 @@ function RewardsStore({
     return spotlights.length > 0 ? spotlights : processedRewards;
   }, [processedRewards]);
 
+  useEffect(() => {
+    setOwnedCosmetics(getOwnedCosmetics(userEmail));
+    setEquippedFrame(getEquippedFrameId(userEmail));
+    setEquippedTitle(getSavedEquippedTitleId(userEmail));
+  }, [userEmail]);
+
+  useEffect(() => {
+    if (!cosmeticFeedback) return;
+    const timer = setTimeout(() => setCosmeticFeedback(null), 3500);
+    return () => clearTimeout(timer);
+  }, [cosmeticFeedback]);
+
+  const shopAvatarFrames = useMemo(
+    () => SHOP_AVATAR_FRAMES.filter((frame) => frame.id !== 'frame_default' && !frame.free),
+    []
+  );
+
   const filteredCatalogRewards = useMemo(() => {
     if (selectedCategory === 'All') return processedRewards;
+    if (selectedCategory === 'Cosmetics') return [];
     if (selectedCategory === 'Spotlight') {
       return processedRewards.filter(r => 
         r.category === 'Spotlight Rewards' || 
@@ -637,6 +680,94 @@ function RewardsStore({
       isActionLockedRef.current = false;
     }
   }, [gems, isPlus, userEmail, username, redemptions, onGemsChange, triggerCelebration]);
+
+  const handleEquipFrame = useCallback((frameId: string, frameName: string) => {
+    playWebAudioSound('click');
+    setEquippedFrameId(userEmail, frameId);
+    setEquippedFrame(frameId);
+    setCosmeticFeedback({ text: `Equipped "${frameName}" avatar frame!`, tone: 'info' });
+  }, [userEmail]);
+
+  const handleEquipTitle = useCallback((titleId: string, titleName: string) => {
+    playWebAudioSound('click');
+    try {
+      window.localStorage?.setItem(getEquippedTitleStorageKey(userEmail), titleId);
+    } catch {
+      // Ignore storage quota or privacy mode errors
+    }
+    setEquippedTitle(titleId);
+    setCosmeticFeedback({ text: `Equipped "${titleName}" honor title!`, tone: 'info' });
+  }, [userEmail]);
+
+  const handleBuyCosmetic = useCallback(async (
+    item: { id: string; name: string; emoji: string; cost: number },
+    kind: 'frame' | 'title'
+  ) => {
+    if (isActionLockedRef.current || buyingCosmeticId) return;
+    if (ownedCosmetics.includes(item.id)) return;
+
+    playWebAudioSound('click');
+
+    if (gems < item.cost) {
+      playWebAudioSound('lock');
+      setCustomModal({
+        title: 'Not Enough Cookies',
+        body: `"${item.name}" costs ${item.cost.toLocaleString()} Cookies. You currently have ${gems.toLocaleString()} 🍪 — earn ${(item.cost - gems).toLocaleString()} more Cookies by completing lessons!`,
+        icon: '🍪',
+        buttonText: 'Keep Learning'
+      });
+      return;
+    }
+
+    try {
+      isActionLockedRef.current = true;
+      setBuyingCosmeticId(item.id);
+      const res = await rewardService.spendCookies(item.cost, 'Cosmetic: ' + item.name, item.id);
+      if (!res.success) {
+        playWebAudioSound('lock');
+        setCustomModal({
+          title: 'Purchase Unavailable',
+          body: res.message || `Could not unlock "${item.name}". Please check your Cookie balance and try again.`,
+          icon: '🍪',
+          buttonText: 'Got It'
+        });
+        return;
+      }
+
+      onGemsChange(res.newBalance);
+      const nextOwned = unlockCosmeticLocal(userEmail, item.id);
+      setOwnedCosmetics(nextOwned);
+
+      if (kind === 'frame') {
+        setEquippedFrameId(userEmail, item.id);
+        setEquippedFrame(item.id);
+      } else {
+        try {
+          window.localStorage?.setItem(getEquippedTitleStorageKey(userEmail), item.id);
+        } catch {
+          // Ignore storage quota or privacy mode errors
+        }
+        setEquippedTitle(item.id);
+      }
+
+      playWebAudioSound('coin');
+      setCosmeticFeedback({
+        text: `${item.emoji} Unlocked & equipped "${item.name}"!`,
+        tone: 'success'
+      });
+    } catch (err: any) {
+      playWebAudioSound('lock');
+      setCustomModal({
+        title: 'Purchase Error',
+        body: err?.message || 'Something went wrong while unlocking this cosmetic. Please try again.',
+        icon: '⚠️',
+        buttonText: 'Close'
+      });
+    } finally {
+      isActionLockedRef.current = false;
+      setBuyingCosmeticId(null);
+    }
+  }, [buyingCosmeticId, ownedCosmetics, gems, userEmail, onGemsChange]);
 
   // Mystery Chest functionality
   const openMysteryChest = useCallback(async () => {
@@ -1021,20 +1152,23 @@ function RewardsStore({
               Reward Catalogue
             </span>
             <span className="text-xs font-mono text-slate-400">
-              {filteredCatalogRewards.length} items
+              {(selectedCategory === 'All' || selectedCategory === 'Cosmetics'
+                ? shopAvatarFrames.length + SHOP_HONOR_TITLES.length
+                : 0) + filteredCatalogRewards.length}{' '}
+              items
             </span>
           </div>
           <h2 className="text-xl font-black text-white uppercase tracking-tight font-display pt-1">
             Redeem & Claim
           </h2>
           <p className="text-xs text-slate-400 font-medium">
-            Spend your study Cookies on exclusive tech, subscriptions, and mystery loot.
+            Spend your study Cookies on exclusive tech, subscriptions, cosmetics, and mystery loot.
           </p>
         </div>
 
         {/* Category Filters */}
         <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide py-1">
-          {['All', 'Spotlight', 'AI Tools', 'Digital'].map((cat) => {
+          {['All', 'Cosmetics', 'Spotlight', 'AI Tools', 'Digital'].map((cat) => {
             const isActive = selectedCategory === cat;
             return (
               <button
@@ -1056,7 +1190,165 @@ function RewardsStore({
           })}
         </div>
 
+        {/* Profile Cosmetics Sub-section (Avatar Frames & Honor Titles) */}
+        {(selectedCategory === 'Cosmetics' || selectedCategory === 'All') && (
+          <section className="space-y-3">
+            <div className="flex items-center justify-between gap-2 pt-1">
+              <div>
+                <h3 className="text-sm font-black text-white uppercase tracking-wide font-display">
+                  Avatar Frames &amp; Honor Titles ✨
+                </h3>
+                <p className="text-[11px] text-slate-400">
+                  Unlock profile rings and prestige titles with Cookies.
+                </p>
+              </div>
+              <span className="text-[10px] font-mono text-amber-300 bg-amber-500/10 border border-amber-400/25 px-2.5 py-1 rounded-full shrink-0">
+                120–480 🍪
+              </span>
+            </div>
+
+            {cosmeticFeedback && (
+              <div
+                className={`px-3.5 py-2.5 rounded-xl border text-xs font-bold flex items-center gap-2 ${
+                  cosmeticFeedback.tone === 'success'
+                    ? 'bg-emerald-950/70 border-emerald-500/40 text-emerald-300'
+                    : 'bg-purple-950/70 border-purple-500/40 text-purple-200'
+                }`}
+              >
+                <CheckCircle2 size={14} className="shrink-0" />
+                <span>{cosmeticFeedback.text}</span>
+              </div>
+            )}
+
+            <div className="space-y-3">
+              {[
+                ...shopAvatarFrames.map((frame) => ({ kind: 'frame' as const, item: frame })),
+                ...SHOP_HONOR_TITLES.map((title) => ({ kind: 'title' as const, item: title }))
+              ].map(({ kind, item }) => {
+                const isOwned = ownedCosmetics.includes(item.id);
+                const isEquipped = kind === 'frame' ? equippedFrame === item.id : equippedTitle === item.id;
+                const isBuying = buyingCosmeticId === item.id;
+                const frameItem = kind === 'frame' ? (item as (typeof shopAvatarFrames)[number]) : null;
+
+                return (
+                  <div
+                    key={`cosmetic-${item.id}`}
+                    className={`p-3.5 rounded-2xl border transition-all ${
+                      isEquipped
+                        ? 'bg-[#121424] border-emerald-500/50 shadow-[0_0_20px_rgba(16,185,129,0.15)]'
+                        : 'bg-[#0b0d19]/90 border-white/10 hover:border-white/20'
+                    }`}
+                  >
+                    <div className="flex gap-3 items-center">
+                      {/* Preview Circle */}
+                      <div className="w-16 h-16 rounded-2xl bg-black/60 border border-white/10 shrink-0 flex items-center justify-center p-2">
+                        {frameItem ? (
+                          <div
+                            className={`w-11 h-11 rounded-full flex items-center justify-center text-lg ${frameItem.ringClass}`}
+                            style={{
+                              background: `linear-gradient(135deg, ${frameItem.previewColors[0]}, ${frameItem.previewColors[1]})`
+                            }}
+                          >
+                            <span>{frameItem.emoji}</span>
+                          </div>
+                        ) : (
+                          <div className="w-11 h-11 rounded-full bg-gradient-to-br from-purple-500/25 to-amber-500/25 border border-purple-400/40 flex items-center justify-center text-xl">
+                            <span>{item.emoji}</span>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Cosmetic Details */}
+                      <div className="flex-1 min-w-0 space-y-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <h4 className="text-xs font-black text-white truncate font-display">
+                            {item.name}
+                          </h4>
+                          <span className="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/[0.06] text-slate-300 border border-white/10 shrink-0">
+                            {kind === 'frame' ? 'Frame' : 'Title'}
+                          </span>
+                        </div>
+
+                        <p className="text-[10px] text-slate-400 line-clamp-2">
+                          {item.description}
+                        </p>
+
+                        <div className="flex items-center justify-between pt-0.5">
+                          <div className="flex items-center gap-1">
+                            <img src={cookiesIcon} alt="Cookies" className="w-3.5 h-3.5 object-contain" />
+                            <span className="text-xs font-black text-amber-400 font-mono">
+                              {item.cost.toLocaleString()}
+                            </span>
+                          </div>
+
+                          {isOwned ? (
+                            <span className="text-[10px] font-black text-emerald-400 bg-emerald-950/60 border border-emerald-500/40 px-2 py-0.5 rounded-full">
+                              Owned ✓
+                            </span>
+                          ) : (
+                            <span
+                              className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${
+                                gems >= item.cost
+                                  ? 'text-emerald-300 bg-emerald-500/10 border border-emerald-500/30'
+                                  : 'text-slate-400 bg-white/[0.05]'
+                              }`}
+                            >
+                              {gems >= item.cost
+                                ? 'Ready to Unlock'
+                                : `Need ${(item.cost - gems).toLocaleString()} 🍪`}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Action Button */}
+                    <div className="flex items-center justify-end gap-2 mt-3 pt-2.5 border-t border-white/[0.06]">
+                      {isOwned ? (
+                        <button
+                          type="button"
+                          disabled={isEquipped}
+                          onClick={() =>
+                            kind === 'frame'
+                              ? handleEquipFrame(item.id, item.name)
+                              : handleEquipTitle(item.id, item.name)
+                          }
+                          className={`w-full py-2 px-3.5 rounded-xl font-black text-[10px] uppercase tracking-wider transition-all ${
+                            isEquipped
+                              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 cursor-default'
+                              : 'bg-white/[0.08] hover:bg-purple-600/80 text-white border border-white/10 cursor-pointer active:scale-95'
+                          }`}
+                        >
+                          {isEquipped
+                            ? 'Equipped ✓'
+                            : kind === 'frame'
+                              ? 'Equip Frame'
+                              : 'Equip Title'}
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled={isBuying}
+                          onClick={() => handleBuyCosmetic(item, kind)}
+                          className={`w-full py-2 px-3.5 rounded-xl font-black text-[10px] uppercase tracking-wider transition-all cursor-pointer disabled:opacity-60 ${
+                            gems >= item.cost
+                              ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-black shadow-[0_2px_10px_rgba(245,158,11,0.3)] hover:brightness-110 active:scale-95'
+                              : 'bg-gradient-to-r from-[#6b25ea] to-[#8b5cf6] text-white hover:brightness-110 active:scale-95'
+                          }`}
+                        >
+                          {isBuying ? 'Unlocking...' : 'Buy with Cookies 🍪'}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
         {/* Structured Reward Cards */}
+        {filteredCatalogRewards.length > 0 && (
         <div className="space-y-3">
           {filteredCatalogRewards.map((reward) => {
             const progress = getRewardProgress(reward, gems, isPlus);
@@ -1164,6 +1456,7 @@ function RewardsStore({
             );
           })}
         </div>
+        )}
 
         {/* 8. Mystery Chest Quick Access Deck */}
         <section className="w-full bg-[#0a0c16] border border-white/10 rounded-2xl p-4 flex items-center justify-between gap-3 shadow-md">

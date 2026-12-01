@@ -59,12 +59,12 @@ export const THEMES = [
 ];
 
 export const ALL_BADGES = [
-  { id: 'b1', name: 'AI Explorer', requirement: 'Complete Module 1.1', icon: Star, color: 'text-blue-500' },
-  { id: 'b2', name: 'AI Spotter', requirement: 'Identify AI correctly 10 times', icon: Camera, color: 'text-emerald-500' },
-  { id: 'b3', name: 'Pattern Detective', requirement: 'Complete Level 2 with 80%+ accuracy', icon: Brain, color: 'text-purple-500' },
-  { id: 'b4', name: 'Data Cleaner', requirement: 'Identify errors in a dataset', icon: Feather, color: 'text-orange-500' },
-  { id: 'b5', name: 'Fairness Champion', requirement: 'Correctly identify bias type in 3 cases', icon: ShieldCheck, color: 'text-indigo-500' },
-  { id: 'b6', name: 'Digital Privacy Guard', requirement: 'Complete Module 3.4 with 85%+ accuracy', icon: Heart, color: 'text-rose-500' },
-  { id: 'b7', name: 'Logic Architect', requirement: 'Debug a broken decision tree', icon: Hexagon, color: 'text-blue-600' },
-  { id: 'b8', name: 'Ethics Judge', requirement: 'Deliver a FAIR-framework verdict', icon: Award, color: 'text-yellow-600' },
+  { id: 'b1', name: 'AI Explorer', requirement: 'Complete 3 lessons', icon: Star, color: 'text-blue-500' },
+  { id: 'b2', name: 'AI Spotter', requirement: 'Reach a 5-day streak', icon: Camera, color: 'text-emerald-500' },
+  { id: 'b3', name: 'Pattern Detective', requirement: 'Complete 10 lessons', icon: Brain, color: 'text-purple-500' },
+  { id: 'b4', name: 'Data Cleaner', requirement: 'Complete 5 lessons with 80%+ accuracy', icon: Feather, color: 'text-orange-500' },
+  { id: 'b5', name: 'Fairness Champion', requirement: 'Earn 1,000 Total XP', icon: ShieldCheck, color: 'text-indigo-500' },
+  { id: 'b6', name: 'Digital Privacy Guard', requirement: 'Open 3 treasure chests', icon: Heart, color: 'text-rose-500' },
+  { id: 'b7', name: 'Logic Architect', requirement: 'Score 100% in any lesson', icon: Hexagon, color: 'text-blue-600' },
+  { id: 'b8', name: 'Ethics Judge', requirement: 'Bookmark 5 lessons', icon: Award, color: 'text-yellow-600' },
 ];

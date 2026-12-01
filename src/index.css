@@ -911,6 +911,31 @@ html.dark ::-webkit-scrollbar-thumb:hover {
   animation-play-state: paused;
 }
 
+/* Gamified Profile micro-animation utilities */
+.chikoo-badge-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.chikoo-badge-shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  pointer-events: none;
+  will-change: transform;
+  animation: shine 3.8s ease-in-out infinite;
+}
+
+.chikoo-flame-glow {
+  filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.55));
+  animation: pulse-subtle 2.2s ease-in-out infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
