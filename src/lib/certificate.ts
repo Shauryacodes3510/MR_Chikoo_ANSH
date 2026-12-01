@@ -214,58 +214,167 @@ export async function getMyCertificate(email: string): Promise<CertificateRecord
 }
 
 /* ────────────────────────────────────────────────────────────────────────────
- * Payment seam
- * TODAY: instantly succeeds (mock). LATER: replace the body of `startCertificatePayment`
- * with Razorpay/UPI checkout and verify on the server (webhook sets paid=true).
+ * Payment (Razorpay)
+ * 1. server creates the order (amount is decided on the server: Rs 9)
+ * 2. Razorpay Checkout opens in the browser
+ * 3. server verifies the signature + payment and unlocks the certificate in the DB
+ * The browser can never mark a certificate as paid by itself.
  * ──────────────────────────────────────────────────────────────────────────── */
 export interface PaymentResult {
   ok: boolean;
+  /** Razorpay payment id (pay_xxx) when ok */
   reference: string;
   cancelled?: boolean;
+  message?: string;
 }
 
-export async function startCertificatePayment(_opts: {
-  amountRupees: number;
+const RAZORPAY_SCRIPT = 'https://checkout.razorpay.com/v1/checkout.js';
+
+function loadRazorpayScript(): Promise<boolean> {
+  return new Promise((resolve) => {
+    if (typeof window === 'undefined') return resolve(false);
+    if ((window as any).Razorpay) return resolve(true);
+    const existing = document.querySelector(`script[src="${RAZORPAY_SCRIPT}"]`) as HTMLScriptElement | null;
+    const script = existing || document.createElement('script');
+    const done = (ok: boolean) => resolve(ok && !!(window as any).Razorpay);
+    script.addEventListener('load', () => done(true), { once: true });
+    script.addEventListener('error', () => done(false), { once: true });
+    if (!existing) {
+      script.src = RAZORPAY_SCRIPT;
+      script.async = true;
+      document.body.appendChild(script);
+    }
+  });
+}
+
+async function getAccessToken(): Promise<string | null> {
+  if (!isSupabaseConfigured || !supabase) return null;
+  try {
+    const { data: { session } } = await supabase.auth.getSession();
+    return session?.access_token ?? null;
+  } catch (_) {
+    return null;
+  }
+}
+
+export async function startCertificatePayment(opts: {
+  amountRupees: number; // display only: the real amount is fixed on the server
   email: string;
   certCode: string;
 }): Promise<PaymentResult> {
-  // MOCK: small delay so the button shows its loading state like a real checkout would
-  await new Promise((r) => setTimeout(r, 700));
-  return { ok: true, reference: 'mock-no-payment' };
+  const token = await getAccessToken();
+  if (!token) {
+    return { ok: false, reference: '', message: 'Please sign in again to pay.' };
+  }
+
+  // 1. Create the order on our server
+  let order: any;
+  try {
+    const r = await fetch('/api/payments/create-order', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: '{}',
+    });
+    order = await r.json().catch(() => ({}));
+    if (!r.ok || !order?.success) {
+      return { ok: false, reference: '', message: order?.error || 'Could not start the payment.' };
+    }
+  } catch (_) {
+    return { ok: false, reference: '', message: 'Network problem. Please try again.' };
+  }
+
+  // 2. Open Razorpay Checkout
+  const loaded = await loadRazorpayScript();
+  if (!loaded) {
+    return { ok: false, reference: '', message: 'Payment window could not load. Check your internet and try again.' };
+  }
+
+  const checkout = await new Promise<{ status: 'paid' | 'cancelled' | 'failed'; response?: any; message?: string }>((resolve) => {
+    let settled = false;
+    const finish = (v: { status: 'paid' | 'cancelled' | 'failed'; response?: any; message?: string }) => {
+      if (settled) return;
+      settled = true;
+      resolve(v);
+    };
+    try {
+      const rzp = new (window as any).Razorpay({
+        key: order.keyId,
+        order_id: order.orderId,
+        amount: order.amount,
+        currency: order.currency,
+        name: 'Mr. Chikoo',
+        description: 'AI Skills Certificate',
+        prefill: { email: order.email || opts.email },
+        theme: { color: '#8B5CF6' },
+        handler: (response: any) => finish({ status: 'paid', response }),
+        modal: { ondismiss: () => finish({ status: 'cancelled' }) },
+      });
+      rzp.on('payment.failed', (resp: any) =>
+        // Checkout stays open so the user can retry inside it: do not finish here
+        console.warn('[Certificate] payment attempt failed:', resp?.error?.description || 'unknown')
+      );
+      rzp.open();
+    } catch (err: any) {
+      finish({ status: 'failed', message: err?.message || 'Could not open the payment window.' });
+    }
+  });
+
+  if (checkout.status === 'cancelled') return { ok: false, reference: '', cancelled: true };
+  if (checkout.status !== 'paid') return { ok: false, reference: '', message: checkout.message };
+
+  // 3. Server verifies signature + payment and unlocks the certificate
+  try {
+    const r = await fetch('/api/payments/verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({
+        razorpay_order_id: checkout.response?.razorpay_order_id,
+        razorpay_payment_id: checkout.response?.razorpay_payment_id,
+        razorpay_signature: checkout.response?.razorpay_signature,
+      }),
+    });
+    const out: any = await r.json().catch(() => ({}));
+    if (r.ok && out?.success) {
+      return { ok: true, reference: String(checkout.response?.razorpay_payment_id || '') };
+    }
+    // Money may have been taken: the webhook can still unlock it, so unlockCertificate() keeps checking.
+    return {
+      ok: true,
+      reference: String(checkout.response?.razorpay_payment_id || ''),
+      message: out?.error,
+    };
+  } catch (_) {
+    return { ok: true, reference: String(checkout.response?.razorpay_payment_id || '') };
+  }
 }
 
 /**
- * Marks the certificate as paid after a successful payment.
- * Uses the `unlock_my_certificate` RPC (revoke it from `authenticated` once real payments ship).
+ * Confirms the certificate is really paid in the DB (set by the server / webhook only).
+ * Re-checks for a few seconds in case the webhook is a moment behind.
+ * Returns null if it is not paid: there is NO local/offline unlock.
  */
-export async function unlockCertificate(email: string, reference: string): Promise<CertificateRecord | null> {
-  const current = (await getMyCertificate(email)) || readLocal(email);
-  const uid = await getAuthUid();
-
-  if (uid && supabase) {
-    try {
-      const { data, error } = await supabase.rpc('unlock_my_certificate', { p_payment_ref: reference });
-      if (error) throw error;
-      const row = Array.isArray(data) ? data[0] : data;
-      if (row) {
-        const rec = fromRow(row);
-        writeLocal(email, rec);
-        return rec;
-      }
-    } catch (err) {
-      console.warn('[Certificate] unlock RPC failed, unlocking locally:', err);
-    }
+export async function unlockCertificate(email: string, _reference: string): Promise<CertificateRecord | null> {
+  for (let attempt = 0; attempt < 8; attempt++) {
+    const rec = await getMyCertificate(email);
+    if (rec?.paid) return rec;
+    await new Promise((r) => setTimeout(r, 1500));
   }
+  return null;
+}
 
-  if (!current) return null;
-  const unlocked: CertificateRecord = {
-    ...current,
-    paid: true,
-    paidAt: new Date().toISOString(),
-    issuedAtIso: new Date().toISOString(),
-  };
-  writeLocal(email, unlocked);
-  return unlocked;
+/**
+ * Records one finished test (score is validated + role derived by the DB).
+ * Fire-and-forget: never throws, never blocks the flow.
+ */
+export async function recordQuizAttempt(correctCount: number, totalQuestions: number): Promise<void> {
+  try {
+    if (!isSupabaseConfigured || !supabase) return;
+    const uid = await getAuthUid();
+    if (!uid) return;
+    await supabase.rpc('record_quiz_attempt', { p_score: correctCount, p_total: totalQuestions });
+  } catch (_) {
+    /* silent by design */
+  }
 }
 
 /* ────────────────────────────────────────────────────────────────────────────

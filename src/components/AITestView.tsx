@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Sparkles, Flame, CheckCircle2, ArrowRight, Lightbulb, HelpCircle } from 'lucide-react';
 import { Question, UserProfile, UserTestResult } from '../typesLandingTest';
-import { AI_TEST_QUESTIONS } from '../data/questions';
+import { buildTest, rememberTest } from '../lib/buildTest';
 import { playSuccessChime, playGentleWrongSound, playPopSound } from '../utils/soundFx';
 
 /** Same mascot poses the lessons use (public/mascot). */
@@ -39,8 +39,11 @@ export const AITestView: React.FC<AITestViewProps> = ({
     { questionId: number; selectedOptionIndex: number; isCorrect: boolean }[]
   >([]);
 
-  // We can present 10 high-value questions for a fast, punchy 3-minute quiz
-  const questions: Question[] = AI_TEST_QUESTIONS;
+  // 15 questions per test: one random question from each of the 15 sections, options shuffled.
+  const [questions] = useState<Question[]>(() => buildTest());
+  useEffect(() => {
+    rememberTest(questions);
+  }, [questions]);
   const currentQ: Question = questions[currentIndex] || questions[0];
 
   // Warm things up while the user answers, so the page after the last question opens without a loader:
@@ -194,28 +197,28 @@ export const AITestView: React.FC<AITestViewProps> = ({
 
           <div className="space-y-2 flex-1">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-black text-[#2563EB] uppercase tracking-wider">
+              <span className="text-xs font-display font-black text-[#2563EB] uppercase tracking-wider">
                 {currentQ.category}
               </span>
               {!isSubmitted && (
                 <button
                   type="button"
                   onClick={() => setShowHint(!showHint)}
-                  className="text-xs font-bold text-[#FBBC05] hover:text-[#B45309] flex items-center gap-1 cursor-pointer"
+                  className="text-xs sm:text-sm font-display font-extrabold text-[#B45309] bg-[#FBBC05]/15 hover:bg-[#FBBC05]/25 border border-[#FBBC05] px-3 py-1 rounded-full flex items-center gap-1.5 cursor-pointer transition-colors"
                 >
                   <Lightbulb className="w-3.5 h-3.5" />
-                  <span>{showHint ? 'Hide Hint' : 'Hint? 💡'}</span>
+                  <span>{showHint ? 'Hide Clue' : 'Clue? 💡'}</span>
                 </button>
               )}
             </div>
 
-            <h2 className="font-heading font-black text-xl sm:text-2xl md:text-3xl text-[#172033] leading-snug">
+            <h2 className="font-display font-black text-xl sm:text-2xl md:text-3xl text-[#172033] leading-snug">
               {currentQ.question}
             </h2>
 
             {showHint && !isSubmitted && (
-              <div className="p-3 bg-[#FBBC05]/15 border border-[#FBBC05] rounded-xl text-xs font-medium text-[#172033] animate-pop-in">
-                💡 <strong>Chikoo's Clue:</strong> {currentQ.hint}
+              <div className="p-3.5 bg-[#FBBC05]/15 border-2 border-[#FBBC05] rounded-xl text-sm sm:text-base font-display font-bold text-[#172033] leading-snug animate-pop-in">
+                💡 <strong className="font-black">Chikoo's Clue:</strong> {currentQ.hint}
               </div>
             )}
           </div>
@@ -238,7 +241,7 @@ export const AITestView: React.FC<AITestViewProps> = ({
                 cardStyle = 'bg-[#FBBC05]/20 border-[#FBBC05] text-[#172033]';
                 optionBadge = 'bg-[#EA4335] text-white';
               } else {
-                cardStyle = 'bg-white/60 opacity-60 border-slate-200 text-slate-500';
+                cardStyle = 'bg-white/75 opacity-75 border-slate-200 text-slate-600';
               }
             } else if (isSelected) {
               cardStyle = 'bg-[#2563EB]/10 border-[#2563EB] text-[#2563EB] ring-2 ring-[#2563EB] shadow-[2px_2px_0px_#2563EB]';
@@ -255,10 +258,10 @@ export const AITestView: React.FC<AITestViewProps> = ({
                 onClick={() => handleSelectOption(idx)}
                 className={`w-full text-left p-4 sm:p-5 rounded-2xl border-2 transition-all duration-150 flex items-start gap-3.5 cursor-pointer shadow-xs ${cardStyle}`}
               >
-                <span className={`w-8 h-8 rounded-xl font-heading font-black text-sm flex items-center justify-center shrink-0 mt-0.5 ${optionBadge}`}>
+                <span className={`w-8 h-8 rounded-xl font-display font-black text-sm sm:text-base flex items-center justify-center shrink-0 mt-0.5 ${optionBadge}`}>
                   {letters[idx]}
                 </span>
-                <span className="font-medium text-sm sm:text-base leading-snug flex-1 pt-1">
+                <span className="font-display font-extrabold text-base sm:text-lg leading-snug flex-1 pt-0.5">
                   {option}
                 </span>
               </button>
@@ -273,7 +276,7 @@ export const AITestView: React.FC<AITestViewProps> = ({
               ? 'bg-[#34A853]/10 border-[#34A853]' 
               : 'bg-[#FBBC05]/15 border-[#FBBC05]'
           }`}>
-            <div className="flex items-center gap-2 font-heading font-black text-base">
+            <div className="flex items-center gap-2 font-display font-black text-base sm:text-lg">
               {selectedOption === currentQ.correctIndex ? (
                 <>
                   <CheckCircle2 className="w-5 h-5 text-[#34A853]" />
@@ -287,7 +290,7 @@ export const AITestView: React.FC<AITestViewProps> = ({
               )}
             </div>
 
-            <p className="text-xs sm:text-sm text-[#172033]/90 font-medium leading-relaxed">
+            <p className="text-sm sm:text-base text-[#172033] font-display font-bold leading-relaxed">
               {currentQ.explanation}
             </p>
           </div>
@@ -297,7 +300,7 @@ export const AITestView: React.FC<AITestViewProps> = ({
 
       {/* Bottom Sticky Action Bar */}
       <div className="pt-4 border-t border-[#172033]/10 flex items-center justify-between gap-4 bg-[#FFFDF5]">
-        <div className="text-xs text-[#172033]/60 font-semibold hidden sm:block">
+        <div className="text-xs sm:text-sm text-[#172033]/75 font-display font-bold hidden sm:block">
           {selectedOption === null 
             ? 'Select an answer to continue' 
             : !isSubmitted 
@@ -310,7 +313,7 @@ export const AITestView: React.FC<AITestViewProps> = ({
             type="button"
             disabled={selectedOption === null}
             onClick={handleCheckAnswer}
-            className={`w-full sm:w-auto px-8 py-3.5 rounded-xl font-heading font-black text-base flex items-center justify-center gap-2 cursor-pointer ${
+            className={`w-full sm:w-auto px-8 py-3.5 rounded-xl font-display font-black text-base flex items-center justify-center gap-2 cursor-pointer ${
               selectedOption !== null 
                 ? 'btn-game-blue' 
                 : 'bg-slate-200 text-slate-400 cursor-not-allowed border-2 border-slate-300'
@@ -323,7 +326,7 @@ export const AITestView: React.FC<AITestViewProps> = ({
           <button
             type="button"
             onClick={handleNextQuestion}
-            className="w-full sm:w-auto btn-game-yellow px-8 py-3.5 rounded-xl font-heading font-black text-base flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full sm:w-auto btn-game-yellow px-8 py-3.5 rounded-xl font-display font-black text-base flex items-center justify-center gap-2 cursor-pointer"
           >
             <span>{currentIndex + 1 === questions.length ? 'ENTER CHIKOO APP 🚀' : 'CONTINUE →'}</span>
             <ArrowRight className="w-4 h-4" />

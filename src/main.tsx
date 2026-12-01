@@ -1,6 +1,7 @@
 import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
+import VerifyCertificatePage from './components/certificate/VerifyCertificatePage';
 import './index.css';
 
 // Diagnostic: Intercept React duplicate key warnings safely
@@ -73,8 +74,14 @@ if ('serviceWorker' in navigator && typeof window !== 'undefined') {
   }
 }
 
+// Public certificate check page: /verify/<CODE> (no app, no login needed)
+const verifyMatch =
+  typeof window !== 'undefined'
+    ? window.location.pathname.match(/^\/verify\/([A-Za-z0-9-]{6,40})\/?$/)
+    : null;
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    {verifyMatch ? <VerifyCertificatePage code={verifyMatch[1]} /> : <App />}
   </StrictMode>,
 );

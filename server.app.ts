@@ -1,4 +1,5 @@
 import express from "express";
+import { registerPaymentRoutes } from "./server_payments";
 import crypto from "crypto";
 import path from "path";
 import fs from "fs";
@@ -110,13 +111,13 @@ async function startServer() {
     // Mitigates Cross-Site Scripting (XSS), code injection, and rogue content loading
     const cspDirectives = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://apis.google.com https://accounts.google.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://apis.google.com https://accounts.google.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://checkout.razorpay.com",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' data: https://fonts.gstatic.com",
       "img-src 'self' data: blob: https:",
       "media-src 'self' data: blob: https:",
       "connect-src 'self' https: wss: ws:",
-      "frame-src 'self' https://accounts.google.com https://*.google.com https://*.firebaseapp.com",
+      "frame-src 'self' https://accounts.google.com https://*.google.com https://*.firebaseapp.com https://api.razorpay.com https://checkout.razorpay.com",
       "frame-ancestors 'self' https://*.google.com https://*.aistudio.google.com https://aistudio.google.com https://*.run.app https://*.web.app https://*.firebaseapp.com",
       "object-src 'none'",
       "base-uri 'self'",
@@ -141,7 +142,7 @@ async function startServer() {
     // Restricts sensitive device hardware access
     res.setHeader(
       "Permissions-Policy",
-      "camera=(), geolocation=(), microphone=(self), payment=(), usb=()"
+      "camera=(), geolocation=(), microphone=(self), payment=(self \"https://checkout.razorpay.com\" \"https://api.razorpay.com\"), usb=()"
     );
 
     // 9. X-DNS-Prefetch-Control
@@ -163,6 +164,10 @@ async function startServer() {
 
   app.use(async (req, res, next) => {
     const cleanPath = req.path.replace(/\/+$/, '') || '/';
+    // Razorpay webhook: the signature is computed over the exact raw bytes, so keep the body as a Buffer
+    if (req.method === 'POST' && cleanPath === '/api/payments/razorpay-webhook') {
+      return express.raw({ type: '*/*', limit: '200kb' })(req, res, next);
+    }
     if (req.method === 'POST' && approvedLargePayloadPaths.has(cleanPath)) {
       // Admin authentication and authorization check before parsing large body (10MB limit)
       const authHeader = req.headers.authorization;
@@ -396,6 +401,9 @@ async function startServer() {
   const checkAiRateLimitAndAuth = checkDistributedAiRateLimit;
 
   // Health check endpoint
+  // Razorpay: create-order / verify / webhook (see server_payments.ts)
+  registerPaymentRoutes(app, getSupabaseServer);
+
   app.get("/api/health", (req, res) => {
     res.setHeader("Content-Type", "application/json");
     res.json({ status: "ok", timestamp: new Date().toISOString() });

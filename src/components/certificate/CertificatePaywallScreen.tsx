@@ -167,7 +167,7 @@ export const CertificatePaywallScreen: React.FC<CertificatePaywallScreenProps> =
         certCode: draft.certCode,
       });
       if (!pay.ok) {
-        if (!pay.cancelled) setError('Payment did not go through. Please try again.');
+        if (!pay.cancelled) setError(pay.message || 'Payment did not go through. Please try again.');
         return;
       }
       const unlocked = await unlockCertificate(email, pay.reference);
@@ -181,7 +181,7 @@ export const CertificatePaywallScreen: React.FC<CertificatePaywallScreenProps> =
         );
         onIdentityConfirmed(chosen);
       } else {
-        setError('Could not unlock your certificate. Please try again.');
+        setError("Payment received, but your certificate is still unlocking. Please wait a minute and reopen this page. If money was deducted it will unlock automatically.");
       }
     } catch (err) {
       console.warn('[Certificate] unlock failed:', err);

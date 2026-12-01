@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useRef, useMemo } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { soundManager } from '../lib/sounds';
 import { supabase, isSupabaseConfigured, getProfile, isValidUuid } from '../lib/supabase';
 import { progressService } from '../lib/progressService';
@@ -444,6 +444,7 @@ export const CelebrationProvider: React.FC<{ children: React.ReactNode }> = ({ c
   const isCooldownRef = useRef(false);
   const recentTriggersRef = useRef<Map<string, number>>(new Map());
   const processedQueueIdsRef = useRef<Set<string>>(new Set());
+  const seenClaimIdsRef = useRef<Set<string>>(new Set());
 
   // Centralized Celebration Manager to validate and record milestones
   const celebrationManager = useMemo(() => {
@@ -722,8 +723,22 @@ export const CelebrationProvider: React.FC<{ children: React.ReactNode }> = ({ c
           .order('queued_at', { ascending: true });
 
         if (!error && queueItems && queueItems.length > 0) {
+          const STALE_MS = 60 * 60 * 1000; // pending items older than 1h are not replayed on app open
+          const staleIds: string[] = [];
           for (const item of queueItems) {
+            const queuedAt = item.queued_at ? new Date(item.queued_at).getTime() : NaN;
+            if (!Number.isNaN(queuedAt) && Date.now() - queuedAt > STALE_MS) {
+              staleIds.push(item.id);
+              continue;
+            }
             await processQueueItem(item);
+          }
+          if (staleIds.length > 0) {
+            try {
+              await supabase.from('user_celebration_queue').delete().in('id', staleIds);
+            } catch (e) {
+              console.warn("Could not clean up stale celebration queue items:", e);
+            }
           }
         }
       } catch (err) {
@@ -820,7 +835,7 @@ export const CelebrationProvider: React.FC<{ children: React.ReactNode }> = ({ c
     addSocialActivity(text, selectedType, username);
   };
 
-  const addSocialActivity = (text: string, type: SocialActivity['type'], username?: string) => {
+  const addSocialActivity = useCallback((text: string, type: SocialActivity['type'], username?: string) => {
     const newActivity: SocialActivity = {
       id: Math.random().toString(36).substr(2, 9),
       text,
@@ -834,9 +849,9 @@ export const CelebrationProvider: React.FC<{ children: React.ReactNode }> = ({ c
       const updated = [newActivity, ...prev];
       return updated.slice(0, 15); // Maintain max 15 events
     });
-  };
+  }, []);
 
-  const triggerCelebration = (triggerTypeOrId: string, customProps?: Partial<CelebrationEvent>) => {
+  const triggerCelebrationImpl = (triggerTypeOrId: string, customProps?: Partial<CelebrationEvent>) => {
     if (!settings.enableCelebrations) return;
     if (typeof window !== 'undefined' && (window as any).__IS_LESSON_ACTIVE) return;
 
@@ -890,10 +905,25 @@ export const CelebrationProvider: React.FC<{ children: React.ReactNode }> = ({ c
     // Record milestone in manager
     celebrationManager.recordCelebration(event.triggerType, finalTitle, finalDescription);
 
+    // Same reward claim must never pop twice (e.g. realtime echo + local handler)
+    if (customProps?.claimId) {
+      if (seenClaimIdsRef.current.has(customProps.claimId)) {
+        console.log(`[Celebration Shield] Suppressed duplicate claim celebration: ${customProps.claimId}`);
+        return;
+      }
+      seenClaimIdsRef.current.add(customProps.claimId);
+    }
+
+    // A caller that supplies its own title owns the content: do NOT inherit the template's
+    // default reward text/amounts (e.g. "+150 Cookies") that would show a fake reward.
+    const hasCustomContent = !!customProps?.title;
+
     // Merge with custom props
     const finalEvent: CelebrationEvent = {
       ...event,
       ...customProps,
+      rewardText: customProps?.rewardText ?? (hasCustomContent ? '' : event.rewardText),
+      rewards: customProps?.rewards ?? (hasCustomContent ? undefined : event.rewards),
       title: finalTitle,
       description: finalDescription,
       heading: customProps?.heading || 'Challenge Complete!',
@@ -901,33 +931,43 @@ export const CelebrationProvider: React.FC<{ children: React.ReactNode }> = ({ c
       id: event.id + '_' + Date.now() // Unique ID to force re-render
     };
 
-    // Consolidate celebrations into a single overlay instead of chaining multiple popups
+    // Consolidate celebrations into a single overlay instead of chaining multiple popups.
+    // Amounts (cookies / xp) from the extra celebration are ADDED to the visible one.
+    const amountsOf = (e: Partial<CelebrationEvent>) => {
+      const text = `${e.rewardText || ''}`;
+      let cookies: number | null = e.cookiesEarned ?? e.rewards?.cookies ?? null;
+      if (cookies === null) {
+        const m = text.match(/\+?(\d+)\s*(cookies|cookie|🍪)/i);
+        if (m) cookies = parseInt(m[1], 10);
+      }
+      let xpAmt: number | null = e.xpEarned ?? e.rewards?.xp ?? null;
+      if (xpAmt === null) {
+        const m = text.match(/\+?(\d+)\s*(xp|⚡|experience)/i);
+        if (m) xpAmt = parseInt(m[1], 10);
+      }
+      return { cookies: cookies || 0, xp: xpAmt || 0 };
+    };
+    const mergeInto = (base: CelebrationEvent, incoming: CelebrationEvent): CelebrationEvent => {
+      const a = amountsOf(base);
+      const b = amountsOf(incoming);
+      const cookies = a.cookies + b.cookies;
+      const xpTotal = a.xp + b.xp;
+      return {
+        ...base,
+        cookiesEarned: cookies > 0 ? cookies : base.cookiesEarned,
+        xpEarned: xpTotal > 0 ? xpTotal : base.xpEarned,
+        badgeUnlocked: incoming.badgeUnlocked || base.badgeUnlocked,
+        featureUnlocked: incoming.featureUnlocked || base.featureUnlocked,
+      };
+    };
+
     if (activeCelebration) {
-      setActiveCelebration(prev => {
-        if (!prev) return finalEvent;
-        return {
-          ...prev,
-          cookiesEarned: (prev.cookiesEarned || 0) + (customProps?.cookiesEarned || 0),
-          xpEarned: (prev.xpEarned || 0) + (customProps?.xpEarned || 0),
-          badgeUnlocked: customProps?.badgeUnlocked || prev.badgeUnlocked,
-          featureUnlocked: customProps?.featureUnlocked || prev.featureUnlocked,
-        };
-      });
+      setActiveCelebration(prev => (prev ? mergeInto(prev, finalEvent) : finalEvent));
       return;
     }
 
     if (celebrationQueue.length > 0) {
-      setCelebrationQueue(prev => {
-        if (prev.length === 0) return [finalEvent];
-        const first = { ...prev[0] };
-        return [{
-          ...first,
-          cookiesEarned: (first.cookiesEarned || 0) + (customProps?.cookiesEarned || 0),
-          xpEarned: (first.xpEarned || 0) + (customProps?.xpEarned || 0),
-          badgeUnlocked: customProps?.badgeUnlocked || first.badgeUnlocked,
-          featureUnlocked: customProps?.featureUnlocked || first.featureUnlocked,
-        }];
-      });
+      setCelebrationQueue(prev => (prev.length === 0 ? [finalEvent] : [mergeInto(prev[0], finalEvent), ...prev.slice(1)]));
       return;
     }
 
@@ -969,7 +1009,7 @@ export const CelebrationProvider: React.FC<{ children: React.ReactNode }> = ({ c
     }
   };
 
-  const closeActiveCelebration = async () => {
+  const closeActiveCelebrationImpl = async () => {
     const closedEvent = activeCelebration as any;
     setActiveCelebration(null);
     setCelebrationQueue([]); // Single overlay flow: clear remaining queue so no additional popups appear
@@ -1013,6 +1053,18 @@ export const CelebrationProvider: React.FC<{ children: React.ReactNode }> = ({ c
       }
     }
   };
+
+  // Stable identities: consumers list these in effect dependency arrays. Re-creating them on every
+  // render re-ran those effects (realtime re-subscribe, world-unlock check, ...) on every render.
+  const triggerRef = useRef(triggerCelebrationImpl);
+  triggerRef.current = triggerCelebrationImpl;
+  const triggerCelebration = useCallback(
+    (triggerTypeOrId: string, customProps?: Partial<CelebrationEvent>) => triggerRef.current(triggerTypeOrId, customProps),
+    []
+  );
+  const closeRef = useRef(closeActiveCelebrationImpl);
+  closeRef.current = closeActiveCelebrationImpl;
+  const closeActiveCelebration = useCallback(() => closeRef.current(), []);
 
   const addEvent = async (event: CelebrationEvent) => {
     setEvents(prev => [...prev, event]);

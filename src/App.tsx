@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, useRef, useCallback, lazy, Suspense, startTransition } from 'react';
 import { syncGoogleIdentityToProfile } from './lib/googleIdentity';
 import type { UserTestResult } from './typesLandingTest';
-import { certFlowDoneKey, markCertificateFlowDone } from './lib/certificate';
+import { certFlowDoneKey, markCertificateFlowDone, recordQuizAttempt } from './lib/certificate';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Trophy, Star, Award, Home, BarChart2, User, CheckCircle2, Target, Settings2, Palette, Image as ImageIcon, ChevronRight, Zap, Diamond, Sparkles, Brain, Lock, LogOut, Gift, Building2, Heart } from 'lucide-react';
 import { SchoolProvider, useSchool } from './features/student/context/SchoolContext';
@@ -1493,7 +1493,6 @@ function AppContent() {
             
             const isMyProgress = profileId && record.user_id === profileId;
             const challengeId = record.challenge_id || '';
-            const xpEarned = record.xp_earned || 50;
 
             if (isMyProgress) {
               // 1. Dispatch global state change to refresh current UI components
@@ -1502,12 +1501,10 @@ function AppContent() {
                 return [...prev, challengeId];
               });
               
-              // 2. Trigger micro-interactions / celebratory confetti
-              triggerCelebration('challenge_complete', {
-                title: '🎉 Challenge Complete!',
-                description: `You successfully finished: ${challengeId.replace('challenge_', '').replace(/_/g, ' ').toUpperCase()}`,
-                rewardText: `+${xpEarned} Cookies 🍪`
-              });
+              // 2. NO celebration here. The client that completed the challenge already shows its own
+              // popup (handleDailyChallengeComplete etc). This realtime echo fires on every INSERT/UPDATE
+              // of a completed row (including app-open syncs) and used to show a duplicate popup with a
+              // made-up "+50 Cookies" fallback.
             } else {
               // Social notification for other users completing challenges
               const cleanChalName = challengeId.replace('challenge_', '').replace(/_/g, ' ').toUpperCase();
@@ -1527,7 +1524,7 @@ function AppContent() {
     return () => {
       supabase.removeChannel(challengeChannel);
     };
-  }, [sessionUser, profileId, triggerCelebration, addSocialActivity]);
+  }, [sessionUser, profileId, addSocialActivity]);
 
   // Synchronize completed daily challenges / dynamic nodes into completedLessons state
   useEffect(() => {
@@ -1657,12 +1654,23 @@ function AppContent() {
   };
 
 
+  // Celebrations armed flag: observers below must NOT fire while the app is still hydrating
+  // (cached profile -> fresh profile, cached leaderboard -> fresh leaderboard). Otherwise every
+  // app open looks like a "Level Up" / "Rank Promotion".
+  const celebrationsArmedRef = useRef(false);
+  useEffect(() => {
+    celebrationsArmedRef.current = false;
+    if (!dataLoaded || !isProfileReady) return;
+    const t = setTimeout(() => { celebrationsArmedRef.current = true; }, 4000);
+    return () => clearTimeout(t);
+  }, [dataLoaded, isProfileReady, sessionUser]);
+
   // Observer: Level up tracker
   const lastLevel = useRef<number | null>(null);
   useEffect(() => {
     if (!dataLoaded) return;
     const currentLvl = Math.max(1, Math.floor((xp) / 1000));
-    if (lastLevel.current !== null && currentLvl > lastLevel.current) {
+    if (lastLevel.current !== null && currentLvl > lastLevel.current && celebrationsArmedRef.current) {
       triggerCelebration('level_up', {
         title: `🚀 Level Up!`,
         description: `Stellar work Cadet! You've successfully achieved Level ${currentLvl}!`,
@@ -1694,7 +1702,7 @@ function AppContent() {
   const lastRank = useRef<number | null>(null);
   useEffect(() => {
     if (!dataLoaded) return;
-    if (lastRank.current !== null && userRank < lastRank.current) {
+    if (lastRank.current !== null && userRank < lastRank.current && celebrationsArmedRef.current) {
       const placesGained = lastRank.current - userRank;
       triggerCelebration('new_rank', {
         title: `🥇 Rank Promotion!`,
@@ -2065,11 +2073,9 @@ function AppContent() {
       if (matchedNode.isChest || cleanTargetId.startsWith('treasure_')) {
         console.log(`[handleLessonSelect] Claiming Treasure Chest reward for node "${rawTargetId}"`);
         if (completedLessons.includes(rawTargetId)) {
+          // Already claimed: just a soft sound. A celebration here showed the tap-to-open chest UI with
+          // the template's default "+150 Cookies" even though nothing is granted.
           soundManager.play('pop');
-          triggerCelebration('reward_box_opened', {
-            title: 'Chest Already Claimed',
-            description: 'You have already collected the golden cookies from this secret chest!'
-          });
           return;
         }
         const xpEarned = 150;
@@ -2525,7 +2531,7 @@ function AppContent() {
 
       if (bonusXp > 0) {
         setChargingAnimation({ 
-          text: `Mastery Bonus! +${bonusXp} Cookies 🍪`, 
+          text: `Mastery Bonus! +${bonusXp} XP ⭐`, 
           id: Date.now() 
         });
         setTimeout(() => setChargingAnimation(null), 3000);
@@ -3025,6 +3031,8 @@ function AppContent() {
                   email: cleanEmail,
                 }}
                 onFinishTest={(result) => {
+                  // Count this test in the DB (score checked + role derived server-side). Never blocks the flow.
+                  recordQuizAttempt(result.correctCount, result.totalQuestions);
                   localStorage.setItem(`chikoo_ai_test_done_${cleanEmail}`, 'true');
                   localStorage.setItem(`chikoo_ai_test_result_${cleanEmail}`, JSON.stringify(result));
                   setCertIdentity(null);
@@ -3829,10 +3837,14 @@ function AppContent() {
                     if (claimRes.granted) {
                       setGems(claimRes.newBalance);
                       soundManager.play('complete');
-                      triggerCelebration('reward_box_opened', {
+                      // Use a non-chest trigger: 'reward_box_opened' renders the tap-to-open chest UI,
+                      // which is wrong for a wheel win (cookies are already granted).
+                      triggerCelebration('challenge_complete', {
+                        heading: 'Lucky Wheel!',
                         title: 'Lucky Wheel Spin!',
                         description: 'Fortune smiles upon your cosmic journey!',
                         rewardText: `+${amount} Cookies 🍪 Won!`,
+                        cookiesEarned: amount,
                         claimId: `wheel_spin_${spinRef}`
                       });
                     }

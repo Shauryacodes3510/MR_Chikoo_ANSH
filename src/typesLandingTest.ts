@@ -25,7 +25,7 @@ export type AICategory =
 
 export interface Question {
   id: number;
-  category: AICategory;
+  category: string;
   categoryEmoji: string;
   question: string;
   options: string[];
@@ -33,6 +33,7 @@ export interface Question {
   explanation: string;
   chikuRemark: string;
   hint: string;
+  difficulty?: 1 | 2 | 3;
 }
 
 export interface UserTestResult {

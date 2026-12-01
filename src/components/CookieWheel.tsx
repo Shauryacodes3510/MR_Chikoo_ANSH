@@ -243,7 +243,11 @@ export default function CookieWheel({
         setTimeout(() => setPointerBounce(false), 500);
 
         soundManager.play('complete');
-        if (!onSpinEnd && celebration && celebration.triggerCelebration) {
+        // NOTE: Do NOT fire a generic "chest opened" celebration here. The spin result is only
+        // revealed in the wheel's own win modal; the real reward celebration is fired by the parent
+        // after the claim succeeds. Firing it at spin end showed a bogus chest popup (with fake
+        // default cookies) and then a second popup after claim.
+        if (!onSpinEnd && !onClaimReward && celebration && celebration.triggerCelebration) {
           celebration.triggerCelebration('reward_box_opened');
         }
 
@@ -261,7 +265,7 @@ export default function CookieWheel({
     };
 
     animFrameRef.current = requestAnimationFrame(animate);
-  }, [isSpinning, isConsuming, dailyStatus, rotation, slices, numSlices, sliceAngle, onSpinStart, onSpinEnd, celebration]);
+  }, [isSpinning, isConsuming, dailyStatus, rotation, slices, numSlices, sliceAngle, onSpinStart, onSpinEnd, onClaimReward, celebration]);
 
   useEffect(() => {
     return () => {

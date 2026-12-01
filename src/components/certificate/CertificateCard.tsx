@@ -120,7 +120,7 @@ export const CertificateCard = forwardRef<HTMLDivElement, { data: CertificateCar
 
   useEffect(() => {
     let alive = true;
-    QRCode.toDataURL(`${CERTIFICATE_VERIFY_BASE}/?ref=cert`, {
+    QRCode.toDataURL(`${CERTIFICATE_VERIFY_BASE}/verify/${encodeURIComponent(data.certCode)}`, {
       margin: 0,
       width: 320,
       errorCorrectionLevel: 'H', // high, so the centre logo can sit on top
@@ -131,7 +131,7 @@ export const CertificateCard = forwardRef<HTMLDivElement, { data: CertificateCar
     return () => {
       alive = false;
     };
-  }, []);
+  }, [data.certCode]);
 
   const nameFont = useMemo(() => {
     const len = data.name.length;
