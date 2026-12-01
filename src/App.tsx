@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, useRef, useCallback, lazy, Suspense, startTransition } from 'react';
 import { syncGoogleIdentityToProfile } from './lib/googleIdentity';
 import type { UserTestResult } from './typesLandingTest';
-import { certFlowDoneKey, markCertificateFlowDone, recordQuizAttempt } from './lib/certificate';
+import { certFlowDoneKey, markCertificateFlowDone, recordQuizAttempt, LEARN_APP_SIGNUP_URL } from './lib/certificate';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Trophy, Star, Award, Home, BarChart2, User, CheckCircle2, Target, Settings2, Palette, Image as ImageIcon, ChevronRight, Zap, Diamond, Sparkles, Brain, Lock, LogOut, Gift, Building2, Heart } from 'lucide-react';
 import { SchoolProvider, useSchool } from './features/student/context/SchoolContext';
@@ -116,6 +116,7 @@ import ranksIcon from '@/leaderboard_icon.webp';
 import rewardsIcon from '@/chest1.webp';
 import avatarIcon from '@/avatar.webp';
 import { getActiveLessonIdx } from './lib/lessonProgress';
+import { showLandingAtRoot, isMarketingHost } from './lib/hostRouting';
 
 const REGEN_TIME_PER_UNIT = 60 * 60 * 1000; // 1 hour per energy unit
 const ENERGY_GAIN_REWARD = 5;
@@ -3067,7 +3068,7 @@ function AppContent() {
   }, [sessionUser]);
 
   const isLandingRoute = cleanPath === '/landing' || cleanPath === '/home';
-  const shouldShowLandingPage = isLandingRoute || (cleanPath === '/' && !hasLocalUserCache);
+  const shouldShowLandingPage = isLandingRoute || (cleanPath === '/' && showLandingAtRoot(hasLocalUserCache));
 
   if (shouldShowLandingPage) {
     return (
@@ -3079,8 +3080,8 @@ function AppContent() {
                 // Existing user already logged in -> Go straight into App!
                 navigateTo('/app');
               } else {
-                // New user -> Go to Signup flow
-                navigateTo('/signup');
+                // New visitor -> free AI test (no login), certificate comes at the end
+                navigateTo('/test');
               }
             }}
             onSignIn={() => {
@@ -3131,6 +3132,9 @@ function AppContent() {
                   setShowAITest(false);
                   setView('home');
                   navigateTo('/app');
+                } else if (isMarketingHost()) {
+                  // Landing domain -> the learning app lives on its own subdomain
+                  window.location.assign(LEARN_APP_SIGNUP_URL);
                 } else {
                   navigateTo('/signup');
                 }

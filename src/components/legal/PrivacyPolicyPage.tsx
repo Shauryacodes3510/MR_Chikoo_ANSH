@@ -163,10 +163,27 @@ export default function PrivacyPolicyPage({ onLaunchApp }: PrivacyPolicyPageProp
           </section>
 
           {/* Section 7 */}
+          <section id="free-test" className="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-6 sm:p-8">
+            <div className="flex items-center gap-3 mb-4 text-sky-400 font-bold text-lg">
+              <CheckCircle2 size={22} className="shrink-0" />
+              <h2>7. Free AI Test and Certificates</h2>
+            </div>
+            <p className="mb-4">
+              Anyone can take our free 15-question AI test without creating an account. When a child takes the free test, we collect the child's <strong>name</strong>, <strong>class</strong> and a <strong>WhatsApp number</strong>, along with the test score.
+            </p>
+            <ul className="list-disc pl-5 space-y-2 mb-4">
+              <li><strong>Parent or guardian permission:</strong> the child must be taking the test with the permission of a parent or guardian. We ask for this before the test starts.</li>
+              <li><strong>Why we collect it:</strong> to issue the child's certificate, and to contact the family on WhatsApp about learning with Mr Chikoo.</li>
+              <li><strong>Public verification page:</strong> each certificate has a public link (mrchikoo.com/verify/...) that shows only the name, class, score and issue date. The phone number is never shown there.</li>
+              <li><strong>Deletion:</strong> a parent or guardian can ask us to delete the child's free test record at any time. Email us at the address in Section 8 with the child's name and the WhatsApp number used, and we will remove it.</li>
+            </ul>
+          </section>
+
+          {/* Section 8 */}
           <section className="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-6 sm:p-8">
             <div className="flex items-center gap-3 mb-4 text-sky-400 font-bold text-lg">
               <Mail size={22} className="shrink-0" />
-              <h2>7. Contact Us & Support</h2>
+              <h2>8. Contact Us & Support</h2>
             </div>
             <p className="mb-4">
               If you have any questions, concerns, or data inquiries regarding this Privacy Policy, please contact our privacy support team:

@@ -10,12 +10,12 @@ interface DesktopLandingPageProps {
 }
 
 const GIFTS = [
-  { n: 'MacBook Neo', c: 'Grand Prize', i: 'laptop', g: 'from-slate-600 to-slate-900', big: true },
-  { n: 'iPad', c: 'Spotlight Gift', i: 'tablet', g: 'from-sky-400 to-blue-600', big: false },
-  { n: 'boAt Headphones', c: 'Spotlight Gift', i: 'headphones', g: 'from-rose-400 to-red-600', big: false },
-  { n: 'Claude Pro', c: 'AI Tool · 1 Month', l: 'C', g: 'from-orange-300 to-orange-500', big: false },
-  { n: 'ChatGPT Plus', c: 'AI Tool · 1 Month', l: 'G', g: 'from-emerald-400 to-teal-600', big: false },
-  { n: 'Gamma Pro', c: 'AI Tool · 1 Month', l: 'γ', g: 'from-fuchsia-400 to-purple-600', big: false },
+  { n: 'MacBook Neo', c: 'Grand Prize', img: '/gifts/macbook-neo.webp', fit: 'object-contain p-2 bg-[#f5f5f7]', big: true },
+  { n: 'iPad', c: 'Spotlight Gift', img: '/gifts/ipad.webp', fit: 'object-contain p-2 bg-white', big: false },
+  { n: 'boAt Headphones', c: 'Spotlight Gift', img: '/gifts/boat-headphones.jpg', fit: 'object-cover bg-slate-900', big: false },
+  { n: 'Claude Pro', c: 'AI Tool · 1 Month', img: '/gifts/claude-pro.jpg', fit: 'object-contain p-2 bg-[#d97757]', big: false },
+  { n: 'ChatGPT Plus', c: 'AI Tool · 1 Month', img: '/gifts/chatgpt-plus.png', fit: 'object-contain p-2 bg-white', big: false },
+  { n: 'Gamma Pro', c: 'AI Tool · 1 Month', img: '/gifts/gamma-pro.png', fit: 'object-contain p-2 bg-gradient-to-b from-[#0f1c4d] to-[#28449c]', big: false },
 ];
 
 const ZONES = [
@@ -28,9 +28,9 @@ const ZONES = [
 ];
 
 const FAQ_DATA = [
-  { q: "Is the test free?", a: "Yes, the test is completely free. If you clear it, you can get your personalized certificate (with your photo and name) for just ₹9 to flex on social media. No subscriptions." },
-  { q: "What score do I need to get the certificate?", a: "80% or more (at least 12 out of 15 questions correct). If you score 80%+, you unlock the verified Chikoo AI Certificate instantly." },
-  { q: "What happens if I score less than 80%?", a: "No stress at all! We never say 'failed'. You will see an encouraging breakdown of where you can improve, plus a 1-hour snackable prep path with Chikoo. You can retake the test as many times as you like." },
+  { q: "Is the test free?", a: "Yes, the test and the certificate are both 100% free. Take the 15-question test and get your personalized certificate with your name, ready to share on social media. No hidden charges, no subscriptions." },
+  { q: "What score do I need to get the certificate?", a: "Every student who finishes the 15-question test gets a free certificate. Your score and level (AI Explorer, AI Maker or AI Master) are shown on it." },
+  { q: "What happens if I score low?", a: "No stress at all! We never say 'failed'. You still get your free certificate, and you can retake the test as many times as you like to improve your score." },
   { q: "Do I get a downloadable certificate?", a: "Yes! You can download your high-resolution certificate or print it directly. Each certificate comes with a unique public verification ID and QR link." },
   { q: "Can I share my certificate on LinkedIn and WhatsApp?", a: "100% yes! We even give you pre-formatted challenge copy so you can dare your classmates and friends to beat your score." },
   { q: "Is this a government university degree?", a: "No, this is an independent student competency certificate issued by Chikoo AI Learning Labs to recognize foundational AI literacy, model understanding, and prompt engineering. It is not a government college degree, but a verified proof-of-knowledge credential." },
@@ -221,7 +221,7 @@ export function DesktopLandingPage({
             </h1>
 
             <p className="text-lg lg:text-xl text-slate-700 mb-8 max-w-lg leading-relaxed font-medium">
-              Take the free 15-question AI test, score 80%+ and unlock a certificate with <b>your photo &amp; name</b>. Then get pre-access to Mr Chikoo and a chance to win gifts.
+              Take the free 15-question AI test and get your <b>free certificate with your name</b>. Then get pre-access to Mr Chikoo and a chance to win gifts.
             </p>
 
             <div className="w-full max-w-md bg-white rounded-3xl p-2 pl-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shadow-lg mb-4">
@@ -245,8 +245,8 @@ export function DesktopLandingPage({
 
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-bold text-slate-800 mb-8">
               <span className="inline-flex items-center gap-1.5"><span className="w-6 h-6 rounded-full bg-white shadow flex items-center justify-center text-xs">1</span>Take free test</span>
-              <span className="inline-flex items-center gap-1.5"><span className="w-6 h-6 rounded-full bg-white shadow flex items-center justify-center text-xs">2</span>Score 80%+</span>
-              <span className="inline-flex items-center gap-1.5"><span className="w-6 h-6 rounded-full bg-white shadow flex items-center justify-center text-xs">3</span>Get certificate</span>
+              <span className="inline-flex items-center gap-1.5"><span className="w-6 h-6 rounded-full bg-white shadow flex items-center justify-center text-xs">2</span>Answer 15 questions</span>
+              <span className="inline-flex items-center gap-1.5"><span className="w-6 h-6 rounded-full bg-white shadow flex items-center justify-center text-xs">3</span>Get free certificate</span>
             </div>
 
             <a href="#gifts" className="inline-flex items-center gap-2 text-sm font-bold text-slate-800 underline decoration-2 underline-offset-4 hover:text-blue-700">
@@ -294,7 +294,7 @@ export function DesktopLandingPage({
               </div>
 
               <div className="absolute -top-4 -right-3 bg-amber-400 text-amber-950 text-xs font-black uppercase tracking-wide px-4 py-1.5 rounded-full shadow-lg rotate-6">
-                Your Photo &amp; Name
+                Your Name
               </div>
             </div>
 
@@ -338,12 +338,13 @@ export function DesktopLandingPage({
                       GRAND PRIZE
                     </span>
                   )}
-                  <div className={`${x.big ? 'h-44' : 'h-32'} rounded-2xl bg-gradient-to-br ${x.g} flex items-center justify-center text-white`}>
-                    {x.i ? (
-                      <svg className={`ico ${x.big ? 'w-20 h-20' : 'w-12 h-12'}`}><use href={`#i-${x.i}`} /></svg>
-                    ) : (
-                      <span className="text-6xl font-black">{x.l}</span>
-                    )}
+                  <div className={`${x.big ? 'h-44' : 'h-32'} rounded-2xl overflow-hidden flex items-center justify-center border border-slate-100`}>
+                    <img
+                      src={x.img}
+                      alt={x.n}
+                      loading="lazy"
+                      className={`w-full h-full ${x.fit}`}
+                    />
                   </div>
                   <h3 className={`font-extrabold text-slate-900 mt-3 ${x.big ? 'text-2xl' : 'text-lg'}`}>{x.n}</h3>
                   <div className="text-xs font-semibold text-slate-500 mb-2">{x.c}</div>
@@ -402,10 +403,10 @@ export function DesktopLandingPage({
 
             <div className="rounded-3xl border-2 border-amber-100 bg-amber-50/60 p-7">
               <div className="text-xs font-black text-amber-600 tracking-widest mb-3">STEP 02</div>
-              <h3 className="text-xl font-extrabold text-slate-900 mb-2">Score 80%+ 🏆</h3>
-              <p className="text-slate-600 mb-4">Unlock your official certificate. If you don't hit 80%, level up with Chikoo and retry anytime!</p>
+              <h3 className="text-xl font-extrabold text-slate-900 mb-2">Finish the test 🏆</h3>
+              <p className="text-slate-600 mb-4">Your free certificate is ready right after the last question. Want a better score? Retry anytime!</p>
               <div className="flex flex-wrap gap-2 text-xs font-bold">
-                <span className="bg-white border border-amber-100 rounded-full px-3 py-1">Target: 12 / 15</span>
+                <span className="bg-white border border-amber-100 rounded-full px-3 py-1">15 questions</span>
                 <span className="bg-white border border-amber-100 rounded-full px-3 py-1">Unlimited retries</span>
               </div>
             </div>
@@ -422,10 +423,10 @@ export function DesktopLandingPage({
 
           <div className="rounded-3xl bg-[#1A3673] text-white p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
             <div>
-              <div className="text-xs font-bold tracking-widest text-emerald-300 uppercase mb-2">The 80% reward</div>
-              <h3 className="text-3xl font-black mb-2">80% = Certificate 🎓</h3>
+              <div className="text-xs font-bold tracking-widest text-emerald-300 uppercase mb-2">Free certificate</div>
+              <h3 className="text-3xl font-black mb-2">Free Certificate 🎓</h3>
               <p className="text-blue-100 max-w-xl">
-                The test is free. Clear it and get your personalized certificate with your photo and name for just ₹9, then flex it on social media.
+                The test and the certificate are free. Finish the 15 questions and get your personalized certificate with your name, then flex it on social media.
               </p>
             </div>
             <button
@@ -470,7 +471,7 @@ export function DesktopLandingPage({
           </div>
 
           <div className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 text-center shadow-sm">
-            <h3 className="text-xl font-extrabold text-slate-900 mb-1">Didn't hit 80%? No stress. Learn &amp; retry! 🚀</h3>
+            <h3 className="text-xl font-extrabold text-slate-900 mb-1">Want a higher score? No stress. Learn &amp; retry! 🚀</h3>
             <p className="text-slate-600">Hop into Chikoo's 1-hour interactive snackable prep hub and take the test again, as many times as you like.</p>
           </div>
         </div>

@@ -69,6 +69,8 @@ export function roleInfoForScore(scorePercent: number): RoleInfo {
  * ──────────────────────────────────────────────────────────────────────────── */
 export const CERTIFICATE_PRICE_RUPEES = 9;
 export const CERTIFICATE_VERIFY_BASE = 'https://mrchikoo.com';
+/** Where "Learn app mein jao" sends the child (single place to change it). */
+export const LEARN_APP_SIGNUP_URL = 'https://learn.mrchikoo.com/signup';
 
 /* ────────────────────────────────────────────────────────────────────────────
  * Certificate record

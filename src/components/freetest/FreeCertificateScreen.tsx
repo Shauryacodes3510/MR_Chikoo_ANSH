@@ -184,13 +184,20 @@ export const FreeCertificateScreen: React.FC<FreeCertificateScreenProps> = ({ ce
           </div>
         </div>
 
-        {/* PATCH 3B SLOT: end buttons. 3B sets the final labels ("Learn app mein jao") and the learn.mrchikoo.com target. */}
         <div className="grid gap-3 sm:grid-cols-2 pt-1 pb-6">
-          <button type="button" onClick={onGoToApp} className={`${BTN} bg-white text-[#172033] hover:bg-[#FFE9B8]`}>
+          <button
+            type="button"
+            onClick={onGoToApp}
+            className={`${BTN} bg-[#FBBC05] text-[#172033] shadow-[3px_3px_0px_#172033] hover:-translate-y-0.5`}
+          >
             <Rocket className="w-5 h-5" aria-hidden="true" />
-            Go to app
+            Learn app mein jao
           </button>
-          <button type="button" onClick={onRetest} className={`${BTN} bg-white text-[#172033] hover:bg-[#FFE9B8]`}>
+          <button
+            type="button"
+            onClick={onRetest}
+            className={`${BTN} bg-white text-[#172033] shadow-[3px_3px_0px_#172033] hover:-translate-y-0.5`}
+          >
             <RotateCcw className="w-5 h-5" aria-hidden="true" />
             Retest
           </button>
