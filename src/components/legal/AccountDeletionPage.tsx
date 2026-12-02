@@ -325,8 +325,16 @@ export default function AccountDeletionPage({ onLaunchApp }: AccountDeletionPage
       <footer className="border-t border-slate-800 bg-slate-900/40 py-8 px-6 text-center text-xs text-slate-500">
         <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <span>© {new Date().getFullYear()} Chikoo. All rights reserved.</span>
-          <div className="flex items-center gap-4 text-slate-400 font-medium">
+          <div className="flex items-center justify-center flex-wrap gap-x-4 gap-y-2 text-slate-400 font-medium">
+            <a href="/about-us" className="hover:text-sky-400 transition-colors">About Us</a>
+            <span>•</span>
+            <a href="/contact" className="hover:text-sky-400 transition-colors">Contact Us</a>
+            <span>•</span>
+            <a href="/terms" className="hover:text-sky-400 transition-colors">Terms & Conditions</a>
+            <span>•</span>
             <a href="/privacy-policy" className="hover:text-sky-400 transition-colors">Privacy Policy</a>
+            <span>•</span>
+            <a href="/refund-policy" className="hover:text-sky-400 transition-colors">Refund Policy</a>
             <span>•</span>
             <a href="/delete-account" className="hover:text-sky-400 transition-colors">Account Deletion</a>
           </div>

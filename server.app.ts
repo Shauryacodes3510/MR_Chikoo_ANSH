@@ -5047,7 +5047,11 @@ Return your response as a JSON object with a single "messages" field which is an
       "/learn", 
       "/learn/*",
       "/privacy-policy",
-      "/delete-account"
+      "/delete-account",
+      "/terms",
+      "/refund-policy",
+      "/contact",
+      "/about-us"
     ], async (req, res, next) => {
       try {
         if (req.path.startsWith('/api') || req.originalUrl.startsWith('/api')) {

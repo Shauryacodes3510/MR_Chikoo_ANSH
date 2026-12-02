@@ -806,8 +806,16 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
 
       {/* FOOTER */}
       <footer className="relative z-10 w-full max-w-sm sm:max-w-md mx-auto px-4 pb-4 text-center">
-        <div className="flex items-center justify-center gap-4 text-slate-300 text-xs font-semibold drop-shadow">
+        <div className="flex items-center justify-center flex-wrap gap-x-3 gap-y-1 text-slate-300 text-xs font-semibold drop-shadow">
+          <a href="/about-us" className="hover:text-white transition-colors">About Us</a>
+          <span>•</span>
+          <a href="/contact" className="hover:text-white transition-colors">Contact Us</a>
+          <span>•</span>
+          <a href="/terms" className="hover:text-white transition-colors">Terms</a>
+          <span>•</span>
           <a href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</a>
+          <span>•</span>
+          <a href="/refund-policy" className="hover:text-white transition-colors">Refund Policy</a>
           <span>•</span>
           <a href="/delete-account" className="hover:text-white transition-colors">Account Deletion</a>
         </div>

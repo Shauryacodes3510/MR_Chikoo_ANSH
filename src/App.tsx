@@ -180,7 +180,7 @@ function AppContent() {
 
   const isSeoPath = (pathname: string) => {
     const p = pathname.toLowerCase().split('?')[0].replace(/\/+$/, '') || '/';
-    return p === '/what-is-chikoo' || p === '/about' || p === '/privacy-policy' || p === '/delete-account' || p.startsWith('/units') || p.startsWith('/features') || p.startsWith('/learn');
+    return p === '/what-is-chikoo' || p === '/about' || p === '/privacy-policy' || p === '/delete-account' || p === '/terms' || p === '/refund-policy' || p === '/contact' || p === '/about-us' || p.startsWith('/units') || p.startsWith('/features') || p.startsWith('/learn');
   };
 
   // Sync school context for teacher / school admin

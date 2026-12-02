@@ -1,3 +1,4 @@
+import { BUSINESS_INFO } from './businessInfo';
 import { 
   CHIKOO_PLATFORM_SEO, 
   SEO_FEATURES, 
@@ -143,6 +144,91 @@ export function resolveSeoForPath(pathStr: string, dynamicModules?: Module[], ba
         "@type": "WebPage",
         "name": "Account Deletion",
         "url": `${baseUrl}/delete-account`
+      },
+      prerenderedHtml
+    };
+  }
+
+  // Public business / legal pages (Razorpay & crawler friendly, server-rendered)
+  const legalPages: Record<string, { title: string; h1: string; description: string; sections: Array<[string, string]> }> = {
+    '/about-us': {
+      title: `About Us | ${BUSINESS_INFO.brandName}`,
+      h1: `About ${BUSINESS_INFO.brandName}`,
+      description: `${BUSINESS_INFO.brandName} is a gamified AI learning platform for students aged 10-18, operating at ${BUSINESS_INFO.siteUrl}.`,
+      sections: [
+        ['Who We Are', `${BUSINESS_INFO.brandName} (earlier operated as Leap Startup) is an education technology business building AI literacy tools for school students at ${BUSINESS_INFO.siteUrl}.`],
+        ['What We Offer', 'Interactive AI micro-lessons, practice challenges, quests, rewards, leaderboards, an AI otter mascot tutor and school accounts for teachers.'],
+        ['Our Mission', 'Help every student understand and enjoy learning the technology shaping their future, in a safe environment with no third-party ads and no selling of student data.'],
+      ]
+    },
+    '/contact': {
+      title: `Contact Us | ${BUSINESS_INFO.brandName}`,
+      h1: 'Contact Us',
+      description: `Contact ${BUSINESS_INFO.brandName} support for questions, payment issues and feedback.`,
+      sections: [
+        ['Get in Touch', [
+          `Email: ${BUSINESS_INFO.email}`,
+          `Support: ${BUSINESS_INFO.supportEmail}`,
+          BUSINESS_INFO.legalName ? `Legal entity: ${BUSINESS_INFO.legalName}` : '',
+          BUSINESS_INFO.phone ? `Phone: ${BUSINESS_INFO.phone}` : '',
+          BUSINESS_INFO.address ? `Address: ${BUSINESS_INFO.address}` : '',
+          `Hours: ${BUSINESS_INFO.supportHours}`
+        ].filter(Boolean).join(' | ')],
+        ['Response Time', 'We reply to most emails within 1 to 2 working days. For payment issues include your registered email, payment date, amount and transaction ID.'],
+      ]
+    },
+    '/terms': {
+      title: `Terms & Conditions | ${BUSINESS_INFO.brandName}`,
+      h1: 'Terms & Conditions',
+      description: `Terms & Conditions for using ${BUSINESS_INFO.brandName}: eligibility, paid plans, acceptable use, intellectual property and governing law.`,
+      sections: [
+        ['Eligibility & Accounts', 'Designed for learners aged 10 to 18. Users under 18 must use the service with the consent of a parent, guardian or school. You are responsible for your account credentials.'],
+        ['Paid Plans & Payments', 'Prices are shown in INR before you pay. Payments are processed securely by Razorpay. Virtual items such as XP, cookies and gems have no cash value. Refunds follow our Refund & Cancellation Policy at /refund-policy.'],
+        ['Acceptable Use', 'No cheating, bots, scraping, resale of content, security attacks or abusive content. Accounts that violate the rules may be suspended.'],
+        ['Liability & Governing Law', 'The service is provided as is. These terms are governed by the laws of India and subject to the jurisdiction of competent courts in India.'],
+      ]
+    },
+    '/refund-policy': {
+      title: `Refund & Cancellation Policy | ${BUSINESS_INFO.brandName}`,
+      h1: 'Refund & Cancellation Policy',
+      description: `Refund and cancellation policy for ${BUSINESS_INFO.brandName} digital subscriptions and purchases.`,
+      sections: [
+        ['Cancellation', 'Cancel a paid plan any time by emailing us from your registered email. Access continues until the end of the paid period.'],
+        ['Refund Eligibility', 'Refund requests are accepted within 7 days of purchase for duplicate charges, non-activation of paid features, unresolved technical problems on our side, or accidental purchases with no meaningful use.'],
+        ['Non-Refundable', 'Requests after 7 days, substantially used plans, virtual items already credited or spent, and accounts terminated for violating the Terms.'],
+        ['Timeline', 'Failed payments are auto-reversed in 5 to 7 working days. Approved refunds reach the original payment method in 5 to 10 working days. We review requests within 3 working days.'],
+        ['How to Request', `Email ${BUSINESS_INFO.email} or ${BUSINESS_INFO.supportEmail} with your username, payment date, amount and transaction ID.`],
+      ]
+    }
+  };
+  if (legalPages[cleanPath]) {
+    const page = legalPages[cleanPath];
+    const prerenderedHtml = `
+      <main class="max-w-4xl mx-auto px-6 py-12 font-sans bg-slate-950 text-slate-100">
+        <header class="mb-8 border-b border-slate-800 pb-6">
+          <h1 class="text-3xl font-black text-white">${page.h1}</h1>
+          <p class="text-sm text-slate-400 mt-2">${BUSINESS_INFO.brandName} | Last updated: ${BUSINESS_INFO.lastUpdated}</p>
+        </header>
+        <article class="space-y-6 text-sm text-slate-300">
+          ${page.sections.map(([h, t]) => `<section><h2 class="text-lg font-bold text-white mb-2">${h}</h2><p>${t}</p></section>`).join('\n')}
+        </article>
+        <footer class="mt-10 text-xs text-slate-400">
+          <a href="/about-us">About Us</a> | <a href="/contact">Contact Us</a> | <a href="/terms">Terms &amp; Conditions</a> | <a href="/privacy-policy">Privacy Policy</a> | <a href="/refund-policy">Refund Policy</a>
+        </footer>
+      </main>
+    `;
+    return {
+      title: page.title,
+      description: page.description,
+      canonicalUrl: `${baseUrl}${cleanPath}`,
+      keywords: [BUSINESS_INFO.brandName.toLowerCase(), page.h1.toLowerCase()],
+      ogType: "website",
+      ogImage: defaultOgImage,
+      schemaJson: {
+        "@context": "https://schema.org",
+        "@type": cleanPath === '/contact' ? "ContactPage" : cleanPath === '/about-us' ? "AboutPage" : "WebPage",
+        "name": page.h1,
+        "url": `${baseUrl}${cleanPath}`
       },
       prerenderedHtml
     };

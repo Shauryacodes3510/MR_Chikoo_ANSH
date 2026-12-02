@@ -797,8 +797,20 @@ export const DesktopLandingPage = memo(function DesktopLandingPage({
                 </button>
               </>
             )}
+            <a href="/about-us" className="hover:text-sky-600 cursor-pointer">
+              About Us
+            </a>
+            <a href="/contact" className="hover:text-sky-600 cursor-pointer">
+              Contact Us
+            </a>
+            <a href="/terms" className="hover:text-sky-600 cursor-pointer">
+              Terms & Conditions
+            </a>
             <a href="/privacy-policy" className="hover:text-sky-600 cursor-pointer">
               Privacy Policy
+            </a>
+            <a href="/refund-policy" className="hover:text-sky-600 cursor-pointer">
+              Refund Policy
             </a>
             <a href="/delete-account" className="hover:text-sky-600 cursor-pointer text-red-500 hover:text-red-600">
               Account Deletion

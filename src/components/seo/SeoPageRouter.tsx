@@ -9,6 +9,10 @@ import LearnDirectoryPage from './LearnDirectoryPage';
 import LearnArticlePage from './LearnArticlePage';
 import PrivacyPolicyPage from '../legal/PrivacyPolicyPage';
 import AccountDeletionPage from '../legal/AccountDeletionPage';
+import TermsPage from '../legal/TermsPage';
+import RefundPolicyPage from '../legal/RefundPolicyPage';
+import ContactPage from '../legal/ContactPage';
+import AboutUsPage from '../legal/AboutUsPage';
 import { 
   getAllSeoUnits, 
   getSeoUnitBySlug, 
@@ -43,6 +47,18 @@ export default function SeoPageRouter({ dynamicModules, onLaunchApp }: SeoPageRo
   }
   if (path === '/delete-account') {
     return <AccountDeletionPage onLaunchApp={() => onLaunchApp()} />;
+  }
+  if (path === '/terms') {
+    return <TermsPage onLaunchApp={() => onLaunchApp()} />;
+  }
+  if (path === '/refund-policy') {
+    return <RefundPolicyPage onLaunchApp={() => onLaunchApp()} />;
+  }
+  if (path === '/contact') {
+    return <ContactPage onLaunchApp={() => onLaunchApp()} />;
+  }
+  if (path === '/about-us') {
+    return <AboutUsPage onLaunchApp={() => onLaunchApp()} />;
   }
 
   // 1. What is Chikoo
