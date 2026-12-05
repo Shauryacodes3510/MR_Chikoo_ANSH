@@ -1,0 +1,31 @@
+# Deploy main to Cloud Run with client env vars passed at BUILD time.
+# Run:
+#   gcloud builds submit --config cloudbuild.yaml \
+#     --substitutions=_SERVICE=<cloud-run-service>,_REGION=<region>,_SUPABASE_URL=<https://xxxx.supabase.co>,_SUPABASE_ANON_KEY=<anon-key>
+# (anon key is a public client key; never put the service-role key here)
+substitutions:
+  _SERVICE: ""
+  _REGION: asia-southeast1
+  _SUPABASE_URL: ""
+  _SUPABASE_ANON_KEY: ""
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -t
+      - $_REGION-docker.pkg.dev/$PROJECT_ID/cloud-run-source-deploy/$_SERVICE:$BUILD_ID
+      - --build-arg=VITE_SUPABASE_URL=$_SUPABASE_URL
+      - --build-arg=VITE_SUPABASE_ANON_KEY=$_SUPABASE_ANON_KEY
+      - .
+  - name: gcr.io/cloud-builders/docker
+    args: [push, "$_REGION-docker.pkg.dev/$PROJECT_ID/cloud-run-source-deploy/$_SERVICE:$BUILD_ID"]
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - $_SERVICE
+      - --image=$_REGION-docker.pkg.dev/$PROJECT_ID/cloud-run-source-deploy/$_SERVICE:$BUILD_ID
+      - --region=$_REGION
+images:
+  - $_REGION-docker.pkg.dev/$PROJECT_ID/cloud-run-source-deploy/$_SERVICE:$BUILD_ID
