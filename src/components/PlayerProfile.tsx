@@ -31,6 +31,7 @@ import { ProfileStatsBento } from './profile/ProfileStatsBento';
 import ProfileConsistencyChart from './ProfileConsistencyChart';
 import ProfileBadgesSection from './profile/ProfileBadgesSection';
 import { ProfileShareModal } from './profile/ProfileShareModal';
+import SchoolTestEntryCard from './schooltest/SchoolTestEntryCard';
 
 interface PlayerProfileProps {
   username: string;
@@ -452,6 +453,9 @@ export default function PlayerProfile({
           pinnedBadgeIds={validPinnedBadgeIds}
           earnedBadges={earnedBadges}
         />
+
+        {/* SCHOOL TEST (team members only) */}
+        <SchoolTestEntryCard />
 
         {/* CERTIFICATE CARD */}
         <ProfileCertificateCard
