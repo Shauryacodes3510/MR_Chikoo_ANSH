@@ -1,8 +1,8 @@
 import express from "express";
+import { registerPaymentRoutes } from "./server_payments";
 import crypto from "crypto";
 import path from "path";
 import fs from "fs";
-import { createServer as createViteServer } from "vite";
 import { GoogleGenAI, Type } from "@google/genai";
 import dotenv from "dotenv";
 import { createClient } from "@supabase/supabase-js";
@@ -25,6 +25,7 @@ import {
   runJobPipeline
 } from "./src/lib/serverLessonPipeline";
 import { generateDirectChikooLesson } from "./src/lib/serverDirectLessonGenerator";
+import { registerCopilotRoutes } from "./src/lib/copilot/server/routes";
 import { generateSitemapXml, generateRobotsTxt, CHIKOO_PLATFORM_SEO } from "./src/lib/seoRegistry";
 import { resolveSeoForPath, injectSeoIntoHtml } from "./src/lib/serverSeo";
 import { redis, CACHE_TTL } from "./src/lib/redis";
@@ -110,13 +111,13 @@ async function startServer() {
     // Mitigates Cross-Site Scripting (XSS), code injection, and rogue content loading
     const cspDirectives = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://apis.google.com https://accounts.google.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://apis.google.com https://accounts.google.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://checkout.razorpay.com",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' data: https://fonts.gstatic.com",
       "img-src 'self' data: blob: https:",
       "media-src 'self' data: blob: https:",
       "connect-src 'self' https: wss: ws:",
-      "frame-src 'self' https://accounts.google.com https://*.google.com https://*.firebaseapp.com",
+      "frame-src 'self' https://accounts.google.com https://*.google.com https://*.firebaseapp.com https://api.razorpay.com https://checkout.razorpay.com",
       "frame-ancestors 'self' https://*.google.com https://*.aistudio.google.com https://aistudio.google.com https://*.run.app https://*.web.app https://*.firebaseapp.com",
       "object-src 'none'",
       "base-uri 'self'",
@@ -141,7 +142,7 @@ async function startServer() {
     // Restricts sensitive device hardware access
     res.setHeader(
       "Permissions-Policy",
-      "camera=(), geolocation=(), microphone=(self), payment=(), usb=()"
+      "camera=(), geolocation=(), microphone=(self), payment=(self \"https://checkout.razorpay.com\" \"https://api.razorpay.com\"), usb=()"
     );
 
     // 9. X-DNS-Prefetch-Control
@@ -163,6 +164,10 @@ async function startServer() {
 
   app.use(async (req, res, next) => {
     const cleanPath = req.path.replace(/\/+$/, '') || '/';
+    // Razorpay webhook: the signature is computed over the exact raw bytes, so keep the body as a Buffer
+    if (req.method === 'POST' && cleanPath === '/api/payments/razorpay-webhook') {
+      return express.raw({ type: '*/*', limit: '200kb' })(req, res, next);
+    }
     if (req.method === 'POST' && approvedLargePayloadPaths.has(cleanPath)) {
       // Admin authentication and authorization check before parsing large body (10MB limit)
       const authHeader = req.headers.authorization;
@@ -233,28 +238,52 @@ async function startServer() {
     }
   }
 
+  // Why a request was NOT treated as admin. Safe to log: no token / key / email is ever included.
+  type AdminDenyReason =
+    | 'no_bearer_header'
+    | 'empty_token'
+    | 'no_supabase_client'
+    | 'anon_key_fallback_rls_blocks_profiles'
+    | 'invalid_or_expired_token'
+    | 'profile_query_error'
+    | 'no_profile_row'
+    | 'is_admin_false'
+    | 'exception';
+
   async function isAdmin(req: express.Request): Promise<boolean> {
+    const deny = (reason: AdminDenyReason, extra?: string): false => {
+      (req as any).adminDenyReason = reason;
+      console.warn(`[isAdmin] DENY reason=${reason}${extra ? ' ' + extra : ''} path=${req.path}`);
+      return false;
+    };
+
     // 1. Strict Supabase Bearer token verification
     const authHeader = req.headers.authorization;
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
-      return false;
+      return deny('no_bearer_header');
     }
 
     const token = authHeader.replace(/^Bearer\s+/i, '').trim();
     if (!token) {
-      return false;
+      return deny('empty_token');
     }
 
     const client = getSupabaseServer();
     if (!client) {
-      return false;
+      return deny('no_supabase_client');
+    }
+
+    // Without the service-role key the server falls back to the anon key,
+    // and then RLS hides every profile row (profiles are only visible to their owner).
+    if (!process.env.SUPABASE_SERVICE_ROLE_KEY && !process.env.SUPABASE_SERVICE_KEY) {
+      console.warn("[isAdmin] SUPABASE_SERVICE_ROLE_KEY is missing - using anon key, profiles lookup will fail under RLS");
     }
 
     try {
       // Cryptographically verify user identity using server-side Supabase Auth
       const { data: { user }, error: authErr } = await client.auth.getUser(token);
       if (authErr || !user || !user.id) {
-        return false;
+        return deny('invalid_or_expired_token', authErr ? `authErr=${authErr.message}` : undefined);
       }
 
       // Query database profile strictly by verified authenticated user ID
@@ -264,14 +293,21 @@ async function startServer() {
         .eq("id", user.id)
         .maybeSingle();
 
-      if (profErr || !profile) {
-        return false;
+      if (profErr) {
+        return deny('profile_query_error', `code=${profErr.code} msg=${profErr.message}`);
+      }
+      if (!profile) {
+        const noService = !process.env.SUPABASE_SERVICE_ROLE_KEY && !process.env.SUPABASE_SERVICE_KEY;
+        return deny(noService ? 'anon_key_fallback_rls_blocks_profiles' : 'no_profile_row', `uid=${user.id}`);
+      }
+      if (profile.is_admin !== true) {
+        return deny('is_admin_false', `uid=${user.id}`);
       }
 
-      return profile.is_admin === true;
+      return true;
     } catch (authErr) {
       console.warn("[isAdmin] Supabase auth check exception:", authErr);
-      return false;
+      return deny('exception');
     }
   }
 
@@ -365,6 +401,9 @@ async function startServer() {
   const checkAiRateLimitAndAuth = checkDistributedAiRateLimit;
 
   // Health check endpoint
+  // Razorpay: create-order / verify / webhook (see server_payments.ts)
+  registerPaymentRoutes(app, getSupabaseServer);
+
   app.get("/api/health", (req, res) => {
     res.setHeader("Content-Type", "application/json");
     res.json({ status: "ok", timestamp: new Date().toISOString() });
@@ -558,33 +597,60 @@ async function startServer() {
 
       let modulesData: any[] = [];
       let lessonsData: any[] = [];
+      const warnings: string[] = [];
 
       try {
         const [modulesRes, lessonsRes] = await Promise.all([
           client.from("modules").select("*").order("order", { ascending: true }),
           client.from("lessons").select("*").order("order_index", { ascending: true })
         ]);
+        if (modulesRes.error) warnings.push(`modules: ${modulesRes.error.message}`);
+        if (lessonsRes.error) warnings.push(`lessons: ${lessonsRes.error.message}`);
         modulesData = modulesRes.data || [];
         lessonsData = lessonsRes.data || [];
       } catch (queryErr) {
         console.warn("[Curriculum Query Warning]:", queryErr);
+        warnings.push(`query threw: ${(queryErr as any)?.message || queryErr}`);
       }
 
       // Retry without ordering if ordering failed or returned empty
       if (modulesData.length === 0) {
         const mRetry = await client.from("modules").select("*");
+        if (mRetry.error) warnings.push(`modules retry: ${mRetry.error.message}`);
         modulesData = mRetry.data || [];
       }
       if (lessonsData.length === 0) {
         const lRetry = await client.from("lessons").select("*");
+        if (lRetry.error) warnings.push(`lessons retry: ${lRetry.error.message}`);
         lessonsData = lRetry.data || [];
       }
 
-      const responsePayload = {
+      // Last resort: one big "select *" on lessons (large JSONB) can time out.
+      // Fetch module by module instead.
+      if (lessonsData.length === 0 && modulesData.length > 0) {
+        const perModule = await Promise.all(
+          modulesData.map(async (m: any) => {
+            const r = await client.from("lessons").select("*").eq("module_id", m.id);
+            if (r.error) warnings.push(`lessons[${m.id}]: ${r.error.message}`);
+            return r.data || [];
+          })
+        );
+        lessonsData = perModule.flat();
+      }
+
+      if (warnings.length > 0) {
+        console.warn("[Curriculum Warnings]:", warnings);
+      }
+      if (modulesData.length > 0 && lessonsData.length === 0) {
+        console.warn("[Curriculum] modules loaded but lessons table returned 0 rows for this Supabase project.");
+      }
+
+      const responsePayload: any = {
         success: true,
         modules: modulesData,
         lessons: lessonsData
       };
+      if (warnings.length > 0) responsePayload.warnings = warnings;
 
       if (lessonsData.length > 0) {
         await redis?.set('curriculum_data', JSON.stringify(responsePayload), 'EX', CACHE_TTL).catch(err => logProductionError('redis_set', 'server.ts', 'network', err));
@@ -1561,7 +1627,8 @@ Strict Requirements:
   // Serve service worker sw.js dynamically
   app.get("/sw.js", (req, res) => {
     res.setHeader("Content-Type", "application/javascript");
-    res.sendFile(path.join(process.cwd(), "sw.js"));
+    const swPublic = path.join(process.cwd(), "public", "sw.js");
+    res.sendFile(fs.existsSync(swPublic) ? swPublic : path.join(process.cwd(), "sw.js"));
   });
 
   // Serve PWA manifest
@@ -3488,6 +3555,9 @@ Tone Guidelines:
     }
   });
 
+  // AI Copilot v1 (Wave 2): /api/copilot/ask | action | audit (admin only, nothing is saved server-side)
+  registerCopilotRoutes(app, { isAdmin });
+
   // Admin High-Quality TTS Generation Pipeline:
   // Strictly uses the actual screen text approved by admin without AI rewriting.
   // Generates MP3, uploads to Supabase story_audio bucket, and updates lesson_screen_audio.
@@ -5026,11 +5096,18 @@ Return your response as a JSON object with a single "messages" field which is an
     next(err);
   });
 
+  // Vercel serverless: static files + SPA fallback are handled by Vercel (see vercel.json),
+  // so we only need the API app. No vite, no static serving, no app.listen().
+  if (process.env.VERCEL) {
+    return app;
+  }
+
   // Vite server integration
   const isProdBundle = import.meta.url.includes('/dist/') || (typeof __filename !== 'undefined' && __filename.endsWith('.cjs'));
   const isProduction = process.env.NODE_ENV === "production" || isProdBundle;
 
   if (!isProduction) {
+    const { createServer: createViteServer } = await import("vite");
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: "spa",
@@ -5128,9 +5205,13 @@ Return your response as a JSON object with a single "messages" field which is an
       console.error("Failed to seed server-side analytical events:", se);
     }
   });
+
+  return app;
 }
 
-startServer().catch(err => {
+export const appReady = startServer().catch(err => {
   console.error("Failed to start custom express server:", err);
+  throw err;
 });
-export {};
+// Avoid unhandled-rejection crash on Cloud Run / dev (error is already logged above)
+appReady.catch(() => {});

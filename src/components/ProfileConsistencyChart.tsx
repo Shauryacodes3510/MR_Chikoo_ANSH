@@ -1,139 +1,154 @@
 import * as React from 'react';
-import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Cell } from 'recharts';
-import { Sparkles, Activity, AlertCircle } from 'lucide-react';
-
-interface ChartDataPoint {
-  day: string;
-  gems: number;
-  lessons: number;
-  isToday?: boolean;
-}
+import {
+  getThisWeekCalendar,
+  type DayActivityRecord,
+  type HeatmapDay,
+} from '../lib/streakCalendarStorage';
 
 interface ProfileConsistencyChartProps {
   streak: number;
+  bestStreak?: number;
+  sessionUser?: string;
 }
 
-export default function ProfileConsistencyChart({ streak }: ProfileConsistencyChartProps) {
-  // Generate real dynamic data for the last 7 days ending with today based on the user's active streak!
-  const data = React.useMemo<ChartDataPoint[]>(() => {
-    const daysOfWeek = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-    const result: ChartDataPoint[] = [];
-    const today = new Date();
+const INTENSITY_CLASSES: Record<HeatmapDay['intensity'], string> = {
+  0: 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400',
+  1: 'bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 border border-amber-300/70 dark:border-amber-700/60',
+  2: 'bg-orange-400 text-white shadow-xs',
+  3: 'bg-gradient-to-tr from-orange-500 to-rose-500 text-white shadow-xs',
+};
 
-    for (let i = 6; i >= 0; i--) {
-      const d = new Date();
-      d.setDate(today.getDate() - i);
-      const dayName = daysOfWeek[d.getDay()];
-      const isToday = i === 0;
+export default function ProfileConsistencyChart({
+  streak,
+  bestStreak,
+  sessionUser,
+}: ProfileConsistencyChartProps) {
+  const days = React.useMemo<HeatmapDay[]>(
+    () => getThisWeekCalendar(sessionUser, streak),
+    [sessionUser, streak]
+  );
 
-      // Determine if this day is part of the active streak
-      const isActiveInStreak = i < streak;
+  const [selectedDateKey, setSelectedDateKey] = React.useState<string | null>(null);
 
-      // If active in streak, calculate realistic lessons and cookies; otherwise 0
-      const lessonsCompleted = isActiveInStreak ? (1 + (d.getDate() % 2)) : (isToday && streak > 0 ? 1 : 0);
-      const cookiesEarned = lessonsCompleted > 0 ? (lessonsCompleted * 15 + (d.getDate() % 10)) : 0;
+  const todayRecord: DayActivityRecord | undefined = days.find((d) => d.isToday);
+  const isTodayDone = Boolean(todayRecord?.isActive);
+  const resolvedBestStreak = Math.max(streak, bestStreak ?? 0);
 
-      result.push({
-        day: dayName,
-        gems: cookiesEarned,
-        lessons: lessonsCompleted,
-        isToday,
-      });
-    }
-    return result;
-  }, [streak]);
+  const selectedDay = React.useMemo(
+    () => days.find((day) => day.dateKey === selectedDateKey) ?? null,
+    [days, selectedDateKey]
+  );
 
-  // Custom Tooltip with styled Tailwind UI
-  const CustomTooltip = ({ active, payload }: any) => {
-    if (active && payload && payload.length) {
-      const item = payload[0].payload as ChartDataPoint;
-      return (
-        <div className="bg-slate-900/90 border border-slate-800 text-white px-3 py-2 rounded-xl text-[11px] shadow-md backdrop-blur-xs font-sans">
-          <p className="font-extrabold text-slate-200">{item.isToday ? `Today (${item.day})` : item.day}</p>
-          <div className="flex flex-col gap-1 mt-1 font-bold">
-            <span className="text-amber-500 flex items-center gap-1"><img src="/cookies.webp" alt="Cookies" className="w-3.5 h-3.5 object-contain shrink-0" /> +{item.gems} Cookies</span>
-            <span className="text-emerald-400">⚡ {item.lessons} Lesson{item.lessons !== 1 ? 's' : ''} Done</span>
-          </div>
-        </div>
-      );
-    }
-    return null;
+  const handleToggleDay = (dateKey: string, isFuture: boolean) => {
+    if (isFuture) return;
+    setSelectedDateKey((prev) => (prev === dateKey ? null : dateKey));
   };
 
   return (
-    <div 
-      className="bg-white border-2 border-slate-150 rounded-[2.25rem] p-5 shadow-sm space-y-4 hover:border-sky-300 hover:shadow-md transition-all duration-300 relative overflow-hidden"
+    <div
       id="profile-consistency-chart-container"
+      className="bg-white dark:bg-[#13192b] border border-[#E8ECF3] dark:border-slate-800 rounded-2xl p-3.5 shadow-xs space-y-3 relative overflow-hidden font-display"
     >
-      {/* Background soft overlay accent */}
-      <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-sky-100/30 to-transparent rounded-bl-full pointer-events-none" />
-
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="p-1.5 bg-sky-50 rounded-lg text-sky-500">
-            <Activity size={16} />
+      {/* Top Row: Flame + Streak Count + Best + Today Status Pill */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2.5">
+          <div className="w-9 h-9 rounded-xl bg-orange-50 dark:bg-orange-950/50 border border-orange-100 dark:border-orange-900/60 flex items-center justify-center shrink-0">
+            <img
+              src="/streak.webp"
+              alt="Streak flame"
+              className={`w-6 h-6 object-contain ${
+                streak > 0 ? 'chikoo-flame-glow' : 'opacity-45 grayscale'
+              }`}
+            />
           </div>
           <div>
-            <h3 className="font-display font-black text-slate-800 text-[13px] leading-tight">
-              Learning Consistency
+            <h3 className="font-display font-black text-[#172033] dark:text-slate-100 text-sm leading-tight">
+              {streak}-Day Streak
             </h3>
-            <p className="text-[10px] text-slate-400 font-extrabold uppercase mt-0.5 tracking-wider">
-              Last 7 Days
+            <p className="text-xs font-semibold text-[#718096] dark:text-slate-400">
+              Best: {resolvedBestStreak}d · This Week
             </p>
           </div>
         </div>
-        <span className="text-[9px] font-black uppercase tracking-wider bg-sky-50 text-sky-600 px-2 py-0.5 rounded-md border border-sky-100 flex items-center gap-1">
-          <Sparkles size={8} /> Active Streak
-        </span>
+
+        {isTodayDone ? (
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70">
+            ✅ Today done
+          </span>
+        ) : (
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70">
+            ⚡ 1 lesson today
+          </span>
+        )}
       </div>
 
-      <div className="h-[130px] w-full font-display">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={data} margin={{ top: 5, right: 5, left: -25, bottom: 0 }}>
-            <XAxis 
-              dataKey="day" 
-              axisLine={false} 
-              tickLine={false} 
-              tick={{ fill: '#94a3b8', fontSize: 10, fontWeight: 700 }}
-            />
-            <YAxis 
-              axisLine={false}
-              tickLine={false}
-              tick={{ fill: '#cbd5e1', fontSize: 9, fontWeight: 600 }}
-              allowDecimals={false}
-            />
-            <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(238, 242, 255, 0.4)' }} />
-            <Bar 
-              dataKey="gems" 
-              radius={[6, 6, 0, 0]}
-              barSize={16}
-            >
-              {data.map((entry, index) => (
-                <Cell 
-                  key={`cell-${index}`} 
-                  fill={entry.isToday ? '#0ea5e9' : '#e2e8f0'} 
-                  className={entry.isToday ? 'drop-shadow-[0_2px_8px_rgba(14,165,233,0.3)]' : ''}
-                />
-              ))}
-            </Bar>
-          </BarChart>
-        </ResponsiveContainer>
+      {/* Compact 7-Day (Mon–Sun) This Week Strip */}
+      <div className="grid grid-cols-7 gap-1.5">
+        {days.map((day) => {
+          const isSelected = selectedDateKey === day.dateKey;
+          const intensityClass = day.isFuture
+            ? 'bg-slate-50 dark:bg-slate-900/60 text-slate-300 dark:text-slate-600 cursor-default'
+            : INTENSITY_CLASSES[day.intensity];
+          const ringClass = day.isToday
+            ? 'ring-2 ring-amber-400 ring-offset-1 dark:ring-offset-[#13192b]'
+            : isSelected
+              ? 'ring-2 ring-slate-400 dark:ring-slate-500 ring-offset-1 dark:ring-offset-[#13192b]'
+              : '';
+
+          const labelSummary = day.isFuture
+            ? `${day.formattedDate}: Upcoming`
+            : day.lessonsCompleted > 0
+              ? `${day.formattedDate}: ${day.lessonsCompleted} lesson${
+                  day.lessonsCompleted === 1 ? '' : 's'
+                }, +${day.cookiesEarned} cookies`
+              : `${day.formattedDate}: Rest day`;
+
+          return (
+            <div key={day.dateKey} className="flex flex-col items-center gap-1">
+              <span className="text-[11px] font-bold text-[#718096] dark:text-slate-400">
+                {day.dayInitial}
+              </span>
+              <button
+                type="button"
+                disabled={day.isFuture}
+                onClick={() => handleToggleDay(day.dateKey, day.isFuture)}
+                aria-label={labelSummary}
+                aria-pressed={isSelected}
+                title={labelSummary}
+                className={`w-full h-8 rounded-xl flex items-center justify-center text-xs font-bold transition-transform duration-150 ${
+                  day.isFuture ? '' : 'hover:scale-105 active:scale-95 cursor-pointer'
+                } focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${intensityClass} ${ringClass}`}
+              >
+                {day.dayNumber}
+              </button>
+            </div>
+          );
+        })}
       </div>
 
-      <div className="bg-[#f0f9ff] border border-sky-100 p-3.5 rounded-2xl flex items-start gap-2.5">
-        <AlertCircle size={14} className="text-sky-500 shrink-0 mt-0.5" />
-        <p className="text-[11px] text-sky-850 font-medium leading-relaxed">
-          {streak >= 3 ? (
-            <span>
-              Awesome <strong>{streak}-day streak</strong>! You are finishing your daily learning challenges perfectly. Keep this fire burning to conquer space rank heights.
-            </span>
-          ) : (
-            <span>
-              You're on a <strong>{streak}-day streak</strong>! Continue your daily lessons today to build study habit muscle and secure bonus Cookies.
-            </span>
-          )}
-        </p>
-      </div>
+      {/* Inline Tooltip Strip */}
+      {selectedDay && (
+        <div
+          role="status"
+          className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs font-bold text-[#172033] dark:text-slate-200"
+        >
+          <span>
+            {selectedDay.lessonsCompleted > 0
+              ? `${selectedDay.formattedDate}: ${selectedDay.lessonsCompleted} ${
+                  selectedDay.lessonsCompleted === 1 ? 'lesson' : 'lessons'
+                } · +${selectedDay.cookiesEarned} 🍪`
+              : `${selectedDay.formattedDate}: Rest day`}
+          </span>
+          <button
+            type="button"
+            onClick={() => setSelectedDateKey(null)}
+            aria-label="Close day details"
+            className="text-[11px] font-bold text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 px-1 cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+      )}
     </div>
   );
 }
