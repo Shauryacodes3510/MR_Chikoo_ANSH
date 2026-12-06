@@ -10,12 +10,12 @@ interface DesktopLandingPageProps {
 }
 
 const GIFTS = [
-  { n: 'MacBook Neo', c: 'Grand Prize', i: 'laptop', g: 'from-slate-600 to-slate-900', big: true },
-  { n: 'iPad', c: 'Spotlight Gift', i: 'tablet', g: 'from-sky-400 to-blue-600', big: false },
-  { n: 'boAt Headphones', c: 'Spotlight Gift', i: 'headphones', g: 'from-rose-400 to-red-600', big: false },
-  { n: 'Claude Pro', c: 'AI Tool · 1 Month', l: 'C', g: 'from-orange-300 to-orange-500', big: false },
-  { n: 'ChatGPT Plus', c: 'AI Tool · 1 Month', l: 'G', g: 'from-emerald-400 to-teal-600', big: false },
-  { n: 'Gamma Pro', c: 'AI Tool · 1 Month', l: 'γ', g: 'from-fuchsia-400 to-purple-600', big: false },
+  { n: 'MacBook Neo', c: 'Grand Prize', img: '/gifts/macbook-neo.webp', fit: 'object-contain p-2 bg-[#f5f5f7]', big: true },
+  { n: 'iPad', c: 'Spotlight Gift', img: '/gifts/ipad.webp', fit: 'object-contain p-2 bg-white', big: false },
+  { n: 'boAt Headphones', c: 'Spotlight Gift', img: '/gifts/boat-headphones.jpg', fit: 'object-cover bg-slate-900', big: false },
+  { n: 'Claude Pro', c: 'AI Tool · 1 Month', img: '/gifts/claude-pro.jpg', fit: 'object-contain p-2 bg-[#d97757]', big: false },
+  { n: 'ChatGPT Plus', c: 'AI Tool · 1 Month', img: '/gifts/chatgpt-plus.png', fit: 'object-contain p-2 bg-white', big: false },
+  { n: 'Gamma Pro', c: 'AI Tool · 1 Month', img: '/gifts/gamma-pro.png', fit: 'object-contain p-2 bg-gradient-to-b from-[#0f1c4d] to-[#28449c]', big: false },
 ];
 
 const ZONES = [
@@ -338,12 +338,13 @@ export function DesktopLandingPage({
                       GRAND PRIZE
                     </span>
                   )}
-                  <div className={`${x.big ? 'h-44' : 'h-32'} rounded-2xl bg-gradient-to-br ${x.g} flex items-center justify-center text-white`}>
-                    {x.i ? (
-                      <svg className={`ico ${x.big ? 'w-20 h-20' : 'w-12 h-12'}`}><use href={`#i-${x.i}`} /></svg>
-                    ) : (
-                      <span className="text-6xl font-black">{x.l}</span>
-                    )}
+                  <div className={`${x.big ? 'h-44' : 'h-32'} rounded-2xl overflow-hidden flex items-center justify-center border border-slate-100`}>
+                    <img
+                      src={x.img}
+                      alt={x.n}
+                      loading="lazy"
+                      className={`w-full h-full ${x.fit}`}
+                    />
                   </div>
                   <h3 className={`font-extrabold text-slate-900 mt-3 ${x.big ? 'text-2xl' : 'text-lg'}`}>{x.n}</h3>
                   <div className="text-xs font-semibold text-slate-500 mb-2">{x.c}</div>
