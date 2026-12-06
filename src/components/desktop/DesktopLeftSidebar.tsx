@@ -100,7 +100,7 @@ export const DesktopLeftSidebar = memo(function DesktopLeftSidebar({
       id: 'tour-desktop-rewards',
       viewKey: 'rewards_store',
       label: t('navigation.rewards', 'Rewards Store'),
-      badgeText: null,
+      badgeText: 'Coming Soon',
       badgeDot: false,
       icon: rewardsIcon,
       activeColor: 'text-purple-600 bg-purple-500/10 border-purple-400/40 shadow-[0_2px_10px_rgba(168,85,247,0.12)]'

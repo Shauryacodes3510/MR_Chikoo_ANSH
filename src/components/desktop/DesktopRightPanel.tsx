@@ -735,6 +735,9 @@ export const DesktopRightPanel = memo(function DesktopRightPanel({
               <h3 className="font-display font-black text-sm text-slate-800 dark:text-white">
                 {t('rewards.title', 'Rewards Vault')}
               </h3>
+              <span className="px-1.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-600 dark:text-amber-300 font-black text-[9px] uppercase tracking-wider">
+                Coming Soon
+              </span>
             </div>
 
             <button
