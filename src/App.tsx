@@ -46,6 +46,8 @@ const ChikooCinematicModal = lazy(() => import('./components/ChikooCinematicModa
 const CookieWheel = lazy(() => import('./components/CookieWheel'));
 const DesktopLandingPage = lazy(() => import('./components/desktop/DesktopLandingPage'));
 const AITestView = lazy(() => import('./components/AITestView'));
+const TeamOnlyRoute = lazy(() => import('./components/schooltest/TeamOnlyRoute'));
+const SchoolTestPage = lazy(() => import('./components/schooltest/SchoolTestPage'));
 const CertificatePaywallScreen = lazy(() => import('./components/certificate/CertificatePaywallScreen'));
 import { DesktopLeftSidebar } from './components/desktop/DesktopLeftSidebar';
 import { DesktopRightPanel } from './components/desktop/DesktopRightPanel';
@@ -3094,6 +3096,22 @@ function AppContent() {
             username={username || sessionUser || 'Explorer'}
             onNavigateSeo={(path) => navigateTo(path)}
           />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
+  // Team-only school test. Anyone who is not profiles.is_team_member sees a 404 (URL unchanged).
+  if (cleanPath === '/school-test') {
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<div className="fixed inset-0 z-[999] bg-[#FFFDF5]" />}>
+          <TeamOnlyRoute
+            isRestoringSession={isRestoringSession}
+            onGoHome={() => navigateTo(hasLocalUserCache ? '/app' : '/')}
+          >
+            <SchoolTestPage onExit={() => navigateTo('/app')} />
+          </TeamOnlyRoute>
         </Suspense>
       </ErrorBoundary>
     );
