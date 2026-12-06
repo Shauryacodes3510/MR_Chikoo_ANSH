@@ -39,19 +39,16 @@ function readSeenIds(): Set<number> {
 }
 
 /**
- * Builds one test: exactly 1 random question from each of the 15 sections
- * (sections stay in order, so the test flows from AI basics to responsible AI).
- * Options are shuffled every time. Questions seen in earlier attempts on this
- * device are skipped until a section has shown all of its questions.
+ * Builds one test: exactly 1 random question from each of the 15 topics
+ * (5 questions per topic => 20% chance for each question on every attempt).
+ * Options are Fisher-Yates shuffled every time (25% chance per slot A/B/C/D).
  */
 export function buildTest(): Question[] {
-  const seen = readSeenIds();
   const test: Question[] = [];
 
   for (let section = 1; section <= SECTION_COUNT; section++) {
     const pool = QUESTION_BANK.filter((q) => q.section === section);
-    const fresh = pool.filter((q) => !seen.has(q.id));
-    const chosen = pickRandom(fresh.length > 0 ? fresh : pool);
+    const chosen = pickRandom(pool);
 
     const options = shuffle([chosen.correct, ...chosen.distractors]);
     test.push({
