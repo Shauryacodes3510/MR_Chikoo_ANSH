@@ -101,6 +101,7 @@ interface LessonSessionProps {
   performance: UserPerformance;
   onClose: () => void;
   onComplete: (xpEarned: number, accuracy: number, finalStreak: number) => void;
+  onAutoSave?: (xpEarned: number, accuracy: number, finalStreak: number) => void;
   onStreakRestore?: (amount: number, streak: number) => void;
   onQuestionAnswered?: (isCorrect: boolean) => void;
   onRefillEnergy?: () => void;
@@ -219,6 +220,7 @@ export default function LessonSession({
   performance, 
   onClose, 
   onComplete, 
+  onAutoSave,
   onStreakRestore, 
   onQuestionAnswered,
   onRefillEnergy,
@@ -444,6 +446,7 @@ export default function LessonSession({
 
   // Completion submission lock to prevent duplicate completion events
   const isCompletingRef = useRef(false);
+  const hasAutoSavedRef = useRef(false);
   const [isCompleting, setIsCompleting] = useState(false);
 
   // Synchronized count-up animation for lesson completion metrics
@@ -466,6 +469,15 @@ export default function LessonSession({
       const accuracyPct = isNaN(finalAccuracy) ? 100 : Math.round(finalAccuracy * 100);
       const isChallengeOrGuardian = lesson.isChallenge || lesson.isBonus;
       const didPass = !isChallengeOrGuardian || finalAccuracy >= 0.6;
+
+      if (didPass && !hasAutoSavedRef.current && onAutoSave) {
+        hasAutoSavedRef.current = true;
+        onAutoSave(
+          Number(lesson.xpReward || (lesson as any).xp_reward || 100),
+          isNaN(finalAccuracy) ? 1.0 : finalAccuracy,
+          maxSessionStreak || 1
+        );
+      }
       
       if (didPass) {
         soundManager.play('complete');

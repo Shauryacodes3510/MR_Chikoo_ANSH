@@ -593,6 +593,7 @@ function AppContent() {
   const [bootError, setBootError] = useState<string | null>(null);
   const [retryBootNonce, setRetryBootNonce] = useState(0);
   const [lessonAttempt, setLessonAttempt] = useState(0);
+  const autoSavedLessonAttemptRef = useRef<string | null>(null);
   const [assetsLoaded, setAssetsLoaded] = useState(false);
   const [showAppSplash, setShowAppSplash] = useState(false);
   const [isQuestDetailsOpen, setIsQuestDetailsOpen] = useState(false);
@@ -2433,13 +2434,35 @@ function AppContent() {
     }
   };
 
-  const handleLessonComplete = useCallback((earnedXp: number, sessionAccuracy: number, finalStreak: number) => {
+  const handleLessonComplete = useCallback((
+    earnedXp: number,
+    sessionAccuracy: number,
+    finalStreak: number,
+    options?: { persistOnly?: boolean }
+  ) => {
     if (!activeLesson) {
       console.warn('[handleLessonComplete] Called with null activeLesson');
       return;
     }
     const currentLesson = activeLesson;
     const lessonId = String(currentLesson.id || '');
+    const attemptKey = `${lessonId}_${lessonAttempt}`;
+    const persistOnly = options?.persistOnly === true;
+
+    // If Continue is clicked after auto-save already persisted this attempt, close cleanly right away
+    if (!persistOnly && autoSavedLessonAttemptRef.current === attemptKey) {
+      autoSavedLessonAttemptRef.current = null;
+      setActiveLesson(null);
+      setLoadingLesson(null);
+      setLessonAttempt(0);
+      setShowGlobalConfetti(true);
+      soundManager.play('complete');
+      return;
+    }
+
+    if (persistOnly && autoSavedLessonAttemptRef.current === attemptKey) {
+      return;
+    }
 
     // Idempotency: Prevent concurrent/rapid in-flight executions for the same lesson
     if (isCompletingLessonRef.current === lessonId) return;
@@ -2454,10 +2477,16 @@ function AppContent() {
       const didPass = sessionAccuracy >= 0.6; // 60% passing rule for challenges and guardians
 
       if (requiresPassRule && !didPass) {
-        // Failed to meet the 80% passing rule, close session cleanly and do not mark completed
-        setActiveLesson(null);
-        setLoadingLesson(null);
+        if (!persistOnly) {
+          // Failed to meet the passing rule, close session cleanly and do not mark completed
+          setActiveLesson(null);
+          setLoadingLesson(null);
+        }
         return;
+      }
+
+      if (persistOnly) {
+        autoSavedLessonAttemptRef.current = attemptKey;
       }
 
       const rawPackId = lessonId.startsWith('practice_') 
@@ -2658,11 +2687,13 @@ function AppContent() {
         });
       }
 
-      // Unmount the lesson component immediately to release memory & return to Adventure
-      setActiveLesson(null);
-      setLoadingLesson(null);
-      setShowGlobalConfetti(true);
-      soundManager.play('complete');
+      // Unmount the lesson component immediately to release memory & return to Adventure (unless auto-saving in background)
+      if (!persistOnly) {
+        setActiveLesson(null);
+        setLoadingLesson(null);
+        setShowGlobalConfetti(true);
+        soundManager.play('complete');
+      }
 
       // Dispatch global event for streak flame growth animation in header
       if (typeof window !== 'undefined') {
@@ -2782,13 +2813,15 @@ function AppContent() {
       setLoadingLesson(null);
     } finally {
       if (import.meta.env.DEV) console.timeEnd('[handleLessonComplete]');
-      setLessonAttempt(0);
+      if (!persistOnly) {
+        setLessonAttempt(0);
+      }
       // Release in-flight lock on next tick
       setTimeout(() => {
         isCompletingLessonRef.current = null;
       }, 500);
     }
-  }, [activeLesson, completedLessons, adventureModules, adventureLauncher, sessionUser, accuracy, streak, earnedBadges, totalChestsClaimed, bookmarkedLessons, xp, triggerCelebration, preloadNextLesson, handleChallengeComplete, saveProfileUpdates]);
+  }, [activeLesson, lessonAttempt, completedLessons, adventureModules, adventureLauncher, sessionUser, accuracy, streak, earnedBadges, totalChestsClaimed, bookmarkedLessons, xp, triggerCelebration, preloadNextLesson, handleChallengeComplete, saveProfileUpdates]);
 
   const handleDailyChallengeComplete = useCallback(async (challenge: DailyChallenge) => {
     const claimId = `daily_challenge_${challenge.id}`;
@@ -3676,7 +3709,11 @@ function AppContent() {
                     setLoadingLesson(null);
                     setLessonAttempt(0);
                   }}
-                  onRetryLesson={() => setLessonAttempt(a => a + 1)}
+                  onRetryLesson={() => {
+                    autoSavedLessonAttemptRef.current = null;
+                    setLessonAttempt(a => a + 1);
+                  }}
+                  onAutoSave={(earnedXp, acc, st) => handleLessonComplete(earnedXp, acc, st, { persistOnly: true })}
                   onComplete={handleLessonComplete}
                   onStreakRestore={handleRestoreEnergy}
                   onQuestionAnswered={(correct) => {
