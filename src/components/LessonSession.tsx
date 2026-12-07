@@ -1742,8 +1742,8 @@ export default function LessonSession({
           isCompletingRef.current = true;
           setTimeout(() => { isCompletingRef.current = false; }, 2000);
           setIsCompleting(true);
-          exitFullscreen();
           requestAnimationFrame(() => {
+            exitFullscreen();
             try {
               onComplete(Number(lesson.xpReward || (lesson as any).xp_reward || 100), isNaN(finalAccuracy) ? 1.0 : finalAccuracy, maxSessionStreak || 1);
             } catch (err) {
