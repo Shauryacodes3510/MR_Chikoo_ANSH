@@ -57,7 +57,7 @@ import SeoPageRouter from './components/seo/SeoPageRouter';
 import { schoolService, School } from './lib/schoolService';
 import { useLearningPathsAndPacksQuery } from './hooks/useLearningPathsAndPacksQuery';
 import { getBattlePoolsAsync, getChallengePacksAsync, getPuzzlePacksAsync, getRankFromTrophies, getChallengePacks, getPuzzlePacks, ChallengePack, PuzzlePack, DEFAULT_CHALLENGE_PACKS, ensureUuid, mapChallengePackToLesson } from './lib/practiceStoreNew';
-import { getChapter, fetchProductionCurriculum } from './lib/curriculumLoader';
+import { getChapter, fetchProductionCurriculum, USE_LIGHT_CURRICULUM } from './lib/curriculumLoader';
 import { getFifteenPremiumChallenges } from './lib/premiumChallengesGenerator';
 import { AI_CURRICULUM, Lesson, PRACTICE_CURRICULUM, Challenge, getAdventureNodesForModule } from './lib/content';
 import { DAILY_CHALLENGES, syncDailyChallengesWithSupabase, getRequiredWorld1DailyChallenges } from './lib/dailyChallenges';
@@ -441,7 +441,7 @@ function AppContent() {
           .channel('modules-realtime-sync')
           .on('postgres_changes', { event: '*', schema: 'public', table: 'modules' }, async () => {
             try {
-              await fetchProductionCurriculum();
+              await fetchProductionCurriculum({ light: USE_LIGHT_CURRICULUM });
             } catch (e) {
               console.error("Realtime modules update failed", e);
             }
@@ -452,7 +452,7 @@ function AppContent() {
           .channel('lessons-realtime-sync')
           .on('postgres_changes', { event: '*', schema: 'public', table: 'lessons' }, async () => {
             try {
-              await fetchProductionCurriculum();
+              await fetchProductionCurriculum({ light: USE_LIGHT_CURRICULUM });
             } catch (e) {
               console.error("Realtime lessons update failed", e);
             }
@@ -1065,7 +1065,7 @@ function AppContent() {
         if (!authUserId) {
           console.log(`[DATA_INIT] No authUserId (preview/offline fallback). Loading local profile & curriculum.`);
           try {
-            await fetchProductionCurriculum();
+            await fetchProductionCurriculum({ light: USE_LIGHT_CURRICULUM });
           } catch (_) {}
           if (isMounted) {
             setIsProfileReady(true);
@@ -1082,7 +1082,7 @@ function AppContent() {
         } catch (pErr) {
           console.warn("[App] initProfile error or missing auth user id:", pErr);
           try {
-            await fetchProductionCurriculum();
+            await fetchProductionCurriculum({ light: USE_LIGHT_CURRICULUM });
           } catch (_) {}
           if (isMounted) {
             setIsProfileReady(true);
@@ -1095,7 +1095,7 @@ function AppContent() {
         if (!profile || !profile.id || profile.id !== authUserId) {
           console.log(`[DATA_INIT] profileReady fallback reached: using local profile data`);
           try {
-            await fetchProductionCurriculum();
+            await fetchProductionCurriculum({ light: USE_LIGHT_CURRICULUM });
           } catch (_) {}
           if (isMounted) {
             setIsProfileReady(true);
@@ -1114,7 +1114,7 @@ function AppContent() {
         // Step 2: Downstream user-data initialization starts strictly AFTER profile is ready:
         // Sync custom modules and lessons from database
         try {
-          await fetchProductionCurriculum();
+          await fetchProductionCurriculum({ light: USE_LIGHT_CURRICULUM });
           setCurriculumVersion(prev => prev + 1);
           bootMark('curriculum:done');
         } catch (syncErr: any) {
@@ -1266,7 +1266,7 @@ function AppContent() {
           return;
         }
         try {
-          await fetchProductionCurriculum();
+          await fetchProductionCurriculum({ light: USE_LIGHT_CURRICULUM });
         } catch (syncErr: any) {
           console.error("Critical: Curriculum database fetch failed in fallback:", syncErr);
           setLocalCurriculumError(syncErr);
@@ -1285,6 +1285,14 @@ function AppContent() {
       clearTimeout(fallbackTimer);
     };
   }, [sessionUser, isRestoringSession, authUserId]);
+
+  // Ensure admin panel always has full lesson challenges loaded
+  useEffect(() => {
+    if (!isAdminActive) return;
+    fetchProductionCurriculum()
+      .then(() => setCurriculumVersion(v => v + 1))
+      .catch(err => console.warn('[App] Admin full curriculum load failed:', err));
+  }, [isAdminActive]);
 
   // Real-time Student Intelligence & Analytics tracking effects
   useEffect(() => {

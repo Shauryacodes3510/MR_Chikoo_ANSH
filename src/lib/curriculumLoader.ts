@@ -1,6 +1,6 @@
 import { AI_CURRICULUM, PRACTICE_CURRICULUM } from './content';
 import { Module, Lesson } from './curriculumTypes';
-import { supabase } from './supabase';
+import { supabase, getLightCurriculum } from './supabase';
 import { getChallengePacks, mapChallengePackToLesson, getPuzzlePacks, ensureUuid } from './practiceStoreNew';
 import { getFifteenPremiumChallenges } from './premiumChallengesGenerator';
 
@@ -235,52 +235,91 @@ export async function fetchLessonContentById(
 
 import { buildCurriculumFromRaw } from './content';
 
+export const USE_LIGHT_CURRICULUM = import.meta.env.VITE_LIGHT_CURRICULUM !== 'false';
+
 /**
  * Fetches the production curriculum from the server API (with full service-role privileges)
  * or falls back to direct Supabase.
  */
-export async function fetchProductionCurriculum(): Promise<{ aiModules: Module[], practiceModules: Module[] }> {
+export async function fetchProductionCurriculum(options?: { light?: boolean }): Promise<{ aiModules: Module[], practiceModules: Module[] }> {
+  const isLight = options?.light === true;
   try {
     let modulesData: any[] = [];
     let lessonsData: any[] = [];
 
-    // 1. First attempt: Server-side curriculum endpoint with service-role permissions
-    try {
-      const apiRes = await fetch('/api/database/curriculum');
-      const contentType = apiRes.headers.get('content-type') || '';
-      if (apiRes.ok && contentType.includes('application/json')) {
-        const json = await apiRes.json();
-        if (json && json.success && Array.isArray(json.modules) && json.modules.length > 0) {
-          modulesData = json.modules;
-          lessonsData = Array.isArray(json.lessons) ? json.lessons : [];
-          if (lessonsData.length === 0) {
-            console.warn('[fetchProductionCurriculum] API returned modules but 0 lessons', json.warnings || '');
+    if (isLight) {
+      // 1 (light). Use dedicated light curriculum loader + cache
+      try {
+        const lightRes = await getLightCurriculum();
+        if (lightRes.modules.length > 0) {
+          modulesData = lightRes.modules;
+          lessonsData = lightRes.lessons;
+        }
+      } catch (lightErr) {
+        console.warn('[fetchProductionCurriculum:light] getLightCurriculum failed, trying direct Supabase:', lightErr);
+      }
+
+      // 2 (light). Direct Supabase fallback with light columns only
+      if ((modulesData.length === 0 || lessonsData.length === 0) && supabase) {
+        try {
+          const { data: worlds, error: worldError } = await supabase
+            .from('worlds')
+            .select('*, modules(*, lessons(id, module_id, title, description, difficulty, xp_reward, order_index))')
+            .order('world_number');
+
+          if (!worldError && worlds && worlds.length > 0) {
+            const directModules = worlds.flatMap((w: any) => w.modules || []);
+            const directLessons = directModules.flatMap((m: any) =>
+              (m.lessons || []).map((l: any) => ({ ...l, challenges: [], isLight: true }))
+            );
+            if (directModules.length > 0 && (directLessons.length > 0 || modulesData.length === 0)) {
+              modulesData = directModules;
+              lessonsData = directLessons;
+            }
           }
+        } catch (sbErr) {
+          console.warn('[fetchProductionCurriculum:light] Supabase direct query failed:', sbErr);
         }
       }
-    } catch (apiErr) {
-      console.warn('[fetchProductionCurriculum] /api/database/curriculum fetch failed, trying direct Supabase:', apiErr);
-    }
-
-    // 2. Direct Supabase fallback if API wasn't available and supabase is configured
-    if ((modulesData.length === 0 || lessonsData.length === 0) && supabase) {
+    } else {
+      // 1. First attempt: Server-side curriculum endpoint with service-role permissions
       try {
-        const { data: worlds, error: worldError } = await supabase
-          .from('worlds')
-          .select('*, modules(*, lessons(*))')
-          .order('world_number');
-
-        if (!worldError && worlds && worlds.length > 0) {
-          const directModules = worlds.flatMap((w: any) => w.modules || []);
-          const directLessons = directModules.flatMap((m: any) => m.lessons || []);
-          // Don't replace API modules with a lesson-less direct result
-          if (directModules.length > 0 && (directLessons.length > 0 || modulesData.length === 0)) {
-            modulesData = directModules;
-            lessonsData = directLessons;
+        const apiRes = await fetch('/api/database/curriculum');
+        const contentType = apiRes.headers.get('content-type') || '';
+        if (apiRes.ok && contentType.includes('application/json')) {
+          const json = await apiRes.json();
+          if (json && json.success && Array.isArray(json.modules) && json.modules.length > 0) {
+            modulesData = json.modules;
+            lessonsData = Array.isArray(json.lessons) ? json.lessons : [];
+            if (lessonsData.length === 0) {
+              console.warn('[fetchProductionCurriculum] API returned modules but 0 lessons', json.warnings || '');
+            }
           }
         }
-      } catch (sbErr) {
-        console.warn('[fetchProductionCurriculum] Supabase direct query failed:', sbErr);
+      } catch (apiErr) {
+        console.warn('[fetchProductionCurriculum] /api/database/curriculum fetch failed, trying direct Supabase:', apiErr);
+      }
+
+      // 2. Direct Supabase fallback if API wasn't available and supabase is configured
+      if ((modulesData.length === 0 || lessonsData.length === 0) && supabase) {
+        try {
+          const { data: worlds, error: worldError } = await supabase
+            .from('worlds')
+            .select('*, modules(*, lessons(*))')
+            .order('world_number');
+
+          if (!worldError && worlds && worlds.length > 0) {
+            const directModules = worlds.flatMap((w: any) => w.modules || []);
+            const directLessons = directModules.flatMap((m: any) => m.lessons || []);
+            // Don't replace API modules with a lesson-less direct result
+            if (directModules.length > 0 && (directLessons.length > 0 || modulesData.length === 0)) {
+              modulesData = directModules;
+              lessonsData = directLessons;
+            }
+          }
+        } catch (sbErr) {
+          console.warn('[fetchProductionCurriculum] Supabase direct query failed:', sbErr);
+        }
       }
     }
 
