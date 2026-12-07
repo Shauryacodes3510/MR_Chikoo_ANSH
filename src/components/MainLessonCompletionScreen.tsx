@@ -90,6 +90,7 @@ export interface MainLessonCompletionScreenProps {
   onRatingChange?: (rating: number) => void;
   onProceed: () => void;
   onRetry?: () => void;
+  isSubmitting?: boolean;
   lessonId?: string | null;
   screenId?: string | null;
   language?: string | null;
@@ -463,6 +464,7 @@ export const MainLessonCompletionScreen: React.FC<MainLessonCompletionScreenProp
   onRatingChange,
   onProceed,
   onRetry,
+  isSubmitting = false,
   lessonId,
   screenId,
   language,
@@ -577,7 +579,7 @@ export const MainLessonCompletionScreen: React.FC<MainLessonCompletionScreenProp
 
   // Action handlers
   const handleProceedClick = () => {
-    if (isCompletingRef.current) return;
+    if (isSubmitting || isCompletingRef.current) return;
     isCompletingRef.current = true;
     setTimeout(() => { isCompletingRef.current = false; }, 2000);
     stopAllVoice();
@@ -590,7 +592,7 @@ export const MainLessonCompletionScreen: React.FC<MainLessonCompletionScreenProp
   };
 
   const handleRetryClick = () => {
-    if (isCompletingRef.current) return;
+    if (isSubmitting || isCompletingRef.current) return;
     isCompletingRef.current = true;
     setTimeout(() => { isCompletingRef.current = false; }, 2000);
     stopAllVoice();
@@ -914,11 +916,12 @@ export const MainLessonCompletionScreen: React.FC<MainLessonCompletionScreenProp
               {didPass ? (
                 <motion.button
                   id="completion-proceed-btn"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+                  whileHover={isSubmitting ? undefined : { scale: 1.02 }}
+                  whileTap={isSubmitting ? undefined : { scale: 0.98 }}
                   type="button"
+                  disabled={isSubmitting}
                   onClick={handleProceedClick}
-                  className="relative overflow-hidden w-full py-3.5 px-5 rounded-2xl bg-[#FF6B00] hover:bg-[#F06100] active:bg-[#D95500] text-white font-black text-sm sm:text-base uppercase tracking-wider shadow-[0_10px_22px_rgba(255,107,0,0.35)] border border-orange-400/40 flex items-center justify-center gap-2 cursor-pointer transition-all duration-150"
+                  className="relative overflow-hidden w-full py-3.5 px-5 rounded-2xl bg-[#FF6B00] hover:bg-[#F06100] active:bg-[#D95500] disabled:opacity-70 disabled:cursor-not-allowed text-white font-black text-sm sm:text-base uppercase tracking-wider shadow-[0_10px_22px_rgba(255,107,0,0.35)] border border-orange-400/40 flex items-center justify-center gap-2 cursor-pointer transition-all duration-150"
                 >
                   {/* Subtle Shimmer across the primary action button */}
                   <motion.div
@@ -935,21 +938,22 @@ export const MainLessonCompletionScreen: React.FC<MainLessonCompletionScreenProp
                     }}
                   />
                   <span className="relative z-10 flex items-center justify-center gap-1.5 font-display">
-                    <span>Continue Adventure</span>
-                    <ChevronRight size={18} className="stroke-[3]" />
+                    <span>{isSubmitting ? 'Saving...' : 'Continue Adventure'}</span>
+                    {!isSubmitting && <ChevronRight size={18} className="stroke-[3]" />}
                   </span>
                 </motion.button>
               ) : (
                 <motion.button
                   id="completion-try-again-btn"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+                  whileHover={isSubmitting ? undefined : { scale: 1.02 }}
+                  whileTap={isSubmitting ? undefined : { scale: 0.98 }}
                   type="button"
+                  disabled={isSubmitting}
                   onClick={handleRetryClick}
-                  className="relative overflow-hidden w-full py-3.5 px-5 rounded-2xl bg-[#2563EB] hover:bg-[#1D4ED8] active:bg-[#1E40AF] text-white font-black text-sm sm:text-base uppercase tracking-wider shadow-[0_8px_20px_rgba(37,99,235,0.25)] border border-blue-400/30 flex items-center justify-center gap-2 cursor-pointer transition-all duration-150 font-display"
+                  className="relative overflow-hidden w-full py-3.5 px-5 rounded-2xl bg-[#2563EB] hover:bg-[#1D4ED8] active:bg-[#1E40AF] disabled:opacity-70 disabled:cursor-not-allowed text-white font-black text-sm sm:text-base uppercase tracking-wider shadow-[0_8px_20px_rgba(37,99,235,0.25)] border border-blue-400/30 flex items-center justify-center gap-2 cursor-pointer transition-all duration-150 font-display"
                 >
                   <RotateCcw size={16} className="stroke-[3]" />
-                  <span>Try Again Together</span>
+                  <span>{isSubmitting ? 'Saving...' : 'Try Again Together'}</span>
                 </motion.button>
               )}
             </motion.div>

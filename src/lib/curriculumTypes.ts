@@ -338,6 +338,7 @@ export interface Lesson {
   isStory?: boolean;
   lane?: 'left' | 'right' | 'center' | string;
   challenges: Challenge[];
+  isLight?: boolean;
   category?: string;
   chest_icon_url?: string;
   chestIconUrl?: string;

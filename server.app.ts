@@ -572,20 +572,90 @@ async function startServer() {
   const CURRICULUM_CACHE_TTL_MS = 60 * 1000; // 60 seconds TTL
 
   app.get("/api/database/curriculum", async (req, res) => {
+    const startMs = Date.now();
     res.setHeader("Content-Type", "application/json");
-    res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+    const isLight = req.query.light === '1' || req.query.light === 'true';
+    res.setHeader(
+      "Cache-Control",
+      isLight ? "public, s-maxage=60, stale-while-revalidate=600" : "no-cache, no-store, must-revalidate"
+    );
 
     const forceFresh = req.query.fresh === 'true' || req.query.fresh === '1';
+    const redisKey = isLight ? 'curriculum_light' : 'curriculum_data';
 
     // Try Redis cache
     if (!forceFresh && redis) {
       try {
-        const cached = await redis.get('curriculum_data');
+        const cached = await redis.get(redisKey);
         if (cached) {
+          const elapsedMs = Date.now() - startMs;
+          const bytes = Buffer.byteLength(cached, 'utf8');
+          res.setHeader("Server-Timing", `redis;dur=${elapsedMs}`);
+          console.log(`[Curriculum${isLight ? ':light' : ''}] redis hit: ${bytes} bytes in ${elapsedMs}ms`);
           return res.json(JSON.parse(cached));
         }
       } catch (err) {
         logProductionError('redis_get', 'server.ts', 'network', err);
+      }
+    }
+
+    if (isLight) {
+      try {
+        const client = getSupabaseServer();
+        if (!client) {
+          return res.status(503).json({ success: false, error: "Database not configured" });
+        }
+
+        const LIGHT_COLS_PRIMARY = "id, module_id, learning_path_id, title, description, difficulty, xp_reward, order_index";
+        const LIGHT_COLS_FALLBACK = "id, module_id, title, description, difficulty, xp_reward, order_index";
+
+        const [modulesRes, lessonsRes] = await Promise.all([
+          client.from("modules").select("*").order("order", { ascending: true }),
+          client.from("lessons").select(LIGHT_COLS_PRIMARY).order("order_index", { ascending: true })
+        ]);
+
+        let modulesData: any[] = modulesRes.data || [];
+        let lessonsData: any[] = lessonsRes.data || [];
+
+        if (modulesRes.error && modulesData.length === 0) {
+          const mRetry = await client.from("modules").select("*");
+          modulesData = mRetry.data || [];
+        }
+
+        if (lessonsRes.error) {
+          const lRetry = await client
+            .from("lessons")
+            .select(LIGHT_COLS_FALLBACK)
+            .order("order_index", { ascending: true });
+          if (lRetry.error) {
+            const lRetry2 = await client.from("lessons").select(LIGHT_COLS_FALLBACK);
+            lessonsData = lRetry2.data || [];
+          } else {
+            lessonsData = lRetry.data || [];
+          }
+        }
+
+        const responsePayload = {
+          success: true,
+          light: true,
+          modules: modulesData,
+          lessons: lessonsData
+        };
+        const payloadJson = JSON.stringify(responsePayload);
+        const bytes = Buffer.byteLength(payloadJson, 'utf8');
+        const elapsedMs = Date.now() - startMs;
+        res.setHeader("Server-Timing", `db;dur=${elapsedMs}`);
+        console.log(`[Curriculum:light] fresh: ${bytes} bytes in ${elapsedMs}ms`);
+
+        if (lessonsData.length > 0) {
+          await redis?.set('curriculum_light', payloadJson, 'EX', CACHE_TTL).catch(err => logProductionError('redis_set', 'server.ts', 'network', err));
+        }
+
+        return res.json(responsePayload);
+      } catch (err: any) {
+        logProductionError('fetch_curriculum_light', 'server.ts', 'server', err);
+        console.error("[Curriculum:light Fetch Error]:", err);
+        return res.status(500).json({ success: false, error: err?.message || "Failed to fetch light curriculum" });
       }
     }
 
@@ -652,8 +722,14 @@ async function startServer() {
       };
       if (warnings.length > 0) responsePayload.warnings = warnings;
 
+      const payloadJson = JSON.stringify(responsePayload);
+      const bytes = Buffer.byteLength(payloadJson, 'utf8');
+      const elapsedMs = Date.now() - startMs;
+      res.setHeader("Server-Timing", `db;dur=${elapsedMs}`);
+      console.log(`[Curriculum] fresh: ${bytes} bytes in ${elapsedMs}ms`);
+
       if (lessonsData.length > 0) {
-        await redis?.set('curriculum_data', JSON.stringify(responsePayload), 'EX', CACHE_TTL).catch(err => logProductionError('redis_set', 'server.ts', 'network', err));
+        await redis?.set('curriculum_data', payloadJson, 'EX', CACHE_TTL).catch(err => logProductionError('redis_set', 'server.ts', 'network', err));
       }
 
       return res.json(responsePayload);
@@ -667,6 +743,7 @@ async function startServer() {
   // Get single lesson by id with server credentials
   app.get("/api/database/lessons/:id", async (req, res) => {
     res.setHeader("Content-Type", "application/json");
+    res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
     try {
       const client = getSupabaseServer();
       if (!client) {
@@ -762,7 +839,7 @@ async function startServer() {
       return res.status(403).json({ success: false, error: "Unauthorized: Admin access required" });
     }
     res.setHeader("Content-Type", "application/json");
-    await redis?.del('curriculum_data').catch(err => logProductionError('redis_del', 'server.ts', 'network', err));
+    await redis?.del('curriculum_data', 'curriculum_light').catch(err => logProductionError('redis_del', 'server.ts', 'network', err));
 
     const lessonData = req.body;
     if (!lessonData || !lessonData.id || !lessonData.module_id) {
@@ -833,7 +910,7 @@ async function startServer() {
     }
     try {
       curriculumMemoryCache = null;
-      await redis?.del('curriculum_data').catch(err => logProductionError('redis_del', 'server.ts', 'network', err));
+      await redis?.del('curriculum_data', 'curriculum_light').catch(err => logProductionError('redis_del', 'server.ts', 'network', err));
       const client = getSupabaseServer();
       if (!client) {
         return res.json({ success: true, localOnly: true, module: modData });
@@ -864,7 +941,7 @@ async function startServer() {
     }
     try {
       curriculumMemoryCache = null;
-      await redis?.del('curriculum_data').catch(err => logProductionError('redis_del', 'server.ts', 'network', err));
+      await redis?.del('curriculum_data', 'curriculum_light').catch(err => logProductionError('redis_del', 'server.ts', 'network', err));
       const client = getSupabaseServer();
       if (!client) {
         return res.json({ success: true, localOnly: true, count: modules.length });
@@ -1314,7 +1391,7 @@ Strict Requirements:
     }
 
     // Invalidate server-side curriculum cache immediately
-    await redis?.del('curriculum_data').catch(err => logProductionError('redis_del', 'server.ts', 'network', err));
+    await redis?.del('curriculum_data', 'curriculum_light').catch(err => logProductionError('redis_del', 'server.ts', 'network', err));
 
     try {
       const client = getSupabaseServer();
@@ -1362,7 +1439,7 @@ Strict Requirements:
       return res.status(400).json({ success: false, error: "Lesson ID is required" });
     }
 
-    await redis.del('curriculum_data').catch(console.error);
+    await redis.del('curriculum_data', 'curriculum_light').catch(console.error);
 
     try {
       const client = getSupabaseServer();
@@ -1391,7 +1468,7 @@ Strict Requirements:
       return res.status(403).json({ success: false, error: "Unauthorized: Admin access required" });
     }
     res.setHeader("Content-Type", "application/json");
-    await redis?.del('curriculum_data').catch(err => logProductionError('redis_del', 'server.ts', 'network', err));
+    await redis?.del('curriculum_data', 'curriculum_light').catch(err => logProductionError('redis_del', 'server.ts', 'network', err));
     return res.json({ success: true, message: "Curriculum cache cleared" });
   });
 

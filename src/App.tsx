@@ -19,6 +19,9 @@ import ConfettiEffect from './components/ConfettiEffect';
 import LessonTransition from './components/LessonTransition';
 import PWAInstallPrompt from './components/PWAInstallPrompt';
 import { biomeChannel } from './lib/biomeChannel';
+import { bootMark, bootMeasure, bootSummary } from './lib/bootMetrics';
+import { useBootProgress, setStep as setBootStep } from './lib/bootProgress';
+import { ModuleListSkeleton } from './components/ui/Skeletons';
 import { useViewport } from './features/student/hooks/useViewport';
 import { useNavigation } from './features/student/hooks/useNavigation';
 import { useNavigationContext } from './features/student/context/NavigationContext';
@@ -56,9 +59,9 @@ import SeoPageRouter from './components/seo/SeoPageRouter';
 import { schoolService, School } from './lib/schoolService';
 import { useLearningPathsAndPacksQuery } from './hooks/useLearningPathsAndPacksQuery';
 import { getBattlePoolsAsync, getChallengePacksAsync, getPuzzlePacksAsync, getRankFromTrophies, getChallengePacks, getPuzzlePacks, ChallengePack, PuzzlePack, DEFAULT_CHALLENGE_PACKS, ensureUuid, mapChallengePackToLesson } from './lib/practiceStoreNew';
-import { getChapter, fetchProductionCurriculum } from './lib/curriculumLoader';
+import { getChapter, fetchProductionCurriculum, fetchLessonContentById, USE_LIGHT_CURRICULUM } from './lib/curriculumLoader';
 import { getFifteenPremiumChallenges } from './lib/premiumChallengesGenerator';
-import { AI_CURRICULUM, Lesson, PRACTICE_CURRICULUM, Challenge, getAdventureNodesForModule } from './lib/content';
+import { AI_CURRICULUM, Lesson, PRACTICE_CURRICULUM, Challenge, getAdventureNodesForModule, buildCurriculumFromRaw } from './lib/content';
 import { DAILY_CHALLENGES, syncDailyChallengesWithSupabase, getRequiredWorld1DailyChallenges } from './lib/dailyChallenges';
 import { trackQuizResult } from './lib/questionService';
 import { trackEvent, startSession, endSession, sendHeartbeat, syncUserProfileToServer } from './lib/intelligence';
@@ -91,7 +94,8 @@ import {
   saveUserWorldProgress, 
   WORLD_1_UUID, 
   WORLD_2_UUID, 
-  WORLD_3_UUID 
+  WORLD_3_UUID,
+  getLightCurriculumCachedSync
 } from './lib/supabase';
 import { progressService } from './lib/progressService';
 import { DailyStreakAnimation } from './components/DailyStreakAnimation';
@@ -101,7 +105,7 @@ import { rewardService } from './lib/rewardService';
 import { getISTDateString, isSameISTDay } from './lib/questConfig';
 import { getRewardsAsync } from './lib/rewardsStore';
 import { preloadNextLesson } from './lib/lessonPreloader';
-import { preloadCriticalHomepageAssets } from './lib/homepagePreloader';
+import { preloadCriticalHomepageAssets, preloadDeferredHomepageAssets } from './lib/homepagePreloader';
 import { 
   getStoredCompletedLessonIds, 
   saveStoredCompletedLessonsBatch, 
@@ -433,28 +437,41 @@ function AppContent() {
 
     let modulesChannel: any = null;
     let lessonsChannel: any = null;
+    let realtimeDebounceTimer: ReturnType<typeof setTimeout> | null = null;
+
+    const getSig = () =>
+      AI_CURRICULUM
+        .flatMap(m => (m.lessons || []).map(l => `${l.id}:${l.title}:${l.order_index ?? l.orderIndex ?? 0}`))
+        .join('|');
+
+    const scheduleRealtimeSync = (source: string) => {
+      if (realtimeDebounceTimer) clearTimeout(realtimeDebounceTimer);
+      realtimeDebounceTimer = setTimeout(async () => {
+        try {
+          const prevSig = getSig();
+          await fetchProductionCurriculum({ light: USE_LIGHT_CURRICULUM });
+          if (getSig() !== prevSig) {
+            setCurriculumVersion(v => v + 1);
+          }
+        } catch (e) {
+          console.error(`Realtime ${source} update failed`, e);
+        }
+      }, 1500);
+    };
 
     const timer = setTimeout(() => {
       if (isSupabaseConfigured && supabase) {
         modulesChannel = supabase
           .channel('modules-realtime-sync')
-          .on('postgres_changes', { event: '*', schema: 'public', table: 'modules' }, async () => {
-            try {
-              await fetchProductionCurriculum();
-            } catch (e) {
-              console.error("Realtime modules update failed", e);
-            }
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'modules' }, () => {
+            scheduleRealtimeSync('modules');
           })
           .subscribe();
 
         lessonsChannel = supabase
           .channel('lessons-realtime-sync')
-          .on('postgres_changes', { event: '*', schema: 'public', table: 'lessons' }, async () => {
-            try {
-              await fetchProductionCurriculum();
-            } catch (e) {
-              console.error("Realtime lessons update failed", e);
-            }
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'lessons' }, () => {
+            scheduleRealtimeSync('lessons');
           })
           .subscribe();
       }
@@ -462,6 +479,7 @@ function AppContent() {
 
     return () => {
       clearTimeout(timer);
+      if (realtimeDebounceTimer) clearTimeout(realtimeDebounceTimer);
       window.removeEventListener('curriculumChanged', handleCurriculumChange);
       if (modulesChannel && supabase) {
         supabase.removeChannel(modulesChannel);
@@ -572,6 +590,9 @@ function AppContent() {
   const [isProfileReady, setIsProfileReady] = useState(false);
   const [curriculumLoaded, setCurriculumLoaded] = useState(false);
   const [localCurriculumError, setLocalCurriculumError] = useState<any>(null);
+  const [bootError, setBootError] = useState<string | null>(null);
+  const [retryBootNonce, setRetryBootNonce] = useState(0);
+  const [lessonAttempt, setLessonAttempt] = useState(0);
   const [assetsLoaded, setAssetsLoaded] = useState(false);
   const [showAppSplash, setShowAppSplash] = useState(false);
   const [isQuestDetailsOpen, setIsQuestDetailsOpen] = useState(false);
@@ -651,27 +672,20 @@ function AppContent() {
     return () => { isMounted = false; };
   }, [sessionUser, authUserId]);
 
-  // Real readiness metrics tracking the 4 pillars of the Learning Path
-  const [assetProgress, setAssetProgress] = useState(0); // 0 to 1 (Weight: 35%)
-  const [profileProgress, setProfileProgress] = useState(0); // 0 to 1 (Weight: 35%)
-  const [curriculumProgress, setCurriculumProgress] = useState(0.5); // 0 to 1 (Weight: 20%)
-  const [shellMounted, setShellMounted] = useState(false); // 0 or 1 (Weight: 10%)
-
-  // Mount detection for the initial learning path shell
-  useEffect(() => {
-    setShellMounted(true);
-  }, []);
+  // Real boot progress driven by actual step completions
+  const { progress: realProgress, statusText: bootStatusText } = useBootProgress();
 
   // Preload critical homepage assets (Unit 1 backdrop, dock icons, status icons, fonts)
   useEffect(() => {
     let active = true;
+    setBootStep('assets', 'active', 0);
     preloadCriticalHomepageAssets((assetPct) => {
       if (active) {
-        setAssetProgress(assetPct / 100);
+        setBootStep('assets', 'active', assetPct / 100);
       }
     }).then(() => {
       if (active) {
-        setAssetProgress(1);
+        setBootStep('assets', 'done', 1);
         setAssetsLoaded(true);
       }
     });
@@ -683,43 +697,34 @@ function AppContent() {
   // Synchronize profile readiness progress with auth & session state
   useEffect(() => {
     if (isRestoringSession) {
-      setProfileProgress(0.1);
+      setBootStep('profile', 'active');
       return;
     }
     if (!sessionUser) {
       // Guest or unauthenticated user - profile is immediately complete
-      setProfileProgress(1.0);
+      setBootStep('server', 'done');
+      setBootStep('profile', 'done');
+      setBootStep('curriculum', 'done');
       setDataLoaded(true);
       setIsProfileReady(true);
       return;
     }
     if (isProfileReady) {
-      setProfileProgress(1.0);
+      setBootStep('server', 'done');
+      setBootStep('profile', 'done');
     } else {
-      setProfileProgress(0.4);
+      setBootStep('profile', 'active');
     }
   }, [isRestoringSession, sessionUser, isProfileReady]);
 
-  // Synchronize curriculum readiness with active unit metadata
+  // Synchronize curriculum readiness
   useEffect(() => {
     if (curriculumLoaded) {
-      setCurriculumProgress(1.0);
-    } else if (dbLearningPaths[AI_CURRICULUM[0]?.id]) {
-      setCurriculumProgress(0.85);
-    } else {
-      setCurriculumProgress(0.5);
+      setBootStep('curriculum', 'done');
+    } else if (sessionUser) {
+      setBootStep('curriculum', 'active');
     }
-  }, [curriculumLoaded, dbLearningPaths]);
-
-  // Pure mathematical aggregation of the 4 real readiness pillars
-  const realProgress = useMemo(() => {
-    const assetScore = assetProgress * 35;
-    const profileScore = profileProgress * 35;
-    const curriculumScore = curriculumProgress * 20;
-    const shellScore = (shellMounted ? 1 : 0) * 10;
-    const total = Math.round(assetScore + profileScore + curriculumScore + shellScore);
-    return Math.min(100, Math.max(0, total));
-  }, [assetProgress, profileProgress, curriculumProgress, shellMounted]);
+  }, [curriculumLoaded, sessionUser]);
 
   // Monotonically non-decreasing display progress for smooth presentation
   const [splashProgress, setSplashProgress] = useState(0);
@@ -739,11 +744,19 @@ function AppContent() {
   // Context-aware real status text shown on splash bar
   const splashStatusText = useMemo(() => {
     if (isSplashReady || realProgress >= 98) return "Ready to explore!";
-    if (assetProgress < 0.85) return "Loading visual world…";
-    if (profileProgress < 0.85) return "Connecting your profile…";
-    if (curriculumProgress < 0.85) return "Preparing your learning adventure…";
-    return "Finalizing your adventure…";
-  }, [isSplashReady, realProgress, assetProgress, profileProgress, curriculumProgress]);
+    return bootStatusText;
+  }, [isSplashReady, realProgress, bootStatusText]);
+
+  const prefetchNextLessonWithContent = useCallback((lesson: Lesson | undefined | null) => {
+    if (!lesson || !lesson.id) return;
+    if (!lesson.isLight && Array.isArray(lesson.challenges) && lesson.challenges.length > 0) {
+      preloadNextLesson(lesson);
+      return;
+    }
+    fetchLessonContentById(lesson.id)
+      .then((full) => preloadNextLesson(full))
+      .catch(() => {});
+  }, []);
 
   // Background loading of next lesson: strictly runs AFTER splash is dismissed
   useEffect(() => {
@@ -753,12 +766,12 @@ function AppContent() {
         .find(l => l && !completedLessons.includes(l.id));
       if (activeUncompleted) {
         const timeout = setTimeout(() => {
-          preloadNextLesson(activeUncompleted);
+          prefetchNextLessonWithContent(activeUncompleted);
         }, 1200);
         return () => clearTimeout(timeout);
       }
     }
-  }, [showAppSplash, curriculumLoaded, dataLoaded, completedLessons.length, adventureModules.length]);
+  }, [showAppSplash, curriculumLoaded, dataLoaded, completedLessons.length, adventureModules.length, prefetchNextLessonWithContent]);
 
   // Synchronize Unit 2 (morning.mp3) background ambient loops
   useEffect(() => {
@@ -1050,25 +1063,58 @@ function AppContent() {
       setIsProfileReady(true);
     }
 
-    // Failsafe timer: ensure user is NEVER stuck on loading screen for more than 8.0s
+    // Failsafe timer: if cached data exists, proceed; otherwise surface Retry UI (never mark curriculumLoaded when empty)
     const fallbackTimer = setTimeout(() => {
       if (isMounted) {
-        setCurriculumLoaded(true);
+        if (AI_CURRICULUM.length > 0) {
+          setCurriculumLoaded(true);
+        } else {
+          setBootError('Loading is taking longer than expected. Please check your connection and try again.');
+        }
         setDataLoaded(true);
       }
     }, 8000);
 
+    const getCurriculumSignature = (mods: typeof AI_CURRICULUM) =>
+      mods
+        .flatMap(m => (m.lessons || []).map(l => `${l.id}:${l.title}:${l.order_index ?? l.orderIndex ?? 0}`))
+        .join('|');
+
     async function loadData() {
+      bootMark('boot:start');
+      setBootError(null);
+      setBootStep('server', 'active');
+
+      // Cache-first: hydrate home synchronously before any await if cached light curriculum exists
+      let cachedSignature: string | null = null;
+      if (USE_LIGHT_CURRICULUM) {
+        const cachedLight = getLightCurriculumCachedSync();
+        if (cachedLight && cachedLight.modules.length > 0) {
+          const { aiModules, pracModules } = buildCurriculumFromRaw(cachedLight.modules, cachedLight.lessons || []);
+          if (aiModules.length > 0) {
+            AI_CURRICULUM.splice(0, AI_CURRICULUM.length, ...aiModules);
+            PRACTICE_CURRICULUM.splice(0, PRACTICE_CURRICULUM.length, ...pracModules);
+            cachedSignature = getCurriculumSignature(AI_CURRICULUM);
+            if (isMounted) {
+              setCurriculumLoaded(true);
+              setBootStep('curriculum', 'done');
+              setCurriculumVersion(prev => prev + 1);
+            }
+          }
+        }
+      }
+
+      const curriculumPromise = fetchProductionCurriculum({ light: USE_LIGHT_CURRICULUM });
       try {
         if (!authUserId) {
           console.log(`[DATA_INIT] No authUserId (preview/offline fallback). Loading local profile & curriculum.`);
           try {
-            await fetchProductionCurriculum();
+            await curriculumPromise;
           } catch (_) {}
           if (isMounted) {
             setIsProfileReady(true);
             setDataLoaded(true);
-            setCurriculumLoaded(true);
+            if (AI_CURRICULUM.length > 0) setCurriculumLoaded(true);
           }
           return;
         }
@@ -1080,12 +1126,12 @@ function AppContent() {
         } catch (pErr) {
           console.warn("[App] initProfile error or missing auth user id:", pErr);
           try {
-            await fetchProductionCurriculum();
+            await curriculumPromise;
           } catch (_) {}
           if (isMounted) {
             setIsProfileReady(true);
             setDataLoaded(true);
-            setCurriculumLoaded(true);
+            if (AI_CURRICULUM.length > 0) setCurriculumLoaded(true);
           }
           return;
         }
@@ -1093,12 +1139,12 @@ function AppContent() {
         if (!profile || !profile.id || profile.id !== authUserId) {
           console.log(`[DATA_INIT] profileReady fallback reached: using local profile data`);
           try {
-            await fetchProductionCurriculum();
+            await curriculumPromise;
           } catch (_) {}
           if (isMounted) {
             setIsProfileReady(true);
             setDataLoaded(true);
-            setCurriculumLoaded(true);
+            if (AI_CURRICULUM.length > 0) setCurriculumLoaded(true);
           }
           return;
         }
@@ -1107,33 +1153,44 @@ function AppContent() {
           setIsProfileReady(true);
           console.log(`[DATA_INIT] profileReady reached: true | session.user.id (${authUserId}) -> profiles.id (${profile.id}) | match: true | gems: ${profile.gems} | completed: ${profile.completed_lessons?.length || 0}`);
         }
+        bootMark('profile:done');
+        setBootStep('server', 'done');
 
-        // Step 2: Downstream user-data initialization starts strictly AFTER profile is ready:
-        // Sync custom modules and lessons from database
+        // Step 2: Await parallel curriculum fetch started at boot:start
         try {
-          await fetchProductionCurriculum();
-          setCurriculumVersion(prev => prev + 1);
+          await curriculumPromise;
+          const nextSignature = getCurriculumSignature(AI_CURRICULUM);
+          if (!cachedSignature || nextSignature !== cachedSignature) {
+            setCurriculumVersion(prev => prev + 1);
+          }
+          if (AI_CURRICULUM.length > 0) {
+            setCurriculumLoaded(true);
+            setBootStep('curriculum', 'done');
+          } else {
+            setBootStep('curriculum', 'failed');
+            setBootError('Unable to load curriculum. Please check your connection and try again.');
+          }
+          bootMark('curriculum:done');
         } catch (syncErr: any) {
           console.error("Critical: Curriculum database fetch failed:", syncErr);
+          if (AI_CURRICULUM.length === 0) {
+            setBootStep('curriculum', 'failed');
+            setBootError('Unable to load curriculum. Please check your connection and try again.');
+          }
           setLocalCurriculumError(syncErr);
         }
 
-        // Concrete preload of rewards
-        try {
-          await getRewardsAsync();
-        } catch (rErr) {
-          console.warn("Rewards preload inside loadData failed:", rErr);
-        }
+        // Non-critical preloads moved off critical path: fire-and-forget after home readiness
+        void getRewardsAsync()
+          .then(() => bootMark('rewards:done'))
+          .catch((rErr) => console.warn("Rewards background preload failed:", rErr));
 
-        // Concrete preload of challenge and puzzle packs
-        try {
-          await Promise.allSettled([
-            getChallengePacksAsync(),
-            getPuzzlePacksAsync()
-          ]);
-        } catch (packErr) {
-          console.warn("Challenge/Puzzle packs preload inside loadData failed:", packErr);
-        }
+        void Promise.allSettled([
+          getChallengePacksAsync(),
+          getPuzzlePacksAsync()
+        ])
+          .then(() => bootMark('packs:done'))
+          .catch((packErr) => console.warn("Challenge/Puzzle packs background preload failed:", packErr));
 
         if (isMounted) {
           // Check onboarding status for returning vs new users
@@ -1260,7 +1317,7 @@ function AppContent() {
           return;
         }
         try {
-          await fetchProductionCurriculum();
+          await curriculumPromise;
         } catch (syncErr: any) {
           console.error("Critical: Curriculum database fetch failed in fallback:", syncErr);
           setLocalCurriculumError(syncErr);
@@ -1268,7 +1325,9 @@ function AppContent() {
       } finally {
         clearTimeout(fallbackTimer);
         if (isMounted) {
-          setCurriculumLoaded(true);
+          if (AI_CURRICULUM.length > 0) {
+            setCurriculumLoaded(true);
+          }
           setDataLoaded(true);
         }
       }
@@ -1278,7 +1337,15 @@ function AppContent() {
       isMounted = false;
       clearTimeout(fallbackTimer);
     };
-  }, [sessionUser, isRestoringSession, authUserId]);
+  }, [sessionUser, isRestoringSession, authUserId, retryBootNonce]);
+
+  // Ensure admin panel always has full lesson challenges loaded
+  useEffect(() => {
+    if (!isAdminActive) return;
+    fetchProductionCurriculum()
+      .then(() => setCurriculumVersion(v => v + 1))
+      .catch(err => console.warn('[App] Admin full curriculum load failed:', err));
+  }, [isAdminActive]);
 
   // Real-time Student Intelligence & Analytics tracking effects
   useEffect(() => {
@@ -1931,10 +1998,6 @@ function AppContent() {
     } else if (lesson.isChallenge) {
       lessonObject.isChallenge = true;
     }
-    if (!lessonObject.challenges || lessonObject.challenges.length === 0) {
-      const premiumChallenges = getFifteenPremiumChallenges(lesson.id, lessonObject.title);
-      lessonObject.challenges = premiumChallenges;
-    }
     openLessonWithPreload(lessonObject);
   }, [openLessonWithPreload]);
 
@@ -2231,12 +2294,7 @@ function AppContent() {
 
     if (matchedNode) {
       const lessonObject = { ...matchedNode };
-      if (!lessonObject.challenges || lessonObject.challenges.length === 0) {
-        console.log(`[handleLessonSelect] Generating premium challenges for standard lesson "${lessonObject.title}"`);
-        const premiumChallenges = getFifteenPremiumChallenges(lessonObject.id, lessonObject.title);
-        lessonObject.challenges = premiumChallenges;
-      }
-      console.log(`[handleLessonSelect] Launching matched lesson: Title="${lessonObject.title}", ID="${lessonObject.id}", ChallengesCount=${lessonObject.challenges.length}`);
+      console.log(`[handleLessonSelect] Launching matched lesson: Title="${lessonObject.title}", ID="${lessonObject.id}", ChallengesCount=${lessonObject.challenges?.length || 0}, isLight=${!!lessonObject.isLight}`);
       openLessonWithPreload(lessonObject);
       return;
     }
@@ -2376,7 +2434,10 @@ function AppContent() {
   };
 
   const handleLessonComplete = useCallback((earnedXp: number, sessionAccuracy: number, finalStreak: number) => {
-    if (!activeLesson) return;
+    if (!activeLesson) {
+      console.warn('[handleLessonComplete] Called with null activeLesson');
+      return;
+    }
     const currentLesson = activeLesson;
     const lessonId = String(currentLesson.id || '');
 
@@ -2384,6 +2445,7 @@ function AppContent() {
     if (isCompletingLessonRef.current === lessonId) return;
     isCompletingLessonRef.current = lessonId;
 
+    if (import.meta.env.DEV) console.time('[handleLessonComplete]');
     try {
       // Regular lesson
       const isChallengeNode = currentLesson.isChallenge;
@@ -2443,7 +2505,7 @@ function AppContent() {
         .flatMap(m => m?.lessons || [])
         .find(l => l && l.id && !newCompleted.includes(String(l.id)));
       if (nextUpcomingLesson) {
-        preloadNextLesson(nextUpcomingLesson);
+        prefetchNextLessonWithContent(nextUpcomingLesson);
       }
 
       let bonusXp = 0;
@@ -2719,6 +2781,8 @@ function AppContent() {
       setActiveLesson(null);
       setLoadingLesson(null);
     } finally {
+      if (import.meta.env.DEV) console.timeEnd('[handleLessonComplete]');
+      setLessonAttempt(0);
       // Release in-flight lock on next tick
       setTimeout(() => {
         isCompletingLessonRef.current = null;
@@ -2779,6 +2843,28 @@ function AppContent() {
   const renderView = () => {
     switch (view) {
       case 'home':
+        if (adventureModules.length === 0 && (bootError || !curriculumLoaded)) {
+          return (
+            <div className="flex flex-col items-center justify-start h-full overflow-y-auto py-8 px-4">
+              {bootError && (
+                <div className="mb-6 max-w-md w-full rounded-2xl border border-rose-200 dark:border-rose-800/60 bg-rose-50 dark:bg-rose-950/30 p-4 text-center space-y-3">
+                  <p className="text-sm font-semibold text-rose-700 dark:text-rose-300">{bootError}</p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setBootError(null);
+                      setRetryBootNonce(n => n + 1);
+                    }}
+                    className="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-sm transition-colors"
+                  >
+                    Retry
+                  </button>
+                </div>
+              )}
+              <ModuleListSkeleton />
+            </div>
+          );
+        }
         return (
           <motion.div 
             key="home-view"
@@ -3268,7 +3354,13 @@ function AppContent() {
             progress={splashProgress}
             statusText={splashStatusText}
             isReady={isSplashReady}
-            onFinish={() => setShowAppSplash(false)}
+            onFinish={() => {
+              bootMark('splash:hidden');
+              bootMeasure('boot-to-splash-hide', 'boot:start', 'splash:hidden');
+              bootSummary();
+              setShowAppSplash(false);
+              preloadDeferredHomepageAssets();
+            }}
           />
         )}
       </AnimatePresence>
@@ -3537,10 +3629,6 @@ function AppContent() {
                 }
                 
                 if (lessonObject) {
-                  if (!lessonObject.challenges || lessonObject.challenges.length === 0) {
-                    const premiumChallenges = getFifteenPremiumChallenges(lessonId, lessonObject.title);
-                    lessonObject.challenges = premiumChallenges;
-                  }
                   openLessonWithPreload(lessonObject);
                 }
                 setActiveStudyLesson(null);
@@ -3556,6 +3644,7 @@ function AppContent() {
                 lessonId={loadingLesson.id}
                 lesson={loadingLesson}
                 onReady={(fullLesson) => {
+                  setLessonAttempt(0);
                   setActiveLesson(fullLesson);
                 }}
                 onFinished={() => {
@@ -3572,7 +3661,7 @@ function AppContent() {
           <AnimatePresence mode="wait">
             {activeLesson && (
               <motion.div
-                key={`lesson_${activeLesson.id}`}
+                key={`lesson_${activeLesson.id}_${lessonAttempt}`}
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.98 }}
@@ -3585,7 +3674,9 @@ function AppContent() {
                   onClose={() => {
                     setActiveLesson(null);
                     setLoadingLesson(null);
+                    setLessonAttempt(0);
                   }}
+                  onRetryLesson={() => setLessonAttempt(a => a + 1)}
                   onComplete={handleLessonComplete}
                   onStreakRestore={handleRestoreEnergy}
                   onQuestionAnswered={(correct) => {

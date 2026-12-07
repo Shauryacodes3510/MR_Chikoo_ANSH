@@ -108,6 +108,7 @@ interface LessonSessionProps {
   isReplay?: boolean; // whether this level is being replayed/revised
   energy?: number;
   nextEnergyIn?: number | null;
+  onRetryLesson?: () => void;
 }
 
 const POSITIVE_PHRASES = ['Bravo!', 'Correct!', 'Kudos!', 'Brilliant!', 'Amazing!', 'Spot On!', 'Keep it up!'];
@@ -224,7 +225,8 @@ export default function LessonSession({
   skipHeartCheck = false,
   isReplay = false,
   energy = 25,
-  nextEnergyIn = null
+  nextEnergyIn = null,
+  onRetryLesson
 }: LessonSessionProps) {
   // Generate challenges once when the session starts to prevent re-shuffling on every render
   const [adaptiveChallenges] = useState(() => {
@@ -1717,10 +1719,15 @@ export default function LessonSession({
         requiredAccuracy={0.6}
         userRating={userRating}
         onRatingChange={(rating) => setUserRating(rating)}
+        isSubmitting={isCompleting}
         onRetry={() => {
           if (isCompletingRef.current) return;
           isCompletingRef.current = true;
           setTimeout(() => { isCompletingRef.current = false; }, 2000);
+          if (onRetryLesson) {
+            onRetryLesson();
+            return;
+          }
           setIsCompleting(true);
           exitFullscreen();
           try {
@@ -1736,12 +1743,14 @@ export default function LessonSession({
           setTimeout(() => { isCompletingRef.current = false; }, 2000);
           setIsCompleting(true);
           exitFullscreen();
-          try {
-            onComplete(Number(lesson.xpReward || (lesson as any).xp_reward || 100), isNaN(finalAccuracy) ? 1.0 : finalAccuracy, maxSessionStreak || 1);
-          } catch (err) {
-            console.error('[LessonSession] onProceed error:', err);
-            onClose();
-          }
+          requestAnimationFrame(() => {
+            try {
+              onComplete(Number(lesson.xpReward || (lesson as any).xp_reward || 100), isNaN(finalAccuracy) ? 1.0 : finalAccuracy, maxSessionStreak || 1);
+            } catch (err) {
+              console.error('[LessonSession] onProceed error:', err);
+              onClose();
+            }
+          });
         }}
         lessonId={lesson.id}
         screenId={currentChallenge?.id || 'completion'}
