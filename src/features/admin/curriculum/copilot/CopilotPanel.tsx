@@ -23,6 +23,7 @@ import {
   Info,
   ListChecks,
   AlertTriangle,
+  History,
 } from 'lucide-react';
 import type { CopilotAction, CopilotScope, ModuleLike, ScreenLike } from '../../../../lib/copilot/types';
 import { countStaleAudioScreens, locateScreen } from '../../../../lib/copilot/lookup';
@@ -32,6 +33,8 @@ import { newId, useWorkStore, workStore } from './workStore';
 import { sendCopilotChat, CopilotClientError, type ChatTurn, type AuditFinding } from './api';
 import DiffCard, { DiffRows } from './DiffCard';
 import ReviewModal from './ReviewModal';
+import HistoryView from './HistoryView';
+import { buildSummary, extractScreenChanges, saveChangeRecord } from './changeLog';
 
 interface Props {
   /** World-filtered lists (what the admin sees; used for the selectors and sent to the AI). */
@@ -80,6 +83,7 @@ export default function CopilotPanel({
 }: Props) {
   const { messages, pending } = useChatStore();
   const { undoStack } = useWorkStore();
+  const [activeTab, setActiveTab] = useState<'chat' | 'history'>('chat');
   const [audioBannerHidden, setAudioBannerHidden] = useState(false);
   const [notice, setNotice] = useState<{ kind: 'success' | 'error' | 'info'; text: string } | null>(null);
   const [input, setInput] = useState('');
@@ -249,6 +253,13 @@ export default function CopilotPanel({
       return;
     }
     onCommit(r.nextSpace, r.nextPrac);
+    const propMsg = messages.find((m) => m.id === messageId);
+    void saveChangeRecord({
+      instruction: propMsg?.text || scopeLabel || 'Copilot action',
+      summary: buildSummary(r.results),
+      scope: propScope,
+      changes: extractScreenChanges(r.results, r.changes),
+    });
     workStore.pushUndo({
       id: newId('undo'),
       label: `${r.appliedCount} change(s) in ${scopeLabel || 'selection'}`,
@@ -277,6 +288,12 @@ export default function CopilotPanel({
       return;
     }
     onCommit(r.nextSpace, r.nextPrac);
+    void saveChangeRecord({
+      instruction: `Audit fix: ${finding.problem}`,
+      summary: buildSummary(r.results),
+      scope: auditScope,
+      changes: extractScreenChanges(r.results, r.changes),
+    });
     workStore.pushUndo({
       id: newId('undo'),
       label: `Fix on ${finding.screenId}`,
@@ -341,6 +358,29 @@ export default function CopilotPanel({
           </button>
         )}
 
+        {/* Tab toggle: Chat vs History */}
+        <div className="inline-flex rounded-xl border border-slate-200 bg-white p-0.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => setActiveTab('chat')}
+            className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+              activeTab === 'chat' ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:bg-slate-100'
+            }`}
+          >
+            Chat
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('history')}
+            className={`px-2.5 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1 transition-colors cursor-pointer ${
+              activeTab === 'history' ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:bg-slate-100'
+            }`}
+          >
+            <History size={13} aria-hidden="true" />
+            History
+          </button>
+        </div>
+
         {/* Clear chat button */}
         <button
           type="button"
@@ -354,6 +394,14 @@ export default function CopilotPanel({
         </button>
       </div>
 
+      {activeTab === 'history' ? (
+        <HistoryView
+          fullSpace={fullModulesList}
+          fullPrac={fullPracticeList}
+          onCommit={onCommit}
+        />
+      ) : (
+        <>
       {/* Scope selector */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 px-4 py-2.5 border-b border-slate-200 bg-slate-50/50">
         <label className="text-xs font-bold text-slate-700">
@@ -735,6 +783,8 @@ export default function CopilotPanel({
           </button>
         </div>
       </div>
+        </>
+      )}
 
       {/* Student-style screen review preview modal */}
       {reviewModalData && (

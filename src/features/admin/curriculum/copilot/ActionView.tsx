@@ -9,6 +9,7 @@ import { applyOnLists, undoChanges, validateOnLists } from '../../../../lib/copi
 import { locateScreen } from '../../../../lib/copilot/lookup';
 import { CopilotClientError, proposeActions } from './api';
 import { newId, useWorkStore, workStore } from './workStore';
+import { buildSummary, extractScreenChanges, saveChangeRecord } from './changeLog';
 import DiffCard from './DiffCard';
 import ReviewModal from './ReviewModal';
 import type { CopilotContext } from './viewTypes';
@@ -69,6 +70,12 @@ export default function ActionView({ ctx }: { ctx: CopilotContext }) {
     }
     setReviewIdx(null);
     onCommit(r.nextSpace, r.nextPrac);
+    void saveChangeRecord({
+      instruction: proposal.instruction,
+      summary: buildSummary(r.results),
+      scope: proposal.scope,
+      changes: extractScreenChanges(r.results, r.changes),
+    });
     workStore.pushUndo({
       id: newId('undo'),
       label: `${r.appliedCount} change(s) in ${proposal.scopeLabel || 'selection'}`,

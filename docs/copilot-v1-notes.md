@@ -203,3 +203,8 @@ addScreen / addLesson / updateLesson, Marathi & Hinglish editing, bulk edits ("c
   - Bug 7: `prompts.ts` `AUDIT_SYSTEM` requests `fix.fields` only for `c1_multiple_choice`, `c9_true_false`, `content_screen`, `visual_lesson_screen`; `context.ts` `toAiScreenView` adds special views for `c2_fill_in_blank`, `c4_concept_matcher`, `c6_timeline_sort`, `c7_sequence_builder`.
   - Bug 8: `context.ts` `chunkScopeView` + `service.ts` chunked Ask (`runAsk` and `runChat` ask branch, capped at `MAX_ASK_CHUNKS = 8`).
   - Verified: `npx tsc --noEmit` (0 errors), `npx vitest run src/lib/copilot` (6 files, 99 tests passing).
+- **Phase C2 (Saved change log & persistent undo) ✅ DONE**:
+  - Migration `supabase/migrations/20261207_copilot_change_log.sql` (`copilot_change_log` table, admin-only RLS).
+  - `changeLog.ts` (`buildSummary`, `extractScreenChanges`, `restoreScreenChanges`, `saveChangeRecord`, `listChangeRecords`, `markUndone`).
+  - `HistoryView.tsx` + Chat/History tab toggle in `CopilotPanel.tsx` + `ActionView.tsx` persistence.
+  - Verified: `npx tsc --noEmit` (0 errors), `npx vitest run src/lib/copilot` (7 files, 102 tests passing).
