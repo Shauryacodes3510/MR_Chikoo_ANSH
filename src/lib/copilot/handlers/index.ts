@@ -6,6 +6,9 @@ import { matcherHandler } from './matcher';
 import { eliminateWrongHandler } from './eliminateWrong';
 import { sequenceHandler } from './sequence';
 import { sentenceBuilderHandler } from './sentenceBuilder';
+import { bucketSortHandler } from './bucketSort';
+import { swipeHandler } from './swipe';
+import { diagramHandler } from './diagram';
 
 /** Registry of supported actions. Adding a screen type = add a handler here. */
 export const HANDLERS: readonly ScreenHandler[] = [
@@ -16,6 +19,9 @@ export const HANDLERS: readonly ScreenHandler[] = [
   eliminateWrongHandler,
   sequenceHandler,
   sentenceBuilderHandler,
+  bucketSortHandler,
+  swipeHandler,
+  diagramHandler,
 ];
 
 export const findHandlerByAction = (actionName: string): ScreenHandler | undefined =>

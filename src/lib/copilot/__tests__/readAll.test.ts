@@ -90,7 +90,7 @@ describe('Read-everything layer: every screen type is readable', () => {
   });
 
   it('read-only types say editable:false, editable types say editable:true', () => {
-    expect((toAiScreenView({ id: '1', type: 'c10_swipe_left_right', question: 'q' } as any) as any).editable).toBe(false);
+    expect((toAiScreenView({ id: '1', type: 'c18_audio_quiz', question: 'q' } as any) as any).editable).toBe(false);
     expect((toAiScreenView({ id: '2', type: 'c1_multiple_choice', question: 'q', options: ['a', 'b'], correctAnswer: 'a' } as any) as any).editable).toBe(true);
   });
 });

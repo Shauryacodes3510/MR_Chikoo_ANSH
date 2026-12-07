@@ -183,4 +183,79 @@ describe('C4 handlers (c2, c4, c16, c7/c6, c3)', () => {
     expect(ok.nextModules[0].lessons![0].challenges![0].targetSentence).toBe('AI finds patterns');
     expect(ok.nextModules[0].lessons![0].challenges![0].chipsCorrect).toEqual(['AI', 'finds', 'patterns']);
   });
+
+  it('updateBucketSort supports both string and object buckets/items', () => {
+    const modulesA = wrap({
+      id: 's_c5_a',
+      type: 'c5_bucket_sort',
+      question: 'Sort these examples.',
+      buckets: ['Useful Data', 'Problematic Data'],
+      items: ['Clear examples', 'Wrong labels'],
+    });
+    const resA = applyActions(
+      modulesA,
+      [{ action: 'updateBucketSort', lessonId: 'L1', screenId: 's_c5_a', fields: { buckets: ['Good Data', 'Bad Data'] } }],
+      scope,
+    );
+    expect(resA.results[0].status).toBe('ok');
+    expect(resA.nextModules[0].lessons![0].challenges![0].buckets).toEqual(['Good Data', 'Bad Data']);
+
+    const modulesB = wrap({
+      id: 's_c5_b',
+      type: 'c5_bucket_sort',
+      question: 'Sort each request.',
+      buckets: [{ id: 'text', label: 'Text' }, { id: 'image', label: 'Image' }],
+      items: [{ id: 'a', text: 'Write poem', correctBucket: 'text' }, { id: 'b', text: 'Draw cat', correctBucket: 'image' }],
+    });
+    const resB = applyActions(
+      modulesB,
+      [{ action: 'updateBucketSort', lessonId: 'L1', screenId: 's_c5_b', fields: { items: ['Write a short poem', 'Draw a flying cat'] } }],
+      scope,
+    );
+    expect(resB.results[0].status).toBe('ok');
+    expect(resB.nextModules[0].lessons![0].challenges![0].items[0]).toEqual({ id: 'a', text: 'Write a short poem', correctBucket: 'text' });
+  });
+
+  it('updateSwipe updates leftLabel, rightLabel, and cards', () => {
+    const modules = wrap({
+      id: 's_c10',
+      type: 'c10_swipe_left_right',
+      question: 'Could this help?',
+      leftLabel: 'Can Help',
+      rightLabel: "Doesn't Help",
+      cards: ['Use good data', 'Ignore mistakes'],
+    });
+    const res = applyActions(
+      modules,
+      [{ action: 'updateSwipe', lessonId: 'L1', screenId: 's_c10', fields: { leftLabel: 'Helps', cards: ['Use clean data', 'Ignore errors'] } }],
+      scope,
+    );
+    expect(res.results[0].status).toBe('ok');
+    expect(res.nextModules[0].lessons![0].challenges![0].leftLabel).toBe('Helps');
+    expect(res.nextModules[0].lessons![0].challenges![0].cards).toEqual(['Use clean data', 'Ignore errors']);
+  });
+
+  it('updateDiagram updates draggableParts and keeps diagramUrl locked', () => {
+    const modules = wrap({
+      id: 's_c15',
+      type: 'c15_drag_complete_diagram',
+      question: 'Complete flow.',
+      diagramUrl: 'https://cdn.example/diagram.webp',
+      draggableParts: ['Input', 'Model', 'Prediction'],
+    });
+    const ok = applyActions(
+      modules,
+      [{ action: 'updateDiagram', lessonId: 'L1', screenId: 's_c15', fields: { draggableParts: ['Data', 'AI Model', 'Output'] } }],
+      scope,
+    );
+    expect(ok.results[0].status).toBe('ok');
+    expect(ok.nextModules[0].lessons![0].challenges![0].draggableParts).toEqual(['Data', 'AI Model', 'Output']);
+
+    const locked = applyActions(
+      modules,
+      [{ action: 'updateDiagram', lessonId: 'L1', screenId: 's_c15', fields: { diagramUrl: 'https://evil.com/x.png' } }],
+      scope,
+    );
+    expect(locked.results[0].status).toBe('rejected');
+  });
 });
