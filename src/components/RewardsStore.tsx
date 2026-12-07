@@ -856,7 +856,7 @@ function RewardsStore({
         aria-label="Rewards Vault Closed For Maintenance"
         className="sticky top-0 left-0 w-full h-0 z-[80] pointer-events-none overflow-visible"
       >
-        <div className="relative w-full h-[75vh] min-h-[420px] flex items-center justify-center overflow-hidden pointer-events-none">
+        <div className="relative w-full h-[100dvh] flex items-center justify-center overflow-hidden pointer-events-none">
           {/* Strip 1: bottom-left to top-right */}
           <div
             className="absolute w-[150%] py-2.5 sm:py-3 bg-[#ff4136] border-y-2 border-red-300/60 shadow-[0_10px_28px_rgba(0,0,0,0.65)] flex items-center justify-center -rotate-[24deg]"
