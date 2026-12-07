@@ -19,6 +19,7 @@ import ConfettiEffect from './components/ConfettiEffect';
 import LessonTransition from './components/LessonTransition';
 import PWAInstallPrompt from './components/PWAInstallPrompt';
 import { biomeChannel } from './lib/biomeChannel';
+import { bootMark, bootMeasure, bootSummary } from './lib/bootMetrics';
 import { useViewport } from './features/student/hooks/useViewport';
 import { useNavigation } from './features/student/hooks/useNavigation';
 import { useNavigationContext } from './features/student/context/NavigationContext';
@@ -1059,6 +1060,7 @@ function AppContent() {
     }, 8000);
 
     async function loadData() {
+      bootMark('boot:start');
       try {
         if (!authUserId) {
           console.log(`[DATA_INIT] No authUserId (preview/offline fallback). Loading local profile & curriculum.`);
@@ -1107,12 +1109,14 @@ function AppContent() {
           setIsProfileReady(true);
           console.log(`[DATA_INIT] profileReady reached: true | session.user.id (${authUserId}) -> profiles.id (${profile.id}) | match: true | gems: ${profile.gems} | completed: ${profile.completed_lessons?.length || 0}`);
         }
+        bootMark('profile:done');
 
         // Step 2: Downstream user-data initialization starts strictly AFTER profile is ready:
         // Sync custom modules and lessons from database
         try {
           await fetchProductionCurriculum();
           setCurriculumVersion(prev => prev + 1);
+          bootMark('curriculum:done');
         } catch (syncErr: any) {
           console.error("Critical: Curriculum database fetch failed:", syncErr);
           setLocalCurriculumError(syncErr);
@@ -1121,6 +1125,7 @@ function AppContent() {
         // Concrete preload of rewards
         try {
           await getRewardsAsync();
+          bootMark('rewards:done');
         } catch (rErr) {
           console.warn("Rewards preload inside loadData failed:", rErr);
         }
@@ -1131,6 +1136,7 @@ function AppContent() {
             getChallengePacksAsync(),
             getPuzzlePacksAsync()
           ]);
+          bootMark('packs:done');
         } catch (packErr) {
           console.warn("Challenge/Puzzle packs preload inside loadData failed:", packErr);
         }
@@ -3268,7 +3274,12 @@ function AppContent() {
             progress={splashProgress}
             statusText={splashStatusText}
             isReady={isSplashReady}
-            onFinish={() => setShowAppSplash(false)}
+            onFinish={() => {
+              bootMark('splash:hidden');
+              bootMeasure('boot-to-splash-hide', 'boot:start', 'splash:hidden');
+              bootSummary();
+              setShowAppSplash(false);
+            }}
           />
         )}
       </AnimatePresence>

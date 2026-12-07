@@ -572,6 +572,7 @@ async function startServer() {
   const CURRICULUM_CACHE_TTL_MS = 60 * 1000; // 60 seconds TTL
 
   app.get("/api/database/curriculum", async (req, res) => {
+    const startMs = Date.now();
     res.setHeader("Content-Type", "application/json");
     res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
 
@@ -582,6 +583,10 @@ async function startServer() {
       try {
         const cached = await redis.get('curriculum_data');
         if (cached) {
+          const elapsedMs = Date.now() - startMs;
+          const bytes = Buffer.byteLength(cached, 'utf8');
+          res.setHeader("Server-Timing", `redis;dur=${elapsedMs}`);
+          console.log(`[Curriculum] redis hit: ${bytes} bytes in ${elapsedMs}ms`);
           return res.json(JSON.parse(cached));
         }
       } catch (err) {
@@ -652,8 +657,14 @@ async function startServer() {
       };
       if (warnings.length > 0) responsePayload.warnings = warnings;
 
+      const payloadJson = JSON.stringify(responsePayload);
+      const bytes = Buffer.byteLength(payloadJson, 'utf8');
+      const elapsedMs = Date.now() - startMs;
+      res.setHeader("Server-Timing", `db;dur=${elapsedMs}`);
+      console.log(`[Curriculum] fresh: ${bytes} bytes in ${elapsedMs}ms`);
+
       if (lessonsData.length > 0) {
-        await redis?.set('curriculum_data', JSON.stringify(responsePayload), 'EX', CACHE_TTL).catch(err => logProductionError('redis_set', 'server.ts', 'network', err));
+        await redis?.set('curriculum_data', payloadJson, 'EX', CACHE_TTL).catch(err => logProductionError('redis_set', 'server.ts', 'network', err));
       }
 
       return res.json(responsePayload);
