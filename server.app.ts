@@ -3634,7 +3634,7 @@ Tone Guidelines:
   });
 
   // AI Copilot v1 (Wave 2): /api/copilot/ask | action | audit (admin only, nothing is saved server-side)
-  registerCopilotRoutes(app, { isAdmin });
+  registerCopilotRoutes(app, { isAdmin, rateLimit: checkAiRateLimitAndAuth });
 
   // Admin High-Quality TTS Generation Pipeline:
   // Strictly uses the actual screen text approved by admin without AI rewriting.

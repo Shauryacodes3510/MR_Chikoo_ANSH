@@ -13,6 +13,8 @@ import { finalizeScreens, type FinalizeAudioGenerator } from './finalize';
 
 export interface CopilotRouteDeps {
   isAdmin: (req: express.Request) => Promise<boolean>;
+  /** Optional rate-limit guard (returns false if response already sent). */
+  rateLimit?: (req: express.Request, res: express.Response) => Promise<boolean>;
   /** Test hook: replace the real Gemini adapter. */
   adapterFactory?: () => LlmAdapter | null;
   /** Test hook: replace the narration generator. */
@@ -32,6 +34,9 @@ export const registerCopilotRoutes = (app: express.Express, deps: CopilotRouteDe
       if (!(await deps.isAdmin(req))) {
         const why = process.env.ADMIN_DEBUG === '1' ? (req as any).adminDenyReason : undefined;
         return res.status(403).json({ success: false, error: 'Unauthorized: Admin access required', ...(why ? { reason: why } : {}) });
+      }
+      if (deps.rateLimit && !(await deps.rateLimit(req, res))) {
+        return;
       }
       const llm = (deps.adapterFactory ?? defaultAdapter)();
       if (!llm) return res.status(500).json({ success: false, error: 'GEMINI_API_KEY is missing.' });

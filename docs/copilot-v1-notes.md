@@ -230,3 +230,10 @@ addScreen / addLesson / updateLesson, Marathi & Hinglish editing, bulk edits ("c
   - `prompts.ts` (ASK): explains these fields; AI must say "can read, cannot edit yet" for `editable: false`.
   - Read ≠ edit: `HANDLERS` (editable types) is unchanged. Next step = text/other edits per type.
   - Verified: `npx tsc --noEmit` (0 errors), `npx vite build` passes, `npx vitest run src/lib/copilot` (11 files, 125 tests), new tests mutation-checked.
+- **Work Packages WP1–WP7 (v1 Completion) ✅ DONE**:
+  - **WP1**: `handlers/eliminateWrong.ts` & `context.ts` support BOTH string options and `{id, text, isCorrect}` object options (e.g. "The Bus Ride" screen 7).
+  - **WP2**: `AdminPanel.tsx` `onCommit` deletes removed lessons via `deleteCustomLesson()`, and `DELETE /api/database/lessons/:id` cleans up `lesson_screen_audio` rows.
+  - **WP3**: `applyToLists.ts` (`LessonChange` + `undoChanges`) and `changeLog.ts` support full Undo & History for `addLesson` and `deleteLesson` (including `metadata.learningPath`).
+  - **WP4**: `lessonOps.ts` `addScreen` template for `content_screen` / `visual_lesson_screen` now includes `visualLessonScreen`, `xpValue`, `difficulty`, `continueText`, and `explanation_*` mirrors.
+  - **WP5 & WP6**: Added handlers for `c5_bucket_sort` (`updateBucketSort`), `c10_swipe_left_right` (`updateSwipe`), `c15_drag_complete_diagram` (`updateDiagram`), and implicit `['True','False']` options for `c9_true_false`. Real-data sweep across all **903** production screens (all 13 production types) passed **903/903 (0 failures)**.
+  - **WP7**: Connected `/api/copilot/*` routes to `checkAiRateLimitAndAuth` via `routes.ts` `deps.rateLimit`.
