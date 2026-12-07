@@ -105,7 +105,7 @@ import { rewardService } from './lib/rewardService';
 import { getISTDateString, isSameISTDay } from './lib/questConfig';
 import { getRewardsAsync } from './lib/rewardsStore';
 import { preloadNextLesson } from './lib/lessonPreloader';
-import { preloadCriticalHomepageAssets } from './lib/homepagePreloader';
+import { preloadCriticalHomepageAssets, preloadDeferredHomepageAssets } from './lib/homepagePreloader';
 import { 
   getStoredCompletedLessonIds, 
   saveStoredCompletedLessonsBatch, 
@@ -437,28 +437,41 @@ function AppContent() {
 
     let modulesChannel: any = null;
     let lessonsChannel: any = null;
+    let realtimeDebounceTimer: ReturnType<typeof setTimeout> | null = null;
+
+    const getSig = () =>
+      AI_CURRICULUM
+        .flatMap(m => (m.lessons || []).map(l => `${l.id}:${l.title}:${l.order_index ?? l.orderIndex ?? 0}`))
+        .join('|');
+
+    const scheduleRealtimeSync = (source: string) => {
+      if (realtimeDebounceTimer) clearTimeout(realtimeDebounceTimer);
+      realtimeDebounceTimer = setTimeout(async () => {
+        try {
+          const prevSig = getSig();
+          await fetchProductionCurriculum({ light: USE_LIGHT_CURRICULUM });
+          if (getSig() !== prevSig) {
+            setCurriculumVersion(v => v + 1);
+          }
+        } catch (e) {
+          console.error(`Realtime ${source} update failed`, e);
+        }
+      }, 1500);
+    };
 
     const timer = setTimeout(() => {
       if (isSupabaseConfigured && supabase) {
         modulesChannel = supabase
           .channel('modules-realtime-sync')
-          .on('postgres_changes', { event: '*', schema: 'public', table: 'modules' }, async () => {
-            try {
-              await fetchProductionCurriculum({ light: USE_LIGHT_CURRICULUM });
-            } catch (e) {
-              console.error("Realtime modules update failed", e);
-            }
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'modules' }, () => {
+            scheduleRealtimeSync('modules');
           })
           .subscribe();
 
         lessonsChannel = supabase
           .channel('lessons-realtime-sync')
-          .on('postgres_changes', { event: '*', schema: 'public', table: 'lessons' }, async () => {
-            try {
-              await fetchProductionCurriculum({ light: USE_LIGHT_CURRICULUM });
-            } catch (e) {
-              console.error("Realtime lessons update failed", e);
-            }
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'lessons' }, () => {
+            scheduleRealtimeSync('lessons');
           })
           .subscribe();
       }
@@ -466,6 +479,7 @@ function AppContent() {
 
     return () => {
       clearTimeout(timer);
+      if (realtimeDebounceTimer) clearTimeout(realtimeDebounceTimer);
       window.removeEventListener('curriculumChanged', handleCurriculumChange);
       if (modulesChannel && supabase) {
         supabase.removeChannel(modulesChannel);
@@ -3338,6 +3352,7 @@ function AppContent() {
               bootMeasure('boot-to-splash-hide', 'boot:start', 'splash:hidden');
               bootSummary();
               setShowAppSplash(false);
+              preloadDeferredHomepageAssets();
             }}
           />
         )}

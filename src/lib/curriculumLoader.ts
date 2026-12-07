@@ -279,11 +279,27 @@ import { buildCurriculumFromRaw } from './content';
 
 export const USE_LIGHT_CURRICULUM = import.meta.env.VITE_LIGHT_CURRICULUM !== 'false';
 
+const curriculumInFlight = new Map<'light' | 'full', Promise<{ aiModules: Module[], practiceModules: Module[] }>>();
+
 /**
  * Fetches the production curriculum from the server API (with full service-role privileges)
- * or falls back to direct Supabase.
+ * or falls back to direct Supabase. Concurrent calls of the same mode share one in-flight promise.
  */
 export async function fetchProductionCurriculum(options?: { light?: boolean }): Promise<{ aiModules: Module[], practiceModules: Module[] }> {
+  const mode: 'light' | 'full' = options?.light === true ? 'light' : 'full';
+  const existing = curriculumInFlight.get(mode);
+  if (existing) {
+    return existing;
+  }
+
+  const promise = fetchProductionCurriculumInternal(options).finally(() => {
+    curriculumInFlight.delete(mode);
+  });
+  curriculumInFlight.set(mode, promise);
+  return promise;
+}
+
+async function fetchProductionCurriculumInternal(options?: { light?: boolean }): Promise<{ aiModules: Module[], practiceModules: Module[] }> {
   const isLight = options?.light === true;
   try {
     let modulesData: any[] = [];
