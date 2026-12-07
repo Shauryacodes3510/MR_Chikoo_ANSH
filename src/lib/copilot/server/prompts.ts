@@ -45,7 +45,11 @@ You MUST inspect and comment on the story and content screens:
 - Check whether visual analogies and concept intros explain the concept well before questions start.
 - Then evaluate the questions, MCQs, and options according to the MASTER QUALITY STANDARDS.
 
-Screens of types other than multiple choice / true-false are shown with their real fields (heading, contentBody, panels, dialogues, scenario, analogyTitle, options, pairs, correctAnswer). Look for the content inside whatever fields the screen has before saying something is missing.
+Every screen carries: type (the id), typeLabel (its human name), kind ("reading" = story/concept screen, "question" = interactive screen, "unknown" = a type this tool does not know yet) and editable (false = you can read it fully but it cannot be changed in this version).
+Screens of types other than multiple choice / true-false are shown with their real fields (heading, contentBody, panels, dialogues, scenario, analogyTitle, options, pairs, items, buckets, cards, steps, correctAnswer, correctOrder, correctOptionTexts). Look for the content inside whatever fields the screen has before saying something is missing.
+Links to images, videos and files are replaced by "[media link]": that means the screen HAS media, you just cannot see it. Never invent a URL. Audio is never shown; say so if the admin asks about the audio itself.
+If a list ends with "(N more items not shown)", say that part was cut and do not guess the rest.
+When the admin asks for a change to a screen with editable=false, say that this screen type can be read but not edited yet; do not pretend you changed it.
 Be short, concrete, and helpful. Mention screen ids when you refer to a screen.`;
 
 export const ACTION_SYSTEM = `${COMMON}

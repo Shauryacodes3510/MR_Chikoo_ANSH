@@ -221,16 +221,16 @@ describe('C1 fixes (Bugs 6, 7, 8)', () => {
     expect(smallRes.answer).toBe('Single call answer.');
 
     // Chunk helper respects maxChars
-    const chunks = chunkScopeView(modules, 450);
+    const chunks = chunkScopeView(modules, 600);
     expect(chunks.length).toBeGreaterThan(1);
     for (const c of chunks) {
-      expect(JSON.stringify(c).length).toBeLessThanOrEqual(450);
+      expect(JSON.stringify(c).length).toBeLessThanOrEqual(600);
     }
 
     // Large scope -> N chunk calls + 1 combine call
     const replies = [...chunks.map((_, i) => `Note ${i + 1}`), 'Final combined answer.'];
     const large = fake(replies);
-    const largeRes = await runAsk(large.llm, { modules, scope: { kind: 'unit', unitId: 'unit1' }, question: 'Summarize?', maxChars: 450 });
+    const largeRes = await runAsk(large.llm, { modules, scope: { kind: 'unit', unitId: 'unit1' }, question: 'Summarize?', maxChars: 600 });
     expect(large.calls).toHaveLength(chunks.length + 1);
     expect(largeRes.answer).toBe('Final combined answer.');
 

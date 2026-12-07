@@ -222,3 +222,11 @@ addScreen / addLesson / updateLesson, Marathi & Hinglish editing, bulk edits ("c
   - Added `src/lib/copilot/handlers/lessonOps.ts` (`addScreen`, `updateLesson`, `addLesson`, `reorderScreens`, `deleteScreen`, `deleteLesson`) with template-based screen creation, code-generated IDs (`scr_*`, `lesson_*`), `metadata.learningPath` sync for `addLesson`/`deleteLesson`, and `requiresConfirmation: true` for deletes.
   - Wired into `applyActions.ts`, `applyToLists.ts`, `prompts.ts`, `DiffCard.tsx`, `ActionView.tsx`, and `CopilotPanel.tsx`.
   - Added `src/lib/copilot/__tests__/lessonOps.test.ts` (5 tests).
+
+- **Phase C6 (Read-everything layer, Ask/Audit) ✅ DONE** (branch `feat/copilot-read-all`):
+  - New `src/lib/copilot/screenCatalog.ts`: human label + `kind` (`reading` / `question` / `unknown`) for ALL 84 `ChallengeType`s (+ aliases). A test reads the union from `curriculumTypes.ts`, so a new type can never be forgotten.
+  - `server/context.ts`: every screen view now has `type`, `typeLabel`, `kind`, `editable`. Types without a special view get `question` (also from nested objects) and `correctOptionTexts` (options with `isCorrect: true`) next to their real fields. Media links / data URIs become `[media link]`; arrays cut at 40 items say how many were left out.
+  - Bug fixed: when `explanation` was an object, its `audioUrl` could leak into the AI view via the content/story fallbacks.
+  - `prompts.ts` (ASK): explains these fields; AI must say "can read, cannot edit yet" for `editable: false`.
+  - Read ≠ edit: `HANDLERS` (editable types) is unchanged. Next step = text/other edits per type.
+  - Verified: `npx tsc --noEmit` (0 errors), `npx vite build` passes, `npx vitest run src/lib/copilot` (11 files, 125 tests), new tests mutation-checked.
