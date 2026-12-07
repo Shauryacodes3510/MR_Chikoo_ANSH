@@ -1786,6 +1786,23 @@ export async function getLightCurriculum(forceFresh = false): Promise<{ modules:
   return fetchWithCache<{ modules: SupabaseModule[]; lessons: SupabaseLesson[] }>(
     LIGHT_CURRICULUM_CACHE_KEY,
     async () => {
+      // 0. Consume early inline HTML preload if available
+      if (!forceFresh && typeof window !== 'undefined' && (window as any).__CHIKOO_EARLY_LIGHT__) {
+        try {
+          const earlyPromise = (window as any).__CHIKOO_EARLY_LIGHT__;
+          delete (window as any).__CHIKOO_EARLY_LIGHT__;
+          const earlyJson = await earlyPromise;
+          if (earlyJson && earlyJson.success === true && Array.isArray(earlyJson.modules) && earlyJson.modules.length > 0) {
+            return {
+              modules: earlyJson.modules,
+              lessons: Array.isArray(earlyJson.lessons) ? mapLightLessons(earlyJson.lessons) : [],
+            };
+          }
+        } catch {
+          // fall through to normal request
+        }
+      }
+
       // 1. Try light server curriculum endpoint
       try {
         const url = forceFresh ? '/api/database/curriculum?light=1&fresh=true' : '/api/database/curriculum?light=1';

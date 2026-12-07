@@ -1061,11 +1061,12 @@ function AppContent() {
 
     async function loadData() {
       bootMark('boot:start');
+      const curriculumPromise = fetchProductionCurriculum({ light: USE_LIGHT_CURRICULUM });
       try {
         if (!authUserId) {
           console.log(`[DATA_INIT] No authUserId (preview/offline fallback). Loading local profile & curriculum.`);
           try {
-            await fetchProductionCurriculum({ light: USE_LIGHT_CURRICULUM });
+            await curriculumPromise;
           } catch (_) {}
           if (isMounted) {
             setIsProfileReady(true);
@@ -1082,7 +1083,7 @@ function AppContent() {
         } catch (pErr) {
           console.warn("[App] initProfile error or missing auth user id:", pErr);
           try {
-            await fetchProductionCurriculum({ light: USE_LIGHT_CURRICULUM });
+            await curriculumPromise;
           } catch (_) {}
           if (isMounted) {
             setIsProfileReady(true);
@@ -1095,7 +1096,7 @@ function AppContent() {
         if (!profile || !profile.id || profile.id !== authUserId) {
           console.log(`[DATA_INIT] profileReady fallback reached: using local profile data`);
           try {
-            await fetchProductionCurriculum({ light: USE_LIGHT_CURRICULUM });
+            await curriculumPromise;
           } catch (_) {}
           if (isMounted) {
             setIsProfileReady(true);
@@ -1111,10 +1112,9 @@ function AppContent() {
         }
         bootMark('profile:done');
 
-        // Step 2: Downstream user-data initialization starts strictly AFTER profile is ready:
-        // Sync custom modules and lessons from database
+        // Step 2: Await parallel curriculum fetch started at boot:start
         try {
-          await fetchProductionCurriculum({ light: USE_LIGHT_CURRICULUM });
+          await curriculumPromise;
           setCurriculumVersion(prev => prev + 1);
           bootMark('curriculum:done');
         } catch (syncErr: any) {
@@ -1266,7 +1266,7 @@ function AppContent() {
           return;
         }
         try {
-          await fetchProductionCurriculum({ light: USE_LIGHT_CURRICULUM });
+          await curriculumPromise;
         } catch (syncErr: any) {
           console.error("Critical: Curriculum database fetch failed in fallback:", syncErr);
           setLocalCurriculumError(syncErr);
