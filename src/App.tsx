@@ -3,7 +3,7 @@ import { syncGoogleIdentityToProfile } from './lib/googleIdentity';
 import type { UserTestResult } from './typesLandingTest';
 import { certFlowDoneKey, markCertificateFlowDone, recordQuizAttempt } from './lib/certificate';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Trophy, Star, Award, Home, BarChart2, User, CheckCircle2, Target, Settings2, Palette, Image as ImageIcon, ChevronRight, Zap, Diamond, Sparkles, Brain, Lock, LogOut, Gift, Building2, Heart } from 'lucide-react';
+import { Trophy, Star, Award, Home, BarChart2, User, CheckCircle2, Target, Settings2, Palette, Image as ImageIcon, ChevronRight, Zap, Diamond, Sparkles, Brain, Lock, LogOut, Gift, Building2, Heart, X } from 'lucide-react';
 import { SchoolProvider, useSchool } from './features/student/context/SchoolContext';
 import { NavigationProvider } from './features/student/context/NavigationContext';
 import { LessonProvider } from './features/student/context/LessonContext';
@@ -3925,6 +3925,16 @@ function AppContent() {
               className="relative max-w-lg w-full"
               onClick={(e) => e.stopPropagation()}
             >
+              {!isWheelSpinning && (
+                <button
+                  type="button"
+                  aria-label="Close Lucky Cookie Wheel"
+                  onClick={() => setShowCookieWheelModal(false)}
+                  className="absolute -top-3 -right-3 z-50 w-10 h-10 rounded-full bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 shadow-lg flex items-center justify-center cursor-pointer transition-colors"
+                >
+                  <X size={20} aria-hidden="true" />
+                </button>
+              )}
               <Suspense fallback={<div className="text-white text-center py-8 font-black">Loading Wheel...</div>}>
                 <CookieWheel
                   title="Lucky Cookie Wheel"
