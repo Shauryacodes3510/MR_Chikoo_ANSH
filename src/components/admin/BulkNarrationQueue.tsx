@@ -39,6 +39,7 @@ interface MissingVoiceItem {
 export const BulkNarrationQueue: React.FC<BulkNarrationQueueProps> = ({
   modulesList,
   practiceModulesList,
+  onSaveCurriculum,
   triggerNotification
 }) => {
   const [selectedLang, setSelectedLang] = useState<'english' | 'hinglish' | 'marathi' | 'all'>('all');
@@ -107,16 +108,17 @@ export const BulkNarrationQueue: React.FC<BulkNarrationQueueProps> = ({
         } catch (_) {}
       }
 
-      const response = await fetch('/api/screen-audio/generate', {
+      const response = await fetch('/api/admin/generate-screen-narration', {
         method: 'POST',
         headers,
         body: JSON.stringify({
-          screenId: item.screen.id,
-          screenType: item.screen.type,
-          screenText: extractedText,
-          language: lang,
           lessonId: item.lessonId,
-          lessonTitle: item.lessonTitle
+          screenId: item.screen.id,
+          screenData: item.screen,
+          targetLanguage: lang,
+          approvedTexts: {
+            [lang]: extractedText
+          }
         })
       });
 
@@ -125,11 +127,40 @@ export const BulkNarrationQueue: React.FC<BulkNarrationQueueProps> = ({
       }
 
       const data = await response.json();
-      if (data.url) {
+      const updatedNarrations = data?.audioNarrations;
+      const generatedUrl = updatedNarrations?.[lang]?.url || data?.url;
+      if (data?.success && updatedNarrations) {
+        const updateList = (list: Module[]) =>
+          list.map((mod) =>
+            mod.id === item.moduleId
+              ? {
+                  ...mod,
+                  lessons: (mod.lessons || []).map((les) =>
+                    les.id === item.lessonId
+                      ? {
+                          ...les,
+                          challenges: (les.challenges || []).map((scr) =>
+                            scr.id === item.screen.id
+                              ? { ...scr, audioNarrations: updatedNarrations }
+                              : scr
+                          )
+                        }
+                      : les
+                  )
+                }
+              : mod
+          );
+
+        if (onSaveCurriculum) {
+          onSaveCurriculum(updateList(modulesList), updateList(practiceModulesList));
+        }
         soundManager.play('complete');
-        triggerNotification(`Generated ${lang} narration for ${item.screen.id}!`, 'success');
+        triggerNotification?.(`Generated ${lang} narration for ${item.screen.id}!`, 'success');
+      } else if (generatedUrl) {
+        soundManager.play('complete');
+        triggerNotification?.(`Generated ${lang} narration for ${item.screen.id}!`, 'success');
       } else {
-        throw new Error(data.error || 'Failed to generate audio URL');
+        throw new Error(data?.error || 'Failed to generate audio URL');
       }
     } catch (err: any) {
       console.error('Bulk narration error:', err);

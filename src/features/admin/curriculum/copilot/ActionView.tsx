@@ -7,7 +7,7 @@ import { useEffect, useMemo, useState, type KeyboardEvent } from 'react';
 import { Loader2, Undo2, Send, Check, X, AlertCircle, Info, CheckCircle2 } from 'lucide-react';
 import { applyOnLists, undoChanges, validateOnLists } from '../../../../lib/copilot/applyToLists';
 import { locateScreen } from '../../../../lib/copilot/lookup';
-import { CopilotClientError, proposeActions } from './api';
+import { CopilotClientError, finalizeCopilotScreens, mergeFinalizedScreens, proposeActions, type FinalizeScreenInput } from './api';
 import { newId, useWorkStore, workStore } from './workStore';
 import { buildSummary, extractScreenChanges, saveChangeRecord } from './changeLog';
 import DiffCard from './DiffCard';
@@ -27,6 +27,8 @@ export default function ActionView({ ctx }: { ctx: CopilotContext }) {
   const { scope, scopeLabel, displayModules, fullSpace, fullPrac, onCommit } = ctx;
   const [input, setInput] = useState('');
   const [reviewIdx, setReviewIdx] = useState<number | null>(null);
+  const [finalizing, setFinalizing] = useState(false);
+  const [failedFinalize, setFailedFinalize] = useState<FinalizeScreenInput[]>([]);
 
   // A different proposal (or none) always closes the preview.
   useEffect(() => { setReviewIdx(null); }, [proposal?.id]);
@@ -59,6 +61,46 @@ export default function ActionView({ ctx }: { ctx: CopilotContext }) {
     }
   };
 
+  const runFinalize = async (targets: FinalizeScreenInput[], baseSpace: any[], basePrac: any[]) => {
+    if (targets.length === 0) return;
+    setFinalizing(true);
+    setFailedFinalize([]);
+    workStore.setNotice({
+      kind: 'info',
+      text: `Saved English edits. Translating to Marathi & Hinglish and generating audio for ${targets.length} screen(s)…`,
+    });
+    try {
+      const res = await finalizeCopilotScreens(targets);
+      const merged = mergeFinalizedScreens(baseSpace, basePrac, res.results);
+      if (merged.updatedCount > 0) {
+        onCommit(merged.nextSpace, merged.nextPrac);
+      }
+      const failed = res.results
+        .filter((item) => item.status === 'failed')
+        .map((item) => ({ lessonId: item.lessonId, screen: item.screen }));
+      setFailedFinalize(failed);
+      if (failed.length === 0) {
+        workStore.setNotice({
+          kind: 'success',
+          text: `Saved, translated (Marathi & Hinglish), and regenerated audio on ${merged.updatedCount} screen(s).`,
+        });
+      } else {
+        workStore.setNotice({
+          kind: 'error',
+          text: `English edits saved, but translation/audio failed on ${failed.length} screen(s). Use Retry below.`,
+        });
+      }
+    } catch {
+      setFailedFinalize(targets);
+      workStore.setNotice({
+        kind: 'error',
+        text: `English edits saved, but auto translation/audio failed. Use Retry below.`,
+      });
+    } finally {
+      setFinalizing(false);
+    }
+  };
+
   /** Apply the given proposal indices. The client is the authority: it re-validates and then saves. */
   const apply = (indices: number[]) => {
     if (!proposal) return;
@@ -70,11 +112,12 @@ export default function ActionView({ ctx }: { ctx: CopilotContext }) {
     }
     setReviewIdx(null);
     onCommit(r.nextSpace, r.nextPrac);
+    const screenChanges = extractScreenChanges(r.results, r.changes);
     void saveChangeRecord({
       instruction: proposal.instruction,
       summary: buildSummary(r.results),
       scope: proposal.scope,
-      changes: extractScreenChanges(r.results, r.changes),
+      changes: screenChanges,
     });
     workStore.pushUndo({
       id: newId('undo'),
@@ -85,10 +128,18 @@ export default function ActionView({ ctx }: { ctx: CopilotContext }) {
     // keep rejected ones visible, drop the applied ones
     const appliedIdx = indices.filter((_, k) => r.results[k]?.status === 'ok');
     workStore.dropActions(appliedIdx);
-    workStore.setNotice({
-      kind: 'success',
-      text: `Applied ${r.appliedCount} change(s) and saved.${r.staleAudioScreens ? ` Audio is now outdated on ${r.staleAudioScreens} screen(s).` : ''}${r.rejectedCount ? ` ${r.rejectedCount} could not be applied.` : ''}`,
-    });
+    if (r.staleAudioScreens > 0 && screenChanges.length > 0) {
+      void runFinalize(
+        screenChanges.map((sc) => ({ lessonId: sc.lessonId, screen: sc.after })),
+        r.nextSpace,
+        r.nextPrac,
+      );
+    } else {
+      workStore.setNotice({
+        kind: 'success',
+        text: `Applied ${r.appliedCount} change(s) and saved.${r.rejectedCount ? ` ${r.rejectedCount} could not be applied.` : ''}`,
+      });
+    }
   };
 
   const undo = () => {
@@ -149,16 +200,26 @@ export default function ActionView({ ctx }: { ctx: CopilotContext }) {
         {notice && (
           <div
             role="status"
-            className={`flex gap-2 rounded-xl border px-3 py-2 text-xs ${
+            className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs ${
               notice.kind === 'success' ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
               : notice.kind === 'error' ? 'bg-red-50 border-red-300 text-red-900'
               : 'bg-slate-50 border-slate-300 text-slate-800'
             }`}
           >
-            {notice.kind === 'success' ? <CheckCircle2 size={16} className="shrink-0" aria-hidden="true" />
+            {finalizing ? <Loader2 size={16} className="shrink-0 animate-spin" aria-hidden="true" />
+              : notice.kind === 'success' ? <CheckCircle2 size={16} className="shrink-0" aria-hidden="true" />
               : notice.kind === 'error' ? <AlertCircle size={16} className="shrink-0" aria-hidden="true" />
               : <Info size={16} className="shrink-0" aria-hidden="true" />}
-            <span>{notice.text}</span>
+            <span className="flex-1">{notice.text}</span>
+            {failedFinalize.length > 0 && !finalizing && (
+              <button
+                type="button"
+                onClick={() => void runFinalize(failedFinalize, fullSpace, fullPrac)}
+                className="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-[11px] shrink-0 cursor-pointer"
+              >
+                Retry
+              </button>
+            )}
           </div>
         )}
 

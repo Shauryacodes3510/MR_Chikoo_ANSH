@@ -208,3 +208,9 @@ addScreen / addLesson / updateLesson, Marathi & Hinglish editing, bulk edits ("c
   - `changeLog.ts` (`buildSummary`, `extractScreenChanges`, `restoreScreenChanges`, `saveChangeRecord`, `listChangeRecords`, `markUndone`).
   - `HistoryView.tsx` + Chat/History tab toggle in `CopilotPanel.tsx` + `ActionView.tsx` persistence.
   - Verified: `npx tsc --noEmit` (0 errors), `npx vitest run src/lib/copilot` (7 files, 102 tests passing).
+- **Phase C3 (Auto audio & Marathi/Hinglish translation) ✅ DONE**:
+  - Design note in `docs/copilot-auto-pipeline.md` (D-F confirmed: Marathi + Hinglish).
+  - `src/lib/copilot/server/finalize.ts` + `POST /api/copilot/finalize` in `routes.ts`: translates spoken English text to Marathi + Hinglish (`autoTranslated: true`) and regenerates audio via `/api/admin/generate-screen-narration` with `approvedTexts`, never rolling back English edits on failure.
+  - Fixed `BulkNarrationQueue.tsx` to call `/api/admin/generate-screen-narration` with `approvedTexts` and sync returned `audioNarrations` back into curriculum lists.
+  - Wired `finalizeCopilotScreens` + `mergeFinalizedScreens` + Retry UI into `ActionView.tsx` and `CopilotPanel.tsx`.
+  - Verified: `npx tsc --noEmit` (0 errors), `npx vitest run src/lib/copilot` (8 files, 104 tests passing).

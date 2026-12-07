@@ -30,7 +30,7 @@ import { countStaleAudioScreens, locateScreen } from '../../../../lib/copilot/lo
 import { applyOnLists, undoChanges, validateOnLists } from '../../../../lib/copilot/applyToLists';
 import { chatStore, newMessageId, useChatStore, type ChatProposal, type ChatAudit } from './chatStore';
 import { newId, useWorkStore, workStore } from './workStore';
-import { sendCopilotChat, CopilotClientError, type ChatTurn, type AuditFinding } from './api';
+import { sendCopilotChat, finalizeCopilotScreens, mergeFinalizedScreens, CopilotClientError, type ChatTurn, type AuditFinding, type FinalizeScreenInput } from './api';
 import DiffCard, { DiffRows } from './DiffCard';
 import ReviewModal from './ReviewModal';
 import HistoryView from './HistoryView';
@@ -86,6 +86,8 @@ export default function CopilotPanel({
   const [activeTab, setActiveTab] = useState<'chat' | 'history'>('chat');
   const [audioBannerHidden, setAudioBannerHidden] = useState(false);
   const [notice, setNotice] = useState<{ kind: 'success' | 'error' | 'info'; text: string } | null>(null);
+  const [finalizing, setFinalizing] = useState(false);
+  const [failedFinalize, setFailedFinalize] = useState<FinalizeScreenInput[]>([]);
   const [input, setInput] = useState('');
   const [reviewModalData, setReviewModalData] = useState<{ title: string; proposed: ScreenLike; current: ScreenLike | null } | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -245,6 +247,46 @@ export default function CopilotPanel({
     }
   };
 
+  const runFinalize = async (targets: FinalizeScreenInput[], baseSpace: any[], basePrac: any[]) => {
+    if (targets.length === 0) return;
+    setFinalizing(true);
+    setFailedFinalize([]);
+    setNotice({
+      kind: 'info',
+      text: `Saved English edits. Translating to Marathi & Hinglish and generating audio for ${targets.length} screen(s)…`,
+    });
+    try {
+      const res = await finalizeCopilotScreens(targets);
+      const merged = mergeFinalizedScreens(baseSpace, basePrac, res.results);
+      if (merged.updatedCount > 0) {
+        onCommit(merged.nextSpace, merged.nextPrac);
+      }
+      const failed = res.results
+        .filter((item) => item.status === 'failed')
+        .map((item) => ({ lessonId: item.lessonId, screen: item.screen }));
+      setFailedFinalize(failed);
+      if (failed.length === 0) {
+        setNotice({
+          kind: 'success',
+          text: `Saved, translated (Marathi & Hinglish), and regenerated audio on ${merged.updatedCount} screen(s).`,
+        });
+      } else {
+        setNotice({
+          kind: 'error',
+          text: `English edits saved, but translation/audio failed on ${failed.length} screen(s).`,
+        });
+      }
+    } catch {
+      setFailedFinalize(targets);
+      setNotice({
+        kind: 'error',
+        text: `English edits saved, but auto translation/audio failed.`,
+      });
+    } finally {
+      setFinalizing(false);
+    }
+  };
+
   // Apply proposed actions from chat
   const handleApplyProposal = (messageId: string, actions: CopilotAction[], propScope: CopilotScope) => {
     const r = applyOnLists(fullModulesList, fullPracticeList, actions, propScope);
@@ -254,11 +296,12 @@ export default function CopilotPanel({
     }
     onCommit(r.nextSpace, r.nextPrac);
     const propMsg = messages.find((m) => m.id === messageId);
+    const screenChanges = extractScreenChanges(r.results, r.changes);
     void saveChangeRecord({
       instruction: propMsg?.text || scopeLabel || 'Copilot action',
       summary: buildSummary(r.results),
       scope: propScope,
-      changes: extractScreenChanges(r.results, r.changes),
+      changes: screenChanges,
     });
     workStore.pushUndo({
       id: newId('undo'),
@@ -267,10 +310,18 @@ export default function CopilotPanel({
       at: Date.now(),
     });
     chatStore.updateProposal(messageId, { applied: true, appliedAt: Date.now() });
-    setNotice({
-      kind: 'success',
-      text: `Applied ${r.appliedCount} change(s) and saved.${r.staleAudioScreens ? ` Audio is now outdated on ${r.staleAudioScreens} screen(s).` : ''}`,
-    });
+    if (r.staleAudioScreens > 0 && screenChanges.length > 0) {
+      void runFinalize(
+        screenChanges.map((sc) => ({ lessonId: sc.lessonId, screen: sc.after })),
+        r.nextSpace,
+        r.nextPrac,
+      );
+    } else {
+      setNotice({
+        kind: 'success',
+        text: `Applied ${r.appliedCount} change(s) and saved.`,
+      });
+    }
   };
 
   // Reject proposed actions
@@ -288,11 +339,12 @@ export default function CopilotPanel({
       return;
     }
     onCommit(r.nextSpace, r.nextPrac);
+    const screenChanges = extractScreenChanges(r.results, r.changes);
     void saveChangeRecord({
       instruction: `Audit fix: ${finding.problem}`,
       summary: buildSummary(r.results),
       scope: auditScope,
-      changes: extractScreenChanges(r.results, r.changes),
+      changes: screenChanges,
     });
     workStore.pushUndo({
       id: newId('undo'),
@@ -301,10 +353,18 @@ export default function CopilotPanel({
       at: Date.now(),
     });
     chatStore.markFindingFixed(messageId, finding.screenId);
-    setNotice({
-      kind: 'success',
-      text: `Applied fix to ${finding.screenId} and saved.${r.staleAudioScreens ? ` Audio marked stale on ${r.staleAudioScreens} screen(s).` : ''}`,
-    });
+    if (r.staleAudioScreens > 0 && screenChanges.length > 0) {
+      void runFinalize(
+        screenChanges.map((sc) => ({ lessonId: sc.lessonId, screen: sc.after })),
+        r.nextSpace,
+        r.nextPrac,
+      );
+    } else {
+      setNotice({
+        kind: 'success',
+        text: `Applied fix to ${finding.screenId} and saved.`,
+      });
+    }
   };
 
   // Global Undo
@@ -473,7 +533,9 @@ export default function CopilotPanel({
                 : 'bg-indigo-50 border-indigo-200 text-indigo-950'
           }`}
         >
-          {notice.kind === 'success' ? (
+          {finalizing ? (
+            <Loader2 size={16} className="text-indigo-600 shrink-0 animate-spin" aria-hidden="true" />
+          ) : notice.kind === 'success' ? (
             <CheckCircle2 size={16} className="text-emerald-600 shrink-0" aria-hidden="true" />
           ) : notice.kind === 'error' ? (
             <AlertCircle size={16} className="text-red-600 shrink-0" aria-hidden="true" />
@@ -481,6 +543,15 @@ export default function CopilotPanel({
             <Info size={16} className="text-indigo-600 shrink-0" aria-hidden="true" />
           )}
           <p className="flex-1 min-w-0 font-medium">{notice.text}</p>
+          {failedFinalize.length > 0 && !finalizing && (
+            <button
+              type="button"
+              onClick={() => void runFinalize(failedFinalize, fullModulesList, fullPracticeList)}
+              className="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-[11px] shrink-0 cursor-pointer"
+            >
+              Retry
+            </button>
+          )}
           <button
             type="button"
             onClick={() => setNotice(null)}
