@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import type { LlmAdapter, LlmRequest } from '../server/llm';
-import { runAsk, runAction, runAudit, runChat, CopilotInputError, AUDIT_MAX_SCREENS } from '../server/service';
-import { toAiScreenView, resolveScope } from '../server/context';
+import { runAsk, runAction, runAudit, runChat, CopilotInputError, AUDIT_MAX_SCREENS, MAX_ASK_CHUNKS } from '../server/service';
+import { toAiScreenView, resolveScope, sanitize, chunkScopeView, MAX_TEXT_STRING } from '../server/context';
 import { deepFreeze, makeMcq, makeModules } from './fixtures';
 
 const fake = (replies: string[]) => {
@@ -164,5 +164,89 @@ describe('unified chat', () => {
     expect(r.intent).toBe('audit');
     expect(r.findings).toEqual([]);
     expect(r.scanned).toBe(3);
+  });
+});
+
+describe('C1 fixes (Bugs 6, 7, 8)', () => {
+  it('Bug 6: 3000-char string passes through unchanged, >4000 is cut, hidden keys removed', () => {
+    const longText = 'A'.repeat(3000);
+    const tooLongText = 'B'.repeat(MAX_TEXT_STRING + 200);
+    const out = sanitize({
+      storyText: longText,
+      hugeText: tooLongText,
+      audioNarrations: { en: { url: 'https://cdn/x.mp3', hash: 'abc' } },
+      explanation_concept: 'hidden',
+    }) as Record<string, any>;
+    expect(out.storyText).toBe(longText);
+    expect(out.hugeText).toHaveLength(MAX_TEXT_STRING + 1);
+    expect(out.hugeText.endsWith('…')).toBe(true);
+    expect(out.audioNarrations).toBeUndefined();
+    expect(out.explanation_concept).toBeUndefined();
+  });
+
+  it('Bug 7: special views handle c2_fill_in_blank, c4_concept_matcher, c6_timeline_sort, c7_sequence_builder', () => {
+    const c2 = toAiScreenView({ id: 's2', type: 'c2_fill_in_blank', question: 'AI ___ patterns', options: ['learns', 'sleeps'], correctAnswer: 'learns' } as any);
+    expect(c2.question).toBe('AI ___ patterns');
+    expect(c2.options).toEqual(['learns', 'sleeps']);
+
+    const c4 = toAiScreenView({ id: 's4', type: 'c4_concept_matcher', matchingPairs: [{ left: 'A', right: '1' }] } as any);
+    expect(c4.pairs).toEqual([{ left: 'A', right: '1' }]);
+
+    const c6 = toAiScreenView({ id: 's6', type: 'c6_timeline_sort', steps: ['First', 'Second'], correctOrder: [0, 1] } as any);
+    expect(c6.steps).toEqual(['First', 'Second']);
+    expect(c6.correctOrder).toEqual([0, 1]);
+
+    const c7 = toAiScreenView({ id: 's7', type: 'c7_sequence_builder', steps: ['Step 1', 'Step 2'], correctOrder: [1, 0] } as any);
+    expect(c7.steps).toEqual(['Step 1', 'Step 2']);
+    expect(c7.correctOrder).toEqual([1, 0]);
+  });
+
+  it('Bug 8: chunkScopeView keeps chunks under maxChars; runAsk uses 1 call for small scope and N+1 for large scope', async () => {
+    const modules = [
+      {
+        id: 'unit1',
+        title: 'Unit 1',
+        lessons: [
+          { id: 'L1', title: 'Lesson 1', challenges: [makeMcq({ id: 's1', question: 'Question one about AI?' })] },
+          { id: 'L2', title: 'Lesson 2', challenges: [makeMcq({ id: 's2', question: 'Question two about ML?' })] },
+          { id: 'L3', title: 'Lesson 3', challenges: [makeMcq({ id: 's3', question: 'Question three about DL?' })] },
+        ],
+      },
+    ];
+
+    // Small scope -> 1 call
+    const small = fake(['Single call answer.']);
+    const smallRes = await runAsk(small.llm, { modules, scope: { kind: 'unit', unitId: 'unit1' }, question: 'Summarize?' });
+    expect(small.calls).toHaveLength(1);
+    expect(smallRes.answer).toBe('Single call answer.');
+
+    // Chunk helper respects maxChars
+    const chunks = chunkScopeView(modules, 450);
+    expect(chunks.length).toBeGreaterThan(1);
+    for (const c of chunks) {
+      expect(JSON.stringify(c).length).toBeLessThanOrEqual(450);
+    }
+
+    // Large scope -> N chunk calls + 1 combine call
+    const replies = [...chunks.map((_, i) => `Note ${i + 1}`), 'Final combined answer.'];
+    const large = fake(replies);
+    const largeRes = await runAsk(large.llm, { modules, scope: { kind: 'unit', unitId: 'unit1' }, question: 'Summarize?', maxChars: 450 });
+    expect(large.calls).toHaveLength(chunks.length + 1);
+    expect(largeRes.answer).toBe('Final combined answer.');
+
+    // Exceeding MAX_ASK_CHUNKS throws 413
+    const hugeLessons = Array.from({ length: MAX_ASK_CHUNKS + 2 }, (_, i) => ({
+      id: `L${i}`,
+      title: `Lesson ${i}`,
+      challenges: [makeMcq({ id: `s${i}`, question: 'Question about AI?' })],
+    }));
+    await expect(
+      runAsk(fake(['x']).llm, {
+        modules: [{ id: 'u_big', title: 'Big', lessons: hugeLessons }],
+        scope: { kind: 'unit', unitId: 'u_big' },
+        question: 'Summarize?',
+        maxChars: 350,
+      })
+    ).rejects.toThrow(CopilotInputError);
   });
 });

@@ -193,3 +193,13 @@ addScreen / addLesson / updateLesson, Marathi & Hinglish editing, bulk edits ("c
 3. **The shared admin preview does not draw the question for c1/c9** (only options / True-False buttons). `ReviewModal` shows the question separately.
 4. **Server code is not hot-reloaded.** After pulling patches: stop all `node` processes and run `npm run dev` again; `npm start` runs the stale `dist-server/server.js`.
 5. `dist-server/server.js` is tracked in git but changes on every build; keep it out of patches.
+
+---
+
+## 15. Copilot Roadmap Status (branch `feat/copilot-roadmap`)
+
+- **Phase C1 (Bugs 6, 7, 8) ✅ DONE**:
+  - Bug 6: `context.ts` `MAX_TEXT_STRING = 4000` (was `600`).
+  - Bug 7: `prompts.ts` `AUDIT_SYSTEM` requests `fix.fields` only for `c1_multiple_choice`, `c9_true_false`, `content_screen`, `visual_lesson_screen`; `context.ts` `toAiScreenView` adds special views for `c2_fill_in_blank`, `c4_concept_matcher`, `c6_timeline_sort`, `c7_sequence_builder`.
+  - Bug 8: `context.ts` `chunkScopeView` + `service.ts` chunked Ask (`runAsk` and `runChat` ask branch, capped at `MAX_ASK_CHUNKS = 8`).
+  - Verified: `npx tsc --noEmit` (0 errors), `npx vitest run src/lib/copilot` (6 files, 99 tests passing).

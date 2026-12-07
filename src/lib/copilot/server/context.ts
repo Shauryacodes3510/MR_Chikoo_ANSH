@@ -30,14 +30,14 @@ const pick = (src: Record<string, any> | undefined, keys: string[]): Record<stri
 };
 
 
-const MAX_STRING = 600;
+export const MAX_TEXT_STRING = 4000;
 const MAX_DEPTH = 6;
 /** Keys never shown to the LLM: audio, hashes, ids of voices, duplicated/mirror blobs. */
 const HIDDEN_KEY = /(^audioNarrations$|audio|hash|voice|ttsModel|^explanation_(?!marathi)|^contentScreen$|^visualLessonScreen$|^updatedAt$|^durationMs$)/i;
 
 /** Copy of a value without hidden keys, long strings cut, depth limited. */
-const sanitize = (v: unknown, depth = 0): unknown => {
-  if (typeof v === 'string') return v.length > MAX_STRING ? v.slice(0, MAX_STRING) + '…' : v;
+export const sanitize = (v: unknown, depth = 0): unknown => {
+  if (typeof v === 'string') return v.length > MAX_TEXT_STRING ? v.slice(0, MAX_TEXT_STRING) + '…' : v;
   if (v === null || typeof v !== 'object') return v;
   if (depth >= MAX_DEPTH) return undefined;
   if (Array.isArray(v)) return v.slice(0, 40).map(x => sanitize(x, depth + 1));
@@ -164,24 +164,25 @@ export const toAiScreenView = (screen: ScreenLike): AiScreenView => {
       examples: (sanitize(aay.examples) as any[]) || [],
     };
   }
-  if (screen.type === 'fill_in_blank' || screen.type === 'tap_right_answer') {
+  if (screen.type === 'fill_in_blank' || screen.type === 'tap_right_answer' || screen.type === 'c2_fill_in_blank') {
     return {
       ...base,
-      question: screen.question || '',
+      question: screen.question || (screen as any).sentence || '',
       correctAnswer: screen.correctAnswer ?? '',
       options: screen.options || [],
       explanation: getExplanationText(screen),
     };
   }
-  if (screen.type === 'match_pairs') {
+  if (screen.type === 'match_pairs' || screen.type === 'c4_concept_matcher') {
+    const rawPairs = screen.pairs || (screen as any).matchingPairs || (screen as any).conceptPairs || (screen as any).options || (screen as any).items;
     return {
       ...base,
       question: screen.question || '',
-      pairs: (sanitize(screen.pairs) as any[]) || [],
+      pairs: (sanitize(rawPairs) as any[]) || [],
       explanation: getExplanationText(screen),
     };
   }
-  if (screen.type === 'sort_sequence') {
+  if (screen.type === 'sort_sequence' || screen.type === 'c6_timeline_sort' || screen.type === 'c7_sequence_builder') {
     return {
       ...base,
       question: screen.question || '',
@@ -244,6 +245,85 @@ export const serializeView = (view: AiScopeView): { json: string } | { error: st
     return { error: 'Selection is too large for the AI. Select a single lesson or screen.' };
   }
   return { json };
+};
+
+/**
+ * Splits a scoped module list into chunks of whole lessons (or screens if a single lesson exceeds maxChars)
+ * so each serialized AiScopeView fits within maxChars.
+ */
+export const chunkScopeView = (scoped: ModuleLike[], maxChars = MAX_CONTEXT_CHARS): AiScopeView[] => {
+  const chunks: AiScopeView[] = [];
+  let currentUnits: AiScopeView['units'] = [];
+
+  const pushCurrent = () => {
+    if (currentUnits.length > 0) {
+      chunks.push({ units: currentUnits });
+      currentUnits = [];
+    }
+  };
+
+  const appendLesson = (unitId: string, unitTitle: string | undefined, lessonView: AiScopeView['units'][0]['lessons'][0]) => {
+    const candidateUnits = [...currentUnits];
+    const existingUnitIdx = candidateUnits.findIndex(u => u.id === unitId);
+    if (existingUnitIdx >= 0) {
+      candidateUnits[existingUnitIdx] = {
+        ...candidateUnits[existingUnitIdx],
+        lessons: [...candidateUnits[existingUnitIdx].lessons, lessonView],
+      };
+    } else {
+      candidateUnits.push({ id: unitId, title: unitTitle, lessons: [lessonView] });
+    }
+    const serialized = JSON.stringify({ units: candidateUnits });
+    if (serialized.length <= maxChars) {
+      currentUnits = candidateUnits;
+      return true;
+    }
+    return false;
+  };
+
+  for (const m of scoped) {
+    const unitTitle = m.title ?? m.name;
+    for (const l of m.lessons || []) {
+      const lessonView = {
+        id: l.id,
+        title: l.title,
+        screens: (l.challenges || []).map(toAiScreenView),
+      };
+
+      if (appendLesson(m.id, unitTitle, lessonView)) continue;
+
+      // Current chunk is full; flush it and try putting this whole lesson in a fresh chunk
+      pushCurrent();
+      if (appendLesson(m.id, unitTitle, lessonView)) continue;
+
+      // Single lesson alone exceeds maxChars: split by screens
+      let screenSlice: AiScreenView[] = [];
+      for (const s of lessonView.screens) {
+        const nextSlice = [...screenSlice, s];
+        const candidate: AiScopeView = {
+          units: [{ id: m.id, title: unitTitle, lessons: [{ id: l.id, title: l.title, screens: nextSlice }] }],
+        };
+        if (JSON.stringify(candidate).length <= maxChars) {
+          screenSlice = nextSlice;
+        } else {
+          if (screenSlice.length > 0) {
+            chunks.push({
+              units: [{ id: m.id, title: unitTitle, lessons: [{ id: l.id, title: l.title, screens: screenSlice }] }],
+            });
+          }
+          screenSlice = [s];
+        }
+      }
+      if (screenSlice.length > 0) {
+        chunks.push({
+          units: [{ id: m.id, title: unitTitle, lessons: [{ id: l.id, title: l.title, screens: screenSlice }] }],
+        });
+      }
+    }
+  }
+
+  pushCurrent();
+  return chunks;
 };
 
 /** All screens in scope for the audit batches. Audits all content, story, visual, and challenge screens. */

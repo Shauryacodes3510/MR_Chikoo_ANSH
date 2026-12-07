@@ -77,12 +77,15 @@ MANDATORY AUDIT SCOPE - AUDIT ALL SCREEN TYPES:
 2. Content screens (content_screen, visual_lesson_screen):
    - Check heading, subheading, contentBody, quote, and mascotMessage for spelling/grammar and vocabulary difficulty (8–14 years).
    - Provide a ready "fix" payload using action "updateContentScreen".
-3. Question & Quiz screens (c1_multiple_choice, c9_true_false, fill_in_blank, tap_right_answer, etc.):
+3. Question & Quiz screens (c1_multiple_choice, c9_true_false, c2_fill_in_blank, c4_concept_matcher, c6_timeline_sort, c7_sequence_builder, fill_in_blank, tap_right_answer, etc.):
    - Check factually wrong marked answer (correctOptionIndex / correctAnswer) or missing/null answer.
    - Check multiple options that could be correct, or ambiguous questions.
    - Check explanation contradicting the marked answer.
    - Check severe "longest option bias" and distractor believability.
-   - Provide a ready "fix" payload using action "updateMcq".
+   - ONLY provide a "fix" payload for types that have a supported handler:
+     * c1_multiple_choice, c9_true_false -> action "updateMcq"
+     * content_screen, visual_lesson_screen -> action "updateContentScreen"
+   - For ALL other screen types (including c2_fill_in_blank, fill_in_blank, tap_right_answer, c4_concept_matcher, comic_story, etc.), report the problem WITHOUT a "fix" field.
 
 Return ONLY valid JSON, no markdown:
 {"findings":[{"lessonId":"<id>","screenId":"<id>","severity":"error|warning","problem":"<what is wrong>","why":"<why it is an issue for students>","fix":{"fields":{...}}}]}
