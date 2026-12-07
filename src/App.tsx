@@ -20,6 +20,8 @@ import LessonTransition from './components/LessonTransition';
 import PWAInstallPrompt from './components/PWAInstallPrompt';
 import { biomeChannel } from './lib/biomeChannel';
 import { bootMark, bootMeasure, bootSummary } from './lib/bootMetrics';
+import { useBootProgress, setStep as setBootStep } from './lib/bootProgress';
+import { ModuleListSkeleton } from './components/ui/Skeletons';
 import { useViewport } from './features/student/hooks/useViewport';
 import { useNavigation } from './features/student/hooks/useNavigation';
 import { useNavigationContext } from './features/student/context/NavigationContext';
@@ -59,7 +61,7 @@ import { useLearningPathsAndPacksQuery } from './hooks/useLearningPathsAndPacksQ
 import { getBattlePoolsAsync, getChallengePacksAsync, getPuzzlePacksAsync, getRankFromTrophies, getChallengePacks, getPuzzlePacks, ChallengePack, PuzzlePack, DEFAULT_CHALLENGE_PACKS, ensureUuid, mapChallengePackToLesson } from './lib/practiceStoreNew';
 import { getChapter, fetchProductionCurriculum, USE_LIGHT_CURRICULUM } from './lib/curriculumLoader';
 import { getFifteenPremiumChallenges } from './lib/premiumChallengesGenerator';
-import { AI_CURRICULUM, Lesson, PRACTICE_CURRICULUM, Challenge, getAdventureNodesForModule } from './lib/content';
+import { AI_CURRICULUM, Lesson, PRACTICE_CURRICULUM, Challenge, getAdventureNodesForModule, buildCurriculumFromRaw } from './lib/content';
 import { DAILY_CHALLENGES, syncDailyChallengesWithSupabase, getRequiredWorld1DailyChallenges } from './lib/dailyChallenges';
 import { trackQuizResult } from './lib/questionService';
 import { trackEvent, startSession, endSession, sendHeartbeat, syncUserProfileToServer } from './lib/intelligence';
@@ -92,7 +94,8 @@ import {
   saveUserWorldProgress, 
   WORLD_1_UUID, 
   WORLD_2_UUID, 
-  WORLD_3_UUID 
+  WORLD_3_UUID,
+  getLightCurriculumCachedSync
 } from './lib/supabase';
 import { progressService } from './lib/progressService';
 import { DailyStreakAnimation } from './components/DailyStreakAnimation';
@@ -573,6 +576,8 @@ function AppContent() {
   const [isProfileReady, setIsProfileReady] = useState(false);
   const [curriculumLoaded, setCurriculumLoaded] = useState(false);
   const [localCurriculumError, setLocalCurriculumError] = useState<any>(null);
+  const [bootError, setBootError] = useState<string | null>(null);
+  const [retryBootNonce, setRetryBootNonce] = useState(0);
   const [assetsLoaded, setAssetsLoaded] = useState(false);
   const [showAppSplash, setShowAppSplash] = useState(false);
   const [isQuestDetailsOpen, setIsQuestDetailsOpen] = useState(false);
@@ -652,27 +657,20 @@ function AppContent() {
     return () => { isMounted = false; };
   }, [sessionUser, authUserId]);
 
-  // Real readiness metrics tracking the 4 pillars of the Learning Path
-  const [assetProgress, setAssetProgress] = useState(0); // 0 to 1 (Weight: 35%)
-  const [profileProgress, setProfileProgress] = useState(0); // 0 to 1 (Weight: 35%)
-  const [curriculumProgress, setCurriculumProgress] = useState(0.5); // 0 to 1 (Weight: 20%)
-  const [shellMounted, setShellMounted] = useState(false); // 0 or 1 (Weight: 10%)
-
-  // Mount detection for the initial learning path shell
-  useEffect(() => {
-    setShellMounted(true);
-  }, []);
+  // Real boot progress driven by actual step completions
+  const { progress: realProgress, statusText: bootStatusText } = useBootProgress();
 
   // Preload critical homepage assets (Unit 1 backdrop, dock icons, status icons, fonts)
   useEffect(() => {
     let active = true;
+    setBootStep('assets', 'active', 0);
     preloadCriticalHomepageAssets((assetPct) => {
       if (active) {
-        setAssetProgress(assetPct / 100);
+        setBootStep('assets', 'active', assetPct / 100);
       }
     }).then(() => {
       if (active) {
-        setAssetProgress(1);
+        setBootStep('assets', 'done', 1);
         setAssetsLoaded(true);
       }
     });
@@ -684,43 +682,34 @@ function AppContent() {
   // Synchronize profile readiness progress with auth & session state
   useEffect(() => {
     if (isRestoringSession) {
-      setProfileProgress(0.1);
+      setBootStep('profile', 'active');
       return;
     }
     if (!sessionUser) {
       // Guest or unauthenticated user - profile is immediately complete
-      setProfileProgress(1.0);
+      setBootStep('server', 'done');
+      setBootStep('profile', 'done');
+      setBootStep('curriculum', 'done');
       setDataLoaded(true);
       setIsProfileReady(true);
       return;
     }
     if (isProfileReady) {
-      setProfileProgress(1.0);
+      setBootStep('server', 'done');
+      setBootStep('profile', 'done');
     } else {
-      setProfileProgress(0.4);
+      setBootStep('profile', 'active');
     }
   }, [isRestoringSession, sessionUser, isProfileReady]);
 
-  // Synchronize curriculum readiness with active unit metadata
+  // Synchronize curriculum readiness
   useEffect(() => {
     if (curriculumLoaded) {
-      setCurriculumProgress(1.0);
-    } else if (dbLearningPaths[AI_CURRICULUM[0]?.id]) {
-      setCurriculumProgress(0.85);
-    } else {
-      setCurriculumProgress(0.5);
+      setBootStep('curriculum', 'done');
+    } else if (sessionUser) {
+      setBootStep('curriculum', 'active');
     }
-  }, [curriculumLoaded, dbLearningPaths]);
-
-  // Pure mathematical aggregation of the 4 real readiness pillars
-  const realProgress = useMemo(() => {
-    const assetScore = assetProgress * 35;
-    const profileScore = profileProgress * 35;
-    const curriculumScore = curriculumProgress * 20;
-    const shellScore = (shellMounted ? 1 : 0) * 10;
-    const total = Math.round(assetScore + profileScore + curriculumScore + shellScore);
-    return Math.min(100, Math.max(0, total));
-  }, [assetProgress, profileProgress, curriculumProgress, shellMounted]);
+  }, [curriculumLoaded, sessionUser]);
 
   // Monotonically non-decreasing display progress for smooth presentation
   const [splashProgress, setSplashProgress] = useState(0);
@@ -740,11 +729,8 @@ function AppContent() {
   // Context-aware real status text shown on splash bar
   const splashStatusText = useMemo(() => {
     if (isSplashReady || realProgress >= 98) return "Ready to explore!";
-    if (assetProgress < 0.85) return "Loading visual world…";
-    if (profileProgress < 0.85) return "Connecting your profile…";
-    if (curriculumProgress < 0.85) return "Preparing your learning adventure…";
-    return "Finalizing your adventure…";
-  }, [isSplashReady, realProgress, assetProgress, profileProgress, curriculumProgress]);
+    return bootStatusText;
+  }, [isSplashReady, realProgress, bootStatusText]);
 
   // Background loading of next lesson: strictly runs AFTER splash is dismissed
   useEffect(() => {
@@ -1051,16 +1037,47 @@ function AppContent() {
       setIsProfileReady(true);
     }
 
-    // Failsafe timer: ensure user is NEVER stuck on loading screen for more than 8.0s
+    // Failsafe timer: if cached data exists, proceed; otherwise surface Retry UI (never mark curriculumLoaded when empty)
     const fallbackTimer = setTimeout(() => {
       if (isMounted) {
-        setCurriculumLoaded(true);
+        if (AI_CURRICULUM.length > 0) {
+          setCurriculumLoaded(true);
+        } else {
+          setBootError('Loading is taking longer than expected. Please check your connection and try again.');
+        }
         setDataLoaded(true);
       }
     }, 8000);
 
+    const getCurriculumSignature = (mods: typeof AI_CURRICULUM) =>
+      mods
+        .flatMap(m => (m.lessons || []).map(l => `${l.id}:${l.title}:${l.order_index ?? l.orderIndex ?? 0}`))
+        .join('|');
+
     async function loadData() {
       bootMark('boot:start');
+      setBootError(null);
+      setBootStep('server', 'active');
+
+      // Cache-first: hydrate home synchronously before any await if cached light curriculum exists
+      let cachedSignature: string | null = null;
+      if (USE_LIGHT_CURRICULUM) {
+        const cachedLight = getLightCurriculumCachedSync();
+        if (cachedLight && cachedLight.modules.length > 0) {
+          const { aiModules, pracModules } = buildCurriculumFromRaw(cachedLight.modules, cachedLight.lessons || []);
+          if (aiModules.length > 0) {
+            AI_CURRICULUM.splice(0, AI_CURRICULUM.length, ...aiModules);
+            PRACTICE_CURRICULUM.splice(0, PRACTICE_CURRICULUM.length, ...pracModules);
+            cachedSignature = getCurriculumSignature(AI_CURRICULUM);
+            if (isMounted) {
+              setCurriculumLoaded(true);
+              setBootStep('curriculum', 'done');
+              setCurriculumVersion(prev => prev + 1);
+            }
+          }
+        }
+      }
+
       const curriculumPromise = fetchProductionCurriculum({ light: USE_LIGHT_CURRICULUM });
       try {
         if (!authUserId) {
@@ -1071,7 +1088,7 @@ function AppContent() {
           if (isMounted) {
             setIsProfileReady(true);
             setDataLoaded(true);
-            setCurriculumLoaded(true);
+            if (AI_CURRICULUM.length > 0) setCurriculumLoaded(true);
           }
           return;
         }
@@ -1088,7 +1105,7 @@ function AppContent() {
           if (isMounted) {
             setIsProfileReady(true);
             setDataLoaded(true);
-            setCurriculumLoaded(true);
+            if (AI_CURRICULUM.length > 0) setCurriculumLoaded(true);
           }
           return;
         }
@@ -1101,7 +1118,7 @@ function AppContent() {
           if (isMounted) {
             setIsProfileReady(true);
             setDataLoaded(true);
-            setCurriculumLoaded(true);
+            if (AI_CURRICULUM.length > 0) setCurriculumLoaded(true);
           }
           return;
         }
@@ -1111,35 +1128,43 @@ function AppContent() {
           console.log(`[DATA_INIT] profileReady reached: true | session.user.id (${authUserId}) -> profiles.id (${profile.id}) | match: true | gems: ${profile.gems} | completed: ${profile.completed_lessons?.length || 0}`);
         }
         bootMark('profile:done');
+        setBootStep('server', 'done');
 
         // Step 2: Await parallel curriculum fetch started at boot:start
         try {
           await curriculumPromise;
-          setCurriculumVersion(prev => prev + 1);
+          const nextSignature = getCurriculumSignature(AI_CURRICULUM);
+          if (!cachedSignature || nextSignature !== cachedSignature) {
+            setCurriculumVersion(prev => prev + 1);
+          }
+          if (AI_CURRICULUM.length > 0) {
+            setCurriculumLoaded(true);
+            setBootStep('curriculum', 'done');
+          } else {
+            setBootStep('curriculum', 'failed');
+            setBootError('Unable to load curriculum. Please check your connection and try again.');
+          }
           bootMark('curriculum:done');
         } catch (syncErr: any) {
           console.error("Critical: Curriculum database fetch failed:", syncErr);
+          if (AI_CURRICULUM.length === 0) {
+            setBootStep('curriculum', 'failed');
+            setBootError('Unable to load curriculum. Please check your connection and try again.');
+          }
           setLocalCurriculumError(syncErr);
         }
 
-        // Concrete preload of rewards
-        try {
-          await getRewardsAsync();
-          bootMark('rewards:done');
-        } catch (rErr) {
-          console.warn("Rewards preload inside loadData failed:", rErr);
-        }
+        // Non-critical preloads moved off critical path: fire-and-forget after home readiness
+        void getRewardsAsync()
+          .then(() => bootMark('rewards:done'))
+          .catch((rErr) => console.warn("Rewards background preload failed:", rErr));
 
-        // Concrete preload of challenge and puzzle packs
-        try {
-          await Promise.allSettled([
-            getChallengePacksAsync(),
-            getPuzzlePacksAsync()
-          ]);
-          bootMark('packs:done');
-        } catch (packErr) {
-          console.warn("Challenge/Puzzle packs preload inside loadData failed:", packErr);
-        }
+        void Promise.allSettled([
+          getChallengePacksAsync(),
+          getPuzzlePacksAsync()
+        ])
+          .then(() => bootMark('packs:done'))
+          .catch((packErr) => console.warn("Challenge/Puzzle packs background preload failed:", packErr));
 
         if (isMounted) {
           // Check onboarding status for returning vs new users
@@ -1274,7 +1299,9 @@ function AppContent() {
       } finally {
         clearTimeout(fallbackTimer);
         if (isMounted) {
-          setCurriculumLoaded(true);
+          if (AI_CURRICULUM.length > 0) {
+            setCurriculumLoaded(true);
+          }
           setDataLoaded(true);
         }
       }
@@ -1284,7 +1311,7 @@ function AppContent() {
       isMounted = false;
       clearTimeout(fallbackTimer);
     };
-  }, [sessionUser, isRestoringSession, authUserId]);
+  }, [sessionUser, isRestoringSession, authUserId, retryBootNonce]);
 
   // Ensure admin panel always has full lesson challenges loaded
   useEffect(() => {
@@ -2793,6 +2820,28 @@ function AppContent() {
   const renderView = () => {
     switch (view) {
       case 'home':
+        if (adventureModules.length === 0 && (bootError || !curriculumLoaded)) {
+          return (
+            <div className="flex flex-col items-center justify-start h-full overflow-y-auto py-8 px-4">
+              {bootError && (
+                <div className="mb-6 max-w-md w-full rounded-2xl border border-rose-200 dark:border-rose-800/60 bg-rose-50 dark:bg-rose-950/30 p-4 text-center space-y-3">
+                  <p className="text-sm font-semibold text-rose-700 dark:text-rose-300">{bootError}</p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setBootError(null);
+                      setRetryBootNonce(n => n + 1);
+                    }}
+                    className="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-sm transition-colors"
+                  >
+                    Retry
+                  </button>
+                </div>
+              )}
+              <ModuleListSkeleton />
+            </div>
+          );
+        }
         return (
           <motion.div 
             key="home-view"

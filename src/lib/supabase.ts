@@ -1760,6 +1760,21 @@ export async function getCustomCurriculum(forceFresh = false): Promise<{ modules
 const LIGHT_CURRICULUM_CACHE_KEY = 'CHIKOO_LIGHT_CURRICULUM_V1';
 const LIGHT_CURRICULUM_STORAGE_KEY = 'CHIKOO_LIGHT_CURRICULUM_CACHE_V1';
 
+/**
+ * Synchronous read of cached light curriculum from memory or localStorage.
+ */
+export function getLightCurriculumCachedSync(): { modules: SupabaseModule[]; lessons: SupabaseLesson[] } | null {
+  const cached = getCachedSync<{ modules: SupabaseModule[]; lessons: SupabaseLesson[] }>(
+    LIGHT_CURRICULUM_CACHE_KEY,
+    LIGHT_CURRICULUM_STORAGE_KEY,
+    undefined
+  );
+  if (cached && Array.isArray(cached.modules) && cached.modules.length > 0) {
+    return cached;
+  }
+  return null;
+}
+
 function mapLightLessons(rawLessons: any[]): SupabaseLesson[] {
   return rawLessons.map((item: any) => ({
     id: item.id,
