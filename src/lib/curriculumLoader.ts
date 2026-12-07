@@ -4,6 +4,28 @@ import { supabase, getLightCurriculum } from './supabase';
 import { getChallengePacks, mapChallengePackToLesson, getPuzzlePacks, ensureUuid } from './practiceStoreNew';
 import { getFifteenPremiumChallenges } from './premiumChallengesGenerator';
 
+export class LessonLoadError extends Error {
+  public cause?: unknown;
+  constructor(message: string, cause?: unknown) {
+    super(message);
+    this.name = 'LessonLoadError';
+    this.cause = cause;
+  }
+}
+
+function cacheHydratedLesson(lesson: Lesson): void {
+  const cleanId = lesson.id.toLowerCase().trim();
+  for (const mod of [...AI_CURRICULUM, ...PRACTICE_CURRICULUM]) {
+    const match = mod.lessons?.find(
+      (l: any) => l && l.id && (l.id.toLowerCase() === cleanId || ensureUuid(l.id) === ensureUuid(cleanId))
+    );
+    if (match) {
+      match.challenges = lesson.challenges;
+      match.isLight = false;
+    }
+  }
+}
+
 /**
  * Fetches lesson content by ID from memory cache or Supabase database.
  */
@@ -18,10 +40,10 @@ export async function fetchLessonContentById(
 
   console.log(`[SupabaseLoader][${reqUuid}] 🔍 START fetchLessonContentById for ID="${lessonId}" (clean="${cleanId}") at ${startIso}`);
 
-  // 1. Search in AI_CURRICULUM and PRACTICE_CURRICULUM
+  // 1. Search in AI_CURRICULUM and PRACTICE_CURRICULUM (only if full challenges are present and not light)
   for (const mod of [...AI_CURRICULUM, ...PRACTICE_CURRICULUM]) {
     const found = mod.lessons?.find((l: any) => l && l.id && (l.id.toLowerCase() === cleanId || ensureUuid(l.id) === ensureUuid(cleanId)));
-    if (found) {
+    if (found && Array.isArray(found.challenges) && found.challenges.length > 0 && !found.isLight) {
       const endMs = performance.now();
       const endIso = new Date().toISOString();
       const durationMs = Math.round(endMs - startMs);
@@ -88,6 +110,10 @@ export async function fetchLessonContentById(
   }
 
   // 4. Try fetching from backend /api/database/lessons/:id or Supabase database
+  let apiConfirmedNotFound = false;
+  let sbConfirmedNotFound = false;
+  let lastError: unknown = null;
+
   const apiStartMs = performance.now();
   const apiStartIso = new Date().toISOString();
   try {
@@ -111,6 +137,7 @@ export async function fetchLessonContentById(
           difficulty: data.difficulty || 'Easy',
           xpReward: data.xp_reward ?? 100,
           challenges: data.challenges || [],
+          isLight: false,
           orderIndex: data.order_index ?? 0,
           isChallenge: data.is_challenge || false,
           isBonus: data.is_bonus || false
@@ -133,7 +160,10 @@ export async function fetchLessonContentById(
           apiDurationMs
         });
 
+        cacheHydratedLesson(resultLesson);
         return resultLesson;
+      } else if (json && json.success && json.lesson === null) {
+        apiConfirmedNotFound = true;
       } else {
         console.warn(`[SupabaseLoader][${reqUuid}] ⚠️ API returned success=false or missing lesson object:`, json);
       }
@@ -141,6 +171,7 @@ export async function fetchLessonContentById(
       console.warn(`[SupabaseLoader][${reqUuid}] ⚠️ API endpoint returned non-200 status code: ${apiRes.status}`);
     }
   } catch (apiErr) {
+    lastError = apiErr;
     console.warn(`[SupabaseLoader][${reqUuid}] ⚠️ API request exception:`, apiErr);
   }
 
@@ -150,63 +181,74 @@ export async function fetchLessonContentById(
   console.log(`[SupabaseLoader][${reqUuid}] ⚡ Executing Supabase query on table "lessons": .eq("id", "${lessonId}") at ${sbStartIso}`);
 
   try {
-    const { data, error } = await supabase
-      .from('lessons')
-      .select('*')
-      .eq('id', lessonId)
-      .maybeSingle();
+    if (supabase) {
+      const { data, error } = await supabase
+        .from('lessons')
+        .select('*')
+        .eq('id', lessonId)
+        .maybeSingle();
 
-    const sbEndMs = performance.now();
-    const sbEndIso = new Date().toISOString();
-    const sbDurationMs = Math.round(sbEndMs - sbStartMs);
+      const sbEndMs = performance.now();
+      const sbEndIso = new Date().toISOString();
+      const sbDurationMs = Math.round(sbEndMs - sbStartMs);
 
-    console.log(`[SupabaseLoader][${reqUuid}] 📥 Supabase Query Completed at ${sbEndIso} (Latency: ${sbDurationMs}ms, Error: ${error ? error.message : 'none'})`);
+      console.log(`[SupabaseLoader][${reqUuid}] 📥 Supabase Query Completed at ${sbEndIso} (Latency: ${sbDurationMs}ms, Error: ${error ? error.message : 'none'})`);
 
-    if (error) {
-      console.error(`[SupabaseLoader][${reqUuid}] ❌ Supabase Query Error:`, error);
-    } else if (data) {
-      const resultLesson: Lesson = {
-        id: data.id,
-        moduleId: data.module_id,
-        title: data.title,
-        description: data.description || '',
-        difficulty: data.difficulty || 'Easy',
-        xpReward: data.xp_reward ?? 100,
-        challenges: data.challenges || [],
-        orderIndex: data.order_index ?? 0,
-        isChallenge: data.is_challenge || false,
-        isBonus: data.is_bonus || false
-      };
+      if (error) {
+        lastError = error;
+        console.error(`[SupabaseLoader][${reqUuid}] ❌ Supabase Query Error:`, error);
+      } else if (data) {
+        const resultLesson: Lesson = {
+          id: data.id,
+          moduleId: data.module_id,
+          title: data.title,
+          description: data.description || '',
+          difficulty: data.difficulty || 'Easy',
+          xpReward: data.xp_reward ?? 100,
+          challenges: data.challenges || [],
+          isLight: false,
+          orderIndex: data.order_index ?? 0,
+          isChallenge: data.is_challenge || false,
+          isBonus: data.is_bonus || false
+        };
 
-      const idMatch = resultLesson.id.toLowerCase() === cleanId || ensureUuid(resultLesson.id) === ensureUuid(cleanId);
-      const screenCount = resultLesson.challenges.length;
+        const idMatch = resultLesson.id.toLowerCase() === cleanId || ensureUuid(resultLesson.id) === ensureUuid(cleanId);
+        const screenCount = resultLesson.challenges.length;
 
-      console.log(`[SupabaseLoader][${reqUuid}] 📊 SUPABASE RESPONSE VALIDATION RESULTS:`, {
-        requestUuid: reqUuid,
-        targetLessonId: lessonId,
-        returnedLessonId: resultLesson.id,
-        idMatch,
-        title: resultLesson.title,
-        titleValid: !!resultLesson.title && resultLesson.title.trim().length > 0,
-        screenCount,
-        screenContentValid: screenCount > 0,
-        screenTypes: resultLesson.challenges.map(c => c.type || 'unknown'),
-        source: 'Supabase Table "lessons"',
-        sbDurationMs
-      });
+        console.log(`[SupabaseLoader][${reqUuid}] 📊 SUPABASE RESPONSE VALIDATION RESULTS:`, {
+          requestUuid: reqUuid,
+          targetLessonId: lessonId,
+          returnedLessonId: resultLesson.id,
+          idMatch,
+          title: resultLesson.title,
+          titleValid: !!resultLesson.title && resultLesson.title.trim().length > 0,
+          screenCount,
+          screenContentValid: screenCount > 0,
+          screenTypes: resultLesson.challenges.map(c => c.type || 'unknown'),
+          source: 'Supabase Table "lessons"',
+          sbDurationMs
+        });
 
-      return resultLesson;
-    } else {
-      console.warn(`[SupabaseLoader][${reqUuid}] ⚠️ Supabase returned no data record (null) for eq("id", "${lessonId}")`);
+        cacheHydratedLesson(resultLesson);
+        return resultLesson;
+      } else {
+        sbConfirmedNotFound = true;
+        console.warn(`[SupabaseLoader][${reqUuid}] ⚠️ Supabase returned no data record (null) for eq("id", "${lessonId}")`);
+      }
     }
   } catch (err) {
+    lastError = err;
     console.error(`[SupabaseLoader][${reqUuid}] ❌ Supabase Exception during query:`, err);
   }
 
-  // 6. Guaranteed Fallback Generation
+  // 6. Generate fallback ONLY when the server/database confirmed the lesson does not exist
+  if (!apiConfirmedNotFound && !sbConfirmedNotFound) {
+    throw new LessonLoadError(`Unable to load lesson "${lessonId}". Please check your connection and try again.`, lastError);
+  }
+
   const totalDurationMs = Math.round(performance.now() - startMs);
   const cleanTitle = lessonId.replace(/[_-]/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
-  console.warn(`[SupabaseLoader][${reqUuid}] ⚠️ No database record found. Generating dynamic fallback challenges after ${totalDurationMs}ms for title="${cleanTitle}".`);
+  console.warn(`[SupabaseLoader][${reqUuid}] ⚠️ Lesson confirmed not found in database. Generating dynamic fallback challenges after ${totalDurationMs}ms for title="${cleanTitle}".`);
 
   const fallbackLesson: Lesson = {
     id: lessonId,

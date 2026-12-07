@@ -59,7 +59,7 @@ import SeoPageRouter from './components/seo/SeoPageRouter';
 import { schoolService, School } from './lib/schoolService';
 import { useLearningPathsAndPacksQuery } from './hooks/useLearningPathsAndPacksQuery';
 import { getBattlePoolsAsync, getChallengePacksAsync, getPuzzlePacksAsync, getRankFromTrophies, getChallengePacks, getPuzzlePacks, ChallengePack, PuzzlePack, DEFAULT_CHALLENGE_PACKS, ensureUuid, mapChallengePackToLesson } from './lib/practiceStoreNew';
-import { getChapter, fetchProductionCurriculum, USE_LIGHT_CURRICULUM } from './lib/curriculumLoader';
+import { getChapter, fetchProductionCurriculum, fetchLessonContentById, USE_LIGHT_CURRICULUM } from './lib/curriculumLoader';
 import { getFifteenPremiumChallenges } from './lib/premiumChallengesGenerator';
 import { AI_CURRICULUM, Lesson, PRACTICE_CURRICULUM, Challenge, getAdventureNodesForModule, buildCurriculumFromRaw } from './lib/content';
 import { DAILY_CHALLENGES, syncDailyChallengesWithSupabase, getRequiredWorld1DailyChallenges } from './lib/dailyChallenges';
@@ -732,6 +732,17 @@ function AppContent() {
     return bootStatusText;
   }, [isSplashReady, realProgress, bootStatusText]);
 
+  const prefetchNextLessonWithContent = useCallback((lesson: Lesson | undefined | null) => {
+    if (!lesson || !lesson.id) return;
+    if (!lesson.isLight && Array.isArray(lesson.challenges) && lesson.challenges.length > 0) {
+      preloadNextLesson(lesson);
+      return;
+    }
+    fetchLessonContentById(lesson.id)
+      .then((full) => preloadNextLesson(full))
+      .catch(() => {});
+  }, []);
+
   // Background loading of next lesson: strictly runs AFTER splash is dismissed
   useEffect(() => {
     if (!showAppSplash && curriculumLoaded && dataLoaded && adventureModules.length > 0) {
@@ -740,12 +751,12 @@ function AppContent() {
         .find(l => l && !completedLessons.includes(l.id));
       if (activeUncompleted) {
         const timeout = setTimeout(() => {
-          preloadNextLesson(activeUncompleted);
+          prefetchNextLessonWithContent(activeUncompleted);
         }, 1200);
         return () => clearTimeout(timeout);
       }
     }
-  }, [showAppSplash, curriculumLoaded, dataLoaded, completedLessons.length, adventureModules.length]);
+  }, [showAppSplash, curriculumLoaded, dataLoaded, completedLessons.length, adventureModules.length, prefetchNextLessonWithContent]);
 
   // Synchronize Unit 2 (morning.mp3) background ambient loops
   useEffect(() => {
@@ -1972,10 +1983,6 @@ function AppContent() {
     } else if (lesson.isChallenge) {
       lessonObject.isChallenge = true;
     }
-    if (!lessonObject.challenges || lessonObject.challenges.length === 0) {
-      const premiumChallenges = getFifteenPremiumChallenges(lesson.id, lessonObject.title);
-      lessonObject.challenges = premiumChallenges;
-    }
     openLessonWithPreload(lessonObject);
   }, [openLessonWithPreload]);
 
@@ -2272,12 +2279,7 @@ function AppContent() {
 
     if (matchedNode) {
       const lessonObject = { ...matchedNode };
-      if (!lessonObject.challenges || lessonObject.challenges.length === 0) {
-        console.log(`[handleLessonSelect] Generating premium challenges for standard lesson "${lessonObject.title}"`);
-        const premiumChallenges = getFifteenPremiumChallenges(lessonObject.id, lessonObject.title);
-        lessonObject.challenges = premiumChallenges;
-      }
-      console.log(`[handleLessonSelect] Launching matched lesson: Title="${lessonObject.title}", ID="${lessonObject.id}", ChallengesCount=${lessonObject.challenges.length}`);
+      console.log(`[handleLessonSelect] Launching matched lesson: Title="${lessonObject.title}", ID="${lessonObject.id}", ChallengesCount=${lessonObject.challenges?.length || 0}, isLight=${!!lessonObject.isLight}`);
       openLessonWithPreload(lessonObject);
       return;
     }
@@ -2484,7 +2486,7 @@ function AppContent() {
         .flatMap(m => m?.lessons || [])
         .find(l => l && l.id && !newCompleted.includes(String(l.id)));
       if (nextUpcomingLesson) {
-        preloadNextLesson(nextUpcomingLesson);
+        prefetchNextLessonWithContent(nextUpcomingLesson);
       }
 
       let bonusXp = 0;
@@ -3605,10 +3607,6 @@ function AppContent() {
                 }
                 
                 if (lessonObject) {
-                  if (!lessonObject.challenges || lessonObject.challenges.length === 0) {
-                    const premiumChallenges = getFifteenPremiumChallenges(lessonId, lessonObject.title);
-                    lessonObject.challenges = premiumChallenges;
-                  }
                   openLessonWithPreload(lessonObject);
                 }
                 setActiveStudyLesson(null);

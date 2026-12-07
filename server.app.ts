@@ -743,6 +743,7 @@ async function startServer() {
   // Get single lesson by id with server credentials
   app.get("/api/database/lessons/:id", async (req, res) => {
     res.setHeader("Content-Type", "application/json");
+    res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
     try {
       const client = getSupabaseServer();
       if (!client) {
