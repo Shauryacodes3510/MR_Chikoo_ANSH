@@ -22,7 +22,7 @@ describe('context (what the LLM sees)', () => {
   });
   it('other screen types expose real fields (options, answer) but never audio/mirrors', () => {
     const v = toAiScreenView({
-      id: 'x', type: 'c2_fill_in_blank', sentence: 'AI ___ data', options: ['learns', 'sleeps'], correctAnswer: 'learns',
+      id: 'x', type: 'c5_bucket_sort', sentence: 'AI ___ data', options: ['learns', 'sleeps'], correctAnswer: 'learns',
       audioNarrations: { en: { url: 'https://cdn/a.mp3', hash: 'h' } }, explanation_audio_url: 'https://cdn/e.mp3',
       explanation_concept: 'dup', explanation: { text: 'Why', audioUrl: 'https://cdn/z.mp3' },
     } as any);

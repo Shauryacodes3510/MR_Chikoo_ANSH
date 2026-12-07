@@ -58,6 +58,21 @@ Supported actions by screen type:
 2. Content Screens (types content_screen, visual_lesson_screen):
    - action: "updateContentScreen"
    - allowed fields: heading, subheading, contentBody, badge, quote, bottomMessage, mascotMessage
+3. Fill in the Blank (types c2_fill_in_blank, fill_in_blank):
+   - action: "updateFillBlank"
+   - allowed fields: question, options (same count, all different), correctOptionIndex, mascotMessage, explanation, xpValue, difficulty
+4. Concept Matcher (types c4_concept_matcher, match_pairs):
+   - action: "updateMatcher"
+   - allowed fields: question, pairs (array of {left, right}, same count), mascotMessage, explanation, xpValue, difficulty
+5. Eliminate Wrong (type c16_eliminate_wrong):
+   - action: "updateEliminateWrong"
+   - allowed fields: question, options (same count, all different), correctOptionIndex, mascotMessage, explanation, xpValue, difficulty
+6. Sequence / Timeline Sort (types c7_sequence_builder, c6_timeline_sort, sort_sequence):
+   - action: "updateSequence"
+   - allowed fields: question, steps (same count), correctOrder, mascotMessage, explanation, xpValue, difficulty
+7. Sentence Builder (type c3_sentence_builder):
+   - action: "updateSentenceBuilder"
+   - allowed fields: question, targetSentence, chipsCorrect, chipsDistractor, mascotMessage, explanation, xpValue, difficulty
 Rules:
 - To change an MCQ answer, give correctOptionIndex. Never write answer text, ids, types, audio, urls or any other field.
 - Change only what the admin asked. Do not change a question's meaning unless asked. Include only changed fields.
@@ -85,7 +100,12 @@ MANDATORY AUDIT SCOPE - AUDIT ALL SCREEN TYPES:
    - ONLY provide a "fix" payload for types that have a supported handler:
      * c1_multiple_choice, c9_true_false -> action "updateMcq"
      * content_screen, visual_lesson_screen -> action "updateContentScreen"
-   - For ALL other screen types (including c2_fill_in_blank, fill_in_blank, tap_right_answer, c4_concept_matcher, comic_story, etc.), report the problem WITHOUT a "fix" field.
+     * c2_fill_in_blank, fill_in_blank -> action "updateFillBlank"
+     * c4_concept_matcher, match_pairs -> action "updateMatcher"
+     * c16_eliminate_wrong -> action "updateEliminateWrong"
+     * c7_sequence_builder, c6_timeline_sort, sort_sequence -> action "updateSequence"
+     * c3_sentence_builder -> action "updateSentenceBuilder"
+   - For ALL other screen types (e.g. comic_story, c5_bucket_sort, tap_right_answer), report the problem WITHOUT a "fix" field.
 
 Return ONLY valid JSON, no markdown:
 {"findings":[{"lessonId":"<id>","screenId":"<id>","severity":"error|warning","problem":"<what is wrong>","why":"<why it is an issue for students>","fix":{"fields":{...}}}]}
@@ -109,10 +129,11 @@ Return ONLY valid JSON:
 2. INTENT "action":
 When the admin asks to change, update, fix, simplify, or edit content of editable screens (MCQs, True/False, or Content screens):
 Return ONLY valid JSON:
-{"intent":"action","reply":"<friendly explanation of what you updated>","actions":[{"action":"<updateMcq|updateContentScreen>","lessonId":"<id>","screenId":"<id>","fields":{...},"reason":"<short why>"}]}
+{"intent":"action","reply":"<friendly explanation of what you updated>","actions":[{"action":"<updateMcq|updateContentScreen|updateFillBlank|updateMatcher|updateEliminateWrong|updateSequence|updateSentenceBuilder>","lessonId":"<id>","screenId":"<id>","fields":{...},"reason":"<short why>"}]}
 Rules for actions:
 - For c1_multiple_choice / c9_true_false, use action "updateMcq" (fields: question, options, correctOptionIndex, mascotMessage, explanation, xpValue, difficulty).
 - For content_screen / visual_lesson_screen, use action "updateContentScreen" (fields: heading, subheading, contentBody, badge, quote, bottomMessage, mascotMessage).
+- For c2_fill_in_blank / fill_in_blank, use "updateFillBlank"; for c4_concept_matcher, "updateMatcher"; for c16_eliminate_wrong, "updateEliminateWrong"; for c7_sequence_builder / c6_timeline_sort, "updateSequence"; for c3_sentence_builder, "updateSentenceBuilder".
 - Change only what the admin asked. Include only changed fields.
 - Strictly adhere to MASTER QUALITY STANDARDS: student-friendly vocabulary (ages 8–14), balanced option lengths, plausible distractors, and clean grammar/spelling.
 - If the screen is not editable or nothing can be done, return {"intent":"ask","reply":"<explain why it cannot be changed>"}

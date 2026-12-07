@@ -164,12 +164,25 @@ export const toAiScreenView = (screen: ScreenLike): AiScreenView => {
       examples: (sanitize(aay.examples) as any[]) || [],
     };
   }
-  if (screen.type === 'fill_in_blank' || screen.type === 'tap_right_answer' || screen.type === 'c2_fill_in_blank') {
+  if (screen.type === 'fill_in_blank' || screen.type === 'tap_right_answer' || screen.type === 'c2_fill_in_blank' || screen.type === 'c16_eliminate_wrong') {
+    const options: unknown = screen.options;
+    const idx = Array.isArray(options) && typeof screen.correctAnswer === 'string' ? options.indexOf(screen.correctAnswer) : -1;
     return {
       ...base,
       question: screen.question || (screen as any).sentence || '',
-      correctAnswer: screen.correctAnswer ?? '',
       options: screen.options || [],
+      correctOptionIndex: idx >= 0 ? idx : null,
+      ...(idx < 0 && screen.correctAnswer !== undefined ? { correctAnswer: screen.correctAnswer } : {}),
+      explanation: getExplanationText(screen),
+    };
+  }
+  if (screen.type === 'c3_sentence_builder') {
+    return {
+      ...base,
+      question: screen.question || '',
+      targetSentence: screen.targetSentence || '',
+      chipsCorrect: (sanitize(screen.chipsCorrect) as any[]) || [],
+      chipsDistractor: (sanitize(screen.chipsDistractor) as any[]) || [],
       explanation: getExplanationText(screen),
     };
   }
@@ -186,7 +199,7 @@ export const toAiScreenView = (screen: ScreenLike): AiScreenView => {
     return {
       ...base,
       question: screen.question || '',
-      steps: (sanitize(screen.steps) as any[]) || [],
+      steps: (sanitize(screen.steps || screen.items) as any[]) || [],
       correctOrder: screen.correctOrder || [],
       explanation: getExplanationText(screen),
     };

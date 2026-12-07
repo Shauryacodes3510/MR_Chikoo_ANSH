@@ -214,3 +214,7 @@ addScreen / addLesson / updateLesson, Marathi & Hinglish editing, bulk edits ("c
   - Fixed `BulkNarrationQueue.tsx` to call `/api/admin/generate-screen-narration` with `approvedTexts` and sync returned `audioNarrations` back into curriculum lists.
   - Wired `finalizeCopilotScreens` + `mergeFinalizedScreens` + Retry UI into `ActionView.tsx` and `CopilotPanel.tsx`.
   - Verified: `npx tsc --noEmit` (0 errors), `npx vitest run src/lib/copilot` (8 files, 104 tests passing).
+- **Phase C4 (Screen type handlers) ✅ DONE**:
+  - Added 5 validated handlers in `src/lib/copilot/handlers/`: `fillBlank.ts` (`updateFillBlank` for `c2_fill_in_blank`/`fill_in_blank`), `matcher.ts` (`updateMatcher` for `c4_concept_matcher`/`match_pairs`), `eliminateWrong.ts` (`updateEliminateWrong` for `c16_eliminate_wrong`), `sequence.ts` (`updateSequence` for `c7_sequence_builder`/`c6_timeline_sort`/`sort_sequence`), `sentenceBuilder.ts` (`updateSentenceBuilder` for `c3_sentence_builder`), all built from real DB JSON shapes.
+  - Registered in `handlers/index.ts`, updated `prompts.ts`, `context.ts`, and `ReviewModal.tsx` question header types.
+  - Verified: `npx tsc --noEmit` (0 errors), `npx vitest run src/lib/copilot` (9 files, 109 tests passing).
