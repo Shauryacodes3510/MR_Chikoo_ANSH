@@ -592,6 +592,7 @@ function AppContent() {
   const [localCurriculumError, setLocalCurriculumError] = useState<any>(null);
   const [bootError, setBootError] = useState<string | null>(null);
   const [retryBootNonce, setRetryBootNonce] = useState(0);
+  const [lessonAttempt, setLessonAttempt] = useState(0);
   const [assetsLoaded, setAssetsLoaded] = useState(false);
   const [showAppSplash, setShowAppSplash] = useState(false);
   const [isQuestDetailsOpen, setIsQuestDetailsOpen] = useState(false);
@@ -2433,7 +2434,10 @@ function AppContent() {
   };
 
   const handleLessonComplete = useCallback((earnedXp: number, sessionAccuracy: number, finalStreak: number) => {
-    if (!activeLesson) return;
+    if (!activeLesson) {
+      console.warn('[handleLessonComplete] Called with null activeLesson');
+      return;
+    }
     const currentLesson = activeLesson;
     const lessonId = String(currentLesson.id || '');
 
@@ -2441,6 +2445,7 @@ function AppContent() {
     if (isCompletingLessonRef.current === lessonId) return;
     isCompletingLessonRef.current = lessonId;
 
+    if (import.meta.env.DEV) console.time('[handleLessonComplete]');
     try {
       // Regular lesson
       const isChallengeNode = currentLesson.isChallenge;
@@ -2776,6 +2781,8 @@ function AppContent() {
       setActiveLesson(null);
       setLoadingLesson(null);
     } finally {
+      if (import.meta.env.DEV) console.timeEnd('[handleLessonComplete]');
+      setLessonAttempt(0);
       // Release in-flight lock on next tick
       setTimeout(() => {
         isCompletingLessonRef.current = null;
@@ -3637,6 +3644,7 @@ function AppContent() {
                 lessonId={loadingLesson.id}
                 lesson={loadingLesson}
                 onReady={(fullLesson) => {
+                  setLessonAttempt(0);
                   setActiveLesson(fullLesson);
                 }}
                 onFinished={() => {
@@ -3653,7 +3661,7 @@ function AppContent() {
           <AnimatePresence mode="wait">
             {activeLesson && (
               <motion.div
-                key={`lesson_${activeLesson.id}`}
+                key={`lesson_${activeLesson.id}_${lessonAttempt}`}
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.98 }}
@@ -3666,7 +3674,9 @@ function AppContent() {
                   onClose={() => {
                     setActiveLesson(null);
                     setLoadingLesson(null);
+                    setLessonAttempt(0);
                   }}
+                  onRetryLesson={() => setLessonAttempt(a => a + 1)}
                   onComplete={handleLessonComplete}
                   onStreakRestore={handleRestoreEnergy}
                   onQuestionAnswered={(correct) => {
