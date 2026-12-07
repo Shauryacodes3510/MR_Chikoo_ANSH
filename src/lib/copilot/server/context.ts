@@ -248,11 +248,17 @@ export const toAiScreenView = (screen: ScreenLike): AiScreenView => {
   }
   if (screen.type === 'fill_in_blank' || screen.type === 'tap_right_answer' || screen.type === 'c2_fill_in_blank' || screen.type === 'c16_eliminate_wrong') {
     const options: unknown = screen.options;
-    const idx = Array.isArray(options) && typeof screen.correctAnswer === 'string' ? options.indexOf(screen.correctAnswer) : -1;
+    const isObjOpts = Array.isArray(options) && options.some(o => isPlainObject(o) && typeof o.text === 'string');
+    const optionTexts = isObjOpts
+      ? (options as any[]).map(o => String(o?.text ?? ''))
+      : Array.isArray(options) ? options : [];
+    const idx = isObjOpts
+      ? (options as any[]).findIndex(o => o?.isCorrect === true)
+      : (Array.isArray(options) && typeof screen.correctAnswer === 'string' ? options.indexOf(screen.correctAnswer) : -1);
     return {
       ...base,
       question: screen.question || (screen as any).sentence || '',
-      options: screen.options || [],
+      options: optionTexts,
       correctOptionIndex: idx >= 0 ? idx : null,
       ...(idx < 0 && screen.correctAnswer !== undefined ? { correctAnswer: screen.correctAnswer } : {}),
       explanation: getExplanationText(screen),

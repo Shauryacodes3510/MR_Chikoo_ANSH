@@ -55,11 +55,24 @@ function buildScreenTemplate(type: string): ScreenLike | null {
       return {
         id,
         type,
+        xpValue: 10,
+        question: '',
+        difficulty: 'easy',
+        continueText: 'Continue',
         contentScreen: {
           heading: 'New Concept',
           contentBody: 'Concept explanation here.',
+          sceneType: 'hero',
         },
-        explanation: { text: 'Concept explanation here.', audioUrl: '' },
+        visualLessonScreen: {
+          heading: 'New Concept',
+          contentBody: 'Concept explanation here.',
+          sceneType: 'hero',
+        },
+        explanation: { text: 'Concept explanation here.', audioUrl: '', audioDuration: 0 },
+        explanation_concept: 'Concept explanation here.',
+        explanation_takeaway: 'Concept explanation here.',
+        explanation_speech_script: 'Concept explanation here.',
       };
     case 'c2_fill_in_blank':
     case 'fill_in_blank':

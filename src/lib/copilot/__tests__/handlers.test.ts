@@ -98,6 +98,42 @@ describe('C4 handlers (c2, c4, c16, c7/c6, c3)', () => {
     expect(res.nextModules[0].lessons![0].challenges![0].correctAnswer).toBe('C');
   });
 
+  it('updateEliminateWrong supports object options {id, text, isCorrect} (Bus Ride screen 7)', () => {
+    const modules = wrap({
+      id: 'scr_1790636806174_8jfym',
+      type: 'c16_eliminate_wrong',
+      question: 'Which one does NOT describe a common AI task?',
+      options: [
+        { id: 'opt_1', text: 'answering to questions', isCorrect: false },
+        { id: 'opt_2', text: 'Burhsing teeth', isCorrect: true },
+        { id: 'opt_3', text: 'Write story', isCorrect: false },
+        { id: 'opt_4', text: 'Translate language', isCorrect: false },
+      ],
+      xpValue: 10,
+      difficulty: 'easy',
+    });
+    const res = applyActions(
+      modules,
+      [
+        {
+          action: 'updateEliminateWrong',
+          lessonId: 'L1',
+          screenId: 'scr_1790636806174_8jfym',
+          fields: {
+            options: ['Answering questions', 'Brushing teeth', 'Writing stories', 'Translating languages'],
+            correctOptionIndex: 1,
+          },
+        },
+      ],
+      scope,
+    );
+    expect(res.results[0].status).toBe('ok');
+    const updated = res.nextModules[0].lessons![0].challenges![0];
+    expect(updated.options[1]).toEqual({ id: 'opt_2', text: 'Brushing teeth', isCorrect: true });
+    expect(updated.options[0].isCorrect).toBe(false);
+    expect(updated.correctAnswer).toBeUndefined();
+  });
+
   it('updateSequence handles c7_sequence_builder and c6_timeline_sort and rejects invalid permutations', () => {
     const modules = wrap({
       id: 's_c7',

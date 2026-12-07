@@ -50,6 +50,19 @@ describe('lessonOps (C5)', () => {
     expect(added.id).toMatch(/^scr_/);
     expect(added.question).toBe('What is NLP?');
     expect(added.correctAnswer).toBe('Language AI');
+
+    const csRes = applyLessonOp(
+      modules,
+      { action: 'addScreen', lessonId: 'lessonA', screenId: 'new', fields: { type: 'content_screen', heading: 'Meet Chikoo', contentBody: 'AI is everywhere.' } },
+      1,
+      { kind: 'lesson', lessonId: 'lessonA' },
+    );
+    expect(csRes.result.status).toBe('ok');
+    const csAdded = csRes.nextModules[0].lessons![0].challenges![3];
+    expect(csAdded.contentScreen.heading).toBe('Meet Chikoo');
+    expect(csAdded.visualLessonScreen.heading).toBe('Meet Chikoo');
+    expect(csAdded.explanation.text).toBe('AI is everywhere.');
+    expect(csAdded.explanation_concept).toBe('AI is everywhere.');
   });
 
   it('updateLesson updates title and xpReward', () => {
