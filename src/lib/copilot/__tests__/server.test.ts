@@ -88,7 +88,7 @@ describe('action', () => {
       { action: 'updateMcq', lessonId: 'lessonB', screenId: 'scr_mcq_other', fields: { question: 'x' } },
       { action: 'updateMcq', lessonId: 'lessonA', screenId: 'scr_mcq_1', fields: { audioNarrations: {} } },
       { action: 'updateMcq', lessonId: 'lessonA', screenId: 'scr_mcq_1', fields: { correctOptionIndex: 9 } },
-      { action: 'deleteScreen', lessonId: 'lessonA', screenId: 'scr_mcq_1', fields: {} },
+      { action: 'nukeDatabase', lessonId: 'lessonA', screenId: 'scr_mcq_1', fields: {} },
     ] });
     const r = await runAction(fake([payload]).llm, { modules: makeModules(), scope: lessonScope, instruction: 'x' });
     expect(r.results.map(x => x.status)).toEqual(['rejected', 'rejected', 'rejected', 'rejected']);

@@ -105,6 +105,13 @@ export default function ActionView({ ctx }: { ctx: CopilotContext }) {
   const apply = (indices: number[]) => {
     if (!proposal) return;
     const actions = indices.map(i => proposal.actions[i]);
+    if (
+      actions.some(a => a.action === 'deleteScreen' || a.action === 'deleteLesson') &&
+      typeof window !== 'undefined' &&
+      !window.confirm('This action deletes a screen or lesson. Are you sure you want to apply it?')
+    ) {
+      return;
+    }
     const r = applyOnLists(fullSpace, fullPrac, actions, proposal.scope);
     if (r.appliedCount === 0) {
       workStore.setNotice({ kind: 'error', text: r.results[0]?.errors[0] || 'Nothing could be applied.' });

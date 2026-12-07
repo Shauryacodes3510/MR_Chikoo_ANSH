@@ -289,6 +289,13 @@ export default function CopilotPanel({
 
   // Apply proposed actions from chat
   const handleApplyProposal = (messageId: string, actions: CopilotAction[], propScope: CopilotScope) => {
+    if (
+      actions.some(a => a.action === 'deleteScreen' || a.action === 'deleteLesson') &&
+      typeof window !== 'undefined' &&
+      !window.confirm('This action deletes a screen or lesson. Are you sure you want to apply it?')
+    ) {
+      return;
+    }
     const r = applyOnLists(fullModulesList, fullPracticeList, actions, propScope);
     if (r.appliedCount === 0) {
       setNotice({ kind: 'error', text: r.results[0]?.errors[0] || 'Nothing could be applied.' });

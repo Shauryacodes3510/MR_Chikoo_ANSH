@@ -5,6 +5,7 @@
  */
 import type { ActionResult, CopilotAction, CopilotScope, LessonLike, ModuleLike, RunOptions } from './types';
 import { applyActions, validateActions } from './applyActions';
+import { isPlainObject } from './shared';
 
 /** What one Apply changed, per lesson. Enough to undo it safely. */
 export interface LessonChange {
@@ -46,6 +47,17 @@ const run = (
   const byPrac: { a: CopilotAction; i: number }[] = [];
   const nowhere: number[] = [];
   actions.forEach((a, i) => {
+    if (a.action === 'addLesson') {
+      const unitId = isPlainObject(a.fields) && typeof a.fields.unitId === 'string' && a.fields.unitId
+        ? a.fields.unitId
+        : scope.kind === 'unit'
+          ? scope.unitId
+          : '';
+      if (space.some(m => m.id === unitId)) bySpace.push({ a, i });
+      else if (prac.some(m => m.id === unitId)) byPrac.push({ a, i });
+      else nowhere.push(i);
+      return;
+    }
     if (hasLesson(space, a.lessonId)) bySpace.push({ a, i });
     else if (hasLesson(prac, a.lessonId)) byPrac.push({ a, i });
     else nowhere.push(i);

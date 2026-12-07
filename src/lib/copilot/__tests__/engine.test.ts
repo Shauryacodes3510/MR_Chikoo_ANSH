@@ -47,7 +47,7 @@ describe('unsupported types and actions', () => {
   });
 
   it('unknown action name is rejected (e.g. a delete action does not exist)', () => {
-    for (const name of ['deleteScreen', 'updateScreenText', 'dropTable']) {
+    for (const name of ['nukeScreen', 'updateScreenText', 'dropTable']) {
       const r = applyActions(makeModules(), [act({ question: 'Q?' }, { action: name })], lessonScope);
       expect(r.results[0].status).toBe('rejected');
       expect(r.results[0].errors[0]).toMatch(/Unknown action/);

@@ -54,6 +54,8 @@ export interface ActionResult {
   mirrorsWritten: string[];
   /** Audio language keys (all aliases) that were flagged status:"stale". */
   staleAudioAliases: string[];
+  /** Destructive operations (deleteScreen / deleteLesson) require extra admin confirmation. */
+  requiresConfirmation?: boolean;
 }
 
 /** What a screen-type handler returns for one action. */

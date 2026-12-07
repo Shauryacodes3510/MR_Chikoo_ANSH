@@ -218,3 +218,7 @@ addScreen / addLesson / updateLesson, Marathi & Hinglish editing, bulk edits ("c
   - Added 5 validated handlers in `src/lib/copilot/handlers/`: `fillBlank.ts` (`updateFillBlank` for `c2_fill_in_blank`/`fill_in_blank`), `matcher.ts` (`updateMatcher` for `c4_concept_matcher`/`match_pairs`), `eliminateWrong.ts` (`updateEliminateWrong` for `c16_eliminate_wrong`), `sequence.ts` (`updateSequence` for `c7_sequence_builder`/`c6_timeline_sort`/`sort_sequence`), `sentenceBuilder.ts` (`updateSentenceBuilder` for `c3_sentence_builder`), all built from real DB JSON shapes.
   - Registered in `handlers/index.ts`, updated `prompts.ts`, `context.ts`, and `ReviewModal.tsx` question header types.
   - Verified: `npx tsc --noEmit` (0 errors), `npx vitest run src/lib/copilot` (9 files, 109 tests passing).
+- **Phase C5 (Lesson & screen structure operations) ✅ DONE**:
+  - Added `src/lib/copilot/handlers/lessonOps.ts` (`addScreen`, `updateLesson`, `addLesson`, `reorderScreens`, `deleteScreen`, `deleteLesson`) with template-based screen creation, code-generated IDs (`scr_*`, `lesson_*`), `metadata.learningPath` sync for `addLesson`/`deleteLesson`, and `requiresConfirmation: true` for deletes.
+  - Wired into `applyActions.ts`, `applyToLists.ts`, `prompts.ts`, `DiffCard.tsx`, `ActionView.tsx`, and `CopilotPanel.tsx`.
+  - Added `src/lib/copilot/__tests__/lessonOps.test.ts` (5 tests).
