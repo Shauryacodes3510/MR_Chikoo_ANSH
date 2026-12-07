@@ -1453,6 +1453,7 @@ Strict Requirements:
         console.error(`[Supabase Server] Error deleting lesson ${lessonId}:`, error);
         return res.status(500).json({ success: false, error: error.message });
       }
+      await client.from("lesson_screen_audio").delete().eq("lesson_id", lessonId).catch(() => {});
 
       console.log(`[Supabase Server] Lesson '${lessonId}' successfully deleted.`);
       return res.json({ success: true, deletedId: lessonId });

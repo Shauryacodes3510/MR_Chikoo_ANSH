@@ -74,4 +74,35 @@ describe('changeLog (C2)', () => {
     expect(restored.conflictLessonIds).toEqual(['lessonA']);
     expect(restored.nextSpace[0].lessons![0].challenges![0].question).toBe('Edited manually later!');
   });
+
+  it('extractScreenChanges + restoreScreenChanges supports addLesson and deleteLesson undo', () => {
+    const space = makeModules();
+    const added = applyOnLists(
+      space,
+      [],
+      [{ action: 'addLesson', lessonId: 'new', screenId: 'new', fields: { unitId: 'unitA', title: 'New AI Lesson' } }],
+      { kind: 'unit', unitId: 'unitA' },
+    );
+    expect(added.changes).toHaveLength(1);
+    expect(added.nextSpace[0].lessons).toHaveLength(3);
+
+    const addEntries = extractScreenChanges(added.results, added.changes);
+    const undoneAdd = restoreScreenChanges(added.nextSpace, [], addEntries);
+    expect(undoneAdd.restoredLessonIds).toHaveLength(1);
+    expect(undoneAdd.nextSpace[0].lessons).toHaveLength(2);
+
+    const deleted = applyOnLists(
+      space,
+      [],
+      [{ action: 'deleteLesson', lessonId: 'lessonA', screenId: 'lesson', fields: {} }],
+      { kind: 'unit', unitId: 'unitA' },
+    );
+    expect(deleted.nextSpace[0].lessons).toHaveLength(1);
+
+    const delEntries = extractScreenChanges(deleted.results, deleted.changes);
+    const undoneDel = restoreScreenChanges(deleted.nextSpace, [], delEntries);
+    expect(undoneDel.restoredLessonIds).toEqual(['lessonA']);
+    expect(undoneDel.nextSpace[0].lessons).toHaveLength(2);
+    expect(undoneDel.nextSpace[0].lessons!.map(l => l.id)).toContain('lessonA');
+  });
 });

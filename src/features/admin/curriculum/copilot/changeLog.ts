@@ -2,14 +2,19 @@
  * Persistent change log for AI Copilot Apply & Undo (backed by Supabase `copilot_change_log`).
  */
 import type { ActionResult, CopilotScope, LessonLike, ModuleLike, ScreenLike } from '../../../../lib/copilot/types';
-import type { LessonChange } from '../../../../lib/copilot/applyToLists';
+import { undoChanges, type LessonChange } from '../../../../lib/copilot/applyToLists';
 import { supabase } from '../../../../lib/supabase';
 
 export interface ScreenChangeEntry {
+  kind?: 'screen' | 'lesson';
   lessonId: string;
   screenId: string;
-  before: ScreenLike;
-  after: ScreenLike;
+  before?: ScreenLike | null;
+  after?: ScreenLike | null;
+  moduleId?: string;
+  listKind?: 'space' | 'prac';
+  beforeLesson?: LessonLike | null;
+  afterLesson?: LessonLike | null;
 }
 
 export interface ChangeLogRecord {
@@ -43,7 +48,7 @@ export function buildSummary(results: ActionResult[]): string {
   return `Changed ${totalFields} field(s) across ${ok.length} screen(s) in ${lessonIds.size} lesson(s)`;
 }
 
-/** Extracts ONLY the changed screens (full screen JSON before & after, including audio fields). */
+/** Extracts ONLY the changed screens (plus lesson-level add/delete/reorder entries). */
 export function extractScreenChanges(
   results: ActionResult[],
   lessonChanges: LessonChange[],
@@ -54,15 +59,34 @@ export function extractScreenChanges(
 
   for (const r of results) {
     if (r.status !== 'ok') continue;
-    const key = `${r.action.lessonId}::${r.action.screenId}`;
-    if (seen.has(key)) continue;
     const lc = byLesson.get(r.action.lessonId);
     if (!lc) continue;
+
+    // Lesson-level addLesson / deleteLesson / updateLesson / reorderScreens / addScreen / deleteScreen
+    if (!lc.before || !lc.after || r.action.action === 'addScreen' || r.action.action === 'deleteScreen' || r.action.action === 'updateLesson' || r.action.action === 'reorderScreens') {
+      const key = `lesson::${lc.lessonId}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      entries.push({
+        kind: 'lesson',
+        lessonId: lc.lessonId,
+        screenId: r.action.screenId,
+        moduleId: lc.moduleId,
+        listKind: lc.listKind,
+        beforeLesson: lc.before,
+        afterLesson: lc.after,
+      });
+      continue;
+    }
+
+    const key = `${r.action.lessonId}::${r.action.screenId}`;
+    if (seen.has(key)) continue;
     const before = (lc.before.challenges || []).find((s) => s.id === r.action.screenId);
     const after = (lc.after.challenges || []).find((s) => s.id === r.action.screenId);
     if (before && after) {
       seen.add(key);
       entries.push({
+        kind: 'screen',
         lessonId: r.action.lessonId,
         screenId: r.action.screenId,
         before,
@@ -110,11 +134,30 @@ export function restoreScreenChanges(
   const restoredLessonIds: string[] = [];
   const conflictLessonIds: string[] = [];
 
+  const lessonLevelChanges: LessonChange[] = [];
   const byLesson = new Map<string, ScreenChangeEntry[]>();
   for (const e of entries) {
+    if (e.kind === 'lesson' || e.beforeLesson !== undefined || e.afterLesson !== undefined) {
+      lessonLevelChanges.push({
+        lessonId: e.lessonId,
+        moduleId: e.moduleId,
+        listKind: e.listKind,
+        before: e.beforeLesson ?? null,
+        after: e.afterLesson ?? null,
+      });
+      continue;
+    }
     const arr = byLesson.get(e.lessonId) || [];
     arr.push(e);
     byLesson.set(e.lessonId, arr);
+  }
+
+  if (lessonLevelChanges.length > 0) {
+    const u = undoChanges(nextSpace, nextPrac, lessonLevelChanges);
+    nextSpace = u.nextSpace;
+    nextPrac = u.nextPrac;
+    restoredLessonIds.push(...u.restoredLessonIds);
+    conflictLessonIds.push(...u.conflictLessonIds);
   }
 
   for (const [lessonId, lessonEntries] of byLesson.entries()) {
@@ -130,7 +173,7 @@ export function restoreScreenChanges(
 
     for (const entry of lessonEntries) {
       const currentScreen = challenges.find((s) => s.id === entry.screenId);
-      if (!currentScreen || JSON.stringify(currentScreen) !== JSON.stringify(entry.after)) {
+      if (!currentScreen || !entry.before || JSON.stringify(currentScreen) !== JSON.stringify(entry.after)) {
         hasConflict = true;
         break;
       }

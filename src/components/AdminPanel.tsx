@@ -6462,6 +6462,16 @@ export default function AdminPanel({ onClose, currentUserEmail, isDbAdmin, onPro
               selectedModuleId={selectedModuleId}
               selectedLessonId={selectedLessonId}
               onCommit={(nextSpace, nextPrac) => {
+                // Detect any lessons removed by Copilot (e.g. deleteLesson) and delete them from DB
+                const nextIds = new Set(
+                  [...nextSpace, ...nextPrac].flatMap((m: any) => (m.lessons || []).map((l: any) => l.id))
+                );
+                const removedIds = [...modulesList, ...practiceModulesList]
+                  .flatMap((m: any) => (m.lessons || []).map((l: any) => l.id))
+                  .filter((id: string) => !nextIds.has(id));
+                for (const id of removedIds) {
+                  void deleteCustomLesson(id).catch(console.warn);
+                }
                 // Same save path as the other admin editors: state + saveCurriculumToStorage (hash diff, only changed lessons).
                 setModulesList(nextSpace as Module[]);
                 setPracticeModulesList(nextPrac as Module[]);
