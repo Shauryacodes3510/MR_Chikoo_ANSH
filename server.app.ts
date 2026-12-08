@@ -1,5 +1,6 @@
 import express from "express";
 import { registerPaymentRoutes } from "./server_payments";
+import { registerGooglePlayRoutes } from "./server_google_play";
 import crypto from "crypto";
 import path from "path";
 import fs from "fs";
@@ -382,6 +383,8 @@ async function startServer() {
   // Health check endpoint
   // Razorpay: create-order / verify / webhook (see server_payments.ts)
   registerPaymentRoutes(app, getSupabaseServer);
+  // Google Play Billing (Android app): verify + unlock + acknowledge (see server_google_play.ts)
+  registerGooglePlayRoutes(app, getSupabaseServer);
 
   app.get("/api/health", (req, res) => {
     res.setHeader("Content-Type", "application/json");

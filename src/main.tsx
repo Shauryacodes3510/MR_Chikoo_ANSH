@@ -3,6 +3,12 @@ import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import VerifyCertificatePage from './components/certificate/VerifyCertificatePage';
 import './index.css';
+import { initAppPlatform } from './lib/appPlatform';
+import { installGooglePlayAutoVerify } from './lib/certificate';
+
+// Android app: remember ?source=android (survives the Google login redirect) before anything else runs
+initAppPlatform();
+installGooglePlayAutoVerify();
 
 // Diagnostic: Intercept React duplicate key warnings safely
 if (import.meta.env.DEV) {

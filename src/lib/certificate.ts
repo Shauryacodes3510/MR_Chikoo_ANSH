@@ -1,4 +1,11 @@
 import { supabase, isSupabaseConfigured } from './supabase';
+import {
+  ChikooPurchaseEvent,
+  PLAY_PRODUCT_ID,
+  getBillingBridge,
+  getCertificatePaymentMode,
+  onPurchaseEvent,
+} from './appPlatform';
 
 /* ────────────────────────────────────────────────────────────────────────────
  * Roles — MUST match public.certificate_role_for_score() in the DB migration:
@@ -257,11 +264,168 @@ async function getAccessToken(): Promise<string | null> {
   }
 }
 
+/* ────────────────────────────────────────────────────────────────────────────
+ * Payment (Google Play, Android app only)
+ * 1. the app's ChikooBilling bridge opens the Play purchase sheet (account id = Supabase user id)
+ * 2. Android sends back window.onChikooPurchase({status, purchaseToken, ...})
+ * 3. our server verifies the token with Google, unlocks the certificate and acknowledges it
+ * Razorpay is never loaded inside the app.
+ * ──────────────────────────────────────────────────────────────────────────── */
+const PLAY_WAIT_MS = 10 * 60 * 1000;
+const RESTORE_WAIT_MS = 15 * 1000;
+/** Message Android sends (status 'error') when restorePurchases() finds nothing. */
+export const NOTHING_TO_RESTORE = 'NOTHING_TO_RESTORE';
+const PENDING_MESSAGE =
+  'Your payment is pending with Google Play. The certificate unlocks automatically once it is confirmed.';
+const playVerifyInFlight = new Map<string, Promise<{ ok: boolean; message?: string }>>();
+
+/** Sends a Play purchase to our server. Same token at the same time = one request. */
+export function verifyGooglePlayPurchase(event: ChikooPurchaseEvent): Promise<{ ok: boolean; message?: string }> {
+  const purchaseToken = event.purchaseToken || '';
+  if (!purchaseToken) return Promise.resolve({ ok: false, message: 'Purchase details are missing.' });
+  const existing = playVerifyInFlight.get(purchaseToken);
+  if (existing) return existing;
+  const p = (async () => {
+    const token = await getAccessToken();
+    if (!token) return { ok: false, message: 'Please sign in again.' };
+    try {
+      const r = await fetch('/api/payments/google-verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({
+          purchaseToken,
+          productId: event.productId || PLAY_PRODUCT_ID,
+          orderId: event.orderId || null,
+        }),
+      });
+      const out: any = await r.json().catch(() => ({}));
+      if (r.ok && out?.success) return { ok: true };
+      if (out?.pending) return { ok: false, message: PENDING_MESSAGE };
+      return { ok: false, message: out?.error || 'Could not confirm the purchase. Please try again.' };
+    } catch (_) {
+      return { ok: false, message: 'Network problem. Please try again.' };
+    }
+  })().finally(() => {
+    // Allow a later retry (e.g. after a network error)
+    setTimeout(() => playVerifyInFlight.delete(purchaseToken), 0);
+  });
+  playVerifyInFlight.set(purchaseToken, p);
+  return p;
+}
+
+let playAutoVerifyInstalled = false;
+/**
+ * Any successful purchase Android reports (also a pending one that completes later, or one found by
+ * restorePurchases) is sent to the server even if no screen is waiting for it.
+ */
+export function installGooglePlayAutoVerify(): void {
+  if (playAutoVerifyInstalled || getCertificatePaymentMode() !== 'google_play') return;
+  playAutoVerifyInstalled = true;
+  onPurchaseEvent((event) => {
+    if (event.status === 'success' && event.purchaseToken) {
+      verifyGooglePlayPurchase(event).catch(() => {});
+    }
+  });
+  // Once per app start, after sign-in: re-send purchases the server has not confirmed/acknowledged yet
+  // (e.g. a pending payment that completed while the app was closed). The listener above verifies them.
+  if (!isSupabaseConfigured || !supabase) return;
+  let restored = false;
+  const restoreOnce = () => {
+    if (restored) return;
+    restored = true;
+    try {
+      getBillingBridge()?.restorePurchases();
+    } catch (_) {}
+  };
+  supabase.auth.getSession().then(({ data }) => {
+    if (data?.session) restoreOnce();
+  }).catch(() => {});
+  supabase.auth.onAuthStateChange((event, session) => {
+    if (session && (event === 'SIGNED_IN' || event === 'INITIAL_SESSION')) restoreOnce();
+  });
+}
+
+function waitForPurchaseEvent(
+  trigger: () => void,
+  timeoutMs: number,
+  ignoreNothingToRestore = false
+): Promise<ChikooPurchaseEvent | null> {
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = (v: ChikooPurchaseEvent | null) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      off();
+      resolve(v);
+    };
+    const off = onPurchaseEvent((event) => {
+      if (event.productId && event.productId !== PLAY_PRODUCT_ID) return;
+      // A background restore finishing while the purchase sheet is open is not the purchase result
+      if (ignoreNothingToRestore && event.message === NOTHING_TO_RESTORE) return;
+      finish(event);
+    });
+    const timer = setTimeout(() => finish(null), timeoutMs);
+    try {
+      trigger();
+    } catch (err: any) {
+      finish({ status: 'error', message: err?.message || 'Could not open Google Play.' });
+    }
+  });
+}
+
+async function startGooglePlayPayment(): Promise<PaymentResult> {
+  const bridge = getBillingBridge();
+  if (!bridge) return { ok: false, reference: '', message: 'Purchases are not available in this app version.' };
+  const uid = await getAuthUid();
+  if (!uid) return { ok: false, reference: '', message: 'Please sign in again to continue.' };
+  installGooglePlayAutoVerify();
+
+  const event = await waitForPurchaseEvent(() => bridge.buyCertificate(uid), PLAY_WAIT_MS, true);
+  if (!event) return { ok: false, reference: '', message: 'Google Play did not respond. Please try again.' };
+  if (event.status === 'cancelled') return { ok: false, reference: '', cancelled: true };
+  if (event.status === 'pending') return { ok: false, reference: '', message: PENDING_MESSAGE };
+  if (event.status === 'error') {
+    return { ok: false, reference: '', message: event.message || 'Purchase did not go through. Please try again.' };
+  }
+
+  const verified = await verifyGooglePlayPurchase(event);
+  // Even if our server answered with an error, Google has the purchase: "Restore purchase" or the next
+  // app start re-sends it, so unlockCertificate() keeps checking the DB.
+  return { ok: true, reference: event.orderId || '', message: verified.ok ? undefined : verified.message };
+}
+
+/**
+ * Asks Android for purchases Google already has for this user (paid earlier, finished while the app
+ * was closed, or never confirmed by our server) and sends them to the server.
+ */
+export async function restoreGooglePlayPurchases(): Promise<{ status: 'unlocked' | 'pending' | 'none' | 'error'; message?: string }> {
+  const bridge = getBillingBridge();
+  if (!bridge) return { status: 'error', message: 'Purchases are not available in this app version.' };
+  installGooglePlayAutoVerify();
+  const event = await waitForPurchaseEvent(() => bridge.restorePurchases(), RESTORE_WAIT_MS);
+  if (!event) return { status: 'error', message: 'Google Play did not respond. Please try again.' };
+  if (event.status === 'pending') return { status: 'pending', message: PENDING_MESSAGE };
+  if (event.status === 'success') {
+    const v = await verifyGooglePlayPurchase(event);
+    return v.ok ? { status: 'unlocked' } : { status: 'error', message: v.message };
+  }
+  if (event.status === 'error' && event.message === NOTHING_TO_RESTORE) return { status: 'none' };
+  return { status: 'error', message: event.message };
+}
+
 export async function startCertificatePayment(opts: {
   amountRupees: number; // display only: the real amount is fixed on the server
   email: string;
   certCode: string;
 }): Promise<PaymentResult> {
+  const mode = getCertificatePaymentMode();
+  if (mode === 'google_play') return startGooglePlayPayment();
+  if (mode === 'none') {
+    // Inside the app without the billing bridge: never fall back to Razorpay.
+    return { ok: false, reference: '', message: 'Purchases are not available in this app version.' };
+  }
+
   const token = await getAccessToken();
   if (!token) {
     return { ok: false, reference: '', message: 'Please sign in again to pay.' };

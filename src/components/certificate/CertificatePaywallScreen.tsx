@@ -12,12 +12,14 @@ import {
   CertificateRecord,
   getMyCertificate,
   markCertificateSkipped,
+  restoreGooglePlayPurchases,
   roleInfoForScore,
   saveCertificateDraft,
   startCertificatePayment,
   unlockCertificate,
 } from '../../lib/certificate';
 import { trackEvent } from '../../lib/intelligence';
+import { getCertificatePaymentMode } from '../../lib/appPlatform';
 import {
   CertificateIdentity,
   cleanPlayerName,
@@ -67,6 +69,9 @@ export const CertificatePaywallScreen: React.FC<CertificatePaywallScreenProps> =
   const [error, setError] = useState<string | null>(null);
   const [showCongrats, setShowCongrats] = useState(false);
   const [showSkipDialog, setShowSkipDialog] = useState(false);
+  const [restoring, setRestoring] = useState(false);
+  // 'razorpay' in the browser, 'google_play' in the Android app, 'none' in an old app without billing
+  const [paymentMode] = useState(getCertificatePaymentMode);
   const cardRef = useRef<HTMLDivElement>(null);
 
   // Name + photo are edited right here (no separate screen). Starts instantly from the cache / fallback name,
@@ -96,6 +101,22 @@ export const CertificatePaywallScreen: React.FC<CertificatePaywallScreenProps> =
       alive = false;
     };
   }, [email, fallbackName]);
+
+  // Android app: pick up a purchase Google already has (paid earlier, or a pending one that completed).
+  useEffect(() => {
+    if (paymentMode !== 'google_play') return;
+    let alive = true;
+    restoreGooglePlayPurchases()
+      .then(async (r) => {
+        if (!alive || r.status !== 'unlocked') return;
+        const rec = await unlockCertificate(email, '');
+        if (alive && rec) setRecord(rec);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [email, paymentMode]);
 
   const cacheIdentity = useCallback(() => {
     try {
@@ -130,6 +151,31 @@ export const CertificatePaywallScreen: React.FC<CertificatePaywallScreenProps> =
     if (fresh) setRecord(fresh);
     return fresh?.paid === true;
   }, [email]);
+
+  const handleRestore = async () => {
+    if (busy || restoring) return;
+    setRestoring(true);
+    setError(null);
+    try {
+      const r = await restoreGooglePlayPurchases();
+      if (r.status === 'unlocked') {
+        const rec = await unlockCertificate(email, '');
+        if (rec) {
+          setRecord(rec);
+          fireConfetti();
+          setShowCongrats(true);
+          return;
+        }
+        setError('Purchase found. Your certificate is still unlocking, please reopen this page in a minute.');
+      } else if (r.status === 'none') {
+        setError('No earlier purchase found on this Google account.');
+      } else {
+        setError(r.message || 'Could not restore the purchase. Please try again.');
+      }
+    } finally {
+      setRestoring(false);
+    }
+  };
 
   const handleConfirmSkip = async () => {
     trackEvent('certificate_skip_confirmed', { certCode: cardData.certCode }, email);
@@ -247,26 +293,51 @@ export const CertificatePaywallScreen: React.FC<CertificatePaywallScreenProps> =
               }}
               onCommit={cacheIdentity}
             />
-            <button
-              type="button"
-              onClick={handleUnlock}
-              disabled={busy || !!nameProblem}
-              className="w-full btn-3d btn-3d-blue py-4 text-base font-black uppercase tracking-wider flex items-center justify-center gap-2 disabled:opacity-60"
-            >
-              {busy ? <Loader2 size={18} className="animate-spin" /> : <Lock size={16} />}
-              Unlock for ₹{CERTIFICATE_PRICE_RUPEES}
-            </button>
-            <p className="text-center text-[11px] font-semibold text-slate-500">
-              One-time • Instant • Flex it on your friends 😎
-            </p>
+            {paymentMode === 'none' ? (
+              // Old Android app without in-app billing: no way to pay here, so just let the user continue.
+              <button
+                type="button"
+                onClick={handleConfirmSkip}
+                className="w-full btn-3d btn-3d-blue py-4 text-base font-black uppercase tracking-wider flex items-center justify-center gap-2"
+              >
+                Continue
+              </button>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={handleUnlock}
+                  disabled={busy || restoring || !!nameProblem}
+                  className="w-full btn-3d btn-3d-blue py-4 text-base font-black uppercase tracking-wider flex items-center justify-center gap-2 disabled:opacity-60"
+                >
+                  {busy ? <Loader2 size={18} className="animate-spin" /> : <Lock size={16} />}
+                  Unlock for ₹{CERTIFICATE_PRICE_RUPEES}
+                </button>
+                <p className="text-center text-[11px] font-semibold text-slate-500">
+                  One-time • Instant • Flex it on your friends 😎
+                </p>
+              </>
+            )}
             {error && <p className="text-center text-xs font-bold text-rose-500">{error}</p>}
-            <button
-              type="button"
-              onClick={() => setShowSkipDialog(true)}
-              className="block mx-auto text-xs font-bold text-slate-400 hover:text-slate-600 underline underline-offset-4 cursor-pointer"
-            >
-              Maybe later
-            </button>
+            {paymentMode === 'google_play' && (
+              <button
+                type="button"
+                onClick={handleRestore}
+                disabled={busy || restoring}
+                className="block mx-auto text-xs font-bold text-indigo-500 hover:text-indigo-700 underline underline-offset-4 cursor-pointer disabled:opacity-60"
+              >
+                {restoring ? 'Checking…' : 'Already paid? Restore purchase'}
+              </button>
+            )}
+            {paymentMode !== 'none' && (
+              <button
+                type="button"
+                onClick={() => setShowSkipDialog(true)}
+                className="block mx-auto text-xs font-bold text-slate-400 hover:text-slate-600 underline underline-offset-4 cursor-pointer"
+              >
+                Maybe later
+              </button>
+            )}
           </div>
         ) : (
           <CertificateUnlockedActions
