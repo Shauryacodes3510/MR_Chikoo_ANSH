@@ -3423,7 +3423,7 @@ function AppContent() {
               }
             }} 
             currentUserEmail={sessionUser || 'admin@chikoo.ai'} 
-            isDbAdmin={isDbAdmin || true} 
+            isDbAdmin={isDbAdmin}
             onProfileUpdated={handleProfileUpdatedOutside} 
           />
         </Suspense>

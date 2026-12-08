@@ -37,6 +37,30 @@ async function hashCredential(text: string, salt: string): Promise<string> {
   return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
+/**
+ * Offline check against the password hash saved on this device after an earlier successful login.
+ * 'none' = nothing saved, so the password CANNOT be checked: the caller must not sign the user in.
+ */
+async function checkSavedCredential(email: string, password: string): Promise<'match' | 'mismatch' | 'none'> {
+  try {
+    const savedHash = localStorage.getItem(`CHIKOO_USER_PWD_HASH_${email}`);
+    const legacyPass = localStorage.getItem(`CHIKOO_USER_PASSWORD_${email}`);
+    if (!savedHash && !legacyPass) return 'none';
+    const currentHash = await hashCredential(password, email);
+    if (savedHash === currentHash || legacyPass === password) {
+      localStorage.removeItem(`CHIKOO_USER_PASSWORD_${email}`);
+      localStorage.setItem(`CHIKOO_USER_PWD_HASH_${email}`, currentHash);
+      return 'match';
+    }
+    return 'mismatch';
+  } catch (_) {
+    return 'none';
+  }
+}
+
+const CANNOT_CHECK_PASSWORD_MSG =
+  "We couldn't reach Chikoo's server to check your password. Please check your internet and try again.";
+
 interface AuthScreenProps {
   onLoginSuccess: (email: string, isNewSignup?: boolean) => void;
   onboardingEmail?: string;
@@ -148,15 +172,11 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
               msg.includes('api key') || 
               code === 'invalid_api_key'
             ) {
-              console.warn("[Auth Trace] Supabase signup network or API key error. Falling back to local onboarding.");
-              hashCredential(password, cleanEmail).then(h => {
-                localStorage.setItem(`CHIKOO_USER_PWD_HASH_${cleanEmail}`, h);
-                localStorage.removeItem(`CHIKOO_USER_PASSWORD_${cleanEmail}`);
-              });
-              localStorage.setItem(`CHIKOO_USER_NICKNAME_${cleanEmail}`, name.trim() || cleanEmail.split('@')[0]);
+              // No account was created on the server: do not continue as if signed up.
+              console.warn("[Auth Trace] Supabase signup network or API key error.");
+              setErrorMsg("We couldn't reach Chikoo's server to create your account. Please check your internet and try again.");
+              soundManager.play('incorrect');
               setIsLoading(false);
-              setFlowMode('onboarding');
-              setOnboardingStep(1);
               return;
             }
 
@@ -266,37 +286,8 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
               msg.includes('invalid api key') || 
               msg.includes('api key')
             ) {
-              console.warn("[Auth Trace] Supabase login error or invalid API key. Falling back to local credentials.");
-              const savedHash = localStorage.getItem(`CHIKOO_USER_PWD_HASH_${cleanEmail}`);
-              const legacyPass = localStorage.getItem(`CHIKOO_USER_PASSWORD_${cleanEmail}`);
-              const currentHash = await hashCredential(password, cleanEmail);
-
-              if (savedHash || legacyPass) {
-                if (savedHash === currentHash || legacyPass === password) {
-                  console.log("[Auth Trace] Local credentials confirmed after network fetch failure.");
-                  localStorage.removeItem(`CHIKOO_USER_PASSWORD_${cleanEmail}`);
-                  localStorage.setItem(`CHIKOO_USER_PWD_HASH_${cleanEmail}`, currentHash);
-                  localStorage.setItem(`chikoo_onboarding_completed_${cleanEmail}`, 'true');
-                  localStorage.setItem(`chikoo_welcome_video_seen_${cleanEmail}`, 'true');
-                  localStorage.removeItem(`chikoo_new_signup_${cleanEmail}`);
-                  localStorage.setItem('CHIKOO_SESSION_USER', cleanEmail);
-                  setIsLoading(false);
-                  onLoginSuccess(cleanEmail, false);
-                  return;
-                } else {
-                  setErrorMsg('Incorrect email or password.');
-                  soundManager.play('incorrect');
-                  setIsLoading(false);
-                  return;
-                }
-              }
-              // If no saved local password exists, log them in or show clear network message
-              localStorage.setItem(`chikoo_onboarding_completed_${cleanEmail}`, 'true');
-              localStorage.setItem(`chikoo_welcome_video_seen_${cleanEmail}`, 'true');
-              localStorage.removeItem(`chikoo_new_signup_${cleanEmail}`);
-              localStorage.setItem('CHIKOO_SESSION_USER', cleanEmail);
-              setIsLoading(false);
-              onLoginSuccess(cleanEmail, false);
+              console.warn("[Auth Trace] Supabase login error or invalid API key. Checking saved credential only.");
+              await finishOfflineLogin(cleanEmail);
               return;
             }
 
@@ -368,33 +359,22 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
             onLoginSuccess(cleanEmail, false);
             return;
           }
+          // No error but also no session: the password was not confirmed, so never sign in.
+          setErrorMsg('Log in failed. Please try again.');
+          soundManager.play('incorrect');
+          setIsLoading(false);
+          return;
         } else {
-          // Local storage verification fallback
-          const savedPass = localStorage.getItem(`CHIKOO_USER_PASSWORD_${cleanEmail}`);
-          if (savedPass && savedPass !== password) {
-            setErrorMsg('Incorrect email or password.');
-            soundManager.play('incorrect');
-            setIsLoading(false);
-            return;
-          }
+          // No Supabase configured: only a matching password saved on this device can sign in.
+          await finishOfflineLogin(cleanEmail);
+          return;
         }
-
-        localStorage.setItem(`chikoo_welcome_video_seen_${cleanEmail}`, 'true');
-        localStorage.removeItem(`chikoo_new_signup_${cleanEmail}`);
-        localStorage.setItem('CHIKOO_SESSION_USER', cleanEmail);
-        setIsLoading(false);
-        onLoginSuccess(cleanEmail, false);
       } catch (err: any) {
         console.error("[Login Exception]:", err);
         const msg = (err?.message || '').toLowerCase();
         if (msg.includes('failed to fetch') || msg.includes('fetch') || msg.includes('network')) {
-          console.warn("[Auth Trace] Network exception during login. Falling back to session establishment.");
-          localStorage.setItem(`chikoo_onboarding_completed_${cleanEmail}`, 'true');
-          localStorage.setItem(`chikoo_welcome_video_seen_${cleanEmail}`, 'true');
-          localStorage.removeItem(`chikoo_new_signup_${cleanEmail}`);
-          localStorage.setItem('CHIKOO_SESSION_USER', cleanEmail);
-          setIsLoading(false);
-          onLoginSuccess(cleanEmail, false);
+          console.warn("[Auth Trace] Network exception during login. Checking saved credential only.");
+          await finishOfflineLogin(cleanEmail);
           return;
         }
         setErrorMsg('Log in failed. Please try again.');
@@ -402,6 +382,23 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
         setIsLoading(false);
       }
     }
+  };
+
+  /** Offline sign-in only with a password hash saved on this device that matches; otherwise an error. */
+  const finishOfflineLogin = async (cleanEmail: string) => {
+    const result = await checkSavedCredential(cleanEmail, password);
+    if (result === 'match') {
+      localStorage.setItem(`chikoo_onboarding_completed_${cleanEmail}`, 'true');
+      localStorage.setItem(`chikoo_welcome_video_seen_${cleanEmail}`, 'true');
+      localStorage.removeItem(`chikoo_new_signup_${cleanEmail}`);
+      localStorage.setItem('CHIKOO_SESSION_USER', cleanEmail);
+      setIsLoading(false);
+      onLoginSuccess(cleanEmail, false);
+      return;
+    }
+    setErrorMsg(result === 'mismatch' ? 'Incorrect email or password.' : CANNOT_CHECK_PASSWORD_MSG);
+    soundManager.play('incorrect');
+    setIsLoading(false);
   };
 
   const handleGoogleSignIn = async () => {
