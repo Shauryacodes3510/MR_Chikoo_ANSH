@@ -72,11 +72,11 @@ export function resolveSeoForPath(pathStr: string, dynamicModules?: Module[], ba
         <article class="space-y-6 text-sm text-slate-300">
           <section>
             <h2 class="text-lg font-bold text-white mb-2">1. Information We Collect</h2>
-            <p>We collect account data (username, email, password hash), learning progress (units completed, quiz scores, XP, energy, streaks), and essential technical telemetry.</p>
+            <p>We collect account data (username, email, password hash, onboarding answers), learning progress (lessons, quiz and test scores, XP, streaks), AI Skills Certificate details (chosen name, photo, score, code), purchase records (Google Play in the app, Razorpay on the website), AI tutor chat messages (sent to Google Gemini, not saved by us), reports about AI answers, school-test details collected by our team (student name, class, school, parent WhatsApp number), deletion requests, and basic usage and error logs.</p>
           </section>
           <section>
             <h2 class="text-lg font-bold text-white mb-2">2. Children & Student Protections</h2>
-            <p>Designed for ages 10-18. Zero third-party advertisements, zero selling of personal data, and strict school account privacy controls.</p>
+            <p>Designed for ages 10-18. No third-party advertisements and no selling of personal data. School students' learning data is visible to their school's administrators and teachers.</p>
           </section>
           <section>
             <h2 class="text-lg font-bold text-white mb-2">3. How We Use Data</h2>
@@ -84,7 +84,7 @@ export function resolveSeoForPath(pathStr: string, dynamicModules?: Module[], ba
           </section>
           <section>
             <h2 class="text-lg font-bold text-white mb-2">4. Third-Party Infrastructure</h2>
-            <p>Supabase (encrypted auth & database) and Google Gemini API (AI quiz generation). No personal identifiers are sent to AI models.</p>
+            <p>Supabase (database, photos, login), Google Gemini API (receives AI tutor chat messages; we do not add your name or email, but what you type is sent), Google Play and Razorpay (payments), Google sign-in on the website, and our hosting providers.</p>
           </section>
           <section>
             <h2 class="text-lg font-bold text-white mb-2">5. Data Retention & Deletion Rights</h2>
@@ -92,7 +92,7 @@ export function resolveSeoForPath(pathStr: string, dynamicModules?: Module[], ba
           </section>
           <section>
             <h2 class="text-lg font-bold text-white mb-2">6. Contact Support</h2>
-            <p>Contact privacy officer at shauryatalks25@gmail.com or support@chikoo.ai.</p>
+            <p>Contact us at support@chikoo.ai.</p>
           </section>
         </article>
       </main>
@@ -100,9 +100,9 @@ export function resolveSeoForPath(pathStr: string, dynamicModules?: Module[], ba
 
     return {
       title: "Privacy Policy | Chikoo AI Learning Platform",
-      description: "Official Privacy Policy for Chikoo. Detailed information on student data protection, COPPA alignment, storage security, third-party services, and user rights.",
+      description: "Privacy Policy for Chikoo: what data we collect, who receives it, how long we keep it, and how to delete your account.",
       canonicalUrl: `${baseUrl}/privacy-policy`,
-      keywords: ["chikoo privacy policy", "student data protection", "coppa compliance", "ai learning privacy"],
+      keywords: ["chikoo privacy policy", "student data protection", "ai learning privacy"],
       ogType: "website",
       ogImage: defaultOgImage,
       schemaJson: {
@@ -126,7 +126,7 @@ export function resolveSeoForPath(pathStr: string, dynamicModules?: Module[], ba
         <article class="space-y-6 text-sm text-slate-300">
           <section>
             <h2 class="text-lg font-bold text-white mb-2">Account Removal Process</h2>
-            <p>Users can permanently delete their Chikoo account and associated progress (XP, streaks, cookies, leaderboard records). Logged-in users can execute direct in-app deletion, while unauthenticated users can submit a request ticket or email shauryatalks25@gmail.com.</p>
+            <p>Users can permanently delete their Chikoo account and associated progress (XP, streaks, cookies, leaderboard records). Logged-in users can execute direct in-app deletion, while unauthenticated users can submit a request on this page (processed within 30 days) or email support@chikoo.ai.</p>
           </section>
         </article>
       </main>

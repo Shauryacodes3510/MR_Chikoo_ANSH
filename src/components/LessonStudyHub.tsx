@@ -10,6 +10,7 @@ import { Chapter, MCQ } from '../lib/curriculumTypes';
 import { soundManager } from '../lib/sounds';
 import { domTranslator } from '../lib/translation/domTranslator';
 import { getAdminAuthHeaders } from '../lib/supabase';
+import { AiReportButton } from './AiReportButton';
 import { normalizeProgressEmail } from '../lib/lessonProgressStorage';
 
 interface StudyHubRewardState {
@@ -106,7 +107,8 @@ export default function LessonStudyHub({
 
   // Tutor chat states
   // Tutor chat states
-  const [messages, setMessages] = useState<{ role: 'user' | 'model'; text: string }[]>([
+  // `ai` marks a live AI-generated reply (gets a Report button); `prompt` is the question it answered
+  const [messages, setMessages] = useState<{ role: 'user' | 'model'; text: string; ai?: boolean; prompt?: string }[]>([
     { role: 'model', text: `Hi friend! I'm Chikoo 🐶. Got any questions about today's topic? Explain it to me like I'm 10, ask for a video game analogy, or ask anything you like!` }
   ]);
   const [userInput, setUserInput] = useState('');
@@ -152,13 +154,13 @@ export default function LessonStudyHub({
           problemId: lessonId,
           title: chapter?.title || lessonTitle,
           message: userMessage,
-          history: messages
+          history: messages.map(({ role, text }) => ({ role, text }))
         })
       });
 
       const data = await response.json();
       if (response.ok && data.response) {
-        setMessages(prev => [...prev, { role: 'model', text: data.response }]);
+        setMessages(prev => [...prev, { role: 'model', text: data.response, ai: true, prompt: userMessage }]);
       } else {
         setMessages(prev => [...prev, { role: 'model', text: data.error || "Chikoo had a minor static glitch! Verify your internet setup or API configuration." }]);
       }
@@ -877,6 +879,9 @@ export default function LessonStudyHub({
                               }`}>
                                 {m.text}
                               </span>
+                              {m.role === 'model' && m.ai && (
+                                <AiReportButton surface="tutor_chat" aiText={m.text} userPrompt={m.prompt} lessonId={lessonId} />
+                              )}
                             </div>
                           ))}
                           {isTutorLoading && (

@@ -15,6 +15,7 @@ import {
   Zap
 } from 'lucide-react';
 import { soundManager } from '../lib/sounds';
+import { isAndroidApp } from '../lib/appPlatform';
 import { 
   supabase, 
   isSupabaseConfigured, 
@@ -44,6 +45,8 @@ interface AuthScreenProps {
 }
 
 export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMode, onBackToLanding }: AuthScreenProps) {
+  // Android app: email + password only (no Google sign-in, no way back to the landing page)
+  const [inAndroidApp] = useState(isAndroidApp);
   // Mode can be: 'signup' (email signup entry), 'login' (email login entry), 'onboarding' (onboarding steps)
   const [flowMode, setFlowMode] = useState<'signup' | 'login' | 'onboarding'>(() => {
     if (onboardingEmail) return 'onboarding';
@@ -403,66 +406,29 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
 
   const handleGoogleSignIn = async () => {
     soundManager.play('pop');
-    if (isSupabaseConfigured && supabase) {
-      try {
-        const { error } = await supabase.auth.signInWithOAuth({
-          provider: 'google',
-          options: {
-            redirectTo: window.location.origin
-          }
-        });
-        if (error) {
-          console.error("[Google OAuth Error]:", error);
-          const msg = (error.message || '').toLowerCase();
-          if (
-            msg.includes('invalid api key') || 
-            msg.includes('api key') || 
-            msg.includes('provider is not enabled') || 
-            msg.includes('unsupported_provider') ||
-            msg.includes('not configured')
-          ) {
-            console.warn("[Google OAuth] Falling back to simulated Google sign-in in preview environment");
-            setIsLoading(true);
-            setTimeout(() => {
-              const dummyEmail = "google.explorer@gmail.com";
-              setEmail(dummyEmail);
-              setFlowMode('onboarding');
-              setOnboardingStep(1);
-              setIsLoading(false);
-            }, 600);
-            return;
-          }
-          setErrorMsg('Google login failed. Please try again.');
-          soundManager.play('incorrect');
+    // Never inside the Android app (Google blocks OAuth in WebViews); the button is hidden there too.
+    if (inAndroidApp) return;
+    if (!isSupabaseConfigured || !supabase) {
+      setErrorMsg('Google sign-in is not available right now. Please use email and password.');
+      soundManager.play('incorrect');
+      return;
+    }
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: window.location.origin
         }
-      } catch (err: any) {
-        console.error("[Google OAuth Exception]:", err);
-        const msg = (err?.message || '').toLowerCase();
-        if (msg.includes('invalid api key') || msg.includes('api key') || msg.includes('network') || msg.includes('failed to fetch')) {
-          console.warn("[Google OAuth] Falling back to simulated Google sign-in after network/key error");
-          setIsLoading(true);
-          setTimeout(() => {
-            const dummyEmail = "google.explorer@gmail.com";
-            setEmail(dummyEmail);
-            setFlowMode('onboarding');
-            setOnboardingStep(1);
-            setIsLoading(false);
-          }, 600);
-          return;
-        }
-        setErrorMsg('Google login failed. Please try again.');
+      });
+      if (error) {
+        console.error("[Google OAuth Error]:", error.message);
+        setErrorMsg('Google sign-in did not work. Please try again or use email and password.');
         soundManager.play('incorrect');
       }
-    } else {
-      // Simulate Google OAuth
-      setIsLoading(true);
-      setTimeout(() => {
-        const dummyEmail = "google.explorer@gmail.com";
-        setEmail(dummyEmail);
-        setFlowMode('onboarding');
-        setOnboardingStep(1);
-        setIsLoading(false);
-      }, 800);
+    } catch (err: any) {
+      console.error("[Google OAuth Exception]:", err?.message || err);
+      setErrorMsg('Google sign-in did not work. Check your internet and try again, or use email and password.');
+      soundManager.play('incorrect');
     }
   };
 
@@ -588,7 +554,7 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
 
       {/* 2. TOP BAR */}
       <header className="relative z-30 w-full max-w-sm sm:max-w-md mx-auto px-4 pt-3.5 flex items-center justify-between min-h-[44px]">
-        {onBackToLanding ? (
+        {onBackToLanding && !inAndroidApp ? (
           <div className="w-full flex items-center justify-between">
             <button
               id="auth-back-to-landing-btn"
@@ -771,6 +737,7 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
                   </button>
                 </div>
 
+                {!inAndroidApp && (<>
                 {/* CLEAN OR DIVIDER */}
                 <div className="relative py-1 flex items-center justify-center">
                   <div className="absolute inset-0 flex items-center">
@@ -809,6 +776,7 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
                   </svg>
                   <span>Continue with Google</span>
                 </button>
+                </>)}
               </motion.form>
           </AnimatePresence>
         </div>

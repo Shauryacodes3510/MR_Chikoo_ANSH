@@ -42,6 +42,7 @@ import {
 // WebP icons
 import cookiesIcon from '@/cookies.webp';
 import streakIcon from '@/streak.webp';
+import { REWARDS_ENABLED } from '../../lib/features';
 
 interface DesktopRightPanelProps {
   gems: number;
@@ -728,6 +729,7 @@ export const DesktopRightPanel = memo(function DesktopRightPanel({
         )}
 
         {/* 5. REWARDS STORE SPOTLIGHT */}
+        {REWARDS_ENABLED && (
         <div className="space-y-2.5 pt-1">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5">
@@ -787,6 +789,7 @@ export const DesktopRightPanel = memo(function DesktopRightPanel({
             ))}
           </div>
         </div>
+        )}
       </div>
     </aside>
   );

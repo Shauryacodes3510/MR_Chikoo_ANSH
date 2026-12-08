@@ -42,6 +42,9 @@ const PlayerProfile = lazy(() => import('./components/PlayerProfile'));
 const PracticeArenaDashboard = lazy(() => import('./components/PracticeArenaDashboard'));
 const ArenaPage = lazy(() => import('./features/arena/pages/ArenaPage'));
 const RewardsStore = lazy(() => import('./components/RewardsStore'));
+import RewardsComingSoon from './components/RewardsComingSoon';
+import { REWARDS_ENABLED } from './lib/features';
+import { isAndroidApp } from './lib/appPlatform';
 const AdminPanel = lazy(() => import('./components/AdminPanel'));
 const SchoolAdminDashboard = lazy(() => import('./components/SchoolAdminDashboard'));
 const AuthScreen = lazy(() => import('./components/AuthScreen'));
@@ -3067,6 +3070,7 @@ function AppContent() {
             style={{ willChange: 'transform, opacity', transform: 'translateZ(0)' }}
             className="flex flex-col h-full bg-transparent overflow-hidden"
           >
+            {REWARDS_ENABLED ? (
             <RewardsStore 
               xp={xp}
               gems={gems}
@@ -3083,6 +3087,9 @@ function AppContent() {
               onXpChange={handleXpChange}
               onBackToHome={handleBackToHome}
             />
+            ) : (
+              <RewardsComingSoon onBackToHome={handleBackToHome} />
+            )}
           </motion.div>
         );
       default:
@@ -3192,8 +3199,10 @@ function AppContent() {
     return false;
   }, [sessionUser]);
 
+  // Android app: never the marketing landing page. Logged-out users get login/signup, logged-in users the app.
+  const inAndroidApp = isAndroidApp();
   const isLandingRoute = cleanPath === '/landing' || cleanPath === '/home';
-  const shouldShowLandingPage = isLandingRoute || (cleanPath === '/' && !hasLocalUserCache);
+  const shouldShowLandingPage = !inAndroidApp && (isLandingRoute || (cleanPath === '/' && !hasLocalUserCache));
 
   if (shouldShowLandingPage) {
     return (
@@ -3334,7 +3343,7 @@ function AppContent() {
                   handleLoginSuccess(email, isNew);
                 }} 
                 onboardingEmail={sessionUser || undefined}
-                onBackToLanding={() => navigateTo('/landing')}
+                onBackToLanding={inAndroidApp ? undefined : () => navigateTo('/landing')}
               />
             </Suspense>
           </div>
@@ -3343,7 +3352,7 @@ function AppContent() {
     }
   }
 
-  if (cleanPath === '/' || cleanPath === '/app' || cleanPath.startsWith('/app')) {
+  if (cleanPath === '/' || cleanPath === '/app' || cleanPath.startsWith('/app') || (inAndroidApp && isLandingRoute)) {
     if (isRestoringSession || isCheckingUserStatus) {
       return (
         <ErrorBoundary>
@@ -3362,7 +3371,7 @@ function AppContent() {
                   handleLoginSuccess(email, isNew);
                 }} 
                 onboardingEmail={sessionUser || undefined}
-                onBackToLanding={() => navigateTo('/landing')}
+                onBackToLanding={inAndroidApp ? undefined : () => navigateTo('/landing')}
               />
             </Suspense>
           </div>

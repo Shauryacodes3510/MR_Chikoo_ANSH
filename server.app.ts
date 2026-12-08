@@ -1,6 +1,7 @@
 import express from "express";
 import { registerPaymentRoutes } from "./server_payments";
 import { registerGooglePlayRoutes } from "./server_google_play";
+import { registerAccountRoutes } from "./server_account";
 import crypto from "crypto";
 import path from "path";
 import fs from "fs";
@@ -391,88 +392,8 @@ async function startServer() {
     res.json({ status: "ok", timestamp: new Date().toISOString() });
   });
 
-  // Account Deletion Endpoints (Google Play Console Policy Compliance)
-  app.post("/api/account/delete", async (req, res) => {
-    res.setHeader("Content-Type", "application/json");
-
-    // 1. Enforce strict Bearer token authorization
-    const authHeader = req.headers.authorization;
-    if (!authHeader || !authHeader.startsWith("Bearer ")) {
-      return res.status(401).json({ success: false, error: "Unauthorized: Missing authentication token." });
-    }
-
-    const token = authHeader.replace(/^Bearer\s+/i, '').trim();
-    if (!token) {
-      return res.status(401).json({ success: false, error: "Unauthorized: Invalid authentication token." });
-    }
-
-    const client = getSupabaseServer();
-    if (!client) {
-      return res.status(503).json({ success: false, error: "Database not configured" });
-    }
-
-    try {
-      // 2. Verify identity with Supabase Auth
-      const { data: { user }, error: authError } = await client.auth.getUser(token);
-      if (authError || !user || !user.id) {
-        return res.status(401).json({ success: false, error: "Unauthorized: Invalid or expired session." });
-      }
-
-      // 3. Derive target account strictly from verified authenticated user
-      const targetUserId = user.id;
-      const targetUserEmail = (user.email || '').toLowerCase().trim();
-
-      console.log(`[Account Deletion] Verified deletion request for authenticated user ID: ${targetUserId} (${targetUserEmail})`);
-
-      // 4. Scrub related user data across application tables
-      await Promise.allSettled([
-        client.from("profiles").delete().eq("id", targetUserId),
-        client.from("user_world_progress").delete().eq("user_id", targetUserId),
-        client.from("spin_wheel_claims").delete().eq("user_id", targetUserId),
-        client.from("user_bookmarks").delete().eq("user_id", targetUserId),
-        client.from("user_lesson_progress").delete().eq("user_id", targetUserId),
-        client.from("user_challenge_progress").delete().eq("user_id", targetUserId),
-        client.from("spin_wheel_daily_usage").delete().eq("user_id", targetUserId)
-      ]);
-
-      // 5. Delete Auth user via Supabase admin API
-      try {
-        if (client.auth?.admin?.deleteUser) {
-          await client.auth.admin.deleteUser(targetUserId);
-          console.log(`[Account Deletion] Auth user deleted via admin API: ${targetUserId}`);
-        }
-      } catch (authDeleteErr) {
-        console.warn("[Account Deletion] Auth admin deleteUser warning:", authDeleteErr);
-      }
-
-      return res.json({
-        success: true,
-        message: "Account and associated personal data deleted successfully."
-      });
-    } catch (err: any) {
-      console.error("[Account Deletion Error]:", err);
-      return res.status(500).json({ success: false, error: err?.message || "Failed to process account deletion." });
-    }
-  });
-
-  app.post("/api/account/request-deletion", async (req, res) => {
-    res.setHeader("Content-Type", "application/json");
-    const { email, reason } = req.body || {};
-
-    if (!email || typeof email !== 'string' || !email.includes('@')) {
-      return res.status(400).json({ success: false, error: "Valid account email is required." });
-    }
-
-    const cleanEmail = email.toLowerCase().trim();
-    const ticketId = `DEL-CHK-${Math.floor(100000 + Math.random() * 900000)}`;
-    console.log(`[Account Deletion Ticket Logged] Ticket: ${ticketId}, Email: ${cleanEmail}, Reason: ${reason || 'N/A'}`);
-
-    return res.json({
-      success: true,
-      ticketId,
-      message: `Account deletion request logged under reference ${ticketId}. Associated data will be processed within 48 hours.`
-    });
-  });
+  // Account deletion + deletion requests + AI reports (see server_account.ts)
+  registerAccountRoutes(app, getSupabaseServer, getNormalizedIpHash);
 
   // Admin route protection middleware
   app.use("/api/admin", async (req, res, next) => {
