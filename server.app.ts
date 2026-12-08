@@ -31,6 +31,7 @@ import { resolveSeoForPath, injectSeoIntoHtml } from "./src/lib/serverSeo";
 import { redis, CACHE_TTL } from "./src/lib/redis";
 import { getISTWeekStart } from "./src/lib/questConfig";
 import { logProductionError } from "./src/lib/errorUtils";
+import { createAiRateLimiter } from "./src/lib/aiRateLimit";
 
 dotenv.config();
 
@@ -311,8 +312,13 @@ async function startServer() {
     }
   }
 
-  // In-memory rate limiter and auth verification for AI / generation endpoints
-  const aiRateLimitMap = new Map<string, { count: number; resetAt: number }>();
+  // AI / generation endpoint rate limiter: Redis when available, in-memory fixed window otherwise
+  const aiRateLimiter = createAiRateLimiter({
+    getRedis: () => redis,
+    windowSeconds: 60,
+    redisTimeoutMs: 2000,
+    onRedisError: (operation, err) => logProductionError(operation, 'server.app.ts', 'network', err),
+  });
 
   // Normalize and hash raw IP addresses securely using HMAC-SHA256 with production secret validation
   function getNormalizedIpHash(req: express.Request): string {
@@ -361,37 +367,10 @@ async function startServer() {
     }
 
     const identifier = userId ? `user:${userId}` : `ip_hash:${getNormalizedIpHash(req)}`;
-    const key = `ratelimit:ai:${identifier}`;
-    const windowSeconds = 60;
-
-    const rateLimitLuaScript = `
-      local current = redis.call('INCR', KEYS[1])
-      if current == 1 then
-          redis.call('EXPIRE', KEYS[1], ARGV[1])
-      end
-      return current
-    `;
-
-    try {
-      if (!redis) {
-        logProductionError('redis_rate_limit_unavailable', 'server.app.ts', 'network', new Error("Redis client is null"));
-        res.status(503).json({ success: false, error: "Service temporarily unavailable due to high load. Please try again later." });
-        return false;
-      }
-
-      const result = await Promise.race([
-        redis.eval(rateLimitLuaScript, 1, key, windowSeconds),
-        new Promise((_, reject) => setTimeout(() => reject(new Error("Redis operation timeout")), 2000))
-      ]) as any;
-
-      const currentCount = Number(result) || 1;
-      if (currentCount > maxRequests) {
-        res.status(429).json({ success: false, error: "Rate limit exceeded: Too many AI requests. Please wait a minute." });
-        return false;
-      }
-    } catch (redisErr) {
-      logProductionError('redis_rate_limit_error', 'server.app.ts', 'network', redisErr);
-      res.status(503).json({ success: false, error: "Service temporarily unavailable due to high load. Please try again later." });
+    // Redis null / error / timeout falls back to the in-memory limiter inside check(); never a 503.
+    const { allowed } = await aiRateLimiter.check(identifier, maxRequests);
+    if (!allowed) {
+      res.status(429).json({ success: false, error: "Rate limit exceeded: Too many AI requests. Please wait a minute." });
       return false;
     }
 

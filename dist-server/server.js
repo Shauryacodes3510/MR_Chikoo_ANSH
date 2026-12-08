@@ -1258,15 +1258,15 @@ Return ONLY valid JSON matching this schema:
   return await callGeminiStageWithTimeout(prompt, 14e3);
 }
 async function executeStageStory(job) {
-  const plan3 = job.stageResults.plan || {};
+  const plan11 = job.stageResults.plan || {};
   const { unitTitle, unitContext, previousLessonMemory, concept } = job.requestParams;
   const characters = unitContext?.characters && Array.isArray(unitContext.characters) && unitContext.characters.length > 0 ? unitContext.characters.map((c) => c.name).join(", ") : "Chikoo and Byte";
   const prompt = `You are a narrative writer for "Chikoo".
-Write the opening STORY SCREEN (Screen 1) for lesson "${plan3.lessonTitle || concept}" in Unit "${unitTitle}".
+Write the opening STORY SCREEN (Screen 1) for lesson "${plan11.lessonTitle || concept}" in Unit "${unitTitle}".
 
 STORY CONTEXT:
 - Characters: ${characters}
-- Story Hook: ${plan3.storyHook || "The crew encounters an unexpected mystery."}
+- Story Hook: ${plan11.storyHook || "The crew encounters an unexpected mystery."}
 - Previous Cliffhanger: ${previousLessonMemory?.cliffhangerOrHook || "A strange radar signal blinks on screen!"}
 
 REQUIREMENTS:
@@ -1297,7 +1297,7 @@ Return ONLY valid JSON matching this schema:
   return await callGeminiStageWithTimeout(prompt, 12e3);
 }
 async function executeStageConcept(job) {
-  const plan3 = job.stageResults.plan || {};
+  const plan11 = job.stageResults.plan || {};
   const { concept, objective } = job.requestParams;
   const prompt = `You are an educational explainer for kids (aged 8-15) on "Chikoo".
 Write the CORE CONCEPT INTRODUCTION SCREEN (Screen 2) for: "${concept}".
@@ -1305,7 +1305,7 @@ Write the CORE CONCEPT INTRODUCTION SCREEN (Screen 2) for: "${concept}".
 PARAMETERS:
 - Target Concept: "${concept}"
 - Objective: "${objective || `Understand ${concept}`}"
-- Analogy Idea: "${plan3.conceptAnalogyBrief || "Everyday relatable comparison"}"
+- Analogy Idea: "${plan11.conceptAnalogyBrief || "Everyday relatable comparison"}"
 
 REQUIREMENTS:
 1. Must be under 60 words total in body.
@@ -1329,7 +1329,7 @@ Return ONLY valid JSON matching this schema:
   return await callGeminiStageWithTimeout(prompt, 12e3);
 }
 async function executeStageQuestions(job) {
-  const plan3 = job.stageResults.plan || {};
+  const plan11 = job.stageResults.plan || {};
   const { concept, difficulty = "Medium" } = job.requestParams;
   const prompt = `You are an interactive learning designer for "Chikoo".
 Create the 4 INTERACTIVE QUESTION SCREENS for concept "${concept}" (Screens 3 to 6).
@@ -1364,13 +1364,13 @@ Return ONLY valid JSON matching this schema:
   return Array.isArray(res.questions) ? res.questions : Array.isArray(res) ? res : [];
 }
 function executeStageCompilation(job) {
-  const plan3 = job.stageResults.plan || {};
+  const plan11 = job.stageResults.plan || {};
   const story = job.stageResults.story;
   const conceptScreen = job.stageResults.concept;
   const questions = job.stageResults.questions || [];
   const { concept, difficulty = "Medium", lessonTitle } = job.requestParams;
   const genId = `l_${Date.now().toString().slice(-6)}`;
-  const finalTitle = lessonTitle?.trim() || plan3.lessonTitle || `\u{1F680} ${concept}`;
+  const finalTitle = lessonTitle?.trim() || plan11.lessonTitle || `\u{1F680} ${concept}`;
   const challenges = [];
   if (story) {
     challenges.push({
@@ -1414,20 +1414,20 @@ function executeStageCompilation(job) {
   const lesson = {
     id: genId,
     title: finalTitle,
-    description: plan3.pedagogicalOutline || `Learn and apply ${concept} with Chikoo & Byte.`,
+    description: plan11.pedagogicalOutline || `Learn and apply ${concept} with Chikoo & Byte.`,
     category: concept,
     difficulty,
-    xpReward: plan3.xpReward || (difficulty === "Hard" ? 150 : difficulty === "Medium" ? 120 : 100),
+    xpReward: plan11.xpReward || (difficulty === "Hard" ? 150 : difficulty === "Medium" ? 120 : 100),
     challenges
   };
   const lessonMemory = {
     lessonId: genId,
     lessonTitle: finalTitle,
     conceptTaught: concept,
-    storyEvent: plan3.storyHook || `Chikoo and Byte explored ${concept} and calibrated their sensors.`,
+    storyEvent: plan11.storyHook || `Chikoo and Byte explored ${concept} and calibrated their sensors.`,
     characterStatus: "Energized, sensors calibrated, ready for the next challenge.",
     cliffhangerOrHook: "A new anomaly is flashing on the navigation console!",
-    keyTakeaway: plan3.keyTakeaway || `${concept} empowers smart, structured problem solving.`,
+    keyTakeaway: plan11.keyTakeaway || `${concept} empowers smart, structured problem solving.`,
     dateGenerated: (/* @__PURE__ */ new Date()).toISOString()
   };
   return { lesson, lessonMemory };
@@ -2381,13 +2381,15 @@ var plan = (screen, fields) => {
   }
   if (Object.keys(fields).length === 0) errors.push("No fields to change.");
   const currentOptions = screen.options;
-  const currentOptionsOk = Array.isArray(currentOptions) && currentOptions.length >= 2 && currentOptions.every((o) => typeof o === "string");
+  const tfImplicitOptions = isTF && (currentOptions === void 0 || currentOptions === null || Array.isArray(currentOptions) && currentOptions.length === 0);
+  const currentOptionsOk = tfImplicitOptions || Array.isArray(currentOptions) && currentOptions.length >= 2 && currentOptions.every((o) => typeof o === "string") || isTF && Array.isArray(currentOptions) && currentOptions.length === 2 && currentOptions.every((o) => o && typeof o === "object" && typeof o.text === "string");
   if (!currentOptionsOk) errors.push("This screen has an unexpected options format and cannot be edited.");
-  if (isTF && currentOptionsOk && !sameValue(currentOptions, ["True", "False"])) {
+  const normalizedOptions = tfImplicitOptions ? ["True", "False"] : Array.isArray(currentOptions) && currentOptions.every((o) => typeof o === "string") ? currentOptions : Array.isArray(currentOptions) ? currentOptions.map((o) => String(o?.text ?? "")) : [];
+  if (isTF && currentOptionsOk && !sameValue(normalizedOptions.map((s) => s.toLowerCase()), ["true", "false"])) {
     errors.push("This True/False screen has unexpected options and cannot be edited.");
   }
   if (errors.length) return fail(errors);
-  const oldOptions = currentOptions;
+  const oldOptions = normalizedOptions;
   const warnings = [];
   const diff = [];
   let next = { ...screen };
@@ -2610,9 +2612,1408 @@ var contentHandler = {
   plan: plan2
 };
 
+// src/lib/copilot/handlers/fillBlank.ts
+var FILL_BLANK_TYPES = ["c2_fill_in_blank", "fill_in_blank"];
+var FIELDS = ["question", "options", "correctOptionIndex", "mascotMessage", "explanation", "xpValue", "difficulty"];
+var LIMITS3 = { question: 600, option: 200, explanation: 2e3, mascot: 300, xpMax: 1e3 };
+var fail3 = (errors) => ({
+  errors,
+  warnings: [],
+  diff: [],
+  mirrorsWritten: [],
+  spokenTextChanged: false
+});
+var plan3 = (screen, fields) => {
+  const errors = checkFieldNames(fields, FIELDS, screen.type);
+  if (Object.keys(fields).length === 0) errors.push("No fields to change.");
+  const currentOptions = screen.options;
+  const optionsOk = Array.isArray(currentOptions) && currentOptions.length >= 2 && currentOptions.every((o) => typeof o === "string");
+  if (!optionsOk) errors.push("This screen has an unexpected options format and cannot be edited.");
+  if (errors.length) return fail3(errors);
+  const oldOptions = currentOptions;
+  const warnings = [];
+  const diff = [];
+  let next = { ...screen };
+  let spokenTextChanged = false;
+  let mirrorsWritten = [];
+  if ("question" in fields) {
+    const r = readText("question", fields.question, LIMITS3.question);
+    if (r.error) errors.push(r.error);
+    else if (r.value !== screen.question) {
+      diff.push({ field: "question", before: screen.question, after: r.value, sensitive: false });
+      next.question = r.value;
+      spokenTextChanged = true;
+    }
+  }
+  let finalOptions = oldOptions;
+  if ("options" in fields) {
+    const raw = fields.options;
+    if (!Array.isArray(raw)) {
+      errors.push('"options" must be an array of strings.');
+    } else if (raw.length !== oldOptions.length) {
+      errors.push(`"options" must keep the same count (${oldOptions.length}), got ${raw.length}.`);
+    } else {
+      const cleaned = [];
+      for (let i = 0; i < raw.length; i++) {
+        const r = readText(`options[${i}]`, raw[i], LIMITS3.option);
+        if (r.error) errors.push(r.error);
+        else cleaned.push(r.value);
+      }
+      if (cleaned.length === raw.length) {
+        const lower = cleaned.map((o) => o.toLowerCase());
+        if (new Set(lower).size !== lower.length) errors.push('"options" must all be different.');
+        else if (!sameValue(cleaned, oldOptions)) {
+          finalOptions = cleaned;
+          diff.push({ field: "options", before: oldOptions, after: cleaned, sensitive: false });
+          next.options = cleaned;
+          spokenTextChanged = true;
+        }
+      }
+    }
+  }
+  const oldIndex = typeof screen.correctAnswer === "string" ? oldOptions.indexOf(screen.correctAnswer) : -1;
+  let targetIndex = oldIndex;
+  if ("correctOptionIndex" in fields) {
+    const idx = fields.correctOptionIndex;
+    if (typeof idx !== "number" || !Number.isInteger(idx) || idx < 0 || idx >= finalOptions.length) {
+      errors.push(`"correctOptionIndex" must be an integer between 0 and ${finalOptions.length - 1}.`);
+    } else {
+      targetIndex = idx;
+    }
+  }
+  if (errors.length === 0 && targetIndex >= 0) {
+    const newCorrect = finalOptions[targetIndex];
+    if (newCorrect !== screen.correctAnswer) {
+      const indexChanged = "correctOptionIndex" in fields && targetIndex !== oldIndex;
+      diff.push({ field: "correctAnswer", before: screen.correctAnswer, after: newCorrect, sensitive: indexChanged });
+      if (!indexChanged && "options" in fields) {
+        warnings.push(`Correct answer text updated to "${newCorrect}" (same option #${targetIndex + 1}).`);
+      }
+      next.correctAnswer = newCorrect;
+    }
+  }
+  if ("explanation" in fields) {
+    const r = readText("explanation", fields.explanation, LIMITS3.explanation);
+    if (r.error) errors.push(r.error);
+    else if (r.value !== getExplanationText(screen)) {
+      diff.push({ field: "explanation", before: getExplanationText(screen), after: r.value, sensitive: false });
+      const res = withExplanationText(next, r.value);
+      next = res.screen;
+      mirrorsWritten = res.mirrorsWritten;
+      spokenTextChanged = true;
+    }
+  }
+  if ("mascotMessage" in fields) {
+    const r = readText("mascotMessage", fields.mascotMessage, LIMITS3.mascot, { allowEmpty: true });
+    if (r.error) errors.push(r.error);
+    else if (r.value !== (screen.mascotMessage ?? "")) {
+      diff.push({ field: "mascotMessage", before: screen.mascotMessage, after: r.value, sensitive: false });
+      next.mascotMessage = r.value;
+      spokenTextChanged = true;
+    }
+  }
+  if ("xpValue" in fields) {
+    const xp = fields.xpValue;
+    if (typeof xp !== "number" || !Number.isInteger(xp) || xp < 0 || xp > LIMITS3.xpMax) {
+      errors.push(`"xpValue" must be an integer between 0 and ${LIMITS3.xpMax}.`);
+    } else if (xp !== screen.xpValue) {
+      diff.push({ field: "xpValue", before: screen.xpValue, after: xp, sensitive: true });
+      next.xpValue = xp;
+    }
+  }
+  if ("difficulty" in fields) {
+    const d = fields.difficulty;
+    if (typeof d !== "string" || !["easy", "medium", "hard"].includes(d.toLowerCase())) {
+      errors.push('"difficulty" must be easy, medium or hard.');
+    } else if (d !== screen.difficulty) {
+      diff.push({ field: "difficulty", before: screen.difficulty, after: d, sensitive: true });
+      next.difficulty = d;
+    }
+  }
+  if (errors.length) return fail3(errors);
+  return { errors: [], warnings, diff, next, mirrorsWritten, spokenTextChanged };
+};
+var fillBlankHandler = {
+  actionName: "updateFillBlank",
+  types: FILL_BLANK_TYPES,
+  plan: plan3
+};
+
+// src/lib/copilot/handlers/matcher.ts
+var MATCHER_TYPES = ["c4_concept_matcher", "match_pairs"];
+var FIELDS2 = ["question", "pairs", "mascotMessage", "explanation", "xpValue", "difficulty"];
+var LIMITS4 = { question: 600, pairSide: 200, explanation: 2e3, mascot: 300, xpMax: 1e3 };
+var fail4 = (errors) => ({
+  errors,
+  warnings: [],
+  diff: [],
+  mirrorsWritten: [],
+  spokenTextChanged: false
+});
+var plan4 = (screen, fields) => {
+  const errors = checkFieldNames(fields, FIELDS2, screen.type);
+  if (Object.keys(fields).length === 0) errors.push("No fields to change.");
+  const currentPairs = screen.pairs;
+  const pairsOk = Array.isArray(currentPairs) && currentPairs.length >= 2 && currentPairs.every((p) => isPlainObject(p) && typeof p.left === "string" && typeof p.right === "string");
+  if (!pairsOk) errors.push("This screen has an unexpected pairs format and cannot be edited.");
+  if (errors.length) return fail4(errors);
+  const oldPairs = currentPairs;
+  const diff = [];
+  let next = { ...screen };
+  let spokenTextChanged = false;
+  let mirrorsWritten = [];
+  if ("question" in fields) {
+    const r = readText("question", fields.question, LIMITS4.question);
+    if (r.error) errors.push(r.error);
+    else if (r.value !== screen.question) {
+      diff.push({ field: "question", before: screen.question, after: r.value, sensitive: false });
+      next.question = r.value;
+      spokenTextChanged = true;
+    }
+  }
+  if ("pairs" in fields) {
+    const raw = fields.pairs;
+    if (!Array.isArray(raw)) {
+      errors.push('"pairs" must be an array of { left, right } objects.');
+    } else if (raw.length !== oldPairs.length) {
+      errors.push(`"pairs" must keep the same count (${oldPairs.length}), got ${raw.length}.`);
+    } else {
+      const cleaned = [];
+      for (let i = 0; i < raw.length; i++) {
+        const item = raw[i];
+        if (!isPlainObject(item)) {
+          errors.push(`pairs[${i}] must be an object with left and right.`);
+          continue;
+        }
+        const l = readText(`pairs[${i}].left`, item.left, LIMITS4.pairSide);
+        const r = readText(`pairs[${i}].right`, item.right, LIMITS4.pairSide);
+        if (l.error) errors.push(l.error);
+        if (r.error) errors.push(r.error);
+        if (!l.error && !r.error) {
+          cleaned.push({ left: l.value, right: r.value });
+        }
+      }
+      if (cleaned.length === raw.length && !sameValue(cleaned, oldPairs)) {
+        diff.push({ field: "pairs", before: oldPairs, after: cleaned, sensitive: false });
+        next.pairs = cleaned;
+        spokenTextChanged = true;
+      }
+    }
+  }
+  if ("explanation" in fields) {
+    const r = readText("explanation", fields.explanation, LIMITS4.explanation);
+    if (r.error) errors.push(r.error);
+    else if (r.value !== getExplanationText(screen)) {
+      diff.push({ field: "explanation", before: getExplanationText(screen), after: r.value, sensitive: false });
+      const res = withExplanationText(next, r.value);
+      next = res.screen;
+      mirrorsWritten = res.mirrorsWritten;
+      spokenTextChanged = true;
+    }
+  }
+  if ("mascotMessage" in fields) {
+    const r = readText("mascotMessage", fields.mascotMessage, LIMITS4.mascot, { allowEmpty: true });
+    if (r.error) errors.push(r.error);
+    else if (r.value !== (screen.mascotMessage ?? "")) {
+      diff.push({ field: "mascotMessage", before: screen.mascotMessage, after: r.value, sensitive: false });
+      next.mascotMessage = r.value;
+      spokenTextChanged = true;
+    }
+  }
+  if ("xpValue" in fields) {
+    const xp = fields.xpValue;
+    if (typeof xp !== "number" || !Number.isInteger(xp) || xp < 0 || xp > LIMITS4.xpMax) {
+      errors.push(`"xpValue" must be an integer between 0 and ${LIMITS4.xpMax}.`);
+    } else if (xp !== screen.xpValue) {
+      diff.push({ field: "xpValue", before: screen.xpValue, after: xp, sensitive: true });
+      next.xpValue = xp;
+    }
+  }
+  if ("difficulty" in fields) {
+    const d = fields.difficulty;
+    if (typeof d !== "string" || !["easy", "medium", "hard"].includes(d.toLowerCase())) {
+      errors.push('"difficulty" must be easy, medium or hard.');
+    } else if (d !== screen.difficulty) {
+      diff.push({ field: "difficulty", before: screen.difficulty, after: d, sensitive: true });
+      next.difficulty = d;
+    }
+  }
+  if (errors.length) return fail4(errors);
+  return { errors: [], warnings: [], diff, next, mirrorsWritten, spokenTextChanged };
+};
+var matcherHandler = {
+  actionName: "updateMatcher",
+  types: MATCHER_TYPES,
+  plan: plan4
+};
+
+// src/lib/copilot/handlers/eliminateWrong.ts
+var ELIMINATE_WRONG_TYPES = ["c16_eliminate_wrong"];
+var FIELDS3 = ["question", "options", "correctOptionIndex", "mascotMessage", "explanation", "xpValue", "difficulty"];
+var LIMITS5 = { question: 600, option: 300, explanation: 2e3, mascot: 300, xpMax: 1e3 };
+var fail5 = (errors) => ({
+  errors,
+  warnings: [],
+  diff: [],
+  mirrorsWritten: [],
+  spokenTextChanged: false
+});
+var isStringOptionList = (v) => Array.isArray(v) && v.length >= 2 && v.every((o) => typeof o === "string");
+var isObjectOptionList = (v) => Array.isArray(v) && v.length >= 2 && v.every((o) => isPlainObject(o) && typeof o.text === "string");
+var plan5 = (screen, fields) => {
+  const errors = checkFieldNames(fields, FIELDS3, screen.type);
+  if (Object.keys(fields).length === 0) errors.push("No fields to change.");
+  const currentOptions = screen.options;
+  const isStrings = isStringOptionList(currentOptions);
+  const isObjects = !isStrings && isObjectOptionList(currentOptions);
+  if (!isStrings && !isObjects) errors.push("This screen has an unexpected options format and cannot be edited.");
+  if (errors.length) return fail5(errors);
+  const oldTexts = isStrings ? currentOptions : currentOptions.map((o) => o.text);
+  const warnings = [];
+  const diff = [];
+  let next = { ...screen };
+  let spokenTextChanged = false;
+  let mirrorsWritten = [];
+  if ("question" in fields) {
+    const r = readText("question", fields.question, LIMITS5.question);
+    if (r.error) errors.push(r.error);
+    else if (r.value !== screen.question) {
+      diff.push({ field: "question", before: screen.question, after: r.value, sensitive: false });
+      next.question = r.value;
+      spokenTextChanged = true;
+    }
+  }
+  let finalTexts = oldTexts;
+  let nextObjectOptions = isObjects ? currentOptions.map((o) => ({ ...o })) : null;
+  if ("options" in fields) {
+    const raw = fields.options;
+    if (!Array.isArray(raw)) {
+      errors.push('"options" must be an array.');
+    } else if (raw.length !== oldTexts.length) {
+      errors.push(`"options" must keep the same count (${oldTexts.length}), got ${raw.length}.`);
+    } else {
+      const cleaned = [];
+      for (let i = 0; i < raw.length; i++) {
+        const rawItem = raw[i];
+        const textVal = isPlainObject(rawItem) && typeof rawItem.text === "string" ? rawItem.text : rawItem;
+        const r = readText(`options[${i}]`, textVal, LIMITS5.option);
+        if (r.error) errors.push(r.error);
+        else cleaned.push(r.value);
+      }
+      if (cleaned.length === raw.length) {
+        const lower = cleaned.map((o) => o.toLowerCase());
+        if (new Set(lower).size !== lower.length) errors.push('"options" must all be different.');
+        else if (!sameValue(cleaned, oldTexts)) {
+          finalTexts = cleaned;
+          diff.push({ field: "options", before: oldTexts, after: cleaned, sensitive: false });
+          if (isStrings) {
+            next.options = cleaned;
+          } else if (nextObjectOptions) {
+            nextObjectOptions = nextObjectOptions.map((o, i) => ({ ...o, text: cleaned[i] }));
+            next.options = nextObjectOptions;
+          }
+          spokenTextChanged = true;
+        }
+      }
+    }
+  }
+  if (isStrings) {
+    const oldIndex = typeof screen.correctAnswer === "string" ? oldTexts.indexOf(screen.correctAnswer) : -1;
+    let targetIndex = oldIndex;
+    if ("correctOptionIndex" in fields) {
+      const idx = fields.correctOptionIndex;
+      if (typeof idx !== "number" || !Number.isInteger(idx) || idx < 0 || idx >= finalTexts.length) {
+        errors.push(`"correctOptionIndex" must be an integer between 0 and ${finalTexts.length - 1}.`);
+      } else {
+        targetIndex = idx;
+      }
+    }
+    if (errors.length === 0 && targetIndex >= 0) {
+      const newCorrect = finalTexts[targetIndex];
+      if (newCorrect !== screen.correctAnswer) {
+        const indexChanged = "correctOptionIndex" in fields && targetIndex !== oldIndex;
+        diff.push({ field: "correctAnswer", before: screen.correctAnswer, after: newCorrect, sensitive: indexChanged });
+        if (!indexChanged && "options" in fields) {
+          warnings.push(`Correct answer text updated to "${newCorrect}" (same option #${targetIndex + 1}).`);
+        }
+        next.correctAnswer = newCorrect;
+      }
+    }
+  } else if (nextObjectOptions) {
+    const oldIndex = nextObjectOptions.findIndex((o) => o.isCorrect === true);
+    if ("correctOptionIndex" in fields) {
+      const idx = fields.correctOptionIndex;
+      if (typeof idx !== "number" || !Number.isInteger(idx) || idx < 0 || idx >= finalTexts.length) {
+        errors.push(`"correctOptionIndex" must be an integer between 0 and ${finalTexts.length - 1}.`);
+      } else if (idx !== oldIndex || nextObjectOptions.filter((o) => o.isCorrect === true).length !== 1) {
+        diff.push({
+          field: "correctAnswer",
+          before: oldIndex >= 0 ? oldTexts[oldIndex] : null,
+          after: finalTexts[idx],
+          sensitive: true
+        });
+        nextObjectOptions = nextObjectOptions.map((o, i) => ({ ...o, isCorrect: i === idx }));
+        next.options = nextObjectOptions;
+      }
+    }
+  }
+  if ("explanation" in fields) {
+    const r = readText("explanation", fields.explanation, LIMITS5.explanation);
+    if (r.error) errors.push(r.error);
+    else if (r.value !== getExplanationText(screen)) {
+      diff.push({ field: "explanation", before: getExplanationText(screen), after: r.value, sensitive: false });
+      const res = withExplanationText(next, r.value);
+      next = res.screen;
+      mirrorsWritten = res.mirrorsWritten;
+      spokenTextChanged = true;
+    }
+  }
+  if ("mascotMessage" in fields) {
+    const r = readText("mascotMessage", fields.mascotMessage, LIMITS5.mascot, { allowEmpty: true });
+    if (r.error) errors.push(r.error);
+    else if (r.value !== (screen.mascotMessage ?? "")) {
+      diff.push({ field: "mascotMessage", before: screen.mascotMessage, after: r.value, sensitive: false });
+      next.mascotMessage = r.value;
+      spokenTextChanged = true;
+    }
+  }
+  if ("xpValue" in fields) {
+    const xp = fields.xpValue;
+    if (typeof xp !== "number" || !Number.isInteger(xp) || xp < 0 || xp > LIMITS5.xpMax) {
+      errors.push(`"xpValue" must be an integer between 0 and ${LIMITS5.xpMax}.`);
+    } else if (xp !== screen.xpValue) {
+      diff.push({ field: "xpValue", before: screen.xpValue, after: xp, sensitive: true });
+      next.xpValue = xp;
+    }
+  }
+  if ("difficulty" in fields) {
+    const d = fields.difficulty;
+    if (typeof d !== "string" || !["easy", "medium", "hard"].includes(d.toLowerCase())) {
+      errors.push('"difficulty" must be easy, medium or hard.');
+    } else if (d !== screen.difficulty) {
+      diff.push({ field: "difficulty", before: screen.difficulty, after: d, sensitive: true });
+      next.difficulty = d;
+    }
+  }
+  if (errors.length) return fail5(errors);
+  return { errors: [], warnings, diff, next, mirrorsWritten, spokenTextChanged };
+};
+var eliminateWrongHandler = {
+  actionName: "updateEliminateWrong",
+  types: ELIMINATE_WRONG_TYPES,
+  plan: plan5
+};
+
+// src/lib/copilot/handlers/sequence.ts
+var SEQUENCE_TYPES = ["c7_sequence_builder", "c6_timeline_sort", "sort_sequence"];
+var FIELDS4 = ["question", "steps", "correctOrder", "mascotMessage", "explanation", "xpValue", "difficulty"];
+var LIMITS6 = { question: 600, step: 240, explanation: 2e3, mascot: 300, xpMax: 1e3 };
+var fail6 = (errors) => ({
+  errors,
+  warnings: [],
+  diff: [],
+  mirrorsWritten: [],
+  spokenTextChanged: false
+});
+var plan6 = (screen, fields) => {
+  const errors = checkFieldNames(fields, FIELDS4, screen.type);
+  if (Object.keys(fields).length === 0) errors.push("No fields to change.");
+  const usesItems = !Array.isArray(screen.steps) && Array.isArray(screen.items);
+  const stepKey = usesItems ? "items" : "steps";
+  const currentSteps = usesItems ? screen.items : screen.steps;
+  const stepsOk = Array.isArray(currentSteps) && currentSteps.length >= 2 && currentSteps.every((s) => typeof s === "string");
+  if (!stepsOk) errors.push("This screen has an unexpected steps/items format and cannot be edited.");
+  if (errors.length) return fail6(errors);
+  const oldSteps = currentSteps;
+  const diff = [];
+  let next = { ...screen };
+  let spokenTextChanged = false;
+  let mirrorsWritten = [];
+  if ("question" in fields) {
+    const r = readText("question", fields.question, LIMITS6.question);
+    if (r.error) errors.push(r.error);
+    else if (r.value !== screen.question) {
+      diff.push({ field: "question", before: screen.question, after: r.value, sensitive: false });
+      next.question = r.value;
+      spokenTextChanged = true;
+    }
+  }
+  let finalSteps = oldSteps;
+  if ("steps" in fields) {
+    const raw = fields.steps;
+    if (!Array.isArray(raw)) {
+      errors.push('"steps" must be an array of strings.');
+    } else if (raw.length !== oldSteps.length) {
+      errors.push(`"steps" must keep the same count (${oldSteps.length}), got ${raw.length}.`);
+    } else {
+      const cleaned = [];
+      for (let i = 0; i < raw.length; i++) {
+        const r = readText(`steps[${i}]`, raw[i], LIMITS6.step);
+        if (r.error) errors.push(r.error);
+        else cleaned.push(r.value);
+      }
+      if (cleaned.length === raw.length && !sameValue(cleaned, oldSteps)) {
+        finalSteps = cleaned;
+        diff.push({ field: stepKey, before: oldSteps, after: cleaned, sensitive: false });
+        next[stepKey] = cleaned;
+        spokenTextChanged = true;
+        if (!("correctOrder" in fields) && Array.isArray(screen.correctOrder) && screen.correctOrder.every((x) => typeof x === "string")) {
+          const mappedOrder = screen.correctOrder.map((oldStr) => {
+            const idx = oldSteps.indexOf(oldStr);
+            return idx >= 0 ? cleaned[idx] : oldStr;
+          });
+          next.correctOrder = mappedOrder;
+        }
+      }
+    }
+  }
+  if ("correctOrder" in fields) {
+    const rawOrder = fields.correctOrder;
+    if (!Array.isArray(rawOrder) || rawOrder.length !== finalSteps.length) {
+      errors.push(`"correctOrder" must have length ${finalSteps.length}.`);
+    } else if (rawOrder.every((x) => typeof x === "number")) {
+      const sorted = [...rawOrder].sort((a, b) => a - b);
+      const valid = sorted.every((v, idx) => v === idx);
+      if (!valid) errors.push('"correctOrder" indices must be a permutation of 0..N-1.');
+      else if (!sameValue(rawOrder, screen.correctOrder)) {
+        diff.push({ field: "correctOrder", before: screen.correctOrder, after: rawOrder, sensitive: true });
+        next.correctOrder = rawOrder;
+      }
+    } else if (rawOrder.every((x) => typeof x === "string")) {
+      const aSorted = [...rawOrder].sort();
+      const bSorted = [...finalSteps].sort();
+      if (!sameValue(aSorted, bSorted)) errors.push('"correctOrder" must contain the exact same strings as steps.');
+      else if (!sameValue(rawOrder, screen.correctOrder)) {
+        diff.push({ field: "correctOrder", before: screen.correctOrder, after: rawOrder, sensitive: true });
+        next.correctOrder = rawOrder;
+      }
+    } else {
+      errors.push('"correctOrder" must be an array of strings or indices.');
+    }
+  }
+  if ("explanation" in fields) {
+    const r = readText("explanation", fields.explanation, LIMITS6.explanation);
+    if (r.error) errors.push(r.error);
+    else if (r.value !== getExplanationText(screen)) {
+      diff.push({ field: "explanation", before: getExplanationText(screen), after: r.value, sensitive: false });
+      const res = withExplanationText(next, r.value);
+      next = res.screen;
+      mirrorsWritten = res.mirrorsWritten;
+      spokenTextChanged = true;
+    }
+  }
+  if ("mascotMessage" in fields) {
+    const r = readText("mascotMessage", fields.mascotMessage, LIMITS6.mascot, { allowEmpty: true });
+    if (r.error) errors.push(r.error);
+    else if (r.value !== (screen.mascotMessage ?? "")) {
+      diff.push({ field: "mascotMessage", before: screen.mascotMessage, after: r.value, sensitive: false });
+      next.mascotMessage = r.value;
+      spokenTextChanged = true;
+    }
+  }
+  if ("xpValue" in fields) {
+    const xp = fields.xpValue;
+    if (typeof xp !== "number" || !Number.isInteger(xp) || xp < 0 || xp > LIMITS6.xpMax) {
+      errors.push(`"xpValue" must be an integer between 0 and ${LIMITS6.xpMax}.`);
+    } else if (xp !== screen.xpValue) {
+      diff.push({ field: "xpValue", before: screen.xpValue, after: xp, sensitive: true });
+      next.xpValue = xp;
+    }
+  }
+  if ("difficulty" in fields) {
+    const d = fields.difficulty;
+    if (typeof d !== "string" || !["easy", "medium", "hard"].includes(d.toLowerCase())) {
+      errors.push('"difficulty" must be easy, medium or hard.');
+    } else if (d !== screen.difficulty) {
+      diff.push({ field: "difficulty", before: screen.difficulty, after: d, sensitive: true });
+      next.difficulty = d;
+    }
+  }
+  if (errors.length) return fail6(errors);
+  return { errors: [], warnings: [], diff, next, mirrorsWritten, spokenTextChanged };
+};
+var sequenceHandler = {
+  actionName: "updateSequence",
+  types: SEQUENCE_TYPES,
+  plan: plan6
+};
+
+// src/lib/copilot/handlers/sentenceBuilder.ts
+var SENTENCE_BUILDER_TYPES = ["c3_sentence_builder"];
+var FIELDS5 = ["question", "targetSentence", "chipsCorrect", "chipsDistractor", "mascotMessage", "explanation", "xpValue", "difficulty"];
+var LIMITS7 = { question: 600, sentence: 400, chip: 100, explanation: 2e3, mascot: 300, xpMax: 1e3 };
+var fail7 = (errors) => ({
+  errors,
+  warnings: [],
+  diff: [],
+  mirrorsWritten: [],
+  spokenTextChanged: false
+});
+var readChipList = (name, val, minLen, errors) => {
+  if (!Array.isArray(val) || val.length < minLen) {
+    errors.push(`"${name}" must be an array with at least ${minLen} item(s).`);
+    return null;
+  }
+  const out = [];
+  for (let i = 0; i < val.length; i++) {
+    const r = readText(`${name}[${i}]`, val[i], LIMITS7.chip);
+    if (r.error) errors.push(r.error);
+    else out.push(r.value);
+  }
+  return out.length === val.length ? out : null;
+};
+var plan7 = (screen, fields) => {
+  const errors = checkFieldNames(fields, FIELDS5, screen.type);
+  if (Object.keys(fields).length === 0) errors.push("No fields to change.");
+  if (errors.length) return fail7(errors);
+  const diff = [];
+  let next = { ...screen };
+  let spokenTextChanged = false;
+  let mirrorsWritten = [];
+  if ("question" in fields) {
+    const r = readText("question", fields.question, LIMITS7.question);
+    if (r.error) errors.push(r.error);
+    else if (r.value !== screen.question) {
+      diff.push({ field: "question", before: screen.question, after: r.value, sensitive: false });
+      next.question = r.value;
+      spokenTextChanged = true;
+    }
+  }
+  if ("targetSentence" in fields) {
+    const r = readText("targetSentence", fields.targetSentence, LIMITS7.sentence);
+    if (r.error) errors.push(r.error);
+    else if (r.value !== screen.targetSentence) {
+      diff.push({ field: "targetSentence", before: screen.targetSentence, after: r.value, sensitive: true });
+      next.targetSentence = r.value;
+      spokenTextChanged = true;
+    }
+  }
+  if ("chipsCorrect" in fields) {
+    const cleaned = readChipList("chipsCorrect", fields.chipsCorrect, 2, errors);
+    if (cleaned && !sameValue(cleaned, screen.chipsCorrect)) {
+      diff.push({ field: "chipsCorrect", before: screen.chipsCorrect, after: cleaned, sensitive: true });
+      next.chipsCorrect = cleaned;
+    }
+  }
+  if ("chipsDistractor" in fields) {
+    const cleaned = readChipList("chipsDistractor", fields.chipsDistractor, 0, errors);
+    if (cleaned && !sameValue(cleaned, screen.chipsDistractor)) {
+      diff.push({ field: "chipsDistractor", before: screen.chipsDistractor, after: cleaned, sensitive: false });
+      next.chipsDistractor = cleaned;
+    }
+  }
+  if ("explanation" in fields) {
+    const r = readText("explanation", fields.explanation, LIMITS7.explanation);
+    if (r.error) errors.push(r.error);
+    else if (r.value !== getExplanationText(screen)) {
+      diff.push({ field: "explanation", before: getExplanationText(screen), after: r.value, sensitive: false });
+      const res = withExplanationText(next, r.value);
+      next = res.screen;
+      mirrorsWritten = res.mirrorsWritten;
+      spokenTextChanged = true;
+    }
+  }
+  if ("mascotMessage" in fields) {
+    const r = readText("mascotMessage", fields.mascotMessage, LIMITS7.mascot, { allowEmpty: true });
+    if (r.error) errors.push(r.error);
+    else if (r.value !== (screen.mascotMessage ?? "")) {
+      diff.push({ field: "mascotMessage", before: screen.mascotMessage, after: r.value, sensitive: false });
+      next.mascotMessage = r.value;
+      spokenTextChanged = true;
+    }
+  }
+  if ("xpValue" in fields) {
+    const xp = fields.xpValue;
+    if (typeof xp !== "number" || !Number.isInteger(xp) || xp < 0 || xp > LIMITS7.xpMax) {
+      errors.push(`"xpValue" must be an integer between 0 and ${LIMITS7.xpMax}.`);
+    } else if (xp !== screen.xpValue) {
+      diff.push({ field: "xpValue", before: screen.xpValue, after: xp, sensitive: true });
+      next.xpValue = xp;
+    }
+  }
+  if ("difficulty" in fields) {
+    const d = fields.difficulty;
+    if (typeof d !== "string" || !["easy", "medium", "hard"].includes(d.toLowerCase())) {
+      errors.push('"difficulty" must be easy, medium or hard.');
+    } else if (d !== screen.difficulty) {
+      diff.push({ field: "difficulty", before: screen.difficulty, after: d, sensitive: true });
+      next.difficulty = d;
+    }
+  }
+  if (errors.length) return fail7(errors);
+  return { errors: [], warnings: [], diff, next, mirrorsWritten, spokenTextChanged };
+};
+var sentenceBuilderHandler = {
+  actionName: "updateSentenceBuilder",
+  types: SENTENCE_BUILDER_TYPES,
+  plan: plan7
+};
+
+// src/lib/copilot/handlers/bucketSort.ts
+var BUCKET_SORT_TYPES = ["c5_bucket_sort"];
+var FIELDS6 = ["question", "buckets", "items", "mascotMessage", "explanation", "xpValue", "difficulty"];
+var LIMITS8 = { question: 600, label: 120, item: 200, explanation: 2e3, mascot: 300, xpMax: 1e3 };
+var fail8 = (errors) => ({
+  errors,
+  warnings: [],
+  diff: [],
+  mirrorsWritten: [],
+  spokenTextChanged: false
+});
+var plan8 = (screen, fields) => {
+  const errors = checkFieldNames(fields, FIELDS6, screen.type);
+  if (Object.keys(fields).length === 0) errors.push("No fields to change.");
+  const rawBuckets = screen.buckets;
+  const rawItems = screen.items;
+  const bucketsAreStrings = Array.isArray(rawBuckets) && rawBuckets.length >= 2 && rawBuckets.every((b) => typeof b === "string");
+  const bucketsAreObjects = Array.isArray(rawBuckets) && rawBuckets.length >= 2 && rawBuckets.every((b) => isPlainObject(b) && typeof b.label === "string");
+  const itemsAreStrings = Array.isArray(rawItems) && rawItems.length >= 2 && rawItems.every((i) => typeof i === "string");
+  const itemsAreObjects = Array.isArray(rawItems) && rawItems.length >= 2 && rawItems.every((i) => isPlainObject(i) && typeof i.text === "string");
+  if (!bucketsAreStrings && !bucketsAreObjects || !itemsAreStrings && !itemsAreObjects) {
+    errors.push("This screen has an unexpected buckets/items format and cannot be edited.");
+  }
+  if (errors.length) return fail8(errors);
+  const diff = [];
+  let next = { ...screen };
+  let spokenTextChanged = false;
+  let mirrorsWritten = [];
+  if ("question" in fields) {
+    const r = readText("question", fields.question, LIMITS8.question);
+    if (r.error) errors.push(r.error);
+    else if (r.value !== screen.question) {
+      diff.push({ field: "question", before: screen.question, after: r.value, sensitive: false });
+      next.question = r.value;
+      spokenTextChanged = true;
+    }
+  }
+  if ("buckets" in fields) {
+    const incoming = fields.buckets;
+    if (!Array.isArray(incoming) || incoming.length !== rawBuckets.length) {
+      errors.push(`"buckets" must keep the same count (${rawBuckets.length}).`);
+    } else {
+      const oldLabels = bucketsAreStrings ? rawBuckets : rawBuckets.map((b) => b.label);
+      const cleaned = [];
+      for (let i = 0; i < incoming.length; i++) {
+        const val = isPlainObject(incoming[i]) && typeof incoming[i].label === "string" ? incoming[i].label : incoming[i];
+        const r = readText(`buckets[${i}]`, val, LIMITS8.label);
+        if (r.error) errors.push(r.error);
+        else cleaned.push(r.value);
+      }
+      if (cleaned.length === incoming.length && !sameValue(cleaned, oldLabels)) {
+        diff.push({ field: "buckets", before: oldLabels, after: cleaned, sensitive: false });
+        next.buckets = bucketsAreStrings ? cleaned : rawBuckets.map((b, i) => ({ ...b, label: cleaned[i] }));
+        spokenTextChanged = true;
+      }
+    }
+  }
+  if ("items" in fields) {
+    const incoming = fields.items;
+    if (!Array.isArray(incoming) || incoming.length !== rawItems.length) {
+      errors.push(`"items" must keep the same count (${rawItems.length}).`);
+    } else {
+      const oldTexts = itemsAreStrings ? rawItems : rawItems.map((it) => it.text);
+      const cleaned = [];
+      for (let i = 0; i < incoming.length; i++) {
+        const val = isPlainObject(incoming[i]) && typeof incoming[i].text === "string" ? incoming[i].text : incoming[i];
+        const r = readText(`items[${i}]`, val, LIMITS8.item);
+        if (r.error) errors.push(r.error);
+        else cleaned.push(r.value);
+      }
+      if (cleaned.length === incoming.length && !sameValue(cleaned, oldTexts)) {
+        diff.push({ field: "items", before: oldTexts, after: cleaned, sensitive: false });
+        next.items = itemsAreStrings ? cleaned : rawItems.map((it, i) => ({ ...it, text: cleaned[i] }));
+        spokenTextChanged = true;
+      }
+    }
+  }
+  if ("explanation" in fields) {
+    const r = readText("explanation", fields.explanation, LIMITS8.explanation);
+    if (r.error) errors.push(r.error);
+    else if (r.value !== getExplanationText(screen)) {
+      diff.push({ field: "explanation", before: getExplanationText(screen), after: r.value, sensitive: false });
+      const res = withExplanationText(next, r.value);
+      next = res.screen;
+      mirrorsWritten = res.mirrorsWritten;
+      spokenTextChanged = true;
+    }
+  }
+  if ("mascotMessage" in fields) {
+    const r = readText("mascotMessage", fields.mascotMessage, LIMITS8.mascot, { allowEmpty: true });
+    if (r.error) errors.push(r.error);
+    else if (r.value !== (screen.mascotMessage ?? "")) {
+      diff.push({ field: "mascotMessage", before: screen.mascotMessage, after: r.value, sensitive: false });
+      next.mascotMessage = r.value;
+      spokenTextChanged = true;
+    }
+  }
+  if ("xpValue" in fields) {
+    const xp = fields.xpValue;
+    if (typeof xp !== "number" || !Number.isInteger(xp) || xp < 0 || xp > LIMITS8.xpMax) {
+      errors.push(`"xpValue" must be an integer between 0 and ${LIMITS8.xpMax}.`);
+    } else if (xp !== screen.xpValue) {
+      diff.push({ field: "xpValue", before: screen.xpValue, after: xp, sensitive: true });
+      next.xpValue = xp;
+    }
+  }
+  if ("difficulty" in fields) {
+    const d = fields.difficulty;
+    if (typeof d !== "string" || !["easy", "medium", "hard"].includes(d.toLowerCase())) {
+      errors.push('"difficulty" must be easy, medium or hard.');
+    } else if (d !== screen.difficulty) {
+      diff.push({ field: "difficulty", before: screen.difficulty, after: d, sensitive: true });
+      next.difficulty = d;
+    }
+  }
+  if (errors.length) return fail8(errors);
+  return { errors: [], warnings: [], diff, next, mirrorsWritten, spokenTextChanged };
+};
+var bucketSortHandler = {
+  actionName: "updateBucketSort",
+  types: BUCKET_SORT_TYPES,
+  plan: plan8
+};
+
+// src/lib/copilot/handlers/swipe.ts
+var SWIPE_TYPES = ["c10_swipe_left_right"];
+var FIELDS7 = ["question", "leftLabel", "rightLabel", "cards", "mascotMessage", "explanation", "xpValue", "difficulty"];
+var LIMITS9 = { question: 600, label: 80, card: 240, explanation: 2e3, mascot: 300, xpMax: 1e3 };
+var fail9 = (errors) => ({
+  errors,
+  warnings: [],
+  diff: [],
+  mirrorsWritten: [],
+  spokenTextChanged: false
+});
+var plan9 = (screen, fields) => {
+  const errors = checkFieldNames(fields, FIELDS7, screen.type);
+  if (Object.keys(fields).length === 0) errors.push("No fields to change.");
+  const currentCards = screen.cards;
+  const cardsOk = Array.isArray(currentCards) && currentCards.length >= 2 && currentCards.every((c) => typeof c === "string");
+  if (!cardsOk) errors.push("This screen has an unexpected cards format and cannot be edited.");
+  if (errors.length) return fail9(errors);
+  const oldCards = currentCards;
+  const diff = [];
+  let next = { ...screen };
+  let spokenTextChanged = false;
+  let mirrorsWritten = [];
+  if ("question" in fields) {
+    const r = readText("question", fields.question, LIMITS9.question);
+    if (r.error) errors.push(r.error);
+    else if (r.value !== screen.question) {
+      diff.push({ field: "question", before: screen.question, after: r.value, sensitive: false });
+      next.question = r.value;
+      spokenTextChanged = true;
+    }
+  }
+  for (const lbl of ["leftLabel", "rightLabel"]) {
+    if (lbl in fields) {
+      const r = readText(lbl, fields[lbl], LIMITS9.label);
+      if (r.error) errors.push(r.error);
+      else if (r.value !== screen[lbl]) {
+        diff.push({ field: lbl, before: screen[lbl], after: r.value, sensitive: false });
+        next[lbl] = r.value;
+        spokenTextChanged = true;
+      }
+    }
+  }
+  if ("cards" in fields) {
+    const raw = fields.cards;
+    if (!Array.isArray(raw) || raw.length !== oldCards.length) {
+      errors.push(`"cards" must keep the same count (${oldCards.length}).`);
+    } else {
+      const cleaned = [];
+      for (let i = 0; i < raw.length; i++) {
+        const r = readText(`cards[${i}]`, raw[i], LIMITS9.card);
+        if (r.error) errors.push(r.error);
+        else cleaned.push(r.value);
+      }
+      if (cleaned.length === raw.length && !sameValue(cleaned, oldCards)) {
+        diff.push({ field: "cards", before: oldCards, after: cleaned, sensitive: false });
+        next.cards = cleaned;
+        spokenTextChanged = true;
+      }
+    }
+  }
+  if ("explanation" in fields) {
+    const r = readText("explanation", fields.explanation, LIMITS9.explanation);
+    if (r.error) errors.push(r.error);
+    else if (r.value !== getExplanationText(screen)) {
+      diff.push({ field: "explanation", before: getExplanationText(screen), after: r.value, sensitive: false });
+      const res = withExplanationText(next, r.value);
+      next = res.screen;
+      mirrorsWritten = res.mirrorsWritten;
+      spokenTextChanged = true;
+    }
+  }
+  if ("mascotMessage" in fields) {
+    const r = readText("mascotMessage", fields.mascotMessage, LIMITS9.mascot, { allowEmpty: true });
+    if (r.error) errors.push(r.error);
+    else if (r.value !== (screen.mascotMessage ?? "")) {
+      diff.push({ field: "mascotMessage", before: screen.mascotMessage, after: r.value, sensitive: false });
+      next.mascotMessage = r.value;
+      spokenTextChanged = true;
+    }
+  }
+  if ("xpValue" in fields) {
+    const xp = fields.xpValue;
+    if (typeof xp !== "number" || !Number.isInteger(xp) || xp < 0 || xp > LIMITS9.xpMax) {
+      errors.push(`"xpValue" must be an integer between 0 and ${LIMITS9.xpMax}.`);
+    } else if (xp !== screen.xpValue) {
+      diff.push({ field: "xpValue", before: screen.xpValue, after: xp, sensitive: true });
+      next.xpValue = xp;
+    }
+  }
+  if ("difficulty" in fields) {
+    const d = fields.difficulty;
+    if (typeof d !== "string" || !["easy", "medium", "hard"].includes(d.toLowerCase())) {
+      errors.push('"difficulty" must be easy, medium or hard.');
+    } else if (d !== screen.difficulty) {
+      diff.push({ field: "difficulty", before: screen.difficulty, after: d, sensitive: true });
+      next.difficulty = d;
+    }
+  }
+  if (errors.length) return fail9(errors);
+  return { errors: [], warnings: [], diff, next, mirrorsWritten, spokenTextChanged };
+};
+var swipeHandler = {
+  actionName: "updateSwipe",
+  types: SWIPE_TYPES,
+  plan: plan9
+};
+
+// src/lib/copilot/handlers/diagram.ts
+var DIAGRAM_TYPES = ["c15_drag_complete_diagram"];
+var FIELDS8 = ["question", "draggableParts", "mascotMessage", "explanation", "xpValue", "difficulty"];
+var LIMITS10 = { question: 600, part: 120, explanation: 2e3, mascot: 300, xpMax: 1e3 };
+var fail10 = (errors) => ({
+  errors,
+  warnings: [],
+  diff: [],
+  mirrorsWritten: [],
+  spokenTextChanged: false
+});
+var plan10 = (screen, fields) => {
+  const errors = checkFieldNames(fields, FIELDS8, screen.type);
+  if (Object.keys(fields).length === 0) errors.push("No fields to change.");
+  const currentParts = screen.draggableParts;
+  const partsOk = Array.isArray(currentParts) && currentParts.length >= 2 && currentParts.every((p) => typeof p === "string");
+  if (!partsOk) errors.push("This screen has an unexpected draggableParts format and cannot be edited.");
+  if (errors.length) return fail10(errors);
+  const oldParts = currentParts;
+  const diff = [];
+  let next = { ...screen };
+  let spokenTextChanged = false;
+  let mirrorsWritten = [];
+  if ("question" in fields) {
+    const r = readText("question", fields.question, LIMITS10.question);
+    if (r.error) errors.push(r.error);
+    else if (r.value !== screen.question) {
+      diff.push({ field: "question", before: screen.question, after: r.value, sensitive: false });
+      next.question = r.value;
+      spokenTextChanged = true;
+    }
+  }
+  if ("draggableParts" in fields) {
+    const raw = fields.draggableParts;
+    if (!Array.isArray(raw) || raw.length !== oldParts.length) {
+      errors.push(`"draggableParts" must keep the same count (${oldParts.length}).`);
+    } else {
+      const cleaned = [];
+      for (let i = 0; i < raw.length; i++) {
+        const r = readText(`draggableParts[${i}]`, raw[i], LIMITS10.part);
+        if (r.error) errors.push(r.error);
+        else cleaned.push(r.value);
+      }
+      if (cleaned.length === raw.length && !sameValue(cleaned, oldParts)) {
+        diff.push({ field: "draggableParts", before: oldParts, after: cleaned, sensitive: false });
+        next.draggableParts = cleaned;
+        spokenTextChanged = true;
+      }
+    }
+  }
+  if ("explanation" in fields) {
+    const r = readText("explanation", fields.explanation, LIMITS10.explanation);
+    if (r.error) errors.push(r.error);
+    else if (r.value !== getExplanationText(screen)) {
+      diff.push({ field: "explanation", before: getExplanationText(screen), after: r.value, sensitive: false });
+      const res = withExplanationText(next, r.value);
+      next = res.screen;
+      mirrorsWritten = res.mirrorsWritten;
+      spokenTextChanged = true;
+    }
+  }
+  if ("mascotMessage" in fields) {
+    const r = readText("mascotMessage", fields.mascotMessage, LIMITS10.mascot, { allowEmpty: true });
+    if (r.error) errors.push(r.error);
+    else if (r.value !== (screen.mascotMessage ?? "")) {
+      diff.push({ field: "mascotMessage", before: screen.mascotMessage, after: r.value, sensitive: false });
+      next.mascotMessage = r.value;
+      spokenTextChanged = true;
+    }
+  }
+  if ("xpValue" in fields) {
+    const xp = fields.xpValue;
+    if (typeof xp !== "number" || !Number.isInteger(xp) || xp < 0 || xp > LIMITS10.xpMax) {
+      errors.push(`"xpValue" must be an integer between 0 and ${LIMITS10.xpMax}.`);
+    } else if (xp !== screen.xpValue) {
+      diff.push({ field: "xpValue", before: screen.xpValue, after: xp, sensitive: true });
+      next.xpValue = xp;
+    }
+  }
+  if ("difficulty" in fields) {
+    const d = fields.difficulty;
+    if (typeof d !== "string" || !["easy", "medium", "hard"].includes(d.toLowerCase())) {
+      errors.push('"difficulty" must be easy, medium or hard.');
+    } else if (d !== screen.difficulty) {
+      diff.push({ field: "difficulty", before: screen.difficulty, after: d, sensitive: true });
+      next.difficulty = d;
+    }
+  }
+  if (errors.length) return fail10(errors);
+  return { errors: [], warnings: [], diff, next, mirrorsWritten, spokenTextChanged };
+};
+var diagramHandler = {
+  actionName: "updateDiagram",
+  types: DIAGRAM_TYPES,
+  plan: plan10
+};
+
 // src/lib/copilot/handlers/index.ts
-var HANDLERS = [mcqHandler, contentHandler];
+var HANDLERS = [
+  mcqHandler,
+  contentHandler,
+  fillBlankHandler,
+  matcherHandler,
+  eliminateWrongHandler,
+  sequenceHandler,
+  sentenceBuilderHandler,
+  bucketSortHandler,
+  swipeHandler,
+  diagramHandler
+];
 var findHandlerByAction = (actionName) => HANDLERS.find((h) => h.actionName === actionName);
+
+// src/lib/copilot/handlers/lessonOps.ts
+var LESSON_OP_ACTIONS = [
+  "addScreen",
+  "updateLesson",
+  "addLesson",
+  "reorderScreens",
+  "deleteScreen",
+  "deleteLesson"
+];
+var isLessonOpAction = (actionName) => LESSON_OP_ACTIONS.includes(actionName);
+var newScreenId = () => `scr_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+var newLessonId = () => `lesson_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+function buildScreenTemplate(type) {
+  const id = newScreenId();
+  switch (type) {
+    case "c1_multiple_choice":
+      return {
+        id,
+        type,
+        question: "New question?",
+        options: ["Option A", "Option B", "Option C", "Option D"],
+        correctAnswer: "Option A",
+        explanation: "Explanation here.",
+        xpValue: 10,
+        difficulty: "easy"
+      };
+    case "c9_true_false":
+      return {
+        id,
+        type,
+        question: "True or false statement?",
+        options: ["True", "False"],
+        correctAnswer: "True",
+        explanation: "Explanation here.",
+        xpValue: 10,
+        difficulty: "easy"
+      };
+    case "content_screen":
+    case "visual_lesson_screen":
+      return {
+        id,
+        type,
+        xpValue: 10,
+        question: "",
+        difficulty: "easy",
+        continueText: "Continue",
+        contentScreen: {
+          heading: "New Concept",
+          contentBody: "Concept explanation here.",
+          sceneType: "hero"
+        },
+        visualLessonScreen: {
+          heading: "New Concept",
+          contentBody: "Concept explanation here.",
+          sceneType: "hero"
+        },
+        explanation: { text: "Concept explanation here.", audioUrl: "", audioDuration: 0 },
+        explanation_concept: "Concept explanation here.",
+        explanation_takeaway: "Concept explanation here.",
+        explanation_speech_script: "Concept explanation here."
+      };
+    case "c2_fill_in_blank":
+    case "fill_in_blank":
+      return {
+        id,
+        type,
+        question: "AI [BLANK] from data.",
+        options: ["learns", "sleeps", "jumps", "flies"],
+        correctAnswer: "learns",
+        explanation: "Explanation here.",
+        xpValue: 10,
+        difficulty: "easy"
+      };
+    case "c4_concept_matcher":
+    case "match_pairs":
+      return {
+        id,
+        type,
+        question: "Match each concept.",
+        pairs: [
+          { left: "Concept A", right: "Example A" },
+          { left: "Concept B", right: "Example B" }
+        ],
+        explanation: "Explanation here.",
+        xpValue: 15,
+        difficulty: "medium"
+      };
+    case "c16_eliminate_wrong":
+      return {
+        id,
+        type,
+        question: "Which statement is WRONG?",
+        options: ["True A", "True B", "False C"],
+        correctAnswer: "False C",
+        explanation: "Explanation here.",
+        xpValue: 10,
+        difficulty: "medium"
+      };
+    case "c7_sequence_builder":
+    case "c6_timeline_sort":
+    case "sort_sequence":
+      return {
+        id,
+        type,
+        question: "Put the steps in order.",
+        steps: ["Step 1", "Step 2", "Step 3"],
+        correctOrder: type === "c6_timeline_sort" ? [0, 1, 2] : ["Step 1", "Step 2", "Step 3"],
+        explanation: "Explanation here.",
+        xpValue: 10,
+        difficulty: "medium"
+      };
+    case "c3_sentence_builder":
+      return {
+        id,
+        type,
+        question: "Build the sentence",
+        targetSentence: "AI learns from data",
+        chipsCorrect: ["AI", "learns", "from", "data"],
+        chipsDistractor: ["pizza"],
+        explanation: "Explanation here.",
+        xpValue: 10,
+        difficulty: "easy"
+      };
+    default:
+      return null;
+  }
+}
+var rejectOp = (index, action, errors) => ({
+  result: {
+    index,
+    action,
+    status: "rejected",
+    errors,
+    warnings: [],
+    diff: [],
+    mirrorsWritten: [],
+    staleAudioAliases: []
+  },
+  nextModules: []
+});
+function applyLessonOp(modules, action, index, scope) {
+  const fields = isPlainObject(action.fields) ? action.fields : {};
+  if (action.action === "addLesson") {
+    const targetUnitId = typeof fields.unitId === "string" && fields.unitId ? fields.unitId : scope.kind === "unit" ? scope.unitId : "";
+    if (!targetUnitId) {
+      return rejectOp(index, action, ['"unitId" is required for addLesson.']);
+    }
+    if (scope.kind !== "unit" || scope.unitId !== targetUnitId) {
+      return rejectOp(index, action, ["addLesson requires unit scope matching the target unit."]);
+    }
+    const mIdx2 = modules.findIndex((m) => m.id === targetUnitId);
+    if (mIdx2 < 0) {
+      return rejectOp(index, action, [`Unit "${targetUnitId}" was not found.`]);
+    }
+    const titleRes = readText("title", fields.title, 120);
+    if (titleRes.error) {
+      return rejectOp(index, action, [titleRes.error]);
+    }
+    const descRes = "description" in fields ? readText("description", fields.description, 400, { allowEmpty: true }) : { value: "" };
+    if (descRes.error) {
+      return rejectOp(index, action, [descRes.error]);
+    }
+    const xp = typeof fields.xpReward === "number" && Number.isInteger(fields.xpReward) && fields.xpReward >= 0 && fields.xpReward <= 2e3 ? fields.xpReward : 100;
+    const diffLevel = typeof fields.difficulty === "string" && ["Easy", "Medium", "Hard"].includes(fields.difficulty) ? fields.difficulty : "Easy";
+    const mod2 = modules[mIdx2];
+    const existingLessons = mod2.lessons || [];
+    const createdId = newLessonId();
+    const newLesson = {
+      id: createdId,
+      module_id: mod2.id,
+      title: titleRes.value,
+      description: descRes.value || "",
+      difficulty: diffLevel,
+      xpReward: xp,
+      xp_reward: xp,
+      order_index: existingLessons.length,
+      challenges: []
+    };
+    const nextMod = {
+      ...mod2,
+      lessons: [...existingLessons, newLesson]
+    };
+    if (Array.isArray(mod2.metadata?.learningPath)) {
+      const lp = mod2.metadata.learningPath;
+      const laneIdx = lp.length % 3;
+      const lane = laneIdx === 0 ? "left" : laneIdx === 1 ? "center" : "right";
+      nextMod.metadata = {
+        ...mod2.metadata,
+        learningPath: [...lp, { id: createdId, type: "lesson", lane, sort_order: lp.length }]
+      };
+    }
+    const nextModules = [...modules];
+    nextModules[mIdx2] = nextMod;
+    return {
+      nextModules,
+      changedLessonId: createdId,
+      result: {
+        index,
+        action: { ...action, lessonId: createdId },
+        status: "ok",
+        errors: [],
+        warnings: [],
+        diff: [{ field: "lesson (add)", before: null, after: `${newLesson.title} (${createdId})`, sensitive: true }],
+        mirrorsWritten: Array.isArray(mod2.metadata?.learningPath) ? ["metadata.learningPath"] : [],
+        staleAudioAliases: []
+      }
+    };
+  }
+  let mIdx = -1;
+  let lIdx = -1;
+  for (let m = 0; m < modules.length; m++) {
+    const lessons = modules[m].lessons || [];
+    const found = lessons.findIndex((l) => l.id === action.lessonId);
+    if (found >= 0) {
+      mIdx = m;
+      lIdx = found;
+      break;
+    }
+  }
+  if (mIdx < 0 || lIdx < 0) {
+    return rejectOp(index, action, [`Lesson "${action.lessonId}" was not found.`]);
+  }
+  const mod = modules[mIdx];
+  const lesson = mod.lessons[lIdx];
+  const scopeErr = action.action === "deleteScreen" ? checkScope(scope, action, mod) : checkScope(
+    scope.kind === "screen" ? { kind: "lesson", lessonId: scope.lessonId } : scope,
+    { lessonId: action.lessonId, screenId: action.screenId },
+    mod
+  );
+  if (scopeErr) {
+    return rejectOp(index, action, [scopeErr]);
+  }
+  if (action.action === "updateLesson") {
+    const allowed = ["title", "description", "xpReward", "difficulty"];
+    const unknown = Object.keys(fields).filter((k) => !allowed.includes(k));
+    if (unknown.length) return rejectOp(index, action, [`Unknown field(s) for updateLesson: ${unknown.join(", ")}`]);
+    if (Object.keys(fields).length === 0) return rejectOp(index, action, ["No fields to change."]);
+    const diff = [];
+    const nextLesson = { ...lesson };
+    if ("title" in fields) {
+      const r = readText("title", fields.title, 120);
+      if (r.error) return rejectOp(index, action, [r.error]);
+      if (r.value !== lesson.title) {
+        diff.push({ field: "title", before: lesson.title, after: r.value, sensitive: false });
+        nextLesson.title = r.value;
+      }
+    }
+    if ("description" in fields) {
+      const r = readText("description", fields.description, 400, { allowEmpty: true });
+      if (r.error) return rejectOp(index, action, [r.error]);
+      if (r.value !== (lesson.description ?? "")) {
+        diff.push({ field: "description", before: lesson.description, after: r.value, sensitive: false });
+        nextLesson.description = r.value;
+      }
+    }
+    if ("xpReward" in fields) {
+      const xp = fields.xpReward;
+      if (typeof xp !== "number" || !Number.isInteger(xp) || xp < 0 || xp > 2e3) {
+        return rejectOp(index, action, ['"xpReward" must be an integer between 0 and 2000.']);
+      }
+      if (xp !== lesson.xpReward) {
+        diff.push({ field: "xpReward", before: lesson.xpReward, after: xp, sensitive: true });
+        nextLesson.xpReward = xp;
+        nextLesson.xp_reward = xp;
+      }
+    }
+    if ("difficulty" in fields) {
+      const d = fields.difficulty;
+      if (typeof d !== "string" || !["Easy", "Medium", "Hard"].includes(d)) {
+        return rejectOp(index, action, ['"difficulty" must be Easy, Medium or Hard.']);
+      }
+      if (d !== lesson.difficulty) {
+        diff.push({ field: "difficulty", before: lesson.difficulty, after: d, sensitive: true });
+        nextLesson.difficulty = d;
+      }
+    }
+    const nextLessons = [...mod.lessons];
+    nextLessons[lIdx] = nextLesson;
+    const nextModules = [...modules];
+    nextModules[mIdx] = { ...mod, lessons: nextLessons };
+    return {
+      nextModules,
+      changedLessonId: lesson.id,
+      result: {
+        index,
+        action,
+        status: "ok",
+        errors: [],
+        warnings: [],
+        diff,
+        mirrorsWritten: [],
+        staleAudioAliases: []
+      }
+    };
+  }
+  if (action.action === "addScreen") {
+    const screenType = typeof fields.type === "string" ? fields.type : "";
+    const template = buildScreenTemplate(screenType);
+    if (!template) {
+      return rejectOp(index, action, [`Unsupported screen type "${screenType}" for addScreen.`]);
+    }
+    const { type: _t, insertIndex, ...restFields } = fields;
+    let finalScreen = template;
+    if (Object.keys(restFields).length > 0) {
+      const handler = HANDLERS.find((h) => h.types.includes(screenType));
+      if (!handler) {
+        return rejectOp(index, action, [`No handler found for type "${screenType}".`]);
+      }
+      const outcome = handler.plan(template, restFields);
+      if (outcome.errors.length || !outcome.next) {
+        return rejectOp(index, action, outcome.errors.length ? outcome.errors : ["Invalid fields for new screen."]);
+      }
+      finalScreen = outcome.next;
+    }
+    const challenges = [...lesson.challenges || []];
+    const idx = typeof insertIndex === "number" && Number.isInteger(insertIndex) && insertIndex >= 0 && insertIndex <= challenges.length ? insertIndex : challenges.length;
+    challenges.splice(idx, 0, finalScreen);
+    const nextLessons = [...mod.lessons];
+    nextLessons[lIdx] = { ...lesson, challenges };
+    const nextModules = [...modules];
+    nextModules[mIdx] = { ...mod, lessons: nextLessons };
+    return {
+      nextModules,
+      changedLessonId: lesson.id,
+      result: {
+        index,
+        action: { ...action, screenId: finalScreen.id },
+        status: "ok",
+        errors: [],
+        warnings: [],
+        diff: [{ field: "screen (add)", before: null, after: `${finalScreen.type} (${finalScreen.id})`, sensitive: false }],
+        mirrorsWritten: [],
+        staleAudioAliases: []
+      }
+    };
+  }
+  if (action.action === "reorderScreens") {
+    const rawIds = fields.screenIds;
+    const challenges = lesson.challenges || [];
+    const currentIds = challenges.map((c) => c.id);
+    if (!Array.isArray(rawIds) || rawIds.length !== currentIds.length || !sameValue([...rawIds].sort(), [...currentIds].sort())) {
+      return rejectOp(index, action, ['"screenIds" must be an exact permutation of the lesson screen ids.']);
+    }
+    const byId = new Map(challenges.map((c) => [c.id, c]));
+    const reordered = rawIds.map((id) => byId.get(id));
+    const nextLessons = [...mod.lessons];
+    nextLessons[lIdx] = { ...lesson, challenges: reordered };
+    const nextModules = [...modules];
+    nextModules[mIdx] = { ...mod, lessons: nextLessons };
+    return {
+      nextModules,
+      changedLessonId: lesson.id,
+      result: {
+        index,
+        action,
+        status: "ok",
+        errors: [],
+        warnings: [],
+        diff: [{ field: "screenOrder", before: currentIds, after: rawIds, sensitive: true }],
+        mirrorsWritten: [],
+        staleAudioAliases: []
+      }
+    };
+  }
+  if (action.action === "deleteScreen") {
+    const challenges = lesson.challenges || [];
+    const sIdx = challenges.findIndex((c) => c.id === action.screenId);
+    if (sIdx < 0) {
+      return rejectOp(index, action, [`Screen "${action.screenId}" was not found in lesson "${action.lessonId}".`]);
+    }
+    const removed = challenges[sIdx];
+    const nextChallenges = challenges.filter((_, i) => i !== sIdx);
+    const nextLessons = [...mod.lessons];
+    nextLessons[lIdx] = { ...lesson, challenges: nextChallenges };
+    const nextModules = [...modules];
+    nextModules[mIdx] = { ...mod, lessons: nextLessons };
+    return {
+      nextModules,
+      changedLessonId: lesson.id,
+      result: {
+        index,
+        action,
+        status: "ok",
+        errors: [],
+        warnings: nextChallenges.length === 0 ? ["This lesson will have 0 screens left."] : [],
+        diff: [{ field: "screen (delete)", before: `${removed.type} (${removed.id})`, after: null, sensitive: true }],
+        mirrorsWritten: [],
+        staleAudioAliases: [],
+        requiresConfirmation: true
+      }
+    };
+  }
+  if (action.action === "deleteLesson") {
+    const nextLessons = mod.lessons.filter((_, i) => i !== lIdx);
+    const nextMod = { ...mod, lessons: nextLessons };
+    if (Array.isArray(mod.metadata?.learningPath)) {
+      nextMod.metadata = {
+        ...mod.metadata,
+        learningPath: mod.metadata.learningPath.filter((n) => n?.id !== lesson.id && n?.lessonId !== lesson.id)
+      };
+    }
+    const nextModules = [...modules];
+    nextModules[mIdx] = nextMod;
+    return {
+      nextModules,
+      changedLessonId: lesson.id,
+      result: {
+        index,
+        action,
+        status: "ok",
+        errors: [],
+        warnings: [],
+        diff: [{ field: "lesson (delete)", before: `${lesson.title} (${lesson.id})`, after: null, sensitive: true }],
+        mirrorsWritten: Array.isArray(mod.metadata?.learningPath) ? ["metadata.learningPath"] : [],
+        staleAudioAliases: [],
+        requiresConfirmation: true
+      }
+    };
+  }
+  return rejectOp(index, action, [`Unknown lesson operation "${action.action}".`]);
+}
 
 // src/lib/copilot/applyActions.ts
 var reject = (index, action, errors) => ({
@@ -2651,6 +4052,15 @@ var run = (modules, actions, scope, options) => {
   const changedLessons = /* @__PURE__ */ new Set();
   const staleScreens = /* @__PURE__ */ new Set();
   actions.forEach((action, index) => {
+    if (isLessonOpAction(action.action)) {
+      const op = applyLessonOp(working, action, index, scope);
+      results.push(op.result);
+      if (op.result.status === "ok") {
+        working = op.nextModules;
+        if (op.changedLessonId) changedLessons.add(op.changedLessonId);
+      }
+      return;
+    }
     const loc = locate(working, action.lessonId);
     if (!loc) return results.push(reject(index, action, [`Lesson "${action.lessonId}" was not found.`]));
     const scopeError = checkScope(scope, action, working[loc.m]);
@@ -2761,7 +4171,11 @@ You MUST inspect and comment on the story and content screens:
 - Check whether visual analogies and concept intros explain the concept well before questions start.
 - Then evaluate the questions, MCQs, and options according to the MASTER QUALITY STANDARDS.
 
-Screens of types other than multiple choice / true-false are shown with their real fields (heading, contentBody, panels, dialogues, scenario, analogyTitle, options, pairs, correctAnswer). Look for the content inside whatever fields the screen has before saying something is missing.
+Every screen carries: type (the id), typeLabel (its human name), kind ("reading" = story/concept screen, "question" = interactive screen, "unknown" = a type this tool does not know yet) and editable (false = you can read it fully but it cannot be changed in this version).
+Screens of types other than multiple choice / true-false are shown with their real fields (heading, contentBody, panels, dialogues, scenario, analogyTitle, options, pairs, items, buckets, cards, steps, correctAnswer, correctOrder, correctOptionTexts). Look for the content inside whatever fields the screen has before saying something is missing.
+Links to images, videos and files are replaced by "[media link]": that means the screen HAS media, you just cannot see it. Never invent a URL. Audio is never shown; say so if the admin asks about the audio itself.
+If a list ends with "(N more items not shown)", say that part was cut and do not guess the rest.
+When the admin asks for a change to a screen with editable=false, say that this screen type can be read but not edited yet; do not pretend you changed it.
 Be short, concrete, and helpful. Mention screen ids when you refer to a screen.`;
 var ACTION_SYSTEM = `${COMMON}
 MODE: ACTION. Turn the admin's request into edits and return ONLY valid JSON, no markdown:
@@ -2773,6 +4187,37 @@ Supported actions by screen type:
 2. Content Screens (types content_screen, visual_lesson_screen):
    - action: "updateContentScreen"
    - allowed fields: heading, subheading, contentBody, badge, quote, bottomMessage, mascotMessage
+3. Fill in the Blank (types c2_fill_in_blank, fill_in_blank):
+   - action: "updateFillBlank"
+   - allowed fields: question, options (same count, all different), correctOptionIndex, mascotMessage, explanation, xpValue, difficulty
+4. Concept Matcher (types c4_concept_matcher, match_pairs):
+   - action: "updateMatcher"
+   - allowed fields: question, pairs (array of {left, right}, same count), mascotMessage, explanation, xpValue, difficulty
+5. Eliminate Wrong (type c16_eliminate_wrong):
+   - action: "updateEliminateWrong"
+   - allowed fields: question, options (same count, all different), correctOptionIndex, mascotMessage, explanation, xpValue, difficulty
+6. Sequence / Timeline Sort (types c7_sequence_builder, c6_timeline_sort, sort_sequence):
+   - action: "updateSequence"
+   - allowed fields: question, steps (same count), correctOrder, mascotMessage, explanation, xpValue, difficulty
+7. Sentence Builder (type c3_sentence_builder):
+   - action: "updateSentenceBuilder"
+   - allowed fields: question, targetSentence, chipsCorrect, chipsDistractor, mascotMessage, explanation, xpValue, difficulty
+8. Bucket Sort (type c5_bucket_sort):
+   - action: "updateBucketSort"
+   - allowed fields: question, buckets, items, mascotMessage, explanation, xpValue, difficulty
+9. Swipe Left/Right (type c10_swipe_left_right):
+   - action: "updateSwipe"
+   - allowed fields: question, leftLabel, rightLabel, cards, mascotMessage, explanation, xpValue, difficulty
+10. Drag Complete Diagram (type c15_drag_complete_diagram):
+   - action: "updateDiagram"
+   - allowed fields: question, draggableParts, mascotMessage, explanation, xpValue, difficulty (diagramUrl is locked)
+11. Lesson & Screen Structure Operations:
+   - "addScreen": fields { type, ...screenFields, insertIndex? } (id is generated by code)
+   - "updateLesson": fields { title?, description?, xpReward?, difficulty? }
+   - "addLesson": (unit scope) fields { unitId, title, description?, xpReward?, difficulty? }
+   - "reorderScreens": fields { screenIds: string[] }
+   - "deleteScreen": fields {} (requires admin confirmation)
+   - "deleteLesson": fields {} (requires admin confirmation)
 Rules:
 - To change an MCQ answer, give correctOptionIndex. Never write answer text, ids, types, audio, urls or any other field.
 - Change only what the admin asked. Do not change a question's meaning unless asked. Include only changed fields.
@@ -2791,12 +4236,23 @@ MANDATORY AUDIT SCOPE - AUDIT ALL SCREEN TYPES:
 2. Content screens (content_screen, visual_lesson_screen):
    - Check heading, subheading, contentBody, quote, and mascotMessage for spelling/grammar and vocabulary difficulty (8\u201314 years).
    - Provide a ready "fix" payload using action "updateContentScreen".
-3. Question & Quiz screens (c1_multiple_choice, c9_true_false, fill_in_blank, tap_right_answer, etc.):
+3. Question & Quiz screens (c1_multiple_choice, c9_true_false, c2_fill_in_blank, c4_concept_matcher, c6_timeline_sort, c7_sequence_builder, fill_in_blank, tap_right_answer, etc.):
    - Check factually wrong marked answer (correctOptionIndex / correctAnswer) or missing/null answer.
    - Check multiple options that could be correct, or ambiguous questions.
    - Check explanation contradicting the marked answer.
    - Check severe "longest option bias" and distractor believability.
-   - Provide a ready "fix" payload using action "updateMcq".
+   - ONLY provide a "fix" payload for types that have a supported handler:
+     * c1_multiple_choice, c9_true_false -> action "updateMcq"
+     * content_screen, visual_lesson_screen -> action "updateContentScreen"
+     * c2_fill_in_blank, fill_in_blank -> action "updateFillBlank"
+     * c4_concept_matcher, match_pairs -> action "updateMatcher"
+     * c16_eliminate_wrong -> action "updateEliminateWrong"
+     * c7_sequence_builder, c6_timeline_sort, sort_sequence -> action "updateSequence"
+     * c3_sentence_builder -> action "updateSentenceBuilder"
+     * c5_bucket_sort -> action "updateBucketSort"
+     * c10_swipe_left_right -> action "updateSwipe"
+     * c15_drag_complete_diagram -> action "updateDiagram"
+   - For ALL other screen types (e.g. comic_story, tap_right_answer), report the problem WITHOUT a "fix" field.
 
 Return ONLY valid JSON, no markdown:
 {"findings":[{"lessonId":"<id>","screenId":"<id>","severity":"error|warning","problem":"<what is wrong>","why":"<why it is an issue for students>","fix":{"fields":{...}}}]}
@@ -2819,10 +4275,11 @@ Return ONLY valid JSON:
 2. INTENT "action":
 When the admin asks to change, update, fix, simplify, or edit content of editable screens (MCQs, True/False, or Content screens):
 Return ONLY valid JSON:
-{"intent":"action","reply":"<friendly explanation of what you updated>","actions":[{"action":"<updateMcq|updateContentScreen>","lessonId":"<id>","screenId":"<id>","fields":{...},"reason":"<short why>"}]}
+{"intent":"action","reply":"<friendly explanation of what you updated>","actions":[{"action":"<updateMcq|updateContentScreen|updateFillBlank|updateMatcher|updateEliminateWrong|updateSequence|updateSentenceBuilder|updateBucketSort|updateSwipe|updateDiagram|addScreen|updateLesson|addLesson|reorderScreens|deleteScreen|deleteLesson>","lessonId":"<id>","screenId":"<id>","fields":{...},"reason":"<short why>"}]}
 Rules for actions:
 - For c1_multiple_choice / c9_true_false, use action "updateMcq" (fields: question, options, correctOptionIndex, mascotMessage, explanation, xpValue, difficulty).
 - For content_screen / visual_lesson_screen, use action "updateContentScreen" (fields: heading, subheading, contentBody, badge, quote, bottomMessage, mascotMessage).
+- For c2_fill_in_blank / fill_in_blank, use "updateFillBlank"; for c4_concept_matcher, "updateMatcher"; for c16_eliminate_wrong, "updateEliminateWrong"; for c7_sequence_builder / c6_timeline_sort, "updateSequence"; for c3_sentence_builder, "updateSentenceBuilder".
 - Change only what the admin asked. Include only changed fields.
 - Strictly adhere to MASTER QUALITY STANDARDS: student-friendly vocabulary (ages 8\u201314), balanced option lengths, plausible distractors, and clean grammar/spelling.
 - If the screen is not editable or nothing can be done, return {"intent":"ask","reply":"<explain why it cannot be changed>"}
@@ -2832,6 +4289,140 @@ For general informational questions, concept explanations, brainstorming, or ove
 Always inspect story screens, visual explainers, and content screens alongside questions when summarizing.
 Return valid JSON:
 {"intent":"ask","reply":"<your helpful, friendly response in plain text or markdown>"}`;
+
+// src/lib/curriculumTypes.ts
+var STORY_CHALLENGE_TYPES = /* @__PURE__ */ new Set([
+  "content_screen",
+  "visual_lesson_screen",
+  "story_scene",
+  "hero_scene",
+  "dialogue_strip_scene",
+  "cinematic_scene",
+  "story_intro",
+  "story_outro",
+  "celebration_scene",
+  "meme_screen",
+  "gif_explainer",
+  "comic_story",
+  "fun_fact",
+  "visual_analogy",
+  "image_explainer",
+  "ai_around_you",
+  "before_after_story",
+  "student_story",
+  "interactive_reveal",
+  "why_should_i_care",
+  "concept_screen"
+]);
+
+// src/lib/copilot/screenCatalog.ts
+var SCREEN_TYPE_LABELS = {
+  // Story / reading screens
+  content_screen: "Content screen (concept)",
+  visual_lesson_screen: "Visual lesson screen (story)",
+  concept_screen: "Concept screen",
+  story_scene: "Story scene",
+  hero_scene: "Hero scene",
+  dialogue_strip_scene: "Dialogue strip scene",
+  cinematic_scene: "Cinematic scene",
+  story_intro: "Story intro",
+  story_outro: "Story outro",
+  celebration_scene: "Celebration scene",
+  meme_screen: "Meme screen",
+  gif_explainer: "GIF explainer",
+  comic_story: "Comic story",
+  fun_fact: "Fun fact",
+  visual_analogy: "Visual analogy",
+  image_explainer: "Image explainer",
+  ai_around_you: "AI around you",
+  before_after_story: "Before / after story",
+  student_story: "Student story",
+  interactive_reveal: "Interactive reveal",
+  why_should_i_care: "Why should I care",
+  // Question / interactive screens
+  tap_right_answer: "Tap the right answer (MCQ)",
+  fill_in_blank: "Fill in the blank",
+  spot_the_ai: "Spot the AI",
+  analogy_card: "Analogy card",
+  drag_and_drop: "Drag and drop (buckets)",
+  match_pairs: "Match pairs",
+  sort_sequence: "Sort the sequence",
+  build_concept: "Build the concept (sentence)",
+  before_after_exp: "Before / after experiment",
+  mystery_concept: "Mystery concept",
+  step_debugger: "Step debugger",
+  link_builder: "Link builder",
+  scenario_quest: "Scenario quest",
+  rapid_fire: "Rapid fire",
+  argument_builder: "Argument builder",
+  open_response: "Open response",
+  image_reveal: "Image reveal (MCQ)",
+  ai_vs_human: "AI vs human",
+  tap_correct_area: "Tap the correct area",
+  memory_flip_cards: "Memory flip cards",
+  emoji_concepts: "Emoji concepts",
+  achievement_discovery: "Achievement discovery",
+  ai_tool_picker: "AI tool picker",
+  prompt_battle: "Prompt battle",
+  before_after_ai: "Before / after AI",
+  ai_for_school: "AI for school",
+  tool_match: "Tool match",
+  result_ranker: "Result ranker",
+  prompt_fixer: "Prompt fixer",
+  ai_myth_fact: "AI myth or fact",
+  student_mission: "Student mission",
+  daily_life_ai: "Daily life AI",
+  ai_prediction: "AI prediction",
+  which_output_better: "Which output is better",
+  ai_assistant_builder: "AI assistant builder",
+  hidden_ai: "Hidden AI",
+  myth_buster: "Myth buster",
+  mcq: "Multiple choice (legacy)",
+  fill_blank: "Fill in the blank (legacy)",
+  true_false: "True / false (legacy)",
+  matching: "Matching (legacy)",
+  drag_drop: "Drag and drop (legacy)",
+  image_quiz: "Image quiz (legacy)",
+  challenge: "Challenge (legacy)",
+  practice: "Practice (legacy)",
+  sentence_builder: "Sentence builder (legacy)",
+  c1_multiple_choice: "Multiple choice (C1)",
+  c2_fill_in_blank: "Fill in the blank (C2)",
+  c3_sentence_builder: "Sentence builder (C3)",
+  c4_concept_matcher: "Concept matcher (C4)",
+  c5_bucket_sort: "Bucket sort (C5)",
+  c6_timeline_sort: "Timeline sort (C6)",
+  c6_tap_correct_object: "Tap the correct object (C6 alias)",
+  c7_sequence_builder: "Sequence builder (C7)",
+  c7_sentence_builder: "Sentence builder (C7 alias)",
+  c8_tap_correct_object: "Tap the correct object (C8)",
+  c9_true_false: "True / false (C9)",
+  c10_swipe_left_right: "Swipe left / right (C10)",
+  c10_hotspot: "Hotspot (C10 alias)",
+  c11_image_classification: "Image classification (C11)",
+  c11_image_classifier: "Image classifier (C11 alias)",
+  c12_label_diagram: "Label the diagram (C12)",
+  c13_hotspot_question: "Hotspot question (C13)",
+  c14_memory_flip_cards: "Memory flip cards (C14)",
+  c15_drag_complete_diagram: "Drag to complete the diagram (C15)",
+  c15_diagram_completer: "Diagram completer (C15 alias)",
+  c16_eliminate_wrong: "Eliminate the wrong answers (C16)",
+  c16_wrong_eliminator: "Wrong eliminator (C16 alias)",
+  c17_arrange_images: "Arrange the images (C17)",
+  c18_audio_quiz: "Audio quiz (C18)"
+};
+var prettify = (type) => {
+  const words = type.replace(/^c\d+_/, "").replace(/[_-]+/g, " ").trim();
+  return words ? words.charAt(0).toUpperCase() + words.slice(1) : "Unknown screen";
+};
+var isKnownScreenType = (type) => Object.prototype.hasOwnProperty.call(SCREEN_TYPE_LABELS, type);
+var screenKind = (type) => {
+  const t = (type || "").toLowerCase().trim();
+  if (STORY_CHALLENGE_TYPES.has(t)) return "reading";
+  return isKnownScreenType(t) ? "question" : "unknown";
+};
+var screenTypeLabel = (type) => isKnownScreenType(type) ? SCREEN_TYPE_LABELS[type] : prettify(type || "");
+var ALL_SCREEN_TYPES = Object.keys(SCREEN_TYPE_LABELS);
 
 // src/lib/copilot/server/context.ts
 var MAX_CONTEXT_CHARS = 12e4;
@@ -2843,14 +4434,23 @@ var pick = (src, keys) => {
   for (const k of keys) if (src[k] !== void 0 && src[k] !== null && src[k] !== "") out[k] = src[k];
   return out;
 };
-var MAX_STRING = 600;
+var MAX_TEXT_STRING = 4e3;
 var MAX_DEPTH = 6;
 var HIDDEN_KEY = /(^audioNarrations$|audio|hash|voice|ttsModel|^explanation_(?!marathi)|^contentScreen$|^visualLessonScreen$|^updatedAt$|^durationMs$)/i;
+var MEDIA_PLACEHOLDER = "[media link]";
+var MAX_ARRAY_ITEMS = 40;
+var isMediaLink = (s) => /^(data:|blob:)/i.test(s) || /^https?:\/\/\S+$/i.test(s);
 var sanitize = (v, depth = 0) => {
-  if (typeof v === "string") return v.length > MAX_STRING ? v.slice(0, MAX_STRING) + "\u2026" : v;
+  if (typeof v === "string") {
+    if (isMediaLink(v)) return MEDIA_PLACEHOLDER;
+    return v.length > MAX_TEXT_STRING ? v.slice(0, MAX_TEXT_STRING) + "\u2026" : v;
+  }
   if (v === null || typeof v !== "object") return v;
   if (depth >= MAX_DEPTH) return void 0;
-  if (Array.isArray(v)) return v.slice(0, 40).map((x) => sanitize(x, depth + 1));
+  if (Array.isArray(v)) {
+    const kept = v.slice(0, MAX_ARRAY_ITEMS).map((x) => sanitize(x, depth + 1));
+    return v.length > MAX_ARRAY_ITEMS ? [...kept, `\u2026(${v.length - MAX_ARRAY_ITEMS} more items not shown)`] : kept;
+  }
   const out = {};
   for (const [k, val] of Object.entries(v)) {
     if (HIDDEN_KEY.test(k)) continue;
@@ -2859,9 +4459,58 @@ var sanitize = (v, depth = 0) => {
   }
   return out;
 };
+var asText = (v) => typeof v === "string" ? v : isPlainObject(v) && typeof v.text === "string" ? v.text : "";
+var QUESTION_KEYS = ["question", "prompt", "decisionPrompt", "situation", "headline", "title", "heading", "instruction"];
+var ANSWER_ARRAY_KEYS = ["options", "items", "scenarioOptions", "outputs", "cards", "choices"];
+var ANSWER_TEXT_KEYS = ["text", "label", "name", "title", "value", "content"];
+var firstText = (src) => {
+  for (const k of QUESTION_KEYS) {
+    const val = src[k];
+    if (typeof val === "string" && val.trim() && !isMediaLink(val.trim())) return val.trim().slice(0, MAX_TEXT_STRING);
+  }
+  return "";
+};
+var deriveQuestion = (screen) => {
+  const top = firstText(screen);
+  if (top) return top;
+  for (const val of Object.values(screen)) {
+    if (isPlainObject(val)) {
+      const nested = firstText(val);
+      if (nested) return nested;
+    }
+  }
+  return "";
+};
+var deriveCorrectTexts = (screen) => {
+  const out = [];
+  const scan = (arr) => {
+    if (!Array.isArray(arr)) return;
+    for (const el of arr) {
+      if (!isPlainObject(el) || el.isCorrect !== true) continue;
+      for (const k of ANSWER_TEXT_KEYS) {
+        const t = el[k];
+        if (typeof t === "string" && t.trim() && !isMediaLink(t.trim())) {
+          out.push(t.trim());
+          break;
+        }
+      }
+    }
+  };
+  for (const k of ANSWER_ARRAY_KEYS) scan(screen[k]);
+  for (const val of Object.values(screen)) {
+    if (isPlainObject(val)) for (const k of ANSWER_ARRAY_KEYS) scan(val[k]);
+  }
+  return out.slice(0, 20);
+};
 var toAiScreenView = (screen) => {
   const editable = isEditableType(screen.type);
-  const base = { id: screen.id, type: screen.type, editable };
+  const base = {
+    id: screen.id,
+    type: screen.type,
+    typeLabel: screenTypeLabel(screen.type),
+    kind: screenKind(screen.type),
+    editable
+  };
   if (screen.type === "c1_multiple_choice" || screen.type === "c9_true_false") {
     const options = screen.options;
     const idx = Array.isArray(options) && typeof screen.correctAnswer === "string" ? options.indexOf(screen.correctAnswer) : -1;
@@ -2879,7 +4528,7 @@ var toAiScreenView = (screen) => {
     const vs = isPlainObject(screen.visualLessonScreen) ? screen.visualLessonScreen : {};
     const merged = { ...screen, ...vs, ...cs };
     const heading = merged.heading || screen.question || screen.title || "";
-    const contentBody = merged.contentBody || merged.explanation || screen.explanation || "";
+    const contentBody = merged.contentBody || asText(merged.explanation) || getExplanationText(screen);
     const subheading = merged.subheading || "";
     const badge = merged.badge || "";
     const quote = merged.quote || "";
@@ -2902,7 +4551,7 @@ var toAiScreenView = (screen) => {
       ...base,
       title: story.title || screen.question || "",
       panels: sanitize(story.panels) || [],
-      takeaway: story.takeaway || screen.explanation || ""
+      takeaway: story.takeaway || getExplanationText(screen)
     };
   }
   if (screen.type === "visual_analogy") {
@@ -2914,7 +4563,7 @@ var toAiScreenView = (screen) => {
       conceptRight: va.conceptRight || "",
       explanationLeft: va.explanationLeft || "",
       explanationRight: va.explanationRight || "",
-      mainExplanation: va.mainExplanation || screen.explanation || ""
+      mainExplanation: va.mainExplanation || getExplanationText(screen)
     };
   }
   if (screen.type === "student_story") {
@@ -2924,7 +4573,7 @@ var toAiScreenView = (screen) => {
       studentName: ss.studentName || "",
       scenario: ss.scenario || screen.question || "",
       outcome: ss.outcome || "",
-      quote: ss.quote || screen.explanation || ""
+      quote: ss.quote || getExplanationText(screen)
     };
   }
   if (screen.type === "image_explainer") {
@@ -2932,7 +4581,7 @@ var toAiScreenView = (screen) => {
     return {
       ...base,
       title: ie.title || screen.question || "",
-      text: ie.text || screen.explanation || "",
+      text: ie.text || getExplanationText(screen),
       caption: ie.caption || ""
     };
   }
@@ -2941,7 +4590,7 @@ var toAiScreenView = (screen) => {
     return {
       ...base,
       headline: ff.headline || screen.question || "",
-      text: ff.text || screen.explanation || "",
+      text: ff.text || getExplanationText(screen),
       triviaSource: ff.triviaSource || ""
     };
   }
@@ -2950,7 +4599,7 @@ var toAiScreenView = (screen) => {
     return {
       ...base,
       title: ms.title || screen.question || "",
-      explanation: ms.explanation || screen.explanation || ""
+      explanation: asText(ms.explanation) || getExplanationText(screen)
     };
   }
   if (screen.type === "before_after_story") {
@@ -2962,7 +4611,7 @@ var toAiScreenView = (screen) => {
       beforeText: bas.beforeText || "",
       afterTitle: bas.afterTitle || "",
       afterText: bas.afterText || "",
-      takeaway: bas.takeaway || screen.explanation || ""
+      takeaway: bas.takeaway || getExplanationText(screen)
     };
   }
   if (screen.type === "ai_around_you") {
@@ -2973,34 +4622,58 @@ var toAiScreenView = (screen) => {
       examples: sanitize(aay.examples) || []
     };
   }
-  if (screen.type === "fill_in_blank" || screen.type === "tap_right_answer") {
+  if (screen.type === "fill_in_blank" || screen.type === "tap_right_answer" || screen.type === "c2_fill_in_blank" || screen.type === "c16_eliminate_wrong") {
+    const options = screen.options;
+    const isObjOpts = Array.isArray(options) && options.some((o) => isPlainObject(o) && typeof o.text === "string");
+    const optionTexts = isObjOpts ? options.map((o) => String(o?.text ?? "")) : Array.isArray(options) ? options : [];
+    const idx = isObjOpts ? options.findIndex((o) => o?.isCorrect === true) : Array.isArray(options) && typeof screen.correctAnswer === "string" ? options.indexOf(screen.correctAnswer) : -1;
     return {
       ...base,
-      question: screen.question || "",
-      correctAnswer: screen.correctAnswer ?? "",
-      options: screen.options || [],
+      question: screen.question || screen.sentence || "",
+      options: optionTexts,
+      correctOptionIndex: idx >= 0 ? idx : null,
+      ...idx < 0 && screen.correctAnswer !== void 0 ? { correctAnswer: screen.correctAnswer } : {},
       explanation: getExplanationText(screen)
     };
   }
-  if (screen.type === "match_pairs") {
+  if (screen.type === "c3_sentence_builder") {
     return {
       ...base,
       question: screen.question || "",
-      pairs: sanitize(screen.pairs) || [],
+      targetSentence: screen.targetSentence || "",
+      chipsCorrect: sanitize(screen.chipsCorrect) || [],
+      chipsDistractor: sanitize(screen.chipsDistractor) || [],
       explanation: getExplanationText(screen)
     };
   }
-  if (screen.type === "sort_sequence") {
+  if (screen.type === "match_pairs" || screen.type === "c4_concept_matcher") {
+    const rawPairs = screen.pairs || screen.matchingPairs || screen.conceptPairs || screen.options || screen.items;
     return {
       ...base,
       question: screen.question || "",
-      steps: sanitize(screen.steps) || [],
+      pairs: sanitize(rawPairs) || [],
+      explanation: getExplanationText(screen)
+    };
+  }
+  if (screen.type === "sort_sequence" || screen.type === "c6_timeline_sort" || screen.type === "c7_sequence_builder") {
+    return {
+      ...base,
+      question: screen.question || "",
+      steps: sanitize(screen.steps || screen.items) || [],
       correctOrder: screen.correctOrder || [],
       explanation: getExplanationText(screen)
     };
   }
   const { id: _id, type: _type, ...rest } = screen;
-  return { ...base, ...sanitize(rest) };
+  const clean = sanitize(rest);
+  const extras = {};
+  if (typeof clean.question !== "string" || !clean.question) {
+    const q = deriveQuestion(rest);
+    if (q) extras.question = q;
+  }
+  const correct = deriveCorrectTexts(rest);
+  if (correct.length) extras.correctOptionTexts = correct;
+  return { ...base, ...clean, ...extras };
 };
 var resolveScope = (modules, scope) => {
   const out = [];
@@ -3038,6 +4711,71 @@ var serializeView = (view) => {
   }
   return { json };
 };
+var chunkScopeView = (scoped, maxChars = MAX_CONTEXT_CHARS) => {
+  const chunks = [];
+  let currentUnits = [];
+  const pushCurrent = () => {
+    if (currentUnits.length > 0) {
+      chunks.push({ units: currentUnits });
+      currentUnits = [];
+    }
+  };
+  const appendLesson = (unitId, unitTitle, lessonView) => {
+    const candidateUnits = [...currentUnits];
+    const existingUnitIdx = candidateUnits.findIndex((u) => u.id === unitId);
+    if (existingUnitIdx >= 0) {
+      candidateUnits[existingUnitIdx] = {
+        ...candidateUnits[existingUnitIdx],
+        lessons: [...candidateUnits[existingUnitIdx].lessons, lessonView]
+      };
+    } else {
+      candidateUnits.push({ id: unitId, title: unitTitle, lessons: [lessonView] });
+    }
+    const serialized = JSON.stringify({ units: candidateUnits });
+    if (serialized.length <= maxChars) {
+      currentUnits = candidateUnits;
+      return true;
+    }
+    return false;
+  };
+  for (const m of scoped) {
+    const unitTitle = m.title ?? m.name;
+    for (const l of m.lessons || []) {
+      const lessonView = {
+        id: l.id,
+        title: l.title,
+        screens: (l.challenges || []).map(toAiScreenView)
+      };
+      if (appendLesson(m.id, unitTitle, lessonView)) continue;
+      pushCurrent();
+      if (appendLesson(m.id, unitTitle, lessonView)) continue;
+      let screenSlice = [];
+      for (const s of lessonView.screens) {
+        const nextSlice = [...screenSlice, s];
+        const candidate = {
+          units: [{ id: m.id, title: unitTitle, lessons: [{ id: l.id, title: l.title, screens: nextSlice }] }]
+        };
+        if (JSON.stringify(candidate).length <= maxChars) {
+          screenSlice = nextSlice;
+        } else {
+          if (screenSlice.length > 0) {
+            chunks.push({
+              units: [{ id: m.id, title: unitTitle, lessons: [{ id: l.id, title: l.title, screens: screenSlice }] }]
+            });
+          }
+          screenSlice = [s];
+        }
+      }
+      if (screenSlice.length > 0) {
+        chunks.push({
+          units: [{ id: m.id, title: unitTitle, lessons: [{ id: l.id, title: l.title, screens: screenSlice }] }]
+        });
+      }
+    }
+  }
+  pushCurrent();
+  return chunks;
+};
 var listAuditableScreens = (scoped) => {
   const items = [];
   let skipped = 0;
@@ -3056,6 +4794,7 @@ var MAX_INSTRUCTION_CHARS = 2e3;
 var MAX_HISTORY_TURNS = 10;
 var AUDIT_BATCH_SIZE = 12;
 var AUDIT_MAX_SCREENS = 120;
+var MAX_ASK_CHUNKS = 8;
 var MAX_FINDINGS_PER_BATCH = 50;
 var CopilotInputError = class extends Error {
   constructor(message, status = 400) {
@@ -3084,14 +4823,55 @@ var parseHistory = (raw) => {
   if (!Array.isArray(raw)) return [];
   return raw.filter((t) => isPlainObject(t) && (t.role === "user" || t.role === "assistant") && typeof t.text === "string").slice(-MAX_HISTORY_TURNS).map((t) => ({ role: t.role, text: t.text.slice(0, MAX_INSTRUCTION_CHARS) }));
 };
-var prepare = (modulesRaw, scopeRaw) => {
+var resolveScopeOnly = (modulesRaw, scopeRaw) => {
   const scope = parseScope(scopeRaw);
   const resolved = resolveScope(parseModules(modulesRaw), scope);
   if (resolved.error) throw new CopilotInputError(resolved.error);
-  const scoped = resolved.modules;
+  return { scope, scoped: resolved.modules };
+};
+var prepare = (modulesRaw, scopeRaw) => {
+  const { scope, scoped } = resolveScopeOnly(modulesRaw, scopeRaw);
   const ser = serializeView(buildScopeView(scoped));
   if ("error" in ser) throw new CopilotInputError(ser.error, 413);
   return { scope, scoped, contextJson: ser.json };
+};
+var runAskChunked = async (llm, scoped, question, history, maxChars = MAX_CONTEXT_CHARS) => {
+  const chunks = chunkScopeView(scoped, maxChars);
+  if (chunks.length > MAX_ASK_CHUNKS) {
+    throw new CopilotInputError(
+      `Selection is too large to analyze at once (${chunks.length} parts, max ${MAX_ASK_CHUNKS}). Select a smaller unit or a single lesson.`,
+      413
+    );
+  }
+  const notes = [];
+  for (let i = 0; i < chunks.length; i++) {
+    const chunkJson = JSON.stringify(chunks[i]);
+    const user = `CURRICULUM PART ${i + 1} OF ${chunks.length}:
+${chunkJson}
+
+${history ? `CHAT SO FAR:
+${history}
+
+` : ""}ADMIN QUESTION:
+${question}
+
+Return ONLY concise factual notes from this part that are relevant to answering the admin's question. Mention lesson/screen ids.`;
+    const note = (await llm.generate({ system: ASK_SYSTEM, user })).trim();
+    if (note) notes.push(`[Part ${i + 1}]
+${note}`);
+  }
+  const combineUser = `NOTES FROM ${chunks.length} CURRICULUM PARTS:
+${notes.join("\n\n")}
+
+${history ? `CHAT SO FAR:
+${history}
+
+` : ""}ADMIN QUESTION:
+${question}
+
+Combine the notes above into a clear, concise final answer for the admin.`;
+  const answer = (await llm.generate({ system: ASK_SYSTEM, user: combineUser })).trim();
+  return answer || "No answer was returned. Please try again.";
 };
 var safeJson = (raw) => {
   try {
@@ -3101,11 +4881,17 @@ var safeJson = (raw) => {
   }
 };
 var runAsk = async (llm, input) => {
-  const { contextJson } = prepare(input.modules, input.scope);
+  const { scoped } = resolveScopeOnly(input.modules, input.scope);
   const question = cleanText(input.question, "question");
   const history = parseHistory(input.history).map((t) => `${t.role === "user" ? "Admin" : "Copilot"}: ${t.text}`).join("\n");
+  const maxChars = typeof input.maxChars === "number" && input.maxChars > 0 ? input.maxChars : MAX_CONTEXT_CHARS;
+  const json = JSON.stringify(buildScopeView(scoped));
+  if (json.length > maxChars) {
+    const answer2 = await runAskChunked(llm, scoped, question, history, maxChars);
+    return { answer: answer2 };
+  }
   const user = `CURRICULUM (selected scope):
-${contextJson}
+${json}
 
 ${history ? `CHAT SO FAR:
 ${history}
@@ -3236,17 +5022,9 @@ var isAuditMessage = (msg) => {
   return false;
 };
 var runChat = async (llm, input) => {
-  const { scope, scoped, contextJson } = prepare(input.modules, input.scope);
+  const { scope, scoped } = resolveScopeOnly(input.modules, input.scope);
   const message = cleanText(input.message, "message");
   const history = parseHistory(input.history).map((t) => `${t.role === "user" ? "Admin" : "Copilot"}: ${t.text}`).join("\n");
-  const user = `CURRICULUM (selected scope):
-${contextJson}
-
-${history ? `CHAT SO FAR:
-${history}
-
-` : ""}ADMIN MESSAGE:
-${message}`;
   const isAuditIntent = isAuditMessage(message);
   if (isAuditIntent) {
     const auditRes = await runAudit(llm, {
@@ -3264,6 +5042,20 @@ ${message}`;
       skippedUnsupported: auditRes.skippedUnsupported
     };
   }
+  const maxChars = typeof input.maxChars === "number" && input.maxChars > 0 ? input.maxChars : MAX_CONTEXT_CHARS;
+  const contextJson = JSON.stringify(buildScopeView(scoped));
+  if (contextJson.length > maxChars) {
+    const answer = await runAskChunked(llm, scoped, message, history, maxChars);
+    return { intent: "ask", reply: answer };
+  }
+  const user = `CURRICULUM (selected scope):
+${contextJson}
+
+${history ? `CHAT SO FAR:
+${history}
+
+` : ""}ADMIN MESSAGE:
+${message}`;
   let raw = await llm.generate({ system: CHAT_SYSTEM, user, json: true });
   let parsedJson = safeJson(raw);
   let retried = false;
@@ -3330,6 +5122,135 @@ Your previous response was not valid JSON. Return ONLY valid JSON with "intent" 
   };
 };
 
+// src/lib/copilot/server/finalize.ts
+var TRANSLATE_SYSTEM = `You translate short educational text for school students (ages 8-14) from English into Marathi and Hinglish.
+Return ONLY valid JSON, no markdown:
+{"marathi":"<natural Marathi translation in Devanagari script>","hinglish":"<natural conversational Hinglish in Latin script>"}
+Rules:
+- Keep the exact meaning, friendly tone, and simplicity for kids.
+- Never output URLs, hashes, HTML, or extra keys.`;
+function getSpokenEnglishText(screen) {
+  const exp = getExplanationText(screen);
+  if (exp && exp.trim()) return exp.trim();
+  if (typeof screen.question === "string" && screen.question.trim()) return screen.question.trim();
+  const cs = isPlainObject(screen.contentScreen) ? screen.contentScreen : {};
+  if (typeof cs.contentBody === "string" && cs.contentBody.trim()) return cs.contentBody.trim();
+  if (typeof cs.heading === "string" && cs.heading.trim()) return cs.heading.trim();
+  return "";
+}
+function parseTranslationJson(raw) {
+  try {
+    const cleaned = raw.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+    const parsed = JSON.parse(cleaned);
+    if (isPlainObject(parsed)) {
+      return {
+        marathi: typeof parsed.marathi === "string" ? parsed.marathi.trim() : void 0,
+        hinglish: typeof parsed.hinglish === "string" ? parsed.hinglish.trim() : void 0
+      };
+    }
+  } catch {
+  }
+  return null;
+}
+function applyTranslationsToScreen(screen, englishText, translations) {
+  const prevExp = isPlainObject(screen.explanation) ? screen.explanation : {};
+  const nextExplanation = {
+    ...prevExp,
+    text: prevExp.text || englishText,
+    autoTranslated: true,
+    english: {
+      ...isPlainObject(prevExp.english) ? prevExp.english : {},
+      text: englishText
+    },
+    marathi: {
+      ...isPlainObject(prevExp.marathi) ? prevExp.marathi : {},
+      text: translations.marathi,
+      autoTranslated: true
+    },
+    hinglish: {
+      ...isPlainObject(prevExp.hinglish) ? prevExp.hinglish : {},
+      text: translations.hinglish,
+      autoTranslated: true
+    }
+  };
+  return {
+    ...screen,
+    explanation: nextExplanation,
+    explanation_marathi: translations.marathi,
+    explanation_marathi_speech_script: translations.marathi,
+    explanation_speech_script: translations.hinglish
+  };
+}
+async function finalizeScreens(deps, input) {
+  const results = [];
+  for (const item of input.screens) {
+    const { lessonId, screen } = item;
+    const englishText = getSpokenEnglishText(screen);
+    if (!englishText) {
+      results.push({
+        lessonId,
+        screenId: screen.id,
+        status: "ok",
+        screen
+      });
+      continue;
+    }
+    try {
+      const raw = await deps.llm.generate({
+        system: TRANSLATE_SYSTEM,
+        user: `Translate this educational text:
+${englishText}`,
+        json: true
+      });
+      const parsed = parseTranslationJson(raw);
+      if (!parsed?.marathi || !parsed?.hinglish) {
+        throw new Error("Translation response was missing Marathi or Hinglish text.");
+      }
+      const translatedScreen = applyTranslationsToScreen(screen, englishText, {
+        marathi: parsed.marathi,
+        hinglish: parsed.hinglish
+      });
+      const audioRes = await deps.generateAudio({
+        lessonId,
+        screenId: screen.id,
+        screenData: translatedScreen,
+        approvedTexts: {
+          english: englishText,
+          marathi: parsed.marathi,
+          hinglish: parsed.hinglish
+        }
+      });
+      if (audioRes.error || !audioRes.audioNarrations) {
+        throw new Error(audioRes.error || "Audio generation failed.");
+      }
+      const finalScreen = {
+        ...translatedScreen,
+        audioNarrations: audioRes.audioNarrations
+      };
+      results.push({
+        lessonId,
+        screenId: screen.id,
+        status: "ok",
+        screen: finalScreen,
+        translations: {
+          marathi: parsed.marathi,
+          hinglish: parsed.hinglish
+        }
+      });
+    } catch (err) {
+      const staleScreen = markAudioStale(screen).screen;
+      results.push({
+        lessonId,
+        screenId: screen.id,
+        status: "failed",
+        screen: staleScreen,
+        error: err?.message || "Finalize failed"
+      });
+    }
+  }
+  return { results };
+}
+
 // src/lib/copilot/server/routes.ts
 var defaultAdapter = () => {
   const key = process.env.GEMINI_API_KEY;
@@ -3342,10 +5263,13 @@ var registerCopilotRoutes = (app, deps) => {
       const why = process.env.ADMIN_DEBUG === "1" ? req.adminDenyReason : void 0;
       return res.status(403).json({ success: false, error: "Unauthorized: Admin access required", ...why ? { reason: why } : {} });
     }
+    if (deps.rateLimit && !await deps.rateLimit(req, res)) {
+      return;
+    }
     const llm = (deps.adapterFactory ?? defaultAdapter)();
     if (!llm) return res.status(500).json({ success: false, error: "GEMINI_API_KEY is missing." });
     try {
-      const data = await fn(llm, req.body || {});
+      const data = await fn(llm, req.body || {}, req);
       return res.json({ success: true, ...data });
     } catch (e) {
       if (e instanceof CopilotInputError) return res.status(e.status).json({ success: false, error: e.message });
@@ -3358,6 +5282,40 @@ var registerCopilotRoutes = (app, deps) => {
   app.post("/api/copilot/action", handle("action", (llm, b) => runAction(llm, b)));
   app.post("/api/copilot/audit", handle("audit", (llm, b) => runAudit(llm, b)));
   app.post("/api/copilot/chat", handle("chat", (llm, b) => runChat(llm, b)));
+  app.post(
+    "/api/copilot/finalize",
+    handle("finalize", async (llm, b, req) => {
+      const screens = Array.isArray(b?.screens) ? b.screens : null;
+      if (!screens || screens.length === 0) {
+        throw new CopilotInputError("screens array is required.");
+      }
+      const generateAudio = deps.audioGenerator ?? (async ({ lessonId, screenId, screenData, approvedTexts }) => {
+        const port = process.env.PORT || 3e3;
+        const authHeader = req.headers.authorization;
+        const headers = { "Content-Type": "application/json" };
+        if (typeof authHeader === "string" && authHeader) {
+          headers["Authorization"] = authHeader;
+        }
+        const resp = await fetch(`http://127.0.0.1:${port}/api/admin/generate-screen-narration`, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            lessonId,
+            screenId,
+            screenData,
+            targetLanguage: "all",
+            approvedTexts
+          })
+        });
+        const out = await resp.json().catch(() => ({}));
+        if (!resp.ok || !out?.success || !out?.audioNarrations) {
+          return { error: out?.error || `Audio generation failed (${resp.status})` };
+        }
+        return { audioNarrations: out.audioNarrations };
+      });
+      return finalizeScreens({ llm, generateAudio }, { screens });
+    })
+  );
 };
 
 // src/lib/errorUtils.ts
@@ -5310,6 +7268,70 @@ var DAILY_BONUS_QUEST = {
   color: "bg-amber-600"
 };
 
+// src/lib/aiRateLimit.ts
+var RATE_LIMIT_LUA_SCRIPT = `
+      local current = redis.call('INCR', KEYS[1])
+      if current == 1 then
+          redis.call('EXPIRE', KEYS[1], ARGV[1])
+      end
+      return current
+    `;
+function createAiRateLimiter(options) {
+  const windowSeconds = options.windowSeconds ?? 60;
+  const windowMs = windowSeconds * 1e3;
+  const redisTimeoutMs = options.redisTimeoutMs ?? 2e3;
+  const now = options.now ?? Date.now;
+  const memoryStore = /* @__PURE__ */ new Map();
+  let nextSweepAt = 0;
+  let loggedRedisMissing = false;
+  function sweepExpired(at) {
+    if (at < nextSweepAt) return;
+    for (const [key, entry] of memoryStore) {
+      if (entry.resetAt <= at) memoryStore.delete(key);
+    }
+    nextSweepAt = at + windowMs;
+  }
+  function checkInMemory(key, maxRequests) {
+    const at = now();
+    sweepExpired(at);
+    let entry = memoryStore.get(key);
+    if (!entry || entry.resetAt <= at) {
+      entry = { count: 0, resetAt: at + windowMs };
+      memoryStore.set(key, entry);
+    }
+    entry.count += 1;
+    return { allowed: entry.count <= maxRequests, source: "memory", count: entry.count };
+  }
+  async function check(identifier, maxRequests) {
+    const key = `ratelimit:ai:${identifier}`;
+    const redis2 = options.getRedis();
+    if (!redis2) {
+      if (!loggedRedisMissing) {
+        loggedRedisMissing = true;
+        options.onRedisError?.("redis_rate_limit_unavailable", new Error("Redis client is null; using in-memory AI rate limit"));
+      }
+      return checkInMemory(key, maxRequests);
+    }
+    let timer;
+    try {
+      const result = await Promise.race([
+        redis2.eval(RATE_LIMIT_LUA_SCRIPT, 1, key, windowSeconds),
+        new Promise((_, reject2) => {
+          timer = setTimeout(() => reject2(new Error("Redis operation timeout")), redisTimeoutMs);
+        })
+      ]);
+      const currentCount = Number(result) || 1;
+      return { allowed: currentCount <= maxRequests, source: "redis", count: currentCount };
+    } catch (err) {
+      options.onRedisError?.("redis_rate_limit_error", err);
+      return checkInMemory(key, maxRequests);
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+  return { check, memoryStore };
+}
+
 // server.app.ts
 dotenv.config();
 function getMatchingIllustrationUrl2(topic, details) {
@@ -5512,7 +7534,12 @@ async function startServer() {
       return deny("exception");
     }
   }
-  const aiRateLimitMap = /* @__PURE__ */ new Map();
+  const aiRateLimiter = createAiRateLimiter({
+    getRedis: () => redis,
+    windowSeconds: 60,
+    redisTimeoutMs: 2e3,
+    onRedisError: (operation, err) => logProductionError(operation, "server.app.ts", "network", err)
+  });
   function getNormalizedIpHash(req) {
     const rawIp = req.ip || req.socket.remoteAddress || "unknown";
     let cleanIp = rawIp.replace(/^::ffff:/, "").trim();
@@ -5546,33 +7573,9 @@ async function startServer() {
       }
     }
     const identifier = userId ? `user:${userId}` : `ip_hash:${getNormalizedIpHash(req)}`;
-    const key = `ratelimit:ai:${identifier}`;
-    const windowSeconds = 60;
-    const rateLimitLuaScript = `
-      local current = redis.call('INCR', KEYS[1])
-      if current == 1 then
-          redis.call('EXPIRE', KEYS[1], ARGV[1])
-      end
-      return current
-    `;
-    try {
-      if (!redis) {
-        logProductionError("redis_rate_limit_unavailable", "server.app.ts", "network", new Error("Redis client is null"));
-        res.status(503).json({ success: false, error: "Service temporarily unavailable due to high load. Please try again later." });
-        return false;
-      }
-      const result = await Promise.race([
-        redis.eval(rateLimitLuaScript, 1, key, windowSeconds),
-        new Promise((_, reject2) => setTimeout(() => reject2(new Error("Redis operation timeout")), 2e3))
-      ]);
-      const currentCount = Number(result) || 1;
-      if (currentCount > maxRequests) {
-        res.status(429).json({ success: false, error: "Rate limit exceeded: Too many AI requests. Please wait a minute." });
-        return false;
-      }
-    } catch (redisErr) {
-      logProductionError("redis_rate_limit_error", "server.app.ts", "network", redisErr);
-      res.status(503).json({ success: false, error: "Service temporarily unavailable due to high load. Please try again later." });
+    const { allowed } = await aiRateLimiter.check(identifier, maxRequests);
+    if (!allowed) {
+      res.status(429).json({ success: false, error: "Rate limit exceeded: Too many AI requests. Please wait a minute." });
       return false;
     }
     return true;
@@ -5716,17 +7719,75 @@ async function startServer() {
   let curriculumMemoryCache = null;
   const CURRICULUM_CACHE_TTL_MS = 60 * 1e3;
   app.get("/api/database/curriculum", async (req, res) => {
+    const startMs = Date.now();
     res.setHeader("Content-Type", "application/json");
-    res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+    const isLight = req.query.light === "1" || req.query.light === "true";
+    res.setHeader(
+      "Cache-Control",
+      isLight ? "public, s-maxage=60, stale-while-revalidate=600" : "no-cache, no-store, must-revalidate"
+    );
     const forceFresh = req.query.fresh === "true" || req.query.fresh === "1";
+    const redisKey = isLight ? "curriculum_light" : "curriculum_data";
     if (!forceFresh && redis) {
       try {
-        const cached = await redis.get("curriculum_data");
+        const cached = await redis.get(redisKey);
         if (cached) {
+          const elapsedMs = Date.now() - startMs;
+          const bytes = Buffer.byteLength(cached, "utf8");
+          res.setHeader("Server-Timing", `redis;dur=${elapsedMs}`);
+          console.log(`[Curriculum${isLight ? ":light" : ""}] redis hit: ${bytes} bytes in ${elapsedMs}ms`);
           return res.json(JSON.parse(cached));
         }
       } catch (err) {
         logProductionError("redis_get", "server.ts", "network", err);
+      }
+    }
+    if (isLight) {
+      try {
+        const client = getSupabaseServer();
+        if (!client) {
+          return res.status(503).json({ success: false, error: "Database not configured" });
+        }
+        const LIGHT_COLS_PRIMARY = "id, module_id, learning_path_id, title, description, difficulty, xp_reward, order_index";
+        const LIGHT_COLS_FALLBACK = "id, module_id, title, description, difficulty, xp_reward, order_index";
+        const [modulesRes, lessonsRes] = await Promise.all([
+          client.from("modules").select("*").order("order", { ascending: true }),
+          client.from("lessons").select(LIGHT_COLS_PRIMARY).order("order_index", { ascending: true })
+        ]);
+        let modulesData = modulesRes.data || [];
+        let lessonsData = lessonsRes.data || [];
+        if (modulesRes.error && modulesData.length === 0) {
+          const mRetry = await client.from("modules").select("*");
+          modulesData = mRetry.data || [];
+        }
+        if (lessonsRes.error) {
+          const lRetry = await client.from("lessons").select(LIGHT_COLS_FALLBACK).order("order_index", { ascending: true });
+          if (lRetry.error) {
+            const lRetry2 = await client.from("lessons").select(LIGHT_COLS_FALLBACK);
+            lessonsData = lRetry2.data || [];
+          } else {
+            lessonsData = lRetry.data || [];
+          }
+        }
+        const responsePayload = {
+          success: true,
+          light: true,
+          modules: modulesData,
+          lessons: lessonsData
+        };
+        const payloadJson = JSON.stringify(responsePayload);
+        const bytes = Buffer.byteLength(payloadJson, "utf8");
+        const elapsedMs = Date.now() - startMs;
+        res.setHeader("Server-Timing", `db;dur=${elapsedMs}`);
+        console.log(`[Curriculum:light] fresh: ${bytes} bytes in ${elapsedMs}ms`);
+        if (lessonsData.length > 0) {
+          await redis?.set("curriculum_light", payloadJson, "EX", CACHE_TTL).catch((err) => logProductionError("redis_set", "server.ts", "network", err));
+        }
+        return res.json(responsePayload);
+      } catch (err) {
+        logProductionError("fetch_curriculum_light", "server.ts", "server", err);
+        console.error("[Curriculum:light Fetch Error]:", err);
+        return res.status(500).json({ success: false, error: err?.message || "Failed to fetch light curriculum" });
       }
     }
     try {
@@ -5782,8 +7843,13 @@ async function startServer() {
         lessons: lessonsData
       };
       if (warnings.length > 0) responsePayload.warnings = warnings;
+      const payloadJson = JSON.stringify(responsePayload);
+      const bytes = Buffer.byteLength(payloadJson, "utf8");
+      const elapsedMs = Date.now() - startMs;
+      res.setHeader("Server-Timing", `db;dur=${elapsedMs}`);
+      console.log(`[Curriculum] fresh: ${bytes} bytes in ${elapsedMs}ms`);
       if (lessonsData.length > 0) {
-        await redis?.set("curriculum_data", JSON.stringify(responsePayload), "EX", CACHE_TTL).catch((err) => logProductionError("redis_set", "server.ts", "network", err));
+        await redis?.set("curriculum_data", payloadJson, "EX", CACHE_TTL).catch((err) => logProductionError("redis_set", "server.ts", "network", err));
       }
       return res.json(responsePayload);
     } catch (err) {
@@ -5794,6 +7860,7 @@ async function startServer() {
   });
   app.get("/api/database/lessons/:id", async (req, res) => {
     res.setHeader("Content-Type", "application/json");
+    res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
     try {
       const client = getSupabaseServer();
       if (!client) {
@@ -5869,7 +7936,7 @@ async function startServer() {
       return res.status(403).json({ success: false, error: "Unauthorized: Admin access required" });
     }
     res.setHeader("Content-Type", "application/json");
-    await redis?.del("curriculum_data").catch((err) => logProductionError("redis_del", "server.ts", "network", err));
+    await redis?.del("curriculum_data", "curriculum_light").catch((err) => logProductionError("redis_del", "server.ts", "network", err));
     const lessonData = req.body;
     if (!lessonData || !lessonData.id || !lessonData.module_id) {
       return res.status(400).json({ success: false, error: "Missing required lesson fields (id, module_id)" });
@@ -5921,7 +7988,7 @@ async function startServer() {
     }
     try {
       curriculumMemoryCache = null;
-      await redis?.del("curriculum_data").catch((err) => logProductionError("redis_del", "server.ts", "network", err));
+      await redis?.del("curriculum_data", "curriculum_light").catch((err) => logProductionError("redis_del", "server.ts", "network", err));
       const client = getSupabaseServer();
       if (!client) {
         return res.json({ success: true, localOnly: true, module: modData });
@@ -5946,7 +8013,7 @@ async function startServer() {
     }
     try {
       curriculumMemoryCache = null;
-      await redis?.del("curriculum_data").catch((err) => logProductionError("redis_del", "server.ts", "network", err));
+      await redis?.del("curriculum_data", "curriculum_light").catch((err) => logProductionError("redis_del", "server.ts", "network", err));
       const client = getSupabaseServer();
       if (!client) {
         return res.json({ success: true, localOnly: true, count: modules.length });
@@ -6313,7 +8380,7 @@ Strict Requirements:
     if (!moduleId) {
       return res.status(400).json({ success: false, error: "Module ID is required" });
     }
-    await redis?.del("curriculum_data").catch((err) => logProductionError("redis_del", "server.ts", "network", err));
+    await redis?.del("curriculum_data", "curriculum_light").catch((err) => logProductionError("redis_del", "server.ts", "network", err));
     try {
       const client = getSupabaseServer();
       if (!client) {
@@ -6350,7 +8417,7 @@ Strict Requirements:
     if (!lessonId) {
       return res.status(400).json({ success: false, error: "Lesson ID is required" });
     }
-    await redis.del("curriculum_data").catch(console.error);
+    await redis.del("curriculum_data", "curriculum_light").catch(console.error);
     try {
       const client = getSupabaseServer();
       if (!client) {
@@ -6362,6 +8429,8 @@ Strict Requirements:
         console.error(`[Supabase Server] Error deleting lesson ${lessonId}:`, error);
         return res.status(500).json({ success: false, error: error.message });
       }
+      await client.from("lesson_screen_audio").delete().eq("lesson_id", lessonId).catch(() => {
+      });
       console.log(`[Supabase Server] Lesson '${lessonId}' successfully deleted.`);
       return res.json({ success: true, deletedId: lessonId });
     } catch (err) {
@@ -6374,7 +8443,7 @@ Strict Requirements:
       return res.status(403).json({ success: false, error: "Unauthorized: Admin access required" });
     }
     res.setHeader("Content-Type", "application/json");
-    await redis?.del("curriculum_data").catch((err) => logProductionError("redis_del", "server.ts", "network", err));
+    await redis?.del("curriculum_data", "curriculum_light").catch((err) => logProductionError("redis_del", "server.ts", "network", err));
     return res.json({ success: true, message: "Curriculum cache cleared" });
   });
   app.get("/api/database/leaderboard", async (req, res) => {
@@ -8202,7 +10271,7 @@ spokenText: ${spoken}`);
       return res.status(500).json({ success: false, error: err.message || "Upload failed." });
     }
   });
-  registerCopilotRoutes(app, { isAdmin });
+  registerCopilotRoutes(app, { isAdmin, rateLimit: checkAiRateLimitAndAuth });
   app.post(["/api/admin/generate-screen-narration", "/api/admin/generate-screen-voice"], async (req, res) => {
     if (!await isAdmin(req)) {
       return res.status(403).json({ success: false, error: "Unauthorized: Admin access required" });
