@@ -1344,7 +1344,12 @@ function AppContent() {
   useEffect(() => {
     if (!isAdminActive) return;
     fetchProductionCurriculum()
-      .then(() => setCurriculumVersion(v => v + 1))
+      .then(() => {
+        setCurriculumVersion(v => v + 1);
+        // AdminPanel copies AI_CURRICULUM on mount (often still the light, screen-less copy)
+        // and only refreshes on this event, so tell it the full curriculum has arrived.
+        window.dispatchEvent(new Event('curriculumChanged'));
+      })
       .catch(err => console.warn('[App] Admin full curriculum load failed:', err));
   }, [isAdminActive]);
 

@@ -27,6 +27,33 @@ function cacheHydratedLesson(lesson: Lesson): void {
 }
 
 /**
+ * Copies full challenges from the current in-memory curriculum onto matching
+ * light lessons (same id), so a light reload never downgrades hydrated lessons.
+ */
+export function preserveHydratedChallenges(nextModules: Module[]): void {
+  const hydrated = new Map<string, Lesson>();
+  for (const mod of [...AI_CURRICULUM, ...PRACTICE_CURRICULUM]) {
+    for (const l of mod.lessons || []) {
+      if (l && l.id && !l.isLight && Array.isArray(l.challenges) && l.challenges.length > 0) {
+        hydrated.set(l.id.toLowerCase().trim(), l);
+      }
+    }
+  }
+  if (hydrated.size === 0) return;
+
+  for (const mod of nextModules) {
+    for (const l of mod.lessons || []) {
+      if (!l || !l.id || !l.isLight) continue;
+      const full = hydrated.get(l.id.toLowerCase().trim());
+      if (full) {
+        l.challenges = full.challenges;
+        l.isLight = false;
+      }
+    }
+  }
+}
+
+/**
  * Fetches lesson content by ID from memory cache or Supabase database.
  */
 export async function fetchLessonContentById(
@@ -389,6 +416,12 @@ async function fetchProductionCurriculumInternal(options?: { light?: boolean }):
 
     // Transform and map to Module structure with their assigned lessons
     const { aiModules, pracModules } = buildCurriculumFromRaw(modulesData, lessonsData);
+
+    // A light refresh carries no screens. Keep screens already hydrated in memory
+    // (full load, admin panel, opened lessons) instead of wiping them to [].
+    if (isLight) {
+      preserveHydratedChallenges([...aiModules, ...pracModules]);
+    }
 
     // Update the runtime curriculum variables
     AI_CURRICULUM.splice(0, AI_CURRICULUM.length, ...aiModules);
