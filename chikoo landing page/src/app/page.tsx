@@ -37,7 +37,7 @@ export default function Home() {
 
   const handleGetApp = () => {
     const PLAY_STORE =
-      "https://play.google.com/store/apps/details?id=com.mrchikoo.learn.twa";
+      "https://play.google.com/store/apps/details?id=com.learn.chikoo&referrer=utm_source%3Dmrchikoo";
     if (typeof window !== "undefined") {
       if (/Android/i.test(navigator.userAgent)) {
         window.location.href = PLAY_STORE;

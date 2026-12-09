@@ -32,7 +32,7 @@ export default function Features() {
   const handleDownloadApp = () => {
     const isAndroid = typeof navigator !== "undefined" && /Android/i.test(navigator.userAgent);
     if (isAndroid) {
-      window.location.href = "https://play.google.com/store/apps/details?id=com.mrchikoo.learn.twa";
+      window.location.href = "https://play.google.com/store/apps/details?id=com.learn.chikoo&referrer=utm_source%3Dmrchikoo";
       return;
     }
     const link = document.createElement("a");
@@ -43,7 +43,7 @@ export default function Features() {
     document.body.removeChild(link);
 
     setTimeout(() => {
-      window.open("https://play.google.com/store/apps/details?id=com.mrchikoo.learn.twa", "_blank");
+      window.open("https://play.google.com/store/apps/details?id=com.learn.chikoo&referrer=utm_source%3Dmrchikoo", "_blank");
     }, 600);
   };
 
