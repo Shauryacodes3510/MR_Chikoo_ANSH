@@ -70,11 +70,13 @@ export default function FAQSection() {
                     +
                   </span>
                 </button>
-                {isOpen && (
-                  <p className="text-slate-600 mt-3 leading-relaxed text-sm">
-                    {item.a}
-                  </p>
-                )}
+                {/* Always in the HTML (for crawlers); just hidden when closed. */}
+                <p
+                  hidden={!isOpen}
+                  className="text-slate-600 mt-3 leading-relaxed text-sm"
+                >
+                  {item.a}
+                </p>
               </div>
             );
           })}
