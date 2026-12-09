@@ -1,7 +1,23 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_CONTENT_TYPE = "image/png";
+
+let logoCache: string | null = null;
+
+/**
+ * The Mr Chikoo bear logo as a PNG data URL (next/og can't render WebP).
+ * Read from public/ at build/render time so no network fetch is needed.
+ */
+export function chikooLogoDataUrl(): string {
+  if (!logoCache) {
+    const png = readFileSync(join(process.cwd(), "public/assets/chikoo-logo-256.png"));
+    logoCache = `data:image/png;base64,${png.toString("base64")}`;
+  }
+  return logoCache;
+}
 
 /**
  * Branded 1200×630 share card: page title + "Mr Chikoo" on a blue gradient.
@@ -40,7 +56,17 @@ export function renderOgImage({ title, eyebrow }: { title: string; eyebrow: stri
         </div>
         <div style={{ display: "flex", fontSize, fontWeight: 800, lineHeight: 1.1, maxWidth: 1040 }}>{title}</div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%" }}>
-          <div style={{ display: "flex", fontSize: 40, fontWeight: 800 }}>Mr Chikoo</div>
+          <div style={{ display: "flex", alignItems: "center", fontSize: 40, fontWeight: 800 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={chikooLogoDataUrl()}
+              width={64}
+              height={64}
+              alt=""
+              style={{ borderRadius: 999, background: "white", marginRight: 18 }}
+            />
+            Mr Chikoo
+          </div>
           <div style={{ display: "flex", fontSize: 28, opacity: 0.85 }}>mrchikoo.com</div>
         </div>
       </div>

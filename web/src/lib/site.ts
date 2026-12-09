@@ -26,8 +26,9 @@ export const BRAND = {
   // TODO(ansh): confirm the registered company / legal name.
   legalName: "Chikoo AI Learning Labs",
   oneLiner:
-    "Mr Chikoo is a gamified AI-learning app for students in India. Take a free 15-question AI test, learn AI through short game-like lessons, and get a verified Chikoo AI certificate for ₹9 when you score 80% or more.",
-  logo: `${SITE_URL}/assets/chikoo-logo.svg`,
+    "Mr Chikoo is a gamified AI-learning app for students in India. Take a free 15-question AI test, learn AI through short game-like lessons, and get a verified Chikoo AI certificate for ₹9 that shows your AI level.",
+  /** Blue bear mascot (512×512 PNG) — Organization logo in schema. */
+  logo: `${SITE_URL}/assets/chikoo-logo-512.png`,
   // TODO(ansh): confirm the support email domain (chikoo.ai is used in the app — is it owned?).
   email: "support@chikoo.ai",
   // TODO(ansh): city / country of the company.
@@ -44,11 +45,27 @@ export const BRAND = {
  */
 export const SOCIAL_LINKS: string[] = [PLAY_URL];
 
-/** Shared certificate facts — keep in sync with the app. */
+/**
+ * Shared certificate facts — keep in sync with the app.
+ * The test is free. Every score can get a certificate (₹9, one-time); there is
+ * no pass mark. The certificate shows a level based on the score.
+ */
 export const CERT = {
   price: 9,
   currency: "INR",
   questions: 15,
-  passPercent: 80,
-  passCount: 12,
+  /** Levels, highest first. `minPercent` is the lowest score (in %) for that level. */
+  levels: [
+    { name: "AI Master", minPercent: 80 },
+    { name: "AI Maker", minPercent: 50 },
+    { name: "AI Explorer", minPercent: 0 },
+  ],
 } as const;
+
+export type CertLevelName = (typeof CERT.levels)[number]["name"];
+
+/** Certificate level for a score of `correct` out of CERT.questions. */
+export function certLevel(correct: number): CertLevelName {
+  const pct = (correct / CERT.questions) * 100;
+  return (CERT.levels.find((l) => pct >= l.minPercent) ?? CERT.levels[CERT.levels.length - 1]).name;
+}

@@ -5,16 +5,13 @@ import { signupUrl } from "@/lib/cta";
 
 /**
  * Site-wide footer: all hubs + legal pages (seo-aeo-plan/02-technical-seo.md §7).
- * Pending (Phase 2, not built yet): /learn-ai, /ai-test, /ai-certificate, /parents,
- * /pricing, /about, /faq, /privacy, /terms, /refund-policy, /contact.
- * /blog, /compare, /glossary come from the content engine (task 1.6).
+ * /compare is deliberately not linked until its pages are verified.
  */
 const EXPLORE_LINKS = [
   { href: "/learn-ai", label: "Learn AI" },
   { href: "/ai-test", label: "AI Test" },
   { href: "/ai-certificate", label: "Certificate" },
   { href: "/blog", label: "Blog" },
-  { href: "/compare", label: "Compare" },
   { href: "/glossary", label: "Glossary" },
   { href: "/parents", label: "For Parents" },
 ];
@@ -43,7 +40,14 @@ export default function Footer({ campaign = "home" }: FooterProps) {
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-16">
           <div className="flex flex-col items-start lg:col-span-1">
-            <Link href="/" className="flex items-center gap-2 mb-6">
+            <Link href="/" className="flex items-center gap-2.5 mb-6">
+              <Image
+                src="/assets/chikoo-logo.webp"
+                alt="Mr Chikoo logo"
+                width={40}
+                height={40}
+                className="w-10 h-10 rounded-full object-contain"
+              />
               <span className="text-2xl font-black text-[#1E3A8A] tracking-tight">
                 {BRAND.name}
               </span>

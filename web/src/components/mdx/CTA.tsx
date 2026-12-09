@@ -5,12 +5,12 @@ import type { CtaVariant } from "@/lib/content";
 const COPY: Record<CtaVariant, { title: string; text: string; button: string }> = {
   test: {
     title: "Take the free AI test",
-    text: `Mr Chikoo's AI test has ${CERT.questions} questions and is free. Score ${CERT.passPercent}% (${CERT.passCount}/${CERT.questions}) or more to unlock your Chikoo AI certificate for ₹${CERT.price}.`,
+    text: `Mr Chikoo's AI test has ${CERT.questions} questions and is free. Any score can get a Chikoo AI certificate for ₹${CERT.price} that shows your AI level (AI Explorer, AI Maker or AI Master).`,
     button: "Start the free test",
   },
   certificate: {
     title: "Get your Chikoo AI certificate",
-    text: `Pass the free ${CERT.questions}-question AI test with ${CERT.passCount}/${CERT.questions} and get an independent Chikoo student certificate for ₹${CERT.price}, with a public verification ID.`,
+    text: `Take the free ${CERT.questions}-question AI test and get an independent Chikoo student certificate for ₹${CERT.price} that shows your AI level, with a public verification ID.`,
     button: "Start free",
   },
   app: {

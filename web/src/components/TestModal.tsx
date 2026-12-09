@@ -4,6 +4,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { signupUrl } from "@/lib/cta";
+import { CERT, certLevel, type CertLevelName } from "@/lib/site";
 
 interface TestModalProps {
   isOpen: boolean;
@@ -20,13 +21,6 @@ interface Question {
 interface ShuffledOption {
   text: string;
   origIdx: number;
-}
-
-interface WindowWithHtml2Canvas extends Window {
-  html2canvas?: (
-    element: HTMLElement,
-    options?: Record<string, unknown>
-  ) => Promise<HTMLCanvasElement>;
 }
 
 const QUESTIONS: Question[] = [
@@ -182,31 +176,25 @@ const QUESTIONS: Question[] = [
   },
 ];
 
-type ModalView = "form" | "quiz" | "fail" | "pass";
+type ModalView = "form" | "quiz" | "result";
 
-const HTML2CANVAS_SRC =
-  "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
-
-// html2canvas is only needed when someone downloads a certificate, so it is
-// loaded on that click instead of on every page view.
-function loadHtml2Canvas(): Promise<WindowWithHtml2Canvas["html2canvas"]> {
-  const win = window as WindowWithHtml2Canvas;
-  if (win.html2canvas) return Promise.resolve(win.html2canvas);
-  return new Promise((resolve) => {
-    const script = document.createElement("script");
-    script.src = HTML2CANVAS_SRC;
-    script.async = true;
-    script.onload = () => resolve(win.html2canvas);
-    script.onerror = () => resolve(undefined);
-    document.head.appendChild(script);
-  });
-}
-
-function generateCertId(): string {
-  const year = new Date().getFullYear();
-  const randNum = Math.floor(1000 + Math.random() * 9000);
-  return `CHK-${year}-${randNum}`;
-}
+/** Result message per certificate level (Hinglish-friendly, a bit cheeky). */
+const LEVEL_COPY: Record<CertLevelName, { emoji: string; message: string }> = {
+  "AI Master": {
+    emoji: "🏆",
+    message: "Bhai, you really know your AI! Let's push it even further.",
+  },
+  "AI Maker": {
+    emoji: "🛠️",
+    message:
+      "Solid base! A few lessons with Mr Chikoo and you'll be an AI Master.",
+  },
+  "AI Explorer": {
+    emoji: "🧭",
+    message:
+      "Your AI knowledge is basic right now — koi baat nahi! Start Lesson 1 with Mr Chikoo and boost it.",
+  },
+};
 
 function getFormattedDate(): string {
   return new Date().toLocaleDateString("en-IN", {
@@ -239,11 +227,8 @@ export default function TestModal({
   const [score, setScore] = useState(0);
   const [shuffledOptions, setShuffledOptions] = useState<ShuffledOption[]>([]);
 
-  const [certId, setCertId] = useState("");
   const [certDate, setCertDate] = useState("");
-  const [isPaid, setIsPaid] = useState(false);
 
-  const certRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Sync body class
@@ -310,19 +295,13 @@ export default function TestModal({
       setCurrentIdx(nextIdx);
       setupQuestion(nextIdx);
     } else {
-      finishQuiz(newScore);
+      finishQuiz();
     }
   };
 
-  const finishQuiz = (finalScore: number) => {
-    if (finalScore < 12) {
-      setView("fail");
-    } else {
-      setCertId(generateCertId());
-      setCertDate(getFormattedDate());
-      setIsPaid(false);
-      setView("pass");
-    }
+  const finishQuiz = () => {
+    setCertDate(getFormattedDate());
+    setView("result");
   };
 
   const handleRetry = () => {
@@ -332,37 +311,8 @@ export default function TestModal({
     setView("quiz");
   };
 
-  // Unlock ₹9 certificate
-  const handleUnlockCertificate = () => {
-    setIsPaid(true);
-  };
-
-  // Download PNG with html2canvas
-  const handleDownloadPNG = async () => {
-    if (!certRef.current) return;
-    try {
-      const h2c = await loadHtml2Canvas();
-      if (!h2c) {
-        alert("Download tool load nahi hua. Page refresh karo ya screenshot le lo.");
-        return;
-      }
-      const canvas = await h2c(certRef.current, {
-        scale: 2,
-        backgroundColor: null,
-        useCORS: true,
-      });
-      const link = document.createElement("a");
-      link.download = `Chikoo-Certificate-${(name || "Student").replace(/\s+/g, "-")}.png`;
-      link.href = canvas.toDataURL("image/png");
-      link.click();
-    } catch (e) {
-      console.error(e);
-      alert("Certificate generate nahi ho paya. Please try again.");
-    }
-  };
-
   const getShareText = () =>
-    `I just cleared the Chikoo AI Mastery Test! 🎓🔥 Learn AI with Mr Chikoo and win gifts: ${
+    `I scored ${score}/${CERT.questions} on the free Chikoo AI Test and I'm an ${certLevel(score)}! 🎓🔥 What's your AI level? ${
       typeof window !== "undefined" ? window.location.href.split("#")[0] : ""
     }`;
 
@@ -382,7 +332,7 @@ export default function TestModal({
       if (navigator.share) {
         try {
           await navigator.share({
-            title: "Chikoo Certificate",
+            title: "My Chikoo AI level",
             text: text,
             url: url,
           });
@@ -399,6 +349,13 @@ export default function TestModal({
   if (!isOpen) return null;
 
   const displayName = name || initialName || "Your Name";
+  const level = certLevel(score);
+  const levelCopy = LEVEL_COPY[level];
+  const appHref = signupUrl({
+    medium: "home-test",
+    campaign: "home",
+    name: name || initialName,
+  });
 
   return (
     <div
@@ -428,13 +385,13 @@ export default function TestModal({
         {view === "form" && (
           <div id="v-form">
             <div className="text-xs font-bold tracking-widest text-blue-600 uppercase mb-2">
-              Free AI Mastery Test
+              Free AI Test
             </div>
             <h3 className="text-2xl font-extrabold text-slate-900 mb-1">
               Let&apos;s make your certificate
             </h3>
             <p className="text-sm text-slate-600 mb-6">
-              Add your name and photo, then clear the 15-question AI test (~7 min).
+              Add your name and photo, then take the 15-question AI test (~7 min) to see your AI level.
             </p>
 
             <label className="flex items-center gap-4 mb-5 cursor-pointer">
@@ -495,7 +452,7 @@ export default function TestModal({
                 Question {currentIdx + 1} of {QUESTIONS.length}
               </span>
               <span className="text-xs font-semibold text-slate-500">
-                Need 12 of 15 (80%) to pass
+                Every score gets a level
               </span>
             </div>
 
@@ -526,55 +483,34 @@ export default function TestModal({
           </div>
         )}
 
-        {/* 3. FAIL / RETRY VIEW (< 80%) */}
-        {view === "fail" && (
-          <div id="v-fail" className="text-center py-4">
-            <div className="text-5xl mb-3">😅</div>
-            <h3 className="text-2xl font-extrabold text-slate-900 mb-2">
-              So close!
-            </h3>
-            <p className="text-slate-600 mb-6">
-              You got <b>{score}</b>/15. You need 12 (80%) to unlock your
-              certificate. No stress, learn with Chikoo and retry anytime!
-            </p>
-            <button
-              onClick={handleRetry}
-              className="px-8 py-3.5 rounded-full bg-[#3B82F6] hover:bg-[#1D4ED8] text-white font-bold cursor-pointer shadow-md"
-            >
-              Retry the Test
-            </button>
-          </div>
-        )}
-
-        {/* 4. PASS VIEW (>= 80%) */}
-        {view === "pass" && (
-          <div id="v-pass">
+        {/* 3. RESULT VIEW (every score gets a level + certificate preview) */}
+        {view === "result" && (
+          <div id="v-result">
             <div className="text-center mb-5">
-              <div className="text-4xl mb-1">🎉</div>
+              <div className="text-4xl mb-1">{levelCopy.emoji}</div>
+              <div className="text-xs font-bold tracking-widest text-blue-600 uppercase mb-1">
+                You scored {score}/{CERT.questions}
+              </div>
               <h3 className="text-2xl font-extrabold text-slate-900">
-                You cleared the test!
+                Your level: <span className="text-amber-600">{level}</span>
               </h3>
-              <p className="text-sm text-slate-600">
-                Here&apos;s your personalized certificate.
+              <p className="text-sm text-slate-600 mt-1 max-w-sm mx-auto">
+                {levelCopy.message}
               </p>
             </div>
 
-            {/* Final Rendered Certificate */}
-            <div className="relative mb-5" ref={certRef}>
+            {/* Certificate preview (watermarked; the real one is issued in the app) */}
+            <div className="relative mb-5">
               <div className="cert-border relative overflow-hidden rounded-2xl p-6 sm:p-8 shadow-2xl text-center bg-[#FFFDF5]">
-                {!isPaid && (
-                  <div className="cert-wm">
-                    PREVIEW
-                  </div>
-                )}
+                <div className="cert-wm">PREVIEW</div>
 
                 <div className="flex items-center justify-center gap-2 mb-2">
                   <Image
-                    src="/assets/chikoo-logo.svg"
+                    src="/assets/chikoo-logo.webp"
                     alt=""
                     width={28}
                     height={28}
-                    className="w-7 h-7"
+                    className="w-7 h-7 rounded-full"
                   />
                   <span className="text-lg font-black tracking-tight text-[#1E3A8A]">
                     Chikoo
@@ -612,10 +548,12 @@ export default function TestModal({
                 <div className="mx-auto mb-3 h-px w-48 bg-slate-300"></div>
 
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-xs mx-auto">
-                  for successfully clearing the{" "}
-                  <b className="text-slate-800">Chikoo AI Mastery Test</b> and
-                  proving real AI skills.
+                  for completing the{" "}
+                  <b className="text-slate-800">Chikoo AI Test</b> at the level of
                 </p>
+                <div className="inline-block mt-2 px-4 py-1 rounded-full bg-amber-100 text-amber-800 text-sm font-black tracking-wide uppercase">
+                  {level}
+                </div>
 
                 <div className="flex items-end justify-between mt-6 px-1 sm:px-4">
                   <div className="text-left">
@@ -644,85 +582,73 @@ export default function TestModal({
                       {certDate}
                     </div>
                     <div className="text-xs font-bold text-slate-700 c-id">
-                      {certId}
+                      ID issued in the app
                     </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* ₹9 Unlock Button (shown if unpaid) */}
-            {!isPaid ? (
-              <button
-                onClick={handleUnlockCertificate}
-                className="w-full py-4 rounded-full bg-emerald-400 hover:bg-emerald-300 text-emerald-950 font-extrabold text-lg flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer shadow-lg"
-              >
-                <svg className="ico w-5 h-5">
-                  <use href="#i-lock" />
-                </svg>
-                Download Certificate · ₹9
-              </button>
-            ) : (
-              /* Download and Share (revealed after unlock) */
-              <div>
-                <button
-                  onClick={handleDownloadPNG}
-                  className="w-full py-3.5 rounded-full bg-[#3B82F6] hover:bg-[#1D4ED8] text-white font-bold mb-3 cursor-pointer flex items-center justify-center gap-2 shadow-md transition-all active:scale-95"
-                >
-                  <svg className="ico w-5 h-5">
-                    <use href="#i-download" />
-                  </svg>
-                  Download PNG
-                </button>
+            {/* ₹9 certificate is unlocked inside the app */}
+            <a
+              href={appHref}
+              className="w-full py-4 rounded-full bg-emerald-400 hover:bg-emerald-300 text-emerald-950 font-extrabold text-lg flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer shadow-lg"
+            >
+              <svg className="ico w-5 h-5">
+                <use href="#i-lock" />
+              </svg>
+              Download Certificate · ₹{CERT.price}
+            </a>
+            <p className="text-[11px] text-slate-500 text-center mt-2 leading-relaxed">
+              Your ₹{CERT.price} certificate is unlocked inside the Mr Chikoo app: pay once,
+              get your verification ID and download it anytime from your profile. No rush —
+              you can enter the app free and buy it later.
+            </p>
 
-                <div className="grid grid-cols-3 gap-2 mb-1">
-                  <button
-                    onClick={() => handleShare("wa")}
-                    className="py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm cursor-pointer shadow-sm transition-all"
-                  >
-                    WhatsApp
-                  </button>
-                  <button
-                    onClick={() => handleShare("li")}
-                    className="py-3 rounded-xl bg-[#0A66C2] hover:bg-[#095196] text-white font-bold text-sm cursor-pointer shadow-sm transition-all"
-                  >
-                    LinkedIn
-                  </button>
-                  <button
-                    onClick={() => handleShare("native")}
-                    className="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm cursor-pointer flex items-center justify-center gap-1.5 shadow-sm transition-all"
-                  >
-                    <svg className="ico w-4 h-4">
-                      <use href="#i-arrow-right" />
-                    </svg>
-                    More
-                  </button>
-                </div>
-                <p className="text-[11px] text-slate-500 text-center mt-2">
-                  Tip: download the PNG and post it on Instagram with the caption copied for you.
-                </p>
-              </div>
-            )}
+            <div className="grid grid-cols-3 gap-2 mt-4">
+              <button
+                onClick={() => handleShare("wa")}
+                className="py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm cursor-pointer shadow-sm transition-all"
+              >
+                WhatsApp
+              </button>
+              <button
+                onClick={() => handleShare("li")}
+                className="py-3 rounded-xl bg-[#0A66C2] hover:bg-[#095196] text-white font-bold text-sm cursor-pointer shadow-sm transition-all"
+              >
+                LinkedIn
+              </button>
+              <button
+                onClick={() => handleShare("native")}
+                className="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm cursor-pointer flex items-center justify-center gap-1.5 shadow-sm transition-all"
+              >
+                <svg className="ico w-4 h-4">
+                  <use href="#i-arrow-right" />
+                </svg>
+                More
+              </button>
+            </div>
 
             {/* App hand-off pre-access card */}
             <div className="mt-5 rounded-2xl bg-[#E2F0E5] p-4 text-center border border-emerald-200">
               <div className="font-extrabold text-slate-900 mb-1">
                 Your pre-access to Mr Chikoo is ready 🎁
               </div>
-              {/* TODO(ansh): rewards must say "coming soon" until the reward rules are final (honesty rule 2). */}
               <p className="text-xs text-slate-600 mb-3">
                 Jump in early and get your chance to win gifts like MacBook, iPad, headphones &amp; AI tools.
               </p>
               <a
-                href={signupUrl({
-                  medium: "home-test",
-                  campaign: "home",
-                  name: name || initialName,
-                })}
+                href={appHref}
                 className="inline-block px-7 py-3 rounded-full bg-[#1A3673] hover:bg-[#1E3A8A] text-white font-bold text-sm cursor-pointer shadow-md transition-all active:scale-95"
               >
                 Continue to Mr Chikoo
               </a>
+              <button
+                onClick={handleRetry}
+                className="block mx-auto mt-3 text-xs font-bold text-slate-600 underline underline-offset-4 hover:text-blue-700 cursor-pointer"
+              >
+                Retake test
+              </button>
             </div>
           </div>
         )}

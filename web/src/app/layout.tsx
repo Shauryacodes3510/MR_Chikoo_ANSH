@@ -28,10 +28,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Mr Chikoo — Learn AI with Games, Take a Free AI Test & Get Certified",
   description:
-    "Learn AI in short game-like lessons, take the free 15-question AI test, and get a verified Chikoo AI certificate for ₹9 when you score 80% or more.",
-  icons: {
-    icon: "/assets/chikoo-logo.svg",
-  },
+    "Learn AI in short game-like lessons, take the free 15-question AI test, see your AI level and get a verified Chikoo AI certificate for ₹9.",
 };
 
 // Site-wide entity schema. No AggregateRating / Review (honesty rule 4).

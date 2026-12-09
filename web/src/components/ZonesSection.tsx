@@ -95,10 +95,10 @@ export default function ZonesSection() {
 
         <div className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 text-center shadow-sm">
           <h3 className="text-xl font-extrabold text-slate-900 mb-1">
-            Didn&apos;t hit 80%? No stress. Learn &amp; retry! 🚀
+            AI Explorer for now? No stress. Learn &amp; level up! 🚀
           </h3>
           <p className="text-slate-600">
-            Hop into Chikoo&apos;s 1-hour interactive snackable prep hub and take the test again, as many times as you like.
+            Hop into Chikoo&apos;s 1-hour interactive snackable prep hub and retake the test as many times as you like to reach AI Maker or AI Master.
           </p>
         </div>
       </div>

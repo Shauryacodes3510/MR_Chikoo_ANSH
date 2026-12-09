@@ -42,14 +42,14 @@ export default function HowItWorks() {
               STEP 02
             </div>
             <h3 className="text-xl font-extrabold text-slate-900 mb-2">
-              Score 80%+ 🏆
+              See your AI level 🏆
             </h3>
             <p className="text-slate-600 mb-4">
-              Unlock your official certificate. If you don&apos;t hit 80%, level up with Chikoo and retry anytime!
+              Every score gets a level: AI Explorer, AI Maker or AI Master. Want a higher one? Learn with Chikoo and retry anytime!
             </p>
             <div className="flex flex-wrap gap-2 text-xs font-bold">
               <span className="bg-white border border-amber-100 rounded-full px-3 py-1">
-                Target: 12 / 15
+                No pass mark
               </span>
               <span className="bg-white border border-amber-100 rounded-full px-3 py-1">
                 Unlimited retries
@@ -65,7 +65,7 @@ export default function HowItWorks() {
               Get certified 🎓
             </h3>
             <p className="text-slate-600 mb-4">
-              Download your high-res certificate, get a permanent verification link, and flex it on LinkedIn or WhatsApp.
+              Unlock your certificate with your level for ₹9 in the app, now or later from your profile. Download it, verify it, flex it on LinkedIn or WhatsApp.
             </p>
             <div className="flex flex-wrap gap-2 text-xs font-bold">
               <span className="bg-white border border-emerald-100 rounded-full px-3 py-1">
@@ -78,11 +78,11 @@ export default function HowItWorks() {
         <div className="rounded-3xl bg-[#1A3673] text-white p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
           <div>
             <div className="text-xs font-bold tracking-widest text-emerald-300 uppercase mb-2">
-              The 80% reward
+              Every score counts
             </div>
-            <h3 className="text-3xl font-black mb-2">80% = Certificate 🎓</h3>
+            <h3 className="text-3xl font-black mb-2">Any score = Certificate 🎓</h3>
             <p className="text-blue-100 max-w-xl">
-              The test is free. Clear it and get your personalized certificate with your photo and name for just ₹9, then flex it on social media.
+              The test is free. Whatever you score, get your personalized certificate with your photo, name and AI level for just ₹9, then flex it on social media.
             </p>
           </div>
           <a

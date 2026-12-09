@@ -6,11 +6,7 @@ import Link from "next/link";
 import { playUrl } from "@/lib/site";
 import { signupUrl } from "@/lib/cta";
 
-/**
- * Site-wide IA (seo-aeo-plan/02-technical-seo.md §7).
- * Pending (Phase 2, not built yet): /learn-ai, /ai-test, /ai-certificate, /parents.
- * /blog is built by the content engine (Phase 1, task 1.6).
- */
+/** Site-wide IA (seo-aeo-plan/02-technical-seo.md §7). */
 const NAV_LINKS = [
   { href: "/learn-ai", label: "Learn AI" },
   { href: "/ai-test", label: "AI Test" },
@@ -35,11 +31,12 @@ export default function Navbar({ campaign = "home" }: NavbarProps) {
         <Link href="/" className="flex items-center gap-2.5 group">
           <div className="w-10 h-10 relative">
             <Image
-              src="/assets/chikoo-logo.svg"
+              src="/assets/chikoo-logo.webp"
               alt="Mr Chikoo logo"
               width={40}
               height={40}
-              className="w-10 h-10 object-contain transition-transform group-hover:scale-105"
+              priority
+              className="w-10 h-10 rounded-full object-contain transition-transform group-hover:scale-105"
             />
           </div>
           <span className="text-2xl font-black tracking-tight text-slate-900">

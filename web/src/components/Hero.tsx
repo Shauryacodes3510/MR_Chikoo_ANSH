@@ -81,7 +81,6 @@ export default function Hero({
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 grid lg:grid-cols-2 gap-12 lg:gap-8 items-center relative z-10">
         <div className="a-heroL flex flex-col items-start">
-          {/* TODO(ansh): rewards must say "coming soon" until the reward rules are final (honesty rule 2). */}
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50/90 backdrop-blur-sm border border-blue-100 mb-8 shadow-sm">
             <span className="text-xs font-bold tracking-wide text-blue-700 uppercase">
               Free AI Test · Certificate · Win Gifts
@@ -89,12 +88,12 @@ export default function Hero({
           </div>
 
           <h1 className="text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.1] mb-6">
-            Clear the AI Test. <br />
+            Take the AI Test. <br />
             Get Your <span className="text-[#1D4ED8]">Certificate</span>
           </h1>
 
           <p className="text-lg lg:text-xl text-slate-700 mb-8 max-w-lg leading-relaxed font-medium">
-            Take the free 15-question AI test, score 80%+ and unlock a
+            Take the free 15-question AI test, see your AI level and get a
             certificate with <b>your photo &amp; name</b>. Then get pre-access
             to Mr Chikoo and a chance to win gifts.
           </p>
@@ -134,7 +133,7 @@ export default function Hero({
               <span className="w-6 h-6 rounded-full bg-white shadow flex items-center justify-center text-xs">
                 2
               </span>
-              Score 80%+
+              See your AI level
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="w-6 h-6 rounded-full bg-white shadow flex items-center justify-center text-xs">
@@ -164,11 +163,11 @@ export default function Hero({
             >
               <div className="flex items-center justify-center gap-2 mb-2">
                 <Image
-                  src="/assets/chikoo-logo.svg"
+                  src="/assets/chikoo-logo.webp"
                   alt=""
                   width={28}
                   height={28}
-                  className="w-7 h-7"
+                  className="w-7 h-7 rounded-full"
                 />
                 <span className="text-lg font-black tracking-tight text-[#1E3A8A]">
                   Chikoo
@@ -191,9 +190,9 @@ export default function Hero({
               </div>
               <div className="mx-auto mb-3 h-px w-48 bg-slate-300"></div>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-xs mx-auto">
-                for successfully clearing the{" "}
-                <b className="text-slate-800">Chikoo AI Mastery Test</b> and
-                proving real AI skills.
+                for completing the{" "}
+                <b className="text-slate-800">Chikoo AI Test</b> at the level of{" "}
+                <b className="text-amber-700">AI Master</b>.
               </p>
               <div className="flex items-end justify-between mt-6 px-1 sm:px-4">
                 <div className="text-left">
@@ -220,7 +219,7 @@ export default function Hero({
                     Verified ID
                   </div>
                   <div className="text-xs font-bold text-slate-700 c-id">
-                    CHK-2026-0001
+                    Issued in app
                   </div>
                 </div>
               </div>
@@ -241,7 +240,6 @@ export default function Hero({
             />
           </div>
 
-          {/* TODO(ansh): rewards must say "coming soon" until the reward rules are final (honesty rule 2). */}
           <div className="a-chipA hidden md:flex absolute -top-2 left-0 lg:left-[-4%] z-20 items-center gap-3 bg-white rounded-2xl px-4 py-3 shadow-xl border border-emerald-100">
             <Image
               src="/assets/mascot-mini.webp"

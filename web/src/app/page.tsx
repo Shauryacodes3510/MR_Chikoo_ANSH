@@ -16,7 +16,7 @@ import { BRAND, PLAY_URL, SITE_URL } from "@/lib/site";
 export const metadata: Metadata = buildMetadata({
   title: "Mr Chikoo — Learn AI with Games, Take a Free AI Test & Get Certified",
   description:
-    "Learn AI in short game-like lessons, take the free 15-question AI test, and get a verified Chikoo AI certificate for ₹9 when you score 80% or more.",
+    "Learn AI in short game-like lessons, take the free 15-question AI test, see your AI level and get a verified Chikoo AI certificate for ₹9.",
   path: "/",
 });
 

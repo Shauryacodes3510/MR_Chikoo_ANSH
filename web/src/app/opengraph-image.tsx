@@ -1,8 +1,10 @@
 import { ImageResponse } from "next/og";
+import { chikooLogoDataUrl } from "@/components/mdx/og";
 
 // Root OG / share card for mrchikoo.com (1200×630). Child routes inherit it
 // unless they ship their own opengraph-image (blog / compare / glossary do).
-// Uses only next/og's bundled font and no remote assets, so it renders offline.
+// Uses only next/og's bundled font and the local bear logo (read from public/),
+// so it renders offline.
 
 export const alt = "Mr Chikoo — Learn AI with games, free AI test, ₹9 certificate";
 export const size = { width: 1200, height: 630 };
@@ -51,23 +53,14 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center" }}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              width: 72,
-              height: 72,
-              borderRadius: 20,
-              background: "#9FE1FF",
-              color: "#1A3673",
-              fontSize: 44,
-              fontWeight: 700,
-              marginRight: 20,
-            }}
-          >
-            C
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={chikooLogoDataUrl()}
+            width={88}
+            height={88}
+            alt=""
+            style={{ borderRadius: 999, background: "#ffffff", marginRight: 22 }}
+          />
           <div style={{ fontSize: 36, color: "#BFDBFE" }}>mrchikoo.com</div>
         </div>
 
