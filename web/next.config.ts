@@ -4,6 +4,13 @@ const nextConfig: NextConfig = {
   output: "standalone",
   async redirects() {
     return [
+      // www.mrchikoo.com -> mrchikoo.com (one canonical host).
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.mrchikoo.com" }],
+        destination: "https://mrchikoo.com/:path*",
+        permanent: true,
+      },
       // Certificate QR codes / share links point at mrchikoo.com/verify/<code>
       // (src/lib/certificate.ts in the app), but verification lives in the app.
       {

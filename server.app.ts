@@ -28,12 +28,28 @@ import {
 } from "./src/lib/serverLessonPipeline";
 import { generateDirectChikooLesson } from "./src/lib/serverDirectLessonGenerator";
 import { registerCopilotRoutes } from "./src/lib/copilot/server/routes";
-import { generateSitemapXml, generateRobotsTxt, CHIKOO_PLATFORM_SEO } from "./src/lib/seoRegistry";
-import { resolveSeoForPath, injectSeoIntoHtml } from "./src/lib/serverSeo";
+import { CHIKOO_PLATFORM_SEO } from "./src/lib/seoRegistry";
+import { resolveSeoForPath, injectSeoIntoHtml, type SeoRenderResult } from "./src/lib/serverSeo";
 import { redis, CACHE_TTL } from "./src/lib/redis";
 import { getISTWeekStart } from "./src/lib/questConfig";
 import { logProductionError } from "./src/lib/errorUtils";
 import { createAiRateLimiter } from "./src/lib/aiRateLimit";
+
+// App host (learn.mrchikoo.com) SEO: everything is noindex except exactly /signup.
+// Marketing pages live on mrchikoo.com (the separate web/ service). Kept in sync with
+// index.html (inline robots script) and src/lib/robotsMeta.ts.
+const APP_INDEXABLE_PATH = "/signup";
+const APP_ROBOTS_TXT = "User-agent: *\nAllow: /\n";
+
+function applyAppHostRobots(seo: SeoRenderResult, reqPath: string, baseUrl: string): SeoRenderResult {
+  const indexable = reqPath === APP_INDEXABLE_PATH;
+  return {
+    ...seo,
+    noindex: !indexable,
+    // Self-canonical on this host only (never a mrchikoo.com marketing URL); /signup drops utm params.
+    canonicalUrl: indexable ? `${baseUrl}${APP_INDEXABLE_PATH}` : seo.canonicalUrl,
+  };
+}
 
 dotenv.config();
 
@@ -150,6 +166,11 @@ async function startServer() {
 
     // 9. X-DNS-Prefetch-Control
     res.setHeader("X-DNS-Prefetch-Control", "off");
+
+    // 10. App host is not for search engines (except /signup). On Vercel, vercel.json sets this header.
+    if (!process.env.VERCEL && req.path !== APP_INDEXABLE_PATH) {
+      res.setHeader("X-Robots-Tag", "noindex");
+    }
 
     next();
   });
@@ -5016,31 +5037,17 @@ Return your response as a JSON object with a single "messages" field which is an
     return undefined;
   }
 
-  // GET /robots.txt
+  // GET /robots.txt — app host: allow crawling (so crawlers can see the noindex signals), no sitemap.
   app.get("/robots.txt", (req, res) => {
-    const protocol = req.headers['x-forwarded-proto'] || req.protocol || 'https';
-    const host = req.headers['x-forwarded-host'] || req.get('host') || 'chikoo.ai';
-    const baseUrl = `${protocol}://${host}`;
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
     res.setHeader("Cache-Control", "public, max-age=86400");
-    res.send(generateRobotsTxt(baseUrl));
+    res.send(APP_ROBOTS_TXT);
   });
 
-  // GET /sitemap.xml
-  app.get("/sitemap.xml", async (req, res) => {
-    try {
-      const protocol = req.headers['x-forwarded-proto'] || req.protocol || 'https';
-      const host = req.headers['x-forwarded-host'] || req.get('host') || 'chikoo.ai';
-      const baseUrl = `${protocol}://${host}`;
-      const dynamicModules = await getDynamicModulesForSeo();
-      const sitemap = generateSitemapXml(baseUrl, dynamicModules);
-      res.setHeader("Content-Type", "application/xml; charset=utf-8");
-      res.setHeader("Cache-Control", "public, max-age=3600, stale-while-revalidate=86400");
-      res.send(sitemap);
-    } catch (err: any) {
-      console.error("[SEO Error] Failed generating sitemap.xml:", err);
-      res.status(500).send("Failed to generate sitemap.");
-    }
+  // GET /sitemap.xml — the app host has no sitemap (the marketing sitemap is https://mrchikoo.com/sitemap.xml).
+  // Explicit 404 so the SPA fallback below doesn't answer with index.html.
+  app.get("/sitemap.xml", (req, res) => {
+    res.status(404).type("text/plain").send("Not found");
   });
 
   // =========================================================================
@@ -5119,7 +5126,7 @@ Return your response as a JSON object with a single "messages" field which is an
         const host = req.headers['x-forwarded-host'] || req.get('host') || 'chikoo.ai';
         const baseUrl = `${protocol}://${host}`;
         const dynamicModules = await getDynamicModulesForSeo();
-        const seo = resolveSeoForPath(req.path, dynamicModules, baseUrl);
+        const seo = applyAppHostRobots(resolveSeoForPath(req.path, dynamicModules, baseUrl), req.path, baseUrl);
 
         const templatePath = path.resolve(process.cwd(), 'index.html');
         let template = fs.readFileSync(templatePath, 'utf-8');
@@ -5164,7 +5171,7 @@ Return your response as a JSON object with a single "messages" field which is an
       const host = req.headers['x-forwarded-host'] || req.get('host') || 'chikoo.ai';
       const baseUrl = `${protocol}://${host}`;
       const dynamicModules = await getDynamicModulesForSeo();
-      const seo = resolveSeoForPath(req.path, dynamicModules, baseUrl);
+      const seo = applyAppHostRobots(resolveSeoForPath(req.path, dynamicModules, baseUrl), req.path, baseUrl);
 
       const indexPath = path.join(distPath, 'index.html');
       if (fs.existsSync(indexPath)) {

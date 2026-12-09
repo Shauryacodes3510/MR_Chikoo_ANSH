@@ -9,7 +9,7 @@
       App host (learn.mrchikoo.com) is noindex except exactly /signup.
       The robots meta (id="robots-meta") is written by this script instead of being static HTML:
       Google skips rendering a page whose raw HTML says noindex, so a static noindex here could
-      never be switched back for /signup by JS. The X-Robots-Tag header in vercel.json covers
+      never be switched back for /signup by JS. The X-Robots-Tag header (Express on Cloud Run, vercel.json on Vercel) covers
       every other path before any JS runs. src/lib/robotsMeta.ts keeps it in sync on SPA navigation.
     -->
     <script>

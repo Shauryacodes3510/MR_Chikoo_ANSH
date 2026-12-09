@@ -1,3 +1,6 @@
+# Cloud Build config for the APP (learn.mrchikoo.com) -> Cloud Run service `mrchikoo`.
+# Builds the repo root (root Dockerfile). The marketing site in web/ has its own
+# web/cloudbuild.yaml + trigger; set this trigger's "Ignored files filter" to web/** and seo-aeo-plan/**.
 substitutions:
   _AR_HOSTNAME: europe-west1-docker.pkg.dev
   _AR_REPOSITORY: cloud-run-source-deploy

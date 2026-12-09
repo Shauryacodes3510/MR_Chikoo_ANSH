@@ -10,3 +10,7 @@ build
 coverage
 .env*
 !.env.example
+
+# Marketing site (separate Cloud Run service, built by web/cloudbuild.yaml) and planning docs
+web
+seo-aeo-plan

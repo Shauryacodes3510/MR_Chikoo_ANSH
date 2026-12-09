@@ -1,6 +1,6 @@
 // learn.mrchikoo.com is the app host: everything is noindex except exactly /signup.
 // An inline script in index.html creates <meta id="robots-meta" name="robots"> before anything else;
-// vercel.json adds X-Robots-Tag: noindex for every path except /signup. /verify/* always stays noindex
+// the server (Express on Cloud Run; vercel.json on Vercel) adds X-Robots-Tag: noindex for every path except /signup. /verify/* always stays noindex
 // (VerifyCertificatePage also adds its own noindex tag).
 
 const INDEXABLE_PATH = '/signup';
