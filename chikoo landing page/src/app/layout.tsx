@@ -1,27 +1,31 @@
 import type { Metadata } from "next";
 import { Inter, Quicksand, Dancing_Script } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import IconSprite from "@/components/IconSprite";
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const quicksand = Quicksand({
   variable: "--font-quicksand",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const dancingScript = Dancing_Script({
   variable: "--font-dancing",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Mr Chikoo | Master AI · Win Real Prizes · Get Certified",
-  description: "Take the 15-question AI test, score 80%+, claim your verified student AI certificate for ₹9, and get a chance to win MacBook Neo, iPad & AI subscriptions!",
+  metadataBase: new URL("https://mrchikoo.com"),
+  title: "Mr Chikoo — Learn AI with Games, Take a Free AI Test & Get Certified",
+  description:
+    "Learn AI in short game-like lessons, take the free 15-question AI test, and get a verified Chikoo AI certificate for ₹9 when you score 80% or more.",
   icons: {
     icon: "/assets/chikoo-logo.svg",
   },
@@ -34,15 +38,11 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={`${inter.variable} ${quicksand.variable} ${dancingScript.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans text-slate-800 bg-[#FAFAFA]">
         <IconSprite />
-        <Script
-          src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"
-          strategy="afterInteractive"
-        />
         {children}
       </body>
     </html>

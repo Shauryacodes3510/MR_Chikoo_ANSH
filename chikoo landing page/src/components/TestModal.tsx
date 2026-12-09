@@ -184,6 +184,24 @@ const QUESTIONS: Question[] = [
 
 type ModalView = "form" | "quiz" | "fail" | "pass";
 
+const HTML2CANVAS_SRC =
+  "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
+
+// html2canvas is only needed when someone downloads a certificate, so it is
+// loaded on that click instead of on every page view.
+function loadHtml2Canvas(): Promise<WindowWithHtml2Canvas["html2canvas"]> {
+  const win = window as WindowWithHtml2Canvas;
+  if (win.html2canvas) return Promise.resolve(win.html2canvas);
+  return new Promise((resolve) => {
+    const script = document.createElement("script");
+    script.src = HTML2CANVAS_SRC;
+    script.async = true;
+    script.onload = () => resolve(win.html2canvas);
+    script.onerror = () => resolve(undefined);
+    document.head.appendChild(script);
+  });
+}
+
 function generateCertId(): string {
   const year = new Date().getFullYear();
   const randNum = Math.floor(1000 + Math.random() * 9000);
@@ -324,8 +342,7 @@ export default function TestModal({
   const handleDownloadPNG = async () => {
     if (!certRef.current) return;
     try {
-      const win = typeof window !== "undefined" ? (window as WindowWithHtml2Canvas) : undefined;
-      const h2c = win?.html2canvas;
+      const h2c = await loadHtml2Canvas();
       if (!h2c) {
         alert("Download tool load nahi hua. Page refresh karo ya screenshot le lo.");
         return;
