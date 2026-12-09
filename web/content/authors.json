@@ -1,0 +1,11 @@
+{
+  "ansh": {
+    "name": "TODO(ansh)",
+    "role": "TODO(ansh): role, e.g. Founder, Mr Chikoo",
+    "bio": "TODO(ansh): 1–2 sentence bio in plain words — who you are, why you built Mr Chikoo, relevant experience. No invented credentials.",
+    "image": "",
+    "links": [
+      { "label": "LinkedIn", "url": "TODO(ansh): LinkedIn profile URL" }
+    ]
+  }
+}
