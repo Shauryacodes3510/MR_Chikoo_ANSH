@@ -19,8 +19,9 @@ import BottomCTA from "@/components/BottomCTA";
 import Footer from "@/components/Footer";
 import TestModal from "@/components/TestModal";
 
-const PLAY_STORE =
-  "https://play.google.com/store/apps/details?id=com.learn.chikoo&referrer=utm_source%3Dmrchikoo";
+import { playUrl } from "@/lib/site";
+
+const PLAY_STORE = playUrl("home");
 
 interface HomeState {
   previewName: string;
