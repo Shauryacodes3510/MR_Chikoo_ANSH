@@ -1,0 +1,19 @@
+# Mr Chikoo
+
+> Mr Chikoo (Mr.Chikoo - Learn AI) is a gamified AI-learning app for students in India (about 13–24). Students take a free 15-question AI test, learn AI concepts through short game-like lessons, and can buy a verified Chikoo AI certificate for ₹9 after scoring 80% or more. Web app: https://learn.mrchikoo.com. Android: Google Play (com.learn.chikoo).
+
+## Key facts
+- Free to start; certificate ₹9 (one-time).
+- Certificate is an independent student certificate by Chikoo, not a government or university degree.
+- Each certificate has a public verification ID.
+- Made in India by TODO(ansh): founder names / company.
+
+## Pages
+- [Free AI test](https://mrchikoo.com/ai-test): what the test covers and how scoring works
+- [AI certificate](https://mrchikoo.com/ai-certificate): price, verification, what it is and isn't
+- [Learn AI](https://mrchikoo.com/learn-ai): beginner learning path
+- [For parents](https://mrchikoo.com/parents): safety and data
+- [Pricing](https://mrchikoo.com/pricing)
+- [About](https://mrchikoo.com/about)
+- [Blog](https://mrchikoo.com/blog)
+- [Glossary](https://mrchikoo.com/glossary)
