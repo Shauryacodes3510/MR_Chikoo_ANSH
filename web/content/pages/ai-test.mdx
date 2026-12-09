@@ -1,0 +1,141 @@
+---
+title: "Free AI Test for Students"
+seoTitle: "Free AI Test for Students: 15 Questions | Mr Chikoo"
+description: "Mr Chikoo's free AI test for students: 15 multiple-choice questions on AI basics, data, models and generative AI. See your AI level and retry free anytime."
+crumb: "AI Test"
+published: 2026-12-09
+updated: 2026-12-09
+cta: test
+tldr: "Mr Chikoo's free AI test has 15 multiple-choice questions and takes about 7 minutes. It checks how well you understand AI: how it learns, data, AI models, predictions and generative AI. Every score gets an AI level (Explorer, Maker or Master), retries are free, and an optional certificate costs ₹9, one time."
+faqs:
+  - q: "Is the Mr Chikoo AI test really free?"
+    a: "Yes. Taking the Mr Chikoo AI test is free, and you can retake it as many times as you like. The only optional paid item is the certificate, which costs ₹9, one time."
+  - q: "How many questions are in the Mr Chikoo AI test?"
+    a: "The test has 15 multiple-choice questions and takes about 7 minutes. Each question has four options and one correct answer."
+  - q: "Is there a pass mark?"
+    a: "No. There is no pass or fail. Every score gets an AI level: 80% or more is AI Master, 50–79% is AI Maker and below 50% is AI Explorer. Any score can get the ₹9 certificate."
+  - q: "What happens if my score is low?"
+    a: "Koi baat nahi. You get the AI Explorer level, which means your AI basics are just starting. Begin Lesson 1 with Mr Chikoo, learn in 5-minute lessons and retake the test free whenever you want."
+  - q: "Do I need to know coding or maths for the AI test?"
+    a: "No. The Mr Chikoo AI test checks AI understanding, like how AI learns from data, what a prompt is and why AI makes mistakes. No coding or advanced maths is needed."
+  - q: "Can I take the test on my phone?"
+    a: "Yes. You can take it in the browser at learn.mrchikoo.com or in the Mr.Chikoo - Learn AI Android app on Google Play."
+---
+
+{/* Facts: 15 questions, ~7 min, unlimited retries: web/src/components/HowItWorks.tsx. Levels + ₹9 at every score: owner decision (Dec 2026), web/src/lib/site.ts CERT. Sample questions: web/src/components/TestModal.tsx QUESTIONS[3], [5], [7]. */}
+
+## What is the Mr Chikoo AI test?
+
+The Mr Chikoo AI test is a free, 15-question online quiz that checks a student's AI literacy. It is made for students in India who use ChatGPT-type tools and want to know what is actually happening inside them.
+
+Think of it like a quick fitness test, but for your AI brain. Bas 7 minute, no lecture.
+
+<KeyTakeaways>
+
+- 15 questions, multiple choice, about 7 minutes.
+- Free to take, free to retake, as many times as you want.
+- No pass or fail: every score gets an AI level (Explorer, Maker or Master).
+- The certificate is optional: ₹9, one time, at any score. You can also buy it later from your profile.
+- No coding, no maths homework. Works on your phone.
+
+</KeyTakeaways>
+
+## What topics does the AI test cover?
+
+The Mr Chikoo AI test covers the same 6 zones you learn in the app, from AI basics to generative AI.
+
+| Zone | What it checks |
+|---|---|
+| 1. AI Basics | Rules vs patterns, narrow vs general AI, how computers learn |
+| 2. Data | Datasets, "garbage in, garbage out", embeddings and meaning |
+| 3. AI Models | Neural networks, layers, weights and computer vision |
+| 4. Training | Overfitting, fine-tuning, training splits, human feedback |
+| 5. Predictions | Classification vs regression, probabilities, confidence |
+| 6. Generative AI | LLMs, tokens, prompts, RAG and spotting hallucinations |
+
+{/* TODO(ansh): this table follows the landing page zones (web/src/components/ZonesSection.tsx) and the landing test (TestModal.tsx). The in-app test bank (src/data/questionBank.ts) uses 15 beginner topics. Confirm which test a student gets after signup and keep this table matched to it. */}
+
+## Can I see sample questions from the AI test?
+
+Yes. Here are 3 real questions from the Mr Chikoo AI test, with answers. Try them first, then tap to check.
+
+<div className="my-6 space-y-4">
+
+<details className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+<summary className="cursor-pointer font-bold text-slate-900">1. How do Large Language Models (like ChatGPT or Gemini) generate text?</summary>
+
+- A. By copying and pasting pre-written paragraphs directly from Google search results.
+- B. By predicting the most probable next "token" (word or sub-word piece) based on context.
+- C. By translating English into Morse code and back again.
+- D. By asking humans in a call center to type the answer in real time.
+
+**Answer: B.** An LLM predicts the next small piece of text again and again. It is not searching and pasting. See [what a large language model is](/glossary/large-language-model).
+
+</details>
+
+<details className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+<summary className="cursor-pointer font-bold text-slate-900">2. When an AI model generates false information with absolute confidence, this is called:</summary>
+
+- A. A buffer overflow glitch.
+- B. An AI Hallucination.
+- C. A quantum entanglement slip.
+- D. An intentional robot prank.
+
+**Answer: B.** An AI hallucination is when AI says something wrong but sounds fully sure. That's why you always double-check. More in [What is an AI hallucination?](/blog/what-is-an-ai-hallucination)
+
+</details>
+
+<details className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+<summary className="cursor-pointer font-bold text-slate-900">3. Which of the following is an example of a "Classification" task in AI?</summary>
+
+- A. Predicting whether an incoming email is "Spam" or "Not Spam".
+- B. Generating a 4K digital painting of a sunset on Mars.
+- C. Calculating 25 + 47 using a basic calculator chip.
+- D. Playing audio through your headphones.
+
+**Answer: A.** Classification means putting things into groups, like "spam" vs "not spam".
+
+</details>
+
+</div>
+
+<ChikooSays>
+Got all 3? Your AI instincts are cooking. Now try the other 12.
+</ChikooSays>
+
+## How is the AI test scored?
+
+Each correct answer is worth one point, out of 15. Your percentage decides your AI level. There is no pass mark and no "fail" screen.
+
+| Score | Percent | Your AI level | What it means |
+|---|---|---|---|
+| 12–15 correct | 80% or more | **AI Master** | You really know your AI. Let's push it further. |
+| 8–11 correct | 50–79% | **AI Maker** | Solid base. A few lessons and you'll be an AI Master. |
+| 0–7 correct | below 50% | **AI Explorer** | Your AI knowledge is basic right now. Koi baat nahi! Start Lesson 1 with Mr Chikoo. |
+
+Every level can get the Mr Chikoo AI certificate for ₹9, one time. The certificate shows your level, so a higher score gives a higher level. Read more on the [AI certificate page](/ai-certificate).
+
+## What if I want a higher AI level?
+
+Learn a little and retake the test. Mr Chikoo's lessons take about 5 minutes each, and test retakes are free and unlimited.
+
+<Analogy>
+It's like a video game level. You don't uninstall the game when you lose a life. You learn the pattern and go again.
+</Analogy>
+
+## Do I need to know coding to take the AI test?
+
+No. The Mr Chikoo AI test checks understanding, not coding. If you have used ChatGPT, Gemini, a photo filter or Google Maps, you already have a head start.
+
+## Who is the AI test for?
+
+The test is for students in India who want a quick, honest check of their AI basics, from school students to college students who are just starting out. Parents can read [how Mr Chikoo keeps students safe](/parents).
+
+{/* TODO(ansh): age range differs across the repo: Terms/Privacy say ages 10 to 18, the SEO plan says 13–24. Pick one and state it here. */}
+
+## How do I take the Mr Chikoo AI test?
+
+1. Sign up free at learn.mrchikoo.com, or open the Mr.Chikoo - Learn AI app on Google Play.
+2. Start the AI test: 15 questions, one at a time.
+3. See your score and your AI level at the end.
+4. Want proof? Get your certificate for ₹9, now or later from your profile. Want a higher level? Learn and retry, free.

@@ -1,133 +1,125 @@
 ---
-title: "Free AI Certificate for Students in India: Mr Chikoo"
-description: "Take Mr Chikoo's free AI test, score 80%+ and unlock a verifiable AI certificate for ₹9 one-time. What it is, what it isn't, and how to add it to LinkedIn."
-slug: ai-certificate
-cluster: test-cert
-primaryKeyword: free AI certificate for students India
-author: ansh
-published: TODO
-updated: TODO
-draft: true
+title: "AI Certificate for Students in India"
+seoTitle: "AI Certificate for Students in India (₹9) | Mr Chikoo"
+description: "Take Mr Chikoo's free AI test and get a verifiable AI certificate for ₹9 at any score, showing your level: AI Explorer, Maker or Master. What it is and isn't."
+crumb: "AI Certificate"
+published: 2026-12-09
+updated: 2026-12-09
+cta: certificate
+tldr: "The Mr Chikoo AI certificate is an independent student certificate you can get after Mr Chikoo's free 15-question AI test, at any score, for ₹9 one time. It shows your name, score and AI level (Explorer, Maker or Master) and has a public verification ID. It is not a government, board or university credential."
 faqs:
-  - q: "Is the Mr Chikoo AI certificate free?"
-    a: "The AI test is free and retries are free. The certificate itself costs ₹9, one time, with no subscription. You only pay if you want the certificate."
+  - q: "How much does the Mr Chikoo AI certificate cost?"
+    a: "The AI test is free and retries are free. The certificate costs ₹9, one time, with no subscription. You only pay if you want the certificate."
+  - q: "Do I need a minimum score for the certificate?"
+    a: "No. Every score can get the Mr Chikoo AI certificate. Your score decides the level printed on it: AI Master (80% or more), AI Maker (50–79%) or AI Explorer (below 50%)."
   - q: "Is the Mr Chikoo certificate a government or university certificate?"
-    a: "No. It is an independent student certificate issued by Mr Chikoo. It is not a government, board or university credential, and it is not endorsed by Google or the Ministry of Education."
+    a: "No. It is an independent student certificate issued by Mr Chikoo. It is not a government, school board or university credential, and it is not endorsed by any government body."
   - q: "How can someone verify my Mr Chikoo certificate?"
-    a: "Every paid certificate has a unique certificate code. Anyone can enter it on the Mr Chikoo verify page to see the holder's name, score, level and issue date."
+    a: "Every paid certificate has a unique verification ID. Anyone can open learn.mrchikoo.com/verify/ followed by that ID to see the holder's name, score, level and issue date."
+  - q: "Can I buy the certificate later?"
+    a: "Yes. You can keep using the Mr Chikoo app without buying anything and get your certificate later from your profile."
   - q: "Can I add the Mr Chikoo certificate to LinkedIn?"
-    a: "Yes. Add it under Licenses & certifications, with Mr Chikoo as the issuing organization, your certificate code as the Credential ID and your verify link as the Credential URL."
-  - q: "What score do I need for the certificate?"
-    a: "Score 80% or more on the 15-question Mr Chikoo AI test, which means at least 12 correct answers. You can retake the test free until you get there."
+    a: "Yes. Add it under Licenses & certifications, with Mr Chikoo as the issuing organization, your verification ID as the Credential ID and your verify link as the Credential URL."
   - q: "Can I get a refund on the ₹9 certificate?"
     a: "Refund requests are reviewed case by case within 7 days of purchase, for example if you were charged twice or the certificate did not unlock. See the Mr Chikoo refund policy."
-cta: certificate
 ---
+{/* PUBLISHED 2026-12-09 as web/content/pages/ai-certificate.mdx (route /ai-certificate). That file is now the source of truth; this draft mirrors it and was updated to the Dec 2026 certificate story (free test, ₹9 certificate at any score, levels AI Explorer / AI Maker / AI Master, no pass mark). Edit the published file, not this one. */}
 
-<!-- Facts sources:
-  - ₹9: src/lib/certificate.ts (CERTIFICATE_PRICE_RUPEES), server_payments.ts (CERTIFICATE_AMOUNT_PAISE = 900)
-  - Payment via Google Play in Android app, Razorpay on web: src/lib/appPlatform.ts, src/components/legal/PrivacyPolicyPage.tsx §1, §4
-  - Verify page shows name, score %, level, issue date; only PAID certs; code is case-insensitive: src/components/certificate/VerifyCertificatePage.tsx, supabase/migrations/20261201_certificates_and_google_identity.sql
-  - Levels AI Explorer / AI Maker / AI Master: src/lib/certificate.ts ROLE_CONFIG
-  - Name + photo on certificate, PNG download, Instagram Story share: src/components/certificate/CertificateIdentityEditor.tsx, src/lib/certificateExport.ts, CertificateUnlockedActions.tsx
-  - "Issued by Mr Chikoo" printed on card: src/components/certificate/CertificateCard.tsx
-  - Refund: src/components/legal/RefundPolicyPage.tsx
--->
 
-# Free AI Certificate for Students in India
-
-<TLDR>
-**Mr Chikoo's AI certificate** is an independent student certificate you can earn by scoring 80% or more (12/15) on Mr Chikoo's free AI test. Unlocking it costs ₹9, one time. It shows your name, photo and score, and has a unique code anyone can check on the Mr Chikoo verify page. It is not a government or university credential.
-</TLDR>
-
-Last updated: TODO
-
-<KeyTakeaways>
-- Test: free. Retries: free. Certificate: ₹9, one time, optional.
-- Score 80%+ (12 out of 15) on the Mr Chikoo AI test to earn it.
-- Your name and photo go on it; download it as an image and share it.
-- Each paid certificate has a public verification code.
-- It's an independent certificate by Mr Chikoo. Not a degree, not government, not Google.
-</KeyTakeaways>
-
-<CTA variant="certificate" />
-<!-- CTA href: https://learn.mrchikoo.com/signup?utm_source=mrchikoo&utm_medium=landing&utm_campaign=ai-certificate&ref=ai-certificate -->
+{/* Facts: ₹9 one-time at every score, levels + messages, buy later from profile, verify URL: owner decision (Dec 2026) + web/src/lib/site.ts CERT. Payment via Google Play (Android) / Razorpay (web) and verify page fields: src/components/legal/PrivacyPolicyPage.tsx §1 and §4. Refunds: src/components/legal/RefundPolicyPage.tsx. */}
 
 ## What is the Mr Chikoo AI certificate?
 
-The Mr Chikoo AI certificate is a digital certificate that shows you passed Mr Chikoo's 15-question AI literacy test. It says you understand the basics: how AI learns, how chatbots and generative AI work, how to write good prompts, and how to use AI safely.
+The Mr Chikoo AI certificate is a digital certificate that shows your result on Mr Chikoo's 15-question AI literacy test. It tells people your AI level: how well you understand how AI learns, how chatbots and generative AI work, and how to use AI safely.
 
 What's on it:
+
 - Your name and your photo (you choose them).
 - Your score.
-- Your level title (for an 80%+ score: **AI Master**).
-- A unique certificate code.
+- Your AI level: AI Explorer, AI Maker or AI Master.
+- A unique verification ID.
 - "Issued by Mr Chikoo".
 
-<!-- TODO(ansh): level titles are from src/lib/certificate.ts (Explorer <50, Maker 50–79, Master 80+). If certificates are only for 80%+, mention only "AI Master". -->
+<KeyTakeaways>
+
+- Test: free. Retries: free. Certificate: ₹9, one time, optional.
+- No minimum score. Every score can get a certificate; the score sets your level.
+- Use the app without buying, and get the certificate later from your profile if you want.
+- Each paid certificate has a public verification ID.
+- It's an independent certificate by Mr Chikoo. Not a degree, not government, not a school board.
+
+</KeyTakeaways>
+
+## Which AI level will my certificate show?
+
+Your certificate shows one of three AI levels, based on your score in the free test.
+
+| Score | Level on the certificate | What Mr Chikoo says |
+|---|---|---|
+| 80% or more (12–15 of 15) | **AI Master** | You really know your AI. Let's push it further. |
+| 50–79% (8–11 of 15) | **AI Maker** | Solid base. A few lessons and you'll be an AI Master. |
+| Below 50% (0–7 of 15) | **AI Explorer** | Your AI knowledge is basic right now. Koi baat nahi! Start Lesson 1 with Mr Chikoo. |
+
+Want a higher level? Learn with Mr Chikoo's 5-minute lessons and retake the [free AI test](/ai-test).
 
 ## What is the Mr Chikoo certificate NOT?
 
-Let's be super clear, because your parents (and LinkedIn recruiters) will ask:
+Let's be super clear, because your parents (and recruiters) will ask:
 
 | It IS | It is NOT |
 |---|---|
 | An independent student certificate issued by Mr Chikoo | A government certificate |
-| Proof you scored 80%+ on Mr Chikoo's AI test | A school board, CBSE or university credential |
-| Verifiable with a public code | Endorsed by Google, the Ministry of Education or any other organisation |
+| A record of your score and AI level on Mr Chikoo's AI test | A school board, CBSE or university credential |
+| Verifiable with a public verification ID | Endorsed by any government body or other organisation |
 | A nice first step on your AI journey | A degree or a job guarantee |
 
 <ChikooSays>
-Real talk: this certificate says "I get the AI basics". It doesn't say "hire me as a senior ML engineer". Yet. 😎
+Real talk: this certificate says "here's my AI level today". It doesn't say "hire me as a senior ML engineer". Yet.
 </ChikooSays>
 
 ## How much does the AI certificate cost?
 
-The Mr Chikoo AI certificate costs ₹9, paid once. There is no subscription and no auto-renewal. The test and all retries are free; you pay only if you want the certificate.
+The Mr Chikoo AI certificate costs ₹9, paid once. There is no subscription and no auto-renewal. The test and all retries are free; you pay only if you want the certificate. See [pricing](/pricing).
 
 - In the Android app, you pay through Google Play.
-- On the website, you pay through Razorpay (UPI, cards etc. as shown at checkout).
+- On the website, you pay through Razorpay.
 - Mr Chikoo never sees or stores your card, UPI or bank details.
 
 ## How do I get the Mr Chikoo AI certificate?
 
 1. Sign up free at learn.mrchikoo.com or in the Mr.Chikoo - Learn AI Android app.
 2. Take the 15-question AI test (about 7 minutes).
-3. Score 80% or more (12/15). Not there yet? Retry free.
+3. See your score and your AI level.
 4. Add your name and photo for the certificate.
-5. Unlock it for ₹9.
-6. Download it, share it, and save your verification code.
+5. Get it for ₹9, right away or later from your profile.
+6. Download it, share it, and save your verification ID.
 
 ## How does certificate verification work?
 
-Every paid Mr Chikoo certificate has a unique code. Anyone, like a teacher, college or recruiter, can open the verify page with that code and see:
+Every paid Mr Chikoo certificate has a unique verification ID. Anyone, like a teacher, college or recruiter, can open the verify page for that ID and see:
 
 - The holder's name
-- The score (in %)
+- The score
 - The level
 - The issue date
 
-If the code is wrong or the certificate was never paid for, the page says "Not found". Photos, emails and phone numbers are never shown on the verify page.
-
-Verify link format: `learn.mrchikoo.com/verify/<YOUR-CODE>`
-
-<!-- TODO(ansh): code uses CERTIFICATE_VERIFY_BASE = "https://mrchikoo.com" (src/lib/certificate.ts) and the verify page comment says https://mrchikoo.com/verify/<CODE>. After the domain split it should be learn.mrchikoo.com/verify/<id>. Confirm the final URL before publishing (and that old mrchikoo.com/verify links redirect). -->
+Verify link format: `https://learn.mrchikoo.com/verify/<ID>`. Older links in the format `mrchikoo.com/verify/<ID>` redirect to the same page.
 
 ## How do I add the Mr Chikoo certificate to LinkedIn?
 
-Add it under **Licenses & certifications** on your LinkedIn profile. Takes 2 minutes:
+Add it under **Licenses & certifications** on your LinkedIn profile. It takes about 2 minutes:
 
 1. Open your LinkedIn profile and tap **Add profile section**.
-2. Choose **Recommended → Add licenses & certifications**.
-3. **Name:** `AI Literacy Certificate – AI Master` <!-- TODO(ansh): confirm official certificate title (on-card / test is called "Chikoo AI Mastery Test" in web/src/components/TestModal.tsx) -->
+2. Choose **Add licenses & certifications**.
+3. **Name:** `Mr Chikoo AI Certificate – <your level>` (for example "Mr Chikoo AI Certificate – AI Maker").
 4. **Issuing organization:** `Mr Chikoo`
 5. **Issue date:** the month and year on your certificate.
-6. **Credential ID:** your certificate code.
-7. **Credential URL:** your verify link, `https://learn.mrchikoo.com/verify/<YOUR-CODE>`.
+6. **Credential ID:** your verification ID.
+7. **Credential URL:** your verify link, `https://learn.mrchikoo.com/verify/<ID>`.
 8. Under **Media**, upload the certificate image you downloaded.
-9. Save. Then make a post about it and tag a friend who should take the test next. 😏
+9. Save. Then post about it and tag a friend who should take the test next.
 
-<!-- TODO(verify: https://www.linkedin.com/help/linkedin — search "Add licenses and certifications to your profile"; checked 2026-12-09, menu names may change) -->
+{/* TODO(ansh): confirm the official certificate title printed on the card for the LinkedIn "Name" field. TODO(verify): LinkedIn menu names, https://www.linkedin.com/help/linkedin ("Add licenses and certifications"), checked 2026-12-09. */}
 
 <Analogy>
 The verify link is like the hologram on a ₹500 note. Anyone can check it's real in two seconds.
@@ -135,20 +127,8 @@ The verify link is like the hologram on a ₹500 note. Anyone can check it's rea
 
 ## Can I put the Mr Chikoo certificate on my resume or college application?
 
-Yes, you can list it as an online certificate, with the issuer "Mr Chikoo" and the verify link. Describe it honestly as an independent AI literacy certificate, not as a board or university qualification.
+Yes. List it as an online certificate, with the issuer "Mr Chikoo", your level and the verify link. Describe it honestly as an independent AI literacy certificate, not as a board or university qualification.
 
 ## Can I get a refund on the ₹9 certificate?
 
-Mr Chikoo reviews refund requests case by case within 7 days of purchase. Examples: you were charged twice, or you paid and the certificate didn't unlock and support couldn't fix it. Failed payments are normally returned automatically in 5–7 working days. Full details are in the refund policy.
-
-## Frequently asked questions
-
-<FAQ />
-
-<CTA variant="certificate" />
-
-## Sources
-
-- Mr Chikoo Refund Policy: [/refund-policy](/refund-policy)
-- Mr Chikoo Privacy Policy: [/privacy](/privacy)
-- LinkedIn Help, "Add licenses and certifications": TODO(verify: https://www.linkedin.com/help/linkedin, checked 2026-12-09)
+Mr Chikoo reviews refund requests case by case within 7 days of purchase. Examples: you were charged twice, or you paid and the certificate didn't unlock and support couldn't fix it. Failed payments are normally returned automatically in 5 to 7 working days. Full details are in the [refund policy](/refund-policy).

@@ -5,9 +5,12 @@
  */
 import {
   getAllContentWithBody,
+  getPage,
   mdxToPlainMarkdown,
   type ContentEntry,
+  type PageEntry,
 } from "@/lib/content";
+import { getFaqHubGroups } from "@/components/page/faqGroups";
 import { APP_URL, BRAND, CERT, PLAY_PACKAGE, PLAY_URL, SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -35,6 +38,44 @@ function section(entry: ContentEntry, heading: string): string {
   return parts.join("\n");
 }
 
+/** Core static pages (content/pages/*.mdx), most important first. */
+const CORE_PAGES = [
+  "about",
+  "ai-test",
+  "ai-certificate",
+  "learn-ai",
+  "parents",
+  "pricing",
+  "faq",
+  "privacy",
+  "terms",
+  "refund-policy",
+  "contact",
+];
+
+function pageSection(page: PageEntry): string {
+  const parts = [`### ${page.title}`, `URL: ${page.url}`, `Last updated: ${page.updated}`, "", page.description];
+  if (page.tldr) parts.push("", `**${page.tldrLabel ?? "TL;DR"}:** ${page.tldr}`);
+  const body = mdxToPlainMarkdown(page.body.replace(/\r\n/g, "\n"))
+    .replace(/[ \t]*<\/?[a-z][\w-]*(?:\s[^<>]*?)?\/?>/g, "") // raw HTML tags (details, summary, div …)
+    .replace(/^(#{1,4}) /gm, (_m, h: string) => `${"#".repeat(Math.min(h.length + 2, 6))} `)
+    .replace(/\]\(\//g, `](${SITE_URL}/`)
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+  if (body) parts.push("", body);
+  const groups =
+    page.slug === "faq"
+      ? getFaqHubGroups()
+      : page.faqs.length
+        ? [{ title: "FAQ", items: page.faqs }]
+        : [];
+  for (const g of groups) {
+    parts.push("", `#### ${g.title}`);
+    for (const f of g.items) parts.push("", `**${f.q}**`, f.a);
+  }
+  return parts.join("\n");
+}
+
 export function GET() {
   const glossary = getAllContentWithBody("glossary").sort((a, b) =>
     (a.term ?? a.title).localeCompare(b.term ?? b.title),
@@ -52,13 +93,15 @@ export function GET() {
     `- Web app: ${APP_URL}`,
     `- Android app: ${BRAND.appName} on Google Play (${PLAY_PACKAGE}): ${PLAY_URL}`,
     `- The Mr Chikoo AI test is free and has ${CERT.questions} questions.`,
-    `- Students need ${CERT.passCount} of ${CERT.questions} correct (${CERT.passPercent}%) to unlock the Chikoo AI certificate.`,
-    `- The certificate costs ₹${CERT.price} (one-time).`,
+    `- Every score can get the Chikoo AI certificate for ₹${CERT.price} (one-time); there is no pass mark.`,
+    `- The certificate shows a level based on the score: ${CERT.levels.map((l) => (l.minPercent > 0 ? `${l.minPercent}%+ ${l.name}` : `below ${CERT.levels[CERT.levels.length - 2].minPercent}% ${l.name}`)).join(", ")}.`,
+    "- Students can use the app without buying and buy the certificate later from their profile.",
     "- The certificate is an independent student certificate by Mr Chikoo, not a government or university credential.",
     "- Each certificate has a public verification ID.",
     "",
-    // TODO(phase-2): add the core pages here once they exist — /ai-test, /ai-certificate,
-    // /learn-ai, /parents, /pricing, /about — as "## Core pages" sections (title, URL, plain text).
+    "## Core pages",
+    "",
+    ...CORE_PAGES.flatMap((slug) => [pageSection(getPage(slug)), ""]),
   ];
 
   if (glossary.length) {

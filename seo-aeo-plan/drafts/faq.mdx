@@ -1,109 +1,68 @@
 ---
-title: "Mr Chikoo FAQ: AI Test, ₹9 Certificate, Safety and App"
-description: "Answers to common questions about Mr Chikoo: the free 15-question AI test, the 80% score, the ₹9 certificate, verification, safety, data and the Android app."
-slug: faq
-cluster: test-cert
-primaryKeyword: Mr Chikoo FAQ
-author: ansh
-published: TODO
-updated: TODO
-draft: true
-faqs:
-  - q: "What is Mr Chikoo?"
-    a: "Mr Chikoo is a gamified AI-learning app for students in India. You take a free 15-question AI test, learn AI in short game lessons, and can unlock a verifiable AI certificate for ₹9."
-  - q: "Is the Mr Chikoo AI test free?"
-    a: "Yes. The test is free and you can retake it as many times as you like. Only the optional certificate costs ₹9, one time."
-  - q: "What score do I need for the certificate?"
-    a: "80% or more, which is at least 12 correct answers out of 15 on the Mr Chikoo AI test."
-  - q: "Is the Mr Chikoo certificate a government certificate?"
-    a: "No. It is an independent student certificate issued by Mr Chikoo, not a government, board or university credential."
-  - q: "How do I verify a Mr Chikoo certificate?"
-    a: "Open the Mr Chikoo verify page with the certificate code. It shows the holder's name, score, level and issue date for paid certificates."
-  - q: "Does Mr Chikoo show ads or sell data?"
-    a: "No. Mr Chikoo shows no third-party ads, uses no ad trackers and never sells or rents personal data."
+title: "Mr Chikoo FAQ: AI Test, Certificate, Safety and App"
+seoTitle: "Mr Chikoo FAQ: AI Test, ₹9 Certificate, Safety and App"
+description: "Answers to common questions about Mr Chikoo: the free 15-question AI test, AI levels, the ₹9 certificate, verification, rewards, safety, data and the app."
+crumb: "FAQ"
+published: 2026-12-09
+updated: 2026-12-09
 cta: test
+tldr: "Mr Chikoo in one breath: a gamified AI-learning app for students in India. Take the free 15-question AI test (about 7 minutes), see your AI level (Explorer, Maker or Master), and get a verifiable certificate for ₹9, one time, at any score. Retakes are free. No ads, no selling data. Web: learn.mrchikoo.com. Android: Mr.Chikoo - Learn AI."
+faqs:
+  - group: "About the AI test"
+    q: "How many questions are in the Mr Chikoo AI test and how long does it take?"
+    a: "The Mr Chikoo AI test has 15 multiple-choice questions and takes about 7 minutes."
+  - group: "About the AI test"
+    q: "What does the Mr Chikoo AI test cover?"
+    a: "It covers 6 zones: AI basics, data, AI models, training, predictions and generative AI, including prompts and AI hallucinations."
+  - group: "About the AI test"
+    q: "Can I retake the AI test?"
+    a: "Yes. Retakes of the Mr Chikoo AI test are free and unlimited, so you can learn more and try for a higher AI level."
+  - group: "About the AI test"
+    q: "What are the AI levels?"
+    a: "Every score gets an AI level. 80% or more is AI Master, 50–79% is AI Maker and below 50% is AI Explorer. There is no pass or fail."
+  - group: "About the certificate"
+    q: "How much does the Mr Chikoo certificate cost?"
+    a: "₹9, paid once. There is no subscription and no auto-renewal."
+  - group: "About the certificate"
+    q: "What's on the Mr Chikoo certificate?"
+    a: "Your name, your photo, your score, your AI level, a unique verification ID and \"Issued by Mr Chikoo\"."
+  - group: "About the certificate"
+    q: "How can someone verify my Mr Chikoo certificate?"
+    a: "They open learn.mrchikoo.com/verify/ followed by your verification ID. The page shows your name, score, level and issue date (paid certificates only). Older mrchikoo.com/verify links redirect there."
+  - group: "About the certificate"
+    q: "Can I get a refund on the certificate?"
+    a: "Refund requests are reviewed case by case within 7 days of purchase, for example for a double charge or a certificate that didn't unlock. See the refund policy at mrchikoo.com/refund-policy."
+  - group: "About the app"
+    q: "Where can I use Mr Chikoo?"
+    a: "In any browser at learn.mrchikoo.com, or in the Android app Mr.Chikoo - Learn AI on Google Play."
+  - group: "About the app"
+    q: "Do I need to know coding to learn AI on Mr Chikoo?"
+    a: "No. Mr Chikoo teaches how AI works, how to write prompts and how to use AI safely, with no coding needed."
+  - group: "About the app"
+    q: "How long are Mr Chikoo lessons?"
+    a: "Mr Chikoo lessons are bite-sized, about 5 minutes each, with games, streaks and an AI tutor."
+  - group: "About the app"
+    q: "Can I win rewards on Mr Chikoo?"
+    a: "Yes. Students can win rewards from Mr Chikoo, such as gadgets and AI tool subscriptions. The reward rules are in the app."
+  - group: "About the app"
+    q: "How many students use Mr Chikoo?"
+    a: "More than 10,000 learners have used Mr Chikoo to learn AI."
+  - group: "Safety and data"
+    q: "Does Mr Chikoo show ads or sell data?"
+    a: "No. Mr Chikoo shows no third-party ads, uses no ad trackers and never sells or rents personal data."
+  - group: "Safety and data"
+    q: "Is the Mr Chikoo AI tutor chat saved?"
+    a: "The chat is sent to Google's Gemini API to create answers and is not saved on Mr Chikoo's servers. Don't type personal details into it."
+  - group: "Safety and data"
+    q: "How do I delete my Mr Chikoo account?"
+    a: "Delete it from your profile when logged in, or submit the account deletion form at learn.mrchikoo.com/delete-account. Requests are processed within 30 days."
+  - group: "Safety and data"
+    q: "How do I contact Mr Chikoo?"
+    a: "Email %%email%%. Support hours are Monday to Saturday, 10:00 AM to 6:00 PM IST."
 ---
+{/* PUBLISHED 2026-12-09 as web/content/pages/faq.mdx (route /faq). That file is now the source of truth; this draft mirrors it and was updated to the Dec 2026 certificate story (free test, ₹9 certificate at any score, levels AI Explorer / AI Maker / AI Master, no pass mark). Edit the published file, not this one. */}
 
-<!-- All answers are drawn from: web/src/components/FAQSection.tsx, web/src/components/HowItWorks.tsx, src/lib/certificate.ts, src/components/certificate/VerifyCertificatePage.tsx, src/components/legal/{PrivacyPolicyPage,TermsPage,RefundPolicyPage,AboutUsPage}.tsx, src/lib/businessInfo.ts. Per-page FAQs (ai-test, ai-certificate, parents, pricing) should stay word-for-word consistent with this page. -->
 
-# Mr Chikoo FAQ
+{/* All answers are drawn from: web/src/data/faqs.ts (home FAQ, shown first), the owner's certificate decisions (Dec 2026, web/src/lib/site.ts CERT), src/components/legal/{PrivacyPolicyPage,TermsPage,RefundPolicyPage,AboutUsPage}.tsx and src/lib/businessInfo.ts. Keep the per-page FAQs on /ai-test, /ai-certificate, /parents and /pricing consistent with this page. TODO(ansh): iOS app? If none, add "No iOS app yet; use the web app on iPhone." */}
 
-<TLDR>
-**Mr Chikoo in one breath:** a free AI-learning app for students in India. Take the free 15-question AI test (about 7 minutes), score 80% (12/15) to earn the certificate, and unlock it for ₹9 one time if you want it. Retries are free. No ads, no selling data. Web: learn.mrchikoo.com. Android: Mr.Chikoo - Learn AI on Google Play.
-</TLDR>
-
-Last updated: TODO
-
-## About the AI test
-
-### Is the Mr Chikoo AI test free?
-Yes. The Mr Chikoo AI test is free, and so are unlimited retakes.
-
-### How many questions are there and how long does it take?
-15 multiple-choice questions, about 7 minutes.
-
-### What does the test cover?
-AI basics, chatbots, how AI learns, AI tools, generative AI, prompts, AI images/voice/video, AI and languages, AI mistakes, limitations, and safety and privacy. See [the AI test page](/ai-test).
-
-### What score do I need?
-80% or more: at least 12 correct out of 15.
-
-### What if I score less than 80%?
-No stress. Mr Chikoo never says "failed". You see where to improve, learn with short lessons, and retake the test free.
-
-## About the certificate
-
-### How much does the Mr Chikoo certificate cost?
-₹9, paid once. No subscription.
-
-### What's on the certificate?
-Your name, your photo, your score, your level, a unique certificate code and "Issued by Mr Chikoo".
-
-### Is it a government or university certificate?
-No. It is an independent student certificate issued by Mr Chikoo. It is not a government, school board or university credential and is not endorsed by Google or the Ministry of Education.
-
-### How can someone verify my certificate?
-They open the Mr Chikoo verify page with your certificate code. It shows your name, score, level and issue date (paid certificates only).
-
-### Can I share it on LinkedIn, WhatsApp or Instagram?
-Yes. Download it as an image, share it directly, or post it as an Instagram Story. On LinkedIn, add it under Licenses & certifications ([step-by-step guide](/ai-certificate#how-do-i-add-the-mr-chikoo-certificate-to-linkedin)).
-
-### Can I get a refund?
-Refund requests are reviewed case by case within 7 days of purchase, for example for a double charge or a certificate that didn't unlock. See the [refund policy](/refund-policy).
-
-## About the app
-
-### Where can I use Mr Chikoo?
-In any browser at learn.mrchikoo.com, or in the Android app "Mr.Chikoo - Learn AI" on Google Play. <!-- TODO(ansh): iOS app? If none, say "No iOS app yet; use the web app on iPhone." -->
-
-### Do I need to know coding?
-No. Mr Chikoo teaches how AI works, how to prompt and how to use AI safely, with no coding needed.
-
-### Who is Mr Chikoo for?
-School students in India. <!-- TODO(ansh): legal pages say ages 10–18; SEO plan says 13–24. Pick one. -->
-
-### Are there prizes or rewards?
-You earn in-game cookies, XP and badges as you learn. Real-world rewards are coming soon.
-
-## Safety and data
-
-### Does Mr Chikoo show ads or sell data?
-No. No third-party ads, no ad trackers, and Mr Chikoo never sells or rents personal data.
-
-### Is the AI tutor chat saved?
-The chat is sent to Google's Gemini API to create answers and is not saved on Mr Chikoo's servers. Don't type personal details into it.
-
-### How do I delete my account?
-From your profile when logged in, or via the account deletion form (processed within 30 days).
-
-More for parents: [/parents](/parents).
-
-## Contact
-
-TODO(ansh): public support email. Support hours: Monday to Saturday, 10:00 AM to 6:00 PM IST.
-
-<FAQ />
-<!-- Note: <FAQ /> renders the 6 frontmatter faqs as FAQPage JSON-LD. TODO(ansh/engine): consider letting <FAQ /> on this page emit ALL the Q&As above instead. -->
-
-<CTA variant="test" />
-<!-- CTA href: https://learn.mrchikoo.com/signup?utm_source=mrchikoo&utm_medium=landing&utm_campaign=faq&ref=faq -->
+Every answer about Mr Chikoo in one place: the free AI test, AI levels, the ₹9 certificate, the app, rewards, safety and data. Parents, start with the [guide for parents](/parents). For prices, see [pricing](/pricing).

@@ -6,7 +6,9 @@
     "dev": "next dev -p 3000 -H 0.0.0.0",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check-links": "node scripts/check-links.mjs",
+    "postbuild": "node scripts/check-links.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

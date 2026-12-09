@@ -13,7 +13,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import readingTime from "reading-time";
 import GithubSlugger from "github-slugger";
-import { SITE_URL } from "./site";
+import { APP_URL, BRAND, PLAY_URL, SITE_URL } from "./site";
 import authorsJson from "../../content/authors.json";
 
 export const CONTENT_TYPES = ["blog", "compare", "best", "glossary"] as const;
@@ -423,4 +423,126 @@ export function getAllContentUrls(): { url: string; lastModified: Date }[] {
     urls.push({ url: e.url, lastModified: new Date(`${e.updated}T00:00:00Z`) });
   }
   return urls;
+}
+
+// ---------------------------------------------------------------------------
+// Static pages (/about, /ai-test, /privacy …) driven by content/pages/<slug>.mdx
+// ---------------------------------------------------------------------------
+
+export interface PageFaq extends Faq {
+  /** Optional group heading (used on /faq). */
+  group?: string;
+}
+
+export interface PageEntry {
+  slug: string;
+  /** H1. */
+  title: string;
+  /** <title>, 50–60 chars, keyword first, brand last. */
+  seoTitle: string;
+  /** Meta description, 140–160 chars. */
+  description: string;
+  /** Breadcrumb label (defaults to title). */
+  crumb: string;
+  /** YYYY-MM-DD */
+  published: string;
+  /** YYYY-MM-DD */
+  updated: string;
+  /** 40–60 word direct answer shown under the H1. */
+  tldr?: string;
+  /** Label of the TL;DR box (default "TL;DR"). */
+  tldrLabel?: string;
+  /** Optional line shown next to "Last updated" (e.g. "Version 1.3"). */
+  version?: string;
+  /** CTA block at the end of the page; "none" hides it. */
+  cta: "test" | "certificate" | "none";
+  faqs: PageFaq[];
+  path: string;
+  url: string;
+  body: string;
+}
+
+const PAGES_DIR = path.join(CONTENT_ROOT, "pages");
+
+/**
+ * Tokens like %%email%% in content/pages/*.mdx are replaced with the shared brand
+ * facts from lib/site.ts, so pages never drift from the single source of truth.
+ */
+const PAGE_TOKENS: Record<string, string> = {
+  brand: BRAND.name,
+  appName: BRAND.appName,
+  oneLiner: BRAND.oneLiner,
+  email: BRAND.email,
+  siteUrl: SITE_URL,
+  appUrl: APP_URL,
+  playUrl: PLAY_URL,
+};
+
+function fillTokens(text: string, rel: string): string {
+  return text.replace(/%%(\w+)%%/g, (_m, key: string) => {
+    if (!(key in PAGE_TOKENS)) throw new Error(`[content] ${rel}: unknown token %%${key}%%`);
+    return PAGE_TOKENS[key];
+  });
+}
+let pagesCache: PageEntry[] | null = null;
+
+function parsePageFile(file: string): PageEntry {
+  const raw = fs.readFileSync(path.join(PAGES_DIR, file), "utf8");
+  const rel = `content/pages/${file}`;
+  const { data, content } = matter(fillTokens(raw, rel));
+  const slug = file.replace(/\.mdx?$/, "");
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+    throw new Error(`[content] ${rel}: file name must be lowercase-kebab-case`);
+  }
+  const cta = optionalString(data.cta) ?? "test";
+  if (!["test", "certificate", "none"].includes(cta)) {
+    throw new Error(`[content] ${rel}: cta must be test | certificate | none`);
+  }
+  const faqs: PageFaq[] = Array.isArray(data.faqs)
+    ? data.faqs.map((f: unknown, i: number) => {
+        const item = f as Record<string, unknown>;
+        if (typeof item?.q !== "string" || typeof item?.a !== "string") {
+          throw new Error(`[content] ${rel}: faqs[${i}] needs "q" and "a" strings`);
+        }
+        return { q: item.q.trim(), a: item.a.trim(), group: optionalString(item.group) };
+      })
+    : [];
+  const published = toDateString(data.published, "published", rel);
+  const title = requireString(data, "title", rel);
+  const p = `/${slug}`;
+  return {
+    slug,
+    title,
+    seoTitle: requireString(data, "seoTitle", rel),
+    description: requireString(data, "description", rel),
+    crumb: optionalString(data.crumb) ?? title,
+    published,
+    updated: data.updated ? toDateString(data.updated, "updated", rel) : published,
+    tldr: optionalString(data.tldr),
+    tldrLabel: optionalString(data.tldrLabel),
+    version: optionalString(data.version),
+    cta: cta as PageEntry["cta"],
+    faqs,
+    path: p,
+    url: `${SITE_URL}${p}`,
+    body: content,
+  };
+}
+
+/** All static pages in content/pages (no drafts here: a file in this folder is live). */
+export function getAllPages(): PageEntry[] {
+  if (IS_PROD && pagesCache) return pagesCache;
+  const files = fs.existsSync(PAGES_DIR)
+    ? fs.readdirSync(PAGES_DIR).filter((f) => /\.mdx?$/.test(f) && !f.startsWith("_"))
+    : [];
+  const pages = files.map(parsePageFile).sort((a, b) => a.slug.localeCompare(b.slug));
+  if (IS_PROD) pagesCache = pages;
+  return pages;
+}
+
+/** One static page by slug. Throws if missing, so a typo fails the build. */
+export function getPage(slug: string): PageEntry {
+  const page = getAllPages().find((p) => p.slug === slug);
+  if (!page) throw new Error(`[content] content/pages/${slug}.mdx not found`);
+  return page;
 }

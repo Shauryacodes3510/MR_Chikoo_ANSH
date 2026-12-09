@@ -1,72 +1,58 @@
 ---
-title: "Is Mr Chikoo Safe for Kids? A Parent's Guide (Data, Ads)"
-description: "Is the Mr Chikoo AI learning app safe for your child? What data it collects, how the AI tutor works, no ads, no data selling, costs and account deletion."
-slug: parents
-cluster: parents
-primaryKeyword: is AI learning app safe for kids
-author: ansh
-published: TODO
-updated: TODO
-draft: true
+title: "Is Mr Chikoo Safe for Kids? A Parent's Guide"
+seoTitle: "Is Mr Chikoo Safe for Kids? Parent's Guide | Mr Chikoo"
+description: "Is the Mr Chikoo AI learning app safe for your child? What data it collects, how the AI tutor works, no ads, no data selling, the ₹9 certificate and deletion."
+crumb: "For Parents"
+published: 2026-12-09
+updated: 2026-12-09
+cta: test
+tldr: "Mr Chikoo is built for students and keeps things simple for parents: no third-party ads, no tracking pixels and no selling of personal data. Lessons and the AI test are free; the only paid item is an optional ₹9 certificate. The AI tutor uses Google's Gemini, chats aren't saved on Mr Chikoo's servers, and accounts can be deleted any time."
 faqs:
   - q: "Does Mr Chikoo show ads to children?"
     a: "No. Mr Chikoo does not show third-party ads and does not use advertising or tracking pixels, according to its privacy policy."
   - q: "Does Mr Chikoo sell my child's data?"
     a: "No. Mr Chikoo's privacy policy says it never sells or rents personal data. Data is shared only with service providers needed to run the app, like Supabase, Google and Razorpay."
   - q: "What does Mr Chikoo cost?"
-    a: "Lessons and the AI test are free. The only paid item is an optional AI certificate for ₹9, one time. There is no subscription."
+    a: "Lessons and the AI test are free. The only paid item is an optional AI certificate for ₹9, one time, available at any score. There is no subscription."
   - q: "Is the Mr Chikoo AI tutor chat saved?"
     a: "Mr Chikoo sends the tutor chat to Google's Gemini API to create answers and does not save the chat on its own servers. Children should not type personal details into the chat."
   - q: "How do I delete my child's Mr Chikoo account?"
-    a: "When logged in, delete the account from the profile. Without access, submit the account deletion form and Mr Chikoo processes it within 30 days."
+    a: "When logged in, delete the account from the profile. Without access, submit the account deletion form at learn.mrchikoo.com/delete-account and Mr Chikoo processes it within 30 days."
   - q: "Is the Mr Chikoo certificate a government certificate?"
-    a: "No. It is an independent student certificate issued by Mr Chikoo. It is not from a government, school board or university."
-cta: test
+    a: "No. It is an independent student certificate issued by Mr Chikoo. It is not from a government, school board or university, and it is not endorsed by any government body."
 ---
+{/* PUBLISHED 2026-12-09 as web/content/pages/parents.mdx (route /parents). That file is now the source of truth; this draft mirrors it and was updated to the Dec 2026 certificate story (free test, ₹9 certificate at any score, levels AI Explorer / AI Maker / AI Master, no pass mark). Edit the published file, not this one. */}
 
-<!-- Facts sources (all from src/components/legal/PrivacyPolicyPage.tsx v1.3 "Last updated: December 9, 2026" unless noted):
-  - §1 data collected, §2 children (no ads, no selling, don't share details with AI tutor, school admins can see data), §3 use, §4 processors, §5 HTTPS + retention, §6 deletion (30 days)
-  - Ages 10–18 + under-18 parental knowledge/consent: src/components/legal/TermsPage.tsx §1
-  - "Lessons ... generated with the help of AI ... may contain mistakes": TermsPage.tsx §2
-  - Report button for AI answers: src/components/AiReportButton.tsx, PrivacyPolicyPage.tsx §1
-  - ₹9 one-time: src/lib/certificate.ts; refunds: src/components/legal/RefundPolicyPage.tsx
-  - Leaderboard public username + XP: PrivacyPolicyPage.tsx §1
--->
 
-# Is Mr Chikoo Safe for Kids?
-
-<TLDR>
-**Mr Chikoo is built for students and keeps things simple for parents:** no third-party ads, no tracking pixels, and no selling of personal data. Lessons and the AI test are free; the only paid item is an optional ₹9 certificate. The AI tutor uses Google's Gemini, chats aren't saved on Mr Chikoo's servers, and you can delete the account any time.
-</TLDR>
-
-Last updated: TODO
-
-<KeyTakeaways>
-- No ads, no ad trackers, no selling data.
-- Free to learn. Only optional purchase: ₹9 certificate, one time. No subscription.
-- AI answers can be wrong; there's a Report button on AI answers.
-- Username and XP are visible on the leaderboard, so pick a username that isn't your child's full name.
-- Delete the account any time from the profile or the deletion form.
-</KeyTakeaways>
+{/* Facts: src/components/legal/PrivacyPolicyPage.tsx (v1.3, December 9, 2026) §1–§6; ages 10–18 and under-18 consent: src/components/legal/TermsPage.tsx §1; "AI may contain mistakes": TermsPage.tsx §2; refunds: RefundPolicyPage.tsx. */}
 
 ## Who is Mr Chikoo made for?
 
 Mr Chikoo is an AI-learning app for school students in India. Mr Chikoo's terms say it is designed for learners aged 10 to 18, and that users under 18 should use it with the knowledge and consent of a parent, guardian or school.
 
-<!-- TODO(ansh): age range: legal pages say 10–18, SEO plan says 13–24. Align. -->
-<!-- TODO(ansh): is there an in-app parental consent step or age check at signup? I found consent only in the school/free-test form (src/components/freetest/FreeTestOnboarding.tsx). If there is none, say "we rely on parents/guardians" honestly, or add one. Check DPDP Act 2023 verifiable parental consent requirements for under-18 users with a lawyer. -->
+{/* TODO(ansh): age range: legal pages say 10–18, the SEO plan says 13–24. Align. Is there an in-app parental consent step or age check at signup? If not, keep "we rely on parents/guardians" wording, and check DPDP Act 2023 verifiable parental consent requirements with a lawyer. */}
+
+<KeyTakeaways>
+
+- No ads, no ad trackers, no selling data.
+- Free to learn. Only optional purchase: a ₹9 certificate, one time. No subscription.
+- AI answers can be wrong; every AI answer has a Report button.
+- Username and XP are visible on the leaderboard, so pick a username that isn't your child's full name.
+- Delete the account any time from the profile or the deletion form.
+
+</KeyTakeaways>
 
 ## What data does Mr Chikoo collect about my child?
 
-Mr Chikoo collects only what it needs to run accounts, lessons and certificates. From Mr Chikoo's privacy policy:
+Mr Chikoo collects only what it needs to run accounts, lessons and certificates. From Mr Chikoo's [privacy policy](/privacy):
 
 | Data | Why |
 |---|---|
-| Email, password (stored as a hash), username, avatar | To log in and save progress |
+| Email, password (stored only as a hash), username, avatar | To log in and save progress |
 | Google name, email, photo (only if "Continue with Google" is used on the website) | Sign-in |
 | Onboarding answers (why they want to learn, time, interests) | To set up lessons |
 | Progress: lessons, scores, XP, streaks, badges, leaderboard position | To show progress and leaderboards |
-| Certificate name, photo, score, code | To create and verify the certificate |
+| Certificate name, photo, score, verification ID | To create and verify the certificate |
 | Order record for the ₹9 certificate (amount, status, date, payment reference) | Receipts and refunds |
 | AI answer reports (if your child reports an answer) | To review bad AI answers |
 | Basic usage events, error logs, a one-way hash of the IP address | To fix bugs and stop abuse |
@@ -76,12 +62,12 @@ Mr Chikoo never sees or stores card, UPI or bank details. Payments go through Go
 ## Who can see my child's information?
 
 - **Other learners** can see the **username and XP** on the leaderboard.
-- **Anyone with the certificate code** can see the certificate holder's name, score, level and date on the verify page (paid certificates only). The certificate photo is stored in a file that anyone with its link can open.
+- **Anyone with the certificate's verification ID** can see the holder's name, score and date on the verify page (paid certificates only). The certificate photo is stored in a file that anyone with its link can open.
 - **School admins and teachers** can see learning data if a school added your child.
-- **Service providers** that run the app: Supabase (database and login), Google (Gemini AI tutor, Google sign-in, Google Play payments), Razorpay (website payments), hosting providers.
+- **Service providers** that run the app: Supabase (database and login), Google (Gemini AI tutor, Google sign-in, Google Play payments), Razorpay (website payments) and hosting providers.
 
 <ChikooSays>
-Tip for parents: help your child pick a fun username like "PixelPanda42" instead of their full name. Leaderboard fame, zero personal info. 🐼
+Tip for parents: help your child pick a fun username like "PixelPanda42" instead of their full name. Leaderboard fame, zero personal info.
 </ChikooSays>
 
 ## Is the AI tutor safe for children?
@@ -89,56 +75,48 @@ Tip for parents: help your child pick a fun username like "PixelPanda42" instead
 The Mr Chikoo AI tutor answers questions about the lesson using Google's Gemini API. Mr Chikoo does not add your child's name or email to these messages and does not save the chat on its servers, but whatever your child types is sent to Google.
 
 What that means for you:
+
 - Ask your child not to type their phone number, address, school name or other private details into the chat.
 - AI can make mistakes. Mr Chikoo's terms say lessons and explanations are made with the help of AI and may sometimes be wrong.
 - Every AI answer can be reported with the Report button, and the Mr Chikoo team reviews reports.
 
-<!-- TODO(ansh): describe any content filters / safety settings on the Gemini calls (src/lib/geminiService.ts, src/lib/copilot/server/prompts.ts) if you want to claim more than this. Don't claim "100% safe". -->
+{/* TODO(ansh): describe any content filters / safety settings on the Gemini calls only if they are real. Don't claim "100% safe". */}
 
 ## How much screen time does Mr Chikoo need?
 
-Mr Chikoo is built around short lessons of about 5 minutes, with daily streaks to build a small habit instead of long sessions. There is an in-game energy system that limits how many mistakes a learner can make before waiting for energy to refill.
+Mr Chikoo is built around bite-sized lessons of about 5 minutes, with daily streaks to build a small habit instead of long sessions. Our honest suggestion: 10 to 15 minutes a day is plenty. Streaks reward showing up, not grinding.
 
-<!-- Energy: src/constants.ts MAX_ENERGY = 25; src/lib/supabaseRewards.ts (hourly regen, -5 per mistake). -->
-<!-- TODO(ansh): confirm the "about 5 minutes per lesson" figure. Is there any parental screen-time limit or parent dashboard? I found none in the code; if none, keep this section as is and do not promise one. -->
-
-Our honest suggestion: 10–15 minutes a day is plenty. Streaks reward showing up, not grinding.
+{/* TODO(ansh): is there a parent dashboard or screen-time limit? None found in the code; don't promise one until it exists. */}
 
 ## Will my child be asked to pay?
 
-Lessons, practice and the AI test are free. After the test, your child may see an option to unlock an AI certificate for ₹9, one time. It's optional, there's no subscription, and the test can be retaken free.
+Lessons, practice and the AI test are free, and your child can use the app without buying anything. After the test, your child may see an option to get an AI certificate for ₹9, one time, at any score. It's optional, there's no subscription, it can also be bought later from the profile, and the test can be retaken free. See [pricing](/pricing).
 
-Refund requests are reviewed case by case within 7 days of purchase (for example, double charge or certificate not unlocked).
+Refund requests are reviewed case by case within 7 days of purchase (for example, a double charge or a certificate that did not unlock). See the [refund policy](/refund-policy).
 
-<!-- TODO(ansh): in-app "Rewards Store" / cookies: rewards are "coming soon" (src/components/RewardsComingSoon.tsx). Do NOT mention gifts (MacBook/iPad in web/src/components/GiftsMarquee.tsx) here. -->
+## Does Mr Chikoo give rewards or prizes?
+
+Students can win rewards from Mr Chikoo, such as gadgets and AI tool subscriptions. The exact reward rules are shown in the app, so please read them with your child.
 
 ## Is the Mr Chikoo certificate a real qualification?
 
-It is a real certificate with a public verification code, but it is an independent student certificate issued by Mr Chikoo. It is not a government, school board or university qualification, and it is not endorsed by Google or the Ministry of Education.
+It is a real certificate with a public verification ID, but it is an independent student certificate issued by Mr Chikoo. It is not a government, school board or university qualification, and it is not endorsed by any government body. Read [what the certificate is and isn't](/ai-certificate).
 
 ## How do I delete my child's account and data?
 
 You can delete the account at any time:
+
 - **Logged in:** delete it right away from the profile.
-- **No access:** submit the account deletion form; Mr Chikoo processes it within 30 days.
+- **No access:** submit the [account deletion form](https://learn.mrchikoo.com/delete-account); Mr Chikoo processes it within 30 days.
 
 Deleting removes the profile, progress, certificate, photo, purchase records stored by Mr Chikoo and AI reports. Google Play and Razorpay keep their own payment records under their own policies.
 
 ## How do I contact Mr Chikoo?
 
-Email: TODO(ansh) <!-- privacy policy lists shauryatalks25@gmail.com and support@chikoo.ai (src/lib/businessInfo.ts). Confirm a brand-domain support email before publishing. -->
-Support hours: Monday to Saturday, 10:00 AM to 6:00 PM IST.
-
-## Frequently asked questions
-
-<FAQ />
-
-<CTA variant="test" />
-<!-- CTA href: https://learn.mrchikoo.com/signup?utm_source=mrchikoo&utm_medium=landing&utm_campaign=parents&ref=parents -->
+Email **%%email%%**. Support hours: Monday to Saturday, 10:00 AM to 6:00 PM IST. More ways to reach us are on the [contact page](/contact).
 
 ## Sources
 
-- Mr Chikoo Privacy Policy: [/privacy](/privacy) (version 1.3)
-- Mr Chikoo Terms: [/terms](/terms)
-- Mr Chikoo Refund Policy: [/refund-policy](/refund-policy)
-- Account deletion: [learn.mrchikoo.com/delete-account](https://learn.mrchikoo.com/delete-account) <!-- TODO(ansh): confirm final host for /delete-account after the domain split -->
+- [Mr Chikoo Privacy Policy](/privacy) (version 1.3)
+- [Mr Chikoo Terms & Conditions](/terms)
+- [Mr Chikoo Refund Policy](/refund-policy)

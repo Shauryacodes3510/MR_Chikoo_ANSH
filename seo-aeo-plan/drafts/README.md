@@ -4,6 +4,10 @@ Drafts for the Phase 2 money pages on mrchikoo.com. MDX with frontmatter per `..
 
 Every page follows the AEO rules in `../05-aeo-plan.md` §3: H1 = keyword/question, `<TLDR>` (40–60 words) right under it, question-style H2s answered in the first 1–2 sentences, tables/lists, full brand name "Mr Chikoo" in key sentences, 4–6 frontmatter FAQs rendered by `<FAQ />`, a "Last updated: TODO" line, and sources. HTML comments at the top of each file name the repo files the facts came from.
 
+## Status (9 Dec 2026)
+
+`about`, `ai-test`, `ai-certificate`, `learn-ai`, `parents`, `pricing` and `faq` are **published** as `web/content/pages/<slug>.mdx` (routes `/<slug>`). The files here now mirror the published copy; edit the published files. Remaining TODO(ansh) items live as `{/* TODO(ansh) */}` comments in those files. The compare / best-of drafts stay drafts.
+
 ## Drafts
 
 | File | URL | Template | Primary keyword | CTA |
@@ -27,7 +31,7 @@ Extra frontmatter used: `draft: true` on all; `lastChecked: 2026-12-09` on the 3
 
 | Fact | Source in repo |
 |---|---|
-| 15 questions, ~7 min, 12/15 = 80%, unlimited retries, public verification ID | `web/src/components/HowItWorks.tsx`, `web/src/components/FAQSection.tsx` |
+| 15 questions, ~7 min, unlimited retries, public verification ID (certificate at any score — see status note) | `web/src/components/HowItWorks.tsx`, `web/src/components/FAQSection.tsx` |
 | 3 sample questions | `web/src/components/TestModal.tsx` (QUESTIONS[3], [5], [7]) |
 | In-app test: 15 topics × 5 questions, 1 random per topic, shuffled options | `src/data/questionBank.ts`, `src/lib/buildTest.ts` |
 | ₹9 one-time; Google Play in app, Razorpay on web | `src/lib/certificate.ts`, `server_payments.ts`, `src/lib/appPlatform.ts` |
@@ -52,7 +56,7 @@ Lesson content (AnalogyCard / MythBuster / FunFact) is generated or loaded from 
 ### TODO(ansh) — decisions / facts only you can give
 
 **Cross-cutting (affect several pages — decide once):**
-1. **Certificate rule conflict.** App (`src/lib/certificate.ts`) offers a certificate at every score with a level: <50% AI Explorer, 50–79% AI Maker, 80%+ AI Master. Landing (`web/src/components/TestModal.tsx`, FAQSection) says you need 12/15 to unlock. Drafts say "80% to earn the certificate". → ai-test, ai-certificate, faq, pricing, learn-ai, parents.
+1. ~~**Certificate rule conflict.**~~ **RESOLVED (owner, Dec 2026):** free test; every score can get the ₹9 certificate; levels 80%+ AI Master, 50–79% AI Maker, below 50% AI Explorer; no pass mark; buy later from the profile; verify at learn.mrchikoo.com/verify/<id> (mrchikoo.com/verify/<id> redirects). All drafts updated. Old note: App (`src/lib/certificate.ts`) offers a certificate at every score with a level: <50% AI Explorer, 50–79% AI Maker, 80%+ AI Master. Landing (`web/src/components/TestModal.tsx`, FAQSection) says you need 12/15 to unlock. Drafts say "80% to earn the certificate". → ai-test, ai-certificate, faq, pricing, learn-ai, parents.
 2. **Which test is "the" test?** Landing TestModal has a fixed 15-Q set (neural nets, RAG, RLHF…); app uses `questionBank.ts` (15 beginner topics). Topic table + sample questions must match the test students get after signup. → ai-test.
 3. **Verify URL.** Code uses `https://mrchikoo.com/verify/<code>` (`CERTIFICATE_VERIFY_BASE`); brief says `learn.mrchikoo.com/verify/<id>`. Pick final + redirect old. → ai-certificate, faq.
 4. **Age range.** Legal pages: 10–18. SEO plan: 13–24. → ai-test, parents, faq, both compare pages.
@@ -64,7 +68,7 @@ Lesson content (AnalogyCard / MythBuster / FunFact) is generated or loaded from 
 
 **Per file:**
 - `ai-test.mdx`: (1) certificate rule for the score table; (2) which test → topic table; (3) swap sample questions if app bank differs; (4) age range.
-- `ai-certificate.mdx`: level titles if only 80%+ get certificates; final verify URL; official certificate title for LinkedIn "Name" field (landing calls the test "Chikoo AI Mastery Test").
+- `ai-certificate.mdx`: (level titles + verify URL resolved) official certificate title for LinkedIn "Name" field (landing calls the test "Chikoo AI Mastery Test").
 - `learn-ai.mdx`: confirm 6 zones match in-app worlds/units (curriculum is in DB); languages live; links to /glossary and /learn-ai/for-kids|for-teens|for-college-students once they exist.
 - `parents.mdx`: age range; is there a parental consent / age check at signup (only found in school free-test form) — check DPDP Act 2023 with a lawyer; describe Gemini safety settings only if real; confirm "~5 minutes per lesson" and whether any parent dashboard / screen-time limit exists (none found → don't promise); keep gifts out; support email; final host for /delete-account.
 - `pricing.mdx`: confirm nothing else is paid (refund policy mentions "paid plans"); confirm the "price of one samosa" reason wording; confirm no real-money purchase of cookies/gems.
