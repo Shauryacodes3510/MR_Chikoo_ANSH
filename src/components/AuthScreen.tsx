@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { soundManager } from '../lib/sounds';
 import { isAndroidApp } from '../lib/appPlatform';
+import { applySignupAttribution, getSignupNameHint } from '../lib/signupAttribution';
 import { 
   supabase, 
   isSupabaseConfigured, 
@@ -90,7 +91,15 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
   const [errorMsg, setErrorMsg] = useState<string>('');
 
   // Form states
-  const [name, setName] = useState<string>(() => (typeof localStorage !== 'undefined' ? localStorage.getItem('chikoo_student_name') || '' : ''));
+  // Prefill: ?name= from the marketing site CTA wins, then the name typed on the landing page, then a saved CTA name
+  const [name, setName] = useState<string>(() => {
+    if (typeof localStorage === 'undefined') return '';
+    try {
+      const fromUrl = new URLSearchParams(window.location.search).get('name')?.trim();
+      if (fromUrl) return fromUrl.slice(0, 200);
+    } catch (_) {}
+    return localStorage.getItem('chikoo_student_name') || getSignupNameHint() || '';
+  });
   const [school, setSchool] = useState<string>('');
   const [grade, setGrade] = useState<string>('');
   const [learningStyle, setLearningStyle] = useState<string>('');
@@ -225,6 +234,8 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
               await createOrEnsureProfile(signUpData.session.user.id, cleanEmail, {
                 username: initialUsername
               });
+              // Best-effort, not awaited: record which page/campaign brought this signup
+              void applySignupAttribution(signUpData.session.user.id);
 
               await progressService.initProfile(cleanEmail, true);
 
@@ -445,6 +456,8 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
           await createOrEnsureProfile(currentUserId, cleanEmail, {
             username: answers.name || cleanEmail.split('@')[0]
           });
+          // Best-effort, not awaited (covers Google sign-ups, whose profile row is made by the DB trigger)
+          void applySignupAttribution(currentUserId);
         }
 
         await updateProfile(cleanEmail, { 

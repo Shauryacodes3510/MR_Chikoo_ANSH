@@ -1,3 +1,100 @@
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __esm = (fn, res, err) => function __init() {
+  if (err) throw err[0];
+  try {
+    return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+  } catch (e) {
+    throw err = [e], e;
+  }
+};
+
+// src/lib/errorUtils.ts
+var logProductionError, sanitizeContext;
+var init_errorUtils = __esm({
+  "src/lib/errorUtils.ts"() {
+    logProductionError = (operation, component, category, err, context) => {
+      const structuredError = {
+        operation,
+        component,
+        category,
+        error: err?.message || String(err),
+        timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+        context: sanitizeContext(context || {})
+      };
+      console.error("[PRODUCTION_ERROR]", JSON.stringify(structuredError));
+    };
+    sanitizeContext = (context) => {
+      const secrets = ["password", "hash", "key", "token", "secret", "authorization"];
+      const sanitized = {};
+      for (const [key, value] of Object.entries(context)) {
+        if (secrets.some((s) => key.toLowerCase().includes(s))) {
+          sanitized[key] = "[REDACTED]";
+        } else if (typeof value === "object" && value !== null) {
+          sanitized[key] = sanitizeContext(value);
+        } else {
+          sanitized[key] = value;
+        }
+      }
+      return sanitized;
+    };
+  }
+});
+
+// src/lib/lessonService.ts
+var init_lessonService = __esm({
+  "src/lib/lessonService.ts"() {
+    init_supabase();
+  }
+});
+
+// src/lib/lessonProgressStorage.ts
+var init_lessonProgressStorage = __esm({
+  "src/lib/lessonProgressStorage.ts"() {
+    init_lessonService();
+    init_supabase();
+  }
+});
+
+// src/lib/dataCache.ts
+var init_dataCache = __esm({
+  "src/lib/dataCache.ts"() {
+  }
+});
+
+// src/lib/supabase.ts
+import { createClient } from "@supabase/supabase-js";
+var resolveEnv, supabaseUrl, supabaseAnonKey, isSupabaseConfigured, supabase;
+var init_supabase = __esm({
+  "src/lib/supabase.ts"() {
+    init_errorUtils();
+    init_lessonProgressStorage();
+    init_dataCache();
+    resolveEnv = (key) => {
+      try {
+        if (typeof import.meta !== "undefined" && import.meta.env && import.meta.env[key]) {
+          const val = import.meta.env[key];
+          if (typeof val === "string" && val.trim().length > 0) return val.trim();
+        }
+      } catch (_) {
+      }
+      if (typeof process !== "undefined" && process.env && process.env[key]) {
+        const val = process.env[key];
+        if (typeof val === "string" && val.trim().length > 0) return val.trim();
+      }
+      return "";
+    };
+    supabaseUrl = (resolveEnv("VITE_SUPABASE_URL") || resolveEnv("SUPABASE_URL") || typeof process !== "undefined" && (process.env?.VITE_SUPABASE_URL || process.env?.SUPABASE_URL) || "").trim();
+    supabaseAnonKey = (resolveEnv("VITE_SUPABASE_ANON_KEY") || resolveEnv("SUPABASE_ANON_KEY") || typeof process !== "undefined" && (process.env?.VITE_SUPABASE_ANON_KEY || process.env?.SUPABASE_ANON_KEY) || "").trim();
+    isSupabaseConfigured = !!(supabaseUrl && supabaseAnonKey && supabaseUrl !== "https://your-project.supabase.co" && supabaseAnonKey !== "your-anon-key" && !supabaseUrl.includes("your-project") && !supabaseAnonKey.includes("your-anon-key"));
+    supabase = isSupabaseConfigured ? createClient(supabaseUrl, supabaseAnonKey) : null;
+    console.log("[Supabase Client] Config status:", {
+      isSupabaseConfigured,
+      hasUrl: !!supabaseUrl,
+      hasKey: !!supabaseAnonKey
+    });
+  }
+});
+
 // server.app.ts
 import express from "express";
 
@@ -378,8 +475,222 @@ function registerGooglePlayRoutes(app, getSupabaseServer) {
   });
 }
 
+// server_account.ts
+import crypto4 from "node:crypto";
+function hasServiceRoleKey() {
+  return !!(process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY);
+}
+async function getAuthedUser2(req, client) {
+  const header = req.headers.authorization;
+  if (!header || !header.startsWith("Bearer ")) return null;
+  const token = header.replace(/^Bearer\s+/i, "").trim();
+  if (!token) return null;
+  try {
+    const { data, error } = await client.auth.getUser(token);
+    if (error || !data?.user?.id) return null;
+    return { id: data.user.id, email: String(data.user.email || "").toLowerCase().trim() };
+  } catch (_) {
+    return null;
+  }
+}
+function isMissingTable(err) {
+  const code = String(err?.code || "");
+  const msg = String(err?.message || "").toLowerCase();
+  return code === "42P01" || code === "PGRST205" || msg.includes("does not exist") || msg.includes("could not find the table");
+}
+function nonCascadingDeletes(userId, email) {
+  const ids = email ? [userId, email] : [userId];
+  return [
+    { table: "arena_submissions", column: "user_id", values: [userId] },
+    // user_id is a varchar here (no FK); older rows may hold the email
+    { table: "user_celebration_history", column: "user_id", values: ids },
+    { table: "user_celebration_queue", column: "user_id", values: ids },
+    // backup copies: delete only this user's rows, never the tables
+    { table: "profiles_backup_nov25", column: "id", values: [userId] },
+    { table: "profiles_backup_20261125_weekly", column: "id", values: [userId] },
+    { table: "_bak_energy_20261125", column: "id", values: [userId] },
+    ...email ? [{ table: "redemption_requests", column: "user_email", values: [email] }] : []
+  ];
+}
+async function deleteUserAccount(client, userId, email) {
+  const steps = [];
+  try {
+    const bucket = client.storage.from("avatars");
+    const { data: files, error: listErr } = await bucket.list(userId, { limit: 100 });
+    if (listErr && !String(listErr.message || "").toLowerCase().includes("not found")) {
+      steps.push({ step: "storage:list", ok: false, error: listErr.message });
+    } else if (Array.isArray(files) && files.length > 0) {
+      const paths = files.map((f) => `${userId}/${f.name}`);
+      const { error: rmErr } = await bucket.remove(paths);
+      steps.push({ step: "storage:remove", ok: !rmErr, error: rmErr?.message });
+    } else {
+      steps.push({ step: "storage", ok: true });
+    }
+  } catch (err) {
+    steps.push({ step: "storage", ok: false, error: err?.message || String(err) });
+  }
+  for (const d of nonCascadingDeletes(userId, email)) {
+    try {
+      const { error } = await client.from(d.table).delete().in(d.column, d.values);
+      if (error && !isMissingTable(error)) steps.push({ step: `table:${d.table}`, ok: false, error: error.message });
+      else steps.push({ step: `table:${d.table}`, ok: true });
+    } catch (err) {
+      steps.push({ step: `table:${d.table}`, ok: false, error: err?.message || String(err) });
+    }
+  }
+  if (steps.some((s) => !s.ok)) return { ok: false, steps };
+  try {
+    const { error } = await client.auth.admin.deleteUser(userId);
+    steps.push({ step: "auth:deleteUser", ok: !error, error: error?.message });
+  } catch (err) {
+    steps.push({ step: "auth:deleteUser", ok: false, error: err?.message || String(err) });
+  }
+  return { ok: steps.every((s) => s.ok), steps };
+}
+var DELETION_RESPONSE_DAYS = 30;
+var EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
+function cleanDeletionRequest(body) {
+  const email = typeof body?.email === "string" ? body.email.toLowerCase().trim() : "";
+  if (!EMAIL_RE.test(email) || email.length > 254) return { ok: false, error: "Valid account email is required." };
+  let phone = null;
+  if (typeof body?.phone === "string" && body.phone.trim()) {
+    const digits = body.phone.replace(/\D/g, "");
+    if (digits.length < 10 || digits.length > 13) return { ok: false, error: "Please enter a valid phone number." };
+    phone = digits;
+  }
+  const reason = typeof body?.reason === "string" && body.reason.trim() ? body.reason.trim().slice(0, 500) : null;
+  return { ok: true, email, phone, reason };
+}
+var AI_REPORT_REASONS = [
+  "harmful_or_unsafe",
+  "inappropriate_for_kids",
+  "mean_or_bullying",
+  "wrong_information",
+  "other"
+];
+var AI_REPORT_SURFACES = ["tutor_chat"];
+var MAX_REPORTS_PER_HOUR = 20;
+function cleanAiReport(body) {
+  const reason = body?.reason;
+  if (!AI_REPORT_REASONS.includes(reason)) return { ok: false, error: "Please pick a reason." };
+  const surface = AI_REPORT_SURFACES.includes(body?.surface) ? body.surface : null;
+  if (!surface) return { ok: false, error: "Unknown screen." };
+  const aiText = typeof body?.aiText === "string" ? body.aiText.trim().slice(0, 8e3) : "";
+  if (!aiText) return { ok: false, error: "Nothing to report." };
+  const str = (v, max) => typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null;
+  return {
+    ok: true,
+    value: {
+      surface,
+      reason,
+      details: str(body?.details, 500),
+      aiText,
+      userPrompt: str(body?.userPrompt, 2e3),
+      lessonId: str(body?.lessonId, 200)
+    }
+  };
+}
+function registerAccountRoutes(app, getSupabaseServer, getIpHash) {
+  app.post("/api/account/delete", async (req, res) => {
+    res.setHeader("Content-Type", "application/json");
+    const client = getSupabaseServer();
+    if (!client || !hasServiceRoleKey()) {
+      return res.status(503).json({ success: false, error: "Account deletion is temporarily unavailable. Please try again later." });
+    }
+    const user = await getAuthedUser2(req, client);
+    if (!user) return res.status(401).json({ success: false, error: "Unauthorized: Invalid or expired session." });
+    try {
+      const result = await deleteUserAccount(client, user.id, user.email);
+      if (!result.ok) {
+        console.error("[Account Deletion] failed steps:", result.steps.filter((s) => !s.ok).map((s) => `${s.step}: ${s.error}`).join(" | "));
+        return res.status(500).json({ success: false, error: "We could not delete your account right now. Please try again in a few minutes." });
+      }
+      console.log("[Account Deletion] completed for one user");
+      return res.json({ success: true, message: "Account and associated personal data deleted successfully." });
+    } catch (err) {
+      console.error("[Account Deletion Error]:", err?.message || err);
+      return res.status(500).json({ success: false, error: "Failed to process account deletion." });
+    }
+  });
+  app.post("/api/account/request-deletion", async (req, res) => {
+    res.setHeader("Content-Type", "application/json");
+    const parsed = cleanDeletionRequest(req.body);
+    if ("error" in parsed) return res.status(400).json({ success: false, error: parsed.error });
+    const client = getSupabaseServer();
+    if (!client || !hasServiceRoleKey()) {
+      return res.status(503).json({ success: false, error: "Requests are temporarily unavailable. Please try again later." });
+    }
+    try {
+      let ipHash = "unknown";
+      try {
+        ipHash = getIpHash(req);
+      } catch (_) {
+      }
+      const since = new Date(Date.now() - 24 * 60 * 60 * 1e3).toISOString();
+      const { data: existing } = await client.from("account_deletion_requests").select("ticket_id").eq("email", parsed.email).gte("created_at", since).order("created_at", { ascending: false }).limit(1).maybeSingle();
+      let ticketId = existing?.ticket_id || "";
+      if (!ticketId) {
+        const { count } = await client.from("account_deletion_requests").select("id", { count: "exact", head: true }).eq("ip_hash", ipHash).gte("created_at", since);
+        if ((count ?? 0) >= 10) {
+          return res.status(429).json({ success: false, error: "Too many requests. Please try again tomorrow." });
+        }
+        ticketId = `DEL-${crypto4.randomBytes(4).toString("hex").toUpperCase()}`;
+        const { error } = await client.from("account_deletion_requests").insert({
+          ticket_id: ticketId,
+          email: parsed.email,
+          phone: parsed.phone,
+          reason: parsed.reason,
+          ip_hash: ipHash
+        });
+        if (error) throw error;
+      }
+      return res.json({
+        success: true,
+        ticketId,
+        message: `Request received (reference ${ticketId}). We will process it within ${DELETION_RESPONSE_DAYS} days.`
+      });
+    } catch (err) {
+      console.error("[Account Deletion Request] failed:", err?.message || err);
+      return res.status(500).json({ success: false, error: "Could not save your request. Please try again." });
+    }
+  });
+  app.post("/api/ai/report", async (req, res) => {
+    res.setHeader("Content-Type", "application/json");
+    const client = getSupabaseServer();
+    if (!client || !hasServiceRoleKey()) {
+      return res.status(503).json({ success: false, error: "Reporting is temporarily unavailable." });
+    }
+    const user = await getAuthedUser2(req, client);
+    if (!user) return res.status(401).json({ success: false, error: "Please sign in to report." });
+    const parsed = cleanAiReport(req.body);
+    if ("error" in parsed) return res.status(400).json({ success: false, error: parsed.error });
+    try {
+      const hourAgo = new Date(Date.now() - 60 * 60 * 1e3).toISOString();
+      const { count } = await client.from("ai_reports").select("id", { count: "exact", head: true }).eq("user_id", user.id).gte("created_at", hourAgo);
+      if ((count ?? 0) >= MAX_REPORTS_PER_HOUR) {
+        return res.status(429).json({ success: false, error: "Too many reports. Please try again later." });
+      }
+      const v = parsed.value;
+      const { error } = await client.from("ai_reports").insert({
+        user_id: user.id,
+        surface: v.surface,
+        reason: v.reason,
+        details: v.details,
+        ai_text: v.aiText,
+        user_prompt: v.userPrompt,
+        lesson_id: v.lessonId
+      });
+      if (error) throw error;
+      return res.json({ success: true });
+    } catch (err) {
+      console.error("[AI Report] failed:", err?.message || err);
+      return res.status(500).json({ success: false, error: "Could not send the report. Please try again." });
+    }
+  });
+}
+
 // server.app.ts
-import crypto4 from "crypto";
+import crypto5 from "crypto";
 import path2 from "path";
 import fs2 from "fs";
 import { GoogleGenAI as GoogleGenAI4, Type } from "@google/genai";
@@ -5476,60 +5787,8 @@ var registerCopilotRoutes = (app, deps) => {
   );
 };
 
-// src/lib/errorUtils.ts
-var logProductionError = (operation, component, category, err, context) => {
-  const structuredError = {
-    operation,
-    component,
-    category,
-    error: err?.message || String(err),
-    timestamp: (/* @__PURE__ */ new Date()).toISOString(),
-    context: sanitizeContext(context || {})
-  };
-  console.error("[PRODUCTION_ERROR]", JSON.stringify(structuredError));
-};
-var sanitizeContext = (context) => {
-  const secrets = ["password", "hash", "key", "token", "secret", "authorization"];
-  const sanitized = {};
-  for (const [key, value] of Object.entries(context)) {
-    if (secrets.some((s) => key.toLowerCase().includes(s))) {
-      sanitized[key] = "[REDACTED]";
-    } else if (typeof value === "object" && value !== null) {
-      sanitized[key] = sanitizeContext(value);
-    } else {
-      sanitized[key] = value;
-    }
-  }
-  return sanitized;
-};
-
-// src/lib/supabase.ts
-import { createClient } from "@supabase/supabase-js";
-var resolveEnv = (key) => {
-  try {
-    if (typeof import.meta !== "undefined" && import.meta.env && import.meta.env[key]) {
-      const val = import.meta.env[key];
-      if (typeof val === "string" && val.trim().length > 0) return val.trim();
-    }
-  } catch (_) {
-  }
-  if (typeof process !== "undefined" && process.env && process.env[key]) {
-    const val = process.env[key];
-    if (typeof val === "string" && val.trim().length > 0) return val.trim();
-  }
-  return "";
-};
-var supabaseUrl = (resolveEnv("VITE_SUPABASE_URL") || resolveEnv("SUPABASE_URL") || typeof process !== "undefined" && (process.env?.VITE_SUPABASE_URL || process.env?.SUPABASE_URL) || "").trim();
-var supabaseAnonKey = (resolveEnv("VITE_SUPABASE_ANON_KEY") || resolveEnv("SUPABASE_ANON_KEY") || typeof process !== "undefined" && (process.env?.VITE_SUPABASE_ANON_KEY || process.env?.SUPABASE_ANON_KEY) || "").trim();
-var isSupabaseConfigured = !!(supabaseUrl && supabaseAnonKey && supabaseUrl !== "https://your-project.supabase.co" && supabaseAnonKey !== "your-anon-key" && !supabaseUrl.includes("your-project") && !supabaseAnonKey.includes("your-anon-key"));
-var supabase = isSupabaseConfigured ? createClient(supabaseUrl, supabaseAnonKey) : null;
-console.log("[Supabase Client] Config status:", {
-  isSupabaseConfigured,
-  hasUrl: !!supabaseUrl,
-  hasKey: !!supabaseAnonKey
-});
-
 // src/lib/practiceStoreNew.ts
+init_supabase();
 function ensureUuid(str) {
   if (!str) {
     if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
@@ -5612,6 +5871,7 @@ var memoryBattlePools = (() => {
 })();
 
 // src/lib/content.ts
+init_supabase();
 var PRACTICE_CURRICULUM = [];
 var AI_CURRICULUM = [];
 function initCurriculumFromStorage() {
@@ -6659,11 +6919,11 @@ function resolveSeoForPath(pathStr, dynamicModules, baseUrl = CHIKOO_PLATFORM_SE
         <article class="space-y-6 text-sm text-slate-300">
           <section>
             <h2 class="text-lg font-bold text-white mb-2">1. Information We Collect</h2>
-            <p>We collect account data (username, email, password hash), learning progress (units completed, quiz scores, XP, energy, streaks), and essential technical telemetry.</p>
+            <p>We collect account data (username, email, password hash, onboarding answers), learning progress (lessons, quiz and test scores, XP, streaks), AI Skills Certificate details (chosen name, photo, score, code), purchase records (Google Play in the app, Razorpay on the website), AI tutor chat messages (sent to Google Gemini, not saved by us), reports about AI answers, school-test details collected by our team (student name, class, school, parent WhatsApp number), deletion requests, and basic usage and error logs.</p>
           </section>
           <section>
             <h2 class="text-lg font-bold text-white mb-2">2. Children & Student Protections</h2>
-            <p>Designed for ages 10-18. Zero third-party advertisements, zero selling of personal data, and strict school account privacy controls.</p>
+            <p>Designed for ages 10-18. No third-party advertisements and no selling of personal data. School students' learning data is visible to their school's administrators and teachers.</p>
           </section>
           <section>
             <h2 class="text-lg font-bold text-white mb-2">3. How We Use Data</h2>
@@ -6671,7 +6931,7 @@ function resolveSeoForPath(pathStr, dynamicModules, baseUrl = CHIKOO_PLATFORM_SE
           </section>
           <section>
             <h2 class="text-lg font-bold text-white mb-2">4. Third-Party Infrastructure</h2>
-            <p>Supabase (encrypted auth & database) and Google Gemini API (AI quiz generation). No personal identifiers are sent to AI models.</p>
+            <p>Supabase (database, photos, login), Google Gemini API (receives AI tutor chat messages; we do not add your name or email, but what you type is sent), Google Play and Razorpay (payments), Google sign-in on the website, and our hosting providers.</p>
           </section>
           <section>
             <h2 class="text-lg font-bold text-white mb-2">5. Data Retention & Deletion Rights</h2>
@@ -6679,16 +6939,16 @@ function resolveSeoForPath(pathStr, dynamicModules, baseUrl = CHIKOO_PLATFORM_SE
           </section>
           <section>
             <h2 class="text-lg font-bold text-white mb-2">6. Contact Support</h2>
-            <p>Contact privacy officer at shauryatalks25@gmail.com or support@chikoo.ai.</p>
+            <p>Contact us at support@chikoo.ai.</p>
           </section>
         </article>
       </main>
     `;
     return {
       title: "Privacy Policy | Chikoo AI Learning Platform",
-      description: "Official Privacy Policy for Chikoo. Detailed information on student data protection, COPPA alignment, storage security, third-party services, and user rights.",
+      description: "Privacy Policy for Chikoo: what data we collect, who receives it, how long we keep it, and how to delete your account.",
       canonicalUrl: `${baseUrl}/privacy-policy`,
-      keywords: ["chikoo privacy policy", "student data protection", "coppa compliance", "ai learning privacy"],
+      keywords: ["chikoo privacy policy", "student data protection", "ai learning privacy"],
       ogType: "website",
       ogImage: defaultOgImage,
       schemaJson: {
@@ -6710,7 +6970,7 @@ function resolveSeoForPath(pathStr, dynamicModules, baseUrl = CHIKOO_PLATFORM_SE
         <article class="space-y-6 text-sm text-slate-300">
           <section>
             <h2 class="text-lg font-bold text-white mb-2">Account Removal Process</h2>
-            <p>Users can permanently delete their Chikoo account and associated progress (XP, streaks, cookies, leaderboard records). Logged-in users can execute direct in-app deletion, while unauthenticated users can submit a request ticket or email shauryatalks25@gmail.com.</p>
+            <p>Users can permanently delete their Chikoo account and associated progress (XP, streaks, cookies, leaderboard records). Logged-in users can execute direct in-app deletion, while unauthenticated users can submit a request on this page (processed within 30 days) or email support@chikoo.ai.</p>
           </section>
         </article>
       </main>
@@ -7333,6 +7593,7 @@ function escapeHtml(str) {
 }
 
 // src/lib/redis.ts
+init_errorUtils();
 import Redis from "ioredis";
 var redisUrl = process.env.REDIS_URL;
 var redisClient = null;
@@ -7425,6 +7686,9 @@ var DAILY_BONUS_QUEST = {
   icon: "bonus",
   color: "bg-amber-600"
 };
+
+// server.app.ts
+init_errorUtils();
 
 // src/lib/aiRateLimit.ts
 var RATE_LIMIT_LUA_SCRIPT = `
@@ -7711,7 +7975,7 @@ async function startServer() {
       throw new Error("CRITICAL: IP_HASH_SECRET environment variable is missing or too short (< 16 chars) in production.");
     }
     const fallbackSecret = secret || "chikoo-dev-fallback-secret-key-do-not-use-in-production";
-    const hashed = crypto4.createHmac("sha256", fallbackSecret).update(cleanIp).digest("hex").substring(0, 16);
+    const hashed = crypto5.createHmac("sha256", fallbackSecret).update(cleanIp).digest("hex").substring(0, 16);
     return hashed;
   }
   async function checkDistributedAiRateLimit(req, res, maxRequests = 30) {
@@ -7745,69 +8009,7 @@ async function startServer() {
     res.setHeader("Content-Type", "application/json");
     res.json({ status: "ok", timestamp: (/* @__PURE__ */ new Date()).toISOString() });
   });
-  app.post("/api/account/delete", async (req, res) => {
-    res.setHeader("Content-Type", "application/json");
-    const authHeader = req.headers.authorization;
-    if (!authHeader || !authHeader.startsWith("Bearer ")) {
-      return res.status(401).json({ success: false, error: "Unauthorized: Missing authentication token." });
-    }
-    const token = authHeader.replace(/^Bearer\s+/i, "").trim();
-    if (!token) {
-      return res.status(401).json({ success: false, error: "Unauthorized: Invalid authentication token." });
-    }
-    const client = getSupabaseServer();
-    if (!client) {
-      return res.status(503).json({ success: false, error: "Database not configured" });
-    }
-    try {
-      const { data: { user }, error: authError } = await client.auth.getUser(token);
-      if (authError || !user || !user.id) {
-        return res.status(401).json({ success: false, error: "Unauthorized: Invalid or expired session." });
-      }
-      const targetUserId = user.id;
-      const targetUserEmail = (user.email || "").toLowerCase().trim();
-      console.log(`[Account Deletion] Verified deletion request for authenticated user ID: ${targetUserId} (${targetUserEmail})`);
-      await Promise.allSettled([
-        client.from("profiles").delete().eq("id", targetUserId),
-        client.from("user_world_progress").delete().eq("user_id", targetUserId),
-        client.from("spin_wheel_claims").delete().eq("user_id", targetUserId),
-        client.from("user_bookmarks").delete().eq("user_id", targetUserId),
-        client.from("user_lesson_progress").delete().eq("user_id", targetUserId),
-        client.from("user_challenge_progress").delete().eq("user_id", targetUserId),
-        client.from("spin_wheel_daily_usage").delete().eq("user_id", targetUserId)
-      ]);
-      try {
-        if (client.auth?.admin?.deleteUser) {
-          await client.auth.admin.deleteUser(targetUserId);
-          console.log(`[Account Deletion] Auth user deleted via admin API: ${targetUserId}`);
-        }
-      } catch (authDeleteErr) {
-        console.warn("[Account Deletion] Auth admin deleteUser warning:", authDeleteErr);
-      }
-      return res.json({
-        success: true,
-        message: "Account and associated personal data deleted successfully."
-      });
-    } catch (err) {
-      console.error("[Account Deletion Error]:", err);
-      return res.status(500).json({ success: false, error: err?.message || "Failed to process account deletion." });
-    }
-  });
-  app.post("/api/account/request-deletion", async (req, res) => {
-    res.setHeader("Content-Type", "application/json");
-    const { email, reason } = req.body || {};
-    if (!email || typeof email !== "string" || !email.includes("@")) {
-      return res.status(400).json({ success: false, error: "Valid account email is required." });
-    }
-    const cleanEmail = email.toLowerCase().trim();
-    const ticketId = `DEL-CHK-${Math.floor(1e5 + Math.random() * 9e5)}`;
-    console.log(`[Account Deletion Ticket Logged] Ticket: ${ticketId}, Email: ${cleanEmail}, Reason: ${reason || "N/A"}`);
-    return res.json({
-      success: true,
-      ticketId,
-      message: `Account deletion request logged under reference ${ticketId}. Associated data will be processed within 48 hours.`
-    });
-  });
+  registerAccountRoutes(app, getSupabaseServer, getNormalizedIpHash);
   app.use("/api/admin", async (req, res, next) => {
     if (!await isAdmin(req)) {
       return res.status(403).json({ success: false, error: "Unauthorized: Admin access required" });

@@ -872,6 +872,8 @@ async function getProfileNoCache(email: string, knownAuthUserId?: string | null)
           const created = await createOrEnsureProfile(authUserId, cleanEmail, {
             username: cachedProfile?.username || cleanEmail.split('@')[0]
           });
+          // Fresh profile row: best-effort signup attribution (never throws, not awaited)
+          import('./signupAttribution').then((m) => m.applySignupAttribution(authUserId)).catch(() => {});
           const duration = Date.now() - startTime;
           console.log(`[DATA_INIT] query: getProfile completed (created fresh)`);
           console.log(`[DATA_INIT] duration: ${duration}ms`);
