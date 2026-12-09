@@ -54,6 +54,8 @@ export default function GiftsMarquee({ onOpenTest }: GiftsMarqueeProps) {
   const marqueeCards = [...GIFTS, ...GIFTS, ...GIFTS];
 
   return (
+    // TODO(ansh): rewards must say "coming soon" until the reward rules are final (honesty rule 2).
+    // Visuals kept as-is for now; do not promise these prizes in SEO pages or schema.
     <section id="gifts" className="bg-[#E2F0E5] pt-28 pb-24 lg:pb-32 overflow-hidden">
       <div className="max-w-3xl mx-auto px-6 text-center mb-14">
         <div className="inline-flex items-center gap-2 bg-amber-300 text-slate-900 font-black text-xs sm:text-sm px-4 py-1.5 rounded-full mb-5 shadow">

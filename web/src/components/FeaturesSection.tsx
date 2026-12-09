@@ -1,27 +1,10 @@
-"use client";
-
 import Image from "next/image";
+import { playUrl } from "@/lib/site";
+import { signupUrl } from "@/lib/cta";
 
-interface FeaturesSectionProps {
-  onGetApp?: () => void;
-}
-
-export default function FeaturesSection({ onGetApp }: FeaturesSectionProps) {
-  const handleGetApp = () => {
-    if (onGetApp) {
-      onGetApp();
-    } else {
-      const PLAY_STORE =
-        "https://play.google.com/store/apps/details?id=com.learn.chikoo&referrer=utm_source%3Dmrchikoo";
-      if (typeof window !== "undefined") {
-        if (/Android/i.test(navigator.userAgent)) {
-          window.location.href = PLAY_STORE;
-        } else {
-          window.open(PLAY_STORE, "_blank", "noopener");
-        }
-      }
-    }
-  };
+export default function FeaturesSection() {
+  const startHref = signupUrl({ medium: "home", campaign: "home" });
+  const appHref = playUrl("home");
 
   return (
     <section id="features" className="py-20 lg:py-32 bg-[#E2F0E5] overflow-hidden">
@@ -98,8 +81,9 @@ export default function FeaturesSection({ onGetApp }: FeaturesSectionProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-4">
-            <button
-              onClick={handleGetApp}
+            {/* No iOS app yet: this opens the web app, which works on iPhone. */}
+            <a
+              href={startHref}
               className="flex items-center gap-3 bg-black text-white px-6 py-3 rounded-xl hover:bg-gray-800 transition-all hover:scale-105 active:scale-95 shadow-md cursor-pointer"
             >
               <svg className="ico ico-fill w-7 h-7 fill-white">
@@ -107,15 +91,17 @@ export default function FeaturesSection({ onGetApp }: FeaturesSectionProps) {
               </svg>
               <div className="flex flex-col items-start">
                 <span className="text-[10px] text-slate-300 leading-none mb-1">
-                  Download on the
+                  On iPhone? Use the
                 </span>
                 <span className="text-base font-bold leading-none">
-                  App Store
+                  Web App
                 </span>
               </div>
-            </button>
-            <button
-              onClick={handleGetApp}
+            </a>
+            <a
+              href={appHref}
+              target="_blank"
+              rel="noopener"
               className="flex items-center gap-3 bg-black text-white px-6 py-3 rounded-xl hover:bg-gray-800 transition-all hover:scale-105 active:scale-95 shadow-md cursor-pointer"
             >
               <svg className="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
@@ -129,7 +115,7 @@ export default function FeaturesSection({ onGetApp }: FeaturesSectionProps) {
                   Google Play
                 </span>
               </div>
-            </button>
+            </a>
           </div>
         </div>
 

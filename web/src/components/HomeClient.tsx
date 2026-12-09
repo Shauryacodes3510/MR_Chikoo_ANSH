@@ -6,29 +6,19 @@
  * `page.tsx` is a server component so every bit of copy is in the first HTML
  * response (search engines + AI crawlers that don't run JS). Only the state
  * that really needs the browser — the test modal and the hero name preview —
- * lives here, shared through a small context.
+ * lives here, shared through a small context. All signup / Get-App CTAs are
+ * plain links (see lib/cta.ts and lib/site.ts) and live in server components.
  */
 
 import { createContext, useCallback, useContext, useState } from "react";
-import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import GiftsMarquee from "@/components/GiftsMarquee";
-import HowItWorks from "@/components/HowItWorks";
-import FeaturesSection from "@/components/FeaturesSection";
-import BottomCTA from "@/components/BottomCTA";
-import Footer from "@/components/Footer";
 import TestModal from "@/components/TestModal";
-
-import { playUrl } from "@/lib/site";
-
-const PLAY_STORE = playUrl("home");
 
 interface HomeState {
   previewName: string;
   setPreviewName: (name: string) => void;
   openTest: (initialName?: string) => void;
-  explore: () => void;
-  getApp: () => void;
 }
 
 const HomeContext = createContext<HomeState | null>(null);
@@ -52,37 +42,17 @@ export function HomeProvider({ children }: { children: React.ReactNode }) {
 
   const closeTest = useCallback(() => setIsTestModalOpen(false), []);
 
-  const explore = useCallback(() => {
-    const el = document.getElementById("features");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  }, []);
-
-  const getApp = useCallback(() => {
-    if (/Android/i.test(navigator.userAgent)) {
-      window.location.href = PLAY_STORE;
-    } else {
-      window.open(PLAY_STORE, "_blank", "noopener");
-    }
-  }, []);
-
   return (
-    <HomeContext.Provider
-      value={{ previewName, setPreviewName, openTest, explore, getApp }}
-    >
+    <HomeContext.Provider value={{ previewName, setPreviewName, openTest }}>
       {children}
+      {/* The teaser test; its "Continue to Mr Chikoo" button links to signup with the typed name. */}
       <TestModal
         isOpen={isTestModalOpen}
         onClose={closeTest}
         initialName={previewName}
-        onContinueToApp={explore}
       />
     </HomeContext.Provider>
   );
-}
-
-export function HomeNavbar() {
-  const { openTest, getApp } = useHome();
-  return <Navbar onOpenTest={() => openTest()} onGetApp={getApp} />;
 }
 
 export function HomeHero() {
@@ -99,24 +69,4 @@ export function HomeHero() {
 export function HomeGifts() {
   const { openTest } = useHome();
   return <GiftsMarquee onOpenTest={() => openTest()} />;
-}
-
-export function HomeHowItWorks() {
-  const { openTest } = useHome();
-  return <HowItWorks onOpenTest={() => openTest()} />;
-}
-
-export function HomeFeatures() {
-  const { getApp } = useHome();
-  return <FeaturesSection onGetApp={getApp} />;
-}
-
-export function HomeBottomCTA() {
-  const { explore, getApp } = useHome();
-  return <BottomCTA onExplore={explore} onGetApp={getApp} />;
-}
-
-export function HomeFooter() {
-  const { explore } = useHome();
-  return <Footer onExplore={explore} />;
 }

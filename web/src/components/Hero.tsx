@@ -81,6 +81,7 @@ export default function Hero({
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 grid lg:grid-cols-2 gap-12 lg:gap-8 items-center relative z-10">
         <div className="a-heroL flex flex-col items-start">
+          {/* TODO(ansh): rewards must say "coming soon" until the reward rules are final (honesty rule 2). */}
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50/90 backdrop-blur-sm border border-blue-100 mb-8 shadow-sm">
             <span className="text-xs font-bold tracking-wide text-blue-700 uppercase">
               Free AI Test · Certificate · Win Gifts
@@ -240,6 +241,7 @@ export default function Hero({
             />
           </div>
 
+          {/* TODO(ansh): rewards must say "coming soon" until the reward rules are final (honesty rule 2). */}
           <div className="a-chipA hidden md:flex absolute -top-2 left-0 lg:left-[-4%] z-20 items-center gap-3 bg-white rounded-2xl px-4 py-3 shadow-xl border border-emerald-100">
             <Image
               src="/assets/mascot-mini.webp"

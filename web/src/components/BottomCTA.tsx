@@ -1,37 +1,10 @@
-"use client";
-
 import Image from "next/image";
+import { playUrl } from "@/lib/site";
+import { signupUrl } from "@/lib/cta";
 
-interface BottomCTAProps {
-  onExplore?: () => void;
-  onGetApp?: () => void;
-}
-
-export default function BottomCTA({ onExplore, onGetApp }: BottomCTAProps) {
-  const handleExplore = () => {
-    if (onExplore) {
-      onExplore();
-    } else {
-      const el = document.getElementById("features");
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
-  const handleGetApp = () => {
-    if (onGetApp) {
-      onGetApp();
-    } else {
-      const PLAY_STORE =
-        "https://play.google.com/store/apps/details?id=com.learn.chikoo&referrer=utm_source%3Dmrchikoo";
-      if (typeof window !== "undefined") {
-        if (/Android/i.test(navigator.userAgent)) {
-          window.location.href = PLAY_STORE;
-        } else {
-          window.open(PLAY_STORE, "_blank", "noopener");
-        }
-      }
-    }
-  };
+export default function BottomCTA() {
+  const startHref = signupUrl({ medium: "home", campaign: "home" });
+  const appHref = playUrl("home");
 
   return (
     <section id="get-chikoo" className="relative bg-[#1A3673] overflow-hidden pt-20">
@@ -57,22 +30,23 @@ export default function BottomCTA({ onExplore, onGetApp }: BottomCTAProps) {
             Start Your AI Learning <br /> Journey Today!
           </h2>
           <p className="text-blue-100 mb-8 max-w-md text-lg leading-relaxed">
-            Join thousands of students learning smarter with Chikoo - your AI study buddy.
+            Learn AI the fun way with Mr Chikoo - your AI study buddy.
           </p>
           <div className="flex flex-wrap items-center gap-4 mb-8">
-            <button
-              onClick={handleExplore}
+            <a
+              href={startHref}
               className="px-8 py-3.5 rounded-xl bg-blue-500 hover:bg-blue-600 text-white font-bold text-base flex items-center gap-2 shadow-lg hover:shadow-blue-500/40 transition-all hover:scale-105 active:scale-95 cursor-pointer"
             >
               Start Web App{" "}
               <svg className="ico w-5 h-5">
                 <use href="#i-arrow-right" />
               </svg>
-            </button>
+            </a>
           </div>
           <div className="flex flex-wrap items-center gap-4">
-            <button
-              onClick={handleGetApp}
+            {/* No iOS app yet: this opens the web app, which works on iPhone. */}
+            <a
+              href={startHref}
               className="flex items-center gap-3 bg-black text-white px-6 py-3 rounded-xl hover:bg-gray-900 transition-all hover:scale-105 active:scale-95 border border-white/10 shadow-xl cursor-pointer"
             >
               <svg className="ico ico-fill w-7 h-7 fill-white">
@@ -80,15 +54,17 @@ export default function BottomCTA({ onExplore, onGetApp }: BottomCTAProps) {
               </svg>
               <div className="flex flex-col items-start">
                 <span className="text-[10px] text-gray-300 leading-none mb-1">
-                  Download on the
+                  On iPhone? Use the
                 </span>
                 <span className="text-base font-bold leading-none">
-                  App Store
+                  Web App
                 </span>
               </div>
-            </button>
-            <button
-              onClick={handleGetApp}
+            </a>
+            <a
+              href={appHref}
+              target="_blank"
+              rel="noopener"
               className="flex items-center gap-3 bg-black text-white px-6 py-3 rounded-xl hover:bg-gray-900 transition-all hover:scale-105 active:scale-95 border border-white/10 shadow-xl cursor-pointer"
             >
               <svg className="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
@@ -102,7 +78,7 @@ export default function BottomCTA({ onExplore, onGetApp }: BottomCTAProps) {
                   Google Play
                 </span>
               </div>
-            </button>
+            </a>
           </div>
         </div>
 

@@ -1,37 +1,74 @@
-"use client";
-
 import Image from "next/image";
+import Link from "next/link";
+import { BRAND, playUrl } from "@/lib/site";
+import { signupUrl } from "@/lib/cta";
+
+/**
+ * Site-wide footer: all hubs + legal pages (seo-aeo-plan/02-technical-seo.md §7).
+ * Pending (Phase 2, not built yet): /learn-ai, /ai-test, /ai-certificate, /parents,
+ * /pricing, /about, /faq, /privacy, /terms, /refund-policy, /contact.
+ * /blog, /compare, /glossary come from the content engine (task 1.6).
+ */
+const EXPLORE_LINKS = [
+  { href: "/learn-ai", label: "Learn AI" },
+  { href: "/ai-test", label: "AI Test" },
+  { href: "/ai-certificate", label: "Certificate" },
+  { href: "/blog", label: "Blog" },
+  { href: "/compare", label: "Compare" },
+  { href: "/glossary", label: "Glossary" },
+  { href: "/parents", label: "For Parents" },
+];
+
+const COMPANY_LINKS = [
+  { href: "/pricing", label: "Pricing" },
+  { href: "/about", label: "About" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
+  { href: "/refund-policy", label: "Refund policy" },
+  { href: "/contact", label: "Contact" },
+];
+
+const linkClass =
+  "text-sm text-slate-600 hover:text-blue-600 transition-colors";
 
 interface FooterProps {
-  onExplore?: () => void;
+  /** Page slug for UTM `utm_campaign` / `ref` on the signup CTA. */
+  campaign?: string;
 }
 
-export default function Footer({ onExplore }: FooterProps) {
-  const handleExplore = () => {
-    if (onExplore) {
-      onExplore();
-    } else {
-      const el = document.getElementById("features");
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
+export default function Footer({ campaign = "home" }: FooterProps) {
   return (
     <footer className="bg-slate-50 pt-20 pb-10 border-t border-slate-200">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-16">
           <div className="flex flex-col items-start lg:col-span-1">
-            <a href="#home" className="flex items-center gap-2 mb-6">
+            <Link href="/" className="flex items-center gap-2 mb-6">
               <span className="text-2xl font-black text-[#1E3A8A] tracking-tight">
-                Chikoo
+                {BRAND.name}
               </span>
-            </a>
-            <p className="text-sm text-slate-600 mb-8 leading-relaxed">
-              Chikoo is dedicated to making AI education easy and accessible for
-              all students. Trusted by users in schools and institutions across
-              India and globally.
+            </Link>
+            <p className="text-sm text-slate-600 mb-4 leading-relaxed">
+              {BRAND.oneLiner}
             </p>
+            <div className="flex flex-col gap-2 mb-8">
+              <a
+                href={signupUrl({ medium: "footer", campaign })}
+                className="text-sm text-blue-600 font-semibold hover:underline"
+              >
+                Start free on the web app →
+              </a>
+              <a
+                href={playUrl("footer")}
+                target="_blank"
+                rel="noopener"
+                className="text-sm text-blue-600 font-semibold hover:underline"
+              >
+                Get the Android app →
+              </a>
+            </div>
             <div className="flex items-center gap-4">
+              {/* TODO(ansh): confirm this Instagram is the brand account */}
               <a
                 href="https://www.instagram.com/shauryahelps?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
                 target="_blank"
@@ -55,77 +92,31 @@ export default function Footer({ onExplore }: FooterProps) {
             </div>
           </div>
 
-          <div className="flex flex-col">
-            <h4 className="font-bold text-slate-900 mb-6">Quick Links</h4>
+          <nav aria-label="Explore" className="flex flex-col">
+            <h4 className="font-bold text-slate-900 mb-6">Explore</h4>
             <ul className="space-y-4">
-              <li>
-                <a
-                  href="#home"
-                  className="text-sm text-slate-600 hover:text-blue-600 transition-colors"
-                >
-                  Home
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#features"
-                  className="text-sm text-slate-600 hover:text-blue-600 transition-colors"
-                >
-                  Features
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#gifts"
-                  className="text-sm text-slate-600 hover:text-blue-600 transition-colors"
-                >
-                  Gifts
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#faq"
-                  className="text-sm text-slate-600 hover:text-blue-600 transition-colors"
-                >
-                  FAQ
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#social-proof"
-                  className="text-sm text-slate-600 hover:text-blue-600 transition-colors"
-                >
-                  Why Chikoo
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#get-chikoo"
-                  className="text-sm text-slate-600 hover:text-blue-600 transition-colors"
-                >
-                  Download
-                </a>
-              </li>
-              <li>
-                <button
-                  onClick={handleExplore}
-                  className="text-sm text-blue-600 font-semibold hover:underline cursor-pointer"
-                >
-                  Learning Universe Portal
-                </button>
-              </li>
+              {EXPLORE_LINKS.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className={linkClass}>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
-          </div>
+          </nav>
 
-          <div className="flex flex-col">
-            <h4 className="font-bold text-slate-900 mb-6">Support</h4>
-            <ul className="space-y-4 text-sm text-slate-600">
-              <li>Help Center</li>
-              <li>Terms &amp; Conditions</li>
-              <li>Privacy Policy</li>
-              <li>Accessibility</li>
+          <nav aria-label="Company and legal" className="flex flex-col">
+            <h4 className="font-bold text-slate-900 mb-6">Company</h4>
+            <ul className="space-y-4">
+              {COMPANY_LINKS.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className={linkClass}>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
-          </div>
+          </nav>
 
           <div className="flex flex-col items-start lg:items-end text-left lg:text-right">
             <div className="flex items-center gap-3 mb-4">
@@ -150,7 +141,7 @@ export default function Footer({ onExplore }: FooterProps) {
 
         <div className="pt-8 border-t border-slate-200 text-center">
           <p className="text-xs text-slate-500 font-medium">
-            © 2026 Chikoo AI Learning Labs. Crafted for curious minds.
+            © 2026 Mr Chikoo. Crafted for curious minds.
           </p>
         </div>
       </div>

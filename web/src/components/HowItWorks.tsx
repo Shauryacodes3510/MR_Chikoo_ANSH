@@ -1,10 +1,6 @@
-"use client";
+import { signupUrl } from "@/lib/cta";
 
-interface HowItWorksProps {
-  onOpenTest: () => void;
-}
-
-export default function HowItWorks({ onOpenTest }: HowItWorksProps) {
+export default function HowItWorks() {
   return (
     <section id="how" className="bg-white py-20 lg:py-28">
       <div className="max-w-6xl mx-auto px-6 md:px-12">
@@ -89,12 +85,12 @@ export default function HowItWorks({ onOpenTest }: HowItWorksProps) {
               The test is free. Clear it and get your personalized certificate with your photo and name for just ₹9, then flex it on social media.
             </p>
           </div>
-          <button
-            onClick={onOpenTest}
+          <a
+            href={signupUrl({ medium: "home", campaign: "home" })}
             className="shrink-0 px-8 py-4 rounded-full bg-emerald-400 hover:bg-emerald-300 text-emerald-950 font-extrabold text-lg shadow-lg transition-all hover:scale-105 active:scale-95 cursor-pointer whitespace-nowrap"
           >
             Ready? Let&apos;s Cook 👨‍🍳
-          </button>
+          </a>
         </div>
       </div>
     </section>

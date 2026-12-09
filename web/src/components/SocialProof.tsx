@@ -9,6 +9,7 @@ export default function SocialProof() {
             <h2 className="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-10 text-center lg:text-left">
               Why Students <span className="text-blue-600">Love Chikoo</span>
             </h2>
+            {/* TODO(ansh): replace with real numbers or remove — honesty rule */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8">
               <div className="flex flex-col items-center lg:items-start">
                 <div className="w-12 h-12 rounded-2xl bg-white border border-blue-100 flex items-center justify-center shadow-sm mb-3">

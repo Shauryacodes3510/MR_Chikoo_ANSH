@@ -3,12 +3,12 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import Image from "next/image";
+import { signupUrl } from "@/lib/cta";
 
 interface TestModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialName?: string;
-  onContinueToApp?: () => void;
 }
 
 interface Question {
@@ -229,7 +229,6 @@ export default function TestModal({
   isOpen,
   onClose,
   initialName = "",
-  onContinueToApp,
 }: TestModalProps) {
   const [view, setView] = useState<ModalView>("form");
   const [name, setName] = useState(initialName || "");
@@ -394,16 +393,6 @@ export default function TestModal({
         await navigator.clipboard.writeText(text);
         alert("Caption copy ho gaya!");
       }
-    }
-  };
-
-  const handleContinue = () => {
-    onClose();
-    if (onContinueToApp) {
-      onContinueToApp();
-    } else {
-      const el = document.getElementById("features");
-      if (el) el.scrollIntoView({ behavior: "smooth" });
     }
   };
 
@@ -720,15 +709,20 @@ export default function TestModal({
               <div className="font-extrabold text-slate-900 mb-1">
                 Your pre-access to Mr Chikoo is ready 🎁
               </div>
+              {/* TODO(ansh): rewards must say "coming soon" until the reward rules are final (honesty rule 2). */}
               <p className="text-xs text-slate-600 mb-3">
                 Jump in early and get your chance to win gifts like MacBook, iPad, headphones &amp; AI tools.
               </p>
-              <button
-                onClick={handleContinue}
-                className="px-7 py-3 rounded-full bg-[#1A3673] hover:bg-[#1E3A8A] text-white font-bold text-sm cursor-pointer shadow-md transition-all active:scale-95"
+              <a
+                href={signupUrl({
+                  medium: "home-test",
+                  campaign: "home",
+                  name: name || initialName,
+                })}
+                className="inline-block px-7 py-3 rounded-full bg-[#1A3673] hover:bg-[#1E3A8A] text-white font-bold text-sm cursor-pointer shadow-md transition-all active:scale-95"
               >
                 Continue to Mr Chikoo
-              </button>
+              </a>
             </div>
           </div>
         )}
