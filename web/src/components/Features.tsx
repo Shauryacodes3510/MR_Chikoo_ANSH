@@ -125,7 +125,7 @@ export default function Features() {
               transition={{ duration: 5, repeat: Infinity, delay: 0 }}
               className="absolute left-[5%] top-[15%] w-[35%] aspect-[1/2] rounded-[2rem] overflow-hidden shadow-xl z-10"
             >
-              <Image src="/entry 1.png" alt="App Screen" fill className="object-cover" />
+              <Image src="/entry-1.webp" alt="App Screen" fill className="object-cover" />
             </motion.div>
 
             {/* Phone 2 (Center Left) */}
@@ -134,7 +134,7 @@ export default function Features() {
               transition={{ duration: 6, repeat: Infinity, delay: 1 }}
               className="absolute left-[25%] top-[5%] w-[38%] aspect-[1/2] rounded-[2.5rem] overflow-hidden shadow-2xl z-20 ring-4 ring-white"
             >
-              <Image src="/entery 2.png" alt="App Screen" fill className="object-cover" />
+              <Image src="/entry-2.webp" alt="App Screen" fill className="object-cover" />
             </motion.div>
 
             {/* Phone 3 (Center Right) */}
@@ -143,7 +143,7 @@ export default function Features() {
               transition={{ duration: 7, repeat: Infinity, delay: 2 }}
               className="absolute left-[50%] top-[0%] w-[38%] aspect-[1/2] rounded-[2.5rem] overflow-hidden shadow-2xl shadow-blue-900/20 z-30 ring-4 ring-white"
             >
-              <Image src="/entry 3.png" alt="App Screen" fill className="object-cover" />
+              <Image src="/entry-3.webp" alt="App Screen" fill className="object-cover" />
             </motion.div>
 
             {/* Phone 4 (Right) */}
@@ -152,7 +152,7 @@ export default function Features() {
               transition={{ duration: 5, repeat: Infinity, delay: 0.5 }}
               className="absolute left-[75%] top-[15%] w-[35%] aspect-[1/2] rounded-[2rem] overflow-hidden shadow-xl z-10"
             >
-              <Image src="/entry 4.png" alt="App Screen" fill className="object-cover" />
+              <Image src="/entry-4.webp" alt="App Screen" fill className="object-cover" />
             </motion.div>
           </div>
         </motion.div>
