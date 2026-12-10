@@ -64,7 +64,7 @@ export default function Navbar({ campaign = "home" }: NavbarProps) {
             <svg className="ico w-4 h-4 text-amber-300">
               <use href="#i-award" />
             </svg>
-            <span>Start free</span>
+            <span data-cta-label>Start free</span>
           </a>
 
           <a

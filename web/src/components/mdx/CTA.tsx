@@ -48,7 +48,8 @@ export default function CTA({
         {...(variant === "app" ? { target: "_blank", rel: "noopener" } : {})}
         className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-bold text-blue-700 shadow-md transition hover:bg-blue-50"
       >
-        {copy.button} <span aria-hidden="true">→</span>
+        {variant === "app" ? copy.button : <span data-cta-label>{copy.button}</span>}{" "}
+        <span aria-hidden="true">→</span>
       </a>
     </aside>
   );

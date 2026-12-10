@@ -4,6 +4,7 @@ import "./globals.css";
 import IconSprite from "@/components/IconSprite";
 import JsonLd from "@/components/JsonLd";
 import Analytics from "@/components/Analytics";
+import LoggedInLinks from "@/components/LoggedInLinks";
 import { BRAND, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
 
 const inter = Inter({
@@ -70,6 +71,7 @@ export default function RootLayout({
         <JsonLd data={[organizationSchema, websiteSchema]} />
         {children}
         <Analytics />
+        <LoggedInLinks />
       </body>
     </html>
   );

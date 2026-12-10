@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import { useLoggedIn } from "@/components/useLoggedIn";
+import { APP_HOME_URL } from "@/lib/session";
 
 interface HeroProps {
   previewName: string;
@@ -13,6 +15,10 @@ export default function Hero({
   setPreviewName,
   onOpenTest,
 }: HeroProps) {
+  // Already logged in to the app (shared cookie) -> show "Open the app"
+  // instead of the free test. Guests and search engines see the form.
+  const loggedIn = useLoggedIn();
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     onOpenTest(previewName);
@@ -98,29 +104,46 @@ export default function Hero({
             to Mr Chikoo and a chance to win gifts.
           </p>
 
-          <form
-            onSubmit={handleSubmit}
-            className="w-full max-w-md bg-white rounded-3xl p-2 pl-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shadow-lg mb-4"
-          >
-            <input
-              id="h-name"
-              type="text"
-              maxLength={40}
-              value={previewName}
-              onChange={(e) => setPreviewName(e.target.value)}
-              placeholder="Type your name to preview"
-              className="flex-1 min-w-0 py-3 bg-transparent outline-none font-semibold text-slate-900 placeholder:text-slate-400"
-            />
-            <button
-              type="submit"
-              className="px-6 py-3.5 rounded-full bg-[#3B82F6] text-white font-bold hover:bg-[#1D4ED8] transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-2 group whitespace-nowrap shadow-md"
+          {loggedIn ? (
+            <div className="w-full max-w-md mb-4">
+              <p className="text-base font-bold text-slate-800 mb-3">
+                Welcome back! 👋 Continue learning where you left off.
+              </p>
+              <a
+                href={APP_HOME_URL}
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-[#3B82F6] text-white font-bold text-lg hover:bg-[#1D4ED8] transition-all active:scale-95 shadow-lg group"
+              >
+                Open Mr Chikoo app{" "}
+                <svg className="ico w-5 h-5 group-hover:translate-x-1 transition-transform">
+                  <use href="#i-arrow-right" />
+                </svg>
+              </a>
+            </div>
+          ) : (
+            <form
+              onSubmit={handleSubmit}
+              className="w-full max-w-md bg-white rounded-3xl p-2 pl-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shadow-lg mb-4"
             >
-              Make My Certificate{" "}
-              <svg className="ico w-5 h-5 group-hover:translate-x-1 transition-transform">
-                <use href="#i-arrow-right" />
-              </svg>
-            </button>
-          </form>
+              <input
+                id="h-name"
+                type="text"
+                maxLength={40}
+                value={previewName}
+                onChange={(e) => setPreviewName(e.target.value)}
+                placeholder="Type your name to preview"
+                className="flex-1 min-w-0 py-3 bg-transparent outline-none font-semibold text-slate-900 placeholder:text-slate-400"
+              />
+              <button
+                type="submit"
+                className="px-6 py-3.5 rounded-full bg-[#3B82F6] text-white font-bold hover:bg-[#1D4ED8] transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-2 group whitespace-nowrap shadow-md"
+              >
+                Make My Certificate{" "}
+                <svg className="ico w-5 h-5 group-hover:translate-x-1 transition-transform">
+                  <use href="#i-arrow-right" />
+                </svg>
+              </button>
+            </form>
+          )}
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-bold text-slate-800 mb-8">
             <span className="inline-flex items-center gap-1.5">

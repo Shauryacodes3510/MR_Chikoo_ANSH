@@ -60,7 +60,7 @@ export default function Footer({ campaign = "home" }: FooterProps) {
                 href={signupUrl({ medium: "footer", campaign })}
                 className="text-sm text-blue-600 font-semibold hover:underline"
               >
-                Start free on the web app →
+                <span data-cta-label>Start free on the web app</span> →
               </a>
               <a
                 href={playUrl("footer")}

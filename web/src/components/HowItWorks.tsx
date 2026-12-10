@@ -89,7 +89,7 @@ export default function HowItWorks() {
             href={signupUrl({ medium: "home", campaign: "home" })}
             className="shrink-0 px-8 py-4 rounded-full bg-emerald-400 hover:bg-emerald-300 text-emerald-950 font-extrabold text-lg shadow-lg transition-all hover:scale-105 active:scale-95 cursor-pointer whitespace-nowrap"
           >
-            Ready? Let&apos;s Cook 👨‍🍳
+            <span data-cta-label>Ready? Let&apos;s Cook 👨‍🍳</span>
           </a>
         </div>
       </div>
