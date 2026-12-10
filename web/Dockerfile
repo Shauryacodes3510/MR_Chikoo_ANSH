@@ -18,6 +18,9 @@ COPY . .
 # (Cloud Run runtime env vars do not reach it). Empty = no Google Analytics.
 ARG NEXT_PUBLIC_GA_ID=""
 ENV NEXT_PUBLIC_GA_ID=$NEXT_PUBLIC_GA_ID
+# App service URL for the fallback proxy in next.config.ts (read at build time).
+ARG APP_ORIGIN="https://learn.mrchikoo.com"
+ENV APP_ORIGIN=$APP_ORIGIN
 
 # Also runs the `postbuild` script (link checker) if package.json defines one.
 RUN npm run build

@@ -1,4 +1,4 @@
-import { APP_URL } from "./site";
+import { SITE_URL } from "./site";
 
 /**
  * Logged-in hint shared with the app.
@@ -12,7 +12,7 @@ import { APP_URL } from "./site";
 export const LOGGED_IN_COOKIE = "chikoo_logged_in";
 
 /** Where logged-in students go instead of signup. */
-export const APP_HOME_URL = `${APP_URL}/app`;
+export const APP_HOME_URL = `${SITE_URL}/app`;
 
 /** Text used on CTA buttons for logged-in students. */
 export const OPEN_APP_LABEL = "Open the app";
@@ -26,5 +26,6 @@ export function readLoggedIn(): boolean {
 
 /** True for links that go to the app's signup page. */
 export function isSignupHref(href: string | null | undefined): boolean {
-  return !!href && href.startsWith(`${APP_URL}/signup`);
+  if (!href) return false;
+  return href.startsWith(`${SITE_URL}/signup`) || href.startsWith("/signup");
 }

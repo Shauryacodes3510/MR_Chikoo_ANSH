@@ -1,4 +1,4 @@
-// learn.mrchikoo.com is the app host: everything is noindex except exactly /signup.
+// The app is noindex everywhere except mrchikoo.com/signup (learn.mrchikoo.com is never indexed).
 // An inline script in index.html creates <meta id="robots-meta" name="robots"> before anything else;
 // the server (Express on Cloud Run; vercel.json on Vercel) adds X-Robots-Tag: noindex for every path except /signup. /verify/* always stays noindex
 // (VerifyCertificatePage also adds its own noindex tag).
@@ -10,7 +10,8 @@ export function syncRobotsMeta(pathname: string = typeof window !== 'undefined' 
   if (typeof document === 'undefined') return;
   try {
     const path = (pathname || '').split('?')[0].split('#')[0];
-    const indexable = path === INDEXABLE_PATH;
+    // Only mrchikoo.com/signup is for search engines; learn.mrchikoo.com is never indexed.
+    const indexable = path === INDEXABLE_PATH && window.location.hostname === 'mrchikoo.com';
 
     let meta = document.getElementById('robots-meta');
     if (!meta) {

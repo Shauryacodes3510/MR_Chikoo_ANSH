@@ -7,7 +7,7 @@
  * page, route handler / metadata route, or file in public/.
  *
  * Ignored: /_next/*, pure #anchors, protocol-relative //host links, and paths that
- * next.config.ts redirects to the app (/verify/*, /signup, /login).
+ * next.config.ts serves from the app via its fallback rewrite (/verify/*, /signup, /login, /test, /app, /delete-account).
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -17,7 +17,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const APP_DIR = path.join(ROOT, ".next", "server", "app");
 const PUBLIC_DIR = path.join(ROOT, "public");
 
-const IGNORE = [/^\/_next\//, /^\/verify\/[^/]+$/, /^\/signup$/, /^\/login$/];
+const IGNORE = [/^\/_next\//, /^\/verify\/[^/]+$/, /^\/signup$/, /^\/login$/, /^\/test$/, /^\/app(\/|$)/, /^\/delete-account$/];
 const ALWAYS_OK = ["/opengraph-image", "/robots.txt", "/sitemap.xml", "/llms.txt", "/llms-full.txt", "/favicon.ico"];
 
 if (!fs.existsSync(APP_DIR)) {

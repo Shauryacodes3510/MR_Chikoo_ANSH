@@ -71,6 +71,7 @@ import { trackEvent, startSession, endSession, sendHeartbeat, syncUserProfileToS
 import { assertUniqueKeys } from './lib/errorUtils';
 import { CelebrationProvider, useCelebration } from './components/CelebrationProvider';
 import { AuthProvider, useAuth } from './components/AuthProvider';
+import { isLearnHostWeb, goToMainSite } from './lib/mainSite';
 import { SessionProvider, useSession } from './components/SessionProvider';
 import { TranslationProvider } from './lib/translation/TranslationContext';
 import { UserPerformance } from './lib/sessionGenerator';
@@ -494,6 +495,22 @@ function AppContent() {
   }, []);
 
   const { view, setView } = useNavigationContext();
+
+  // Arriving from learn.mrchikoo.com's profile ("get certificate") as /app?open=certificate:
+  // open the profile, where the "Unlock Verified Certificate · ₹9" button is.
+  useEffect(() => {
+    if (isRestoringSession || !sessionUser) return;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('open') !== 'certificate') return;
+      params.delete('open');
+      const qs = params.toString();
+      window.history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}`);
+      setView('profile');
+    } catch {
+      /* ignore */
+    }
+  }, [isRestoringSession, sessionUser, setView]);
 
   // React Query-style caching and memoized data layer for learning paths and challenge/puzzle packs
   const {
@@ -3053,8 +3070,15 @@ function AppContent() {
                 trophies={trophies}
                 totalChestsClaimed={totalChestsClaimed}
                 totalLessonsCount={adventureModules.reduce((sum, m) => sum + (m.lessons?.length || 0), 0)}
-                onOpenCertificatePaywall={(result) => { setCertIdentity(null); setCertResult(result); setShowAITest(true); navigateTo('/test'); }}
-                onTakeAITest={() => { setCertIdentity(null); setCertResult(null); setShowAITest(true); navigateTo('/test'); }}
+                onOpenCertificatePaywall={(result) => {
+                  // Web browser on learn.mrchikoo.com: certificate payment happens on mrchikoo.com.
+                  if (isLearnHostWeb()) { goToMainSite('/app?open=certificate'); return; }
+                  setCertIdentity(null); setCertResult(result); setShowAITest(true); navigateTo('/test');
+                }}
+                onTakeAITest={() => {
+                  if (isLearnHostWeb()) { goToMainSite('/test'); return; }
+                  setCertIdentity(null); setCertResult(null); setShowAITest(true); navigateTo('/test');
+                }}
               />
             </div>
           </motion.div>

@@ -8,6 +8,9 @@ substitutions:
   _SERVICE_NAME: mrchikoo-web
   # Google Analytics 4 measurement ID (G-XXXXXXXXXX). Empty = no analytics.
   _GA_ID: ""
+  # The app service (`mrchikoo`) URL, e.g. https://mrchikoo-xxxxxxxx-ew.a.run.app
+  # mrchikoo.com forwards signup / test / payment / app pages to it.
+  _APP_ORIGIN: "https://learn.mrchikoo.com"
 options:
   substitutionOption: ALLOW_LOOSE
   # Required when the trigger runs as a user-managed service account.
@@ -20,6 +23,7 @@ steps:
       - -t
       - $_AR_HOSTNAME/$PROJECT_ID/$_AR_REPOSITORY/$_SERVICE_NAME:$BUILD_ID
       - --build-arg=NEXT_PUBLIC_GA_ID=$_GA_ID
+      - --build-arg=APP_ORIGIN=$_APP_ORIGIN
       - .
   - name: gcr.io/cloud-builders/docker
     args: [push, "$_AR_HOSTNAME/$PROJECT_ID/$_AR_REPOSITORY/$_SERVICE_NAME:$BUILD_ID"]

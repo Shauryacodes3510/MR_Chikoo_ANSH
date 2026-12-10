@@ -1,6 +1,6 @@
 # Mr Chikoo
 
-> Mr Chikoo (Mr.Chikoo - Learn AI) is a gamified AI-learning app for students in India (about 13–24). Students take a free 15-question AI test, learn AI concepts through short game-like lessons, and can buy a verified Chikoo AI certificate for ₹9 at any score; the certificate shows their AI level (80%+ AI Master, 50–79% AI Maker, below 50% AI Explorer). Web app: https://learn.mrchikoo.com. Android: Google Play (com.learn.chikoo).
+> Mr Chikoo (Mr.Chikoo - Learn AI) is a gamified AI-learning app for students in India (about 13–24). Students take a free 15-question AI test, learn AI concepts through short game-like lessons, and can buy a verified Chikoo AI certificate for ₹9 at any score; the certificate shows their AI level (80%+ AI Master, 50–79% AI Maker, below 50% AI Explorer). Web app: https://mrchikoo.com. Android: Google Play (com.learn.chikoo).
 
 ## Key facts
 - Free to start; the AI test is free. Certificate ₹9 (one-time), available for every score — there is no pass mark.

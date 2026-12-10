@@ -6,7 +6,7 @@
     <title>Chikoo - Learn AI</title>
     <meta name="description" content="Gamified AI Learning Adventures for Kids and Students" />
     <!--
-      App host (learn.mrchikoo.com) is noindex except exactly /signup.
+      The app is noindex everywhere except mrchikoo.com/signup.
       The robots meta (id="robots-meta") is written by this script instead of being static HTML:
       Google skips rendering a page whose raw HTML says noindex, so a static noindex here could
       never be switched back for /signup by JS. The X-Robots-Tag header (Express on Cloud Run, vercel.json on Vercel) covers
@@ -17,7 +17,7 @@
         var m = document.createElement('meta');
         m.id = 'robots-meta';
         m.name = 'robots';
-        m.content = location.pathname === '/signup' ? 'index,follow' : 'noindex';
+        m.content = (location.pathname === '/signup' && location.hostname === 'mrchikoo.com') ? 'index,follow' : 'noindex';
         document.head.appendChild(m);
       })();
     </script>

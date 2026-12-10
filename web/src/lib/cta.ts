@@ -1,4 +1,4 @@
-import { APP_URL } from "./site";
+import { SITE_URL } from "./site";
 
 export type CtaMedium =
   | "home"
@@ -33,5 +33,5 @@ export function signupUrl({ medium, campaign, name }: SignupUrlInput): string {
   });
   const trimmed = name?.trim();
   if (trimmed) params.set("name", trimmed.slice(0, 40));
-  return `${APP_URL}/signup?${params.toString()}`;
+  return `${SITE_URL}/signup?${params.toString()}`;
 }

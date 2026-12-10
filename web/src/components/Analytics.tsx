@@ -15,6 +15,8 @@ import Script from "next/script";
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 const LINKER_DOMAINS = ["mrchikoo.com", "learn.mrchikoo.com"];
 const TRACKED_PREFIXES = [
+  "https://mrchikoo.com/signup",
+  "https://mrchikoo.com/app",
   "https://learn.mrchikoo.com",
   "https://play.google.com",
 ];

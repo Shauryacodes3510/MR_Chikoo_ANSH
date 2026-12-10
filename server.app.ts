@@ -1,4 +1,4 @@
-import express from "express";
+import express, { type Request } from "express";
 import { registerPaymentRoutes } from "./server_payments";
 import { registerGooglePlayRoutes } from "./server_google_play";
 import { registerAccountRoutes } from "./server_account";
@@ -35,14 +35,28 @@ import { getISTWeekStart } from "./src/lib/questConfig";
 import { logProductionError } from "./src/lib/errorUtils";
 import { createAiRateLimiter } from "./src/lib/aiRateLimit";
 
-// App host (learn.mrchikoo.com) SEO: everything is noindex except exactly /signup.
-// Marketing pages live on mrchikoo.com (the separate web/ service). Kept in sync with
-// index.html (inline robots script) and src/lib/robotsMeta.ts.
+// App SEO. The app is served on two hosts:
+//  - mrchikoo.com: the web/ (Next.js) service proxies app routes (/signup, /test, /app, /api, ...)
+//    here, with X-Forwarded-Host: mrchikoo.com. Web users sign up, take the test and pay here.
+//  - learn.mrchikoo.com: mapped straight to this service (Android app).
+// Everything is noindex except /signup on mrchikoo.com. Kept in sync with index.html
+// (inline robots script) and src/lib/robotsMeta.ts.
 const APP_INDEXABLE_PATH = "/signup";
+const MAIN_PUBLIC_HOST = "mrchikoo.com";
 const APP_ROBOTS_TXT = "User-agent: *\nAllow: /\n";
 
-function applyAppHostRobots(seo: SeoRenderResult, reqPath: string, baseUrl: string): SeoRenderResult {
-  const indexable = reqPath === APP_INDEXABLE_PATH;
+/** Host the visitor actually used (X-Forwarded-Host from the mrchikoo.com proxy, else Host). */
+function publicHostOf(req: Request): string {
+  const fwd = req.headers['x-forwarded-host'];
+  const raw = (Array.isArray(fwd) ? fwd[0] : fwd) || req.get('host') || '';
+  return String(raw).split(',')[0].trim().toLowerCase().replace(/:\d+$/, '');
+}
+
+function isIndexableRequest(req: Request): boolean {
+  return req.path === APP_INDEXABLE_PATH && publicHostOf(req) === MAIN_PUBLIC_HOST;
+}
+
+function applyAppHostRobots(seo: SeoRenderResult, indexable: boolean, baseUrl: string): SeoRenderResult {
   return {
     ...seo,
     noindex: !indexable,
@@ -168,7 +182,7 @@ async function startServer() {
     res.setHeader("X-DNS-Prefetch-Control", "off");
 
     // 10. App host is not for search engines (except /signup). On Vercel, vercel.json sets this header.
-    if (!process.env.VERCEL && req.path !== APP_INDEXABLE_PATH) {
+    if (!process.env.VERCEL && !isIndexableRequest(req)) {
       res.setHeader("X-Robots-Tag", "noindex");
     }
 
@@ -5126,7 +5140,7 @@ Return your response as a JSON object with a single "messages" field which is an
         const host = req.headers['x-forwarded-host'] || req.get('host') || 'chikoo.ai';
         const baseUrl = `${protocol}://${host}`;
         const dynamicModules = await getDynamicModulesForSeo();
-        const seo = applyAppHostRobots(resolveSeoForPath(req.path, dynamicModules, baseUrl), req.path, baseUrl);
+        const seo = applyAppHostRobots(resolveSeoForPath(req.path, dynamicModules, baseUrl), isIndexableRequest(req), baseUrl);
 
         const templatePath = path.resolve(process.cwd(), 'index.html');
         let template = fs.readFileSync(templatePath, 'utf-8');
@@ -5171,7 +5185,7 @@ Return your response as a JSON object with a single "messages" field which is an
       const host = req.headers['x-forwarded-host'] || req.get('host') || 'chikoo.ai';
       const baseUrl = `${protocol}://${host}`;
       const dynamicModules = await getDynamicModulesForSeo();
-      const seo = applyAppHostRobots(resolveSeoForPath(req.path, dynamicModules, baseUrl), req.path, baseUrl);
+      const seo = applyAppHostRobots(resolveSeoForPath(req.path, dynamicModules, baseUrl), isIndexableRequest(req), baseUrl);
 
       const indexPath = path.join(distPath, 'index.html');
       if (fs.existsSync(indexPath)) {
