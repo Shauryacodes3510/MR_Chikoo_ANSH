@@ -1,0 +1,297 @@
+[
+  [
+    {
+      "text": "A",
+      "startMs": 10,
+      "endMs": 240
+    },
+    {
+      "text": "storm",
+      "startMs": 240,
+      "endMs": 630
+    },
+    {
+      "text": "hit",
+      "startMs": 630,
+      "endMs": 950
+    },
+    {
+      "text": "our",
+      "startMs": 950,
+      "endMs": 1270
+    },
+    {
+      "text": "school",
+      "startMs": 1270,
+      "endMs": 1980
+    },
+    {
+      "text": "jungle",
+      "startMs": 1980,
+      "endMs": 2550
+    },
+    {
+      "text": "trip...",
+      "startMs": 2550,
+      "endMs": 3030
+    },
+    {
+      "text": "and",
+      "startMs": 3030,
+      "endMs": 3330
+    },
+    {
+      "text": "the",
+      "startMs": 3330,
+      "endMs": 3660
+    },
+    {
+      "text": "bus",
+      "startMs": 3660,
+      "endMs": 4000
+    },
+    {
+      "text": "just",
+      "startMs": 4000,
+      "endMs": 4510
+    },
+    {
+      "text": "drove",
+      "startMs": 4510,
+      "endMs": 5070
+    },
+    {
+      "text": "away!",
+      "startMs": 5070,
+      "endMs": 5600
+    }
+  ],
+  [
+    {
+      "text": "I'm",
+      "startMs": 140,
+      "endMs": 140
+    },
+    {
+      "text": "Chikoo.",
+      "startMs": 140,
+      "endMs": 140
+    },
+    {
+      "text": "I",
+      "startMs": 140,
+      "endMs": 280
+    },
+    {
+      "text": "can't",
+      "startMs": 280,
+      "endMs": 1003
+    },
+    {
+      "text": "find",
+      "startMs": 1003,
+      "endMs": 1622
+    },
+    {
+      "text": "my",
+      "startMs": 1622,
+      "endMs": 2036
+    },
+    {
+      "text": "group",
+      "startMs": 2036,
+      "endMs": 2758
+    },
+    {
+      "text": "anywhere...",
+      "startMs": 2758,
+      "endMs": 4101
+    },
+    {
+      "text": "I'm",
+      "startMs": 4101,
+      "endMs": 4617
+    },
+    {
+      "text": "lost.",
+      "startMs": 4617,
+      "endMs": 5340
+    }
+  ],
+  [
+    {
+      "text": "Wait!",
+      "startMs": 290,
+      "endMs": 500
+    },
+    {
+      "text": "This",
+      "startMs": 750,
+      "endMs": 1540
+    },
+    {
+      "text": "rock",
+      "startMs": 1540,
+      "endMs": 1820
+    },
+    {
+      "text": "has",
+      "startMs": 1820,
+      "endMs": 2120
+    },
+    {
+      "text": "weird",
+      "startMs": 2120,
+      "endMs": 2740
+    },
+    {
+      "text": "glowing",
+      "startMs": 2740,
+      "endMs": 3600
+    },
+    {
+      "text": "marks.",
+      "startMs": 3600,
+      "endMs": 4590
+    },
+    {
+      "text": "Why",
+      "startMs": 4660,
+      "endMs": 4830
+    },
+    {
+      "text": "is",
+      "startMs": 4830,
+      "endMs": 4940
+    },
+    {
+      "text": "this",
+      "startMs": 4940,
+      "endMs": 5160
+    },
+    {
+      "text": "one",
+      "startMs": 5160,
+      "endMs": 5330
+    },
+    {
+      "text": "different?",
+      "startMs": 5330,
+      "endMs": 5820
+    }
+  ],
+  [
+    {
+      "text": "And",
+      "startMs": 280,
+      "endMs": 350
+    },
+    {
+      "text": "under",
+      "startMs": 350,
+      "endMs": 930
+    },
+    {
+      "text": "the",
+      "startMs": 930,
+      "endMs": 1310
+    },
+    {
+      "text": "leaves...",
+      "startMs": 1310,
+      "endMs": 2000
+    },
+    {
+      "text": "a",
+      "startMs": 2740,
+      "endMs": 2760
+    },
+    {
+      "text": "box.",
+      "startMs": 2760,
+      "endMs": 3380
+    },
+    {
+      "text": "It's",
+      "startMs": 3380,
+      "endMs": 4430
+    },
+    {
+      "text": "still",
+      "startMs": 4430,
+      "endMs": 5140
+    },
+    {
+      "text": "warm!",
+      "startMs": 5140,
+      "endMs": 5740
+    }
+  ],
+  [
+    {
+      "text": "Will",
+      "startMs": 270,
+      "endMs": 330
+    },
+    {
+      "text": "you",
+      "startMs": 330,
+      "endMs": 580
+    },
+    {
+      "text": "help",
+      "startMs": 580,
+      "endMs": 910
+    },
+    {
+      "text": "me",
+      "startMs": 910,
+      "endMs": 1140
+    },
+    {
+      "text": "find",
+      "startMs": 1140,
+      "endMs": 1450
+    },
+    {
+      "text": "out",
+      "startMs": 1450,
+      "endMs": 1650
+    },
+    {
+      "text": "what's",
+      "startMs": 1650,
+      "endMs": 2140
+    },
+    {
+      "text": "inside?",
+      "startMs": 2140,
+      "endMs": 2640
+    },
+    {
+      "text": "Start",
+      "startMs": 2960,
+      "endMs": 3600
+    },
+    {
+      "text": "lesson",
+      "startMs": 3600,
+      "endMs": 4230
+    },
+    {
+      "text": "one",
+      "startMs": 4230,
+      "endMs": 4570
+    },
+    {
+      "text": "on",
+      "startMs": 4570,
+      "endMs": 4800
+    },
+    {
+      "text": "Chikoo!",
+      "startMs": 4800,
+      "endMs": 5600
+    }
+  ]
+]

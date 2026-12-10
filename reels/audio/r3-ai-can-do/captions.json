@@ -1,0 +1,267 @@
+[
+  [
+    {
+      "text": "AI",
+      "startMs": 260,
+      "endMs": 280
+    },
+    {
+      "text": "can",
+      "startMs": 280,
+      "endMs": 700
+    },
+    {
+      "text": "do",
+      "startMs": 700,
+      "endMs": 970
+    },
+    {
+      "text": "four",
+      "startMs": 970,
+      "endMs": 1530
+    },
+    {
+      "text": "big",
+      "startMs": 1530,
+      "endMs": 1950
+    },
+    {
+      "text": "things.",
+      "startMs": 1950,
+      "endMs": 2830
+    },
+    {
+      "text": "One:",
+      "startMs": 3050,
+      "endMs": 3830
+    },
+    {
+      "text": "recognise!",
+      "startMs": 3830,
+      "endMs": 5020
+    },
+    {
+      "text": "Like",
+      "startMs": 5020,
+      "endMs": 5220
+    },
+    {
+      "text": "your",
+      "startMs": 5220,
+      "endMs": 5520
+    },
+    {
+      "text": "phone",
+      "startMs": 5520,
+      "endMs": 5800
+    },
+    {
+      "text": "knowing",
+      "startMs": 5800,
+      "endMs": 6500
+    },
+    {
+      "text": "your",
+      "startMs": 6500,
+      "endMs": 6670
+    },
+    {
+      "text": "face.",
+      "startMs": 6670,
+      "endMs": 6990
+    }
+  ],
+  [
+    {
+      "text": "Two:",
+      "startMs": 250,
+      "endMs": 2080
+    },
+    {
+      "text": "predict!",
+      "startMs": 2080,
+      "endMs": 2400
+    },
+    {
+      "text": "Like",
+      "startMs": 2540,
+      "endMs": 2700
+    },
+    {
+      "text": "guessing",
+      "startMs": 2700,
+      "endMs": 3120
+    },
+    {
+      "text": "if",
+      "startMs": 3120,
+      "endMs": 3220
+    },
+    {
+      "text": "it",
+      "startMs": 3220,
+      "endMs": 3320
+    },
+    {
+      "text": "will",
+      "startMs": 3320,
+      "endMs": 3610
+    },
+    {
+      "text": "rain",
+      "startMs": 3610,
+      "endMs": 3740
+    },
+    {
+      "text": "tomorrow.",
+      "startMs": 3740,
+      "endMs": 4240
+    }
+  ],
+  [
+    {
+      "text": "Three:",
+      "startMs": 360,
+      "endMs": 1120
+    },
+    {
+      "text": "recommend!",
+      "startMs": 1120,
+      "endMs": 2070
+    },
+    {
+      "text": "Like",
+      "startMs": 2370,
+      "endMs": 2420
+    },
+    {
+      "text": "picking",
+      "startMs": 2420,
+      "endMs": 2850
+    },
+    {
+      "text": "your",
+      "startMs": 2850,
+      "endMs": 3090
+    },
+    {
+      "text": "next",
+      "startMs": 3090,
+      "endMs": 3330
+    },
+    {
+      "text": "favourite",
+      "startMs": 3330,
+      "endMs": 3820
+    },
+    {
+      "text": "song.",
+      "startMs": 3820,
+      "endMs": 4180
+    }
+  ],
+  [
+    {
+      "text": "Four:",
+      "startMs": 480,
+      "endMs": 570
+    },
+    {
+      "text": "decide!",
+      "startMs": 570,
+      "endMs": 2470
+    },
+    {
+      "text": "Like",
+      "startMs": 2470,
+      "endMs": 2710
+    },
+    {
+      "text": "a",
+      "startMs": 2710,
+      "endMs": 2800
+    },
+    {
+      "text": "map",
+      "startMs": 2800,
+      "endMs": 3070
+    },
+    {
+      "text": "choosing",
+      "startMs": 3070,
+      "endMs": 3810
+    },
+    {
+      "text": "the",
+      "startMs": 3810,
+      "endMs": 4080
+    },
+    {
+      "text": "fastest",
+      "startMs": 4080,
+      "endMs": 4720
+    },
+    {
+      "text": "way",
+      "startMs": 4720,
+      "endMs": 4990
+    },
+    {
+      "text": "home.",
+      "startMs": 4990,
+      "endMs": 5500
+    }
+  ],
+  [
+    {
+      "text": "Which",
+      "startMs": 280,
+      "endMs": 450
+    },
+    {
+      "text": "one",
+      "startMs": 450,
+      "endMs": 720
+    },
+    {
+      "text": "did",
+      "startMs": 720,
+      "endMs": 1070
+    },
+    {
+      "text": "you",
+      "startMs": 1070,
+      "endMs": 1260
+    },
+    {
+      "text": "use",
+      "startMs": 1260,
+      "endMs": 1530
+    },
+    {
+      "text": "today?",
+      "startMs": 1530,
+      "endMs": 1960
+    },
+    {
+      "text": "Learn",
+      "startMs": 2390,
+      "endMs": 2720
+    },
+    {
+      "text": "more",
+      "startMs": 2720,
+      "endMs": 3090
+    },
+    {
+      "text": "on",
+      "startMs": 3090,
+      "endMs": 3270
+    },
+    {
+      "text": "Chikoo!",
+      "startMs": 3270,
+      "endMs": 3760
+    }
+  ]
+]

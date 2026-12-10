@@ -1,0 +1,444 @@
+[
+  [
+    {
+      "text": "Hi,",
+      "startMs": 10,
+      "endMs": 370
+    },
+    {
+      "text": "main",
+      "startMs": 370,
+      "endMs": 743
+    },
+    {
+      "text": "Chikoo",
+      "startMs": 743,
+      "endMs": 1241
+    },
+    {
+      "text": "hoon!",
+      "startMs": 1241,
+      "endMs": 1677
+    },
+    {
+      "text": "Hum",
+      "startMs": 1677,
+      "endMs": 1988
+    },
+    {
+      "text": "school",
+      "startMs": 1988,
+      "endMs": 2486
+    },
+    {
+      "text": "ke",
+      "startMs": 2486,
+      "endMs": 2735
+    },
+    {
+      "text": "jungle",
+      "startMs": 2735,
+      "endMs": 3233
+    },
+    {
+      "text": "trip",
+      "startMs": 3233,
+      "endMs": 3607
+    },
+    {
+      "text": "pe",
+      "startMs": 3607,
+      "endMs": 3856
+    },
+    {
+      "text": "the...",
+      "startMs": 3856,
+      "endMs": 4354
+    },
+    {
+      "text": "aur",
+      "startMs": 4354,
+      "endMs": 4665
+    },
+    {
+      "text": "achanak",
+      "startMs": 4665,
+      "endMs": 5225
+    },
+    {
+      "text": "ek",
+      "startMs": 5225,
+      "endMs": 5474
+    },
+    {
+      "text": "bada",
+      "startMs": 5474,
+      "endMs": 5847
+    },
+    {
+      "text": "toofan",
+      "startMs": 5847,
+      "endMs": 6345
+    },
+    {
+      "text": "aa",
+      "startMs": 6345,
+      "endMs": 6594
+    },
+    {
+      "text": "gaya!",
+      "startMs": 6594,
+      "endMs": 7030
+    }
+  ],
+  [
+    {
+      "text": "Bus",
+      "startMs": 10,
+      "endMs": 274
+    },
+    {
+      "text": "ruk",
+      "startMs": 274,
+      "endMs": 537
+    },
+    {
+      "text": "gayi...",
+      "startMs": 537,
+      "endMs": 1011
+    },
+    {
+      "text": "aur",
+      "startMs": 1011,
+      "endMs": 1275
+    },
+    {
+      "text": "ab",
+      "startMs": 1275,
+      "endMs": 1486
+    },
+    {
+      "text": "mujhe",
+      "startMs": 1486,
+      "endMs": 1855
+    },
+    {
+      "text": "mera",
+      "startMs": 1855,
+      "endMs": 2171
+    },
+    {
+      "text": "group",
+      "startMs": 2171,
+      "endMs": 2540
+    },
+    {
+      "text": "kahin",
+      "startMs": 2540,
+      "endMs": 2909
+    },
+    {
+      "text": "dikh",
+      "startMs": 2909,
+      "endMs": 3225
+    },
+    {
+      "text": "nahi",
+      "startMs": 3225,
+      "endMs": 3541
+    },
+    {
+      "text": "raha.",
+      "startMs": 3541,
+      "endMs": 3910
+    }
+  ],
+  [
+    {
+      "text": "Main",
+      "startMs": 340,
+      "endMs": 707
+    },
+    {
+      "text": "kho",
+      "startMs": 707,
+      "endMs": 1012
+    },
+    {
+      "text": "gaya",
+      "startMs": 1012,
+      "endMs": 1379
+    },
+    {
+      "text": "hoon.",
+      "startMs": 1379,
+      "endMs": 1806
+    },
+    {
+      "text": "Kya",
+      "startMs": 1806,
+      "endMs": 2112
+    },
+    {
+      "text": "tum",
+      "startMs": 2112,
+      "endMs": 2417
+    },
+    {
+      "text": "meri",
+      "startMs": 2417,
+      "endMs": 2784
+    },
+    {
+      "text": "help",
+      "startMs": 2784,
+      "endMs": 3150
+    },
+    {
+      "text": "karoge?",
+      "startMs": 3150,
+      "endMs": 3700
+    }
+  ],
+  [
+    {
+      "text": "Main",
+      "startMs": 180,
+      "endMs": 462
+    },
+    {
+      "text": "dekh",
+      "startMs": 462,
+      "endMs": 745
+    },
+    {
+      "text": "sakta",
+      "startMs": 745,
+      "endMs": 1074
+    },
+    {
+      "text": "hoon,",
+      "startMs": 1074,
+      "endMs": 1404
+    },
+    {
+      "text": "sun",
+      "startMs": 1404,
+      "endMs": 1639
+    },
+    {
+      "text": "sakta",
+      "startMs": 1639,
+      "endMs": 1969
+    },
+    {
+      "text": "hoon,",
+      "startMs": 1969,
+      "endMs": 2298
+    },
+    {
+      "text": "clues",
+      "startMs": 2298,
+      "endMs": 2628
+    },
+    {
+      "text": "notice",
+      "startMs": 2628,
+      "endMs": 3004
+    },
+    {
+      "text": "kar",
+      "startMs": 3004,
+      "endMs": 3239
+    },
+    {
+      "text": "sakta",
+      "startMs": 3239,
+      "endMs": 3569
+    },
+    {
+      "text": "hoon,",
+      "startMs": 3569,
+      "endMs": 3898
+    },
+    {
+      "text": "aur",
+      "startMs": 3898,
+      "endMs": 4134
+    },
+    {
+      "text": "guess",
+      "startMs": 4134,
+      "endMs": 4463
+    },
+    {
+      "text": "bhi",
+      "startMs": 4463,
+      "endMs": 4699
+    },
+    {
+      "text": "laga",
+      "startMs": 4699,
+      "endMs": 4981
+    },
+    {
+      "text": "sakta",
+      "startMs": 4981,
+      "endMs": 5311
+    },
+    {
+      "text": "hoon.",
+      "startMs": 5311,
+      "endMs": 5640
+    }
+  ],
+  [
+    {
+      "text": "Lekin",
+      "startMs": 10,
+      "endMs": 401
+    },
+    {
+      "text": "sirf",
+      "startMs": 401,
+      "endMs": 736
+    },
+    {
+      "text": "guess",
+      "startMs": 736,
+      "endMs": 1126
+    },
+    {
+      "text": "se",
+      "startMs": 1126,
+      "endMs": 1349
+    },
+    {
+      "text": "kaam",
+      "startMs": 1349,
+      "endMs": 1684
+    },
+    {
+      "text": "nahi",
+      "startMs": 1684,
+      "endMs": 2019
+    },
+    {
+      "text": "chalega.",
+      "startMs": 2019,
+      "endMs": 2577
+    },
+    {
+      "text": "Mujhe",
+      "startMs": 2577,
+      "endMs": 2968
+    },
+    {
+      "text": "aur",
+      "startMs": 2968,
+      "endMs": 3247
+    },
+    {
+      "text": "help",
+      "startMs": 3247,
+      "endMs": 3582
+    },
+    {
+      "text": "chahiye!",
+      "startMs": 3582,
+      "endMs": 4140
+    }
+  ],
+  [
+    {
+      "text": "Aur",
+      "startMs": 190,
+      "endMs": 477
+    },
+    {
+      "text": "yahi",
+      "startMs": 477,
+      "endMs": 820
+    },
+    {
+      "text": "kaam",
+      "startMs": 820,
+      "endMs": 1164
+    },
+    {
+      "text": "AI",
+      "startMs": 1164,
+      "endMs": 1393
+    },
+    {
+      "text": "karta",
+      "startMs": 1393,
+      "endMs": 1795
+    },
+    {
+      "text": "hai!",
+      "startMs": 1795,
+      "endMs": 2138
+    },
+    {
+      "text": "AI",
+      "startMs": 2138,
+      "endMs": 2368
+    },
+    {
+      "text": "computers",
+      "startMs": 2368,
+      "endMs": 2998
+    },
+    {
+      "text": "ko",
+      "startMs": 2998,
+      "endMs": 3227
+    },
+    {
+      "text": "information",
+      "startMs": 3227,
+      "endMs": 3972
+    },
+    {
+      "text": "ke",
+      "startMs": 3972,
+      "endMs": 4201
+    },
+    {
+      "text": "saath",
+      "startMs": 4201,
+      "endMs": 4602
+    },
+    {
+      "text": "kaam",
+      "startMs": 4602,
+      "endMs": 4946
+    },
+    {
+      "text": "karne",
+      "startMs": 4946,
+      "endMs": 5347
+    },
+    {
+      "text": "mein",
+      "startMs": 5347,
+      "endMs": 5691
+    },
+    {
+      "text": "help",
+      "startMs": 5691,
+      "endMs": 6035
+    },
+    {
+      "text": "karta",
+      "startMs": 6035,
+      "endMs": 6436
+    },
+    {
+      "text": "hai.",
+      "startMs": 6436,
+      "endMs": 6780
+    }
+  ]
+]

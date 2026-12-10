@@ -1,0 +1,294 @@
+[
+  [
+    {
+      "text": "Socho...",
+      "startMs": 220,
+      "endMs": 896
+    },
+    {
+      "text": "tumhara",
+      "startMs": 896,
+      "endMs": 1504
+    },
+    {
+      "text": "phone",
+      "startMs": 1504,
+      "endMs": 1976
+    },
+    {
+      "text": "sirf",
+      "startMs": 1976,
+      "endMs": 2382
+    },
+    {
+      "text": "tumhara",
+      "startMs": 2382,
+      "endMs": 2990
+    },
+    {
+      "text": "face",
+      "startMs": 2990,
+      "endMs": 3395
+    },
+    {
+      "text": "dekh",
+      "startMs": 3395,
+      "endMs": 3800
+    },
+    {
+      "text": "ke",
+      "startMs": 3800,
+      "endMs": 4071
+    },
+    {
+      "text": "unlock",
+      "startMs": 4071,
+      "endMs": 4611
+    },
+    {
+      "text": "ho",
+      "startMs": 4611,
+      "endMs": 4881
+    },
+    {
+      "text": "jaata",
+      "startMs": 4881,
+      "endMs": 5354
+    },
+    {
+      "text": "hai.",
+      "startMs": 5354,
+      "endMs": 5760
+    },
+    {
+      "text": "Kaise?",
+      "startMs": 5760,
+      "endMs": 6300
+    }
+  ],
+  [
+    {
+      "text": "Yeh",
+      "startMs": 330,
+      "endMs": 910
+    },
+    {
+      "text": "hai",
+      "startMs": 910,
+      "endMs": 1490
+    },
+    {
+      "text": "AI!",
+      "startMs": 1490,
+      "endMs": 1890
+    },
+    {
+      "text": "Artificial",
+      "startMs": 2290,
+      "endMs": 3130
+    },
+    {
+      "text": "Intelligence!",
+      "startMs": 3130,
+      "endMs": 4360
+    }
+  ],
+  [
+    {
+      "text": "AI",
+      "startMs": 10,
+      "endMs": 280
+    },
+    {
+      "text": "computers",
+      "startMs": 280,
+      "endMs": 870
+    },
+    {
+      "text": "ko",
+      "startMs": 870,
+      "endMs": 1120
+    },
+    {
+      "text": "information",
+      "startMs": 1120,
+      "endMs": 1935
+    },
+    {
+      "text": "se",
+      "startMs": 1935,
+      "endMs": 2185
+    },
+    {
+      "text": "seekhne",
+      "startMs": 2185,
+      "endMs": 2749
+    },
+    {
+      "text": "deta",
+      "startMs": 2749,
+      "endMs": 3124
+    },
+    {
+      "text": "hai.",
+      "startMs": 3124,
+      "endMs": 3500
+    }
+  ],
+  [
+    {
+      "text": "Phir",
+      "startMs": 60,
+      "endMs": 304
+    },
+    {
+      "text": "woh",
+      "startMs": 304,
+      "endMs": 507
+    },
+    {
+      "text": "pehchaanta",
+      "startMs": 507,
+      "endMs": 995
+    },
+    {
+      "text": "hai,",
+      "startMs": 995,
+      "endMs": 1239
+    },
+    {
+      "text": "predict",
+      "startMs": 1239,
+      "endMs": 1604
+    },
+    {
+      "text": "karta",
+      "startMs": 1604,
+      "endMs": 1889
+    },
+    {
+      "text": "hai,",
+      "startMs": 1889,
+      "endMs": 2133
+    },
+    {
+      "text": "decide",
+      "startMs": 2133,
+      "endMs": 2458
+    },
+    {
+      "text": "karta",
+      "startMs": 2458,
+      "endMs": 2742
+    },
+    {
+      "text": "hai,",
+      "startMs": 2742,
+      "endMs": 2986
+    },
+    {
+      "text": "aur",
+      "startMs": 2986,
+      "endMs": 3189
+    },
+    {
+      "text": "naya",
+      "startMs": 3189,
+      "endMs": 3433
+    },
+    {
+      "text": "create",
+      "startMs": 3433,
+      "endMs": 3758
+    },
+    {
+      "text": "bhi",
+      "startMs": 3758,
+      "endMs": 3962
+    },
+    {
+      "text": "karta",
+      "startMs": 3962,
+      "endMs": 4246
+    },
+    {
+      "text": "hai!",
+      "startMs": 4246,
+      "endMs": 4490
+    }
+  ],
+  [
+    {
+      "text": "Lekin",
+      "startMs": 300,
+      "endMs": 698
+    },
+    {
+      "text": "bina",
+      "startMs": 698,
+      "endMs": 1040
+    },
+    {
+      "text": "data",
+      "startMs": 1040,
+      "endMs": 1460
+    },
+    {
+      "text": "ke?",
+      "startMs": 1460,
+      "endMs": 1877
+    },
+    {
+      "text": "AI",
+      "startMs": 1877,
+      "endMs": 2210
+    },
+    {
+      "text": "bilkul",
+      "startMs": 2210,
+      "endMs": 2877
+    },
+    {
+      "text": "dabba",
+      "startMs": 2877,
+      "endMs": 3460
+    },
+    {
+      "text": "hai!",
+      "startMs": 3460,
+      "endMs": 3960
+    }
+  ],
+  [
+    {
+      "text": "Aur",
+      "startMs": 250,
+      "endMs": 536
+    },
+    {
+      "text": "seekhna",
+      "startMs": 536,
+      "endMs": 1052
+    },
+    {
+      "text": "hai?",
+      "startMs": 1052,
+      "endMs": 1395
+    },
+    {
+      "text": "Chikoo",
+      "startMs": 1395,
+      "endMs": 1853
+    },
+    {
+      "text": "pe",
+      "startMs": 1853,
+      "endMs": 2082
+    },
+    {
+      "text": "chalo!",
+      "startMs": 2082,
+      "endMs": 2540
+    }
+  ]
+]

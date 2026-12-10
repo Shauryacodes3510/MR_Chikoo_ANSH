@@ -5787,6 +5787,22 @@ var registerCopilotRoutes = (app, deps) => {
   );
 };
 
+// src/lib/businessInfo.ts
+var BUSINESS_INFO = {
+  brandName: "Mr Chikoo",
+  siteUrl: "https://mrchikoo.com",
+  // Registered legal entity name exactly as in KYC (e.g. "XYZ Private Limited" / proprietor name)
+  legalName: "",
+  // Full registered / operating address
+  address: "",
+  // Support phone number with country code, e.g. "+91 98XXXXXXXX"
+  phone: "",
+  email: "shauryatalks25@gmail.com",
+  supportEmail: "support@chikoo.ai",
+  supportHours: "Monday to Saturday, 10:00 AM to 6:00 PM IST",
+  lastUpdated: "December 2, 2026"
+};
+
 // src/lib/practiceStoreNew.ts
 init_supabase();
 function ensureUuid(str) {
@@ -6792,105 +6808,6 @@ function generateFaqSchema(faqs) {
     }))
   };
 }
-function generateSitemapXml(baseUrl = CHIKOO_PLATFORM_SEO.domain, dynamicModules) {
-  const units = getAllSeoUnits(dynamicModules);
-  const now = (/* @__PURE__ */ new Date()).toISOString().split("T")[0];
-  const urls = [
-    { loc: `${baseUrl}/`, lastmod: now, changefreq: "daily", priority: "1.0" },
-    { loc: `${baseUrl}/what-is-chikoo`, lastmod: now, changefreq: "weekly", priority: "0.9" },
-    { loc: `${baseUrl}/units`, lastmod: now, changefreq: "daily", priority: "0.9" },
-    { loc: `${baseUrl}/features`, lastmod: now, changefreq: "weekly", priority: "0.8" },
-    { loc: `${baseUrl}/learn`, lastmod: now, changefreq: "daily", priority: "0.9" },
-    { loc: `${baseUrl}/about-us`, lastmod: now, changefreq: "monthly", priority: "0.5" },
-    { loc: `${baseUrl}/contact`, lastmod: now, changefreq: "monthly", priority: "0.5" },
-    { loc: `${baseUrl}/terms`, lastmod: now, changefreq: "monthly", priority: "0.4" },
-    { loc: `${baseUrl}/privacy-policy`, lastmod: now, changefreq: "monthly", priority: "0.4" },
-    { loc: `${baseUrl}/refund-policy`, lastmod: now, changefreq: "monthly", priority: "0.4" }
-  ];
-  SEO_FEATURES.forEach((f) => {
-    urls.push({
-      loc: `${baseUrl}${f.canonicalPath}`,
-      lastmod: now,
-      changefreq: "weekly",
-      priority: "0.8"
-    });
-  });
-  SEO_TOPICS.forEach((t) => {
-    urls.push({
-      loc: `${baseUrl}${t.canonicalPath}`,
-      lastmod: now,
-      changefreq: "weekly",
-      priority: "0.85"
-    });
-  });
-  units.forEach((u) => {
-    urls.push({
-      loc: `${baseUrl}${u.canonicalPath}`,
-      lastmod: now,
-      changefreq: "weekly",
-      priority: "0.85"
-    });
-    u.lessons.forEach((l) => {
-      urls.push({
-        loc: `${baseUrl}${l.canonicalPath}`,
-        lastmod: now,
-        changefreq: "weekly",
-        priority: "0.8"
-      });
-    });
-  });
-  const xmlEntries = urls.map((u) => `  <url>
-    <loc>${u.loc}</loc>
-    <lastmod>${u.lastmod}</lastmod>
-    <changefreq>${u.changefreq}</changefreq>
-    <priority>${u.priority}</priority>
-  </url>`).join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${xmlEntries}
-</urlset>`;
-}
-function generateRobotsTxt(baseUrl = CHIKOO_PLATFORM_SEO.domain) {
-  return `# robots.txt for Chikoo AI
-User-agent: *
-Allow: /
-Allow: /what-is-chikoo
-Allow: /units
-Allow: /units/*
-Allow: /features
-Allow: /features/*
-Allow: /learn
-Allow: /learn/*
-Allow: /sitemap.xml
-
-# Disallow private user data, dashboards, and API endpoints
-Disallow: /api/
-Disallow: /admin
-Disallow: /school-admin
-Disallow: /student-analytics
-Disallow: /user-management
-Disallow: /*?*portal=
-Disallow: /*?*view=
-
-Sitemap: ${baseUrl}/sitemap.xml
-`;
-}
-
-// src/lib/businessInfo.ts
-var BUSINESS_INFO = {
-  brandName: "Mr Chikoo",
-  siteUrl: "https://mrchikoo.com",
-  // Registered legal entity name exactly as in KYC (e.g. "XYZ Private Limited" / proprietor name)
-  legalName: "",
-  // Full registered / operating address
-  address: "",
-  // Support phone number with country code, e.g. "+91 98XXXXXXXX"
-  phone: "",
-  email: "shauryatalks25@gmail.com",
-  supportEmail: "support@chikoo.ai",
-  supportHours: "Monday to Saturday, 10:00 AM to 6:00 PM IST",
-  lastUpdated: "December 2, 2026"
-};
 
 // src/lib/serverSeo.ts
 function resolveSeoForPath(pathStr, dynamicModules, baseUrl = CHIKOO_PLATFORM_SEO.domain) {
@@ -7755,6 +7672,17 @@ function createAiRateLimiter(options) {
 }
 
 // server.app.ts
+var APP_INDEXABLE_PATH = "/signup";
+var APP_ROBOTS_TXT = "User-agent: *\nAllow: /\n";
+function applyAppHostRobots(seo, reqPath, baseUrl) {
+  const indexable = reqPath === APP_INDEXABLE_PATH;
+  return {
+    ...seo,
+    noindex: !indexable,
+    // Self-canonical on this host only (never a mrchikoo.com marketing URL); /signup drops utm params.
+    canonicalUrl: indexable ? `${baseUrl}${APP_INDEXABLE_PATH}` : seo.canonicalUrl
+  };
+}
 dotenv.config();
 function getMatchingIllustrationUrl2(topic, details) {
   const query = `${topic} ${details}`.toLowerCase();
@@ -7836,6 +7764,9 @@ async function startServer() {
       'camera=(), geolocation=(), microphone=(self), payment=(self "https://checkout.razorpay.com" "https://api.razorpay.com"), usb=()'
     );
     res.setHeader("X-DNS-Prefetch-Control", "off");
+    if (!process.env.VERCEL && req.path !== APP_INDEXABLE_PATH) {
+      res.setHeader("X-Robots-Tag", "noindex");
+    }
     next();
   });
   const globalJsonParser = express.json({ limit: "1mb" });
@@ -11832,27 +11763,12 @@ Return your response as a JSON object with a single "messages" field which is an
     return void 0;
   }
   app.get("/robots.txt", (req, res) => {
-    const protocol = req.headers["x-forwarded-proto"] || req.protocol || "https";
-    const host = req.headers["x-forwarded-host"] || req.get("host") || "chikoo.ai";
-    const baseUrl = `${protocol}://${host}`;
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
     res.setHeader("Cache-Control", "public, max-age=86400");
-    res.send(generateRobotsTxt(baseUrl));
+    res.send(APP_ROBOTS_TXT);
   });
-  app.get("/sitemap.xml", async (req, res) => {
-    try {
-      const protocol = req.headers["x-forwarded-proto"] || req.protocol || "https";
-      const host = req.headers["x-forwarded-host"] || req.get("host") || "chikoo.ai";
-      const baseUrl = `${protocol}://${host}`;
-      const dynamicModules = await getDynamicModulesForSeo();
-      const sitemap = generateSitemapXml(baseUrl, dynamicModules);
-      res.setHeader("Content-Type", "application/xml; charset=utf-8");
-      res.setHeader("Cache-Control", "public, max-age=3600, stale-while-revalidate=86400");
-      res.send(sitemap);
-    } catch (err) {
-      console.error("[SEO Error] Failed generating sitemap.xml:", err);
-      res.status(500).send("Failed to generate sitemap.");
-    }
+  app.get("/sitemap.xml", (req, res) => {
+    res.status(404).type("text/plain").send("Not found");
   });
   app.all(["/api", "/api/*"], (req, res) => {
     console.warn(`[API 404] Unmatched API route: ${req.method} ${req.originalUrl}`);
@@ -11917,7 +11833,7 @@ Return your response as a JSON object with a single "messages" field which is an
         const host = req.headers["x-forwarded-host"] || req.get("host") || "chikoo.ai";
         const baseUrl = `${protocol}://${host}`;
         const dynamicModules = await getDynamicModulesForSeo();
-        const seo = resolveSeoForPath(req.path, dynamicModules, baseUrl);
+        const seo = applyAppHostRobots(resolveSeoForPath(req.path, dynamicModules, baseUrl), req.path, baseUrl);
         const templatePath = path2.resolve(process.cwd(), "index.html");
         let template = fs2.readFileSync(templatePath, "utf-8");
         template = await vite.transformIndexHtml(req.originalUrl, template);
@@ -11953,7 +11869,7 @@ Return your response as a JSON object with a single "messages" field which is an
       const host = req.headers["x-forwarded-host"] || req.get("host") || "chikoo.ai";
       const baseUrl = `${protocol}://${host}`;
       const dynamicModules = await getDynamicModulesForSeo();
-      const seo = resolveSeoForPath(req.path, dynamicModules, baseUrl);
+      const seo = applyAppHostRobots(resolveSeoForPath(req.path, dynamicModules, baseUrl), req.path, baseUrl);
       const indexPath = path2.join(distPath, "index.html");
       if (fs2.existsSync(indexPath)) {
         const template = fs2.readFileSync(indexPath, "utf-8");

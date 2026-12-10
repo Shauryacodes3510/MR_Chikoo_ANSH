@@ -1,0 +1,307 @@
+[
+  [
+    {
+      "text": "Socho...",
+      "startMs": 0,
+      "endMs": 795
+    },
+    {
+      "text": "tumhara",
+      "startMs": 795,
+      "endMs": 1510
+    },
+    {
+      "text": "phone",
+      "startMs": 1510,
+      "endMs": 1780
+    },
+    {
+      "text": "sirf",
+      "startMs": 1780,
+      "endMs": 2144
+    },
+    {
+      "text": "tumhara",
+      "startMs": 2144,
+      "endMs": 2689
+    },
+    {
+      "text": "face",
+      "startMs": 2689,
+      "endMs": 3053
+    },
+    {
+      "text": "dekh",
+      "startMs": 3053,
+      "endMs": 3417
+    },
+    {
+      "text": "ke",
+      "startMs": 3417,
+      "endMs": 3659
+    },
+    {
+      "text": "unlock",
+      "startMs": 3659,
+      "endMs": 4144
+    },
+    {
+      "text": "ho",
+      "startMs": 4144,
+      "endMs": 4387
+    },
+    {
+      "text": "jaata",
+      "startMs": 4387,
+      "endMs": 4811
+    },
+    {
+      "text": "hai.",
+      "startMs": 4811,
+      "endMs": 5175
+    },
+    {
+      "text": "Kaise?",
+      "startMs": 5175,
+      "endMs": 5660
+    }
+  ],
+  [
+    {
+      "text": "Yeh",
+      "startMs": 270,
+      "endMs": 530
+    },
+    {
+      "text": "hai",
+      "startMs": 530,
+      "endMs": 790
+    },
+    {
+      "text": "AI!",
+      "startMs": 790,
+      "endMs": 1200
+    },
+    {
+      "text": "Artificial",
+      "startMs": 1310,
+      "endMs": 2630
+    },
+    {
+      "text": "Intelligence!",
+      "startMs": 2630,
+      "endMs": 4280
+    }
+  ],
+  [
+    {
+      "text": "AI",
+      "startMs": 0,
+      "endMs": 250
+    },
+    {
+      "text": "ek",
+      "startMs": 250,
+      "endMs": 900
+    },
+    {
+      "text": "technology",
+      "startMs": 900,
+      "endMs": 2030
+    },
+    {
+      "text": "hai,",
+      "startMs": 2030,
+      "endMs": 2702
+    },
+    {
+      "text": "jo",
+      "startMs": 2702,
+      "endMs": 3150
+    },
+    {
+      "text": "computers",
+      "startMs": 3150,
+      "endMs": 4382
+    },
+    {
+      "text": "ko",
+      "startMs": 4382,
+      "endMs": 4830
+    },
+    {
+      "text": "information",
+      "startMs": 4830,
+      "endMs": 6240
+    },
+    {
+      "text": "se",
+      "startMs": 6240,
+      "endMs": 6578
+    },
+    {
+      "text": "seekhne",
+      "startMs": 6578,
+      "endMs": 7337
+    },
+    {
+      "text": "deti",
+      "startMs": 7337,
+      "endMs": 7844
+    },
+    {
+      "text": "hai.",
+      "startMs": 7844,
+      "endMs": 8350
+    }
+  ],
+  [
+    {
+      "text": "Phir",
+      "startMs": 0,
+      "endMs": 359
+    },
+    {
+      "text": "computer",
+      "startMs": 359,
+      "endMs": 957
+    },
+    {
+      "text": "kaam",
+      "startMs": 957,
+      "endMs": 1316
+    },
+    {
+      "text": "kar",
+      "startMs": 1316,
+      "endMs": 1615
+    },
+    {
+      "text": "sakta",
+      "startMs": 1615,
+      "endMs": 2034
+    },
+    {
+      "text": "hai.",
+      "startMs": 2034,
+      "endMs": 2393
+    },
+    {
+      "text": "Pehchaanna,",
+      "startMs": 2393,
+      "endMs": 3171
+    },
+    {
+      "text": "predict",
+      "startMs": 3171,
+      "endMs": 3710
+    },
+    {
+      "text": "karna,",
+      "startMs": 3710,
+      "endMs": 4188
+    },
+    {
+      "text": "decide",
+      "startMs": 4188,
+      "endMs": 4667
+    },
+    {
+      "text": "karna,",
+      "startMs": 4667,
+      "endMs": 5146
+    },
+    {
+      "text": "aur",
+      "startMs": 5146,
+      "endMs": 5445
+    },
+    {
+      "text": "kuch",
+      "startMs": 5445,
+      "endMs": 5804
+    },
+    {
+      "text": "naya",
+      "startMs": 5804,
+      "endMs": 6163
+    },
+    {
+      "text": "create",
+      "startMs": 6163,
+      "endMs": 6641
+    },
+    {
+      "text": "karna!",
+      "startMs": 6641,
+      "endMs": 7120
+    }
+  ],
+  [
+    {
+      "text": "Toh",
+      "startMs": 0,
+      "endMs": 270
+    },
+    {
+      "text": "face",
+      "startMs": 270,
+      "endMs": 580
+    },
+    {
+      "text": "unlock?",
+      "startMs": 580,
+      "endMs": 850
+    },
+    {
+      "text": "Woh",
+      "startMs": 850,
+      "endMs": 1154
+    },
+    {
+      "text": "AI",
+      "startMs": 1154,
+      "endMs": 1398
+    },
+    {
+      "text": "pehchaan",
+      "startMs": 1398,
+      "endMs": 2006
+    },
+    {
+      "text": "raha",
+      "startMs": 2006,
+      "endMs": 2371
+    },
+    {
+      "text": "hai,",
+      "startMs": 2371,
+      "endMs": 2736
+    },
+    {
+      "text": "tumhara",
+      "startMs": 2736,
+      "endMs": 3284
+    },
+    {
+      "text": "chehra!",
+      "startMs": 3284,
+      "endMs": 3831
+    },
+    {
+      "text": "Yeh",
+      "startMs": 3831,
+      "endMs": 4136
+    },
+    {
+      "text": "hai",
+      "startMs": 4136,
+      "endMs": 4440
+    },
+    {
+      "text": "recognise.",
+      "startMs": 4440,
+      "endMs": 5170
+    }
+  ]
+]

@@ -1,0 +1,150 @@
+{
+ "outDir": "assets/teach",
+ "jobs": {
+  "phone": {
+   "ar": "3:4",
+   "refs": [
+    "assets/mascot/still.webp",
+    "assets/mascot/talk1.webp"
+   ],
+   "prompt": "Using the character in the reference images (identical design, colours, face and proportions, same flat clean 2D cartoon style with dark outlines, blue otter with cream muzzle, red T-shirt, orange paw pads, blue tail): draw him full body, front-facing, holding a smartphone in one paw at chest height and looking at its screen with curiosity, mouth closed in a small smile. Place him alone on a perfectly flat, uniform pure chroma-key green background (#00FF00). No ground, no shadow, no other objects except what he holds. Whole body visible with green margin on all sides. No text."
+  },
+  "phone_o": {
+   "ar": "3:4",
+   "base": "assets/teach/phone",
+   "model": "gemini-3.1-flash-image",
+   "prompt": "Edit this image. Keep absolutely everything identical: same character, same pose, same paws, same colours, same green background, same framing and size. Only change the mouth: make it open mid-speech as if he is talking (open mouth showing a little tongue). No other changes."
+  },
+  "think": {
+   "ar": "3:4",
+   "refs": [
+    "assets/mascot/still.webp",
+    "assets/mascot/talk1.webp"
+   ],
+   "prompt": "Using the character in the reference images (identical design, colours, face and proportions, same flat clean 2D cartoon style with dark outlines, blue otter with cream muzzle, red T-shirt, orange paw pads, blue tail): draw him full body, front-facing, one paw on his chin, eyes looking up to the side, eyebrows raised, thinking hard, mouth closed. Place him alone on a perfectly flat, uniform pure chroma-key green background (#00FF00). No ground, no shadow, no other objects except what he holds. Whole body visible with green margin on all sides. No text."
+  },
+  "think_o": {
+   "ar": "3:4",
+   "base": "assets/teach/think",
+   "model": "gemini-3.1-flash-image",
+   "prompt": "Edit this image. Keep absolutely everything identical: same character, same pose, same paws, same colours, same green background, same framing and size. Only change the mouth: make it open mid-speech as if he is talking (open mouth showing a little tongue). No other changes."
+  },
+  "cheer": {
+   "ar": "3:4",
+   "refs": [
+    "assets/mascot/still.webp",
+    "assets/mascot/talk1.webp"
+   ],
+   "prompt": "Using the character in the reference images (identical design, colours, face and proportions, same flat clean 2D cartoon style with dark outlines, blue otter with cream muzzle, red T-shirt, orange paw pads, blue tail): draw him full body, front-facing, both arms raised high in excitement, big joyful expression with sparkling eyes, mouth closed in a huge grin. Place him alone on a perfectly flat, uniform pure chroma-key green background (#00FF00). No ground, no shadow, no other objects except what he holds. Whole body visible with green margin on all sides. No text."
+  },
+  "cheer_o": {
+   "ar": "3:4",
+   "base": "assets/teach/cheer",
+   "model": "gemini-3.1-flash-image",
+   "prompt": "Edit this image. Keep absolutely everything identical: same character, same pose, same paws, same colours, same green background, same framing and size. Only change the mouth: make it open mid-speech as if he is talking (open mouth showing a little tongue). No other changes."
+  },
+  "point": {
+   "ar": "3:4",
+   "refs": [
+    "assets/mascot/still.webp",
+    "assets/mascot/talk1.webp"
+   ],
+   "prompt": "Using the character in the reference images (identical design, colours, face and proportions, same flat clean 2D cartoon style with dark outlines, blue otter with cream muzzle, red T-shirt, orange paw pads, blue tail): draw him full body, front-facing, pointing up and to his left with one paw towards something above him, other paw on his hip, confident teacher expression, mouth closed smiling. Place him alone on a perfectly flat, uniform pure chroma-key green background (#00FF00). No ground, no shadow, no other objects except what he holds. Whole body visible with green margin on all sides. No text."
+  },
+  "point_o": {
+   "ar": "3:4",
+   "base": "assets/teach/point",
+   "model": "gemini-3.1-flash-image",
+   "prompt": "Edit this image. Keep absolutely everything identical: same character, same pose, same paws, same colours, same green background, same framing and size. Only change the mouth: make it open mid-speech as if he is talking (open mouth showing a little tongue). No other changes."
+  },
+  "count": {
+   "ar": "3:4",
+   "refs": [
+    "assets/mascot/still.webp",
+    "assets/mascot/talk1.webp"
+   ],
+   "prompt": "Using the character in the reference images (identical design, colours, face and proportions, same flat clean 2D cartoon style with dark outlines, blue otter with cream muzzle, red T-shirt, orange paw pads, blue tail): draw him full body, front-facing, holding up one paw with fingers spread as if counting, the other paw open palm forward, friendly explaining expression, mouth closed. Place him alone on a perfectly flat, uniform pure chroma-key green background (#00FF00). No ground, no shadow, no other objects except what he holds. Whole body visible with green margin on all sides. No text."
+  },
+  "count_o": {
+   "ar": "3:4",
+   "base": "assets/teach/count",
+   "model": "gemini-3.1-flash-image",
+   "prompt": "Edit this image. Keep absolutely everything identical: same character, same pose, same paws, same colours, same green background, same framing and size. Only change the mouth: make it open mid-speech as if he is talking (open mouth showing a little tongue). No other changes."
+  },
+  "thumbs": {
+   "ar": "3:4",
+   "refs": [
+    "assets/mascot/still.webp",
+    "assets/mascot/talk1.webp"
+   ],
+   "prompt": "Using the character in the reference images (identical design, colours, face and proportions, same flat clean 2D cartoon style with dark outlines, blue otter with cream muzzle, red T-shirt, orange paw pads, blue tail): draw him full body, front-facing, giving a big thumbs up with one paw and winking one eye, cheeky confident grin, mouth closed. Place him alone on a perfectly flat, uniform pure chroma-key green background (#00FF00). No ground, no shadow, no other objects except what he holds. Whole body visible with green margin on all sides. No text."
+  },
+  "thumbs_o": {
+   "ar": "3:4",
+   "base": "assets/teach/thumbs",
+   "model": "gemini-3.1-flash-image",
+   "prompt": "Edit this image. Keep absolutely everything identical: same character, same pose, same paws, same colours, same green background, same framing and size. Only change the mouth: make it open mid-speech as if he is talking (open mouth showing a little tongue). No other changes."
+  },
+  "scratch": {
+   "ar": "3:4",
+   "refs": [
+    "assets/mascot/still.webp",
+    "assets/mascot/talk1.webp"
+   ],
+   "prompt": "Using the character in the reference images (identical design, colours, face and proportions, same flat clean 2D cartoon style with dark outlines, blue otter with cream muzzle, red T-shirt, orange paw pads, blue tail): draw him full body, front-facing, scratching the side of his head with one paw, one eyebrow raised, confused puzzled expression, mouth closed. Place him alone on a perfectly flat, uniform pure chroma-key green background (#00FF00). No ground, no shadow, no other objects except what he holds. Whole body visible with green margin on all sides. No text."
+  },
+  "scratch_o": {
+   "ar": "3:4",
+   "base": "assets/teach/scratch",
+   "model": "gemini-3.1-flash-image",
+   "prompt": "Edit this image. Keep absolutely everything identical: same character, same pose, same paws, same colours, same green background, same framing and size. Only change the mouth: make it open mid-speech as if he is talking (open mouth showing a little tongue). No other changes."
+  },
+  "present": {
+   "ar": "3:4",
+   "refs": [
+    "assets/mascot/still.webp",
+    "assets/mascot/talk1.webp"
+   ],
+   "prompt": "Using the character in the reference images (identical design, colours, face and proportions, same flat clean 2D cartoon style with dark outlines, blue otter with cream muzzle, red T-shirt, orange paw pads, blue tail): draw him full body, front-facing, both arms spread out to the sides, paws open, presenting something with a ta-da gesture, excited wide eyes, mouth closed smiling. Place him alone on a perfectly flat, uniform pure chroma-key green background (#00FF00). No ground, no shadow, no other objects except what he holds. Whole body visible with green margin on all sides. No text."
+  },
+  "present_o": {
+   "ar": "3:4",
+   "base": "assets/teach/present",
+   "model": "gemini-3.1-flash-image",
+   "prompt": "Edit this image. Keep absolutely everything identical: same character, same pose, same paws, same colours, same green background, same framing and size. Only change the mouth: make it open mid-speech as if he is talking (open mouth showing a little tongue). No other changes."
+  },
+  "camera": {
+   "ar": "3:4",
+   "refs": [
+    "assets/mascot/still.webp",
+    "assets/mascot/talk1.webp"
+   ],
+   "prompt": "Using the character in the reference images (identical design, colours, face and proportions, same flat clean 2D cartoon style with dark outlines, blue otter with cream muzzle, red T-shirt, orange paw pads, blue tail): draw him full body, front-facing, holding a smartphone up in front of him with both paws like taking a photo of something, focused, mouth closed. Place him alone on a perfectly flat, uniform pure chroma-key green background (#00FF00). No ground, no shadow, no other objects except what he holds. Whole body visible with green margin on all sides. No text."
+  },
+  "camera_o": {
+   "ar": "3:4",
+   "base": "assets/teach/camera",
+   "model": "gemini-3.1-flash-image",
+   "prompt": "Edit this image. Keep absolutely everything identical: same character, same pose, same paws, same colours, same green background, same framing and size. Only change the mouth: make it open mid-speech as if he is talking (open mouth showing a little tongue). No other changes."
+  },
+  "explain": {
+   "ar": "3:4",
+   "refs": [
+    "assets/mascot/still.webp",
+    "assets/mascot/talk1.webp"
+   ],
+   "prompt": "Using the character in the reference images (identical design, colours, face and proportions, same flat clean 2D cartoon style with dark outlines, blue otter with cream muzzle, red T-shirt, orange paw pads, blue tail): draw him full body, front-facing, both paws in front of his chest gesturing while explaining, eyebrows up, engaged friendly expression, mouth closed. Place him alone on a perfectly flat, uniform pure chroma-key green background (#00FF00). No ground, no shadow, no other objects except what he holds. Whole body visible with green margin on all sides. No text."
+  },
+  "explain_o": {
+   "ar": "3:4",
+   "base": "assets/teach/explain",
+   "model": "gemini-3.1-flash-image",
+   "prompt": "Edit this image. Keep absolutely everything identical: same character, same pose, same paws, same colours, same green background, same framing and size. Only change the mouth: make it open mid-speech as if he is talking (open mouth showing a little tongue). No other changes."
+  },
+  "room": {
+   "ar": "9:16",
+   "base": "assets/mascot/still.webp",
+   "prompt": "Edit this image: remove the blue otter character completely and show the empty room behind him (floor, rug glow, wall), keeping everything else exactly identical: same room, lamp, window, plants, shelves, colours, framing. No character, no text."
+  }
+ }
+}

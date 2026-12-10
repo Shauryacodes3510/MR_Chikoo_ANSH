@@ -1,0 +1,52 @@
+{
+  "id": "r2-what-is-ai",
+  "title": "What is AI? (Hinglish)",
+  "lesson": "Lesson 1 · Concept",
+  "bed": [{ "sfx": "pad", "volume": 0.5, "loop": true }],
+  "scenes": [
+    {
+      "kind": "talk",
+      "direction": "Say this in a playful, curious Hinglish tone, like a fun cartoon friend:",
+      "line": "Socho... tumhara phone sirf tumhara face dekh ke unlock ho jaata hai. Kaise?",
+      "graphic": { "type": "emoji", "items": ["📱", "🙂", "🔓"] },
+      "sfx": [{ "name": "pop", "at": 0.3 }, { "name": "pop", "at": 1.4 }, { "name": "boing", "at": 3.4, "volume": 0.5 }]
+    },
+    {
+      "kind": "talk",
+      "pose": "shock",
+      "direction": "Say this with big excitement:",
+      "line": "Yeh hai AI! Artificial Intelligence!",
+      "graphic": { "type": "title", "text": "AI", "sub": "Artificial Intelligence" },
+      "sfx": [{ "name": "whoosh", "at": 0 }, { "name": "sparkle", "at": 0.3 }]
+    },
+    {
+      "kind": "talk",
+      "line": "AI computers ko information se seekhne deta hai.",
+      "graphic": { "type": "flow", "items": ["📸 Info", "🧠 AI", "✅ Result"] },
+      "sfx": [{ "name": "tick", "at": 0.3 }, { "name": "tick", "at": 0.9 }, { "name": "correct", "at": 1.6, "volume": 0.6 }]
+    },
+    {
+      "kind": "talk",
+      "direction": "Say this quickly and energetically, listing things:",
+      "line": "Phir woh pehchaanta hai, predict karta hai, decide karta hai, aur naya create bhi karta hai!",
+      "graphic": { "type": "chips", "items": ["👀 Recognise", "🔮 Predict", "🧭 Decide", "🎨 Create"] },
+      "sfx": [{ "name": "pop", "at": 0.5 }, { "name": "pop", "at": 1.3 }, { "name": "pop", "at": 2.1 }, { "name": "pop", "at": 2.9 }]
+    },
+    {
+      "kind": "talk",
+      "pose": "wink",
+      "direction": "Say this as a cheeky joke, laughing a little:",
+      "line": "Lekin bina data ke? AI bilkul dabba hai!",
+      "graphic": { "type": "emoji", "items": ["📦", "🤷"] },
+      "sfx": [{ "name": "boing", "at": 1.2, "volume": 0.7 }]
+    },
+    {
+      "kind": "end",
+      "direction": "Say this brightly:",
+      "line": "Aur seekhna hai? Chikoo pe chalo!",
+      "headline": "Learn AI with Chikoo",
+      "cta": "Lesson 1 · What is AI?",
+      "sfx": [{ "name": "ding", "at": 0.2, "volume": 0.7 }]
+    }
+  ]
+}

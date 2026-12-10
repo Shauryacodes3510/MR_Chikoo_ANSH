@@ -1,0 +1,45 @@
+{
+  "id": "l1-s3-what-is-ai",
+  "title": "Lesson 1 · Screen 3 · What Is AI?",
+  "lesson": "Unit 1 · Lesson 1 · Concept",
+  "bed": [{ "sfx": "pad", "volume": 0.45, "loop": true }],
+  "scenes": [
+    {
+      "kind": "talk",
+      "direction": "Say this in a playful, curious Hinglish tone, like a fun cartoon teacher:",
+      "line": "Socho... tumhara phone sirf tumhara face dekh ke unlock ho jaata hai. Kaise?",
+      "graphic": { "type": "emoji", "items": ["📱", "🙂", "🔓"] },
+      "sfx": [{ "name": "pop", "at": 0.3 }, { "name": "pop", "at": 1.4 }, { "name": "boing", "at": 3.4, "volume": 0.5 }]
+    },
+    {
+      "kind": "talk",
+      "pose": "shock",
+      "direction": "Say this with big excitement:",
+      "line": "Yeh hai AI! Artificial Intelligence!",
+      "graphic": { "type": "title", "text": "AI", "sub": "Artificial Intelligence" },
+      "sfx": [{ "name": "whoosh", "at": 0 }, { "name": "sparkle", "at": 0.3 }]
+    },
+    {
+      "kind": "talk",
+      "direction": "Say this clearly, like a teacher explaining slowly:",
+      "line": "AI ek technology hai, jo computers ko information se seekhne deti hai.",
+      "graphic": { "type": "flow", "items": ["📸 Info", "🧠 AI", "💻 Seekha"] },
+      "sfx": [{ "name": "tick", "at": 0.3 }, { "name": "tick", "at": 0.9 }, { "name": "correct", "at": 2.4, "volume": 0.6 }]
+    },
+    {
+      "kind": "talk",
+      "direction": "Say this energetically, listing things:",
+      "line": "Phir computer kaam kar sakta hai. Pehchaanna, predict karna, decide karna, aur kuch naya create karna!",
+      "graphic": { "type": "chips", "items": ["👀 Recognise", "🔮 Predict", "🧭 Decide", "🎨 Create"] },
+      "sfx": [{ "name": "pop", "at": 1.6 }, { "name": "pop", "at": 2.5 }, { "name": "pop", "at": 3.6 }, { "name": "pop", "at": 4.7 }]
+    },
+    {
+      "kind": "talk",
+      "pose": "wink",
+      "direction": "Say this cheerfully, wrapping up:",
+      "line": "Toh face unlock? Woh AI pehchaan raha hai, tumhara chehra! Yeh hai recognise.",
+      "graphic": { "type": "emoji", "items": ["📱", "👀", "✅"] },
+      "sfx": [{ "name": "pop", "at": 0.3 }, { "name": "correct", "at": 3.0, "volume": 0.6 }]
+    }
+  ]
+}

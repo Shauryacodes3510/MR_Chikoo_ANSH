@@ -1,0 +1,272 @@
+[
+  [
+    {
+      "text": "Jungle",
+      "startMs": 1990,
+      "endMs": 2319
+    },
+    {
+      "text": "mein",
+      "startMs": 2319,
+      "endMs": 2566
+    },
+    {
+      "text": "mujhe",
+      "startMs": 2566,
+      "endMs": 2855
+    },
+    {
+      "text": "ek",
+      "startMs": 2855,
+      "endMs": 3019
+    },
+    {
+      "text": "ajeeb",
+      "startMs": 3019,
+      "endMs": 3308
+    },
+    {
+      "text": "sa",
+      "startMs": 3308,
+      "endMs": 3472
+    },
+    {
+      "text": "paudha",
+      "startMs": 3472,
+      "endMs": 3802
+    },
+    {
+      "text": "dikha.",
+      "startMs": 3802,
+      "endMs": 4131
+    },
+    {
+      "text": "Yeh",
+      "startMs": 4131,
+      "endMs": 4337
+    },
+    {
+      "text": "kya",
+      "startMs": 4337,
+      "endMs": 4543
+    },
+    {
+      "text": "hai?",
+      "startMs": 4543,
+      "endMs": 4790
+    }
+  ],
+  [
+    {
+      "text": "Iske",
+      "startMs": 0,
+      "endMs": 428
+    },
+    {
+      "text": "liye",
+      "startMs": 428,
+      "endMs": 855
+    },
+    {
+      "text": "ek",
+      "startMs": 855,
+      "endMs": 1140
+    },
+    {
+      "text": "AI",
+      "startMs": 1140,
+      "endMs": 1426
+    },
+    {
+      "text": "tool",
+      "startMs": 1426,
+      "endMs": 1853
+    },
+    {
+      "text": "hai.",
+      "startMs": 1853,
+      "endMs": 2281
+    },
+    {
+      "text": "Google",
+      "startMs": 2281,
+      "endMs": 2851
+    },
+    {
+      "text": "Lens!",
+      "startMs": 2851,
+      "endMs": 3350
+    }
+  ],
+  [
+    {
+      "text": "Yeh",
+      "startMs": 160,
+      "endMs": 424
+    },
+    {
+      "text": "tumhare",
+      "startMs": 424,
+      "endMs": 899
+    },
+    {
+      "text": "camera",
+      "startMs": 899,
+      "endMs": 1322
+    },
+    {
+      "text": "se",
+      "startMs": 1322,
+      "endMs": 1533
+    },
+    {
+      "text": "cheezon",
+      "startMs": 1533,
+      "endMs": 2008
+    },
+    {
+      "text": "ko",
+      "startMs": 2008,
+      "endMs": 2219
+    },
+    {
+      "text": "dekhta",
+      "startMs": 2219,
+      "endMs": 2641
+    },
+    {
+      "text": "hai,",
+      "startMs": 2641,
+      "endMs": 2958
+    },
+    {
+      "text": "aur",
+      "startMs": 2958,
+      "endMs": 3222
+    },
+    {
+      "text": "samajhne",
+      "startMs": 3222,
+      "endMs": 3750
+    },
+    {
+      "text": "mein",
+      "startMs": 3750,
+      "endMs": 4067
+    },
+    {
+      "text": "help",
+      "startMs": 4067,
+      "endMs": 4384
+    },
+    {
+      "text": "karta",
+      "startMs": 4384,
+      "endMs": 4753
+    },
+    {
+      "text": "hai.",
+      "startMs": 4753,
+      "endMs": 5070
+    }
+  ],
+  [
+    {
+      "text": "Objects,",
+      "startMs": 320,
+      "endMs": 670
+    },
+    {
+      "text": "plants,",
+      "startMs": 940,
+      "endMs": 1430
+    },
+    {
+      "text": "aur",
+      "startMs": 1430,
+      "endMs": 1680
+    },
+    {
+      "text": "words...",
+      "startMs": 1680,
+      "endMs": 2100
+    },
+    {
+      "text": "sab",
+      "startMs": 2100,
+      "endMs": 2466
+    },
+    {
+      "text": "pehchaan",
+      "startMs": 2466,
+      "endMs": 3198
+    },
+    {
+      "text": "sakta",
+      "startMs": 3198,
+      "endMs": 3711
+    },
+    {
+      "text": "hai!",
+      "startMs": 3711,
+      "endMs": 4150
+    }
+  ],
+  [
+    {
+      "text": "Aur",
+      "startMs": 160,
+      "endMs": 398
+    },
+    {
+      "text": "batata",
+      "startMs": 398,
+      "endMs": 780
+    },
+    {
+      "text": "hai",
+      "startMs": 780,
+      "endMs": 1018
+    },
+    {
+      "text": "ki",
+      "startMs": 1018,
+      "endMs": 1208
+    },
+    {
+      "text": "woh",
+      "startMs": 1208,
+      "endMs": 1447
+    },
+    {
+      "text": "kya",
+      "startMs": 1447,
+      "endMs": 1685
+    },
+    {
+      "text": "hai.",
+      "startMs": 1685,
+      "endMs": 1971
+    },
+    {
+      "text": "Main",
+      "startMs": 1971,
+      "endMs": 2257
+    },
+    {
+      "text": "bhi",
+      "startMs": 2257,
+      "endMs": 2495
+    },
+    {
+      "text": "try",
+      "startMs": 2495,
+      "endMs": 2733
+    },
+    {
+      "text": "karunga!",
+      "startMs": 2733,
+      "endMs": 3210
+    }
+  ]
+]

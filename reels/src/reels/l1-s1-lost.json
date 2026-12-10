@@ -1,0 +1,57 @@
+{
+  "id": "l1-s1-lost",
+  "title": "Lesson 1 · Screens 1-2 · I'm Lost",
+  "lesson": "Unit 1 · Lesson 1 · The Bus Ride",
+  "bed": [
+    { "sfx": "rain", "volume": 0.18, "loop": true },
+    { "sfx": "pad", "volume": 0.3, "loop": true }
+  ],
+  "scenes": [
+    {
+      "kind": "talk",
+      "direction": "Say this like a friendly kid starting a story, a little worried:",
+      "line": "Hi, main Chikoo hoon! Hum school ke jungle trip pe the... aur achanak ek bada toofan aa gaya!",
+      "graphic": { "type": "emoji", "items": ["🎒", "🌳", "⛈️"] },
+      "sfx": [{ "name": "pop", "at": 0.3 }, { "name": "pop", "at": 1.4 }, { "name": "thunder", "at": 4.2, "volume": 0.7 }]
+    },
+    {
+      "kind": "talk",
+      "pose": "shock",
+      "direction": "Say this nervously, worried:",
+      "line": "Bus ruk gayi... aur ab mujhe mera group kahin dikh nahi raha.",
+      "graphic": { "type": "flow", "items": ["🚌 Bus", "🛑 Ruk gayi", "👥 Group?"] },
+      "sfx": [{ "name": "heartbeat", "at": 0.2, "volume": 0.6 }]
+    },
+    {
+      "kind": "talk",
+      "pose": "hand_on_head1",
+      "direction": "Say this softly, then hopefully asking the viewer:",
+      "line": "Main kho gaya hoon. Kya tum meri help karoge?",
+      "graphic": { "type": "emoji", "items": ["😟", "🙏"] },
+      "sfx": [{ "name": "boing", "at": 2.0, "volume": 0.4 }]
+    },
+    {
+      "kind": "talk",
+      "direction": "Say this with growing confidence, listing things:",
+      "line": "Main dekh sakta hoon, sun sakta hoon, clues notice kar sakta hoon, aur guess bhi laga sakta hoon.",
+      "graphic": { "type": "chips", "items": ["👀 Dekhna", "👂 Sunna", "🔍 Clues", "💭 Guess"] },
+      "sfx": [{ "name": "pop", "at": 0.5 }, { "name": "pop", "at": 1.3 }, { "name": "pop", "at": 2.1 }, { "name": "pop", "at": 3.4 }]
+    },
+    {
+      "kind": "talk",
+      "pose": "sarcastic",
+      "direction": "Say this thoughtfully:",
+      "line": "Lekin sirf guess se kaam nahi chalega. Mujhe aur help chahiye!",
+      "graphic": { "type": "emoji", "items": ["💭", "❌"] },
+      "sfx": [{ "name": "boing", "at": 1.0, "volume": 0.5 }]
+    },
+    {
+      "kind": "talk",
+      "pose": "wink",
+      "direction": "Say this brightly, explaining like a fun teacher:",
+      "line": "Aur yahi kaam AI karta hai! AI computers ko information ke saath kaam karne mein help karta hai.",
+      "graphic": { "type": "flow", "items": ["📸 Info", "🧠 AI", "💻 Kaam"] },
+      "sfx": [{ "name": "sparkle", "at": 0.3 }, { "name": "tick", "at": 2.2 }, { "name": "correct", "at": 3.6, "volume": 0.6 }]
+    }
+  ]
+}

@@ -1,0 +1,2407 @@
+[
+ {
+  "id": "scr_1790638765816_b7lx1",
+  "lesson": "Old Tricks, New Problem",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "What does AI memory help a system do?",
+  "options": [
+   "Use useful past information later",
+   "Keep every detail forever",
+   "Always trust old information over new",
+   "Read only the newest input"
+  ],
+  "correctAnswer": "Use useful past information later",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Memory can help a system retrieve information that is useful for the current task.",
+  "explanation_speech_script": "Memory can help a system retrieve information that is useful for the current task.",
+  "explanation_concept": "Memory can help a system retrieve information that is useful for the current task.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765818_zqnd8",
+  "lesson": "Old Tricks, New Problem",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "You have 3 class PDFs and want to ask questions about them later. Which tool fits?",
+  "options": [
+   "NotebookLM",
+   "Google Lens",
+   "Google Maps",
+   "Teachable Machine"
+  ],
+  "correctAnswer": "NotebookLM",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "NotebookLM keeps your uploaded documents as sources, so you can come back later and ask questions about them.",
+  "explanation_speech_script": "NotebookLM keeps your uploaded documents as sources, so you can come back later and ask questions about them.",
+  "explanation_concept": "NotebookLM keeps your uploaded documents as sources, so you can come back later and ask questions about them.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765820_hv8vo",
+  "lesson": "Old Tricks, New Problem",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "Why could Chikoo’s earlier observation help now?",
+  "options": [
+   "It is relevant to the current clue",
+   "Old information is always correct",
+   "Memory replaces all new evidence",
+   "Any random detail is useful"
+  ],
+  "correctAnswer": "It is relevant to the current clue",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Relevant past information can help interpret a new situation.",
+  "explanation_speech_script": "Relevant past information can help interpret a new situation.",
+  "explanation_concept": "Relevant past information can help interpret a new situation.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765821_dvtbk",
+  "lesson": "Old Tricks, New Problem",
+  "unit": 2,
+  "type": "c9_true_false",
+  "question": "AI memory means a system must remember every detail forever.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "correctAnswer": "false",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Useful memory focuses on information that can be relevant later.",
+  "explanation_speech_script": "Useful memory focuses on information that can be relevant later.",
+  "explanation_concept": "Useful memory focuses on information that can be relevant later.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765822_0n4qv",
+  "lesson": "Old Tricks, New Problem",
+  "unit": 2,
+  "type": "c4_concept_matcher",
+  "question": "Match the memory step to its role.",
+  "options": null,
+  "correctAnswer": null,
+  "pairs": [
+   {
+    "left": "Store",
+    "right": "Keep useful information"
+   },
+   {
+    "left": "Retrieve",
+    "right": "Bring relevant information back"
+   },
+   {
+    "left": "Use",
+    "right": "Apply it to the current task"
+   }
+  ],
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "A memory system is useful when relevant information can be retrieved and used.",
+  "explanation_speech_script": "A memory system is useful when relevant information can be retrieved and used.",
+  "explanation_concept": "A memory system is useful when relevant information can be retrieved and used.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765823_pwk8y",
+  "lesson": "Old Tricks, New Problem",
+  "unit": 2,
+  "type": "c2_fill_in_blank",
+  "question": "A useful memory system should retrieve [BLANK] information.",
+  "options": [
+   "relevant",
+   "all",
+   "the oldest",
+   "the newest"
+  ],
+  "correctAnswer": "relevant",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Relevant information is what helps the current task. Bringing back all of it, or only the oldest or newest part, can bury what is useful.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765825_lcqib",
+  "lesson": "Old Tricks, New Problem",
+  "unit": 2,
+  "type": "c6_timeline_sort",
+  "question": "Put the memory workflow in order.",
+  "options": null,
+  "correctAnswer": null,
+  "pairs": null,
+  "items": [
+   "Keep useful information",
+   "Retrieve relevant information",
+   "Use it in the current task"
+  ],
+  "targetSentence": null,
+  "explanation_text": "Memory helps when useful information is kept, retrieved, and then used.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765826_6f8aq",
+  "lesson": "Old Tricks, New Problem",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "A learning app sees that you struggled with fractions last week and gives you more fraction practice today. What idea is shown?",
+  "options": [
+   "Useful memory",
+   "Sensor fusion",
+   "Multimodal input",
+   "Random practice"
+  ],
+  "correctAnswer": "Useful memory",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "The app reuses relevant past information to support a later task.",
+  "explanation_speech_script": "The app reuses relevant past information to support a later task.",
+  "explanation_concept": "The app reuses relevant past information to support a later task.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765828_bll7j",
+  "lesson": "Old Tricks, New Problem",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "What makes memory useful instead of just storage?",
+  "options": [
+   "Bringing back the right information when needed",
+   "Storing as much information as possible",
+   "Saving information in a safe place",
+   "Keeping information exactly as it was"
+  ],
+  "correctAnswer": "Bringing back the right information when needed",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Memory becomes useful when relevant information can be brought into the current task.",
+  "explanation_speech_script": "Memory becomes useful when relevant information can be brought into the current task.",
+  "explanation_concept": "Memory becomes useful when relevant information can be brought into the current task.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765916_3zyg9",
+  "lesson": "Sounds from Outside",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "What is context?",
+  "options": [
+   "Surrounding information that explains a clue",
+   "The single most important word",
+   "Any extra detail, useful or not",
+   "The AI's final answer"
+  ],
+  "correctAnswer": "Surrounding information that explains a clue",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Context gives the system information around the clue so it can interpret it better.",
+  "explanation_speech_script": "Context gives the system information around the clue so it can interpret it better.",
+  "explanation_concept": "Context gives the system information around the clue so it can interpret it better.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765917_cg9v3",
+  "lesson": "Sounds from Outside",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "“He went there.” What can help an AI understand what “there” means?",
+  "options": [
+   "The earlier conversation",
+   "The word “went”",
+   "The length of the sentence",
+   "The word “He”"
+  ],
+  "correctAnswer": "The earlier conversation",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Earlier conversation provides context for the word “there”.",
+  "explanation_speech_script": "Earlier conversation provides context for the word “there”.",
+  "explanation_concept": "Earlier conversation provides context for the word “there”.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765919_856xd",
+  "lesson": "Sounds from Outside",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "You ask, “What is the capital of Japan?” Then say, “Why is it famous?” What helps AI understand “it”?",
+  "options": [
+   "The earlier question",
+   "The word “famous”",
+   "The question mark",
+   "How fast you typed"
+  ],
+  "correctAnswer": "The earlier question",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "The earlier message provides the context for “it”.",
+  "explanation_speech_script": "The earlier message provides the context for “it”.",
+  "explanation_concept": "The earlier message provides the context for “it”.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765921_gn98x",
+  "lesson": "Sounds from Outside",
+  "unit": 2,
+  "type": "c9_true_false",
+  "question": "The same signal can mean different things in different contexts.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "correctAnswer": "true",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Context can change how a system interprets the same clue.",
+  "explanation_speech_script": "Context can change how a system interprets the same clue.",
+  "explanation_concept": "Context can change how a system interprets the same clue.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765922_qvr6x",
+  "lesson": "Sounds from Outside",
+  "unit": 2,
+  "type": "c4_concept_matcher",
+  "question": "Match the clue with the context that helps it make sense.",
+  "options": null,
+  "correctAnswer": null,
+  "pairs": [
+   {
+    "left": "“There”",
+    "right": "Earlier location in the conversation"
+   },
+   {
+    "left": "“He”",
+    "right": "Earlier person being discussed"
+   },
+   {
+    "left": "Tapping sound",
+    "right": "Nearby movement, water, or other clues"
+   }
+  ],
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Context connects a clue to the information around it.",
+  "explanation_speech_script": "Context connects a clue to the information around it.",
+  "explanation_concept": "Context connects a clue to the information around it.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765923_cz64o",
+  "lesson": "Sounds from Outside",
+  "unit": 2,
+  "type": "c2_fill_in_blank",
+  "question": "Context gives the AI [BLANK] information around a clue.",
+  "options": [
+   "surrounding",
+   "hidden",
+   "final",
+   "unrelated"
+  ],
+  "correctAnswer": "surrounding",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Context is the surrounding information that helps interpretation.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765925_0mlw7",
+  "lesson": "Sounds from Outside",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "“I opened Java on my laptop to write code.” What context tells you Java is a programming language?",
+  "options": [
+   "“write code” + “laptop”",
+   "“I opened”",
+   "The capital J in “Java”",
+   "The full stop at the end"
+  ],
+  "correctAnswer": "“write code” + “laptop”",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Those surrounding words point to the software meaning of Java.",
+  "explanation_speech_script": "Those surrounding words point to the software meaning of Java.",
+  "explanation_concept": "Those surrounding words point to the software meaning of Java.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765926_7jmqg",
+  "lesson": "Sounds from Outside",
+  "unit": 2,
+  "type": "c3_sentence_builder",
+  "question": "Build the idea: Context helps AI ...",
+  "options": null,
+  "correctAnswer": null,
+  "pairs": null,
+  "items": null,
+  "targetSentence": "understand a clue using surrounding information",
+  "explanation_text": "Context is the surrounding information, so it helps AI understand a clue. For example, “write code” tells the AI that “Java” means the programming language.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765928_c6y8u",
+  "lesson": "Sounds from Outside",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "Why does Chikoo wait instead of immediately running forward?",
+  "options": [
+   "He wants more context to understand the sound",
+   "He thinks the sound is not important",
+   "He is sure it is only the wind",
+   "He is waiting for the sound to stop"
+  ],
+  "correctAnswer": "He wants more context to understand the sound",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "He uses surrounding information before acting.",
+  "explanation_speech_script": "He uses surrounding information before acting.",
+  "explanation_concept": "He uses surrounding information before acting.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638766016_a0mul",
+  "lesson": "Getting Smarter",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "What does a confidence score tell us?",
+  "options": [
+   "How sure the model is about a prediction",
+   "Whether the answer is definitely right",
+   "How many times the model was trained",
+   "How much data the model has seen"
+  ],
+  "correctAnswer": "How sure the model is about a prediction",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "A confidence score expresses the model’s strength of belief in a result.",
+  "explanation_speech_script": "A confidence score expresses the model’s strength of belief in a result.",
+  "explanation_concept": "A confidence score expresses the model’s strength of belief in a result.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638766017_25x0s",
+  "lesson": "Getting Smarter",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "Which sounds more uncertain?",
+  "options": [
+   "Class A: 52%",
+   "Class A: 99%",
+   "Class A: 95%",
+   "Class A: 88%"
+  ],
+  "correctAnswer": "Class A: 52%",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "A lower score indicates a weaker model preference among these choices.",
+  "explanation_speech_script": "A lower score indicates a weaker model preference among these choices.",
+  "explanation_concept": "A lower score indicates a weaker model preference among these choices.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638766019_xbr6s",
+  "lesson": "Getting Smarter",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "What should you watch after testing a Teachable Machine model?",
+  "options": [
+   "Which class has the higher confidence bar",
+   "How many images you added to each class",
+   "How long training took",
+   "The names of the classes"
+  ],
+  "correctAnswer": "Which class has the higher confidence bar",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "After testing, the confidence bars show how strongly the model supports each class for your new image.",
+  "explanation_speech_script": "After testing, the confidence bars show how strongly the model supports each class for your new image.",
+  "explanation_concept": "After testing, the confidence bars show how strongly the model supports each class for your new image.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638766021_gx1ob",
+  "lesson": "Getting Smarter",
+  "unit": 2,
+  "type": "c9_true_false",
+  "question": "A high confidence score guarantees that an AI answer is correct.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "correctAnswer": "false",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Confidence shows model belief, not a guarantee of truth.",
+  "explanation_speech_script": "Confidence shows model belief, not a guarantee of truth.",
+  "explanation_concept": "Confidence shows model belief, not a guarantee of truth.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638766022_rfs46",
+  "lesson": "Getting Smarter",
+  "unit": 2,
+  "type": "c4_concept_matcher",
+  "question": "Match the score idea to what it means.",
+  "options": null,
+  "correctAnswer": null,
+  "pairs": [
+   {
+    "left": "High confidence",
+    "right": "Model strongly supports the prediction"
+   },
+   {
+    "left": "Low confidence",
+    "right": "Model is less certain"
+   },
+   {
+    "left": "Confidence ≠ truth",
+    "right": "A model can still be wrong"
+   }
+  ],
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Confidence helps describe uncertainty, but it does not prove an answer is correct.",
+  "explanation_speech_script": "Confidence helps describe uncertainty, but it does not prove an answer is correct.",
+  "explanation_concept": "Confidence helps describe uncertainty, but it does not prove an answer is correct.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638766023_fjwva",
+  "lesson": "Getting Smarter",
+  "unit": 2,
+  "type": "c2_fill_in_blank",
+  "question": "A confidence score shows how [BLANK] the model is about a prediction.",
+  "options": [
+   "sure",
+   "fast",
+   "large",
+   "busy"
+  ],
+  "correctAnswer": "sure",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "A confidence score shows how sure the model is about its prediction, not whether the prediction is right.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638766025_3tpou",
+  "lesson": "Getting Smarter",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "An image model gives Cat 51% and Dog 49%. What is a sensible response?",
+  "options": [
+   "Treat it as uncertain and check again",
+   "Pick Cat, because 51% is higher",
+   "Decide it must be neither animal",
+   "Trust it, since the scores add to 100%"
+  ],
+  "correctAnswer": "Treat it as uncertain and check again",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "51% and 49% are almost equal, so the model is not sure. The sensible step is to check again or get more information instead of trusting the slightly higher score.",
+  "explanation_speech_script": "51% and 49% are almost equal, so the model is not sure. The sensible step is to check again or get more information instead of trusting the slightly higher score.",
+  "explanation_concept": "51% and 49% are almost equal, so the model is not sure. The sensible step is to check again or get more information instead of trusting the slightly higher score.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638766026_1xzq9",
+  "lesson": "Getting Smarter",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "Which result shows the strongest model preference?",
+  "options": [
+   "A: 96%, B: 4%",
+   "A: 51%, B: 49%",
+   "A: 53%, B: 47%",
+   "A: 55%, B: 45%"
+  ],
+  "correctAnswer": "A: 96%, B: 4%",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "The model is much more strongly supporting A in that case.",
+  "explanation_speech_script": "The model is much more strongly supporting A in that case.",
+  "explanation_concept": "The model is much more strongly supporting A in that case.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638766028_usza6",
+  "lesson": "Getting Smarter",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "What is the best way to think about a confidence score?",
+  "options": [
+   "How sure the model is, not a promise",
+   "A promise that the answer is correct",
+   "Its percentage of past correct answers",
+   "A grade the user gives the model"
+  ],
+  "correctAnswer": "How sure the model is, not a promise",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Confidence can help judge uncertainty, while important results may still need checking.",
+  "explanation_speech_script": "Confidence can help judge uncertainty, while important results may still need checking.",
+  "explanation_concept": "Confidence can help judge uncertainty, while important results may still need checking.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638766116_zucnh",
+  "lesson": "The Way Out",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "What is a prediction?",
+  "options": [
+   "An estimate based on available information",
+   "A fact that is certain to happen",
+   "A wild guess with no information",
+   "A record of what already happened"
+  ],
+  "correctAnswer": "An estimate based on available information",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "A prediction is a reasoned estimate, not a guarantee.",
+  "explanation_speech_script": "A prediction is a reasoned estimate, not a guarantee.",
+  "explanation_concept": "A prediction is a reasoned estimate, not a guarantee.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638766117_yn97e",
+  "lesson": "The Way Out",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "Which is a prediction?",
+  "options": [
+   "“This road may take 25 minutes.”",
+   "“The road is made of concrete.”",
+   "“My backpack is blue.”",
+   "“2 + 2 = 4.”"
+  ],
+  "correctAnswer": "“This road may take 25 minutes.”",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "An estimated travel time is a prediction about a future result.",
+  "explanation_speech_script": "An estimated travel time is a prediction about a future result.",
+  "explanation_concept": "An estimated travel time is a prediction about a future result.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638766119_njdp8",
+  "lesson": "The Way Out",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "Why can a Google Maps travel-time estimate change?",
+  "options": [
+   "New traffic or road information arrives",
+   "The app picks a new random time",
+   "The distance on the map changes by itself",
+   "Your phone's clock runs faster"
+  ],
+  "correctAnswer": "New traffic or road information arrives",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "A prediction can be updated when new information arrives.",
+  "explanation_speech_script": "A prediction can be updated when new information arrives.",
+  "explanation_concept": "A prediction can be updated when new information arrives.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638766121_o2vj5",
+  "lesson": "The Way Out",
+  "unit": 2,
+  "type": "c4_concept_matcher",
+  "question": "Match the clue to the prediction it supports.",
+  "options": null,
+  "correctAnswer": null,
+  "pairs": [
+   {
+    "left": "Fresh air",
+    "right": "May connect to outside"
+   },
+   {
+    "left": "Louder outside sound",
+    "right": "May be nearer the exit"
+   },
+   {
+    "left": "Sound fading",
+    "right": "May lead farther away"
+   },
+   {
+    "left": "Still air",
+    "right": "May be a dead end"
+   }
+  ],
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Each clue can change which prediction seems more plausible.",
+  "explanation_speech_script": "Each clue can change which prediction seems more plausible.",
+  "explanation_concept": "Each clue can change which prediction seems more plausible.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638766122_1dz8t",
+  "lesson": "The Way Out",
+  "unit": 2,
+  "type": "c9_true_false",
+  "question": "A prediction can change when new information arrives.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "correctAnswer": "true",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Predictions should be updated when the available evidence changes.",
+  "explanation_speech_script": "Predictions should be updated when the available evidence changes.",
+  "explanation_concept": "Predictions should be updated when the available evidence changes.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638766123_efypy",
+  "lesson": "The Way Out",
+  "unit": 2,
+  "type": "c2_fill_in_blank",
+  "question": "A prediction is an [BLANK] about what may happen or be true.",
+  "options": [
+   "estimate",
+   "guarantee",
+   "memory",
+   "sensor"
+  ],
+  "correctAnswer": "estimate",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Prediction means an estimate based on available information.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638766125_x9ef8",
+  "lesson": "The Way Out",
+  "unit": 2,
+  "type": "c6_timeline_sort",
+  "question": "Put the prediction loop in order.",
+  "options": null,
+  "correctAnswer": null,
+  "pairs": null,
+  "items": [
+   "Collect current information",
+   "Make a prediction",
+   "Check what happens",
+   "Update the prediction"
+  ],
+  "targetSentence": null,
+  "explanation_text": "Predictions improve as the system compares estimates with new information and updates them.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638766126_wmw4m",
+  "lesson": "The Way Out",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "A weather system predicts rain, but new data shows the storm moved away. What should happen?",
+  "options": [
+   "Update the prediction",
+   "Keep the rain forecast, just in case",
+   "Predict a bigger storm instead",
+   "Wait until it actually rains"
+  ],
+  "correctAnswer": "Update the prediction",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "New evidence can change the best estimate.",
+  "explanation_speech_script": "New evidence can change the best estimate.",
+  "explanation_concept": "New evidence can change the best estimate.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638766128_jciih",
+  "lesson": "The Way Out",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "Why is the upward path the best prediction from the clues?",
+  "options": [
+   "Several clues point the same way",
+   "It is the warmest path",
+   "Paths going up are always shorter",
+   "The other paths gave no clues at all"
+  ],
+  "correctAnswer": "Several clues point the same way",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Fresh air and a louder outside sound both point to the upward path. The lower path is the warm one, and the other paths did give clues, just weaker ones.",
+  "explanation_speech_script": "Fresh air and a louder outside sound both point to the upward path. The lower path is the warm one, and the other paths did give clues, just weaker ones.",
+  "explanation_concept": "Fresh air and a louder outside sound both point to the upward path. The lower path is the warm one, and the other paths did give clues, just weaker ones.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638766216_zb4ba",
+  "lesson": "Out of the Dark",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "What is a feedback loop?",
+  "options": [
+   "Using results to improve the next step",
+   "Repeating an action until it works",
+   "Saving results without using them",
+   "Asking someone else to decide"
+  ],
+  "correctAnswer": "Using results to improve the next step",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Feedback becomes useful when it changes or improves a future step.",
+  "explanation_speech_script": "Feedback becomes useful when it changes or improves a future step.",
+  "explanation_concept": "Feedback becomes useful when it changes or improves a future step.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638766217_ejue0",
+  "lesson": "Out of the Dark",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "A recommendation system shows you a video and you mark it “Not interested.” What is that action?",
+  "options": [
+   "Feedback",
+   "A sensor reading",
+   "A prediction",
+   "A memory"
+  ],
+  "correctAnswer": "Feedback",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Your action gives the recommendation system a signal about what you do not want.",
+  "explanation_speech_script": "Your action gives the recommendation system a signal about what you do not want.",
+  "explanation_concept": "Your action gives the recommendation system a signal about what you do not want.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638766219_o95if",
+  "lesson": "Out of the Dark",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "Which action gives a recommendation system useful feedback?",
+  "options": [
+   "Marking a video “Not interested”",
+   "Muting your phone's volume",
+   "Closing the YouTube app",
+   "Switching to dark mode"
+  ],
+  "correctAnswer": "Marking a video “Not interested”",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Recommendation systems can use this kind of feedback to tune future suggestions.",
+  "explanation_speech_script": "Recommendation systems can use this kind of feedback to tune future suggestions.",
+  "explanation_concept": "Recommendation systems can use this kind of feedback to tune future suggestions.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638766221_6sr85",
+  "lesson": "Out of the Dark",
+  "unit": 2,
+  "type": "c9_true_false",
+  "question": "Feedback can change what an AI system does next.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "correctAnswer": "true",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Feedback is useful when it helps improve a later decision or result.",
+  "explanation_speech_script": "Feedback is useful when it helps improve a later decision or result.",
+  "explanation_concept": "Feedback is useful when it helps improve a later decision or result.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638766222_qmdz1",
+  "lesson": "Out of the Dark",
+  "unit": 2,
+  "type": "c4_concept_matcher",
+  "question": "Match the feedback step to its role.",
+  "options": null,
+  "correctAnswer": null,
+  "pairs": [
+   {
+    "left": "Result",
+    "right": "What the system produced"
+   },
+   {
+    "left": "Feedback",
+    "right": "Information about how the result worked"
+   },
+   {
+    "left": "Next action",
+    "right": "An improved future choice"
+   }
+  ],
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "A feedback loop turns results into information that can guide a later step.",
+  "explanation_speech_script": "A feedback loop turns results into information that can guide a later step.",
+  "explanation_concept": "A feedback loop turns results into information that can guide a later step.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638766223_id79x",
+  "lesson": "Out of the Dark",
+  "unit": 2,
+  "type": "c2_fill_in_blank",
+  "question": "Feedback helps a system [BLANK] future results.",
+  "options": [
+   "improve",
+   "erase",
+   "randomize",
+   "hide"
+  ],
+  "correctAnswer": "improve",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "The purpose of a feedback loop is to use feedback to improve later results.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638766225_72jug",
+  "lesson": "Out of the Dark",
+  "unit": 2,
+  "type": "c6_timeline_sort",
+  "question": "Put the feedback loop in order.",
+  "options": null,
+  "correctAnswer": null,
+  "pairs": null,
+  "items": [
+   "Try a decision",
+   "Observe the result",
+   "Use feedback",
+   "Adjust the next attempt"
+  ],
+  "targetSentence": null,
+  "explanation_text": "The loop starts with an action, then uses the result as feedback for a better next attempt.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638766226_wtgwc",
+  "lesson": "Out of the Dark",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "A study app gives you harder questions after you keep answering easy ones correctly. What idea is this closest to?",
+  "options": [
+   "Using feedback to change what comes next",
+   "Sensor fusion",
+   "Multimodal input",
+   "Random question order"
+  ],
+  "correctAnswer": "Using feedback to change what comes next",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Past results can guide how the next learning step is chosen.",
+  "explanation_speech_script": "Past results can guide how the next learning step is chosen.",
+  "explanation_concept": "Past results can guide how the next learning step is chosen.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638766228_ggkkh",
+  "lesson": "Out of the Dark",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "What makes a feedback loop different from simply repeating the same action?",
+  "options": [
+   "The next action changes based on the last result",
+   "The action is repeated more times",
+   "The action is done faster each time",
+   "The result is saved but not used"
+  ],
+  "correctAnswer": "The next action changes based on the last result",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "A feedback loop uses what happened before to guide what happens next.",
+  "explanation_speech_script": "A feedback loop uses what happened before to guide what happens next.",
+  "explanation_concept": "A feedback loop uses what happened before to guide what happens next.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638766230_et50t",
+  "lesson": "Out of the Dark",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "Which sequence best shows how the ideas can work together?",
+  "options": [
+   "Collect clues → combine → predict → use feedback",
+   "Predict → collect clues → combine → stop",
+   "Use feedback → predict → collect clues",
+   "Collect one clue → predict → stop"
+  ],
+  "correctAnswer": "Collect clues → combine → predict → use feedback",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Real AI systems can combine multiple ideas instead of relying on one perfect step.",
+  "explanation_speech_script": "Real AI systems can combine multiple ideas instead of relying on one perfect step.",
+  "explanation_concept": "Real AI systems can combine multiple ideas instead of relying on one perfect step.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638766232_wg331",
+  "lesson": "Out of the Dark",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "What should Chikoo do when new evidence changes the situation?",
+  "options": [
+   "Update the plan using the new information",
+   "Go back into the cave to be safe",
+   "Wait in the clearing until someone comes",
+   "Stick to the old plan, it worked before"
+  ],
+  "correctAnswer": "Update the plan using the new information",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "AI problem-solving can improve when new information and feedback change the next step.",
+  "explanation_speech_script": "AI problem-solving can improve when new information and feedback change the next step.",
+  "explanation_concept": "AI problem-solving can improve when new information and feedback change the next step.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790893301136_xzbus",
+  "lesson": "Something Changed",
+  "unit": 3,
+  "type": "c1_multiple_choice",
+  "question": "Jadoo's map shows a bridge that was open last month. Today the bridge is closed. Why is the map's information stale?",
+  "options": [
+   "It was made up and was never true",
+   "It was true once, but things changed after it was saved",
+   "It is stored inside a watch, not on paper",
+   "It has too many details to be useful"
+  ],
+  "correctAnswer": "It was true once, but things changed after it was saved",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Stale data was correct when it was collected. It became a problem because the real world changed after the map was saved.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_w1fix_31_1",
+  "lesson": "Something Changed",
+  "unit": 3,
+  "type": "c9_true_false",
+  "question": "Stale data was already wrong on the day it was collected.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "correctAnswer": "false",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Stale data is usually right when it is collected. It only becomes wrong later, when the world changes and the data is not updated.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790893301138_3g776",
+  "lesson": "Something Changed",
+  "unit": 3,
+  "type": "c16_eliminate_wrong",
+  "question": "Cross out the example that is NOT stale data.",
+  "options": [
+   "Last year's bus timetable, used today",
+   "A phone number your friend changed last month",
+   "Yesterday's traffic report, used to plan today's trip",
+   "A cricket score that updated one minute ago"
+  ],
+  "correctAnswer": null,
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "A score that updated a minute ago is fresh. The other three were true at some point, but may no longer match the world now.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_w1fix_31_2",
+  "lesson": "Something Changed",
+  "unit": 3,
+  "type": "c2_fill_in_blank",
+  "question": "Information that was true when it was collected, but is now out of date, is called [BLANK] data.",
+  "options": [
+   "stale",
+   "fake",
+   "live",
+   "random"
+  ],
+  "correctAnswer": "stale",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Stale data is old, not fake. It was true once, but the world has changed since it was collected.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790893301140_3xysi",
+  "lesson": "Something Changed",
+  "unit": 3,
+  "type": "c1_multiple_choice",
+  "question": "In Google Maps, typical traffic shows a road as green (clear), but live traffic shows it red (jammed). You are leaving right now. Which should you trust?",
+  "options": [
+   "Typical traffic, because it uses many more days",
+   "Live traffic, because it shows what is happening now",
+   "Whichever one shows the road as clear",
+   "Neither, because maps cannot know about traffic"
+  ],
+  "correctAnswer": "Live traffic, because it shows what is happening now",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Typical traffic is built from older days, so it can be out of date for today. Live traffic is fresh data about this moment.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790893301142_9lk74",
+  "lesson": "Something Changed",
+  "unit": 3,
+  "type": "c1_multiple_choice",
+  "question": "Jadoo's map, saved 34 days ago, says the bridge is open. Today's sign says it is closed. What should the team trust?",
+  "options": [
+   "The map, because Jadoo is an AI",
+   "The map, because it was right last month",
+   "The sign, because it is newer information",
+   "Neither; wait for the map to update itself"
+  ],
+  "correctAnswer": "The sign, because it is newer information",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Both are about the same bridge, but the sign is from today. When old data and new data disagree, the fresher information usually wins.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790893301143_99x88",
+  "lesson": "Something Changed",
+  "unit": 3,
+  "type": "c1_multiple_choice",
+  "question": "A shopping app keeps showing Aarav woollen jackets in May, because he bought gloves in December. What would fix this best?",
+  "options": [
+   "Show him even more woollen jackets",
+   "Delete his whole shopping history forever",
+   "Show him random items instead",
+   "Give his recent activity more importance"
+  ],
+  "correctAnswer": "Give his recent activity more importance",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "The app is using stale data about Aarav. Giving his recent activity more importance keeps useful history, but lets fresh data lead.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_w1fix_31_3",
+  "lesson": "Something Changed",
+  "unit": 3,
+  "type": "c6_timeline_sort",
+  "question": "Put the steps for avoiding stale data in order.",
+  "options": null,
+  "correctAnswer": null,
+  "pairs": null,
+  "items": [
+   "Notice which information you are using",
+   "Check when it was last updated",
+   "Look for fresher information",
+   "Decide using the freshest information"
+  ],
+  "targetSentence": null,
+  "explanation_text": "First notice which data you are using, then check how old it is, find something fresher if needed, and only then decide.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790893301236_hi4jo",
+  "lesson": "The Sound Gets Louder",
+  "unit": 3,
+  "type": "c1_multiple_choice",
+  "question": "Jadoo says: 'Bus horn 60%, truck horn 25%, something else 15%.' What does this mean?",
+  "options": [
+   "The bus horn is most likely, but she isn't sure",
+   "It is definitely the bus horn",
+   "Jadoo has no idea what the sound is",
+   "Three different horns are making the sound"
+  ],
+  "correctAnswer": "The bus horn is most likely, but she isn't sure",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "60% is the highest, so the bus horn is Jadoo's best guess. But the other answers still have a chance, so she is not certain.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_w1fix_32_1",
+  "lesson": "The Sound Gets Louder",
+  "unit": 3,
+  "type": "c9_true_false",
+  "question": "If an AI shows that it is uncertain, the AI must be broken.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "correctAnswer": "false",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Showing uncertainty is honest and useful: it tells you how much to trust the answer. Many real-world questions don't have a 100% sure answer.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790893301238_xqeuh",
+  "lesson": "The Sound Gets Louder",
+  "unit": 3,
+  "type": "c4_concept_matcher",
+  "question": "Match each chance with what it means.",
+  "options": null,
+  "correctAnswer": null,
+  "pairs": [
+   {
+    "left": "100%",
+    "right": "Completely sure (very rare in real life)"
+   },
+   {
+    "left": "90%",
+    "right": "Very likely, but not certain"
+   },
+   {
+    "left": "50%",
+    "right": "Could go either way"
+   },
+   {
+    "left": "10%",
+    "right": "Unlikely, but still possible"
+   }
+  ],
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "A percentage shows how likely something is. Only 100% means certain; anything less leaves room for another result.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_w1fix_32_2",
+  "lesson": "The Sound Gets Louder",
+  "unit": 3,
+  "type": "c2_fill_in_blank",
+  "question": "When an AI is not completely sure which answer is right, we say there is [BLANK].",
+  "options": [
+   "stale data",
+   "an error",
+   "no data",
+   "uncertainty"
+  ],
+  "correctAnswer": "uncertainty",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Uncertainty means more than one answer is still possible. Stale data is a different problem: information that is out of date.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790893301240_zmfbm",
+  "lesson": "The Sound Gets Louder",
+  "unit": 3,
+  "type": "c1_multiple_choice",
+  "question": "Google weather shows a 70% chance of rain tomorrow. What is the smartest plan?",
+  "options": [
+   "Carry an umbrella: rain is likely, not certain",
+   "Stay home, because it will definitely rain",
+   "Ignore it, because 70% is not 100%",
+   "Expect rain for 70% of the day"
+  ],
+  "correctAnswer": "Carry an umbrella: rain is likely, not certain",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "70% means rain is more likely than not, but not certain. Carrying an umbrella is a sensible plan for a likely result.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790893301242_t6hrd",
+  "lesson": "The Sound Gets Louder",
+  "unit": 3,
+  "type": "c1_multiple_choice",
+  "question": "The sound gets louder, and Jadoo's 'bus horn' chance rises from 60% to 75%. What is still true?",
+  "options": [
+   "Now it must be the bus horn",
+   "Other sounds are still possible, just less likely",
+   "The truck horn chance went up too",
+   "Jadoo's first estimate was a mistake"
+  ],
+  "correctAnswer": "Other sounds are still possible, just less likely",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "75% is more likely, but it is not 100%. The truck horn chance actually went down, yet it is still possible.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790893301243_4h7ds",
+  "lesson": "The Sound Gets Louder",
+  "unit": 3,
+  "type": "c1_multiple_choice",
+  "question": "A photo app looks at a blurry picture and says 'Dog 51%, Cat 49%'. What is the most sensible thing for the app to do?",
+  "options": [
+   "Say 'Dog' as if it were certain",
+   "Say 'Cat', because cats are popular online",
+   "Say it is unsure and ask for a clearer photo",
+   "Treat 51% as if it were 100%"
+  ],
+  "correctAnswer": "Say it is unsure and ask for a clearer photo",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "51% against 49% is almost a tie, so the app is very uncertain. Being honest and asking for a better photo is smarter than acting sure.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_w1fix_32_3",
+  "lesson": "The Sound Gets Louder",
+  "unit": 3,
+  "type": "c3_sentence_builder",
+  "question": "Build the sentence that explains uncertainty.",
+  "options": null,
+  "correctAnswer": null,
+  "pairs": null,
+  "items": null,
+  "targetSentence": "Uncertainty means more than one answer is still possible",
+  "explanation_text": "Uncertainty does not mean 'no idea'. It means several answers are still possible, and some are more likely than others.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790893301336_kf3xd",
+  "lesson": "Tomy and Rocky",
+  "unit": 3,
+  "type": "c1_multiple_choice",
+  "question": "Rocky brings back a water bottle with Chikoo's school logo on it. Why is this evidence?",
+  "options": [
+   "It proves the bus is parked right here",
+   "Anything found in a forest is evidence",
+   "It is just litter, so it tells us nothing",
+   "It supports the idea that the class passed this way"
+  ],
+  "correctAnswer": "It supports the idea that the class passed this way",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "The bottle supports the idea that the class came this way. It does not prove where the bus is right now, so it is evidence, not proof.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_w1fix_33_1",
+  "lesson": "Tomy and Rocky",
+  "unit": 3,
+  "type": "c9_true_false",
+  "question": "Two different clues that point the same way are stronger evidence than one clue alone.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "correctAnswer": "true",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "One clue could have another explanation. When different clues agree, that other explanation becomes less likely.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790893301338_po6qe",
+  "lesson": "Tomy and Rocky",
+  "unit": 3,
+  "type": "c16_eliminate_wrong",
+  "question": "Cross out the one that is NOT evidence that it rained last night.",
+  "options": [
+   "Puddles on the road this morning",
+   "A friend saying he loves rainy days",
+   "Wet leaves stuck to a parked car",
+   "A weather record showing rain last night"
+  ],
+  "correctAnswer": null,
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Liking rainy days tells you nothing about whether it rained. Puddles, wet leaves and a weather record all support the idea that it did.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_w1fix_33_2",
+  "lesson": "Tomy and Rocky",
+  "unit": 3,
+  "type": "c2_fill_in_blank",
+  "question": "Facts or clues that support an idea are called [BLANK].",
+  "options": [
+   "uncertainty",
+   "stale data",
+   "evidence",
+   "a guess"
+  ],
+  "correctAnswer": "evidence",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Evidence is information that supports (or goes against) an idea. Uncertainty and stale data are different ideas from earlier lessons.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790893301340_f2viq",
+  "lesson": "Tomy and Rocky",
+  "unit": 3,
+  "type": "c1_multiple_choice",
+  "question": "Perplexity says: 'Cheetahs can run at up to about 100 km/h [1]'. What is the [1] for?",
+  "options": [
+   "It means this is the best answer",
+   "It means the answer is 100% correct",
+   "It counts how many people asked this",
+   "It links to a source you can check"
+  ],
+  "correctAnswer": "It links to a source you can check",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "The small number points to where the information came from. Opening it lets you check the evidence yourself.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790893301342_0s2mx",
+  "lesson": "Tomy and Rocky",
+  "unit": 3,
+  "type": "c1_multiple_choice",
+  "question": "Tomy follows a diesel smell. Rocky finds the class's water bottle. Both lead north-east. Why does this make the team more confident?",
+  "options": [
+   "Two different clues point the same way",
+   "Tracking dogs can never be wrong",
+   "A diesel smell alone proves the bus is close",
+   "Rocky found something, so Tomy must be right"
+  ],
+  "correctAnswer": "Two different clues point the same way",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Each clue alone could be explained another way. Two different kinds of clue pointing north-east make the idea much stronger.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790893301343_hww28",
+  "lesson": "Tomy and Rocky",
+  "unit": 3,
+  "type": "c1_multiple_choice",
+  "question": "An app says a wild mushroom is safe to eat, but shows no reason and no source. What should you do?",
+  "options": [
+   "Eat it, because the app sounded sure",
+   "Don't trust it; ask an expert first",
+   "Ask the app again until it says 'safe'",
+   "Trust it if your photo was very clear"
+  ],
+  "correctAnswer": "Don't trust it; ask an expert first",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "An answer with no evidence can't be checked, and a wrong answer here could make you very sick. For anything risky, ask a real expert.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_w1fix_33_3",
+  "lesson": "Tomy and Rocky",
+  "unit": 3,
+  "type": "c4_concept_matcher",
+  "question": "Match each word with its meaning.",
+  "options": null,
+  "correctAnswer": null,
+  "pairs": [
+   {
+    "left": "Clue",
+    "right": "Something you notice"
+   },
+   {
+    "left": "Evidence",
+    "right": "A clue that supports or goes against an idea"
+   },
+   {
+    "left": "Source",
+    "right": "Where a piece of information comes from"
+   },
+   {
+    "left": "Conclusion",
+    "right": "What you decide after weighing the evidence"
+   }
+  ],
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Clues become evidence when they support an idea. A source shows where evidence comes from, and a conclusion comes last, after weighing it all.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790893301436_a5di4",
+  "lesson": "Making a Prediction",
+  "unit": 3,
+  "type": "c1_multiple_choice",
+  "question": "Which set of clues gives the most reliable prediction?",
+  "options": [
+   "One clue you have a strong feeling about",
+   "Lots of clues, all from years ago",
+   "Several fresh, related clues that agree",
+   "Only the clues that match what you hoped"
+  ],
+  "correctAnswer": "Several fresh, related clues that agree",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Fresh, related clues that agree make a strong prediction. A feeling isn't evidence, very old clues may be stale, and choosing only the clues you like hides the truth.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_w1fix_34_1",
+  "lesson": "Making a Prediction",
+  "unit": 3,
+  "type": "c9_true_false",
+  "question": "When combining clues, every clue should count exactly the same, however old or weak it is.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "correctAnswer": "false",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "A fresh, strong clue tells you more than an old or weak one, so it should count more in the prediction.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790893301438_c80s5",
+  "lesson": "Making a Prediction",
+  "unit": 3,
+  "type": "c16_eliminate_wrong",
+  "question": "Cross out the clue that should count the LEAST when predicting whether today's school bus will be late.",
+  "options": [
+   "The bus was late once, two years ago",
+   "Live traffic shows a jam on the route",
+   "The driver phoned to say he is stuck",
+   "The bus left the depot 20 minutes late"
+  ],
+  "correctAnswer": null,
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Something that happened once, two years ago, is old and weak. The other three are fresh clues about today.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_w1fix_34_2",
+  "lesson": "Making a Prediction",
+  "unit": 3,
+  "type": "c2_fill_in_blank",
+  "question": "A prediction is stronger when it combines several [BLANK] clues that agree.",
+  "options": [
+   "old",
+   "fresh",
+   "random",
+   "secret"
+  ],
+  "correctAnswer": "fresh",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Fresh clues describe the world as it is now. Old clues may be stale, and random or secret ones can't be checked.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790893301440_9d5w5",
+  "lesson": "Making a Prediction",
+  "unit": 3,
+  "type": "c1_multiple_choice",
+  "question": "Why does Akinator usually ask many questions before it makes its guess?",
+  "options": [
+   "It needs time to load the next page",
+   "It must always ask exactly 20 questions",
+   "Each answer is a clue that narrows the choices",
+   "It already knows and is just being polite"
+  ],
+  "correctAnswer": "Each answer is a clue that narrows the choices",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Each answer rules some characters out. Combining many answers makes the final guess much more likely to be right.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790893301442_yyd79",
+  "lesson": "Making a Prediction",
+  "unit": 3,
+  "type": "c1_multiple_choice",
+  "question": "Most clues point north-east, but one old, dried footprint points to the river. What should Jadoo predict?",
+  "options": [
+   "The river, because that clue is different",
+   "Nothing, because the clues don't all agree",
+   "Both ways at once, just to be safe",
+   "North-east, because the footprint is weaker evidence"
+  ],
+  "correctAnswer": "North-east, because the footprint is weaker evidence",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "One old clue shouldn't outweigh several fresh ones that agree. Jadoo still makes a prediction; the footprint simply counts less.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790893301443_ge0lh",
+  "lesson": "Making a Prediction",
+  "unit": 3,
+  "type": "c1_multiple_choice",
+  "question": "A video app wants to predict which cartoon Riya will enjoy next. Which clues should matter most?",
+  "options": [
+   "The cartoons she watched and finished this week",
+   "The one cartoon she watched three years ago",
+   "What most people in another country watch",
+   "How long each cartoon is"
+  ],
+  "correctAnswer": "The cartoons she watched and finished this week",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Recent shows that Riya actually finished are fresh, related evidence about her taste. Old, general or unrelated clues tell the app much less.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_w1fix_34_3",
+  "lesson": "Making a Prediction",
+  "unit": 3,
+  "type": "c6_timeline_sort",
+  "question": "Put the steps for making a prediction from evidence in order.",
+  "options": null,
+  "correctAnswer": null,
+  "pairs": null,
+  "items": [
+   "Collect all the clues",
+   "Check how fresh and strong each clue is",
+   "Give the stronger clues more importance",
+   "Make the prediction"
+  ],
+  "targetSentence": null,
+  "explanation_text": "First gather the clues, then judge how fresh and strong each one is, give the stronger ones more importance, and finally predict.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790893301536_ttxfo",
+  "lesson": "Three Opinions",
+  "unit": 3,
+  "type": "c1_multiple_choice",
+  "question": "Why can an ensemble do better than a single model?",
+  "options": [
+   "It uses one model copied three times",
+   "Different models' mistakes can cancel out",
+   "It always picks the slowest model",
+   "It doesn't need any data to learn"
+  ],
+  "correctAnswer": "Different models' mistakes can cancel out",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Different models are wrong in different ways. When their answers are combined, one model's mistake can be outvoted by the others.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_w1fix_35_1",
+  "lesson": "Three Opinions",
+  "unit": 3,
+  "type": "c9_true_false",
+  "question": "Three copies of the exact same model, trained in exactly the same way, make a much better ensemble than one copy.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "correctAnswer": "false",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Identical copies make identical mistakes, so combining them adds nothing. An ensemble works because its members are different.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790893301538_7qufv",
+  "lesson": "Three Opinions",
+  "unit": 3,
+  "type": "c1_multiple_choice",
+  "question": "Three weather apps say 60%, 70% and 80% chance of rain. What is a simple ensemble answer?",
+  "options": [
+   "80%, the highest one",
+   "60%, the lowest one",
+   "210%, all three added",
+   "About 70%"
+  ],
+  "correctAnswer": "About 70%",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Averaging is a simple way to combine predictions: (60 + 70 + 80) ÷ 3 = 70%. Adding them up doesn't work, because a chance can't be more than 100%.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_w1fix_35_2",
+  "lesson": "Three Opinions",
+  "unit": 3,
+  "type": "c2_fill_in_blank",
+  "question": "Combining the predictions of several different models is called an [BLANK].",
+  "options": [
+   "ensemble",
+   "evidence",
+   "uncertainty",
+   "update"
+  ],
+  "correctAnswer": "ensemble",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "An ensemble is a team of models whose answers are combined. Evidence, uncertainty and updates are other ideas from this unit.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790893301540_awior",
+  "lesson": "Three Opinions",
+  "unit": 3,
+  "type": "c16_eliminate_wrong",
+  "question": "Cross out the step that does NOT belong in a fair 'ask three sources' check.",
+  "options": [
+   "Ask all three the same question",
+   "Keep only the answer you liked best",
+   "Write down each answer before comparing",
+   "Look closer when one answer is very different"
+  ],
+  "correctAnswer": null,
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "An ensemble is fair only if every answer counts. Keeping just your favourite answer throws away the other two opinions.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790893301542_ayhli",
+  "lesson": "Three Opinions",
+  "unit": 3,
+  "type": "c1_multiple_choice",
+  "question": "Why is the team more confident after the three checks agree?",
+  "options": [
+   "Jadoo checked her own answer three times",
+   "Agreeing means they have found the bus",
+   "Three different methods point the same way",
+   "Minkuu's check came last, so it counts most"
+  ],
+  "correctAnswer": "Three different methods point the same way",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "A signal, a sense of smell and a view from above can each be wrong in different ways. When all three agree, the direction is much more trustworthy, even though no one has seen the bus yet.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790893301543_l40wq",
+  "lesson": "Three Opinions",
+  "unit": 3,
+  "type": "c1_multiple_choice",
+  "question": "Four models predict the bus will arrive in 10, 11, 10 and 45 minutes. What is the most sensible next step?",
+  "options": [
+   "Average all four and say 19 minutes",
+   "Pick 45, because it stands out",
+   "Ignore all four predictions",
+   "Look into the 45 before trusting it"
+  ],
+  "correctAnswer": "Look into the 45 before trusting it",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Three models agree closely and one is far off. The odd one could be a mistake, or it might know something new, like a traffic jam, so check it before mixing it in.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_w1fix_35_3",
+  "lesson": "Three Opinions",
+  "unit": 3,
+  "type": "c3_sentence_builder",
+  "question": "Build the sentence about ensembles.",
+  "options": null,
+  "correctAnswer": null,
+  "pairs": null,
+  "items": null,
+  "targetSentence": "Different models can be more accurate together",
+  "explanation_text": "An ensemble works because its models are different: their mistakes can cancel out, so together they are often more accurate.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790893301636_btufz",
+  "lesson": "Testing the Guess",
+  "unit": 3,
+  "type": "c1_multiple_choice",
+  "question": "Why do we test an AI on examples where we already know the right answer?",
+  "options": [
+   "So we can check whether its answers are right",
+   "So the AI can memorise the answers",
+   "So the test finishes faster",
+   "Because AI cannot answer new questions"
+  ],
+  "correctAnswer": "So we can check whether its answers are right",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "If we know the right answers, we can compare them with the AI's answers and count how often it is correct.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_w1fix_36_1",
+  "lesson": "Testing the Guess",
+  "unit": 3,
+  "type": "c9_true_false",
+  "question": "To test an AI fairly, you should use the same photos it was trained on.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "correctAnswer": "false",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "An AI might simply remember its training photos. Only new photos show whether it really learned the pattern.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790893301638_2tk8y",
+  "lesson": "Testing the Guess",
+  "unit": 3,
+  "type": "c1_multiple_choice",
+  "question": "An AI sorts 10 new test photos and gets 8 of them right. What is its accuracy?",
+  "options": [
+   "8%",
+   "10%",
+   "80%",
+   "100%"
+  ],
+  "correctAnswer": "80%",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Accuracy = right answers ÷ total answers. 8 ÷ 10 = 0.8, which is 80%.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_w1fix_36_2",
+  "lesson": "Testing the Guess",
+  "unit": 3,
+  "type": "c2_fill_in_blank",
+  "question": "Testing an AI on new examples with known answers is called AI [BLANK].",
+  "options": [
+   "training",
+   "prediction",
+   "ensemble",
+   "evaluation"
+  ],
+  "correctAnswer": "evaluation",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Training is how an AI learns. Evaluation is how we check what it learned, using test examples with known answers.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790893301640_eoqve",
+  "lesson": "Testing the Guess",
+  "unit": 3,
+  "type": "c1_multiple_choice",
+  "question": "You trained Teachable Machine using only your blue pen. Which test tells you the most about how good it really is?",
+  "options": [
+   "Showing it other pens it has never seen",
+   "Showing it the same blue pen again",
+   "Checking how quickly the page loads",
+   "Training it for longer on the blue pen"
+  ],
+  "correctAnswer": "Showing it other pens it has never seen",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Pens it has never seen show whether it learned what a pen looks like, or just memorised your blue pen.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790893301642_6vvgs",
+  "lesson": "Testing the Guess",
+  "unit": 3,
+  "type": "c1_multiple_choice",
+  "question": "The direction was right, but the place was wrong. What did testing the prediction teach the team?",
+  "options": [
+   "That all their clues were useless",
+   "Which part of the prediction to fix",
+   "That they should stop making predictions",
+   "Nothing, because the bus wasn't there"
+  ],
+  "correctAnswer": "Which part of the prediction to fix",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Comparing the prediction with reality showed which part worked (the direction) and which part to fix (the place, which came from an old map).",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790893301643_7li7p",
+  "lesson": "Testing the Guess",
+  "unit": 3,
+  "type": "c1_multiple_choice",
+  "question": "A fruit-sorting AI scores 99% on its training photos but only 60% on new photos. What does this show?",
+  "options": [
+   "It is ready, because 99% is great",
+   "The new photos must be labelled wrong",
+   "It memorised its training photos",
+   "It should be tested on training photos only"
+  ],
+  "correctAnswer": "It memorised its training photos",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "A big gap between training photos and new photos means the model memorised instead of learning the pattern. The 60% on new photos is its real score.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_w1fix_36_3",
+  "lesson": "Testing the Guess",
+  "unit": 3,
+  "type": "c6_timeline_sort",
+  "question": "Put the steps for testing an AI in order.",
+  "options": null,
+  "correctAnswer": null,
+  "pairs": null,
+  "items": [
+   "Train the model on examples",
+   "Collect new test examples with known answers",
+   "Let the model predict each test example",
+   "Count how many it got right"
+  ],
+  "targetSentence": null,
+  "explanation_text": "A model is trained first. Then it is given new test examples with known answers, it predicts each one, and we count how many it got right.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ }
+]
