@@ -10,6 +10,8 @@ substitutions:
   _GA_ID: ""
 options:
   substitutionOption: ALLOW_LOOSE
+  # Required when the trigger runs as a user-managed service account.
+  logging: CLOUD_LOGGING_ONLY
 steps:
   - name: gcr.io/cloud-builders/docker
     dir: web
