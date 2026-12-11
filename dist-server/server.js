@@ -7673,9 +7673,17 @@ function createAiRateLimiter(options) {
 
 // server.app.ts
 var APP_INDEXABLE_PATH = "/signup";
+var MAIN_PUBLIC_HOST = "mrchikoo.com";
 var APP_ROBOTS_TXT = "User-agent: *\nAllow: /\n";
-function applyAppHostRobots(seo, reqPath, baseUrl) {
-  const indexable = reqPath === APP_INDEXABLE_PATH;
+function publicHostOf(req) {
+  const fwd = req.headers["x-forwarded-host"];
+  const raw = (Array.isArray(fwd) ? fwd[0] : fwd) || req.get("host") || "";
+  return String(raw).split(",")[0].trim().toLowerCase().replace(/:\d+$/, "");
+}
+function isIndexableRequest(req) {
+  return req.path === APP_INDEXABLE_PATH && publicHostOf(req) === MAIN_PUBLIC_HOST;
+}
+function applyAppHostRobots(seo, indexable, baseUrl) {
   return {
     ...seo,
     noindex: !indexable,
@@ -7764,7 +7772,7 @@ async function startServer() {
       'camera=(), geolocation=(), microphone=(self), payment=(self "https://checkout.razorpay.com" "https://api.razorpay.com"), usb=()'
     );
     res.setHeader("X-DNS-Prefetch-Control", "off");
-    if (!process.env.VERCEL && req.path !== APP_INDEXABLE_PATH) {
+    if (!process.env.VERCEL && !isIndexableRequest(req)) {
       res.setHeader("X-Robots-Tag", "noindex");
     }
     next();
@@ -11833,7 +11841,7 @@ Return your response as a JSON object with a single "messages" field which is an
         const host = req.headers["x-forwarded-host"] || req.get("host") || "chikoo.ai";
         const baseUrl = `${protocol}://${host}`;
         const dynamicModules = await getDynamicModulesForSeo();
-        const seo = applyAppHostRobots(resolveSeoForPath(req.path, dynamicModules, baseUrl), req.path, baseUrl);
+        const seo = applyAppHostRobots(resolveSeoForPath(req.path, dynamicModules, baseUrl), isIndexableRequest(req), baseUrl);
         const templatePath = path2.resolve(process.cwd(), "index.html");
         let template = fs2.readFileSync(templatePath, "utf-8");
         template = await vite.transformIndexHtml(req.originalUrl, template);
@@ -11869,7 +11877,7 @@ Return your response as a JSON object with a single "messages" field which is an
       const host = req.headers["x-forwarded-host"] || req.get("host") || "chikoo.ai";
       const baseUrl = `${protocol}://${host}`;
       const dynamicModules = await getDynamicModulesForSeo();
-      const seo = applyAppHostRobots(resolveSeoForPath(req.path, dynamicModules, baseUrl), req.path, baseUrl);
+      const seo = applyAppHostRobots(resolveSeoForPath(req.path, dynamicModules, baseUrl), isIndexableRequest(req), baseUrl);
       const indexPath = path2.join(distPath, "index.html");
       if (fs2.existsSync(indexPath)) {
         const template = fs2.readFileSync(indexPath, "utf-8");

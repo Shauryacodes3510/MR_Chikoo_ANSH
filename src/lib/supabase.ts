@@ -1119,24 +1119,44 @@ export async function updateProfile(email: string, updates: Partial<SupabaseUser
       }
       let { data: updatedRows, error } = await updateQuery.select('*');
 
-      if (error) {
-        // If welcome_video_seen column does not exist in remote table yet, retry without it
-        if (payload.welcome_video_seen !== undefined && (error.message?.includes('welcome_video_seen') || error.details?.includes('welcome_video_seen') || error.code === '42703')) {
-          console.warn("[Supabase Warning] 'welcome_video_seen' column not yet in remote public.profiles table. Retrying update without it (persisted via auth metadata & cache):", error.message);
-          const safePayload = { ...payload };
-          delete safePayload.welcome_video_seen;
-          let retryQuery;
-          if (current.id) {
-            retryQuery = supabase.from('profiles').upsert({ id: current.id, email: cleanEmail, ...safePayload }, { onConflict: 'id' });
-          } else {
-            retryQuery = supabase.from('profiles').update(safePayload).eq('email', cleanEmail);
-          }
-          const retryRes = await retryQuery.select('*');
-          if (!retryRes.error) {
-            updatedRows = retryRes.data;
-            error = null;
-          }
-        }
+      // A column this code knows about may be missing from the remote table
+      // (onboarding_completed and welcome_video_seen both are today). Postgres
+      // answers 42703 and PostgREST PGRST204, naming the column. Drop just that
+      // column and retry instead of failing the whole save: the old code only
+      // ever retried for welcome_video_seen, so a missing onboarding_completed
+      // threw and left onboarding impossible to finish.
+      const safePayload: Record<string, any> = { ...payload };
+      const droppedColumns: string[] = [];
+      while (error && droppedColumns.length < 8) {
+        const haystack = [error.message, (error as any).details, (error as any).hint]
+          .filter(Boolean)
+          .join(' ');
+        const looksMissing =
+          error.code === '42703' ||
+          error.code === 'PGRST204' ||
+          /column .* does not exist/i.test(haystack) ||
+          /could not find the .* column/i.test(haystack);
+        if (!looksMissing) break;
+
+        const columns = Object.keys(safePayload);
+        const missing =
+          columns.find((col) => haystack.includes(`'${col}'`) || haystack.includes(`"${col}"`)) ||
+          columns.find((col) => haystack.includes(col));
+        if (!missing) break;
+
+        delete safePayload[missing];
+        droppedColumns.push(missing);
+        console.warn(`[Supabase Warning] '${missing}' is not a column of public.profiles. Retrying the save without it.`);
+
+        const retryQuery = current.id
+          ? supabase.from('profiles').upsert({ id: current.id, email: cleanEmail, ...safePayload }, { onConflict: 'id' })
+          : supabase.from('profiles').update(safePayload).eq('email', cleanEmail);
+        const retryRes = await retryQuery.select('*');
+        updatedRows = retryRes.data;
+        error = retryRes.error;
+      }
+      if (droppedColumns.length > 0 && !error) {
+        console.warn('[Supabase Warning] Saved profile without missing columns:', droppedColumns.join(', '));
       }
 
       if (error) {

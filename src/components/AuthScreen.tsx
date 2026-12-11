@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { soundManager } from '../lib/sounds';
 import { isAndroidApp } from '../lib/appPlatform';
+import { authCallbackUrl } from '../lib/mainSite';
 import { applySignupAttribution, getSignupNameHint } from '../lib/signupAttribution';
 import { 
   supabase, 
@@ -162,6 +163,10 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
             email: cleanEmail,
             password: password,
             options: {
+              // Without this, Supabase sends the confirm link back to the dashboard Site URL
+              // (mrchikoo.com/), which the marketing site owns — the app never runs there, so
+              // #access_token just sits in the URL and onboarding never opens.
+              emailRedirectTo: authCallbackUrl(),
               data: {
                 username: name.trim() || cleanEmail.split('@')[0]
               }
@@ -425,7 +430,8 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
-          redirectTo: window.location.origin
+          // A bare origin lands on the marketing home page, which has no Supabase client.
+          redirectTo: authCallbackUrl()
         }
       });
       if (error) {
