@@ -33,6 +33,7 @@ import ProfileConsistencyChart from './ProfileConsistencyChart';
 import ProfileBadgesSection from './profile/ProfileBadgesSection';
 import { ProfileShareModal } from './profile/ProfileShareModal';
 import SchoolTestEntryCard from './schooltest/SchoolTestEntryCard';
+import ProfileIdentityCard from '../features/hierarchy/ProfileIdentityCard';
 
 interface PlayerProfileProps {
   username: string;
@@ -460,6 +461,16 @@ export default function PlayerProfile({
           createdAtIso={liveProfile?.created_at ?? null}
           pinnedBadgeIds={validPinnedBadgeIds}
           earnedBadges={earnedBadges}
+        />
+
+        {/* WHO AM I: Student ID / school / class, or staff role + dashboard, or "Join your class" */}
+        <ProfileIdentityCard
+          onOpenDashboard={() => {
+            soundManager.play('click');
+            // App.tsx has its own path state; popstate makes it re-read the URL (no full reload).
+            window.history.pushState(null, '', '/dashboard');
+            window.dispatchEvent(new PopStateEvent('popstate'));
+          }}
         />
 
         {/* SCHOOL TEST (team members only) */}

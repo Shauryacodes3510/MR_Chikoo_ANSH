@@ -56,6 +56,7 @@ const TeamOnlyRoute = lazy(() => import('./components/schooltest/TeamOnlyRoute')
 const SchoolTestPage = lazy(() => import('./components/schooltest/SchoolTestPage'));
 const CertificatePaywallScreen = lazy(() => import('./components/certificate/CertificatePaywallScreen'));
 const InvitePage = lazy(() => import('./features/invite/InvitePage'));
+const StaffDashboardPage = lazy(() => import('./features/hierarchy/StaffDashboardPage'));
 import { inviteTokenFromPath, readPendingInviteToken } from './features/invite/pendingInvite';
 import { DesktopLeftSidebar } from './components/desktop/DesktopLeftSidebar';
 import { DesktopRightPanel } from './components/desktop/DesktopRightPanel';
@@ -297,7 +298,9 @@ function AppContent() {
       
       if (isPortalRouteRequested) {
         if (isSchoolAccount && schoolInfo && schoolInfo.status === 'active') {
-          setIsSchoolAdminActive(true);
+          // Old school portal links now open the new dashboard.
+          window.history.replaceState(null, '', '/dashboard');
+          window.dispatchEvent(new PopStateEvent('popstate'));
         } else {
           setIsSchoolAdminActive(false);
           if (hash.includes('school')) {
@@ -3075,7 +3078,7 @@ function AppContent() {
                 handleLessonSelect={handleLessonSelect}
                 isSchoolAccount={isSchoolAccount}
                 schoolInfo={isSchoolAccount ? schoolInfo : null}
-                onOpenSchoolAdmin={isSchoolAccount && schoolInfo ? () => setIsSchoolAdminActive(true) : undefined}
+                onOpenSchoolAdmin={isSchoolAccount && schoolInfo ? () => navigateTo('/dashboard') : undefined}
                 userRank={userRank}
                 weeklyXp={weeklyXp}
                 trophies={trophies}
@@ -3281,6 +3284,17 @@ function AppContent() {
             onGoToApp={() => navigateTo('/app')}
             onSignInWithEmail={() => navigateTo('/login')}
           />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
+  // Org admin / principal / teacher dashboard (pyramid hierarchy). RLS decides what each person sees.
+  if (cleanPath === '/dashboard') {
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<ChikooReachingLoader fullScreen={true} />}>
+          <StaffDashboardPage onBack={() => navigateTo('/app')} />
         </Suspense>
       </ErrorBoundary>
     );
@@ -3543,7 +3557,7 @@ function AppContent() {
               onAdminClick={() => setIsAdminActive(true)}
               isSchoolAccount={isSchoolAccount}
               schoolInfo={schoolInfo}
-              onOpenSchoolAdmin={() => setIsSchoolAdminActive(true)}
+              onOpenSchoolAdmin={() => navigateTo('/dashboard')}
               onSignOutClick={() => setShowSignOutConfirm(true)}
               hasUnclaimedDailyChallenge={DAILY_CHALLENGES.some(dc => !completedLessons.includes(dc.id))}
               hasUnclaimedDailyChest={!isSameISTDay(lastChestClaimedAt)}
