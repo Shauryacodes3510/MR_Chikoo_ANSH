@@ -51,7 +51,7 @@ export default function PrivacyPolicyPage({ onLaunchApp }: PrivacyPolicyPageProp
             At Chikoo, we are committed to providing a safe, transparent, and educational environment for students and learners. This Privacy Policy details how we collect, store, protect, and handle your data.
           </p>
           <div className="mt-4 text-xs text-slate-500 font-mono">
-            Last updated: October 26, 2026 • Version 1.2
+            Last updated: December 9, 2026 • Version 1.3
           </div>
         </div>
 
@@ -64,19 +64,19 @@ export default function PrivacyPolicyPage({ onLaunchApp }: PrivacyPolicyPageProp
               <Eye size={22} className="shrink-0" />
               <h2>1. Information We Collect</h2>
             </div>
-            <p className="mb-4">
-              To operate Chikoo effectively and deliver personalized AI educational experiences, we collect minimal necessary information:
-            </p>
+            <p className="mb-4">This is the information Chikoo actually stores or processes:</p>
             <ul className="list-disc pl-6 space-y-2 text-slate-300">
-              <li>
-                <strong className="text-white">Account Information:</strong> Username or nickname, email address, password hash (managed securely via Supabase Auth), grade level, and selected avatar preference.
-              </li>
-              <li>
-                <strong className="text-white">Learning & Academic Progress:</strong> Completed units, lesson node states, challenge scores, XP earned, energy status, streak logs, weekly leaderboard standings, and badge unlocks.
-              </li>
-              <li>
-                <strong className="text-white">Technical & Usage Logs:</strong> Anonymized device telemetry, browser type, diagnostic error logs, and session durations to monitor app stability and performance.
-              </li>
+              <li><strong className="text-white">Account:</strong> email address, password (stored only as a hash by Supabase Auth), username / display name and avatar choice. On the website you can also sign in with Google; then we receive your Google name, email and profile photo.</li>
+              <li><strong className="text-white">Onboarding answers:</strong> the answers you give when you start (for example why you want to learn, how much time you have, interests and learning style).</li>
+              <li><strong className="text-white">Learning progress:</strong> lessons and units completed, quiz and test scores, XP, streaks, energy, badges and weekly leaderboard position. Your username and XP are visible to other learners on the leaderboard.</li>
+              <li><strong className="text-white">AI Skills Certificate:</strong> the name and photo you choose for the certificate, your test score and certificate code. The photo is stored in a file that can be opened by anyone who has its link. A paid certificate can be checked by anyone who has its certificate code on our verify page, which shows the name, score and date.</li>
+              <li><strong className="text-white">Purchases:</strong> for the paid certificate we store an order record (amount, status, date and the payment reference). In the Android app the payment is handled by Google Play; on the website by Razorpay. We never see or store your card, UPI or bank details.</li>
+              <li><strong className="text-white">AI tutor chat:</strong> the questions you type to Chikoo's AI tutor and the answers. These messages are sent to Google's Gemini API to create the answer. We do not save the chat on our servers.</li>
+              <li><strong className="text-white">AI reports:</strong> if you report an AI answer, we store the answer, the question you asked, the reason you picked and any note you add, linked to your account.</li>
+              <li><strong className="text-white">School and free test (run by our team):</strong> when our team runs a Chikoo test at a school, we store the student's name, class, school name, a parent's WhatsApp number, the score and whether the parent agreed.</li>
+              <li><strong className="text-white">School accounts:</strong> if a school adds you, your school and class are linked to your profile.</li>
+              <li><strong className="text-white">Deletion requests:</strong> the email (and optional phone number and reason) you submit on the account deletion form.</li>
+              <li><strong className="text-white">Technical data:</strong> basic usage events (for example which screens and lessons are opened), error logs, and a one-way hash of your IP address used only to stop abuse (rate limits).</li>
             </ul>
           </section>
 
@@ -84,15 +84,14 @@ export default function PrivacyPolicyPage({ onLaunchApp }: PrivacyPolicyPageProp
           <section className="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-6 sm:p-8">
             <div className="flex items-center gap-3 mb-4 text-sky-400 font-bold text-lg">
               <Shield size={22} className="shrink-0" />
-              <h2>2. Children's & Student Data Protections</h2>
+              <h2>2. Children and Students</h2>
             </div>
-            <p className="mb-4">
-              Chikoo is designed for students aged 10-18. We strictly prioritize young learners' safety in alignment with COPPA and global youth privacy standards:
-            </p>
+            <p className="mb-4">Chikoo is made for students aged 10-18. Because of that:</p>
             <ul className="list-disc pl-6 space-y-2 text-slate-300">
-              <li><strong className="text-white">No Ads or Third-Party Tracking:</strong> We never display third-party advertisements or use tracking pixels for targeted marketing.</li>
-              <li><strong className="text-white">No Selling of Personal Data:</strong> Student data is never sold, rented, or commercialized to third parties under any circumstances.</li>
-              <li><strong className="text-white">School & Classroom Privacy:</strong> For school accounts, student learning data is visible only to authorized school administrators and teachers associated with their institution.</li>
+              <li><strong className="text-white">No ads:</strong> we do not show third-party advertisements and do not use advertising or tracking pixels.</li>
+              <li><strong className="text-white">No selling of data:</strong> we never sell or rent personal data.</li>
+              <li><strong className="text-white">Please don't share personal details with the AI tutor:</strong> do not type your phone number, address or other private details into the chat. You can report any AI answer that feels wrong or unsafe with the Report button.</li>
+              <li><strong className="text-white">School accounts:</strong> learning data of school students can be seen by that school's administrators and teachers.</li>
             </ul>
           </section>
 
@@ -102,12 +101,13 @@ export default function PrivacyPolicyPage({ onLaunchApp }: PrivacyPolicyPageProp
               <FileText size={22} className="shrink-0" />
               <h2>3. How We Use Your Data</h2>
             </div>
-            <p className="mb-4">We process information exclusively for legitimate educational and platform operational purposes:</p>
             <ul className="list-disc pl-6 space-y-2 text-slate-300">
-              <li>Delivering interactive AI micro-lessons, gamified practice challenges, and adaptive feedback.</li>
-              <li>Synchronizing your learning progress, energy recharge timers, cosmic cookies, and leaderboard rankings across devices.</li>
-              <li>Providing micro-explanations through our AI Otter mascot (Chikoo).</li>
-              <li>Diagnosing technical bugs, preventing abuse, and ensuring server security.</li>
+              <li>To run your account and lessons, and save your progress across devices.</li>
+              <li>To show leaderboards, streaks and rewards.</li>
+              <li>To create and verify your AI Skills Certificate and process its payment.</li>
+              <li>To answer your questions with the AI tutor and review reported AI answers.</li>
+              <li>To fix bugs, prevent abuse and keep the service secure.</li>
+              <li>To handle account deletion requests.</li>
             </ul>
           </section>
 
@@ -115,13 +115,16 @@ export default function PrivacyPolicyPage({ onLaunchApp }: PrivacyPolicyPageProp
           <section className="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-6 sm:p-8">
             <div className="flex items-center gap-3 mb-4 text-sky-400 font-bold text-lg">
               <Database size={22} className="shrink-0" />
-              <h2>4. Third-Party Services & Infrastructure</h2>
+              <h2>4. Who Receives Data</h2>
             </div>
-            <p className="mb-4">We use trusted infrastructure providers to securely host and power the platform:</p>
+            <p className="mb-4">We share data only with the service providers we need to run Chikoo:</p>
             <ul className="list-disc pl-6 space-y-2 text-slate-300">
-              <li><strong className="text-white">Supabase:</strong> Provides encrypted database storage (TLS 1.3 / AES-256) and user authentication.</li>
-              <li><strong className="text-white">Google Gemini API:</strong> Generates interactive micro-explanations and quiz feedback server-side. No personal student identifiers are transmitted to AI API prompts.</li>
-              <li><strong className="text-white">Vite / Cloud Hosting:</strong> Secure web application delivery and static asset caching.</li>
+              <li><strong className="text-white">Supabase:</strong> stores the database, photos and login accounts.</li>
+              <li><strong className="text-white">Google (Gemini API):</strong> receives the messages you type in the AI tutor chat, with the lesson title, to generate answers. We do not add your name or email to these messages, but anything you type yourself is sent.</li>
+              <li><strong className="text-white">Google (sign-in, website only):</strong> if you choose "Continue with Google" on the website.</li>
+              <li><strong className="text-white">Google Play:</strong> processes certificate purchases in the Android app.</li>
+              <li><strong className="text-white">Razorpay:</strong> processes certificate payments on the website and receives your email for the payment receipt.</li>
+              <li><strong className="text-white">Hosting providers:</strong> our servers and website are hosted by cloud providers that process requests and logs.</li>
             </ul>
           </section>
 
@@ -132,10 +135,10 @@ export default function PrivacyPolicyPage({ onLaunchApp }: PrivacyPolicyPageProp
               <h2>5. Data Storage, Security & Retention</h2>
             </div>
             <p className="mb-3">
-              All data transmitted between your device and Chikoo servers is encrypted in transit using industry-standard SSL/TLS protocols.
+              Data sent between your device and Chikoo is encrypted in transit (HTTPS).
             </p>
             <p className="mb-3">
-              We retain user account information and learning records for as long as your account remains active or until you request account deletion.
+              We keep your account data and learning records while your account is active. When you delete your account, we delete your profile, progress, certificate, photo, purchase records stored by us and AI reports. Google Play and Razorpay keep their own payment records under their own policies.
             </p>
           </section>
 
@@ -146,12 +149,12 @@ export default function PrivacyPolicyPage({ onLaunchApp }: PrivacyPolicyPageProp
               <h2>6. Your Data Rights & Deletion</h2>
             </div>
             <p className="mb-4">
-              You maintain full control over your personal data. Users have the right to access, export, or permanently delete their Chikoo account and associated information at any time.
+              You maintain full control over your personal data. You can permanently delete your Chikoo account and its data at any time from your profile, or ask us to do it with the form on our Account Deletion page.
             </p>
             <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between flex-wrap gap-4">
               <div>
                 <p className="font-bold text-white">Need to delete your account?</p>
-                <p className="text-xs text-slate-400">Visit our dedicated Account Deletion portal for immediate processing or deletion requests.</p>
+                <p className="text-xs text-slate-400">Logged in: delete it right away. No access: send a request and we will process it within 30 days.</p>
               </div>
               <a
                 href="/delete-account"
@@ -185,8 +188,16 @@ export default function PrivacyPolicyPage({ onLaunchApp }: PrivacyPolicyPageProp
       <footer className="border-t border-slate-800 bg-slate-900/40 py-8 px-6 text-center text-xs text-slate-500">
         <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <span>© {new Date().getFullYear()} Chikoo. All rights reserved.</span>
-          <div className="flex items-center gap-4 text-slate-400 font-medium">
+          <div className="flex items-center justify-center flex-wrap gap-x-4 gap-y-2 text-slate-400 font-medium">
+            <a href="/about-us" className="hover:text-sky-400 transition-colors">About Us</a>
+            <span>•</span>
+            <a href="/contact" className="hover:text-sky-400 transition-colors">Contact Us</a>
+            <span>•</span>
+            <a href="/terms" className="hover:text-sky-400 transition-colors">Terms & Conditions</a>
+            <span>•</span>
             <a href="/privacy-policy" className="hover:text-sky-400 transition-colors">Privacy Policy</a>
+            <span>•</span>
+            <a href="/refund-policy" className="hover:text-sky-400 transition-colors">Refund Policy</a>
             <span>•</span>
             <a href="/delete-account" className="hover:text-sky-400 transition-colors">Account Deletion</a>
           </div>

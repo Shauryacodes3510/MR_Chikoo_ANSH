@@ -15,6 +15,8 @@ import {
   Zap
 } from 'lucide-react';
 import { soundManager } from '../lib/sounds';
+import { isAndroidApp } from '../lib/appPlatform';
+import { applySignupAttribution, getSignupNameHint } from '../lib/signupAttribution';
 import { 
   supabase, 
   isSupabaseConfigured, 
@@ -36,6 +38,30 @@ async function hashCredential(text: string, salt: string): Promise<string> {
   return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
+/**
+ * Offline check against the password hash saved on this device after an earlier successful login.
+ * 'none' = nothing saved, so the password CANNOT be checked: the caller must not sign the user in.
+ */
+async function checkSavedCredential(email: string, password: string): Promise<'match' | 'mismatch' | 'none'> {
+  try {
+    const savedHash = localStorage.getItem(`CHIKOO_USER_PWD_HASH_${email}`);
+    const legacyPass = localStorage.getItem(`CHIKOO_USER_PASSWORD_${email}`);
+    if (!savedHash && !legacyPass) return 'none';
+    const currentHash = await hashCredential(password, email);
+    if (savedHash === currentHash || legacyPass === password) {
+      localStorage.removeItem(`CHIKOO_USER_PASSWORD_${email}`);
+      localStorage.setItem(`CHIKOO_USER_PWD_HASH_${email}`, currentHash);
+      return 'match';
+    }
+    return 'mismatch';
+  } catch (_) {
+    return 'none';
+  }
+}
+
+const CANNOT_CHECK_PASSWORD_MSG =
+  "We couldn't reach Chikoo's server to check your password. Please check your internet and try again.";
+
 interface AuthScreenProps {
   onLoginSuccess: (email: string, isNewSignup?: boolean) => void;
   onboardingEmail?: string;
@@ -44,6 +70,8 @@ interface AuthScreenProps {
 }
 
 export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMode, onBackToLanding }: AuthScreenProps) {
+  // Android app: email + password only (no Google sign-in, no way back to the landing page)
+  const [inAndroidApp] = useState(isAndroidApp);
   // Mode can be: 'signup' (email signup entry), 'login' (email login entry), 'onboarding' (onboarding steps)
   const [flowMode, setFlowMode] = useState<'signup' | 'login' | 'onboarding'>(() => {
     if (onboardingEmail) return 'onboarding';
@@ -63,7 +91,15 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
   const [errorMsg, setErrorMsg] = useState<string>('');
 
   // Form states
-  const [name, setName] = useState<string>(() => (typeof localStorage !== 'undefined' ? localStorage.getItem('chikoo_student_name') || '' : ''));
+  // Prefill: ?name= from the marketing site CTA wins, then the name typed on the landing page, then a saved CTA name
+  const [name, setName] = useState<string>(() => {
+    if (typeof localStorage === 'undefined') return '';
+    try {
+      const fromUrl = new URLSearchParams(window.location.search).get('name')?.trim();
+      if (fromUrl) return fromUrl.slice(0, 200);
+    } catch (_) {}
+    return localStorage.getItem('chikoo_student_name') || getSignupNameHint() || '';
+  });
   const [school, setSchool] = useState<string>('');
   const [grade, setGrade] = useState<string>('');
   const [learningStyle, setLearningStyle] = useState<string>('');
@@ -145,15 +181,11 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
               msg.includes('api key') || 
               code === 'invalid_api_key'
             ) {
-              console.warn("[Auth Trace] Supabase signup network or API key error. Falling back to local onboarding.");
-              hashCredential(password, cleanEmail).then(h => {
-                localStorage.setItem(`CHIKOO_USER_PWD_HASH_${cleanEmail}`, h);
-                localStorage.removeItem(`CHIKOO_USER_PASSWORD_${cleanEmail}`);
-              });
-              localStorage.setItem(`CHIKOO_USER_NICKNAME_${cleanEmail}`, name.trim() || cleanEmail.split('@')[0]);
+              // No account was created on the server: do not continue as if signed up.
+              console.warn("[Auth Trace] Supabase signup network or API key error.");
+              setErrorMsg("We couldn't reach Chikoo's server to create your account. Please check your internet and try again.");
+              soundManager.play('incorrect');
               setIsLoading(false);
-              setFlowMode('onboarding');
-              setOnboardingStep(1);
               return;
             }
 
@@ -202,6 +234,8 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
               await createOrEnsureProfile(signUpData.session.user.id, cleanEmail, {
                 username: initialUsername
               });
+              // Best-effort, not awaited: record which page/campaign brought this signup
+              void applySignupAttribution(signUpData.session.user.id);
 
               await progressService.initProfile(cleanEmail, true);
 
@@ -263,37 +297,8 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
               msg.includes('invalid api key') || 
               msg.includes('api key')
             ) {
-              console.warn("[Auth Trace] Supabase login error or invalid API key. Falling back to local credentials.");
-              const savedHash = localStorage.getItem(`CHIKOO_USER_PWD_HASH_${cleanEmail}`);
-              const legacyPass = localStorage.getItem(`CHIKOO_USER_PASSWORD_${cleanEmail}`);
-              const currentHash = await hashCredential(password, cleanEmail);
-
-              if (savedHash || legacyPass) {
-                if (savedHash === currentHash || legacyPass === password) {
-                  console.log("[Auth Trace] Local credentials confirmed after network fetch failure.");
-                  localStorage.removeItem(`CHIKOO_USER_PASSWORD_${cleanEmail}`);
-                  localStorage.setItem(`CHIKOO_USER_PWD_HASH_${cleanEmail}`, currentHash);
-                  localStorage.setItem(`chikoo_onboarding_completed_${cleanEmail}`, 'true');
-                  localStorage.setItem(`chikoo_welcome_video_seen_${cleanEmail}`, 'true');
-                  localStorage.removeItem(`chikoo_new_signup_${cleanEmail}`);
-                  localStorage.setItem('CHIKOO_SESSION_USER', cleanEmail);
-                  setIsLoading(false);
-                  onLoginSuccess(cleanEmail, false);
-                  return;
-                } else {
-                  setErrorMsg('Incorrect email or password.');
-                  soundManager.play('incorrect');
-                  setIsLoading(false);
-                  return;
-                }
-              }
-              // If no saved local password exists, log them in or show clear network message
-              localStorage.setItem(`chikoo_onboarding_completed_${cleanEmail}`, 'true');
-              localStorage.setItem(`chikoo_welcome_video_seen_${cleanEmail}`, 'true');
-              localStorage.removeItem(`chikoo_new_signup_${cleanEmail}`);
-              localStorage.setItem('CHIKOO_SESSION_USER', cleanEmail);
-              setIsLoading(false);
-              onLoginSuccess(cleanEmail, false);
+              console.warn("[Auth Trace] Supabase login error or invalid API key. Checking saved credential only.");
+              await finishOfflineLogin(cleanEmail);
               return;
             }
 
@@ -365,33 +370,22 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
             onLoginSuccess(cleanEmail, false);
             return;
           }
+          // No error but also no session: the password was not confirmed, so never sign in.
+          setErrorMsg('Log in failed. Please try again.');
+          soundManager.play('incorrect');
+          setIsLoading(false);
+          return;
         } else {
-          // Local storage verification fallback
-          const savedPass = localStorage.getItem(`CHIKOO_USER_PASSWORD_${cleanEmail}`);
-          if (savedPass && savedPass !== password) {
-            setErrorMsg('Incorrect email or password.');
-            soundManager.play('incorrect');
-            setIsLoading(false);
-            return;
-          }
+          // No Supabase configured: only a matching password saved on this device can sign in.
+          await finishOfflineLogin(cleanEmail);
+          return;
         }
-
-        localStorage.setItem(`chikoo_welcome_video_seen_${cleanEmail}`, 'true');
-        localStorage.removeItem(`chikoo_new_signup_${cleanEmail}`);
-        localStorage.setItem('CHIKOO_SESSION_USER', cleanEmail);
-        setIsLoading(false);
-        onLoginSuccess(cleanEmail, false);
       } catch (err: any) {
         console.error("[Login Exception]:", err);
         const msg = (err?.message || '').toLowerCase();
         if (msg.includes('failed to fetch') || msg.includes('fetch') || msg.includes('network')) {
-          console.warn("[Auth Trace] Network exception during login. Falling back to session establishment.");
-          localStorage.setItem(`chikoo_onboarding_completed_${cleanEmail}`, 'true');
-          localStorage.setItem(`chikoo_welcome_video_seen_${cleanEmail}`, 'true');
-          localStorage.removeItem(`chikoo_new_signup_${cleanEmail}`);
-          localStorage.setItem('CHIKOO_SESSION_USER', cleanEmail);
-          setIsLoading(false);
-          onLoginSuccess(cleanEmail, false);
+          console.warn("[Auth Trace] Network exception during login. Checking saved credential only.");
+          await finishOfflineLogin(cleanEmail);
           return;
         }
         setErrorMsg('Log in failed. Please try again.');
@@ -401,68 +395,48 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
     }
   };
 
+  /** Offline sign-in only with a password hash saved on this device that matches; otherwise an error. */
+  const finishOfflineLogin = async (cleanEmail: string) => {
+    const result = await checkSavedCredential(cleanEmail, password);
+    if (result === 'match') {
+      localStorage.setItem(`chikoo_onboarding_completed_${cleanEmail}`, 'true');
+      localStorage.setItem(`chikoo_welcome_video_seen_${cleanEmail}`, 'true');
+      localStorage.removeItem(`chikoo_new_signup_${cleanEmail}`);
+      localStorage.setItem('CHIKOO_SESSION_USER', cleanEmail);
+      setIsLoading(false);
+      onLoginSuccess(cleanEmail, false);
+      return;
+    }
+    setErrorMsg(result === 'mismatch' ? 'Incorrect email or password.' : CANNOT_CHECK_PASSWORD_MSG);
+    soundManager.play('incorrect');
+    setIsLoading(false);
+  };
+
   const handleGoogleSignIn = async () => {
     soundManager.play('pop');
-    if (isSupabaseConfigured && supabase) {
-      try {
-        const { error } = await supabase.auth.signInWithOAuth({
-          provider: 'google',
-          options: {
-            redirectTo: window.location.origin
-          }
-        });
-        if (error) {
-          console.error("[Google OAuth Error]:", error);
-          const msg = (error.message || '').toLowerCase();
-          if (
-            msg.includes('invalid api key') || 
-            msg.includes('api key') || 
-            msg.includes('provider is not enabled') || 
-            msg.includes('unsupported_provider') ||
-            msg.includes('not configured')
-          ) {
-            console.warn("[Google OAuth] Falling back to simulated Google sign-in in preview environment");
-            setIsLoading(true);
-            setTimeout(() => {
-              const dummyEmail = "google.explorer@gmail.com";
-              setEmail(dummyEmail);
-              setFlowMode('onboarding');
-              setOnboardingStep(1);
-              setIsLoading(false);
-            }, 600);
-            return;
-          }
-          setErrorMsg('Google login failed. Please try again.');
-          soundManager.play('incorrect');
+    // Never inside the Android app (Google blocks OAuth in WebViews); the button is hidden there too.
+    if (inAndroidApp) return;
+    if (!isSupabaseConfigured || !supabase) {
+      setErrorMsg('Google sign-in is not available right now. Please use email and password.');
+      soundManager.play('incorrect');
+      return;
+    }
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: window.location.origin
         }
-      } catch (err: any) {
-        console.error("[Google OAuth Exception]:", err);
-        const msg = (err?.message || '').toLowerCase();
-        if (msg.includes('invalid api key') || msg.includes('api key') || msg.includes('network') || msg.includes('failed to fetch')) {
-          console.warn("[Google OAuth] Falling back to simulated Google sign-in after network/key error");
-          setIsLoading(true);
-          setTimeout(() => {
-            const dummyEmail = "google.explorer@gmail.com";
-            setEmail(dummyEmail);
-            setFlowMode('onboarding');
-            setOnboardingStep(1);
-            setIsLoading(false);
-          }, 600);
-          return;
-        }
-        setErrorMsg('Google login failed. Please try again.');
+      });
+      if (error) {
+        console.error("[Google OAuth Error]:", error.message);
+        setErrorMsg('Google sign-in did not work. Please try again or use email and password.');
         soundManager.play('incorrect');
       }
-    } else {
-      // Simulate Google OAuth
-      setIsLoading(true);
-      setTimeout(() => {
-        const dummyEmail = "google.explorer@gmail.com";
-        setEmail(dummyEmail);
-        setFlowMode('onboarding');
-        setOnboardingStep(1);
-        setIsLoading(false);
-      }, 800);
+    } catch (err: any) {
+      console.error("[Google OAuth Exception]:", err?.message || err);
+      setErrorMsg('Google sign-in did not work. Check your internet and try again, or use email and password.');
+      soundManager.play('incorrect');
     }
   };
 
@@ -482,6 +456,8 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
           await createOrEnsureProfile(currentUserId, cleanEmail, {
             username: answers.name || cleanEmail.split('@')[0]
           });
+          // Best-effort, not awaited (covers Google sign-ups, whose profile row is made by the DB trigger)
+          void applySignupAttribution(currentUserId);
         }
 
         await updateProfile(cleanEmail, { 
@@ -588,7 +564,7 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
 
       {/* 2. TOP BAR */}
       <header className="relative z-30 w-full max-w-sm sm:max-w-md mx-auto px-4 pt-3.5 flex items-center justify-between min-h-[44px]">
-        {onBackToLanding ? (
+        {onBackToLanding && !inAndroidApp ? (
           <div className="w-full flex items-center justify-between">
             <button
               id="auth-back-to-landing-btn"
@@ -771,6 +747,7 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
                   </button>
                 </div>
 
+                {!inAndroidApp && (<>
                 {/* CLEAN OR DIVIDER */}
                 <div className="relative py-1 flex items-center justify-center">
                   <div className="absolute inset-0 flex items-center">
@@ -809,6 +786,7 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
                   </svg>
                   <span>Continue with Google</span>
                 </button>
+                </>)}
               </motion.form>
           </AnimatePresence>
         </div>
@@ -853,8 +831,16 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
 
       {/* FOOTER */}
       <footer className="relative z-10 w-full max-w-sm sm:max-w-md mx-auto px-4 pb-4 text-center">
-        <div className="flex items-center justify-center gap-4 text-slate-300 text-xs font-semibold drop-shadow">
+        <div className="flex items-center justify-center flex-wrap gap-x-3 gap-y-1 text-slate-300 text-xs font-semibold drop-shadow">
+          <a href="/about-us" className="hover:text-white transition-colors">About Us</a>
+          <span>•</span>
+          <a href="/contact" className="hover:text-white transition-colors">Contact Us</a>
+          <span>•</span>
+          <a href="/terms" className="hover:text-white transition-colors">Terms</a>
+          <span>•</span>
           <a href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</a>
+          <span>•</span>
+          <a href="/refund-policy" className="hover:text-white transition-colors">Refund Policy</a>
           <span>•</span>
           <a href="/delete-account" className="hover:text-white transition-colors">Account Deletion</a>
         </div>

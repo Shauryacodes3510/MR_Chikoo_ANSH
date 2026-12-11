@@ -9,7 +9,8 @@ import {
   isStoryScreen, 
   shouldUseCloudTransition 
 } from '../lib/content';
-import { LanguageSelector } from './LanguageSelector';
+import { toNarrationLanguage, pickLocalizedExplanationText } from '../lib/translation/localizedContent';
+import { normalizeChallengeShape } from '../lib/challengeShape';
 import { useTranslation } from '../lib/translation/TranslationContext';
 import { domTranslator } from '../lib/translation/domTranslator';
 import { preloadNextChallengeAssets, preloadChallengeAssets } from '../lib/lessonPreloader';
@@ -101,6 +102,7 @@ interface LessonSessionProps {
   performance: UserPerformance;
   onClose: () => void;
   onComplete: (xpEarned: number, accuracy: number, finalStreak: number) => void;
+  onAutoSave?: (xpEarned: number, accuracy: number, finalStreak: number) => void;
   onStreakRestore?: (amount: number, streak: number) => void;
   onQuestionAnswered?: (isCorrect: boolean) => void;
   onRefillEnergy?: () => void;
@@ -108,6 +110,7 @@ interface LessonSessionProps {
   isReplay?: boolean; // whether this level is being replayed/revised
   energy?: number;
   nextEnergyIn?: number | null;
+  onRetryLesson?: () => void;
 }
 
 const POSITIVE_PHRASES = ['Bravo!', 'Correct!', 'Kudos!', 'Brilliant!', 'Amazing!', 'Spot On!', 'Keep it up!'];
@@ -192,39 +195,21 @@ export const isReadingChallenge = (challenge?: any): boolean => {
   );
 };
 
-// Some lessons are saved with plain string lists, but these exercises render/grade {id, text, ...}
-// objects. Convert on load so options/steps are not blank and answers are graded correctly.
-const normalizeChallengeShape = (c: any) => {
-  if (!c) return c;
-  if (c.type === 'c16_eliminate_wrong' && Array.isArray(c.options) && c.options.some((o: any) => typeof o === 'string')) {
-    const answer = String(c.correctAnswer ?? '').trim().toLowerCase();
-    return {
-      ...c,
-      options: c.options.map((o: any, i: number) =>
-        typeof o === 'string'
-          ? { id: `opt_${i}`, text: o, isCorrect: o.trim().toLowerCase() === answer }
-          : o
-      )
-    };
-  }
-  if (c.type === 'c7_sequence_builder' && Array.isArray(c.steps) && c.steps.some((st: any) => typeof st === 'string')) {
-    return { ...c, steps: c.steps.map((st: any) => (typeof st === 'string' ? { id: st, text: st } : st)) };
-  }
-  return c;
-};
 
 export default function LessonSession({ 
   lesson, 
   performance, 
   onClose, 
   onComplete, 
+  onAutoSave,
   onStreakRestore, 
   onQuestionAnswered,
   onRefillEnergy,
   skipHeartCheck = false,
   isReplay = false,
   energy = 25,
-  nextEnergyIn = null
+  nextEnergyIn = null,
+  onRetryLesson
 }: LessonSessionProps) {
   // Generate challenges once when the session starts to prevent re-shuffling on every render
   const [adaptiveChallenges] = useState(() => {
@@ -335,15 +320,14 @@ export default function LessonSession({
     soundManager.play('click');
   }, [onClose]);
 
-  const { language } = useTranslation();
-  const [ttsLanguage, setTtsLanguage] = useState<string>(() => language || 'en');
-
-  // Keep ttsLanguage synchronized if UI language changes, while allowing independent TTS language switching
-  useEffect(() => {
-    if (language) {
-      setTtsLanguage(language);
-    }
-  }, [language]);
+  // App language drives what is displayed; narration language (Settings, defaults to "same as app")
+  // drives which pre-recorded lesson audio is played.
+  const { language, narrationLanguage, setNarrationPreference } = useTranslation();
+  const handleNarrationLanguageChange = useCallback((newLang: string) => {
+    const next = toNarrationLanguage(newLang);
+    // Picking the app language again means "follow the app language".
+    setNarrationPreference(next === language ? 'same' : next);
+  }, [language, setNarrationPreference]);
 
   const currentChallenge = adaptiveChallenges[currentIndex];
 
@@ -354,7 +338,7 @@ export default function LessonSession({
     lessonId: lesson.id,
     screenId: currentChallenge?.id,
     challenge: currentChallenge,
-    language: ttsLanguage,
+    language: narrationLanguage,
     autoPlay: isCurrentScreenStory
   });
 
@@ -364,7 +348,9 @@ export default function LessonSession({
 
   useEffect(() => {
     const activeChallenge = adaptiveChallenges[currentIndex];
-    if (!activeChallenge?.question || isReadingChallenge(activeChallenge)) {
+    // In Hindi/Marathi the question is machine-translated in the DOM; typing it out letter by letter
+    // would send every partial string for translation, so show it whole.
+    if (!activeChallenge?.question || isReadingChallenge(activeChallenge) || language !== 'en') {
       setDisplayedQuestion(activeChallenge?.question || "");
       setIsQuestionTypingComplete(true);
       return;
@@ -408,7 +394,7 @@ export default function LessonSession({
     return () => {
       clearTimeout(timeoutId);
     };
-  }, [currentIndex, adaptiveChallenges]);
+  }, [currentIndex, adaptiveChallenges, language]);
 
   // Automatically trigger dynamic on-screen translation for all lesson content (questions, options, explanations, prompts)
   useEffect(() => {
@@ -442,6 +428,7 @@ export default function LessonSession({
 
   // Completion submission lock to prevent duplicate completion events
   const isCompletingRef = useRef(false);
+  const hasAutoSavedRef = useRef(false);
   const [isCompleting, setIsCompleting] = useState(false);
 
   // Synchronized count-up animation for lesson completion metrics
@@ -464,6 +451,15 @@ export default function LessonSession({
       const accuracyPct = isNaN(finalAccuracy) ? 100 : Math.round(finalAccuracy * 100);
       const isChallengeOrGuardian = lesson.isChallenge || lesson.isBonus;
       const didPass = !isChallengeOrGuardian || finalAccuracy >= 0.6;
+
+      if (didPass && !hasAutoSavedRef.current && onAutoSave) {
+        hasAutoSavedRef.current = true;
+        onAutoSave(
+          Number(lesson.xpReward || (lesson as any).xp_reward || 100),
+          isNaN(finalAccuracy) ? 1.0 : finalAccuracy,
+          maxSessionStreak || 1
+        );
+      }
       
       if (didPass) {
         soundManager.play('complete');
@@ -1717,10 +1713,15 @@ export default function LessonSession({
         requiredAccuracy={0.6}
         userRating={userRating}
         onRatingChange={(rating) => setUserRating(rating)}
+        isSubmitting={isCompleting}
         onRetry={() => {
           if (isCompletingRef.current) return;
           isCompletingRef.current = true;
           setTimeout(() => { isCompletingRef.current = false; }, 2000);
+          if (onRetryLesson) {
+            onRetryLesson();
+            return;
+          }
           setIsCompleting(true);
           exitFullscreen();
           try {
@@ -1735,17 +1736,19 @@ export default function LessonSession({
           isCompletingRef.current = true;
           setTimeout(() => { isCompletingRef.current = false; }, 2000);
           setIsCompleting(true);
-          exitFullscreen();
-          try {
-            onComplete(Number(lesson.xpReward || (lesson as any).xp_reward || 100), isNaN(finalAccuracy) ? 1.0 : finalAccuracy, maxSessionStreak || 1);
-          } catch (err) {
-            console.error('[LessonSession] onProceed error:', err);
-            onClose();
-          }
+          requestAnimationFrame(() => {
+            exitFullscreen();
+            try {
+              onComplete(Number(lesson.xpReward || (lesson as any).xp_reward || 100), isNaN(finalAccuracy) ? 1.0 : finalAccuracy, maxSessionStreak || 1);
+            } catch (err) {
+              console.error('[LessonSession] onProceed error:', err);
+              onClose();
+            }
+          });
         }}
         lessonId={lesson.id}
         screenId={currentChallenge?.id || 'completion'}
-        language={language}
+        language={narrationLanguage}
         fallbackNarrations={currentChallenge?.audioNarrations}
         challenges={adaptiveChallenges}
         mascotUrl={sessionMascotUrl}
@@ -1845,7 +1848,7 @@ export default function LessonSession({
                   ch.contentSubheading,
       contentBody: rawContentData.contentBody || 
                    ch.contentBody || 
-                   (typeof ch.explanation === 'string' ? ch.explanation : ch.explanation?.text) || 
+                   pickLocalizedExplanationText(ch, language) || 
                    ch.celebrationText || 
                    ch.content,
       highlightBox: rawContentData.highlightBox || 
@@ -1898,8 +1901,8 @@ export default function LessonSession({
           audioHasAudio={screenAudio.hasAudio}
           onTogglePlay={screenAudio.togglePlay}
           onReplay={screenAudio.replay}
-          language={ttsLanguage}
-          onLanguageChange={(newLang) => setTtsLanguage(newLang)}
+          language={narrationLanguage}
+          onLanguageChange={handleNarrationLanguageChange}
         />
 
         <QuitLessonConfirmationModal
@@ -2058,7 +2061,6 @@ export default function LessonSession({
         </button>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <LanguageSelector variant="hud" />
           <button
             onClick={() => {
               const nextState = !soundManager.isMusicEnabled();

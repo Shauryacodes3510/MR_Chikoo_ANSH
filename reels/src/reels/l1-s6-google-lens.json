@@ -1,0 +1,46 @@
+{
+  "id": "l1-s6-google-lens",
+  "title": "Lesson 1 · Screen 6 · AI Tool: Google Lens",
+  "lesson": "Unit 1 · Lesson 1 · AI Tool",
+  "bed": [{ "sfx": "pad", "volume": 0.45, "loop": true }],
+  "scenes": [
+    {
+      "kind": "talk",
+      "pose": "hand_on_head1",
+      "direction": "Say this curiously, puzzled:",
+      "line": "Jungle mein mujhe ek ajeeb sa paudha dikha. Yeh kya hai?",
+      "graphic": { "type": "emoji", "items": ["🌿", "❓"] },
+      "sfx": [{ "name": "pop", "at": 0.3 }, { "name": "boing", "at": 2.6, "volume": 0.5 }]
+    },
+    {
+      "kind": "talk",
+      "pose": "shock",
+      "direction": "Say this excitedly, like revealing a cool trick:",
+      "line": "Iske liye ek AI tool hai. Google Lens!",
+      "graphic": { "type": "title", "text": "Google Lens", "sub": "AI tool by Google", "size": 150 },
+      "sfx": [{ "name": "whoosh", "at": 0 }, { "name": "sparkle", "at": 1.6 }]
+    },
+    {
+      "kind": "talk",
+      "direction": "Say this clearly, like a teacher explaining:",
+      "line": "Yeh tumhare camera se cheezon ko dekhta hai, aur samajhne mein help karta hai.",
+      "graphic": { "type": "flow", "items": ["📷 Camera", "🧠 AI", "💡 Jawab"] },
+      "sfx": [{ "name": "tick", "at": 0.3 }, { "name": "tick", "at": 0.9 }, { "name": "correct", "at": 3.0, "volume": 0.6 }]
+    },
+    {
+      "kind": "talk",
+      "direction": "Say this energetically, listing things:",
+      "line": "Objects, plants, aur words... sab pehchaan sakta hai!",
+      "graphic": { "type": "chips", "items": ["🧸 Objects", "🌿 Plants", "🔤 Words"] },
+      "sfx": [{ "name": "pop", "at": 0.3 }, { "name": "pop", "at": 1.0 }, { "name": "pop", "at": 1.8 }]
+    },
+    {
+      "kind": "talk",
+      "pose": "wink",
+      "direction": "Say this cheerfully, wrapping up:",
+      "line": "Aur batata hai ki woh kya hai. Main bhi try karunga!",
+      "graphic": { "type": "emoji", "items": ["📷", "🌿", "✅"] },
+      "sfx": [{ "name": "pop", "at": 0.3 }, { "name": "correct", "at": 1.6, "volume": 0.6 }]
+    }
+  ]
+}

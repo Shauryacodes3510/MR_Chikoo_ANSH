@@ -995,6 +995,11 @@ export function generateSitemapXml(baseUrl: string = CHIKOO_PLATFORM_SEO.domain,
     { loc: `${baseUrl}/units`, lastmod: now, changefreq: 'daily', priority: '0.9' },
     { loc: `${baseUrl}/features`, lastmod: now, changefreq: 'weekly', priority: '0.8' },
     { loc: `${baseUrl}/learn`, lastmod: now, changefreq: 'daily', priority: '0.9' },
+    { loc: `${baseUrl}/about-us`, lastmod: now, changefreq: 'monthly', priority: '0.5' },
+    { loc: `${baseUrl}/contact`, lastmod: now, changefreq: 'monthly', priority: '0.5' },
+    { loc: `${baseUrl}/terms`, lastmod: now, changefreq: 'monthly', priority: '0.4' },
+    { loc: `${baseUrl}/privacy-policy`, lastmod: now, changefreq: 'monthly', priority: '0.4' },
+    { loc: `${baseUrl}/refund-policy`, lastmod: now, changefreq: 'monthly', priority: '0.4' },
   ];
 
   // Features

@@ -1,0 +1,1755 @@
+{
+ "unitNumber": 3,
+ "module": {
+  "id": "mod_537901",
+  "title": "Unit 3",
+  "description": "Beginner|lessons:les_537901,les_537902,les_537903,les_537904,les_537905,les_537906,les_537907,les_537908,les_537909",
+  "sort_order": 5
+ },
+ "lessons": [
+  {
+   "id": "les_537901",
+   "title": "What Is a Language Model?",
+   "description": "",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 0,
+   "challenges": [
+    {
+     "id": "scr_1790468537901_svin5",
+     "type": "visual_lesson_screen",
+     "heading": "Chikoo Has a Language Problem",
+     "dialogue": "How can I work with human language?",
+     "character": "Chikoo",
+     "contentBody": "Chikoo wants to answer a question, but first it needs to understand the words and information in the question.",
+     "visualLessonScreen": {
+      "badge": "🎬 Visual Story",
+      "quote": "",
+      "heading": "Chikoo Has a Language Problem",
+      "mediaUrl": "",
+      "subheading": "",
+      "contentBody": "Chikoo wants to answer a question, but first it needs to understand the words and information in the question.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468537902_sqz9q",
+     "type": "content_screen",
+     "badge": "DEFINITION",
+     "heading": "What Is a Language Model?",
+     "subheading": "A model that works with language",
+     "contentBody": "A language model is an AI model trained to work with human language. It learns patterns in text so it can understand and generate language.",
+     "contentScreen": {
+      "badge": "DEFINITION",
+      "quote": "",
+      "heading": "What Is a Language Model?",
+      "mediaUrl": "",
+      "subheading": "A model that works with language",
+      "contentBody": "A language model is an AI model trained to work with human language. It learns patterns in text so it can understand and generate language.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468537903_a371a",
+     "type": "c1_multiple_choice",
+     "options": [
+      "An AI model trained to work with human language",
+      "A database containing every sentence",
+      "A computer screen for writing text",
+      "A machine that only translates languages"
+     ],
+     "question": "What is a language model?",
+     "explanation": "A language model learns patterns in language and can use them to work with text.",
+     "correctAnswer": "An AI model trained to work with human language"
+    },
+    {
+     "id": "scr_1790468537904_sgiav",
+     "type": "content_screen",
+     "badge": "LEARN",
+     "heading": "What Does It Learn?",
+     "subheading": "Patterns in language",
+     "contentBody": "A language model learns patterns from large amounts of text. It can learn which words often appear together, how sentences are formed, and how ideas connect.",
+     "contentScreen": {
+      "badge": "LEARN",
+      "quote": "",
+      "heading": "What Does It Learn?",
+      "mediaUrl": "",
+      "subheading": "Patterns in language",
+      "contentBody": "A language model learns patterns from large amounts of text. It can learn which words often appear together, how sentences are formed, and how ideas connect.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468537905_pt65n",
+     "type": "c2_fill_in_blank",
+     "options": [
+      "language",
+      "electricity",
+      "screens",
+      "batteries"
+     ],
+     "question": "A language model learns patterns in [BLANK].",
+     "explanation": "Language models learn patterns from language data.",
+     "correctAnswer": "language"
+    },
+    {
+     "id": "scr_1790468537906_1oxoz",
+     "type": "content_screen",
+     "badge": "EXAMPLE",
+     "heading": "Language Models Can Do Many Things",
+     "subheading": "One model, many language tasks",
+     "contentBody": "A language model can help generate text, answer questions, summarize information, translate text, and more.",
+     "contentScreen": {
+      "badge": "EXAMPLE",
+      "quote": "",
+      "heading": "Language Models Can Do Many Things",
+      "mediaUrl": "",
+      "subheading": "One model, many language tasks",
+      "contentBody": "A language model can help generate text, answer questions, summarize information, translate text, and more.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468537907_1nc5m",
+     "type": "c4_concept_matcher",
+     "pairs": [
+      {
+       "left": "Summarize",
+       "right": "Make a shorter version of text"
+      },
+      {
+       "left": "Translate",
+       "right": "Change text from one language to another"
+      },
+      {
+       "left": "Generate",
+       "right": "Create new text"
+      }
+     ],
+     "question": "Match each task with what the language model does."
+    },
+    {
+     "id": "scr_1790468537908_jkzv4",
+     "type": "c9_true_false",
+     "options": [
+      "True",
+      "False"
+     ],
+     "question": "A language model can only generate text and cannot work with existing text.",
+     "correctAnswer": "False"
+    },
+    {
+     "id": "scr_1790468537909_6b8x7",
+     "type": "content_screen",
+     "badge": "MEMORY HOOK",
+     "heading": "Remember This",
+     "subheading": "The big idea",
+     "contentBody": "A language model is an AI model that learns patterns in language and uses those patterns to work with text.",
+     "contentScreen": {
+      "badge": "MEMORY HOOK",
+      "quote": "",
+      "heading": "Remember This",
+      "mediaUrl": "",
+      "subheading": "The big idea",
+      "contentBody": "A language model is an AI model that learns patterns in language and uses those patterns to work with text.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468537910_nhem8",
+     "type": "c1_multiple_choice",
+     "options": [
+      "It learns patterns in language",
+      "It stores every possible answer",
+      "It only searches websites",
+      "It only converts speech into sound"
+     ],
+     "question": "Which idea best describes a language model?",
+     "explanation": "Language models learn patterns in language rather than simply storing every possible answer.",
+     "correctAnswer": "It learns patterns in language"
+    }
+   ]
+  },
+  {
+   "id": "les_537902",
+   "title": "What Are Tokens?",
+   "description": "",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 1,
+   "challenges": [
+    {
+     "id": "scr_1790468538001_js7vh",
+     "type": "visual_lesson_screen",
+     "heading": "Chikoo Breaks a Sentence Apart",
+     "dialogue": "I can't treat a whole paragraph like one giant piece!",
+     "character": "Chikoo",
+     "contentBody": "Before working with text, an AI model needs a way to process it. One important step is breaking text into smaller pieces called tokens.",
+     "visualLessonScreen": {
+      "badge": "🎬 Visual Story",
+      "quote": "",
+      "heading": "Chikoo Breaks a Sentence Apart",
+      "mediaUrl": "",
+      "subheading": "",
+      "contentBody": "Before working with text, an AI model needs a way to process it. One important step is breaking text into smaller pieces called tokens.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538002_co9n3",
+     "type": "content_screen",
+     "badge": "DEFINITION",
+     "heading": "What Is a Token?",
+     "subheading": "A small piece of text",
+     "contentBody": "A token is a small piece of text that a language model processes. A token can be a whole word, part of a word, punctuation, or another small piece of text.",
+     "contentScreen": {
+      "badge": "DEFINITION",
+      "quote": "",
+      "heading": "What Is a Token?",
+      "mediaUrl": "",
+      "subheading": "A small piece of text",
+      "contentBody": "A token is a small piece of text that a language model processes. A token can be a whole word, part of a word, punctuation, or another small piece of text.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538003_qmz3v",
+     "type": "c1_multiple_choice",
+     "options": [
+      "A small piece of text processed by a language model",
+      "A complete paragraph stored in memory",
+      "A type of computer screen",
+      "A final answer produced by AI"
+     ],
+     "question": "What is a token?",
+     "explanation": "Tokens are the smaller pieces of text that language models process.",
+     "correctAnswer": "A small piece of text processed by a language model"
+    },
+    {
+     "id": "scr_1790468538004_42lr6",
+     "type": "content_screen",
+     "badge": "IMPORTANT",
+     "heading": "A Token Is Not Always a Whole Word",
+     "subheading": "Words can be split",
+     "contentBody": "Some words can be represented as multiple tokens. Punctuation and spaces can also affect how text is divided.",
+     "contentScreen": {
+      "badge": "IMPORTANT",
+      "quote": "",
+      "heading": "A Token Is Not Always a Whole Word",
+      "mediaUrl": "",
+      "subheading": "Words can be split",
+      "contentBody": "Some words can be represented as multiple tokens. Punctuation and spaces can also affect how text is divided.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538005_um09g",
+     "type": "c4_concept_matcher",
+     "pairs": [
+      {
+       "left": "Token",
+       "right": "A small piece of text"
+      },
+      {
+       "left": "Word",
+       "right": "A unit of language that can contain one or more tokens"
+      },
+      {
+       "left": "Punctuation",
+       "right": "Symbols such as commas and question marks"
+      }
+     ],
+     "question": "Match the idea with the correct description."
+    },
+    {
+     "id": "scr_1790468538006_7sgx2",
+     "type": "c2_fill_in_blank",
+     "options": [
+      "tokens",
+      "pixels",
+      "frames",
+      "folders"
+     ],
+     "question": "A language model processes text using smaller pieces called [BLANK].",
+     "correctAnswer": "tokens"
+    },
+    {
+     "id": "scr_1790468538007_osu7f",
+     "type": "content_screen",
+     "badge": "WHY IT MATTERS",
+     "heading": "Why Do Tokens Matter?",
+     "subheading": "They affect how much text AI can process",
+     "contentBody": "Language models process text as tokens. Because models have limits on how much text they can handle at once, the number of tokens matters.",
+     "contentScreen": {
+      "badge": "WHY IT MATTERS",
+      "quote": "",
+      "heading": "Why Do Tokens Matter?",
+      "mediaUrl": "",
+      "subheading": "They affect how much text AI can process",
+      "contentBody": "Language models process text as tokens. Because models have limits on how much text they can handle at once, the number of tokens matters.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538008_vxpu0",
+     "type": "c9_true_false",
+     "options": [
+      "True",
+      "False"
+     ],
+     "question": "Every token must always be exactly one complete word.",
+     "correctAnswer": "False"
+    },
+    {
+     "id": "scr_1790468538009_gtjyp",
+     "type": "c1_multiple_choice",
+     "options": [
+      "They are the pieces of text the model processes",
+      "They automatically make every answer correct",
+      "They store the user's password",
+      "They decide whether an image is colorful"
+     ],
+     "question": "Why are tokens important?",
+     "explanation": "Tokens are the units a language model works with when processing text.",
+     "correctAnswer": "They are the pieces of text the model processes"
+    },
+    {
+     "id": "scr_1790468538010_ex2hp",
+     "type": "content_screen",
+     "badge": "MEMORY HOOK",
+     "heading": "Remember",
+     "subheading": "Think small pieces",
+     "contentBody": "Token = a small piece of text that a language model processes.",
+     "contentScreen": {
+      "badge": "MEMORY HOOK",
+      "quote": "",
+      "heading": "Remember",
+      "mediaUrl": "",
+      "subheading": "Think small pieces",
+      "contentBody": "Token = a small piece of text that a language model processes.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "les_537903",
+   "title": "How Does AI Understand Context?",
+   "description": "",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 2,
+   "challenges": [
+    {
+     "id": "scr_1790468538101_pbtsv",
+     "type": "content_screen",
+     "badge": "START",
+     "heading": "One Word Can Have Many Meanings",
+     "subheading": "Context helps",
+     "contentBody": "The same word can mean different things depending on the words around it.",
+     "contentScreen": {
+      "badge": "START",
+      "quote": "",
+      "heading": "One Word Can Have Many Meanings",
+      "mediaUrl": "",
+      "subheading": "Context helps",
+      "contentBody": "The same word can mean different things depending on the words around it.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538102_3thry",
+     "type": "c1_multiple_choice",
+     "options": [
+      "The surrounding information that helps explain meaning",
+      "The font used to display a sentence",
+      "The number of letters in a word",
+      "The color of the text"
+     ],
+     "question": "What does context mean in language?",
+     "explanation": "Context is the surrounding information that helps determine what words and sentences mean.",
+     "correctAnswer": "The surrounding information that helps explain meaning"
+    },
+    {
+     "id": "scr_1790468538103_ai1bc",
+     "type": "content_screen",
+     "badge": "EXAMPLE",
+     "heading": "Look at the Word 'Bank'",
+     "subheading": "Same word, different meaning",
+     "contentBody": "I deposited money at the bank. The river bank was covered with trees. The word 'bank' means something different in each sentence.",
+     "contentScreen": {
+      "badge": "EXAMPLE",
+      "quote": "",
+      "heading": "Look at the Word 'Bank'",
+      "mediaUrl": "",
+      "subheading": "Same word, different meaning",
+      "contentBody": "I deposited money at the bank. The river bank was covered with trees. The word 'bank' means something different in each sentence.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538104_dpxxf",
+     "type": "c4_concept_matcher",
+     "pairs": [
+      {
+       "left": "I deposited money at the bank.",
+       "right": "A financial institution"
+      },
+      {
+       "left": "We sat on the river bank.",
+       "right": "The land beside a river"
+      }
+     ],
+     "question": "Match each sentence with the meaning of 'bank'."
+    },
+    {
+     "id": "scr_1790468538105_ueeuz",
+     "type": "content_screen",
+     "badge": "KEY IDEA",
+     "heading": "Context Can Change the Meaning",
+     "subheading": "Words work together",
+     "contentBody": "AI looks at surrounding words and information to understand which meaning makes sense in a sentence.",
+     "contentScreen": {
+      "badge": "KEY IDEA",
+      "quote": "",
+      "heading": "Context Can Change the Meaning",
+      "mediaUrl": "",
+      "subheading": "Words work together",
+      "contentBody": "AI looks at surrounding words and information to understand which meaning makes sense in a sentence.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538106_fsiso",
+     "type": "c2_fill_in_blank",
+     "options": [
+      "context",
+      "pixels",
+      "hardware",
+      "storage"
+     ],
+     "question": "The surrounding information that helps explain meaning is called [BLANK].",
+     "correctAnswer": "context"
+    },
+    {
+     "id": "scr_1790468538107_ef8dy",
+     "type": "c1_multiple_choice",
+     "options": [
+      "It helps the model understand which meaning fits",
+      "It makes the screen brighter",
+      "It increases the computer's storage",
+      "It removes all possible mistakes"
+     ],
+     "question": "Why is context useful to a language model?",
+     "explanation": "Context gives the model surrounding information that helps determine meaning.",
+     "correctAnswer": "It helps the model understand which meaning fits"
+    },
+    {
+     "id": "scr_1790468538108_ndeae",
+     "type": "content_screen",
+     "badge": "CHALLENGE",
+     "heading": "Context Also Helps With Pronouns",
+     "subheading": "Who does 'it' mean?",
+     "contentBody": "Consider: 'Maya put the book on the table because it was heavy.' Context helps us understand what 'it' refers to.",
+     "contentScreen": {
+      "badge": "CHALLENGE",
+      "quote": "",
+      "heading": "Context Also Helps With Pronouns",
+      "mediaUrl": "",
+      "subheading": "Who does 'it' mean?",
+      "contentBody": "Consider: 'Maya put the book on the table because it was heavy.' Context helps us understand what 'it' refers to.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538109_3mujb",
+     "type": "c1_multiple_choice",
+     "options": [
+      "The book",
+      "Maya",
+      "The table",
+      "The sentence"
+     ],
+     "question": "In 'Maya put the book on the table because it was heavy,' what does 'it' most likely refer to?",
+     "explanation": "The word 'heavy' most naturally describes the book in this sentence.",
+     "correctAnswer": "The book"
+    },
+    {
+     "id": "scr_1790468538110_133q7",
+     "type": "c9_true_false",
+     "options": [
+      "True",
+      "False"
+     ],
+     "question": "The surrounding words can help AI understand what a word means.",
+     "correctAnswer": "True"
+    },
+    {
+     "id": "scr_1790468538111_ltta0",
+     "type": "content_screen",
+     "badge": "MEMORY HOOK",
+     "heading": "Remember",
+     "subheading": "Meaning needs context",
+     "contentBody": "Context is the surrounding information that helps AI understand what words and sentences mean.",
+     "contentScreen": {
+      "badge": "MEMORY HOOK",
+      "quote": "",
+      "heading": "Remember",
+      "mediaUrl": "",
+      "subheading": "Meaning needs context",
+      "contentBody": "Context is the surrounding information that helps AI understand what words and sentences mean.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "les_537904",
+   "title": "What Is a Context Window?",
+   "description": "",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 3,
+   "challenges": [
+    {
+     "id": "scr_1790468538201_dapse",
+     "type": "content_screen",
+     "badge": "START",
+     "heading": "AI Cannot Read Forever",
+     "subheading": "There is a limit",
+     "contentBody": "A language model can process only a limited amount of text at one time.",
+     "contentScreen": {
+      "badge": "START",
+      "quote": "",
+      "heading": "AI Cannot Read Forever",
+      "mediaUrl": "",
+      "subheading": "There is a limit",
+      "contentBody": "A language model can process only a limited amount of text at one time.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538202_oqzs6",
+     "type": "content_screen",
+     "badge": "DEFINITION",
+     "heading": "What Is a Context Window?",
+     "subheading": "The text the model can consider",
+     "contentBody": "A context window is the amount of information a model can consider at one time when processing a request.",
+     "contentScreen": {
+      "badge": "DEFINITION",
+      "quote": "",
+      "heading": "What Is a Context Window?",
+      "mediaUrl": "",
+      "subheading": "The text the model can consider",
+      "contentBody": "A context window is the amount of information a model can consider at one time when processing a request.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538203_yvn6m",
+     "type": "c1_multiple_choice",
+     "options": [
+      "The amount of information a model can consider at one time",
+      "A window on a computer screen",
+      "A place where models store every answer forever",
+      "A tool used only for creating images"
+     ],
+     "question": "What is a context window?",
+     "explanation": "The context window limits how much information the model can consider in a single interaction.",
+     "correctAnswer": "The amount of information a model can consider at one time"
+    },
+    {
+     "id": "scr_1790468538204_db5s6",
+     "type": "c2_fill_in_blank",
+     "options": [
+      "one time",
+      "one year",
+      "one screen color",
+      "one keyboard"
+     ],
+     "question": "A context window limits how much information a model can consider at [BLANK].",
+     "correctAnswer": "one time"
+    },
+    {
+     "id": "scr_1790468538205_dtf8i",
+     "type": "content_screen",
+     "badge": "EXAMPLE",
+     "heading": "Think of It Like a Desk",
+     "subheading": "Too much paper does not fit",
+     "contentBody": "Imagine a desk with limited space. You can work with the papers on the desk, but you cannot keep putting unlimited papers there at once.",
+     "contentScreen": {
+      "badge": "EXAMPLE",
+      "quote": "",
+      "heading": "Think of It Like a Desk",
+      "mediaUrl": "",
+      "subheading": "Too much paper does not fit",
+      "contentBody": "Imagine a desk with limited space. You can work with the papers on the desk, but you cannot keep putting unlimited papers there at once.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538206_wbwxb",
+     "type": "c1_multiple_choice",
+     "options": [
+      "The relevant information may no longer fit within the available context",
+      "The model automatically becomes a different model",
+      "The keyboard stops working",
+      "Every previous answer becomes guaranteed to be correct"
+     ],
+     "question": "If a conversation becomes extremely long, what can become a problem?",
+     "explanation": "A model has a context limit, so very long inputs can make it harder to use all earlier information at once.",
+     "correctAnswer": "The relevant information may no longer fit within the available context"
+    },
+    {
+     "id": "scr_1790468538207_4ql0r",
+     "type": "content_screen",
+     "badge": "CONNECTION",
+     "heading": "Tokens and Context Windows",
+     "subheading": "They are connected",
+     "contentBody": "Context windows are measured in tokens. More tokens mean more text can fit into the model's available context.",
+     "contentScreen": {
+      "badge": "CONNECTION",
+      "quote": "",
+      "heading": "Tokens and Context Windows",
+      "mediaUrl": "",
+      "subheading": "They are connected",
+      "contentBody": "Context windows are measured in tokens. More tokens mean more text can fit into the model's available context.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538208_7vgk2",
+     "type": "c4_concept_matcher",
+     "pairs": [
+      {
+       "left": "Token",
+       "right": "A small piece of text"
+      },
+      {
+       "left": "Context window",
+       "right": "How much information can be considered at once"
+      }
+     ],
+     "question": "Match the term to its meaning."
+    },
+    {
+     "id": "scr_1790468538209_y5gjt",
+     "type": "c9_true_false",
+     "options": [
+      "True",
+      "False"
+     ],
+     "question": "A context window means a model can consider an unlimited amount of text at the same time.",
+     "correctAnswer": "False"
+    },
+    {
+     "id": "scr_1790468538210_1j38v",
+     "type": "content_screen",
+     "badge": "KEY IDEA",
+     "heading": "Why It Matters",
+     "mediaUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop",
+     "subheading": "More context is not automatically better",
+     "contentBody": "The useful information still needs to fit into the available context. Good AI systems need the right information, not just more information.",
+     "contentScreen": {
+      "badge": "KEY IDEA",
+      "quote": "",
+      "heading": "Why It Matters",
+      "mediaUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop",
+      "subheading": "More context is not automatically better",
+      "contentBody": "The useful information still needs to fit into the available context. Good AI systems need the right information, not just more information.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538211_fhc7h",
+     "type": "c1_multiple_choice",
+     "options": [
+      "It limits how much information the model can consider at one time",
+      "It controls the model's screen size",
+      "It determines the model's internet speed",
+      "It guarantees that every answer is correct"
+     ],
+     "question": "What is the main idea of a context window?",
+     "explanation": "The context window defines how much information can be considered during processing.",
+     "correctAnswer": "It limits how much information the model can consider at one time"
+    }
+   ]
+  },
+  {
+   "id": "les_537905",
+   "title": "What Is a Vector?",
+   "description": "",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 4,
+   "challenges": [
+    {
+     "id": "scr_1790468538301_fg5ii",
+     "type": "visual_lesson_screen",
+     "heading": "Chikoo Meets Numbers",
+     "dialogue": "But computers work really well with numbers!",
+     "character": "Chikoo",
+     "contentBody": "Chikoo now needs a way to represent information using numbers so computers can compare it.",
+     "visualLessonScreen": {
+      "badge": "🎬 Visual Story",
+      "quote": "",
+      "heading": "Chikoo Meets Numbers",
+      "mediaUrl": "",
+      "subheading": "",
+      "contentBody": "Chikoo now needs a way to represent information using numbers so computers can compare it.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538302_tsbyf",
+     "type": "content_screen",
+     "badge": "DEFINITION",
+     "heading": "What Is a Vector?",
+     "subheading": "A list of numbers",
+     "contentBody": "A vector is an ordered list of numbers. In AI, vectors can be used to represent information in a form that computers can calculate and compare.",
+     "contentScreen": {
+      "badge": "DEFINITION",
+      "quote": "",
+      "heading": "What Is a Vector?",
+      "mediaUrl": "",
+      "subheading": "A list of numbers",
+      "contentBody": "A vector is an ordered list of numbers. In AI, vectors can be used to represent information in a form that computers can calculate and compare.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538303_o9sxr",
+     "type": "c1_multiple_choice",
+     "options": [
+      "An ordered list of numbers",
+      "A paragraph of text",
+      "A type of image",
+      "A database table"
+     ],
+     "question": "What is a vector?",
+     "explanation": "A vector is an ordered collection of numbers.",
+     "correctAnswer": "An ordered list of numbers"
+    },
+    {
+     "id": "scr_1790468538304_emp7b",
+     "type": "c2_fill_in_blank",
+     "options": [
+      "numbers",
+      "sentences",
+      "images",
+      "websites"
+     ],
+     "question": "A vector is an ordered list of [BLANK].",
+     "correctAnswer": "numbers"
+    },
+    {
+     "id": "scr_1790468538305_79124",
+     "type": "content_screen",
+     "badge": "WHY IT MATTERS",
+     "heading": "Why Numbers?",
+     "subheading": "Computers can compare them",
+     "contentBody": "Numbers allow computers to perform mathematical calculations. This makes it possible to compare vectors and measure how similar they are.",
+     "contentScreen": {
+      "badge": "WHY IT MATTERS",
+      "quote": "",
+      "heading": "Why Numbers?",
+      "mediaUrl": "",
+      "subheading": "Computers can compare them",
+      "contentBody": "Numbers allow computers to perform mathematical calculations. This makes it possible to compare vectors and measure how similar they are.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538306_5cjsv",
+     "type": "c1_multiple_choice",
+     "options": [
+      "Computers can calculate with and compare numbers",
+      "Vectors automatically write perfect sentences",
+      "Vectors replace every AI model",
+      "Vectors are only useful for drawing"
+     ],
+     "question": "Why are vectors useful to AI systems?",
+     "explanation": "Representing information as numbers allows mathematical comparison.",
+     "correctAnswer": "Computers can calculate with and compare numbers"
+    },
+    {
+     "id": "scr_1790468538307_4rgtb",
+     "type": "content_screen",
+     "badge": "EXAMPLE",
+     "heading": "A Vector Has Positions",
+     "subheading": "Order matters",
+     "contentBody": "In a vector such as [2, 5, 8], each number has a position. Changing the numbers or their positions changes the vector.",
+     "contentScreen": {
+      "badge": "EXAMPLE",
+      "quote": "",
+      "heading": "A Vector Has Positions",
+      "mediaUrl": "",
+      "subheading": "Order matters",
+      "contentBody": "In a vector such as [2, 5, 8], each number has a position. Changing the numbers or their positions changes the vector.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538308_xjni4",
+     "type": "c9_true_false",
+     "options": [
+      "True",
+      "False"
+     ],
+     "question": "Changing the numbers in a vector can change what the vector represents.",
+     "correctAnswer": "True"
+    },
+    {
+     "id": "scr_1790468538309_fotnj",
+     "type": "c3_sentence_builder",
+     "options": [
+      "A",
+      "vector",
+      "is",
+      "an",
+      "ordered",
+      "list",
+      "of",
+      "numbers"
+     ],
+     "question": "Build the correct sentence.",
+     "correctAnswer": "A vector is an ordered list of numbers"
+    },
+    {
+     "id": "scr_1790468538310_5yyz8",
+     "type": "content_screen",
+     "badge": "MEMORY HOOK",
+     "heading": "Remember",
+     "subheading": "Numbers can represent information",
+     "contentBody": "Vector = an ordered list of numbers that can represent information for mathematical processing.",
+     "contentScreen": {
+      "badge": "MEMORY HOOK",
+      "quote": "",
+      "heading": "Remember",
+      "mediaUrl": "",
+      "subheading": "Numbers can represent information",
+      "contentBody": "Vector = an ordered list of numbers that can represent information for mathematical processing.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "les_537906",
+   "title": "What Are Embeddings?",
+   "description": "",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 5,
+   "challenges": [
+    {
+     "id": "scr_1790468538401_un2sd",
+     "type": "content_screen",
+     "badge": "START",
+     "heading": "From Meaning to Numbers",
+     "subheading": "This is where embeddings help",
+     "contentBody": "Computers do not naturally understand meaning the way humans do. AI can represent the meaning of text using numbers.",
+     "contentScreen": {
+      "badge": "START",
+      "quote": "",
+      "heading": "From Meaning to Numbers",
+      "mediaUrl": "",
+      "subheading": "This is where embeddings help",
+      "contentBody": "Computers do not naturally understand meaning the way humans do. AI can represent the meaning of text using numbers.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538402_q64g6",
+     "type": "content_screen",
+     "badge": "DEFINITION",
+     "heading": "What Is an Embedding?",
+     "subheading": "Meaning represented as numbers",
+     "contentBody": "An embedding is a numerical representation of information that captures useful patterns of meaning. For text, an embedding can represent what the text means in a vector.",
+     "contentScreen": {
+      "badge": "DEFINITION",
+      "quote": "",
+      "heading": "What Is an Embedding?",
+      "mediaUrl": "",
+      "subheading": "Meaning represented as numbers",
+      "contentBody": "An embedding is a numerical representation of information that captures useful patterns of meaning. For text, an embedding can represent what the text means in a vector.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538403_tz2jd",
+     "type": "c1_multiple_choice",
+     "options": [
+      "A numerical representation of information that captures meaning",
+      "A paragraph written by a human",
+      "A type of computer monitor",
+      "A password used by an AI model"
+     ],
+     "question": "What is an embedding?",
+     "explanation": "Embeddings represent information as numbers in a way that captures useful patterns of meaning.",
+     "correctAnswer": "A numerical representation of information that captures meaning"
+    },
+    {
+     "id": "scr_1790468538404_e3v8w",
+     "type": "c2_fill_in_blank",
+     "options": [
+      "numbers",
+      "colors",
+      "sounds",
+      "screens"
+     ],
+     "question": "An embedding represents information using [BLANK] in a vector.",
+     "correctAnswer": "numbers"
+    },
+    {
+     "id": "scr_1790468538405_ye9yr",
+     "type": "content_screen",
+     "badge": "CONNECTION",
+     "heading": "Vector vs Embedding",
+     "subheading": "Related, but not identical",
+     "contentBody": "A vector is a list of numbers. An embedding is a vector used to represent information such as meaning, features, or relationships.",
+     "contentScreen": {
+      "badge": "CONNECTION",
+      "quote": "",
+      "heading": "Vector vs Embedding",
+      "mediaUrl": "",
+      "subheading": "Related, but not identical",
+      "contentBody": "A vector is a list of numbers. An embedding is a vector used to represent information such as meaning, features, or relationships.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538406_tbcxx",
+     "type": "c4_concept_matcher",
+     "pairs": [
+      {
+       "left": "Vector",
+       "right": "An ordered list of numbers"
+      },
+      {
+       "left": "Embedding",
+       "right": "A vector representation that captures useful meaning or features"
+      }
+     ],
+     "question": "Match the term with the correct description."
+    },
+    {
+     "id": "scr_1790468538407_7zktg",
+     "type": "content_screen",
+     "badge": "KEY IDEA",
+     "heading": "Similar Meaning Can Get Similar Representations",
+     "subheading": "This unlocks powerful searches",
+     "contentBody": "Text with similar meanings can have embeddings that are close to each other in a mathematical space.",
+     "contentScreen": {
+      "badge": "KEY IDEA",
+      "quote": "",
+      "heading": "Similar Meaning Can Get Similar Representations",
+      "mediaUrl": "",
+      "subheading": "This unlocks powerful searches",
+      "contentBody": "Text with similar meanings can have embeddings that are close to each other in a mathematical space.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538408_ia3hi",
+     "type": "c1_multiple_choice",
+     "options": [
+      "They represent information numerically so similar meanings can be compared",
+      "They make every document the same",
+      "They remove all words from the database",
+      "They guarantee that every search result is correct"
+     ],
+     "question": "Why are embeddings useful for searching by meaning?",
+     "explanation": "Embeddings allow systems to compare representations of meaning mathematically.",
+     "correctAnswer": "They represent information numerically so similar meanings can be compared"
+    },
+    {
+     "id": "scr_1790468538409_thf8h",
+     "type": "c9_true_false",
+     "options": [
+      "True",
+      "False"
+     ],
+     "question": "An embedding can represent the meaning or features of text using numbers.",
+     "correctAnswer": "True"
+    },
+    {
+     "id": "scr_1790468538410_3hla7",
+     "type": "c3_sentence_builder",
+     "options": [
+      "An",
+      "embedding",
+      "represents",
+      "information",
+      "using",
+      "numbers"
+     ],
+     "question": "Build the correct sentence.",
+     "correctAnswer": "An embedding represents information using numbers"
+    },
+    {
+     "id": "scr_1790468538411_epgu4",
+     "type": "content_screen",
+     "badge": "MEMORY HOOK",
+     "heading": "Remember",
+     "subheading": "Embedding = meaning in numbers",
+     "contentBody": "An embedding is a vector representation that captures useful information about meaning or features.",
+     "contentScreen": {
+      "badge": "MEMORY HOOK",
+      "quote": "",
+      "heading": "Remember",
+      "mediaUrl": "",
+      "subheading": "Embedding = meaning in numbers",
+      "contentBody": "An embedding is a vector representation that captures useful information about meaning or features.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "les_537907",
+   "title": "How Does AI Find Similar Meaning?",
+   "description": "",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 6,
+   "challenges": [
+    {
+     "id": "scr_1790468538501_562l5",
+     "type": "content_screen",
+     "badge": "START",
+     "heading": "Same Words Are Not Required",
+     "subheading": "Meaning can be similar",
+     "contentBody": "Two pieces of text can use different words but still have a similar meaning.",
+     "contentScreen": {
+      "badge": "START",
+      "quote": "",
+      "heading": "Same Words Are Not Required",
+      "mediaUrl": "",
+      "subheading": "Meaning can be similar",
+      "contentBody": "Two pieces of text can use different words but still have a similar meaning.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538502_sn249",
+     "type": "content_screen",
+     "badge": "EXAMPLE",
+     "heading": "Look at These Two Sentences",
+     "subheading": "Different words, similar idea",
+     "contentBody": "How do I make a cake? and What are the steps for baking a cake? use different words, but they ask for a similar idea.",
+     "contentScreen": {
+      "badge": "EXAMPLE",
+      "quote": "",
+      "heading": "Look at These Two Sentences",
+      "mediaUrl": "",
+      "subheading": "Different words, similar idea",
+      "contentBody": "How do I make a cake? and What are the steps for baking a cake? use different words, but they ask for a similar idea.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538503_9q9ad",
+     "type": "c1_multiple_choice",
+     "options": [
+      "They ask for similar information about making a cake",
+      "They contain exactly the same words",
+      "They have the same number of letters",
+      "They were written by the same person"
+     ],
+     "question": "Why might these two questions be considered similar?",
+     "explanation": "The wording differs, but the intended meaning is similar.",
+     "correctAnswer": "They ask for similar information about making a cake"
+    },
+    {
+     "id": "scr_1790468538504_8nzfg",
+     "type": "content_screen",
+     "badge": "KEY IDEA",
+     "heading": "Embeddings Help Compare Meaning",
+     "subheading": "Text becomes comparable",
+     "contentBody": "An AI system can turn pieces of text into embeddings and compare those numerical representations.",
+     "contentScreen": {
+      "badge": "KEY IDEA",
+      "quote": "",
+      "heading": "Embeddings Help Compare Meaning",
+      "mediaUrl": "",
+      "subheading": "Text becomes comparable",
+      "contentBody": "An AI system can turn pieces of text into embeddings and compare those numerical representations.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538505_ymgnc",
+     "type": "c4_concept_matcher",
+     "pairs": [
+      {
+       "left": "Text",
+       "right": "The original words"
+      },
+      {
+       "left": "Embedding",
+       "right": "A numerical representation"
+      },
+      {
+       "left": "Comparison",
+       "right": "Check how similar representations are"
+      }
+     ],
+     "question": "Match the step with what happens."
+    },
+    {
+     "id": "scr_1790468538506_kirk8",
+     "type": "content_screen",
+     "badge": "IMPORTANT",
+     "heading": "Similarity Is About Meaning",
+     "subheading": "Not just matching words",
+     "contentBody": "A keyword search may look for the same words. A semantic system can compare meaning, so related ideas can match even when the exact words differ.",
+     "contentScreen": {
+      "badge": "IMPORTANT",
+      "quote": "",
+      "heading": "Similarity Is About Meaning",
+      "mediaUrl": "",
+      "subheading": "Not just matching words",
+      "contentBody": "A keyword search may look for the same words. A semantic system can compare meaning, so related ideas can match even when the exact words differ.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538507_egcp0",
+     "type": "c1_multiple_choice",
+     "options": [
+      "It can consider whether the meanings are related",
+      "It only counts the number of words",
+      "It ignores the meaning of text",
+      "It searches only for punctuation"
+     ],
+     "question": "What makes semantic similarity different from simply matching words?",
+     "explanation": "Semantic similarity focuses on meaning rather than only exact word matches.",
+     "correctAnswer": "It can consider whether the meanings are related"
+    },
+    {
+     "id": "scr_1790468538508_29ylm",
+     "type": "c2_fill_in_blank",
+     "options": [
+      "meaning",
+      "colors",
+      "fonts",
+      "file sizes"
+     ],
+     "question": "Semantic similarity focuses on similar [BLANK], not only matching words.",
+     "correctAnswer": "meaning"
+    },
+    {
+     "id": "scr_1790468538509_hfap1",
+     "type": "c9_true_false",
+     "options": [
+      "True",
+      "False"
+     ],
+     "question": "Two sentences can have similar meaning even if they use different words.",
+     "correctAnswer": "True"
+    },
+    {
+     "id": "scr_1790468538510_9g6h6",
+     "type": "c1_multiple_choice",
+     "options": [
+      "How can I learn Python? / What is a good way to learn Python?",
+      "How can I learn Python? / The sky is blue.",
+      "How can I learn Python? / My shoes are wet.",
+      "How can I learn Python? / The train arrived late."
+     ],
+     "question": "Which pair has the most similar meaning?",
+     "explanation": "Both questions ask about ways to learn Python.",
+     "correctAnswer": "How can I learn Python? / What is a good way to learn Python?"
+    },
+    {
+     "id": "scr_1790468538511_lpoea",
+     "type": "content_screen",
+     "badge": "MEMORY HOOK",
+     "heading": "Remember",
+     "subheading": "Meaning can be compared",
+     "contentBody": "Embeddings let AI systems represent text numerically so they can compare how similar different pieces of information are in meaning.",
+     "contentScreen": {
+      "badge": "MEMORY HOOK",
+      "quote": "",
+      "heading": "Remember",
+      "mediaUrl": "",
+      "subheading": "Meaning can be compared",
+      "contentBody": "Embeddings let AI systems represent text numerically so they can compare how similar different pieces of information are in meaning.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "les_537908",
+   "title": "How Does Semantic Search Work?",
+   "description": "",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 7,
+   "challenges": [
+    {
+     "id": "scr_1790468538601_fjgsp",
+     "type": "content_screen",
+     "badge": "START",
+     "heading": "Search by Meaning",
+     "subheading": "Not just exact words",
+     "contentBody": "Semantic search tries to find information that has a similar meaning to your query, even when the exact words are different.",
+     "contentScreen": {
+      "badge": "START",
+      "quote": "",
+      "heading": "Search by Meaning",
+      "mediaUrl": "",
+      "subheading": "Not just exact words",
+      "contentBody": "Semantic search tries to find information that has a similar meaning to your query, even when the exact words are different.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538602_bv5sh",
+     "type": "c1_multiple_choice",
+     "options": [
+      "The meaning of the query and information",
+      "Only exact spelling",
+      "Only the number of words",
+      "Only the file names"
+     ],
+     "question": "What does semantic search focus on?",
+     "explanation": "Semantic search uses representations of meaning to find related information.",
+     "correctAnswer": "The meaning of the query and information"
+    },
+    {
+     "id": "scr_1790468538603_go1t3",
+     "type": "content_screen",
+     "badge": "STEP 1",
+     "heading": "Step 1: Start With a Query",
+     "subheading": "What does the user want?",
+     "contentBody": "The user enters a question or search request. This is the query that the system needs to understand.",
+     "contentScreen": {
+      "badge": "STEP 1",
+      "quote": "",
+      "heading": "Step 1: Start With a Query",
+      "mediaUrl": "",
+      "subheading": "What does the user want?",
+      "contentBody": "The user enters a question or search request. This is the query that the system needs to understand.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538604_lex4y",
+     "type": "content_screen",
+     "badge": "STEP 2",
+     "heading": "Step 2: Create an Embedding",
+     "subheading": "Turn meaning into numbers",
+     "contentBody": "The system converts the query into an embedding so its meaning can be represented numerically.",
+     "contentScreen": {
+      "badge": "STEP 2",
+      "quote": "",
+      "heading": "Step 2: Create an Embedding",
+      "mediaUrl": "",
+      "subheading": "Turn meaning into numbers",
+      "contentBody": "The system converts the query into an embedding so its meaning can be represented numerically.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538605_404bo",
+     "type": "c7_sequence_builder",
+     "steps": [
+      "User enters a query",
+      "The query is converted into an embedding",
+      "The embedding is compared with stored information"
+     ],
+     "question": "Put the first three semantic search steps in the correct order.",
+     "correctOrder": [
+      "User enters a query",
+      "The query is converted into an embedding",
+      "The embedding is compared with stored information"
+     ]
+    },
+    {
+     "id": "scr_1790468538606_dj021",
+     "type": "content_screen",
+     "badge": "STEP 3",
+     "heading": "Step 3: Compare Representations",
+     "subheading": "Find similar meaning",
+     "contentBody": "The system compares the query embedding with embeddings of stored information. It looks for information that is mathematically similar.",
+     "contentScreen": {
+      "badge": "STEP 3",
+      "quote": "",
+      "heading": "Step 3: Compare Representations",
+      "mediaUrl": "",
+      "subheading": "Find similar meaning",
+      "contentBody": "The system compares the query embedding with embeddings of stored information. It looks for information that is mathematically similar.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538607_8x30v",
+     "type": "c1_multiple_choice",
+     "options": [
+      "Information with similar meaning",
+      "Documents with the largest font",
+      "Files with the shortest names",
+      "Only exact copies of the query"
+     ],
+     "question": "What is the system looking for when it compares embeddings?",
+     "explanation": "Semantic search compares representations to find related meaning.",
+     "correctAnswer": "Information with similar meaning"
+    },
+    {
+     "id": "scr_1790468538608_z2r4o",
+     "type": "content_screen",
+     "badge": "STEP 4",
+     "heading": "Step 4: Return Relevant Information",
+     "subheading": "Give the user useful results",
+     "contentBody": "The system returns information whose meaning is relevant to the query.",
+     "contentScreen": {
+      "badge": "STEP 4",
+      "quote": "",
+      "heading": "Step 4: Return Relevant Information",
+      "mediaUrl": "",
+      "subheading": "Give the user useful results",
+      "contentBody": "The system returns information whose meaning is relevant to the query.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538609_59f9f",
+     "type": "c6_timeline_sort",
+     "items": [
+      "User enters a query",
+      "Query becomes an embedding",
+      "Embeddings are compared",
+      "Relevant information is returned"
+     ],
+     "question": "Put the semantic search process in order.",
+     "correctOrder": [
+      "User enters a query",
+      "Query becomes an embedding",
+      "Embeddings are compared",
+      "Relevant information is returned"
+     ]
+    },
+    {
+     "id": "scr_1790468538610_jmo81",
+     "type": "c2_fill_in_blank",
+     "options": [
+      "meaning",
+      "screen size",
+      "font",
+      "file color"
+     ],
+     "question": "Semantic search looks for information with similar [BLANK].",
+     "correctAnswer": "meaning"
+    },
+    {
+     "id": "scr_1790468538611_m4leh",
+     "type": "content_screen",
+     "badge": "COMPARE",
+     "heading": "Keyword Search vs Semantic Search",
+     "subheading": "Two different ideas",
+     "contentBody": "Keyword search mainly looks for matching words. Semantic search tries to find related meaning, even when the wording is different.",
+     "contentScreen": {
+      "badge": "COMPARE",
+      "quote": "",
+      "heading": "Keyword Search vs Semantic Search",
+      "mediaUrl": "",
+      "subheading": "Two different ideas",
+      "contentBody": "Keyword search mainly looks for matching words. Semantic search tries to find related meaning, even when the wording is different.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538612_m2l3m",
+     "type": "c4_concept_matcher",
+     "pairs": [
+      {
+       "left": "Keyword search",
+       "right": "Matching words"
+      },
+      {
+       "left": "Semantic search",
+       "right": "Related meaning"
+      }
+     ],
+     "question": "Match each search type with its focus."
+    },
+    {
+     "id": "scr_1790468538613_b9a7t",
+     "type": "c1_multiple_choice",
+     "options": [
+      "The two phrases have related meaning",
+      "The phrases have exactly the same words",
+      "Both phrases have the same number of letters",
+      "The result has a larger font"
+     ],
+     "question": "You search 'ways to stay fit' and a result says 'healthy exercise routines.' Why could semantic search consider it relevant?",
+     "explanation": "Semantic search can connect different wording when the underlying meaning is related.",
+     "correctAnswer": "The two phrases have related meaning"
+    },
+    {
+     "id": "scr_1790468538614_0gkch",
+     "type": "content_screen",
+     "badge": "MEMORY HOOK",
+     "heading": "Remember the Pipeline",
+     "subheading": "Query → meaning → match",
+     "contentBody": "Semantic search turns a query into a representation, compares it with stored representations, and retrieves information with related meaning.",
+     "contentScreen": {
+      "badge": "MEMORY HOOK",
+      "quote": "",
+      "heading": "Remember the Pipeline",
+      "mediaUrl": "",
+      "subheading": "Query → meaning → match",
+      "contentBody": "Semantic search turns a query into a representation, compares it with stored representations, and retrieves information with related meaning.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "les_537909",
+   "title": "Why Does AI Need the Right Context?",
+   "description": "",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 8,
+   "challenges": [
+    {
+     "id": "scr_1790468538701_le047",
+     "type": "content_screen",
+     "badge": "START",
+     "heading": "More Information Is Not Always Better",
+     "subheading": "The right information matters",
+     "contentBody": "AI works with the information it receives. If the useful context is missing, incomplete, or unrelated, the answer can suffer.",
+     "contentScreen": {
+      "badge": "START",
+      "quote": "",
+      "heading": "More Information Is Not Always Better",
+      "mediaUrl": "",
+      "subheading": "The right information matters",
+      "contentBody": "AI works with the information it receives. If the useful context is missing, incomplete, or unrelated, the answer can suffer.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538702_zomrn",
+     "type": "c1_multiple_choice",
+     "options": [
+      "Useful context gives the model information that helps with the task",
+      "Context automatically makes every answer correct",
+      "Context replaces the AI model",
+      "Context removes the need for any instructions"
+     ],
+     "question": "Why does AI need useful context?",
+     "explanation": "Relevant context gives the model information it can use when producing an answer.",
+     "correctAnswer": "Useful context gives the model information that helps with the task"
+    },
+    {
+     "id": "scr_1790468538703_1ejz2",
+     "type": "content_screen",
+     "badge": "EXAMPLE",
+     "heading": "Relevant vs Irrelevant Context",
+     "subheading": "Choose what helps",
+     "contentBody": "If you ask about a school's science exam, information about the school's science syllabus is useful. A random shopping list is not.",
+     "contentScreen": {
+      "badge": "EXAMPLE",
+      "quote": "",
+      "heading": "Relevant vs Irrelevant Context",
+      "mediaUrl": "",
+      "subheading": "Choose what helps",
+      "contentBody": "If you ask about a school's science exam, information about the school's science syllabus is useful. A random shopping list is not.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538704_vxo2s",
+     "type": "c5_bucket_sort",
+     "items": [
+      {
+       "text": "The science exam syllabus",
+       "correctBucket": "Useful context"
+      },
+      {
+       "text": "The exam date",
+       "correctBucket": "Useful context"
+      },
+      {
+       "text": "A list of pizza toppings",
+       "correctBucket": "Irrelevant context"
+      },
+      {
+       "text": "A shopping receipt",
+       "correctBucket": "Irrelevant context"
+      }
+     ],
+     "buckets": [
+      "Useful context",
+      "Irrelevant context"
+     ],
+     "question": "Sort each piece of information for a question about a school's science exam."
+    },
+    {
+     "id": "scr_1790468538705_j01bh",
+     "type": "content_screen",
+     "badge": "KEY IDEA",
+     "heading": "Missing Context Can Cause Problems",
+     "subheading": "AI only has what it can use",
+     "contentBody": "If an important detail is missing from the available context, the model may not have enough information to give the answer you expect.",
+     "contentScreen": {
+      "badge": "KEY IDEA",
+      "quote": "",
+      "heading": "Missing Context Can Cause Problems",
+      "mediaUrl": "",
+      "subheading": "AI only has what it can use",
+      "contentBody": "If an important detail is missing from the available context, the model may not have enough information to give the answer you expect.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538706_52sqc",
+     "type": "c1_multiple_choice",
+     "options": [
+      "The exam timetable or date",
+      "The student's favorite color",
+      "The computer's wallpaper",
+      "The size of the keyboard"
+     ],
+     "question": "A student asks, 'When is my exam?' but gives no exam timetable. What important information is missing?",
+     "explanation": "The model needs the relevant exam information to answer the question.",
+     "correctAnswer": "The exam timetable or date"
+    },
+    {
+     "id": "scr_1790468538707_skwyu",
+     "type": "content_screen",
+     "badge": "CONNECTION",
+     "heading": "Context Can Be Retrieved",
+     "subheading": "This connects to semantic search",
+     "contentBody": "A system can search a collection of information, retrieve relevant pieces, and give them to an AI model as context.",
+     "contentScreen": {
+      "badge": "CONNECTION",
+      "quote": "",
+      "heading": "Context Can Be Retrieved",
+      "mediaUrl": "",
+      "subheading": "This connects to semantic search",
+      "contentBody": "A system can search a collection of information, retrieve relevant pieces, and give them to an AI model as context.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538708_flg9j",
+     "type": "c7_sequence_builder",
+     "steps": [
+      "User asks a question",
+      "System finds relevant information",
+      "Relevant information is given to the AI",
+      "AI uses the information to answer"
+     ],
+     "question": "Put this simple context-retrieval process in order.",
+     "correctOrder": [
+      "User asks a question",
+      "System finds relevant information",
+      "Relevant information is given to the AI",
+      "AI uses the information to answer"
+     ]
+    },
+    {
+     "id": "scr_1790468538709_xf79i",
+     "type": "c9_true_false",
+     "options": [
+      "True",
+      "False"
+     ],
+     "question": "Giving an AI more random information is always better than giving it relevant information.",
+     "correctAnswer": "False"
+    },
+    {
+     "id": "scr_1790468538710_xiu76",
+     "type": "c1_multiple_choice",
+     "options": [
+      "The school's attendance policy document",
+      "A random recipe",
+      "A football score from another country",
+      "A list of unrelated products"
+     ],
+     "question": "What is the best context for answering a question about a school's attendance policy?",
+     "explanation": "The school's policy is directly relevant to the question.",
+     "correctAnswer": "The school's attendance policy document"
+    },
+    {
+     "id": "scr_1790468538711_yrcxk",
+     "type": "content_screen",
+     "badge": "BIG PICTURE",
+     "heading": "The Big Connection",
+     "subheading": "Why this matters for modern AI",
+     "contentBody": "Language models work with tokens and context. Embeddings help represent meaning. Semantic search helps find relevant information. Together, these ideas help AI systems work with useful context.",
+     "contentScreen": {
+      "badge": "BIG PICTURE",
+      "quote": "",
+      "heading": "The Big Connection",
+      "mediaUrl": "",
+      "subheading": "Why this matters for modern AI",
+      "contentBody": "Language models work with tokens and context. Embeddings help represent meaning. Semantic search helps find relevant information. Together, these ideas help AI systems work with useful context.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538712_j4z1f",
+     "type": "c4_concept_matcher",
+     "pairs": [
+      {
+       "left": "Token",
+       "right": "A small piece of text"
+      },
+      {
+       "left": "Context",
+       "right": "Surrounding information that helps explain meaning"
+      },
+      {
+       "left": "Embedding",
+       "right": "A numerical representation of meaning or features"
+      },
+      {
+       "left": "Semantic search",
+       "right": "Finding information by related meaning"
+      }
+     ],
+     "question": "Match each concept with its role."
+    },
+    {
+     "id": "scr_1790468538713_mz4ut",
+     "type": "content_screen",
+     "badge": "MEMORY HOOK",
+     "heading": "Unit 3 Complete",
+     "subheading": "You can now follow the chain",
+     "contentBody": "Language models work with tokens. Context helps them understand language. Vectors and embeddings represent information as numbers. Semantic search uses those representations to find related meaning. The right context helps AI produce useful results.",
+     "contentScreen": {
+      "badge": "MEMORY HOOK",
+      "quote": "",
+      "heading": "Unit 3 Complete",
+      "mediaUrl": "",
+      "subheading": "You can now follow the chain",
+      "contentBody": "Language models work with tokens. Context helps them understand language. Vectors and embeddings represent information as numbers. Semantic search uses those representations to find related meaning. The right context helps AI produce useful results.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468538714_tt25p",
+     "type": "content_screen",
+     "badge": "LANGUAGE EXPLORER",
+     "heading": "Language Explorer Unlocked!",
+     "xpReward": 100,
+     "contentScreen": {
+      "badge": "LANGUAGE EXPLORER",
+      "quote": "",
+      "heading": "Language Explorer Unlocked!",
+      "mediaUrl": "",
+      "subheading": "",
+      "contentBody": "",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     },
+     "celebrationText": "You now understand the building blocks behind how AI works with language and meaning!"
+    }
+   ]
+  }
+ ]
+}

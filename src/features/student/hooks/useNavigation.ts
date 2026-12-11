@@ -1,4 +1,5 @@
 import { useState, useCallback, useEffect } from 'react';
+import { syncRobotsMeta } from '../../../lib/robotsMeta';
 
 export function useNavigation() {
   const [currentPath, setCurrentPath] = useState(() => window.location.pathname);
@@ -15,6 +16,11 @@ export function useNavigation() {
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
+
+  // robots meta follows SPA navigation (only exactly /signup is indexable)
+  useEffect(() => {
+    syncRobotsMeta(currentPath);
+  }, [currentPath]);
 
   return { currentPath, navigateTo };
 }

@@ -1,0 +1,184 @@
+UNIT 4  module=mod_627598 desc='Beginner|lessons:les_627599,les_627600,les_627601,les_627602,les_627603,les_627604,les_627605,les_627606,les_627607,les_627608'
+
+=== 4.1 'Why Does AI Need External Information?' id=les_627599 diff=Easy xp=100 screens=8 desc=''
+[4.1 s1] content_screen | AI Does Not Know Everything | 'A language model learns patterns from its training data, but a question may require information that is new, private, or not included in what the model knows.' | hl='' q='' btm='' media=False
+[4.1 s2] c1_multiple_choice | Q: Why might an AI model need external information? | opts=['The answer may depend on information outside what the model can use', 'The model cannot process any language', 'The model only works with images', 'External information automatically makes every answer correct'] | ans='The answer may depend on information outside what the model can use'
+      expl: "Some questions require information that is new, private, or outside the model's available knowledge."  audio=False  extra=[]
+[4.1 s3] content_screen | Imagine a School Assistant | "Suppose you ask an AI, 'When does our school library close?' The answer may be inside the school's latest policy document." | hl='' q='' btm='' media=False
+[4.1 s4] c1_multiple_choice | Q: What would help the AI answer the library question? | opts=["The school's current library policy", 'A random recipe', 'An unrelated news article', 'A list of movie names'] | ans="The school's current library policy"
+      expl: 'The current policy contains information directly related to the question.'  audio=False  extra=[]
+[4.1 s5] content_screen | Find Information First | 'One approach is to first find relevant information and then give that information to the AI model as context.' | hl='' q='' btm='' media=False
+[4.1 s6] c2_fill_in_blank | Q: A system can first find relevant information and give it to the AI as [BLANK]. | opts=['context', 'hardware', 'pixels', 'passwords'] | ans='context'
+      expl: ''  audio=False  extra=[]
+[4.1 s7] c9_true_false | Q: Every question can always be answered correctly using only the model's internal knowledge. | opts=['True', 'False'] | ans='False'
+      expl: ''  audio=False  extra=[]
+[4.1 s8] content_screen | The Big Idea | 'Modern AI systems can combine search or retrieval with language generation. This idea leads us to Retrieval-Augmented Generation.' | hl='' q='' btm='' media=False
+
+=== 4.2 'What Is RAG?' id=les_627600 diff=Easy xp=100 screens=10 desc=''
+[4.2 s1] content_screen | Meet RAG | 'RAG stands for Retrieval-Augmented Generation. It is a system that retrieves useful information and gives it to an AI model before the model generates an answer.' | hl='' q='' btm='' media=False
+[4.2 s2] c1_multiple_choice | Q: What does RAG stand for? | opts=['Retrieval-Augmented Generation', 'Random Answer Generator', 'Rapid AI Guidance', 'Retrained Automatic Generation'] | ans='Retrieval-Augmented Generation'
+      expl: 'RAG means Retrieval-Augmented Generation.'  audio=False  extra=[]
+[4.2 s3] c2_fill_in_blank | Q: RAG retrieves useful information and gives it to the AI as [BLANK]. | opts=['context', 'code', 'pixels', 'noise'] | ans='context'
+      expl: ''  audio=False  extra=[]
+[4.2 s4] content_screen | RAG Has Two Main Ideas | 'First, the system retrieves useful information. Then, the language model uses that information to generate an answer.' | hl='' q='' btm='' media=False
+[4.2 s5] c4_concept_matcher | Q: Match each part of RAG with its job. | opts=[] | ans=None | pairs=[('Retrieval', 'Find useful information'), ('Generation', 'Create the answer')]
+      expl: ''  audio=False  extra=[]
+[4.2 s6] c7_sequence_builder | Q: Put the basic RAG process in order. | opts=[] | ans=None | steps=['User asks a question', 'System retrieves relevant information', 'Information is given to the AI model', 'AI generates an answer'] order=['User asks a question', 'System retrieves relevant information', 'Information is given to the AI model', 'AI generates an answer']
+      expl: ''  audio=False  extra=[]
+[4.2 s7] content_screen | RAG Does Not Retrain the Model | 'RAG gives information to the model during a request. It does not normally retrain the model or permanently change its weights.' | hl='' q='' btm='' media=False
+[4.2 s8] c9_true_false | Q: RAG normally retrains the language model every time it retrieves information. | opts=['True', 'False'] | ans='False'
+      expl: ''  audio=False  extra=[]
+[4.2 s9] c1_multiple_choice | Q: What is the simplest way to remember RAG? | opts=['Find useful information, give it to the model, then generate', 'Train the model again for every question', 'Only search the internet and show the results', 'Convert every document into an image'] | ans='Find useful information, give it to the model, then generate'
+      expl: 'RAG combines retrieval with generation.'  audio=False  extra=[]
+[4.2 s10] content_screen | Remember | 'RAG retrieves relevant information and gives it to a language model so the model can use that information while generating an answer.' | hl='' q='' btm='' media=False
+
+=== 4.3 'How Does RAG Use Documents?' id=les_627601 diff=Easy xp=100 screens=11 desc=''
+[4.3 s1] content_screen | Give AI Your Knowledge | 'A RAG system can work with documents such as notes, manuals, school material, company documents, or FAQs.' | hl='' q='' btm='' media=False
+[4.3 s2] c1_multiple_choice | Q: Which could be a source for a RAG system? | opts=["A company's internal help document", "Only the model's screen", 'Only a keyboard', 'A computer mouse'] | ans="A company's internal help document"
+      expl: 'RAG systems can retrieve information from collections of documents.'  audio=False  extra=[]
+[4.3 s3] content_screen | But Documents Are Large | 'Giving an entire large document to the model for every question may be inefficient. A RAG system needs a way to find the useful parts.' | hl='' q='' btm='' media=False
+[4.3 s4] c1_multiple_choice | Q: Why does a RAG system need retrieval? | opts=['To find the parts of the documents that are useful for the question', 'To make documents colorful', 'To permanently train the model', 'To delete information from the documents'] | ans='To find the parts of the documents that are useful for the question'
+      expl: 'Retrieval helps select relevant information instead of using everything.'  audio=False  extra=[]
+[4.3 s5] content_screen | Break Documents Into Chunks | 'A document can be divided into smaller sections called chunks. The system can then search these chunks for relevant information.' | hl='' q='' btm='' media=False
+[4.3 s6] c2_fill_in_blank | Q: A large document can be divided into smaller pieces called [BLANK]. | opts=['chunks', 'tokens', 'screens', 'pixels'] | ans='chunks'
+      expl: ''  audio=False  extra=[]
+[4.3 s7] content_screen | Chunking | 'Imagine a 50-page science guide. Instead of treating it as one giant block, a system can split it into smaller sections such as chapters, topics, or passages.' | hl='' q='' btm='' media=False
+[4.3 s8] c4_concept_matcher | Q: Match the term with its role. | opts=[] | ans=None | pairs=[('Document', 'A larger source of information'), ('Chunk', 'A smaller piece of a document'), ('Retrieval', 'Finding useful pieces')]
+      expl: ''  audio=False  extra=[]
+[4.3 s9] c7_sequence_builder | Q: Put these document preparation steps in order. | opts=[] | ans=None | steps=['Start with a document', 'Split the document into chunks', 'Represent the chunks for searching', 'Retrieve relevant chunks'] order=['Start with a document', 'Split the document into chunks', 'Represent the chunks for searching', 'Retrieve relevant chunks']
+      expl: ''  audio=False  extra=[]
+[4.3 s10] c9_true_false | Q: Chunking means dividing a large document into smaller pieces. | opts=['True', 'False'] | ans='True'
+      expl: ''  audio=False  extra=[]
+[4.3 s11] content_screen | Remember | 'RAG systems often break large documents into smaller chunks so relevant information can be found more easily.' | hl='' q='' btm='' media=False
+
+=== 4.4 'How Does RAG Retrieve Information?' id=les_627602 diff=Easy xp=100 screens=10 desc=''
+[4.4 s1] content_screen | Finding the Right Chunk | 'When a user asks a question, the RAG system needs to find which chunks contain information related to that question.' | hl='' q='' btm='' media=False
+[4.4 s2] content_screen | Turn the Query Into Meaning | "The user's question can be converted into an embedding. Stored document chunks can also have embeddings." | hl='' q='' btm='' media=False
+[4.4 s3] c1_multiple_choice | Q: Why can embeddings help RAG retrieve information? | opts=['They allow the system to compare representations of meaning', 'They automatically write the final answer', 'They replace all documents', 'They guarantee every retrieved chunk is correct'] | ans='They allow the system to compare representations of meaning'
+      expl: 'Embeddings allow the system to compare the meaning of a query with stored information.'  audio=False  extra=[]
+[4.4 s4] content_screen | Compare the Query With Chunks | 'The system compares the query representation with representations of stored chunks and identifies chunks that are similar or relevant.' | hl='' q='' btm='' media=False
+[4.4 s5] c4_concept_matcher | Q: Match each part of the retrieval process. | opts=[] | ans=None | pairs=[('Query', 'What the user asks'), ('Embedding', 'Numerical representation'), ('Chunk', 'A piece of stored information'), ('Similarity', 'How closely representations are related')]
+      expl: ''  audio=False  extra=[]
+[4.4 s6] c7_sequence_builder | Q: Put the retrieval process in order. | opts=[] | ans=None | steps=['User asks a question', 'Question is represented as an embedding', 'The embedding is compared with stored chunk embeddings', 'Relevant chunks are selected'] order=['User asks a question', 'Question is represented as an embedding', 'The embedding is compared with stored chunk embeddings', 'Relevant chunks are selected']
+      expl: ''  audio=False  extra=[]
+[4.4 s7] c2_fill_in_blank | Q: RAG retrieves information by looking for chunks that are relevant to the user's [BLANK]. | opts=['question', 'screen', 'keyboard', 'font'] | ans='question'
+      expl: ''  audio=False  extra=[]
+[4.4 s8] content_screen | Top Results | 'A retrieval system can select the most relevant chunks instead of sending every stored document to the model.' | hl='' q='' btm='' media=False
+[4.4 s9] c1_multiple_choice | Q: Why might a RAG system retrieve only a few relevant chunks? | opts=['To give the model focused information for the question', 'To hide all information from the model', 'To permanently delete other documents', 'To make the model forget its language ability'] | ans='To give the model focused information for the question'
+      expl: 'Relevant chunks provide focused context for the generation step.'  audio=False  extra=[]
+[4.4 s10] content_screen | Remember | 'RAG uses retrieval to find relevant pieces of stored information before asking the language model to generate an answer.' | hl='' q='' btm='' media=False
+
+=== 4.5 'What Is a Vector Database?' id=les_627603 diff=Easy xp=100 screens=11 desc=''
+[4.5 s1] content_screen | Where Do Embeddings Go? | 'RAG systems often need to store many embeddings so they can search through them efficiently.' | hl='' q='' btm='' media=False
+[4.5 s2] content_screen | What Is a Vector Database? | 'A vector database stores vectors and supports searching for vectors that are similar to a query vector.' | hl='' q='' btm='' media=False
+[4.5 s3] c1_multiple_choice | Q: What is a vector database used for? | opts=['Storing vectors and searching for similar vectors', 'Only storing photographs', 'Writing the final AI answer', 'Training every language model from scratch'] | ans='Storing vectors and searching for similar vectors'
+      expl: 'Vector databases are designed to store and search vector representations.'  audio=False  extra=[]
+[4.5 s4] c2_fill_in_blank | Q: A vector database can store [BLANK] and help search for similar ones. | opts=['vectors', 'screens', 'passwords', 'keyboards'] | ans='vectors'
+      expl: ''  audio=False  extra=[]
+[4.5 s5] content_screen | RAG Storage Flow | 'Documents can be split into chunks. The chunks can be converted into embeddings. Those embeddings can then be stored for retrieval.' | hl='' q='' btm='' media=False
+[4.5 s6] c7_sequence_builder | Q: Put the basic storage process in order. | opts=[] | ans=None | steps=['Start with documents', 'Split documents into chunks', 'Create embeddings for the chunks', 'Store the embeddings for retrieval'] order=['Start with documents', 'Split documents into chunks', 'Create embeddings for the chunks', 'Store the embeddings for retrieval']
+      expl: ''  audio=False  extra=[]
+[4.5 s7] c4_concept_matcher | Q: Match each component with its role. | opts=[] | ans=None | pairs=[('Document', 'Source information'), ('Chunk', 'Smaller piece of the document'), ('Embedding', 'Numerical representation'), ('Vector database', 'Stores and searches vector representations')]
+      expl: ''  audio=False  extra=[]
+[4.5 s8] content_screen | Then a User Asks a Question | 'The question is converted into an embedding. The system searches the stored vectors for relevant matches.' | hl='' q='' btm='' media=False
+[4.5 s9] c1_multiple_choice | Q: What happens when the user asks a question in this system? | opts=['The query can be represented as a vector and compared with stored vectors', 'Every document must always be sent to the model', 'The documents are automatically deleted', 'The model is retrained from scratch'] | ans='The query can be represented as a vector and compared with stored vectors'
+      expl: 'Vector search can compare the query representation with stored document representations.'  audio=False  extra=[]
+[4.5 s10] c9_true_false | Q: A vector database itself is the language model that writes the final answer. | opts=['True', 'False'] | ans='False'
+      expl: ''  audio=False  extra=[]
+[4.5 s11] content_screen | Remember | 'A vector database can store embeddings and help a RAG system find information with similar meaning.' | hl='' q='' btm='' media=False
+
+=== 4.6 'How Does RAG Generate an Answer?' id=les_627604 diff=Easy xp=100 screens=11 desc=''
+[4.6 s1] content_screen | We Found the Information | 'Retrieval is only one part of RAG. The retrieved information now needs to be given to the language model.' | hl='' q='' btm='' media=False
+[4.6 s2] content_screen | Retrieved Information Becomes Context | "The relevant chunks retrieved from the knowledge source can be placed into the model's context along with the user's question." | hl='' q='' btm='' media=False
+[4.6 s3] c1_multiple_choice | Q: What happens to useful retrieved chunks in a RAG system? | opts=['They can be provided to the language model as context', 'They are always deleted', 'They are turned into computer hardware', 'They automatically become new model weights'] | ans='They can be provided to the language model as context'
+      expl: 'Retrieved information is used as context for generation.'  audio=False  extra=[]
+[4.6 s4] content_screen | The Model Uses the Context | 'The language model receives the question together with the retrieved context and uses both while generating its response.' | hl='' q='' btm='' media=False
+[4.6 s5] c7_sequence_builder | Q: Put the answer-generation part of RAG in order. | opts=[] | ans=None | steps=['Retrieve relevant chunks', 'Place the chunks into the available context', 'Give the question and context to the model', 'Generate the answer'] order=['Retrieve relevant chunks', 'Place the chunks into the available context', 'Give the question and context to the model', 'Generate the answer']
+      expl: ''  audio=False  extra=[]
+[4.6 s6] content_screen | A Simple Example | "Student: 'Can I bring a calculator?' RAG retrieves the relevant exam-policy section. The model reads that context and generates an answer based on it." | hl='' q='' btm='' media=False
+[4.6 s7] c1_multiple_choice | Q: Why is the exam-policy chunk useful in this example? | opts=["It contains information related to the student's question", "It makes the AI's screen larger", 'It trains the model permanently', "It changes the student's question"] | ans="It contains information related to the student's question"
+      expl: 'Relevant retrieved context gives the model information connected to the question.'  audio=False  extra=[]
+[4.6 s8] content_screen | The Complete RAG Loop | 'Question → retrieve relevant information → add it as context → generate an answer.' | hl='' q='' btm='' media=False
+[4.6 s9] c6_timeline_sort | Q: Put the complete RAG process in order. | opts=[] | ans=None | steps=['User asks a question', 'System retrieves relevant information', 'Retrieved information becomes context', 'Language model generates an answer'] order=['User asks a question', 'System retrieves relevant information', 'Retrieved information becomes context', 'Language model generates an answer']
+      expl: ''  audio=False  extra=[]
+[4.6 s10] c9_true_false | Q: In RAG, retrieval happens before the model uses the retrieved information to generate the answer. | opts=['True', 'False'] | ans='True'
+      expl: ''  audio=False  extra=[]
+[4.6 s11] content_screen | Remember | 'RAG connects information retrieval with language generation so the model can use relevant external information while answering.' | hl='' q='' btm='' media=False
+
+=== 4.7 'What Does Grounding Mean?' id=les_627605 diff=Easy xp=100 screens=11 desc=''
+[4.7 s1] content_screen | Can We Support the Answer? | 'When an AI answer is based on retrieved information, we can connect the answer to the information that supports it.' | hl='' q='' btm='' media=False
+[4.7 s2] content_screen | What Is Grounding? | 'Grounding means generating an answer using relevant information from a source rather than relying only on unsupported generation.' | hl='' q='' btm='' media=False
+[4.7 s3] c1_multiple_choice | Q: What does grounding mean in an AI system? | opts=['Connecting an answer to relevant supporting information', 'Making the AI physically touch the ground', "Deleting the model's training data", 'Making every answer extremely long'] | ans='Connecting an answer to relevant supporting information'
+      expl: 'Grounding connects generated responses with relevant information from a source.'  audio=False  extra=[]
+[4.7 s4] content_screen | Why Does Grounding Matter? | 'If an AI answers a question using relevant source information, the user has a clearer basis for understanding where the answer came from.' | hl='' q='' btm='' media=False
+[4.7 s5] c1_multiple_choice | Q: Which answer is better supported? | opts=['An answer that points to the relevant school policy', 'An answer that gives a confident guess with no source', 'An answer unrelated to the question', 'An answer made from random information'] | ans='An answer that points to the relevant school policy'
+      expl: 'The policy provides supporting information for the answer.'  audio=False  extra=[]
+[4.7 s6] content_screen | Citations Can Help | 'A RAG application can show which document or source supplied the retrieved information. This can help users inspect the basis of an answer.' | hl='' q='' btm='' media=False
+[4.7 s7] c4_concept_matcher | Q: Match each idea with its role. | opts=[] | ans=None | pairs=[('Source', 'Where information comes from'), ('Retrieved chunk', 'Relevant piece of source information'), ('Citation', 'A reference showing the supporting source')]
+      expl: ''  audio=False  extra=[]
+[4.7 s8] c9_true_false | Q: Showing a source can help a user inspect the information behind an AI answer. | opts=['True', 'False'] | ans='True'
+      expl: ''  audio=False  extra=[]
+[4.7 s9] content_screen | Grounding Is Not Magic | 'If the system retrieves irrelevant or incorrect information, the model may use that information too. Good retrieval is therefore important.' | hl='' q='' btm='' media=False
+[4.7 s10] c1_multiple_choice | Q: What can happen if a RAG system retrieves irrelevant information? | opts=['The generated answer may be less useful or incorrect', 'The answer is guaranteed to become perfect', 'The model automatically learns a new language', 'The document becomes permanently correct'] | ans='The generated answer may be less useful or incorrect'
+      expl: 'The model depends on the context it receives, so poor retrieval can hurt the answer.'  audio=False  extra=[]
+[4.7 s11] content_screen | Remember | 'Grounding connects AI generation to relevant source information. Good retrieval is essential for good grounding.' | hl='' q='' btm='' media=False
+
+=== 4.8 'RAG vs Fine-Tuning' id=les_627606 diff=Easy xp=100 screens=11 desc=''
+[4.8 s1] content_screen | Two Ways to Adapt AI | 'RAG gives a model relevant information during a request. Fine-tuning changes the model by training it further on examples.' | hl='' q='' btm='' media=False
+[4.8 s2] c4_concept_matcher | Q: Match each approach with what it does. | opts=[] | ans=None | pairs=[('RAG', 'Provides retrieved information as context'), ('Fine-tuning', 'Further trains the model on examples')]
+      expl: ''  audio=False  extra=[]
+[4.8 s3] c1_multiple_choice | Q: Which approach is designed to retrieve current information from a document collection during a request? | opts=['RAG', 'Fine-tuning', 'Screen recording', 'Image compression'] | ans='RAG'
+      expl: 'RAG retrieves information at request time and provides it as context.'  audio=False  extra=[]
+[4.8 s4] content_screen | RAG Changes the Context | 'With RAG, the same model can receive different retrieved documents for different questions.' | hl='' q='' btm='' media=False
+[4.8 s5] content_screen | Fine-Tuning Changes the Model | 'Fine-tuning trains a model further using a selected dataset so its behavior or capabilities can change.' | hl='' q='' btm='' media=False
+[4.8 s6] c1_multiple_choice | Q: Which statement describes fine-tuning? | opts=['Further training a model on a selected set of examples', 'Searching a document without using a model', 'Changing the color of an AI application', 'Splitting a document into screens'] | ans='Further training a model on a selected set of examples'
+      expl: 'Fine-tuning involves additional training on selected examples.'  audio=False  extra=[]
+[4.8 s7] c5_bucket_sort | Q: Sort each action into RAG or Fine-tuning. | opts=[] | ans=None | buckets={"items": [{"text": "Retrieve a relevant company policy during a question", "correctBucket": "RAG"}, {"text": "Give a model additional training examples", "correctBucket": "Fine-tuning"}, {"text": "Add retrieved document chunks to the model's context", "correctBucket": "RAG"}, {"text": "Train the mo
+      expl: ''  audio=False  extra=[]
+[4.8 s8] content_screen | They Can Also Work Together | 'An AI application can use a fine-tuned model and also use RAG when it needs external information.' | hl='' q='' btm='' media=False
+[4.8 s9] c9_true_false | Q: RAG and fine-tuning are exactly the same process. | opts=['True', 'False'] | ans='False'
+      expl: ''  audio=False  extra=[]
+[4.8 s10] c3_sentence_builder | Q: Build the correct sentence. | opts=['RAG', 'retrieves', 'information', 'while', 'fine-tuning', 'further', 'trains', 'a', 'model'] | ans='RAG retrieves information while fine-tuning further trains a model' | target=None chips=None dis=None
+      expl: ''  audio=False  extra=[]
+[4.8 s11] content_screen | Remember | 'RAG gives the model useful information during a request. Fine-tuning further trains the model.' | hl='' q='' btm='' media=False
+
+=== 4.9 'What Can Go Wrong With RAG?' id=les_627607 diff=Easy xp=100 screens=12 desc=''
+[4.9 s1] content_screen | RAG Is Powerful | 'RAG can improve access to useful information, but the whole system still depends on the quality of its documents, chunks, retrieval, and generation.' | hl='' q='' btm='' media=False
+[4.9 s2] c1_multiple_choice | Q: Which part can affect the quality of a RAG answer? | opts=['The quality of the retrieved information', 'Only the color of the interface', 'Only the computer wallpaper', "Only the user's keyboard"] | ans='The quality of the retrieved information'
+      expl: 'Poor or irrelevant retrieved information can lead to poor answers.'  audio=False  extra=[]
+[4.9 s3] content_screen | Problem 1: Bad Documents | 'If the source documents contain outdated, wrong, or incomplete information, retrieval cannot magically fix those problems.' | hl='' q='' btm='' media=False
+[4.9 s4] c1_multiple_choice | Q: If a company's knowledge document is outdated, what can happen? | opts=['RAG may retrieve outdated information', 'RAG automatically updates the document', 'The model automatically knows the latest policy', 'The outdated document becomes correct'] | ans='RAG may retrieve outdated information'
+      expl: 'RAG retrieves what is available in its knowledge source.'  audio=False  extra=[]
+[4.9 s5] content_screen | Problem 2: Bad Retrieval | 'If the retrieval system selects irrelevant chunks, the model receives poor context and may produce an unhelpful answer.' | hl='' q='' btm='' media=False
+[4.9 s6] c1_multiple_choice | Q: What happens if the system retrieves the wrong information? | opts=['The model may use poor context and produce a poor answer', 'The model automatically knows which information was wrong', 'The wrong information becomes true', 'The database repairs itself'] | ans='The model may use poor context and produce a poor answer'
+      expl: 'The quality of retrieved context affects the generation step.'  audio=False  extra=[]
+[4.9 s7] content_screen | Problem 3: Too Much Context | 'Sending too many irrelevant chunks can make the useful information harder to focus on and can consume the available context.' | hl='' q='' btm='' media=False
+[4.9 s8] c5_bucket_sort | Q: Sort these retrieval results for a question about a school's exam policy. | opts=[] | ans=None | buckets={"items": [{"text": "Current exam policy", "correctBucket": "Useful"}, {"text": "Exam timetable", "correctBucket": "Useful"}, {"text": "A recipe for pasta", "correctBucket": "Not useful"}, {"text": "A movie review", "correctBucket": "Not useful"}], "buckets": ["Useful", "Not useful"]}
+      expl: ''  audio=False  extra=[]
+[4.9 s9] content_screen | The Whole Pipeline Matters | 'Documents → chunks → embeddings → retrieval → context → generation. A problem at any step can affect the final result.' | hl='' q='' btm='' media=False
+[4.9 s10] c6_timeline_sort | Q: Put the RAG pipeline in order. | opts=[] | ans=None | steps=['Documents', 'Chunks', 'Embeddings', 'Retrieval', 'Context', 'Generation'] order=['Documents', 'Chunks', 'Embeddings', 'Retrieval', 'Context', 'Generation']
+      expl: ''  audio=False  extra=[]
+[4.9 s11] c9_true_false | Q: A RAG system can still produce a poor answer if the retrieved context is poor. | opts=['True', 'False'] | ans='True'
+      expl: ''  audio=False  extra=[]
+[4.9 s12] content_screen | Remember | 'RAG does not automatically make AI correct. The quality of the source data, retrieval, context, and generation all matter.' | hl='' q='' btm='' media=False
+
+=== 4.10 'Build the RAG Mental Model' id=les_627608 diff=Easy xp=100 screens=12 desc=''
+[4.10 s1] content_screen | You Know the Pieces | 'You have learned documents, chunks, embeddings, vector search, retrieval, context, and generation. Now connect them into one system.' | hl='' q='' btm='' media=False
+[4.10 s2] c4_concept_matcher | Q: Match each component with its job. | opts=[] | ans=None | pairs=[('Document', 'Source of information'), ('Chunk', 'Smaller piece of a document'), ('Embedding', 'Numerical representation'), ('Vector database', 'Stores and searches vector representations'), ('Retrieval', 'Finds relevant information'), ('Context', 'Information provided to the model'), ('Generation', 'Creates the answer')]
+      expl: ''  audio=False  extra=[]
+[4.10 s3] c7_sequence_builder | Q: Build the complete RAG pipeline. | opts=[] | ans=None | steps=['Collect documents', 'Split documents into chunks', 'Create embeddings', 'Store the representations', 'Retrieve relevant chunks', 'Give retrieved information to the model', 'Generate the answer'] order=['Collect documents', 'Split documents into chunks', 'Create embeddings', 'Store the representations', 'Retrieve relevant chunks', 'Give retrieved information to the model', 'Generate the answer']
+      expl: ''  audio=False  extra=[]
+[4.10 s4] content_screen | Challenge: School Assistant | 'A school wants an AI assistant that answers questions using its handbook. The handbook contains hundreds of pages.' | hl='' q='' btm='' media=False
+[4.10 s5] c1_multiple_choice | Q: What should happen to the handbook before efficient retrieval? | opts=['It can be split into smaller chunks', 'It must be deleted', 'Every page must become a separate AI model', 'It must be converted into a password'] | ans='It can be split into smaller chunks'
+      expl: 'Chunking makes smaller pieces of the handbook available for retrieval.'  audio=False  extra=[]
+[4.10 s6] c1_multiple_choice | Q: A student asks about the school's uniform policy. What should retrieval try to find? | opts=['Chunks related to the uniform policy', 'Random pages from the handbook', 'Only the first page', 'Unrelated school event information'] | ans='Chunks related to the uniform policy'
+      expl: "The system should retrieve information relevant to the student's question."  audio=False  extra=[]
+[4.10 s7] c1_multiple_choice | Q: After retrieving the relevant chunks, what happens next? | opts=['The chunks can be provided to the language model as context', 'The chunks must always be deleted', 'The model must be retrained from scratch', 'The chunks become new hardware'] | ans='The chunks can be provided to the language model as context'
+      expl: 'Retrieved information becomes useful context for generation.'  audio=False  extra=[]
+[4.10 s8] c3_sentence_builder | Q: Build the core RAG idea. | opts=['RAG', 'retrieves', 'relevant', 'information', 'and', 'uses', 'it', 'as', 'context'] | ans='RAG retrieves relevant information and uses it as context' | target=None chips=None dis=None
+      expl: ''  audio=False  extra=[]
+[4.10 s9] c9_true_false | Q: RAG can combine retrieval with language generation. | opts=['True', 'False'] | ans='True'
+      expl: ''  audio=False  extra=[]
+[4.10 s10] content_screen | Your RAG Mental Model | 'DOCUMENTS → CHUNKS → EMBEDDINGS → RETRIEVAL → CONTEXT → GENERATION' | hl='' q='' btm='' media=False
+[4.10 s11] content_screen | Unit 4 Complete | 'RAG lets an AI system retrieve useful information and give it to a language model as context before generating an answer. You now understand the basic pipeline behind many AI knowledge systems.' | hl='' q='' btm='' media=False
+[4.10 s12] content_screen | RAG Builder Unlocked! | '' | hl='' q='' btm='' media=False

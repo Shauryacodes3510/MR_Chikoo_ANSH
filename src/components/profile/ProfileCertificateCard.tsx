@@ -8,6 +8,7 @@ import {
   roleInfoForScore,
 } from '../../lib/certificate';
 import { copyText } from '../../lib/certificateShare';
+import { getCertificatePaymentMode } from '../../lib/appPlatform';
 import type { UserTestResult } from '../../typesLandingTest';
 
 export interface ProfileCertificateCardProps {
@@ -226,13 +227,16 @@ export function ProfileCertificateCard({
           Unlock your official, verifiable certificate with your name, photo, and unique verification code.
         </p>
 
-        <button
-          type="button"
-          onClick={() => onOpenCertificatePaywall(buildTestResult(cert, testResult, email))}
-          className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 active:translate-y-0.5 text-white text-sm font-extrabold font-display shadow-md transition-all cursor-pointer"
-        >
-          Unlock Verified Certificate · ₹{CERTIFICATE_PRICE_RUPEES} 🔓
-        </button>
+        {/* Old Android app without in-app billing: no pay button at all */}
+        {getCertificatePaymentMode() !== 'none' && (
+          <button
+            type="button"
+            onClick={() => onOpenCertificatePaywall(buildTestResult(cert, testResult, email))}
+            className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 active:translate-y-0.5 text-white text-sm font-extrabold font-display shadow-md transition-all cursor-pointer"
+          >
+            Unlock Verified Certificate · ₹{CERTIFICATE_PRICE_RUPEES} 🔓
+          </button>
+        )}
       </section>
     );
   }

@@ -1,0 +1,3635 @@
+{
+ "unitNumber": 3,
+ "module": {
+  "id": "mod_301133",
+  "title": "Finding the Bus",
+  "description": "Beginner|lessons:les_301134,les_301135,les_301136,les_301137,les_301138,les_301139,les_301140,les_301141",
+  "sort_order": 4
+ },
+ "lessons": [
+  {
+   "id": "les_301134",
+   "title": "Something Changed",
+   "description": "An old map sends the team the wrong way, and Chikoo learns why out-of-date (stale) data can mislead an AI.",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 0,
+   "challenges": [
+    {
+     "id": "scr_1790893301133_bpqhq",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "The clearing is empty. Then the blue signal blinks on Jadoo's screen, pointing north-east, so the team follows it. Jadoo opens the forest map she saved earlier: there is a wooden bridge ahead, the fastest way across the stream.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "STORY 1",
+      "heading": "Something Changed",
+      "subheading": "Following the Blue Signal",
+      "contentBody": "The clearing is empty. Then the blue signal blinks on Jadoo's screen, pointing north-east, so the team follows it. Jadoo opens the forest map she saved earlier: there is a wooden bridge ahead, the fastest way across the stream.",
+      "quote": "“My map says the bridge is just ahead.”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "But maps can get old.",
+      "mediaUrl": "https://i.postimg.cc/qvKwNDkG/d4fbc6b6-062b-4b78-94d3-f061452c0316.webp",
+      "mediaType": "image",
+      "sceneType": "story"
+     },
+     "visualLessonScreen": {
+      "badge": "STORY 1",
+      "heading": "Something Changed",
+      "subheading": "Following the Blue Signal",
+      "contentBody": "The clearing is empty. Then the blue signal blinks on Jadoo's screen, pointing north-east, so the team follows it. Jadoo opens the forest map she saved earlier: there is a wooden bridge ahead, the fastest way across the stream.",
+      "quote": "“My map says the bridge is just ahead.”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "But maps can get old.",
+      "mediaUrl": "https://i.postimg.cc/qvKwNDkG/d4fbc6b6-062b-4b78-94d3-f061452c0316.webp",
+      "mediaType": "image",
+      "sceneType": "story"
+     }
+    },
+    {
+     "id": "scr_1790893301135_ujpmi",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Stale data is information that was true when it was collected, but is now out of date. The world changed, and the data did not. An AI that uses stale data can give an answer that sounds sure, but no longer matches what is really happening.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "NEW CONCEPT",
+      "heading": "What Is Stale Data?",
+      "subheading": "Old Information, New World",
+      "contentBody": "Stale data is information that was true when it was collected, but is now out of date. The world changed, and the data did not. An AI that uses stale data can give an answer that sounds sure, but no longer matches what is really happening.",
+      "bottomMessage": "Stale does not mean fake. It means old.",
+      "mediaUrl": "https://i.postimg.cc/4dyh9nz0/0eec0f87-c214-4b00-9d80-74866a3af85b-(1).webp",
+      "mediaType": "image",
+      "sceneType": "textbook"
+     },
+     "visualLessonScreen": {
+      "badge": "NEW CONCEPT",
+      "heading": "What Is Stale Data?",
+      "subheading": "Old Information, New World",
+      "contentBody": "Stale data is information that was true when it was collected, but is now out of date. The world changed, and the data did not. An AI that uses stale data can give an answer that sounds sure, but no longer matches what is really happening.",
+      "bottomMessage": "Stale does not mean fake. It means old.",
+      "mediaUrl": "https://i.postimg.cc/4dyh9nz0/0eec0f87-c214-4b00-9d80-74866a3af85b-(1).webp",
+      "mediaType": "image",
+      "sceneType": "textbook"
+     }
+    },
+    {
+     "id": "scr_1790893301136_xzbus",
+     "type": "c1_multiple_choice",
+     "question": "Jadoo's map shows a bridge that was open last month. Today the bridge is closed. Why is the map's information stale?",
+     "xpValue": 10,
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Stale data was correct when it was collected. It became a problem because the real world changed after the map was saved.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Nice! 🎯",
+     "options": [
+      "It was made up and was never true",
+      "It was true once, but things changed after it was saved",
+      "It is stored inside a watch, not on paper",
+      "It has too many details to be useful"
+     ],
+     "correctAnswer": "It was true once, but things changed after it was saved"
+    },
+    {
+     "id": "scr_w1fix_31_1",
+     "type": "c9_true_false",
+     "question": "Stale data was already wrong on the day it was collected.",
+     "xpValue": 10,
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Stale data is usually right when it is collected. It only becomes wrong later, when the world changes and the data is not updated.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Great thinking! 🌟",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correctAnswer": "false"
+    },
+    {
+     "id": "scr_1790893301137_vr1j8",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Imagine using last year's class timetable. It says Monday starts with Maths, so you walk to the Maths room. But this year, Monday starts with PE! The timetable was not lying. It was just old. AI chatbots can have the same problem: if they learned from old information, they may not know what changed after that.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "REAL LIFE",
+      "heading": "Last Year's Timetable",
+      "subheading": "Stale Data in Everyday Life",
+      "contentBody": "Imagine using last year's class timetable. It says Monday starts with Maths, so you walk to the Maths room. But this year, Monday starts with PE! The timetable was not lying. It was just old. AI chatbots can have the same problem: if they learned from old information, they may not know what changed after that.",
+      "quote": "“Check the date before you trust the data.”",
+      "quoteAuthor": "Chikoo",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3YjM4amZnN28wdnZrM3RjN29naGFzaWIwY3IxdTNpOTczMWFqOTNnaCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/6MnZIGdqQ5azjRfJyu/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "hero"
+     },
+     "visualLessonScreen": {
+      "badge": "REAL LIFE",
+      "heading": "Last Year's Timetable",
+      "subheading": "Stale Data in Everyday Life",
+      "contentBody": "Imagine using last year's class timetable. It says Monday starts with Maths, so you walk to the Maths room. But this year, Monday starts with PE! The timetable was not lying. It was just old. AI chatbots can have the same problem: if they learned from old information, they may not know what changed after that.",
+      "quote": "“Check the date before you trust the data.”",
+      "quoteAuthor": "Chikoo",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3YjM4amZnN28wdnZrM3RjN29naGFzaWIwY3IxdTNpOTczMWFqOTNnaCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/6MnZIGdqQ5azjRfJyu/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "hero"
+     }
+    },
+    {
+     "id": "scr_1790893301138_3g776",
+     "type": "c16_eliminate_wrong",
+     "question": "Cross out the example that is NOT stale data.",
+     "xpValue": 10,
+     "difficulty": "medium",
+     "explanation": {
+      "text": "A score that updated a minute ago is fresh. The other three were true at some point, but may no longer match the world now.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Spot on! ✅",
+     "options": [
+      {
+       "id": "opt_w1fix_31_q3_1",
+       "text": "Last year's bus timetable, used today",
+       "isCorrect": true
+      },
+      {
+       "id": "opt_w1fix_31_q3_2",
+       "text": "A phone number your friend changed last month",
+       "isCorrect": true
+      },
+      {
+       "id": "opt_w1fix_31_q3_3",
+       "text": "Yesterday's traffic report, used to plan today's trip",
+       "isCorrect": true
+      },
+      {
+       "id": "opt_w1fix_31_q3_4",
+       "text": "A cricket score that updated one minute ago",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "id": "scr_w1fix_31_2",
+     "type": "c2_fill_in_blank",
+     "question": "Information that was true when it was collected, but is now out of date, is called [BLANK] data.",
+     "xpValue": 10,
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Stale data is old, not fake. It was true once, but the world has changed since it was collected.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Exactly! 🎉",
+     "options": [
+      "stale",
+      "fake",
+      "live",
+      "random"
+     ],
+     "correctAnswer": "stale"
+    },
+    {
+     "id": "scr_1790893301139_vhmiq",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "On a computer, open Google Maps and find a road you know. Open Layers and turn on Traffic. Then switch between 'Live traffic' (what is happening right now) and 'Typical traffic' (what usually happens, built from older days). Do the colours match? When they don't, the live data is the fresher one.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "TRY A TOOL",
+      "heading": "Try Google Maps",
+      "subheading": "Live vs Typical Traffic",
+      "contentBody": "On a computer, open Google Maps and find a road you know. Open Layers and turn on Traffic. Then switch between 'Live traffic' (what is happening right now) and 'Typical traffic' (what usually happens, built from older days). Do the colours match? When they don't, the live data is the fresher one.",
+      "quote": "“Typical traffic comes from the past. Live traffic is now.”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "Fresh data beats old data.",
+      "mediaUrl": "https://i.postimg.cc/HLcg8grF/OIP.webp",
+      "mediaType": "image",
+      "sceneType": "hero"
+     },
+     "visualLessonScreen": {
+      "badge": "TRY A TOOL",
+      "heading": "Try Google Maps",
+      "subheading": "Live vs Typical Traffic",
+      "contentBody": "On a computer, open Google Maps and find a road you know. Open Layers and turn on Traffic. Then switch between 'Live traffic' (what is happening right now) and 'Typical traffic' (what usually happens, built from older days). Do the colours match? When they don't, the live data is the fresher one.",
+      "quote": "“Typical traffic comes from the past. Live traffic is now.”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "Fresh data beats old data.",
+      "mediaUrl": "https://i.postimg.cc/HLcg8grF/OIP.webp",
+      "mediaType": "image",
+      "sceneType": "hero"
+     }
+    },
+    {
+     "id": "scr_1790893301140_3xysi",
+     "type": "c1_multiple_choice",
+     "question": "In Google Maps, typical traffic shows a road as green (clear), but live traffic shows it red (jammed). You are leaving right now. Which should you trust?",
+     "xpValue": 10,
+     "difficulty": "medium",
+     "explanation": {
+      "text": "Typical traffic is built from older days, so it can be out of date for today. Live traffic is fresh data about this moment.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Nice! 🎯",
+     "options": [
+      "Typical traffic, because it uses many more days",
+      "Live traffic, because it shows what is happening now",
+      "Whichever one shows the road as clear",
+      "Neither, because maps cannot know about traffic"
+     ],
+     "correctAnswer": "Live traffic, because it shows what is happening now"
+    },
+    {
+     "id": "scr_1790893301141_3w3vm",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "The team reaches the stream. The wooden bridge is there, but a rope blocks it, and a sign says: 'BRIDGE CLOSED FOR REPAIR - Forest Department'. Jadoo checks her map: 'Saved 34 days ago.' Minkuu shrugs. 'The map says it's open. Let's just cross!'",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "STORY 1",
+      "heading": "The Closed Bridge",
+      "subheading": "Old Map, New Problem",
+      "contentBody": "The team reaches the stream. The wooden bridge is there, but a rope blocks it, and a sign says: 'BRIDGE CLOSED FOR REPAIR - Forest Department'. Jadoo checks her map: 'Saved 34 days ago.' Minkuu shrugs. 'The map says it's open. Let's just cross!'",
+      "quote": "“The map is old. The sign is new.”",
+      "quoteAuthor": "Chikoo",
+      "bottomMessage": "Which clue should the team trust?",
+      "mediaUrl": "https://i.postimg.cc/ZYDxVzn8/f40e8674-a928-406f-9c69-38dde60a93ea.webp",
+      "mediaType": "image",
+      "sceneType": "story"
+     },
+     "visualLessonScreen": {
+      "badge": "STORY 1",
+      "heading": "The Closed Bridge",
+      "subheading": "Old Map, New Problem",
+      "contentBody": "The team reaches the stream. The wooden bridge is there, but a rope blocks it, and a sign says: 'BRIDGE CLOSED FOR REPAIR - Forest Department'. Jadoo checks her map: 'Saved 34 days ago.' Minkuu shrugs. 'The map says it's open. Let's just cross!'",
+      "quote": "“The map is old. The sign is new.”",
+      "quoteAuthor": "Chikoo",
+      "bottomMessage": "Which clue should the team trust?",
+      "mediaUrl": "https://i.postimg.cc/ZYDxVzn8/f40e8674-a928-406f-9c69-38dde60a93ea.webp",
+      "mediaType": "image",
+      "sceneType": "story"
+     }
+    },
+    {
+     "id": "scr_1790893301142_9lk74",
+     "type": "c1_multiple_choice",
+     "question": "Jadoo's map, saved 34 days ago, says the bridge is open. Today's sign says it is closed. What should the team trust?",
+     "xpValue": 10,
+     "difficulty": "medium",
+     "explanation": {
+      "text": "Both are about the same bridge, but the sign is from today. When old data and new data disagree, the fresher information usually wins.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Great thinking! 🌟",
+     "options": [
+      "The map, because Jadoo is an AI",
+      "The map, because it was right last month",
+      "The sign, because it is newer information",
+      "Neither; wait for the map to update itself"
+     ],
+     "correctAnswer": "The sign, because it is newer information"
+    },
+    {
+     "id": "scr_1790893301143_99x88",
+     "type": "c1_multiple_choice",
+     "question": "A shopping app keeps showing Aarav woollen jackets in May, because he bought gloves in December. What would fix this best?",
+     "xpValue": 10,
+     "difficulty": "hard",
+     "explanation": {
+      "text": "The app is using stale data about Aarav. Giving his recent activity more importance keeps useful history, but lets fresh data lead.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Spot on! ✅",
+     "options": [
+      "Show him even more woollen jackets",
+      "Delete his whole shopping history forever",
+      "Show him random items instead",
+      "Give his recent activity more importance"
+     ],
+     "correctAnswer": "Give his recent activity more importance"
+    },
+    {
+     "id": "scr_w1fix_31_3",
+     "type": "c6_timeline_sort",
+     "question": "Put the steps for avoiding stale data in order.",
+     "xpValue": 10,
+     "difficulty": "medium",
+     "explanation": {
+      "text": "First notice which data you are using, then check how old it is, find something fresher if needed, and only then decide.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Exactly! 🎉",
+     "items": [
+      "Notice which information you are using",
+      "Check when it was last updated",
+      "Look for fresher information",
+      "Decide using the freshest information"
+     ],
+     "correctOrder": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "scr_1790893301145_107xy",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Stale data is old information that may not match the world any more. It is not fake; it is out of date. Smart people and smart AI check how old their data is, look for fresher data, and update before they decide.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "RECAP",
+      "heading": "Concept Unlocked: Stale Data",
+      "subheading": "What Chikoo Learned",
+      "contentBody": "Stale data is old information that may not match the world any more. It is not fake; it is out of date. Smart people and smart AI check how old their data is, look for fresher data, and update before they decide.",
+      "bottomMessage": "Old data can mislead. Fresh data helps.",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3czh5b2V2bzRlZG45eGw0ano2dmplZHNsMDJlbG52NzZ5NHF5MHpuMCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/4w6g6yOWJYtm8/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     },
+     "visualLessonScreen": {
+      "badge": "RECAP",
+      "heading": "Concept Unlocked: Stale Data",
+      "subheading": "What Chikoo Learned",
+      "contentBody": "Stale data is old information that may not match the world any more. It is not fake; it is out of date. Smart people and smart AI check how old their data is, look for fresher data, and update before they decide.",
+      "bottomMessage": "Old data can mislead. Fresh data helps.",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3czh5b2V2bzRlZG45eGw0ano2dmplZHNsMDJlbG52NzZ5NHF5MHpuMCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/4w6g6yOWJYtm8/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     }
+    },
+    {
+     "id": "scr_1790893301144_2mzqt",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Jadoo finds a safe line of stepping stones a little way downstream, and the team crosses with wet shoes. Then everyone stops. Far away, a deep sound rolls through the trees: paaam... paaam...",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "STORY 1",
+      "heading": "A Strange Sound",
+      "subheading": "To Be Continued",
+      "contentBody": "Jadoo finds a safe line of stepping stones a little way downstream, and the team crosses with wet shoes. Then everyone stops. Far away, a deep sound rolls through the trees: paaam... paaam...",
+      "quote": "“Is that... our bus?”",
+      "quoteAuthor": "Minkuu",
+      "bottomMessage": "Jadoo is not sure yet.",
+      "mediaUrl": "https://i.postimg.cc/BvsTXqYz/7aae6363-65c1-45fb-be51-e98f962134ed.webp",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     },
+     "visualLessonScreen": {
+      "badge": "STORY 1",
+      "heading": "A Strange Sound",
+      "subheading": "To Be Continued",
+      "contentBody": "Jadoo finds a safe line of stepping stones a little way downstream, and the team crosses with wet shoes. Then everyone stops. Far away, a deep sound rolls through the trees: paaam... paaam...",
+      "quote": "“Is that... our bus?”",
+      "quoteAuthor": "Minkuu",
+      "bottomMessage": "Jadoo is not sure yet.",
+      "mediaUrl": "https://i.postimg.cc/BvsTXqYz/7aae6363-65c1-45fb-be51-e98f962134ed.webp",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     }
+    }
+   ]
+  },
+  {
+   "id": "les_301135",
+   "title": "The Sound Gets Louder",
+   "description": "A mysterious sound grows louder, and Jadoo shows how AI handles uncertainty when more than one answer is still possible.",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 1,
+   "challenges": [
+    {
+     "id": "scr_1790893301234_zqye4",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "The team follows the blue signal along the stream. Every few minutes the deep sound comes again. Minkuu is jumping with excitement: 'It's the bus horn! It has to be!' Chikoo looks at Jadoo. Her screen does not show one answer. It shows three.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "STORY 2",
+      "heading": "The Sound Gets Louder",
+      "subheading": "Paaam... Paaam...",
+      "contentBody": "The team follows the blue signal along the stream. Every few minutes the deep sound comes again. Minkuu is jumping with excitement: 'It's the bus horn! It has to be!' Chikoo looks at Jadoo. Her screen does not show one answer. It shows three.",
+      "quote": "“Bus horn 60%. Truck horn 25%. Something else 15%.”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "Jadoo is not sure, and she says so.",
+      "mediaUrl": "https://i.postimg.cc/BbzCwBVZ/69150864-fd98-4d6f-beae-81c91c40f05a.webp",
+      "mediaType": "image",
+      "sceneType": "story"
+     },
+     "visualLessonScreen": {
+      "badge": "STORY 2",
+      "heading": "The Sound Gets Louder",
+      "subheading": "Paaam... Paaam...",
+      "contentBody": "The team follows the blue signal along the stream. Every few minutes the deep sound comes again. Minkuu is jumping with excitement: 'It's the bus horn! It has to be!' Chikoo looks at Jadoo. Her screen does not show one answer. It shows three.",
+      "quote": "“Bus horn 60%. Truck horn 25%. Something else 15%.”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "Jadoo is not sure, and she says so.",
+      "mediaUrl": "https://i.postimg.cc/BbzCwBVZ/69150864-fd98-4d6f-beae-81c91c40f05a.webp",
+      "mediaType": "image",
+      "sceneType": "story"
+     }
+    },
+    {
+     "id": "scr_1790893301235_thyjc",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Uncertainty means not knowing the answer for sure: more than one answer is still possible. In the cave, Jadoo gave a confidence score for one answer. Now she shows how likely each possible answer is. A good AI does not hide its uncertainty. Pretending to be 100% sure when you are not is the real mistake.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "NEW CONCEPT",
+      "heading": "What Is Uncertainty?",
+      "subheading": "When AI Is Not Sure",
+      "contentBody": "Uncertainty means not knowing the answer for sure: more than one answer is still possible. In the cave, Jadoo gave a confidence score for one answer. Now she shows how likely each possible answer is. A good AI does not hide its uncertainty. Pretending to be 100% sure when you are not is the real mistake.",
+      "bottomMessage": "Honest AI shows how sure it is.",
+      "mediaUrl": "https://i.postimg.cc/Hnrw57sB/f4d4fa3b-addc-407d-84cd-d162971403a3.webp",
+      "mediaType": "image",
+      "sceneType": "textbook"
+     },
+     "visualLessonScreen": {
+      "badge": "NEW CONCEPT",
+      "heading": "What Is Uncertainty?",
+      "subheading": "When AI Is Not Sure",
+      "contentBody": "Uncertainty means not knowing the answer for sure: more than one answer is still possible. In the cave, Jadoo gave a confidence score for one answer. Now she shows how likely each possible answer is. A good AI does not hide its uncertainty. Pretending to be 100% sure when you are not is the real mistake.",
+      "bottomMessage": "Honest AI shows how sure it is.",
+      "mediaUrl": "https://i.postimg.cc/Hnrw57sB/f4d4fa3b-addc-407d-84cd-d162971403a3.webp",
+      "mediaType": "image",
+      "sceneType": "textbook"
+     }
+    },
+    {
+     "id": "scr_1790893301236_hi4jo",
+     "type": "c1_multiple_choice",
+     "question": "Jadoo says: 'Bus horn 60%, truck horn 25%, something else 15%.' What does this mean?",
+     "xpValue": 10,
+     "difficulty": "easy",
+     "explanation": {
+      "text": "60% is the highest, so the bus horn is Jadoo's best guess. But the other answers still have a chance, so she is not certain.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Great thinking! 🌟",
+     "options": [
+      "The bus horn is most likely, but she isn't sure",
+      "It is definitely the bus horn",
+      "Jadoo has no idea what the sound is",
+      "Three different horns are making the sound"
+     ],
+     "correctAnswer": "The bus horn is most likely, but she isn't sure"
+    },
+    {
+     "id": "scr_w1fix_32_1",
+     "type": "c9_true_false",
+     "question": "If an AI shows that it is uncertain, the AI must be broken.",
+     "xpValue": 10,
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Showing uncertainty is honest and useful: it tells you how much to trust the answer. Many real-world questions don't have a 100% sure answer.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Spot on! ✅",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correctAnswer": "false"
+    },
+    {
+     "id": "scr_1790893301237_g59hj",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "During a cricket match on TV, you may see a 'win predictor': India 72%, Australia 28%. The computer is saying India is more likely to win, but the match is not over. Australia still has a real chance. The numbers show uncertainty: several results are possible, and some are more likely than others.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "REAL LIFE",
+      "heading": "The Win Predictor",
+      "subheading": "Uncertainty on TV",
+      "contentBody": "During a cricket match on TV, you may see a 'win predictor': India 72%, Australia 28%. The computer is saying India is more likely to win, but the match is not over. Australia still has a real chance. The numbers show uncertainty: several results are possible, and some are more likely than others.",
+      "quote": "“72% is likely. It is not a promise.”",
+      "quoteAuthor": "Chikoo",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdHY4cGwzNHJ2M3B3c2I0M3U5Mm9rc2g0NGo4MXhvd251c3FhMDJqeSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/BOV7xsoYLDovTAA6R0/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "hero"
+     },
+     "visualLessonScreen": {
+      "badge": "REAL LIFE",
+      "heading": "The Win Predictor",
+      "subheading": "Uncertainty on TV",
+      "contentBody": "During a cricket match on TV, you may see a 'win predictor': India 72%, Australia 28%. The computer is saying India is more likely to win, but the match is not over. Australia still has a real chance. The numbers show uncertainty: several results are possible, and some are more likely than others.",
+      "quote": "“72% is likely. It is not a promise.”",
+      "quoteAuthor": "Chikoo",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdHY4cGwzNHJ2M3B3c2I0M3U5Mm9rc2g0NGo4MXhvd251c3FhMDJqeSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/BOV7xsoYLDovTAA6R0/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "hero"
+     }
+    },
+    {
+     "id": "scr_1790893301238_xqeuh",
+     "type": "c4_concept_matcher",
+     "question": "Match each chance with what it means.",
+     "xpValue": 15,
+     "difficulty": "medium",
+     "explanation": {
+      "text": "A percentage shows how likely something is. Only 100% means certain; anything less leaves room for another result.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Exactly! 🎉",
+     "pairs": [
+      {
+       "left": "100%",
+       "right": "Completely sure (very rare in real life)"
+      },
+      {
+       "left": "90%",
+       "right": "Very likely, but not certain"
+      },
+      {
+       "left": "50%",
+       "right": "Could go either way"
+      },
+      {
+       "left": "10%",
+       "right": "Unlikely, but still possible"
+      }
+     ]
+    },
+    {
+     "id": "scr_w1fix_32_2",
+     "type": "c2_fill_in_blank",
+     "question": "When an AI is not completely sure which answer is right, we say there is [BLANK].",
+     "xpValue": 10,
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Uncertainty means more than one answer is still possible. Stale data is a different problem: information that is out of date.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Nice! 🎯",
+     "options": [
+      "stale data",
+      "an error",
+      "no data",
+      "uncertainty"
+     ],
+     "correctAnswer": "uncertainty"
+    },
+    {
+     "id": "scr_1790893301239_6loo1",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Search 'weather' and your city's name on Google. Look at the chance of rain (shown as Precipitation %) for each hour or day. A 30% chance of rain does not mean it will rain for 30% of the day. It means that on days like this one, it rains about 3 times out of 10.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "TRY A TOOL",
+      "heading": "Try Google Weather",
+      "subheading": "Chance of Rain",
+      "contentBody": "Search 'weather' and your city's name on Google. Look at the chance of rain (shown as Precipitation %) for each hour or day. A 30% chance of rain does not mean it will rain for 30% of the day. It means that on days like this one, it rains about 3 times out of 10.",
+      "quote": "“A forecast is a chance, not a promise.”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "The % is the forecast showing its uncertainty.",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3czdpazdoenJpaDl3dTFocWpuN3AwOGU0anVtYTBqd2Y2dGwyeW1ydCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/JIEwfGDak2OTLPQhmt/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "hero"
+     },
+     "visualLessonScreen": {
+      "badge": "TRY A TOOL",
+      "heading": "Try Google Weather",
+      "subheading": "Chance of Rain",
+      "contentBody": "Search 'weather' and your city's name on Google. Look at the chance of rain (shown as Precipitation %) for each hour or day. A 30% chance of rain does not mean it will rain for 30% of the day. It means that on days like this one, it rains about 3 times out of 10.",
+      "quote": "“A forecast is a chance, not a promise.”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "The % is the forecast showing its uncertainty.",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3czdpazdoenJpaDl3dTFocWpuN3AwOGU0anVtYTBqd2Y2dGwyeW1ydCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/JIEwfGDak2OTLPQhmt/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "hero"
+     }
+    },
+    {
+     "id": "scr_1790893301240_zmfbm",
+     "type": "c1_multiple_choice",
+     "question": "Google weather shows a 70% chance of rain tomorrow. What is the smartest plan?",
+     "xpValue": 10,
+     "difficulty": "medium",
+     "explanation": {
+      "text": "70% means rain is more likely than not, but not certain. Carrying an umbrella is a sensible plan for a likely result.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Great thinking! 🌟",
+     "options": [
+      "Carry an umbrella: rain is likely, not certain",
+      "Stay home, because it will definitely rain",
+      "Ignore it, because 70% is not 100%",
+      "Expect rain for 70% of the day"
+     ],
+     "correctAnswer": "Carry an umbrella: rain is likely, not certain"
+    },
+    {
+     "id": "scr_1790893301241_ee7fp",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "The sound comes again, much louder now, from somewhere ahead. Jadoo listens: 'Bus horn 75%. Truck horn 20%. Something else 5%.' Minkuu cheers. Chikoo keeps his voice calm: 'More likely is not the same as certain.' The team walks towards the sound, but keeps its eyes open.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "STORY 2",
+      "heading": "Louder and Closer",
+      "subheading": "One Answer Grows Stronger",
+      "contentBody": "The sound comes again, much louder now, from somewhere ahead. Jadoo listens: 'Bus horn 75%. Truck horn 20%. Something else 5%.' Minkuu cheers. Chikoo keeps his voice calm: 'More likely is not the same as certain.' The team walks towards the sound, but keeps its eyes open.",
+      "quote": "“Most likely... but not for sure.”",
+      "quoteAuthor": "Chikoo",
+      "bottomMessage": "The other answers have not disappeared.",
+      "mediaUrl": "https://i.postimg.cc/R0bQ0RvV/ab21651b-16ba-440c-aedb-770410d73cd6.webp",
+      "mediaType": "image",
+      "sceneType": "story"
+     },
+     "visualLessonScreen": {
+      "badge": "STORY 2",
+      "heading": "Louder and Closer",
+      "subheading": "One Answer Grows Stronger",
+      "contentBody": "The sound comes again, much louder now, from somewhere ahead. Jadoo listens: 'Bus horn 75%. Truck horn 20%. Something else 5%.' Minkuu cheers. Chikoo keeps his voice calm: 'More likely is not the same as certain.' The team walks towards the sound, but keeps its eyes open.",
+      "quote": "“Most likely... but not for sure.”",
+      "quoteAuthor": "Chikoo",
+      "bottomMessage": "The other answers have not disappeared.",
+      "mediaUrl": "https://i.postimg.cc/R0bQ0RvV/ab21651b-16ba-440c-aedb-770410d73cd6.webp",
+      "mediaType": "image",
+      "sceneType": "story"
+     }
+    },
+    {
+     "id": "scr_1790893301242_t6hrd",
+     "type": "c1_multiple_choice",
+     "question": "The sound gets louder, and Jadoo's 'bus horn' chance rises from 60% to 75%. What is still true?",
+     "xpValue": 10,
+     "difficulty": "medium",
+     "explanation": {
+      "text": "75% is more likely, but it is not 100%. The truck horn chance actually went down, yet it is still possible.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Spot on! ✅",
+     "options": [
+      "Now it must be the bus horn",
+      "Other sounds are still possible, just less likely",
+      "The truck horn chance went up too",
+      "Jadoo's first estimate was a mistake"
+     ],
+     "correctAnswer": "Other sounds are still possible, just less likely"
+    },
+    {
+     "id": "scr_1790893301243_4h7ds",
+     "type": "c1_multiple_choice",
+     "question": "A photo app looks at a blurry picture and says 'Dog 51%, Cat 49%'. What is the most sensible thing for the app to do?",
+     "xpValue": 10,
+     "difficulty": "hard",
+     "explanation": {
+      "text": "51% against 49% is almost a tie, so the app is very uncertain. Being honest and asking for a better photo is smarter than acting sure.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Exactly! 🎉",
+     "options": [
+      "Say 'Dog' as if it were certain",
+      "Say 'Cat', because cats are popular online",
+      "Say it is unsure and ask for a clearer photo",
+      "Treat 51% as if it were 100%"
+     ],
+     "correctAnswer": "Say it is unsure and ask for a clearer photo"
+    },
+    {
+     "id": "scr_w1fix_32_3",
+     "type": "c3_sentence_builder",
+     "question": "Build the sentence that explains uncertainty.",
+     "xpValue": 10,
+     "difficulty": "medium",
+     "explanation": {
+      "text": "Uncertainty does not mean 'no idea'. It means several answers are still possible, and some are more likely than others.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Nice! 🎯",
+     "targetSentence": "Uncertainty means more than one answer is still possible",
+     "chipsCorrect": [
+      "Uncertainty",
+      "means",
+      "more",
+      "than",
+      "one",
+      "answer",
+      "is",
+      "still",
+      "possible"
+     ],
+     "chipsDistractor": [
+      "certain",
+      "never",
+      "only"
+     ]
+    },
+    {
+     "id": "scr_1790893301245_jig8b",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Uncertainty means not knowing for sure. Good AI shows how likely each possible answer is, like Jadoo's 75% for the bus horn. When a clue gets stronger, one answer becomes more likely, but the others don't vanish until the evidence rules them out.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "RECAP",
+      "heading": "Concept Unlocked: Uncertainty",
+      "subheading": "What Chikoo Learned",
+      "contentBody": "Uncertainty means not knowing for sure. Good AI shows how likely each possible answer is, like Jadoo's 75% for the bus horn. When a clue gets stronger, one answer becomes more likely, but the others don't vanish until the evidence rules them out.",
+      "bottomMessage": "Likely is not the same as certain.",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3cDlja3Rldmk0dmFocnR6NHV3eHFzcm9ydHBybWUzdjdhY3ZhZzg0biZlcD12MV9naWZzX3NlYXJjaCZjdD1n/H5C8CevNMbpBqNqFjl/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     },
+     "visualLessonScreen": {
+      "badge": "RECAP",
+      "heading": "Concept Unlocked: Uncertainty",
+      "subheading": "What Chikoo Learned",
+      "contentBody": "Uncertainty means not knowing for sure. Good AI shows how likely each possible answer is, like Jadoo's 75% for the bus horn. When a clue gets stronger, one answer becomes more likely, but the others don't vanish until the evidence rules them out.",
+      "bottomMessage": "Likely is not the same as certain.",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3cDlja3Rldmk0dmFocnR6NHV3eHFzcm9ydHBybWUzdjdhY3ZhZzg0biZlcD12MV9naWZzX3NlYXJjaCZjdD1n/H5C8CevNMbpBqNqFjl/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     }
+    },
+    {
+     "id": "scr_1790893301244_dzmap",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Suddenly the horn stops. In the silence, the team hears barking. Two dogs come racing down the path, noses close to the ground, wearing bright orange harnesses.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "STORY 2",
+      "heading": "Barking in the Trees",
+      "subheading": "To Be Continued",
+      "contentBody": "Suddenly the horn stops. In the silence, the team hears barking. Two dogs come racing down the path, noses close to the ground, wearing bright orange harnesses.",
+      "quote": "“Whose dogs are those?”",
+      "quoteAuthor": "Minkuu",
+      "bottomMessage": "They seem to be following a trail.",
+      "mediaUrl": "https://i.postimg.cc/sxPh59CJ/9ae2ae93-d1b7-4a78-852d-7fb274d89543.webp",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     },
+     "visualLessonScreen": {
+      "badge": "STORY 2",
+      "heading": "Barking in the Trees",
+      "subheading": "To Be Continued",
+      "contentBody": "Suddenly the horn stops. In the silence, the team hears barking. Two dogs come racing down the path, noses close to the ground, wearing bright orange harnesses.",
+      "quote": "“Whose dogs are those?”",
+      "quoteAuthor": "Minkuu",
+      "bottomMessage": "They seem to be following a trail.",
+      "mediaUrl": "https://i.postimg.cc/sxPh59CJ/9ae2ae93-d1b7-4a78-852d-7fb274d89543.webp",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     }
+    }
+   ]
+  },
+  {
+   "id": "les_301136",
+   "title": "Tomy and Rocky",
+   "description": "Two tracking dogs, Tomy and Rocky, follow different scents, and the team learns how clues become evidence.",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 2,
+   "challenges": [
+    {
+     "id": "scr_1790893301334_hs1zc",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "The two dogs stop in front of the team, tails wagging. Chikoo kneels and reads the tags on their orange harnesses: 'TOMY' and 'ROCKY'. Underneath, both say: 'Forest Guide Team - Tracking Dog'.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "STORY 3",
+      "heading": "Tomy and Rocky",
+      "subheading": "Two New Friends",
+      "contentBody": "The two dogs stop in front of the team, tails wagging. Chikoo kneels and reads the tags on their orange harnesses: 'TOMY' and 'ROCKY'. Underneath, both say: 'Forest Guide Team - Tracking Dog'.",
+      "quote": "“Tracking dogs! The forest guides must be searching for us!”",
+      "quoteAuthor": "Chikoo",
+      "bottomMessage": "And the dogs are already on a trail.",
+      "mediaUrl": "https://i.postimg.cc/90gVPPFq/U3-L3-IG-1.png",
+      "mediaType": "image",
+      "sceneType": "story"
+     },
+     "visualLessonScreen": {
+      "badge": "STORY 3",
+      "heading": "Tomy and Rocky",
+      "subheading": "Two New Friends",
+      "contentBody": "The two dogs stop in front of the team, tails wagging. Chikoo kneels and reads the tags on their orange harnesses: 'TOMY' and 'ROCKY'. Underneath, both say: 'Forest Guide Team - Tracking Dog'.",
+      "quote": "“Tracking dogs! The forest guides must be searching for us!”",
+      "quoteAuthor": "Chikoo",
+      "bottomMessage": "And the dogs are already on a trail.",
+      "mediaUrl": "https://i.postimg.cc/90gVPPFq/U3-L3-IG-1.png",
+      "mediaType": "image",
+      "sceneType": "story"
+     }
+    },
+    {
+     "id": "chal_541476",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Tomy and Rocky are trained tracking dogs. They help the forest guides find lost people by following smells. Tomy sniffs along some tyre tracks and stops at a strong smell of diesel. Rocky dives into the bushes, sniffing a different smell, and comes back with something in his mouth.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "STORY 3",
+      "heading": "Meet the Trackers",
+      "subheading": "Two Noses, Two Clues",
+      "contentBody": "Tomy and Rocky are trained tracking dogs. They help the forest guides find lost people by following smells. Tomy sniffs along some tyre tracks and stops at a strong smell of diesel. Rocky dives into the bushes, sniffing a different smell, and comes back with something in his mouth.",
+      "quote": "“They are picking up different scents.”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "Different scents are different clues.",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3Z3kyemNseXR6cDVqbTRjeGY4aGcxZTV3amVzanhibWpjMnE1eHhsdCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/BKSDZwBC9AHq2oImGQ/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "story"
+     },
+     "visualLessonScreen": {
+      "badge": "STORY 3",
+      "heading": "Meet the Trackers",
+      "subheading": "Two Noses, Two Clues",
+      "contentBody": "Tomy and Rocky are trained tracking dogs. They help the forest guides find lost people by following smells. Tomy sniffs along some tyre tracks and stops at a strong smell of diesel. Rocky dives into the bushes, sniffing a different smell, and comes back with something in his mouth.",
+      "quote": "“They are picking up different scents.”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "Different scents are different clues.",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3Z3kyemNseXR6cDVqbTRjeGY4aGcxZTV3amVzanhibWpjMnE1eHhsdCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/BKSDZwBC9AHq2oImGQ/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "story"
+     }
+    },
+    {
+     "id": "scr_1790893301335_mytfp",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "A clue is something you notice. It becomes evidence when it supports an idea, or goes against it. One clue alone is weak evidence, because it could have another explanation. Several different clues that point the same way make stronger evidence. Good AI tools show their evidence, so you can check why they gave an answer.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "NEW CONCEPT",
+      "heading": "What Is Evidence?",
+      "subheading": "Clues That Support an Idea",
+      "contentBody": "A clue is something you notice. It becomes evidence when it supports an idea, or goes against it. One clue alone is weak evidence, because it could have another explanation. Several different clues that point the same way make stronger evidence. Good AI tools show their evidence, so you can check why they gave an answer.",
+      "bottomMessage": "Evidence answers the question: why do you think so?",
+      "mediaUrl": "https://i.postimg.cc/ZYvQz1jK/d83b263c-4ceb-47dd-9e25-6c9bd577a55f.webp",
+      "mediaType": "image",
+      "sceneType": "textbook"
+     },
+     "visualLessonScreen": {
+      "badge": "NEW CONCEPT",
+      "heading": "What Is Evidence?",
+      "subheading": "Clues That Support an Idea",
+      "contentBody": "A clue is something you notice. It becomes evidence when it supports an idea, or goes against it. One clue alone is weak evidence, because it could have another explanation. Several different clues that point the same way make stronger evidence. Good AI tools show their evidence, so you can check why they gave an answer.",
+      "bottomMessage": "Evidence answers the question: why do you think so?",
+      "mediaUrl": "https://i.postimg.cc/ZYvQz1jK/d83b263c-4ceb-47dd-9e25-6c9bd577a55f.webp",
+      "mediaType": "image",
+      "sceneType": "textbook"
+     }
+    },
+    {
+     "id": "scr_1790893301336_kf3xd",
+     "type": "c1_multiple_choice",
+     "question": "Rocky brings back a water bottle with Chikoo's school logo on it. Why is this evidence?",
+     "xpValue": 10,
+     "difficulty": "easy",
+     "explanation": {
+      "text": "The bottle supports the idea that the class came this way. It does not prove where the bus is right now, so it is evidence, not proof.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Spot on! ✅",
+     "options": [
+      "It proves the bus is parked right here",
+      "Anything found in a forest is evidence",
+      "It is just litter, so it tells us nothing",
+      "It supports the idea that the class passed this way"
+     ],
+     "correctAnswer": "It supports the idea that the class passed this way"
+    },
+    {
+     "id": "scr_w1fix_33_1",
+     "type": "c9_true_false",
+     "question": "Two different clues that point the same way are stronger evidence than one clue alone.",
+     "xpValue": 10,
+     "difficulty": "easy",
+     "explanation": {
+      "text": "One clue could have another explanation. When different clues agree, that other explanation becomes less likely.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Exactly! 🎉",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correctAnswer": "true"
+    },
+    {
+     "id": "scr_1790893301337_k5v1i",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "The last ladoo has vanished. Your sister says your brother ate it. Her evidence: crumbs on his shirt, the empty box under his bed, and sticky fingers. Crumbs alone are weak, because he had lunch too. But three different clues all pointing at him make a strong case. Evidence adds up.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "REAL LIFE",
+      "heading": "The Missing Ladoo",
+      "subheading": "Evidence at Home",
+      "contentBody": "The last ladoo has vanished. Your sister says your brother ate it. Her evidence: crumbs on his shirt, the empty box under his bed, and sticky fingers. Crumbs alone are weak, because he had lunch too. But three different clues all pointing at him make a strong case. Evidence adds up.",
+      "quote": "“One clue is a hint. Many clues are a case.”",
+      "quoteAuthor": "Chikoo",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3Z3kyemNseXR6cDVqbTRjeGY4aGcxZTV3amVzanhibWpjMnE1eHhsdCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/5xtDarBFszThqQF1o6A/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "hero"
+     },
+     "visualLessonScreen": {
+      "badge": "REAL LIFE",
+      "heading": "The Missing Ladoo",
+      "subheading": "Evidence at Home",
+      "contentBody": "The last ladoo has vanished. Your sister says your brother ate it. Her evidence: crumbs on his shirt, the empty box under his bed, and sticky fingers. Crumbs alone are weak, because he had lunch too. But three different clues all pointing at him make a strong case. Evidence adds up.",
+      "quote": "“One clue is a hint. Many clues are a case.”",
+      "quoteAuthor": "Chikoo",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3Z3kyemNseXR6cDVqbTRjeGY4aGcxZTV3amVzanhibWpjMnE1eHhsdCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/5xtDarBFszThqQF1o6A/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "hero"
+     }
+    },
+    {
+     "id": "scr_1790893301338_po6qe",
+     "type": "c16_eliminate_wrong",
+     "question": "Cross out the one that is NOT evidence that it rained last night.",
+     "xpValue": 10,
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Liking rainy days tells you nothing about whether it rained. Puddles, wet leaves and a weather record all support the idea that it did.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Nice! 🎯",
+     "options": [
+      {
+       "id": "opt_w1fix_33_q3_1",
+       "text": "Puddles on the road this morning",
+       "isCorrect": true
+      },
+      {
+       "id": "opt_w1fix_33_q3_2",
+       "text": "A friend saying he loves rainy days",
+       "isCorrect": false
+      },
+      {
+       "id": "opt_w1fix_33_q3_3",
+       "text": "Wet leaves stuck to a parked car",
+       "isCorrect": true
+      },
+      {
+       "id": "opt_w1fix_33_q3_4",
+       "text": "A weather record showing rain last night",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "id": "scr_w1fix_33_2",
+     "type": "c2_fill_in_blank",
+     "question": "Facts or clues that support an idea are called [BLANK].",
+     "xpValue": 10,
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Evidence is information that supports (or goes against) an idea. Uncertainty and stale data are different ideas from earlier lessons.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Great thinking! 🌟",
+     "options": [
+      "uncertainty",
+      "stale data",
+      "evidence",
+      "a guess"
+     ],
+     "correctAnswer": "evidence"
+    },
+    {
+     "id": "scr_1790893301339_p1vqp",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Ask a question in Perplexity (perplexity.ai), or search for it on Google. For example: 'How fast can a cheetah run?' Perplexity shows small numbered sources next to its answer. Open one and check: does the source really say what the answer says? (If a site asks you to sign up, ask a parent or teacher first.)",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "TRY A TOOL",
+      "heading": "Try Perplexity or Google",
+      "subheading": "Check the Sources",
+      "contentBody": "Ask a question in Perplexity (perplexity.ai), or search for it on Google. For example: 'How fast can a cheetah run?' Perplexity shows small numbered sources next to its answer. Open one and check: does the source really say what the answer says? (If a site asks you to sign up, ask a parent or teacher first.)",
+      "quote": "“An answer with sources is an answer you can check.”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "Sources are evidence you can open.",
+      "mediaUrl": "https://i.postimg.cc/mrqRwKTx/1252f1aca6d8067bd5699eb532ae949d.jpg",
+      "mediaType": "image",
+      "sceneType": "hero"
+     },
+     "visualLessonScreen": {
+      "badge": "TRY A TOOL",
+      "heading": "Try Perplexity or Google",
+      "subheading": "Check the Sources",
+      "contentBody": "Ask a question in Perplexity (perplexity.ai), or search for it on Google. For example: 'How fast can a cheetah run?' Perplexity shows small numbered sources next to its answer. Open one and check: does the source really say what the answer says? (If a site asks you to sign up, ask a parent or teacher first.)",
+      "quote": "“An answer with sources is an answer you can check.”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "Sources are evidence you can open.",
+      "mediaUrl": "https://i.postimg.cc/mrqRwKTx/1252f1aca6d8067bd5699eb532ae949d.jpg",
+      "mediaType": "image",
+      "sceneType": "hero"
+     }
+    },
+    {
+     "id": "scr_1790893301340_f2viq",
+     "type": "c1_multiple_choice",
+     "question": "Perplexity says: 'Cheetahs can run at up to about 100 km/h [1]'. What is the [1] for?",
+     "xpValue": 10,
+     "difficulty": "easy",
+     "explanation": {
+      "text": "The small number points to where the information came from. Opening it lets you check the evidence yourself.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Spot on! ✅",
+     "options": [
+      "It means this is the best answer",
+      "It means the answer is 100% correct",
+      "It counts how many people asked this",
+      "It links to a source you can check"
+     ],
+     "correctAnswer": "It links to a source you can check"
+    },
+    {
+     "id": "scr_1790893301341_f43x5",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Rocky drops the water bottle at Chikoo's feet. Everyone checks it: it really has their school logo on it! Tomy is still following the diesel smell along the tyre tracks. Jadoo puts it together: 'Tomy's trail goes north-east. Rocky found the bottle to the north-east. The blue signal I am tracking points north-east.'",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "STORY 3",
+      "heading": "Two Scents, One Direction",
+      "subheading": "The Evidence Adds Up",
+      "contentBody": "Rocky drops the water bottle at Chikoo's feet. Everyone checks it: it really has their school logo on it! Tomy is still following the diesel smell along the tyre tracks. Jadoo puts it together: 'Tomy's trail goes north-east. Rocky found the bottle to the north-east. The blue signal I am tracking points north-east.'",
+      "quote": "“Different clues, same direction. That's real evidence.”",
+      "quoteAuthor": "Chikoo",
+      "bottomMessage": "The evidence is adding up.",
+      "mediaUrl": "https://i.postimg.cc/RFryqmMV/afbdc5f5-0f07-4020-a0ab-93edec87efb7.webp",
+      "mediaType": "image",
+      "sceneType": "story"
+     },
+     "visualLessonScreen": {
+      "badge": "STORY 3",
+      "heading": "Two Scents, One Direction",
+      "subheading": "The Evidence Adds Up",
+      "contentBody": "Rocky drops the water bottle at Chikoo's feet. Everyone checks it: it really has their school logo on it! Tomy is still following the diesel smell along the tyre tracks. Jadoo puts it together: 'Tomy's trail goes north-east. Rocky found the bottle to the north-east. The blue signal I am tracking points north-east.'",
+      "quote": "“Different clues, same direction. That's real evidence.”",
+      "quoteAuthor": "Chikoo",
+      "bottomMessage": "The evidence is adding up.",
+      "mediaUrl": "https://i.postimg.cc/RFryqmMV/afbdc5f5-0f07-4020-a0ab-93edec87efb7.webp",
+      "mediaType": "image",
+      "sceneType": "story"
+     }
+    },
+    {
+     "id": "scr_1790893301342_0s2mx",
+     "type": "c1_multiple_choice",
+     "question": "Tomy follows a diesel smell. Rocky finds the class's water bottle. Both lead north-east. Why does this make the team more confident?",
+     "xpValue": 10,
+     "difficulty": "medium",
+     "explanation": {
+      "text": "Each clue alone could be explained another way. Two different kinds of clue pointing north-east make the idea much stronger.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Exactly! 🎉",
+     "options": [
+      "Two different clues point the same way",
+      "Tracking dogs can never be wrong",
+      "A diesel smell alone proves the bus is close",
+      "Rocky found something, so Tomy must be right"
+     ],
+     "correctAnswer": "Two different clues point the same way"
+    },
+    {
+     "id": "scr_1790893301343_hww28",
+     "type": "c1_multiple_choice",
+     "question": "An app says a wild mushroom is safe to eat, but shows no reason and no source. What should you do?",
+     "xpValue": 10,
+     "difficulty": "hard",
+     "explanation": {
+      "text": "An answer with no evidence can't be checked, and a wrong answer here could make you very sick. For anything risky, ask a real expert.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Nice! 🎯",
+     "options": [
+      "Eat it, because the app sounded sure",
+      "Don't trust it; ask an expert first",
+      "Ask the app again until it says 'safe'",
+      "Trust it if your photo was very clear"
+     ],
+     "correctAnswer": "Don't trust it; ask an expert first"
+    },
+    {
+     "id": "scr_w1fix_33_3",
+     "type": "c4_concept_matcher",
+     "question": "Match each word with its meaning.",
+     "xpValue": 15,
+     "difficulty": "medium",
+     "explanation": {
+      "text": "Clues become evidence when they support an idea. A source shows where evidence comes from, and a conclusion comes last, after weighing it all.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Great thinking! 🌟",
+     "pairs": [
+      {
+       "left": "Clue",
+       "right": "Something you notice"
+      },
+      {
+       "left": "Evidence",
+       "right": "A clue that supports or goes against an idea"
+      },
+      {
+       "left": "Source",
+       "right": "Where a piece of information comes from"
+      },
+      {
+       "left": "Conclusion",
+       "right": "What you decide after weighing the evidence"
+      }
+     ]
+    },
+    {
+     "id": "scr_1790893301345_l9w45",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Evidence is information that supports an idea, or goes against it. One clue is weak; different clues that agree are strong. Good AI tools show their sources so you can check the evidence yourself, just as Chikoo checked Tomy's and Rocky's clues.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "RECAP",
+      "heading": "Concept Unlocked: Evidence",
+      "subheading": "What Chikoo Learned",
+      "contentBody": "Evidence is information that supports an idea, or goes against it. One clue is weak; different clues that agree are strong. Good AI tools show their sources so you can check the evidence yourself, just as Chikoo checked Tomy's and Rocky's clues.",
+      "bottomMessage": "Always ask: what is the evidence?",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3Z3kyemNseXR6cDVqbTRjeGY4aGcxZTV3amVzanhibWpjMnE1eHhsdCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/BKSDZwBC9AHq2oImGQ/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     },
+     "visualLessonScreen": {
+      "badge": "RECAP",
+      "heading": "Concept Unlocked: Evidence",
+      "subheading": "What Chikoo Learned",
+      "contentBody": "Evidence is information that supports an idea, or goes against it. One clue is weak; different clues that agree are strong. Good AI tools show their sources so you can check the evidence yourself, just as Chikoo checked Tomy's and Rocky's clues.",
+      "bottomMessage": "Always ask: what is the evidence?",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3Z3kyemNseXR6cDVqbTRjeGY4aGcxZTV3amVzanhibWpjMnE1eHhsdCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/BKSDZwBC9AHq2oImGQ/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     }
+    },
+    {
+     "id": "scr_1790893301344_zfh0j",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Tomy and Rocky pull ahead, tails high. Minkuu wants to run after them, but Chikoo holds up a hand. 'Wait. We have the blue signal, the horn, the tyre tracks and the bottle. Can we turn all of it into one prediction?'",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "STORY 3",
+      "heading": "Putting It All Together",
+      "subheading": "To Be Continued",
+      "contentBody": "Tomy and Rocky pull ahead, tails high. Minkuu wants to run after them, but Chikoo holds up a hand. 'Wait. We have the blue signal, the horn, the tyre tracks and the bottle. Can we turn all of it into one prediction?'",
+      "quote": "“Let's put every clue together.”",
+      "quoteAuthor": "Chikoo",
+      "bottomMessage": "Time to make a prediction.",
+      "mediaUrl": "https://i.postimg.cc/133bgMwb/99a35cc6-63fd-4e5c-bef4-a2ef75936305.webp",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     },
+     "visualLessonScreen": {
+      "badge": "STORY 3",
+      "heading": "Putting It All Together",
+      "subheading": "To Be Continued",
+      "contentBody": "Tomy and Rocky pull ahead, tails high. Minkuu wants to run after them, but Chikoo holds up a hand. 'Wait. We have the blue signal, the horn, the tyre tracks and the bottle. Can we turn all of it into one prediction?'",
+      "quote": "“Let's put every clue together.”",
+      "quoteAuthor": "Chikoo",
+      "bottomMessage": "Time to make a prediction.",
+      "mediaUrl": "https://i.postimg.cc/133bgMwb/99a35cc6-63fd-4e5c-bef4-a2ef75936305.webp",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     }
+    }
+   ]
+  },
+  {
+   "id": "les_301137",
+   "title": "Making a Prediction",
+   "description": "Jadoo combines every clue into one prediction, giving fresher and stronger evidence more importance.",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 3,
+   "challenges": [
+    {
+     "id": "scr_1790893301434_y1d03",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "The team stops on a rocky ridge. Chikoo lists the clues out loud: the blue signal points north-east, the horn came from the north-east, and Tomy's tyre tracks and Rocky's bottle both point north-east. But Minkuu has found something too: one footprint heading the other way, towards the river.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "STORY 4",
+      "heading": "Making a Prediction",
+      "subheading": "All the Clues on the Table",
+      "contentBody": "The team stops on a rocky ridge. Chikoo lists the clues out loud: the blue signal points north-east, the horn came from the north-east, and Tomy's tyre tracks and Rocky's bottle both point north-east. But Minkuu has found something too: one footprint heading the other way, towards the river.",
+      "quote": "“Jadoo, where do you think the bus is?”",
+      "quoteAuthor": "Chikoo",
+      "bottomMessage": "Jadoo has to combine everything.",
+      "mediaUrl": "https://i.postimg.cc/66M9NKL8/U3-L4-IG-1.png",
+      "mediaType": "image",
+      "sceneType": "story"
+     },
+     "visualLessonScreen": {
+      "badge": "STORY 4",
+      "heading": "Making a Prediction",
+      "subheading": "All the Clues on the Table",
+      "contentBody": "The team stops on a rocky ridge. Chikoo lists the clues out loud: the blue signal points north-east, the horn came from the north-east, and Tomy's tyre tracks and Rocky's bottle both point north-east. But Minkuu has found something too: one footprint heading the other way, towards the river.",
+      "quote": "“Jadoo, where do you think the bus is?”",
+      "quoteAuthor": "Chikoo",
+      "bottomMessage": "Jadoo has to combine everything.",
+      "mediaUrl": "https://i.postimg.cc/66M9NKL8/U3-L4-IG-1.png",
+      "mediaType": "image",
+      "sceneType": "story"
+     }
+    },
+    {
+     "id": "scr_1790893301435_hmam6",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "In the cave, you learned that a prediction is a best estimate. A prediction gets better when it combines several pieces of evidence. But not every clue counts the same. Clues that are fresh, strong and related to the question count more. Clues that are old, weak or off-topic count less. AI does this too: it gives some clues more importance than others.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "NEW CONCEPT",
+      "heading": "Combining Evidence",
+      "subheading": "One Prediction From Many Clues",
+      "contentBody": "In the cave, you learned that a prediction is a best estimate. A prediction gets better when it combines several pieces of evidence. But not every clue counts the same. Clues that are fresh, strong and related to the question count more. Clues that are old, weak or off-topic count less. AI does this too: it gives some clues more importance than others.",
+      "bottomMessage": "Not all clues are equal.",
+      "mediaUrl": "https://i.postimg.cc/HW6pCm4J/U3-L4-IG-2.png",
+      "mediaType": "image",
+      "sceneType": "textbook"
+     },
+     "visualLessonScreen": {
+      "badge": "NEW CONCEPT",
+      "heading": "Combining Evidence",
+      "subheading": "One Prediction From Many Clues",
+      "contentBody": "In the cave, you learned that a prediction is a best estimate. A prediction gets better when it combines several pieces of evidence. But not every clue counts the same. Clues that are fresh, strong and related to the question count more. Clues that are old, weak or off-topic count less. AI does this too: it gives some clues more importance than others.",
+      "bottomMessage": "Not all clues are equal.",
+      "mediaUrl": "https://i.postimg.cc/HW6pCm4J/U3-L4-IG-2.png",
+      "mediaType": "image",
+      "sceneType": "textbook"
+     }
+    },
+    {
+     "id": "scr_1790893301436_a5di4",
+     "type": "c1_multiple_choice",
+     "question": "Which set of clues gives the most reliable prediction?",
+     "xpValue": 10,
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Fresh, related clues that agree make a strong prediction. A feeling isn't evidence, very old clues may be stale, and choosing only the clues you like hides the truth.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Exactly! 🎉",
+     "options": [
+      "One clue you have a strong feeling about",
+      "Lots of clues, all from years ago",
+      "Several fresh, related clues that agree",
+      "Only the clues that match what you hoped"
+     ],
+     "correctAnswer": "Several fresh, related clues that agree"
+    },
+    {
+     "id": "scr_w1fix_34_1",
+     "type": "c9_true_false",
+     "question": "When combining clues, every clue should count exactly the same, however old or weak it is.",
+     "xpValue": 10,
+     "difficulty": "easy",
+     "explanation": {
+      "text": "A fresh, strong clue tells you more than an old or weak one, so it should count more in the prediction.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Nice! 🎯",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correctAnswer": "false"
+    },
+    {
+     "id": "scr_1790893301437_6avy7",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Will Sunday's cricket match be rained off? You check three clues. Dark clouds are rolling in right now: fresh and related. Google weather says an 80% chance of rain: strong. Your cousin says 'it always rains on Sundays': weak. You give the first two more importance. Your prediction: the match will probably be rained off.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "REAL LIFE",
+      "heading": "Will the Match Happen?",
+      "subheading": "Combining Clues at Home",
+      "contentBody": "Will Sunday's cricket match be rained off? You check three clues. Dark clouds are rolling in right now: fresh and related. Google weather says an 80% chance of rain: strong. Your cousin says 'it always rains on Sundays': weak. You give the first two more importance. Your prediction: the match will probably be rained off.",
+      "quote": "“Strong clues get a bigger say.”",
+      "quoteAuthor": "Chikoo",
+      "mediaUrl": "https://i.postimg.cc/Kc0Zybrt/U3-L4-IG-3.png",
+      "mediaType": "image",
+      "sceneType": "hero"
+     },
+     "visualLessonScreen": {
+      "badge": "REAL LIFE",
+      "heading": "Will the Match Happen?",
+      "subheading": "Combining Clues at Home",
+      "contentBody": "Will Sunday's cricket match be rained off? You check three clues. Dark clouds are rolling in right now: fresh and related. Google weather says an 80% chance of rain: strong. Your cousin says 'it always rains on Sundays': weak. You give the first two more importance. Your prediction: the match will probably be rained off.",
+      "quote": "“Strong clues get a bigger say.”",
+      "quoteAuthor": "Chikoo",
+      "mediaUrl": "https://i.postimg.cc/Kc0Zybrt/U3-L4-IG-3.png",
+      "mediaType": "image",
+      "sceneType": "hero"
+     }
+    },
+    {
+     "id": "scr_1790893301438_c80s5",
+     "type": "c16_eliminate_wrong",
+     "question": "Cross out the clue that should count the LEAST when predicting whether today's school bus will be late.",
+     "xpValue": 10,
+     "difficulty": "medium",
+     "explanation": {
+      "text": "Something that happened once, two years ago, is old and weak. The other three are fresh clues about today.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Great thinking! 🌟",
+     "options": [
+      {
+       "id": "opt_w1fix_34_q3_1",
+       "text": "The bus was late once, two years ago",
+       "isCorrect": false
+      },
+      {
+       "id": "opt_w1fix_34_q3_2",
+       "text": "Live traffic shows a jam on the route",
+       "isCorrect": true
+      },
+      {
+       "id": "opt_w1fix_34_q3_3",
+       "text": "The driver phoned to say he is stuck",
+       "isCorrect": true
+      },
+      {
+       "id": "opt_w1fix_34_q3_4",
+       "text": "The bus left the depot 20 minutes late",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "id": "scr_w1fix_34_2",
+     "type": "c2_fill_in_blank",
+     "question": "A prediction is stronger when it combines several [BLANK] clues that agree.",
+     "xpValue": 10,
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Fresh clues describe the world as it is now. Old clues may be stale, and random or secret ones can't be checked.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Spot on! ✅",
+     "options": [
+      "old",
+      "fresh",
+      "random",
+      "secret"
+     ],
+     "correctAnswer": "fresh"
+    },
+    {
+     "id": "scr_1790893301439_vmc1l",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Go to akinator.com. Think of a famous character and answer Akinator's questions. Each answer is a clue. Akinator combines all your answers to predict who you are thinking of. Notice that it usually needs many questions: one clue is rarely enough.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "TRY A TOOL",
+      "heading": "Try Akinator",
+      "subheading": "Many Answers, One Guess",
+      "contentBody": "Go to akinator.com. Think of a famous character and answer Akinator's questions. Each answer is a clue. Akinator combines all your answers to predict who you are thinking of. Notice that it usually needs many questions: one clue is rarely enough.",
+      "quote": "“Every answer narrows the list.”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "Many clues, combined, make one guess.",
+      "mediaUrl": "https://i.postimg.cc/dQ5qKFmR/U3-L4-IG-4.png",
+      "mediaType": "image",
+      "sceneType": "hero"
+     },
+     "visualLessonScreen": {
+      "badge": "TRY A TOOL",
+      "heading": "Try Akinator",
+      "subheading": "Many Answers, One Guess",
+      "contentBody": "Go to akinator.com. Think of a famous character and answer Akinator's questions. Each answer is a clue. Akinator combines all your answers to predict who you are thinking of. Notice that it usually needs many questions: one clue is rarely enough.",
+      "quote": "“Every answer narrows the list.”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "Many clues, combined, make one guess.",
+      "mediaUrl": "https://i.postimg.cc/dQ5qKFmR/U3-L4-IG-4.png",
+      "mediaType": "image",
+      "sceneType": "hero"
+     }
+    },
+    {
+     "id": "scr_1790893301440_9d5w5",
+     "type": "c1_multiple_choice",
+     "question": "Why does Akinator usually ask many questions before it makes its guess?",
+     "xpValue": 10,
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Each answer rules some characters out. Combining many answers makes the final guess much more likely to be right.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Exactly! 🎉",
+     "options": [
+      "It needs time to load the next page",
+      "It must always ask exactly 20 questions",
+      "Each answer is a clue that narrows the choices",
+      "It already knows and is just being polite"
+     ],
+     "correctAnswer": "Each answer is a clue that narrows the choices"
+    },
+    {
+     "id": "scr_1790893301441_lnfpw",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Jadoo studies Minkuu's footprint. It is dry and cracked, at least a day old, and it is only one clue. The other clues are fresh, and they all agree. Jadoo's screen glows: 'Prediction: the bus is north-east, probably in the big clearing by the old quarry. Confidence: medium.'",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "STORY 4",
+      "heading": "Jadoo's Prediction",
+      "subheading": "Weighing the Clues",
+      "contentBody": "Jadoo studies Minkuu's footprint. It is dry and cracked, at least a day old, and it is only one clue. The other clues are fresh, and they all agree. Jadoo's screen glows: 'Prediction: the bus is north-east, probably in the big clearing by the old quarry. Confidence: medium.'",
+      "quote": "“The old footprint counts less. The fresh clues count more.”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "A prediction, built from evidence.",
+      "mediaUrl": "https://i.postimg.cc/zDxJ1NSF/U3-L4-IG-5.png",
+      "mediaType": "image",
+      "sceneType": "story"
+     },
+     "visualLessonScreen": {
+      "badge": "STORY 4",
+      "heading": "Jadoo's Prediction",
+      "subheading": "Weighing the Clues",
+      "contentBody": "Jadoo studies Minkuu's footprint. It is dry and cracked, at least a day old, and it is only one clue. The other clues are fresh, and they all agree. Jadoo's screen glows: 'Prediction: the bus is north-east, probably in the big clearing by the old quarry. Confidence: medium.'",
+      "quote": "“The old footprint counts less. The fresh clues count more.”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "A prediction, built from evidence.",
+      "mediaUrl": "https://i.postimg.cc/zDxJ1NSF/U3-L4-IG-5.png",
+      "mediaType": "image",
+      "sceneType": "story"
+     }
+    },
+    {
+     "id": "scr_1790893301442_yyd79",
+     "type": "c1_multiple_choice",
+     "question": "Most clues point north-east, but one old, dried footprint points to the river. What should Jadoo predict?",
+     "xpValue": 10,
+     "difficulty": "medium",
+     "explanation": {
+      "text": "One old clue shouldn't outweigh several fresh ones that agree. Jadoo still makes a prediction; the footprint simply counts less.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Nice! 🎯",
+     "options": [
+      "The river, because that clue is different",
+      "Nothing, because the clues don't all agree",
+      "Both ways at once, just to be safe",
+      "North-east, because the footprint is weaker evidence"
+     ],
+     "correctAnswer": "North-east, because the footprint is weaker evidence"
+    },
+    {
+     "id": "scr_1790893301443_ge0lh",
+     "type": "c1_multiple_choice",
+     "question": "A video app wants to predict which cartoon Riya will enjoy next. Which clues should matter most?",
+     "xpValue": 10,
+     "difficulty": "hard",
+     "explanation": {
+      "text": "Recent shows that Riya actually finished are fresh, related evidence about her taste. Old, general or unrelated clues tell the app much less.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Great thinking! 🌟",
+     "options": [
+      "The cartoons she watched and finished this week",
+      "The one cartoon she watched three years ago",
+      "What most people in another country watch",
+      "How long each cartoon is"
+     ],
+     "correctAnswer": "The cartoons she watched and finished this week"
+    },
+    {
+     "id": "scr_w1fix_34_3",
+     "type": "c6_timeline_sort",
+     "question": "Put the steps for making a prediction from evidence in order.",
+     "xpValue": 10,
+     "difficulty": "medium",
+     "explanation": {
+      "text": "First gather the clues, then judge how fresh and strong each one is, give the stronger ones more importance, and finally predict.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Spot on! ✅",
+     "items": [
+      "Collect all the clues",
+      "Check how fresh and strong each clue is",
+      "Give the stronger clues more importance",
+      "Make the prediction"
+     ],
+     "correctOrder": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "scr_1790893301445_xbrj4",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "A good prediction combines many clues. Fresh, strong, related clues count more; old or weak ones count less. That is how Jadoo predicted 'north-east, near the quarry', and it is how tools like Akinator make their guesses.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "RECAP",
+      "heading": "Concept Unlocked: Combining Evidence",
+      "subheading": "What Chikoo Learned",
+      "contentBody": "A good prediction combines many clues. Fresh, strong, related clues count more; old or weak ones count less. That is how Jadoo predicted 'north-east, near the quarry', and it is how tools like Akinator make their guesses.",
+      "bottomMessage": "More good clues, better predictions.",
+      "mediaUrl": "",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     },
+     "visualLessonScreen": {
+      "badge": "RECAP",
+      "heading": "Concept Unlocked: Combining Evidence",
+      "subheading": "What Chikoo Learned",
+      "contentBody": "A good prediction combines many clues. Fresh, strong, related clues count more; old or weak ones count less. That is how Jadoo predicted 'north-east, near the quarry', and it is how tools like Akinator make their guesses.",
+      "bottomMessage": "More good clues, better predictions.",
+      "mediaUrl": "",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     }
+    },
+    {
+     "id": "scr_1790893301444_5bkn9",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Minkuu is ready to run to the quarry. Chikoo isn't so sure. 'Jadoo is clever, but what if she's wrong? Before we walk another kilometre, can we check her prediction in other ways?'",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "STORY 4",
+      "heading": "A Second Opinion?",
+      "subheading": "To Be Continued",
+      "contentBody": "Minkuu is ready to run to the quarry. Chikoo isn't so sure. 'Jadoo is clever, but what if she's wrong? Before we walk another kilometre, can we check her prediction in other ways?'",
+      "quote": "“Let's get a second opinion. Maybe a third.”",
+      "quoteAuthor": "Chikoo",
+      "bottomMessage": "Three opinions are coming.",
+      "mediaUrl": "",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     },
+     "visualLessonScreen": {
+      "badge": "STORY 4",
+      "heading": "A Second Opinion?",
+      "subheading": "To Be Continued",
+      "contentBody": "Minkuu is ready to run to the quarry. Chikoo isn't so sure. 'Jadoo is clever, but what if she's wrong? Before we walk another kilometre, can we check her prediction in other ways?'",
+      "quote": "“Let's get a second opinion. Maybe a third.”",
+      "quoteAuthor": "Chikoo",
+      "bottomMessage": "Three opinions are coming.",
+      "mediaUrl": "",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     }
+    }
+   ]
+  },
+  {
+   "id": "les_301138",
+   "title": "Three Opinions",
+   "description": "Three independent checks agree on a direction, showing how an ensemble of different models can beat a single one.",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 4,
+   "challenges": [
+    {
+     "id": "scr_1790893301534_mypw9",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Chikoo has a plan. 'Let's not trust just one source. Let's check the direction three different ways, without peeking at each other's answers.' Jadoo will read the blue signal. Tomy and Rocky will follow their noses. Minkuu will climb the tall rock and look out over the trees.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "STORY 5",
+      "heading": "Three Opinions",
+      "subheading": "Check It Three Ways",
+      "contentBody": "Chikoo has a plan. 'Let's not trust just one source. Let's check the direction three different ways, without peeking at each other's answers.' Jadoo will read the blue signal. Tomy and Rocky will follow their noses. Minkuu will climb the tall rock and look out over the trees.",
+      "quote": "“If three different checks agree, we can trust it more.”",
+      "quoteAuthor": "Chikoo",
+      "bottomMessage": "Each one checks in its own way.",
+      "mediaUrl": "https://i.postimg.cc/pL9Wz87y/58dd45ce-2b31-4fe5-aa4a-6c911b8a685f.webp",
+      "mediaType": "image",
+      "sceneType": "story"
+     },
+     "visualLessonScreen": {
+      "badge": "STORY 5",
+      "heading": "Three Opinions",
+      "subheading": "Check It Three Ways",
+      "contentBody": "Chikoo has a plan. 'Let's not trust just one source. Let's check the direction three different ways, without peeking at each other's answers.' Jadoo will read the blue signal. Tomy and Rocky will follow their noses. Minkuu will climb the tall rock and look out over the trees.",
+      "quote": "“If three different checks agree, we can trust it more.”",
+      "quoteAuthor": "Chikoo",
+      "bottomMessage": "Each one checks in its own way.",
+      "mediaUrl": "https://i.postimg.cc/pL9Wz87y/58dd45ce-2b31-4fe5-aa4a-6c911b8a685f.webp",
+      "mediaType": "image",
+      "sceneType": "story"
+     }
+    },
+    {
+     "id": "scr_1790893301535_iziw5",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "An ensemble is a team of AI models. Each model makes its own prediction, and then the answers are combined, often by voting or by taking the average. Because different models make different mistakes, their errors can cancel out. So the team is often more accurate than any single model.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "NEW CONCEPT",
+      "heading": "What Is an Ensemble?",
+      "subheading": "Many Models, One Answer",
+      "contentBody": "An ensemble is a team of AI models. Each model makes its own prediction, and then the answers are combined, often by voting or by taking the average. Because different models make different mistakes, their errors can cancel out. So the team is often more accurate than any single model.",
+      "bottomMessage": "Different minds, one better answer.",
+      "mediaUrl": "https://i.postimg.cc/sxDyXZ7C/a47a333b-1938-4a4c-bb0e-964469978041.webp",
+      "mediaType": "image",
+      "sceneType": "textbook"
+     },
+     "visualLessonScreen": {
+      "badge": "NEW CONCEPT",
+      "heading": "What Is an Ensemble?",
+      "subheading": "Many Models, One Answer",
+      "contentBody": "An ensemble is a team of AI models. Each model makes its own prediction, and then the answers are combined, often by voting or by taking the average. Because different models make different mistakes, their errors can cancel out. So the team is often more accurate than any single model.",
+      "bottomMessage": "Different minds, one better answer.",
+      "mediaUrl": "https://i.postimg.cc/sxDyXZ7C/a47a333b-1938-4a4c-bb0e-964469978041.webp",
+      "mediaType": "image",
+      "sceneType": "textbook"
+     }
+    },
+    {
+     "id": "scr_1790893301536_ttxfo",
+     "type": "c1_multiple_choice",
+     "question": "Why can an ensemble do better than a single model?",
+     "xpValue": 10,
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Different models are wrong in different ways. When their answers are combined, one model's mistake can be outvoted by the others.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Nice! 🎯",
+     "options": [
+      "It uses one model copied three times",
+      "Different models' mistakes can cancel out",
+      "It always picks the slowest model",
+      "It doesn't need any data to learn"
+     ],
+     "correctAnswer": "Different models' mistakes can cancel out"
+    },
+    {
+     "id": "scr_w1fix_35_1",
+     "type": "c9_true_false",
+     "question": "Three copies of the exact same model, trained in exactly the same way, make a much better ensemble than one copy.",
+     "xpValue": 10,
+     "difficulty": "medium",
+     "explanation": {
+      "text": "Identical copies make identical mistakes, so combining them adds nothing. An ensemble works because its members are different.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Great thinking! 🌟",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correctAnswer": "false"
+    },
+    {
+     "id": "scr_1790893301537_etsoi",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "How many sweets are in the jar? Ananya guesses 200, Kabir guesses 300 and Zoya guesses 250. The average of the three is 250. A group's average is often closer to the truth than most single guesses, because a guess that is too high gets balanced by one that is too low.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "REAL LIFE",
+      "heading": "Guess the Sweets",
+      "subheading": "Ensembles in Real Life",
+      "contentBody": "How many sweets are in the jar? Ananya guesses 200, Kabir guesses 300 and Zoya guesses 250. The average of the three is 250. A group's average is often closer to the truth than most single guesses, because a guess that is too high gets balanced by one that is too low.",
+      "quote": "“Three guesses together beat one guess alone.”",
+      "quoteAuthor": "Minkuu",
+      "mediaUrl": "https://i.postimg.cc/KYZ0Cr2D/fd4adbe3-b699-4e4c-a614-ade52514a993.webp",
+      "mediaType": "image",
+      "sceneType": "hero"
+     },
+     "visualLessonScreen": {
+      "badge": "REAL LIFE",
+      "heading": "Guess the Sweets",
+      "subheading": "Ensembles in Real Life",
+      "contentBody": "How many sweets are in the jar? Ananya guesses 200, Kabir guesses 300 and Zoya guesses 250. The average of the three is 250. A group's average is often closer to the truth than most single guesses, because a guess that is too high gets balanced by one that is too low.",
+      "quote": "“Three guesses together beat one guess alone.”",
+      "quoteAuthor": "Minkuu",
+      "mediaUrl": "https://i.postimg.cc/KYZ0Cr2D/fd4adbe3-b699-4e4c-a614-ade52514a993.webp",
+      "mediaType": "image",
+      "sceneType": "hero"
+     }
+    },
+    {
+     "id": "scr_1790893301538_7qufv",
+     "type": "c1_multiple_choice",
+     "question": "Three weather apps say 60%, 70% and 80% chance of rain. What is a simple ensemble answer?",
+     "xpValue": 10,
+     "difficulty": "medium",
+     "explanation": {
+      "text": "Averaging is a simple way to combine predictions: (60 + 70 + 80) ÷ 3 = 70%. Adding them up doesn't work, because a chance can't be more than 100%.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Spot on! ✅",
+     "options": [
+      "80%, the highest one",
+      "60%, the lowest one",
+      "210%, all three added",
+      "About 70%"
+     ],
+     "correctAnswer": "About 70%"
+    },
+    {
+     "id": "scr_w1fix_35_2",
+     "type": "c2_fill_in_blank",
+     "question": "Combining the predictions of several different models is called an [BLANK].",
+     "xpValue": 10,
+     "difficulty": "easy",
+     "explanation": {
+      "text": "An ensemble is a team of models whose answers are combined. Evidence, uncertainty and updates are other ideas from this unit.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Exactly! 🎉",
+     "options": [
+      "ensemble",
+      "evidence",
+      "uncertainty",
+      "update"
+     ],
+     "correctAnswer": "ensemble"
+    },
+    {
+     "id": "scr_1790893301539_2t58s",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Pick a question with a clear answer, like 'What will the temperature be in my city tomorrow?' Ask three different sources: Google weather, the weather app on a phone, and a weather website. Write down all three answers before you compare them. If they agree, you can be more confident. If one is very different, check it before you trust it.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "TRY A TOOL",
+      "heading": "Try: Ask Three Sources",
+      "subheading": "Your Own Ensemble",
+      "contentBody": "Pick a question with a clear answer, like 'What will the temperature be in my city tomorrow?' Ask three different sources: Google weather, the weather app on a phone, and a weather website. Write down all three answers before you compare them. If they agree, you can be more confident. If one is very different, check it before you trust it.",
+      "quote": "“Three sources, one question.”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "You just built a human ensemble.",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN21oOXBneG16ODFqMjgyaXlibm9xbnhqdnUwNDkzdGxwYjNyZHRudSZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/yxo6rCWsbhmEHYktZn/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "hero"
+     },
+     "visualLessonScreen": {
+      "badge": "TRY A TOOL",
+      "heading": "Try: Ask Three Sources",
+      "subheading": "Your Own Ensemble",
+      "contentBody": "Pick a question with a clear answer, like 'What will the temperature be in my city tomorrow?' Ask three different sources: Google weather, the weather app on a phone, and a weather website. Write down all three answers before you compare them. If they agree, you can be more confident. If one is very different, check it before you trust it.",
+      "quote": "“Three sources, one question.”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "You just built a human ensemble.",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN21oOXBneG16ODFqMjgyaXlibm9xbnhqdnUwNDkzdGxwYjNyZHRudSZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/yxo6rCWsbhmEHYktZn/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "hero"
+     }
+    },
+    {
+     "id": "scr_1790893301540_awior",
+     "type": "c16_eliminate_wrong",
+     "question": "Cross out the step that does NOT belong in a fair 'ask three sources' check.",
+     "xpValue": 10,
+     "difficulty": "medium",
+     "explanation": {
+      "text": "An ensemble is fair only if every answer counts. Keeping just your favourite answer throws away the other two opinions.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Nice! 🎯",
+     "options": [
+      {
+       "id": "opt_w1fix_35_q5_1",
+       "text": "Ask all three the same question",
+       "isCorrect": true
+      },
+      {
+       "id": "opt_w1fix_35_q5_2",
+       "text": "Keep only the answer you liked best",
+       "isCorrect": false
+      },
+      {
+       "id": "opt_w1fix_35_q5_3",
+       "text": "Write down each answer before comparing",
+       "isCorrect": true
+      },
+      {
+       "id": "opt_w1fix_35_q5_4",
+       "text": "Look closer when one answer is very different",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "id": "scr_1790893301541_dq2m9",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Jadoo reads the blue signal: 'North-east.' Tomy and Rocky pull hard on the path: north-east. Minkuu shouts from the top of the rock: 'I can see a dirt road through the trees. It goes north-east!' Three different checks, and all three point the same way. They haven't found the bus, but now they trust the direction.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "STORY 5",
+      "heading": "Three Checks Agree",
+      "subheading": "Three Out of Three",
+      "contentBody": "Jadoo reads the blue signal: 'North-east.' Tomy and Rocky pull hard on the path: north-east. Minkuu shouts from the top of the rock: 'I can see a dirt road through the trees. It goes north-east!' Three different checks, and all three point the same way. They haven't found the bus, but now they trust the direction.",
+      "quote": "“Three out of three!”",
+      "quoteAuthor": "Minkuu",
+      "bottomMessage": "The direction is clear. The bus is still not in sight.",
+      "mediaUrl": "https://i.postimg.cc/6pws5ZXb/74c85951-816c-4b69-9793-4ac81ef7610c.webp",
+      "mediaType": "image",
+      "sceneType": "story"
+     },
+     "visualLessonScreen": {
+      "badge": "STORY 5",
+      "heading": "Three Checks Agree",
+      "subheading": "Three Out of Three",
+      "contentBody": "Jadoo reads the blue signal: 'North-east.' Tomy and Rocky pull hard on the path: north-east. Minkuu shouts from the top of the rock: 'I can see a dirt road through the trees. It goes north-east!' Three different checks, and all three point the same way. They haven't found the bus, but now they trust the direction.",
+      "quote": "“Three out of three!”",
+      "quoteAuthor": "Minkuu",
+      "bottomMessage": "The direction is clear. The bus is still not in sight.",
+      "mediaUrl": "https://i.postimg.cc/6pws5ZXb/74c85951-816c-4b69-9793-4ac81ef7610c.webp",
+      "mediaType": "image",
+      "sceneType": "story"
+     }
+    },
+    {
+     "id": "scr_1790893301542_ayhli",
+     "type": "c1_multiple_choice",
+     "question": "Why is the team more confident after the three checks agree?",
+     "xpValue": 10,
+     "difficulty": "medium",
+     "explanation": {
+      "text": "A signal, a sense of smell and a view from above can each be wrong in different ways. When all three agree, the direction is much more trustworthy, even though no one has seen the bus yet.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Great thinking! 🌟",
+     "options": [
+      "Jadoo checked her own answer three times",
+      "Agreeing means they have found the bus",
+      "Three different methods point the same way",
+      "Minkuu's check came last, so it counts most"
+     ],
+     "correctAnswer": "Three different methods point the same way"
+    },
+    {
+     "id": "scr_1790893301543_l40wq",
+     "type": "c1_multiple_choice",
+     "question": "Four models predict the bus will arrive in 10, 11, 10 and 45 minutes. What is the most sensible next step?",
+     "xpValue": 10,
+     "difficulty": "hard",
+     "explanation": {
+      "text": "Three models agree closely and one is far off. The odd one could be a mistake, or it might know something new, like a traffic jam, so check it before mixing it in.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Spot on! ✅",
+     "options": [
+      "Average all four and say 19 minutes",
+      "Pick 45, because it stands out",
+      "Ignore all four predictions",
+      "Look into the 45 before trusting it"
+     ],
+     "correctAnswer": "Look into the 45 before trusting it"
+    },
+    {
+     "id": "scr_w1fix_35_3",
+     "type": "c3_sentence_builder",
+     "question": "Build the sentence about ensembles.",
+     "xpValue": 10,
+     "difficulty": "medium",
+     "explanation": {
+      "text": "An ensemble works because its models are different: their mistakes can cancel out, so together they are often more accurate.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Exactly! 🎉",
+     "targetSentence": "Different models can be more accurate together",
+     "chipsCorrect": [
+      "Different",
+      "models",
+      "can",
+      "be",
+      "more",
+      "accurate",
+      "together"
+     ],
+     "chipsDistractor": [
+      "identical",
+      "always",
+      "alone"
+     ]
+    },
+    {
+     "id": "scr_1790893301545_asr3y",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "An ensemble combines the answers of several different models, by voting or by averaging. Different models make different mistakes, so together they are often more accurate. The team used three different checks, and all three pointed north-east.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "RECAP",
+      "heading": "Concept Unlocked: Ensemble",
+      "subheading": "What Chikoo Learned",
+      "contentBody": "An ensemble combines the answers of several different models, by voting or by averaging. Different models make different mistakes, so together they are often more accurate. The team used three different checks, and all three pointed north-east.",
+      "bottomMessage": "Different checks, stronger answer.",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYmZ1eDl6ZXZqbmRoNDEyYWVoaXJoNTI0Z3h4djc4d2I5MzhrNDF6MiZlcD12MV9naWZzX3RyZW5kaW5nJmN0PWc/H5C8CevNMbpBqNqFjl/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     },
+     "visualLessonScreen": {
+      "badge": "RECAP",
+      "heading": "Concept Unlocked: Ensemble",
+      "subheading": "What Chikoo Learned",
+      "contentBody": "An ensemble combines the answers of several different models, by voting or by averaging. Different models make different mistakes, so together they are often more accurate. The team used three different checks, and all three pointed north-east.",
+      "bottomMessage": "Different checks, stronger answer.",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYmZ1eDl6ZXZqbmRoNDEyYWVoaXJoNTI0Z3h4djc4d2I5MzhrNDF6MiZlcD12MV9naWZzX3RyZW5kaW5nJmN0PWc/H5C8CevNMbpBqNqFjl/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     }
+    },
+    {
+     "id": "scr_1790893301544_z2qcz",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "The team follows the dirt road north-east. Jadoo's prediction says the quarry clearing is just ahead. Minkuu is already smiling. 'We did everything right. The bus HAS to be there.'",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "STORY 5",
+      "heading": "Testing Time",
+      "subheading": "To Be Continued",
+      "contentBody": "The team follows the dirt road north-east. Jadoo's prediction says the quarry clearing is just ahead. Minkuu is already smiling. 'We did everything right. The bus HAS to be there.'",
+      "quote": "“Let's find out if our prediction was right.”",
+      "quoteAuthor": "Chikoo",
+      "bottomMessage": "Time to test the guess.",
+      "mediaUrl": "https://i.postimg.cc/qMTD8d5z/26842f24-064c-46a1-a28b-7e6390a3007b.webp",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     },
+     "visualLessonScreen": {
+      "badge": "STORY 5",
+      "heading": "Testing Time",
+      "subheading": "To Be Continued",
+      "contentBody": "The team follows the dirt road north-east. Jadoo's prediction says the quarry clearing is just ahead. Minkuu is already smiling. 'We did everything right. The bus HAS to be there.'",
+      "quote": "“Let's find out if our prediction was right.”",
+      "quoteAuthor": "Chikoo",
+      "bottomMessage": "Time to test the guess.",
+      "mediaUrl": "https://i.postimg.cc/qMTD8d5z/26842f24-064c-46a1-a28b-7e6390a3007b.webp",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     }
+    }
+   ]
+  },
+  {
+   "id": "les_301139",
+   "title": "Testing the Guess",
+   "description": "The predicted clearing is empty, so the team tests its prediction the way AI is evaluated: against known answers.",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 5,
+   "challenges": [
+    {
+     "id": "scr_1790893301634_soevb",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "The trees open up. The team runs into the big clearing by the old quarry... and stops. It's empty. No bus. No class. Only some old, dry tyre marks in the dust. Minkuu kicks a stone. 'All those clues, and we were still wrong!'",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "STORY 6",
+      "heading": "Testing the Guess",
+      "subheading": "The Quarry Clearing",
+      "contentBody": "The trees open up. The team runs into the big clearing by the old quarry... and stops. It's empty. No bus. No class. Only some old, dry tyre marks in the dust. Minkuu kicks a stone. 'All those clues, and we were still wrong!'",
+      "quote": "“Being wrong is useful, if we check what went wrong.”",
+      "quoteAuthor": "Chikoo",
+      "bottomMessage": "Time to test the prediction.",
+      "mediaUrl": "https://i.postimg.cc/Qt19rkCV/55704869-e2df-4fc9-afd4-fa8ecc9e6a82.webp",
+      "mediaType": "image",
+      "sceneType": "story"
+     },
+     "visualLessonScreen": {
+      "badge": "STORY 6",
+      "heading": "Testing the Guess",
+      "subheading": "The Quarry Clearing",
+      "contentBody": "The trees open up. The team runs into the big clearing by the old quarry... and stops. It's empty. No bus. No class. Only some old, dry tyre marks in the dust. Minkuu kicks a stone. 'All those clues, and we were still wrong!'",
+      "quote": "“Being wrong is useful, if we check what went wrong.”",
+      "quoteAuthor": "Chikoo",
+      "bottomMessage": "Time to test the prediction.",
+      "mediaUrl": "https://i.postimg.cc/Qt19rkCV/55704869-e2df-4fc9-afd4-fa8ecc9e6a82.webp",
+      "mediaType": "image",
+      "sceneType": "story"
+     }
+    },
+    {
+     "id": "scr_1790893301635_37o5t",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "AI evaluation means testing an AI to see how often it is right. You give it examples where you already know the correct answer, compare its answers with the real ones, and count. The test examples must be new: ones it did not learn from. Testing it on its practice examples is like an exam with the exact questions you memorised.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "NEW CONCEPT",
+      "heading": "What Is AI Evaluation?",
+      "subheading": "Testing Against Known Answers",
+      "contentBody": "AI evaluation means testing an AI to see how often it is right. You give it examples where you already know the correct answer, compare its answers with the real ones, and count. The test examples must be new: ones it did not learn from. Testing it on its practice examples is like an exam with the exact questions you memorised.",
+      "bottomMessage": "A fair test uses new examples.",
+      "mediaUrl": "https://i.postimg.cc/SxnKh71t/9f174e98-8b8f-4269-b95c-0df9f76edcef.webp",
+      "mediaType": "image",
+      "sceneType": "textbook"
+     },
+     "visualLessonScreen": {
+      "badge": "NEW CONCEPT",
+      "heading": "What Is AI Evaluation?",
+      "subheading": "Testing Against Known Answers",
+      "contentBody": "AI evaluation means testing an AI to see how often it is right. You give it examples where you already know the correct answer, compare its answers with the real ones, and count. The test examples must be new: ones it did not learn from. Testing it on its practice examples is like an exam with the exact questions you memorised.",
+      "bottomMessage": "A fair test uses new examples.",
+      "mediaUrl": "https://i.postimg.cc/SxnKh71t/9f174e98-8b8f-4269-b95c-0df9f76edcef.webp",
+      "mediaType": "image",
+      "sceneType": "textbook"
+     }
+    },
+    {
+     "id": "scr_1790893301636_btufz",
+     "type": "c1_multiple_choice",
+     "question": "Why do we test an AI on examples where we already know the right answer?",
+     "xpValue": 10,
+     "difficulty": "easy",
+     "explanation": {
+      "text": "If we know the right answers, we can compare them with the AI's answers and count how often it is correct.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Great thinking! 🌟",
+     "options": [
+      "So we can check whether its answers are right",
+      "So the AI can memorise the answers",
+      "So the test finishes faster",
+      "Because AI cannot answer new questions"
+     ],
+     "correctAnswer": "So we can check whether its answers are right"
+    },
+    {
+     "id": "scr_w1fix_36_1",
+     "type": "c9_true_false",
+     "question": "To test an AI fairly, you should use the same photos it was trained on.",
+     "xpValue": 10,
+     "difficulty": "easy",
+     "explanation": {
+      "text": "An AI might simply remember its training photos. Only new photos show whether it really learned the pattern.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Spot on! ✅",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correctAnswer": "false"
+    },
+    {
+     "id": "scr_1790893301637_77ewd",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Your teacher gives you a practice paper before the exam. If the real exam had the exact same questions, someone could memorise the answers without understanding anything. A fair exam uses new questions. AI testing works the same way. If a model gets 8 out of 10 new test examples right, its accuracy is 80%.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "REAL LIFE",
+      "heading": "The Fair Exam",
+      "subheading": "Evaluation at School",
+      "contentBody": "Your teacher gives you a practice paper before the exam. If the real exam had the exact same questions, someone could memorise the answers without understanding anything. A fair exam uses new questions. AI testing works the same way. If a model gets 8 out of 10 new test examples right, its accuracy is 80%.",
+      "quote": "“New questions show what you really learned.”",
+      "quoteAuthor": "Chikoo",
+      "mediaUrl": "https://i.postimg.cc/fW5WSg6G/79f7d70f-b5b8-4683-b22e-c442422680e2.webp",
+      "mediaType": "image",
+      "sceneType": "hero"
+     },
+     "visualLessonScreen": {
+      "badge": "REAL LIFE",
+      "heading": "The Fair Exam",
+      "subheading": "Evaluation at School",
+      "contentBody": "Your teacher gives you a practice paper before the exam. If the real exam had the exact same questions, someone could memorise the answers without understanding anything. A fair exam uses new questions. AI testing works the same way. If a model gets 8 out of 10 new test examples right, its accuracy is 80%.",
+      "quote": "“New questions show what you really learned.”",
+      "quoteAuthor": "Chikoo",
+      "mediaUrl": "https://i.postimg.cc/fW5WSg6G/79f7d70f-b5b8-4683-b22e-c442422680e2.webp",
+      "mediaType": "image",
+      "sceneType": "hero"
+     }
+    },
+    {
+     "id": "scr_1790893301638_2tk8y",
+     "type": "c1_multiple_choice",
+     "question": "An AI sorts 10 new test photos and gets 8 of them right. What is its accuracy?",
+     "xpValue": 10,
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Accuracy = right answers ÷ total answers. 8 ÷ 10 = 0.8, which is 80%.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Exactly! 🎉",
+     "options": [
+      "8%",
+      "10%",
+      "80%",
+      "100%"
+     ],
+     "correctAnswer": "80%"
+    },
+    {
+     "id": "scr_w1fix_36_2",
+     "type": "c2_fill_in_blank",
+     "question": "Testing an AI on new examples with known answers is called AI [BLANK].",
+     "xpValue": 10,
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Training is how an AI learns. Evaluation is how we check what it learned, using test examples with known answers.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Nice! 🎯",
+     "options": [
+      "training",
+      "prediction",
+      "ensemble",
+      "evaluation"
+     ],
+     "correctAnswer": "evaluation"
+    },
+    {
+     "id": "scr_1790893301639_zlcgj",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Go to teachablemachine.withgoogle.com and start an Image Project. Make two classes, like 'Pen' and 'Pencil', and train them using your webcam (ask an adult first). Now test it fairly: show it 10 pens and pencils it has never seen, and count how many it gets right. That's your model's evaluation.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "TRY A TOOL",
+      "heading": "Try Teachable Machine",
+      "subheading": "Train It, Then Test It",
+      "contentBody": "Go to teachablemachine.withgoogle.com and start an Image Project. Make two classes, like 'Pen' and 'Pencil', and train them using your webcam (ask an adult first). Now test it fairly: show it 10 pens and pencils it has never seen, and count how many it gets right. That's your model's evaluation.",
+      "quote": "“New examples show what it really learned.”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "Count the right answers to get a score.",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdGRkbXU3ZW92enBxaXpzZnFqN21xaTNidmc5c3A0Mzc4eGVrdjFvdiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/eQ2FQRGx3XjMuQQPwT/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "hero"
+     },
+     "visualLessonScreen": {
+      "badge": "TRY A TOOL",
+      "heading": "Try Teachable Machine",
+      "subheading": "Train It, Then Test It",
+      "contentBody": "Go to teachablemachine.withgoogle.com and start an Image Project. Make two classes, like 'Pen' and 'Pencil', and train them using your webcam (ask an adult first). Now test it fairly: show it 10 pens and pencils it has never seen, and count how many it gets right. That's your model's evaluation.",
+      "quote": "“New examples show what it really learned.”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "Count the right answers to get a score.",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdGRkbXU3ZW92enBxaXpzZnFqN21xaTNidmc5c3A0Mzc4eGVrdjFvdiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/eQ2FQRGx3XjMuQQPwT/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "hero"
+     }
+    },
+    {
+     "id": "scr_1790893301640_eoqve",
+     "type": "c1_multiple_choice",
+     "question": "You trained Teachable Machine using only your blue pen. Which test tells you the most about how good it really is?",
+     "xpValue": 10,
+     "difficulty": "medium",
+     "explanation": {
+      "text": "Pens it has never seen show whether it learned what a pen looks like, or just memorised your blue pen.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Great thinking! 🌟",
+     "options": [
+      "Showing it other pens it has never seen",
+      "Showing it the same blue pen again",
+      "Checking how quickly the page loads",
+      "Training it for longer on the blue pen"
+     ],
+     "correctAnswer": "Showing it other pens it has never seen"
+    },
+    {
+     "id": "scr_1790893301641_qe35m",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Jadoo compares her prediction with what they found. 'Direction: north-east. Correct, we are still on the trail. Place: the quarry clearing. Wrong. I chose it because my old map shows it as the only clearing big enough for a bus.' Chikoo grins. 'Stale data again!' Then Rocky barks at fresh tyre marks leaving the clearing along a narrow track.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "STORY 6",
+      "heading": "What Went Wrong?",
+      "subheading": "Checking the Prediction",
+      "contentBody": "Jadoo compares her prediction with what they found. 'Direction: north-east. Correct, we are still on the trail. Place: the quarry clearing. Wrong. I chose it because my old map shows it as the only clearing big enough for a bus.' Chikoo grins. 'Stale data again!' Then Rocky barks at fresh tyre marks leaving the clearing along a narrow track.",
+      "quote": "“Keep what worked. Fix what didn't.”",
+      "quoteAuthor": "Chikoo",
+      "bottomMessage": "The test showed exactly what to fix.",
+      "mediaUrl": "https://i.postimg.cc/J0dW6S8z/e5b91883-29ff-4d2b-8486-94b6988fffe8.webp",
+      "mediaType": "image",
+      "sceneType": "story"
+     },
+     "visualLessonScreen": {
+      "badge": "STORY 6",
+      "heading": "What Went Wrong?",
+      "subheading": "Checking the Prediction",
+      "contentBody": "Jadoo compares her prediction with what they found. 'Direction: north-east. Correct, we are still on the trail. Place: the quarry clearing. Wrong. I chose it because my old map shows it as the only clearing big enough for a bus.' Chikoo grins. 'Stale data again!' Then Rocky barks at fresh tyre marks leaving the clearing along a narrow track.",
+      "quote": "“Keep what worked. Fix what didn't.”",
+      "quoteAuthor": "Chikoo",
+      "bottomMessage": "The test showed exactly what to fix.",
+      "mediaUrl": "https://i.postimg.cc/J0dW6S8z/e5b91883-29ff-4d2b-8486-94b6988fffe8.webp",
+      "mediaType": "image",
+      "sceneType": "story"
+     }
+    },
+    {
+     "id": "scr_1790893301642_6vvgs",
+     "type": "c1_multiple_choice",
+     "question": "The direction was right, but the place was wrong. What did testing the prediction teach the team?",
+     "xpValue": 10,
+     "difficulty": "medium",
+     "explanation": {
+      "text": "Comparing the prediction with reality showed which part worked (the direction) and which part to fix (the place, which came from an old map).",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Spot on! ✅",
+     "options": [
+      "That all their clues were useless",
+      "Which part of the prediction to fix",
+      "That they should stop making predictions",
+      "Nothing, because the bus wasn't there"
+     ],
+     "correctAnswer": "Which part of the prediction to fix"
+    },
+    {
+     "id": "scr_1790893301643_7li7p",
+     "type": "c1_multiple_choice",
+     "question": "A fruit-sorting AI scores 99% on its training photos but only 60% on new photos. What does this show?",
+     "xpValue": 10,
+     "difficulty": "hard",
+     "explanation": {
+      "text": "A big gap between training photos and new photos means the model memorised instead of learning the pattern. The 60% on new photos is its real score.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Exactly! 🎉",
+     "options": [
+      "It is ready, because 99% is great",
+      "The new photos must be labelled wrong",
+      "It memorised its training photos",
+      "It should be tested on training photos only"
+     ],
+     "correctAnswer": "It memorised its training photos"
+    },
+    {
+     "id": "scr_w1fix_36_3",
+     "type": "c6_timeline_sort",
+     "question": "Put the steps for testing an AI in order.",
+     "xpValue": 10,
+     "difficulty": "medium",
+     "explanation": {
+      "text": "A model is trained first. Then it is given new test examples with known answers, it predicts each one, and we count how many it got right.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Nice! 🎯",
+     "items": [
+      "Train the model on examples",
+      "Collect new test examples with known answers",
+      "Let the model predict each test example",
+      "Count how many it got right"
+     ],
+     "correctOrder": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "scr_1790893301645_hf89v",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "AI evaluation means testing a model on new examples with known answers, and counting how often it is right. The score shows what it really learned. A wrong prediction is not the end: checking it shows which part to fix, just as the team found the direction was right but the place was wrong.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "RECAP",
+      "heading": "Concept Unlocked: AI Evaluation",
+      "subheading": "What Chikoo Learned",
+      "contentBody": "AI evaluation means testing a model on new examples with known answers, and counting how often it is right. The score shows what it really learned. A wrong prediction is not the end: checking it shows which part to fix, just as the team found the direction was right but the place was wrong.",
+      "bottomMessage": "Test, measure, then improve.",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3b3ZmcDlnNHNvZXh1bnZrYnRqZHo5eW8wYjdwNGp0YWk2dnlqc2h5ZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/YquHa7SWxDfoQYPRNm/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     },
+     "visualLessonScreen": {
+      "badge": "RECAP",
+      "heading": "Concept Unlocked: AI Evaluation",
+      "subheading": "What Chikoo Learned",
+      "contentBody": "AI evaluation means testing a model on new examples with known answers, and counting how often it is right. The score shows what it really learned. A wrong prediction is not the end: checking it shows which part to fix, just as the team found the direction was right but the place was wrong.",
+      "bottomMessage": "Test, measure, then improve.",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3b3ZmcDlnNHNvZXh1bnZrYnRqZHo5eW8wYjdwNGp0YWk2dnlqc2h5ZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/YquHa7SWxDfoQYPRNm/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     }
+    },
+    {
+     "id": "scr_1790893301644_sb0yy",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "The team follows the fresh tyre marks out of the clearing. A few minutes later, Minkuu freezes and points. Through the trees, something big and white is parked by the track. Windows. Wheels. Jadoo's camera flashes: 'Bus: 82%.'",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "STORY 6",
+      "heading": "Something Big and White",
+      "subheading": "To Be Continued",
+      "contentBody": "The team follows the fresh tyre marks out of the clearing. A few minutes later, Minkuu freezes and points. Through the trees, something big and white is parked by the track. Windows. Wheels. Jadoo's camera flashes: 'Bus: 82%.'",
+      "quote": "“It's the bus! We found it!”",
+      "quoteAuthor": "Minkuu",
+      "bottomMessage": "Or did they?",
+      "mediaUrl": "https://i.postimg.cc/0Nq1BpTm/00946e70-12ef-426e-8628-32f41d72ec2e.webp",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     },
+     "visualLessonScreen": {
+      "badge": "STORY 6",
+      "heading": "Something Big and White",
+      "subheading": "To Be Continued",
+      "contentBody": "The team follows the fresh tyre marks out of the clearing. A few minutes later, Minkuu freezes and points. Through the trees, something big and white is parked by the track. Windows. Wheels. Jadoo's camera flashes: 'Bus: 82%.'",
+      "quote": "“It's the bus! We found it!”",
+      "quoteAuthor": "Minkuu",
+      "bottomMessage": "Or did they?",
+      "mediaUrl": "https://i.postimg.cc/0Nq1BpTm/00946e70-12ef-426e-8628-32f41d72ec2e.webp",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     }
+    }
+   ]
+  },
+  {
+   "id": "les_301140",
+   "title": "Found It",
+   "description": "A big shape looks exactly like the bus, but it isn't, and Chikoo learns what a false positive is.",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 6,
+   "challenges": [
+    {
+     "id": "scr_1790893301734_jsnwo",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Minkuu sprints towards the shape. Chikoo runs after him, with Tomy and Rocky bounding ahead. The shape is long and white, with a row of windows and big black wheels. Jadoo's camera still says 'Bus: 82%'. Then they get closer.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "STORY 7",
+      "heading": "Found It",
+      "subheading": "Running Towards It",
+      "contentBody": "Minkuu sprints towards the shape. Chikoo runs after him, with Tomy and Rocky bounding ahead. The shape is long and white, with a row of windows and big black wheels. Jadoo's camera still says 'Bus: 82%'. Then they get closer.",
+      "quote": "“Wait... where is our school's name?”",
+      "quoteAuthor": "Chikoo",
+      "bottomMessage": "Something doesn't match.",
+      "mediaUrl": "https://i.postimg.cc/VvRNPBQ1/fe32ff33-3d96-495f-8643-828e253f7be5.webp",
+      "mediaType": "image",
+      "sceneType": "story"
+     },
+     "visualLessonScreen": {
+      "badge": "STORY 7",
+      "heading": "Found It",
+      "subheading": "Running Towards It",
+      "contentBody": "Minkuu sprints towards the shape. Chikoo runs after him, with Tomy and Rocky bounding ahead. The shape is long and white, with a row of windows and big black wheels. Jadoo's camera still says 'Bus: 82%'. Then they get closer.",
+      "quote": "“Wait... where is our school's name?”",
+      "quoteAuthor": "Chikoo",
+      "bottomMessage": "Something doesn't match.",
+      "mediaUrl": "https://i.postimg.cc/VvRNPBQ1/fe32ff33-3d96-495f-8643-828e253f7be5.webp",
+      "mediaType": "image",
+      "sceneType": "story"
+     }
+    },
+    {
+     "id": "scr_1790893301735_qmrsj",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "A false positive happens when a system says 'Yes, I found it!' but the thing is not really there. It is a false alarm. It usually happens because something else shares many features with the real target. Missing a real thing is a different mistake; a false positive is saying yes when the answer is no.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "NEW CONCEPT",
+      "heading": "What Is a False Positive?",
+      "subheading": "A False Alarm",
+      "contentBody": "A false positive happens when a system says 'Yes, I found it!' but the thing is not really there. It is a false alarm. It usually happens because something else shares many features with the real target. Missing a real thing is a different mistake; a false positive is saying yes when the answer is no.",
+      "bottomMessage": "Says yes. Should have said no.",
+      "mediaUrl": "https://i.postimg.cc/1zbDp32N/c937f994-db17-4068-b291-6d0ca34f4e3e.webp",
+      "mediaType": "image",
+      "sceneType": "textbook"
+     },
+     "visualLessonScreen": {
+      "badge": "NEW CONCEPT",
+      "heading": "What Is a False Positive?",
+      "subheading": "A False Alarm",
+      "contentBody": "A false positive happens when a system says 'Yes, I found it!' but the thing is not really there. It is a false alarm. It usually happens because something else shares many features with the real target. Missing a real thing is a different mistake; a false positive is saying yes when the answer is no.",
+      "bottomMessage": "Says yes. Should have said no.",
+      "mediaUrl": "https://i.postimg.cc/1zbDp32N/c937f994-db17-4068-b291-6d0ca34f4e3e.webp",
+      "mediaType": "image",
+      "sceneType": "textbook"
+     }
+    },
+    {
+     "id": "scr_1790893301736_v9p8u",
+     "type": "c1_multiple_choice",
+     "question": "Which of these is a false positive?",
+     "xpValue": 10,
+     "difficulty": "medium",
+     "explanation": {
+      "text": "The filter said 'spam' about an email that wasn't spam: a yes when the truth was no. Letting a scam through is the opposite mistake, missing a real one.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Spot on! ✅",
+     "options": [
+      "A spam filter lets a real scam email into your inbox",
+      "A spam filter correctly blocks a scam email",
+      "A spam filter correctly delivers your friend's email",
+      "A spam filter puts your friend's party invite in Spam"
+     ],
+     "correctAnswer": "A spam filter puts your friend's party invite in Spam"
+    },
+    {
+     "id": "scr_w1fix_37_1",
+     "type": "c9_true_false",
+     "question": "A false positive means a system said 'yes' when the real answer was 'no'.",
+     "xpValue": 10,
+     "difficulty": "easy",
+     "explanation": {
+      "text": "That is exactly what a false positive is: a false alarm, like Jadoo saying 'bus' when it isn't one.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Exactly! 🎉",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correctAnswer": "true"
+    },
+    {
+     "id": "scr_1790893301737_sv8ei",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Your smoke alarm beeps while someone is making toast. It said 'Fire!', but there is no fire, just burnt bread. That's a false positive. Burnt toast shares one feature with a real fire: smoke. Systems that look for a target can be fooled by look-alikes.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "REAL LIFE",
+      "heading": "System says yes → reality says no",
+      "subheading": "False Positives at Home",
+      "contentBody": "Your smoke alarm beeps while someone is making toast. It said 'Fire!', but there is no fire, just burnt bread. That's a false positive. Burnt toast shares one feature with a real fire: smoke. Systems that look for a target can be fooled by look-alikes.",
+      "quote": "“Smoke is not always fire.”",
+      "quoteAuthor": "Chikoo",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExanE0YW9tNWc4ZGowYmZqYTdqeHR5dG9ubmZkb2tlZDZ5NjdzZ2oybiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3o7TKo6fiRVhQlgoPS/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "hero"
+     },
+     "visualLessonScreen": {
+      "badge": "REAL LIFE",
+      "heading": "System says yes → reality says no",
+      "subheading": "False Positives at Home",
+      "contentBody": "Your smoke alarm beeps while someone is making toast. It said 'Fire!', but there is no fire, just burnt bread. That's a false positive. Burnt toast shares one feature with a real fire: smoke. Systems that look for a target can be fooled by look-alikes.",
+      "quote": "“Smoke is not always fire.”",
+      "quoteAuthor": "Chikoo",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExanE0YW9tNWc4ZGowYmZqYTdqeHR5dG9ubmZkb2tlZDZ5NjdzZ2oybiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3o7TKo6fiRVhQlgoPS/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "hero"
+     }
+    },
+    {
+     "id": "scr_1790893301738_ufdcy",
+     "type": "c16_eliminate_wrong",
+     "question": "Cross out the one that is NOT a false positive.",
+     "xpValue": 10,
+     "difficulty": "medium",
+     "explanation": {
+      "text": "The metal detector was right: there really was a coin. In the other three, the system said yes to something that wasn't the real target.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Nice! 🎯",
+     "options": [
+      {
+       "id": "opt_w1fix_37_q3_1",
+       "text": "A smoke alarm beeps because of burnt toast",
+       "isCorrect": true
+      },
+      {
+       "id": "opt_w1fix_37_q3_2",
+       "text": "A metal detector beeps at a real coin",
+       "isCorrect": false
+      },
+      {
+       "id": "opt_w1fix_37_q3_3",
+       "text": "Face unlock opens for a look-alike cousin",
+       "isCorrect": true
+      },
+      {
+       "id": "opt_w1fix_37_q3_4",
+       "text": "A plant app calls a plastic flower a real rose",
+       "isCorrect": true
+      }
+     ]
+    },
+    {
+     "id": "scr_w1fix_37_2",
+     "type": "c2_fill_in_blank",
+     "question": "When a system says something is there but it really isn't, that is a false [BLANK].",
+     "xpValue": 10,
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Saying yes when the answer is no is a false positive. A false negative is the opposite: missing something that really is there.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Great thinking! 🌟",
+     "options": [
+      "negative",
+      "update",
+      "positive",
+      "ensemble"
+     ],
+     "correctAnswer": "positive"
+    },
+    {
+     "id": "scr_1790893301739_pv0ae",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Open Google Lens in the Google app, or use 'Search by image' on Google. Point it at a look-alike: a strawberry-shaped eraser, a toy dinosaur, or a cartoon tiger on a T-shirt. Does Lens show you real strawberries, real dinosaurs or real tigers? If it matches your look-alike with the real thing, you have found a false positive.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "TRY A TOOL",
+      "heading": "Try Google Lens",
+      "subheading": "Fool It With a Look-Alike",
+      "contentBody": "Open Google Lens in the Google app, or use 'Search by image' on Google. Point it at a look-alike: a strawberry-shaped eraser, a toy dinosaur, or a cartoon tiger on a T-shirt. Does Lens show you real strawberries, real dinosaurs or real tigers? If it matches your look-alike with the real thing, you have found a false positive.",
+      "quote": "“Same shape and colour, different thing.”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "Look-alikes can fool AI.",
+      "mediaUrl": "https://i.postimg.cc/wT465B6g/images-(1).webp",
+      "mediaType": "image",
+      "sceneType": "hero"
+     },
+     "visualLessonScreen": {
+      "badge": "TRY A TOOL",
+      "heading": "Try Google Lens",
+      "subheading": "Fool It With a Look-Alike",
+      "contentBody": "Open Google Lens in the Google app, or use 'Search by image' on Google. Point it at a look-alike: a strawberry-shaped eraser, a toy dinosaur, or a cartoon tiger on a T-shirt. Does Lens show you real strawberries, real dinosaurs or real tigers? If it matches your look-alike with the real thing, you have found a false positive.",
+      "quote": "“Same shape and colour, different thing.”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "Look-alikes can fool AI.",
+      "mediaUrl": "https://i.postimg.cc/wT465B6g/images-(1).webp",
+      "mediaType": "image",
+      "sceneType": "hero"
+     }
+    },
+    {
+     "id": "scr_1790893301740_ocvjb",
+     "type": "c1_multiple_choice",
+     "question": "Google Lens looks at a strawberry-shaped eraser and shows photos of real strawberries. Why might this happen?",
+     "xpValue": 10,
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Lens matches what it sees: shape, colour and patterns. The eraser shares these features with a real strawberry, so Lens gives a false positive.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Spot on! ✅",
+     "options": [
+      "Lens can only recognise fruit",
+      "Lens checks smell as well as shape",
+      "Lens was trained only on erasers",
+      "The eraser has a strawberry's shape and colour"
+     ],
+     "correctAnswer": "The eraser has a strawberry's shape and colour"
+    },
+    {
+     "id": "scr_1790893301741_nzi43",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Up close, the truth is clear. It's not a bus. It's a white forest-department truck, with a green stripe, ladders on the roof and a toolbox marked 'Bridge Repair'. Jadoo's screen changes: 'Correction: not a bus. That was a false positive.' It had a bus's big shape, windows and wheels, but not the one thing that matters: their school's name.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "STORY 7",
+      "heading": "Not Our Bus",
+      "subheading": "A Look-Alike",
+      "contentBody": "Up close, the truth is clear. It's not a bus. It's a white forest-department truck, with a green stripe, ladders on the roof and a toolbox marked 'Bridge Repair'. Jadoo's screen changes: 'Correction: not a bus. That was a false positive.' It had a bus's big shape, windows and wheels, but not the one thing that matters: their school's name.",
+      "quote": "“Big and white wasn't enough. I needed a feature only our bus has.”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "Close, but not the bus.",
+      "mediaUrl": "https://i.postimg.cc/xjF7tNbw/e512101d-f164-48ee-9dc1-c20c013ffee6.webp",
+      "mediaType": "image",
+      "sceneType": "story"
+     },
+     "visualLessonScreen": {
+      "badge": "STORY 7",
+      "heading": "Not Our Bus",
+      "subheading": "A Look-Alike",
+      "contentBody": "Up close, the truth is clear. It's not a bus. It's a white forest-department truck, with a green stripe, ladders on the roof and a toolbox marked 'Bridge Repair'. Jadoo's screen changes: 'Correction: not a bus. That was a false positive.' It had a bus's big shape, windows and wheels, but not the one thing that matters: their school's name.",
+      "quote": "“Big and white wasn't enough. I needed a feature only our bus has.”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "Close, but not the bus.",
+      "mediaUrl": "https://i.postimg.cc/xjF7tNbw/e512101d-f164-48ee-9dc1-c20c013ffee6.webp",
+      "mediaType": "image",
+      "sceneType": "story"
+     }
+    },
+    {
+     "id": "scr_1790893301742_3iuog",
+     "type": "c1_multiple_choice",
+     "question": "Jadoo said 'bus' because the shape was big, white and had wheels. What should she check to avoid this false positive?",
+     "xpValue": 10,
+     "difficulty": "medium",
+     "explanation": {
+      "text": "Many vehicles are big, white and have wheels. A feature only their bus has, like the school's name, separates the real target from look-alikes.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Exactly! 🎉",
+     "options": [
+      "A feature only their bus has, like the school name",
+      "Only how big the shape is",
+      "Whether the shape has wheels",
+      "Nothing; false positives can't be reduced"
+     ],
+     "correctAnswer": "A feature only their bus has, like the school name"
+    },
+    {
+     "id": "scr_1790893301743_xljcv",
+     "type": "c1_multiple_choice",
+     "question": "A school gate camera opens for 'any student face'. One day it opens for a stranger who looks like a student. Why is this false positive serious?",
+     "xpValue": 10,
+     "difficulty": "hard",
+     "explanation": {
+      "text": "For a security gate, a false positive means a stranger gets in. Some false alarms are just annoying, but some can be dangerous.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Nice! 🎯",
+     "options": [
+      "It isn't serious, because the gate worked",
+      "It let in someone who shouldn't get in",
+      "It means the camera missed a real student",
+      "It only matters if it happens 100 times"
+     ],
+     "correctAnswer": "It let in someone who shouldn't get in"
+    },
+    {
+     "id": "scr_w1fix_37_3",
+     "type": "c4_concept_matcher",
+     "question": "Match each term with its meaning.",
+     "xpValue": 15,
+     "difficulty": "medium",
+     "explanation": {
+      "text": "A false positive is a wrong 'yes', caused by look-alikes. A correct detection is a right 'yes', and double-checking a special feature helps tell them apart.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Great thinking! 🌟",
+     "pairs": [
+      {
+       "left": "False positive",
+       "right": "Says yes, but the real answer is no"
+      },
+      {
+       "left": "Correct detection",
+       "right": "Says yes, and the thing is really there"
+      },
+      {
+       "left": "Look-alike",
+       "right": "Something that shares features with the target"
+      },
+      {
+       "left": "Double-check",
+       "right": "Looking for a feature only the real target has"
+      }
+     ]
+    },
+    {
+     "id": "scr_1790893301745_ttn06",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "A false positive is a false alarm: the system says 'found it!' when the thing isn't there. Look-alikes cause them. To avoid them, check for a feature only the real target has, like the school's name on the bus. Some false positives are funny; some can be dangerous.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "RECAP",
+      "heading": "Concept Unlocked: False Positive",
+      "subheading": "What Chikoo Learned",
+      "contentBody": "A false positive is a false alarm: the system says 'found it!' when the thing isn't there. Look-alikes cause them. To avoid them, check for a feature only the real target has, like the school's name on the bus. Some false positives are funny; some can be dangerous.",
+      "bottomMessage": "Check before you celebrate.",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHc4dG90a3JkMnpheHZkajNrNGh2eWQzNDhsOHFwcTU0YWZseTkybyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/077i6AULCXc0FKTj9s/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     },
+     "visualLessonScreen": {
+      "badge": "RECAP",
+      "heading": "Concept Unlocked: False Positive",
+      "subheading": "What Chikoo Learned",
+      "contentBody": "A false positive is a false alarm: the system says 'found it!' when the thing isn't there. Look-alikes cause them. To avoid them, check for a feature only the real target has, like the school's name on the bus. Some false positives are funny; some can be dangerous.",
+      "bottomMessage": "Check before you celebrate.",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHc4dG90a3JkMnpheHZkajNrNGh2eWQzNDhsOHFwcTU0YWZseTkybyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/077i6AULCXc0FKTj9s/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     }
+    },
+    {
+     "id": "scr_1790893301744_0giaf",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Minkuu flops down on the truck's step. 'So close... and still lost.' Then, from beyond the trees: PAAAM! The horn, louder than ever, from the north. Tomy's nose drops to the ground. He has found fresh tracks.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "STORY 7",
+      "heading": "A Horn, Very Close",
+      "subheading": "To Be Continued",
+      "contentBody": "Minkuu flops down on the truck's step. 'So close... and still lost.' Then, from beyond the trees: PAAAM! The horn, louder than ever, from the north. Tomy's nose drops to the ground. He has found fresh tracks.",
+      "quote": "“That came from over there!”",
+      "quoteAuthor": "Minkuu",
+      "bottomMessage": "New evidence just arrived.",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3NHk0NnQwYXpwbTk1Y3FkenF5cjkzNW1wZ2JiajhqeDJpcmdhMTJ2dCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/0V3nM8ue6YTl3oqpoR/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     },
+     "visualLessonScreen": {
+      "badge": "STORY 7",
+      "heading": "A Horn, Very Close",
+      "subheading": "To Be Continued",
+      "contentBody": "Minkuu flops down on the truck's step. 'So close... and still lost.' Then, from beyond the trees: PAAAM! The horn, louder than ever, from the north. Tomy's nose drops to the ground. He has found fresh tracks.",
+      "quote": "“That came from over there!”",
+      "quoteAuthor": "Minkuu",
+      "bottomMessage": "New evidence just arrived.",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3NHk0NnQwYXpwbTk1Y3FkenF5cjkzNW1wZ2JiajhqeDJpcmdhMTJ2dCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/0V3nM8ue6YTl3oqpoR/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     }
+    }
+   ]
+  },
+  {
+   "id": "les_301141",
+   "title": "Updating the Guess",
+   "description": "Fresh tracks and a loud horn update Jadoo's guess, the class is found at last, and a mysterious device called Signal 07 appears.",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 7,
+   "challenges": [
+    {
+     "id": "scr_1790893301834_cuhgw",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Before the horn, Jadoo's best guess was that the bus had gone east along the dirt road. Now there is new evidence. The horn came from the north. Tomy has found fresh, deep tyre marks turning north onto a narrow track. And Rocky is pulling north too, following the smell of the class's lunch.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "STORY 8",
+      "heading": "Updating the Guess",
+      "subheading": "New Evidence Arrives",
+      "contentBody": "Before the horn, Jadoo's best guess was that the bus had gone east along the dirt road. Now there is new evidence. The horn came from the north. Tomy has found fresh, deep tyre marks turning north onto a narrow track. And Rocky is pulling north too, following the smell of the class's lunch.",
+      "quote": "“My old guess doesn't fit the new clues.”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "Time to update.",
+      "mediaUrl": "https://i.postimg.cc/5yJJQ8mD/f88a36a7-1ad3-432c-aafc-3450755e8c02-(1).webp",
+      "mediaType": "image",
+      "sceneType": "story"
+     },
+     "visualLessonScreen": {
+      "badge": "STORY 8",
+      "heading": "Updating the Guess",
+      "subheading": "New Evidence Arrives",
+      "contentBody": "Before the horn, Jadoo's best guess was that the bus had gone east along the dirt road. Now there is new evidence. The horn came from the north. Tomy has found fresh, deep tyre marks turning north onto a narrow track. And Rocky is pulling north too, following the smell of the class's lunch.",
+      "quote": "“My old guess doesn't fit the new clues.”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "Time to update.",
+      "mediaUrl": "https://i.postimg.cc/5yJJQ8mD/f88a36a7-1ad3-432c-aafc-3450755e8c02-(1).webp",
+      "mediaType": "image",
+      "sceneType": "story"
+     }
+    },
+    {
+     "id": "scr_1790893301835_4j6af",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "In the cave, you saw that a prediction can change. Here is how to do it well. Start from your old estimate, then let new evidence move it. Strong, fresh evidence should move it a lot. Weak evidence should move it only a little. Don't ignore new clues, and don't throw away everything you already knew.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "NEW CONCEPT",
+      "heading": "How Do You Update a Guess?",
+      "subheading": "New Evidence, New Estimate",
+      "contentBody": "In the cave, you saw that a prediction can change. Here is how to do it well. Start from your old estimate, then let new evidence move it. Strong, fresh evidence should move it a lot. Weak evidence should move it only a little. Don't ignore new clues, and don't throw away everything you already knew.",
+      "bottomMessage": "Big evidence, big change. Small evidence, small change.",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3Y3EybnN3bGk0ZHZ3ZGI3Z21ndmgyNm1pczBhNjhyY3J4MHpkMTl1dCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3o72F4sCyzMghjapk4/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "textbook"
+     },
+     "visualLessonScreen": {
+      "badge": "NEW CONCEPT",
+      "heading": "How Do You Update a Guess?",
+      "subheading": "New Evidence, New Estimate",
+      "contentBody": "In the cave, you saw that a prediction can change. Here is how to do it well. Start from your old estimate, then let new evidence move it. Strong, fresh evidence should move it a lot. Weak evidence should move it only a little. Don't ignore new clues, and don't throw away everything you already knew.",
+      "bottomMessage": "Big evidence, big change. Small evidence, small change.",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3Y3EybnN3bGk0ZHZ3ZGI3Z21ndmgyNm1pczBhNjhyY3J4MHpkMTl1dCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3o72F4sCyzMghjapk4/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "textbook"
+     }
+    },
+    {
+     "id": "scr_1790893301836_5r35s",
+     "type": "c1_multiple_choice",
+     "question": "What does updating a prediction mean?",
+     "xpValue": 10,
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Updating means adjusting your estimate when new evidence arrives, keeping what still fits and changing what doesn't.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Exactly! 🎉",
+     "options": [
+      "Sticking with the first guess no matter what",
+      "Starting from zero whenever anything changes",
+      "Changing the estimate to fit new evidence",
+      "Always picking whichever guess is newest"
+     ],
+     "correctAnswer": "Changing the estimate to fit new evidence"
+    },
+    {
+     "id": "scr_w1fix_38_1",
+     "type": "c9_true_false",
+     "question": "A tiny, weak clue should change a prediction just as much as a strong, fresh one.",
+     "xpValue": 10,
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Strong, fresh evidence should move a prediction a lot. A weak clue should only nudge it a little.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Nice! 🎯",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correctAnswer": "false"
+    },
+    {
+     "id": "scr_1790893301837_mzbsf",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Remember the cricket win predictor? It updates after every ball. If Team A's best batter gets out, Team A's chance might drop from 55% to 35%: big evidence, big update. A single run barely moves it: small evidence, small update. The predictor never starts from zero. It adjusts what it already believed.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "REAL LIFE",
+      "heading": "The Win Predictor Moves",
+      "subheading": "Updating in Real Time",
+      "contentBody": "Remember the cricket win predictor? It updates after every ball. If Team A's best batter gets out, Team A's chance might drop from 55% to 35%: big evidence, big update. A single run barely moves it: small evidence, small update. The predictor never starts from zero. It adjusts what it already believed.",
+      "quote": "“Every ball is new evidence.”",
+      "quoteAuthor": "Minkuu",
+      "mediaUrl": "https://i.postimg.cc/kGqsb5Ry/4b82138a-4c67-4d4e-a235-261298f5ca44.webp",
+      "mediaType": "image",
+      "sceneType": "hero"
+     },
+     "visualLessonScreen": {
+      "badge": "REAL LIFE",
+      "heading": "The Win Predictor Moves",
+      "subheading": "Updating in Real Time",
+      "contentBody": "Remember the cricket win predictor? It updates after every ball. If Team A's best batter gets out, Team A's chance might drop from 55% to 35%: big evidence, big update. A single run barely moves it: small evidence, small update. The predictor never starts from zero. It adjusts what it already believed.",
+      "quote": "“Every ball is new evidence.”",
+      "quoteAuthor": "Minkuu",
+      "mediaUrl": "https://i.postimg.cc/kGqsb5Ry/4b82138a-4c67-4d4e-a235-261298f5ca44.webp",
+      "mediaType": "image",
+      "sceneType": "hero"
+     }
+    },
+    {
+     "id": "scr_1790893301838_v35l9",
+     "type": "c1_multiple_choice",
+     "question": "The win predictor shows Team A at 50%. Then Team A's best batter gets out. What should happen?",
+     "xpValue": 10,
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Losing the best batter is strong evidence against Team A, so its chance of winning should go down.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Great thinking! 🌟",
+     "options": [
+      "Team A's chance goes down",
+      "It stays at 50% until the match ends",
+      "Team A's chance goes up",
+      "It resets to 0% for both teams"
+     ],
+     "correctAnswer": "Team A's chance goes down"
+    },
+    {
+     "id": "scr_w1fix_38_2",
+     "type": "c2_fill_in_blank",
+     "question": "When strong new evidence arrives, a good AI [BLANK] its prediction.",
+     "xpValue": 10,
+     "difficulty": "easy",
+     "explanation": {
+      "text": "New evidence should change the estimate. Ignoring, deleting or hiding it would leave the AI with a stale prediction.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Spot on! ✅",
+     "options": [
+      "ignores",
+      "updates",
+      "deletes",
+      "hides"
+     ],
+     "correctAnswer": "updates"
+    },
+    {
+     "id": "scr_1790893301839_q69ck",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "In the morning, search 'weather' and your city's name on Google, and note the chance of rain for the evening. Check again in the afternoon. Has the % changed? The forecast took in newer weather data and updated its prediction, just like Jadoo.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "TRY A TOOL",
+      "heading": "Try Google Weather Again",
+      "subheading": "Watch a Forecast Update",
+      "contentBody": "In the morning, search 'weather' and your city's name on Google, and note the chance of rain for the evening. Check again in the afternoon. Has the % changed? The forecast took in newer weather data and updated its prediction, just like Jadoo.",
+      "quote": "“Same question, newer data, better answer.”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "Forecasts update all day long.",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExd2YxYXAyaDd3cnN6Zms1cXUzZXI0cnBxbXl1dGhsZXFhNmh2cWYzOCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/af7FvHci6mlNf7KXnC/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "hero"
+     },
+     "visualLessonScreen": {
+      "badge": "TRY A TOOL",
+      "heading": "Try Google Weather Again",
+      "subheading": "Watch a Forecast Update",
+      "contentBody": "In the morning, search 'weather' and your city's name on Google, and note the chance of rain for the evening. Check again in the afternoon. Has the % changed? The forecast took in newer weather data and updated its prediction, just like Jadoo.",
+      "quote": "“Same question, newer data, better answer.”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "Forecasts update all day long.",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExd2YxYXAyaDd3cnN6Zms1cXUzZXI0cnBxbXl1dGhsZXFhNmh2cWYzOCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/af7FvHci6mlNf7KXnC/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "hero"
+     }
+    },
+    {
+     "id": "scr_1790893301840_nyt8a",
+     "type": "c1_multiple_choice",
+     "question": "In the morning, Google shows a 20% chance of rain this evening. By the afternoon, it shows 70%. What most likely happened?",
+     "xpValue": 10,
+     "difficulty": "medium",
+     "explanation": {
+      "text": "Weather forecasts keep taking in new data. Fresh information made rain look more likely, so the forecast was updated.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Exactly! 🎉",
+     "options": [
+      "The morning forecast was a lie",
+      "Google changed the number at random",
+      "Newer weather data updated the forecast",
+      "It only changes when you search again"
+     ],
+     "correctAnswer": "Newer weather data updated the forecast"
+    },
+    {
+     "id": "scr_1790893301841_idtaq",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Jadoo updates her estimate: 'New prediction: the bus is north, about 300 metres away. Confidence: high.' The team follows the narrow track. The horn sounds again, so close that Minkuu jumps. They push through a wall of bushes...",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "STORY 8",
+      "heading": "North!",
+      "subheading": "The Updated Guess",
+      "contentBody": "Jadoo updates her estimate: 'New prediction: the bus is north, about 300 metres away. Confidence: high.' The team follows the narrow track. The horn sounds again, so close that Minkuu jumps. They push through a wall of bushes...",
+      "quote": "“Updated guess: north. Let's go!”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "And then...",
+      "mediaUrl": "https://i.postimg.cc/FHs66TRZ/f0bd49af-2cbc-4778-945a-ac9077af98c7.webp",
+      "mediaType": "image",
+      "sceneType": "story"
+     },
+     "visualLessonScreen": {
+      "badge": "STORY 8",
+      "heading": "North!",
+      "subheading": "The Updated Guess",
+      "contentBody": "Jadoo updates her estimate: 'New prediction: the bus is north, about 300 metres away. Confidence: high.' The team follows the narrow track. The horn sounds again, so close that Minkuu jumps. They push through a wall of bushes...",
+      "quote": "“Updated guess: north. Let's go!”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "And then...",
+      "mediaUrl": "https://i.postimg.cc/FHs66TRZ/f0bd49af-2cbc-4778-945a-ac9077af98c7.webp",
+      "mediaType": "image",
+      "sceneType": "story"
+     }
+    },
+    {
+     "id": "scr_1790893301842_bh2sz",
+     "type": "c1_multiple_choice",
+     "question": "Jadoo's old guess was 'east'. Then the horn came from the north and fresh tracks turned north. What should she do?",
+     "xpValue": 10,
+     "difficulty": "medium",
+     "explanation": {
+      "text": "The new clues are fresh, strong and agree with each other, so the guess should move to north. Splitting the difference would ignore what the evidence actually says.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Nice! 🎯",
+     "options": [
+      "Stay with east, because it came first",
+      "Split the difference and go north-east",
+      "Ignore both clues and wait",
+      "Update her guess to north"
+     ],
+     "correctAnswer": "Update her guess to north"
+    },
+    {
+     "id": "scr_w1fix_38_3",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "There it is: the bus, parked under a huge tree, with their school's name painted on the side. The whole class rushes out, shouting 'Chikoo! Minkuu!' Their teacher counts heads and finally smiles. Two forest guides jog up, and Tomy and Rocky race to them, tails wagging.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "STORY 8",
+      "heading": "Found!",
+      "subheading": "The Class at Last",
+      "contentBody": "There it is: the bus, parked under a huge tree, with their school's name painted on the side. The whole class rushes out, shouting 'Chikoo! Minkuu!' Their teacher counts heads and finally smiles. Two forest guides jog up, and Tomy and Rocky race to them, tails wagging.",
+      "quote": "“We actually found them!”",
+      "quoteAuthor": "Minkuu",
+      "bottomMessage": "The search is over.",
+      "mediaUrl": "",
+      "mediaType": "image",
+      "sceneType": "story"
+     },
+     "visualLessonScreen": {
+      "badge": "STORY 8",
+      "heading": "Found!",
+      "subheading": "The Class at Last",
+      "contentBody": "There it is: the bus, parked under a huge tree, with their school's name painted on the side. The whole class rushes out, shouting 'Chikoo! Minkuu!' Their teacher counts heads and finally smiles. Two forest guides jog up, and Tomy and Rocky race to them, tails wagging.",
+      "quote": "“We actually found them!”",
+      "quoteAuthor": "Minkuu",
+      "bottomMessage": "The search is over.",
+      "mediaUrl": "",
+      "mediaType": "image",
+      "sceneType": "story"
+     }
+    },
+    {
+     "id": "scr_1790893301843_jdzop",
+     "type": "c1_multiple_choice",
+     "question": "Jadoo's estimate was 'Bus is east: 60%'. Then three fresh clues all pointed north. Which update makes the most sense?",
+     "xpValue": 10,
+     "difficulty": "hard",
+     "explanation": {
+      "text": "Strong, agreeing clues should make north the top guess, with higher confidence. Jumping to 100% goes too far, because some uncertainty always remains.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Great thinking! 🌟",
+     "options": [
+      "North becomes the top guess, with higher confidence",
+      "East stays at 60%, because old guesses are safest",
+      "North becomes 100%; nothing else is possible",
+      "Both drop to 0%, because the clues are confusing"
+     ],
+     "correctAnswer": "North becomes the top guess, with higher confidence"
+    },
+    {
+     "id": "scr_w1fix_38_4",
+     "type": "c6_timeline_sort",
+     "question": "Put the team's search for the bus in order.",
+     "xpValue": 10,
+     "difficulty": "medium",
+     "explanation": {
+      "text": "This is the path of the whole unit: stale data, evidence, an ensemble, testing the prediction, a false positive, and finally updating the guess.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "mascotMessage": "Spot on! ✅",
+     "items": [
+      "Find out the old map is out of date",
+      "Collect evidence from Tomy and Rocky",
+      "Combine three checks into one direction",
+      "Test the prediction at the empty clearing",
+      "Spot the false positive at the truck",
+      "Update the guess and find the bus"
+     ],
+     "correctOrder": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "scr_1790893301845_iwcnr",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "Updating a prediction means letting new evidence change your estimate. Big, fresh evidence moves it a lot; small clues move it a little. In this unit, the team used stale data, uncertainty, evidence, predictions, ensembles, testing, false positives and updates to find the bus.",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "RECAP",
+      "heading": "Concept Unlocked: Updating a Guess",
+      "subheading": "What Chikoo Learned",
+      "contentBody": "Updating a prediction means letting new evidence change your estimate. Big, fresh evidence moves it a lot; small clues move it a little. In this unit, the team used stale data, uncertainty, evidence, predictions, ensembles, testing, false positives and updates to find the bus.",
+      "bottomMessage": "Unit 3 complete: the bus is found!",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3Y2kzamwxM2FrbGNzNzFja3V2ZHBra2NqM3lsYTlzdXhuZTN5d3B2MCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/aqqUwXz7j0xMOKnJgb/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     },
+     "visualLessonScreen": {
+      "badge": "RECAP",
+      "heading": "Concept Unlocked: Updating a Guess",
+      "subheading": "What Chikoo Learned",
+      "contentBody": "Updating a prediction means letting new evidence change your estimate. Big, fresh evidence moves it a lot; small clues move it a little. In this unit, the team used stale data, uncertainty, evidence, predictions, ensembles, testing, false positives and updates to find the bus.",
+      "bottomMessage": "Unit 3 complete: the bus is found!",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3Y2kzamwxM2FrbGNzNzFja3V2ZHBra2NqM3lsYTlzdXhuZTN5d3B2MCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/aqqUwXz7j0xMOKnJgb/giphy.gif",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     }
+    },
+    {
+     "id": "scr_1790893301844_95fzj",
+     "type": "content_screen",
+     "xpValue": 10,
+     "question": "",
+     "difficulty": "easy",
+     "explanation": {
+      "text": "While everyone celebrates, Chikoo climbs aboard the bus. On the dashboard sits a small black device. On it glows the same blue symbol he has followed all day, and a label: 'SIGNAL 07'. This was the source of the blue signal! Jadoo's screen flickers: 'Connecting... connected.'",
+      "audioUrl": "",
+      "audioDuration": 0
+     },
+     "continueText": "Continue",
+     "contentScreen": {
+      "badge": "STORY 8",
+      "heading": "Signal 07",
+      "subheading": "To Be Continued",
+      "contentBody": "While everyone celebrates, Chikoo climbs aboard the bus. On the dashboard sits a small black device. On it glows the same blue symbol he has followed all day, and a label: 'SIGNAL 07'. This was the source of the blue signal! Jadoo's screen flickers: 'Connecting... connected.'",
+      "quote": "“Signal 07 has logs about me. Do you want to see how I think inside?”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "Next: Jadoo's Hidden Brain.",
+      "mediaUrl": "https://i.postimg.cc/dVjyh9jr/4765bb86-44ca-4426-a327-6a5cca575287.webp",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     },
+     "visualLessonScreen": {
+      "badge": "STORY 8",
+      "heading": "Signal 07",
+      "subheading": "To Be Continued",
+      "contentBody": "While everyone celebrates, Chikoo climbs aboard the bus. On the dashboard sits a small black device. On it glows the same blue symbol he has followed all day, and a label: 'SIGNAL 07'. This was the source of the blue signal! Jadoo's screen flickers: 'Connecting... connected.'",
+      "quote": "“Signal 07 has logs about me. Do you want to see how I think inside?”",
+      "quoteAuthor": "Jadoo",
+      "bottomMessage": "Next: Jadoo's Hidden Brain.",
+      "mediaUrl": "https://i.postimg.cc/dVjyh9jr/4765bb86-44ca-4426-a327-6a5cca575287.webp",
+      "mediaType": "image",
+      "sceneType": "cinematic"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -67,6 +67,7 @@ export function buildCurriculumFromRaw(rawModules: any[], rawLessons: any[]): { 
         difficulty: l.difficulty || 'Easy',
         xpReward: Number(l.xp_reward ?? 100),
         challenges: Array.isArray(l.challenges) ? l.challenges : [],
+        isLight: l.isLight === true,
         order_index: l.order_index ?? 0
       }));
 

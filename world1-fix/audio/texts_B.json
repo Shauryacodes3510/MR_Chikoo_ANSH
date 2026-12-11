@@ -1,0 +1,667 @@
+{
+ "scr_1790638765816_b7lx1": {
+  "q_hi": "AI memory ek system ko kya karne mein help karti hai?",
+  "q_mr": "AI memory सिस्टमला काय करायला मदत करते?",
+  "e_en": null,
+  "e_hi": "Memory se system kaam ki purani information wapas la sakta hai, jo abhi ke task mein kaam aaye.",
+  "e_mr": "Memory मुळे सिस्टम सध्याच्या कामासाठी उपयोगी असलेली जुनी माहिती परत आणू शकते."
+ },
+ "scr_1790638765818_zqnd8": {
+  "q_hi": "Aapke paas 3 class PDFs hain aur baad mein unse sawaal poochne hain. Kaun sa tool fit hota hai?",
+  "q_mr": "तुमच्याकडे 3 class PDFs आहेत आणि नंतर त्यांच्याबद्दल प्रश्न विचारायचे आहेत. कोणता tool योग्य आहे?",
+  "e_en": null,
+  "e_hi": "NotebookLM aapke upload kiye documents ko sources ki tarah sambhal ke rakhta hai, to aap baad mein wapas aakar unse sawaal pooch sakte ho.",
+  "e_mr": "NotebookLM तुम्ही upload केलेली documents sources म्हणून सांभाळून ठेवतो, म्हणून तुम्ही नंतर परत येऊन त्यांच्याबद्दल प्रश्न विचारू शकता."
+ },
+ "scr_1790638765820_hv8vo": {
+  "q_hi": "Chikoo ka pehle ka observation ab kaise help kar sakta hai?",
+  "q_mr": "Chikoo चं आधीचं निरीक्षण आता कसं उपयोगी पडू शकतं?",
+  "e_en": null,
+  "e_hi": "Jo purani information abhi ke clue se related ho, wo nayi situation samajhne mein help karti hai.",
+  "e_mr": "जी जुनी माहिती सध्याच्या clue शी संबंधित असते, ती नवी परिस्थिती समजायला मदत करते."
+ },
+ "scr_1790638765821_dvtbk": {
+  "q_hi": "AI memory ka matlab hai ki system ko har detail hamesha yaad rakhni padti hai. Sach ya jhooth?",
+  "q_mr": "AI memory म्हणजे सिस्टमला प्रत्येक detail कायम लक्षात ठेवावी लागते. खरं की खोटं?",
+  "e_en": null,
+  "e_hi": "Kaam ki memory wo information yaad rakhti hai jo baad mein relevant ho sakti hai. Har detail yaad rakhna zaroori nahi.",
+  "e_mr": "उपयोगी memory ती माहिती लक्षात ठेवते जी नंतर कामाची ठरू शकते. प्रत्येक detail लक्षात ठेवणं गरजेचं नाही."
+ },
+ "scr_1790638765822_0n4qv": {
+  "q_hi": "Memory ke step ko uske role se match karo.",
+  "q_mr": "Memory चा step त्याच्या कामाशी जुळवा.",
+  "e_en": null,
+  "e_hi": "Store kaam ki information rakhta hai, Retrieve sahi information wapas laata hai, aur Use usse abhi ke task mein lagata hai.",
+  "e_mr": "Store उपयोगी माहिती ठेवतो, Retrieve योग्य माहिती परत आणतो, आणि Use ती सध्याच्या कामात वापरतो."
+ },
+ "scr_1790638765823_pwk8y": {
+  "q_hi": "Ek achhe memory system ko blank information retrieve karni chahiye.",
+  "q_mr": "चांगल्या memory सिस्टमने रिकामी जागा माहिती परत आणली पाहिजे.",
+  "e_en": null,
+  "e_hi": "Relevant information hi current task mein kaam aati hai. Sab kuch, ya sirf sabse purana ya sabse naya wapas laane se kaam ki cheez dab jaati hai.",
+  "e_mr": "Relevant माहितीच सध्याच्या कामात उपयोगी पडते. सगळं, किंवा फक्त सर्वात जुनं किंवा सर्वात नवं परत आणलं तर कामाची गोष्ट दबून जाते."
+ },
+ "scr_1790638765825_lcqib": {
+  "q_hi": "Memory workflow ko sahi order mein lagao.",
+  "q_mr": "Memory workflow योग्य क्रमाने लावा.",
+  "e_en": null,
+  "e_hi": "Pehle kaam ki information rakhte hain, phir relevant information wapas laate hain, aur phir use current task mein use karte hain. Tab memory help karti hai.",
+  "e_mr": "आधी उपयोगी माहिती ठेवतात, मग relevant माहिती परत आणतात, आणि मग ती सध्याच्या कामात वापरतात. तेव्हा memory मदत करते."
+ },
+ "scr_1790638765826_6f8aq": {
+  "q_hi": "Ek learning app dekhta hai ki pichhle hafte aapko fractions mein dikkat thi, aur aaj aapko zyada fraction practice deta hai. Yeh kaun sa idea hai?",
+  "q_mr": "एक learning app बघतो की गेल्या आठवड्यात तुम्हाला fractions अवघड गेले, आणि आज तुम्हाला जास्त fraction practice देतो. ही कोणती कल्पना आहे?",
+  "e_en": null,
+  "e_hi": "App ne purani relevant information ko baad ke task mein use kiya. Isse useful memory kehte hain.",
+  "e_mr": "App ने जुनी relevant माहिती नंतरच्या कामात वापरली. यालाच useful memory म्हणतात."
+ },
+ "scr_1790638765828_bll7j": {
+  "q_hi": "Memory ko sirf storage se zyada useful kya banata hai?",
+  "q_mr": "Memory ला फक्त storage पेक्षा जास्त उपयोगी काय बनवतं?",
+  "e_en": null,
+  "e_hi": "Memory tab useful banti hai jab sahi information zaroorat ke waqt current task mein laayi ja sake.",
+  "e_mr": "योग्य माहिती गरजेच्या वेळी सध्याच्या कामात आणता आली की memory उपयोगी ठरते."
+ },
+ "scr_1790638765916_3zyg9": {
+  "q_hi": "Context kya hota hai?",
+  "q_mr": "Context म्हणजे काय?",
+  "e_en": null,
+  "e_hi": "Context system ko clue ke aaspaas ki information deta hai, taaki wo use behtar samajh sake.",
+  "e_mr": "Context सिस्टमला clue भोवतीची माहिती देतो, त्यामुळे तो ती चांगली समजू शकतो."
+ },
+ "scr_1790638765917_cg9v3": {
+  "q_hi": "He went there. Is line mein there ka matlab samajhne mein AI ki kya help kar sakta hai?",
+  "q_mr": "He went there. या वाक्यात there चा अर्थ समजायला AI ला काय मदत करू शकतं?",
+  "e_en": null,
+  "e_hi": "Pehle ki baatcheet there word ka context deti hai, isliye AI samajh jaata hai ki there kahan hai.",
+  "e_mr": "आधीचं बोलणं there या शब्दाचा context देतं, म्हणून AI ला समजतं की there म्हणजे कुठे."
+ },
+ "scr_1790638765919_856xd": {
+  "q_hi": "Aap poochte ho, Japan ki capital kya hai? Phir kehte ho, Wo famous kyun hai? AI ko it samajhne mein kya help karta hai?",
+  "q_mr": "तुम्ही विचारता, Japan ची capital कोणती? मग म्हणता, ती famous का आहे? AI ला it समजायला काय मदत करतं?",
+  "e_en": null,
+  "e_hi": "Pehla sawaal it ka context deta hai, isliye AI samajhta hai ki baat Japan ki capital ki ho rahi hai.",
+  "e_mr": "पहिला प्रश्न it चा context देतो, म्हणून AI ला समजतं की बोलणं Japan च्या capital बद्दल आहे."
+ },
+ "scr_1790638765921_gn98x": {
+  "q_hi": "Ek hi signal alag alag context mein alag matlab rakh sakta hai. Sach ya jhooth?",
+  "q_mr": "एकच signal वेगवेगळ्या context मध्ये वेगळा अर्थ देऊ शकतो. खरं की खोटं?",
+  "e_en": null,
+  "e_hi": "Context badalne se system ek hi clue ko alag tarah se samajhta hai.",
+  "e_mr": "Context बदलला की सिस्टम एकाच clue चा वेगळा अर्थ लावतो."
+ },
+ "scr_1790638765922_qvr6x": {
+  "q_hi": "Clue ko us context se match karo jo use samajhne mein help karta hai.",
+  "q_mr": "Clue ला त्याला समजायला मदत करणाऱ्या context शी जुळवा.",
+  "e_en": null,
+  "e_hi": "Context clue ko uske aaspaas ki information se jodta hai, jaise there ke liye pehle ki jagah aur he ke liye pehle ka insaan.",
+  "e_mr": "Context clue ला त्याच्या भोवतीच्या माहितीशी जोडतो, जसं there साठी आधीची जागा आणि he साठी आधीची व्यक्ती."
+ },
+ "scr_1790638765923_cz64o": {
+  "q_hi": "Context AI ko clue ke aaspaas ki blank information deta hai.",
+  "q_mr": "Context AI ला clue भोवतीची रिकामी जागा माहिती देतो.",
+  "e_en": null,
+  "e_hi": "Context matlab aaspaas ki information, jo clue ko samajhne mein help karti hai.",
+  "e_mr": "Context म्हणजे आजूबाजूची माहिती, जी clue समजायला मदत करते."
+ },
+ "scr_1790638765925_0mlw7": {
+  "q_hi": "I opened Java on my laptop to write code. Kaunsa context batata hai ki Java ek programming language hai?",
+  "q_mr": "I opened Java on my laptop to write code. कोणता context सांगतो की Java ही programming language आहे?",
+  "e_en": null,
+  "e_hi": "Write code aur laptop jaise aaspaas ke words se pata chalta hai ki Java ka matlab software wala hai.",
+  "e_mr": "write code आणि laptop सारख्या आजूबाजूच्या शब्दांवरून कळतं की Java चा अर्थ software वाला आहे."
+ },
+ "scr_1790638765926_7jmqg": {
+  "q_hi": "Sentence banao: Context AI ko kisme help karta hai?",
+  "q_mr": "वाक्य बनवा: Context AI ला कशात मदत करतो?",
+  "e_en": null,
+  "e_hi": "Context aaspaas ki information hai, isliye wo AI ko clue samajhne mein help karta hai. Jaise write code se AI samajhta hai ki Java matlab programming language.",
+  "e_mr": "Context म्हणजे आजूबाजूची माहिती, म्हणून तो AI ला clue समजायला मदत करतो. जसं write code वरून AI ला कळतं की Java म्हणजे programming language."
+ },
+ "scr_1790638765928_c6y8u": {
+  "q_hi": "Chikoo seedha aage daudne ki jagah ruk kyun jaata hai?",
+  "q_mr": "Chikoo सरळ पुढे धावण्याऐवजी का थांबतो?",
+  "e_en": null,
+  "e_hi": "Wo kuch karne se pehle aaspaas ki information use karta hai, taaki awaaz ko behtar samajh sake.",
+  "e_mr": "तो काही करण्याआधी आजूबाजूची माहिती वापरतो, म्हणजे आवाज नीट समजेल."
+ },
+ "scr_1790638766016_a0mul": {
+  "q_hi": "Confidence score hume kya batata hai?",
+  "q_mr": "Confidence score आपल्याला काय सांगतो?",
+  "e_en": null,
+  "e_hi": "Confidence score batata hai ki model apni prediction par kitna sure hai.",
+  "e_mr": "Confidence score सांगतो की model आपल्या prediction बद्दल किती sure आहे."
+ },
+ "scr_1790638766017_25x0s": {
+  "q_hi": "Kaun sa zyada uncertain lagta hai?",
+  "q_mr": "कोणता जास्त uncertain वाटतो?",
+  "e_en": null,
+  "e_hi": "Kam score ka matlab hai ki in options mein model ki pasand kamzor hai, yaani wo kam sure hai.",
+  "e_mr": "कमी score म्हणजे या options मध्ये model ची पसंती कमकुवत आहे, म्हणजे तो कमी sure आहे."
+ },
+ "scr_1790638766019_xbr6s": {
+  "q_hi": "Teachable Machine model ko test karne ke baad aapko kya dekhna chahiye?",
+  "q_mr": "Teachable Machine model test केल्यानंतर तुम्ही काय बघितलं पाहिजे?",
+  "e_en": null,
+  "e_hi": "Test ke baad confidence bars dikhate hain ki model tumhari nayi image ke liye har class ko kitna support karta hai.",
+  "e_mr": "Test केल्यानंतर confidence bars दाखवतात की तुमच्या नव्या image साठी model प्रत्येक class ला किती support करतो."
+ },
+ "scr_1790638766021_gx1ob": {
+  "q_hi": "High confidence score guarantee deta hai ki AI ka answer sahi hai. Sach ya jhooth?",
+  "q_mr": "High confidence score हमी देतो की AI चं उत्तर बरोबर आहे. खरं की खोटं?",
+  "e_en": null,
+  "e_hi": "Confidence sirf model ka vishwas dikhata hai, sach hone ki guarantee nahi deta.",
+  "e_mr": "Confidence फक्त model चा विश्वास दाखवतो, तो खरं असण्याची हमी देत नाही."
+ },
+ "scr_1790638766022_rfs46": {
+  "q_hi": "Score ke idea ko uske matlab se match karo.",
+  "q_mr": "Score ची कल्पना तिच्या अर्थाशी जुळवा.",
+  "e_en": null,
+  "e_hi": "Confidence uncertainty batane mein help karta hai, lekin wo prove nahi karta ki answer sahi hai. Model high confidence mein bhi galat ho sakta hai.",
+  "e_mr": "Confidence अनिश्चितता सांगायला मदत करतो, पण उत्तर बरोबर आहे हे सिद्ध करत नाही. High confidence असूनही model चुकू शकतो."
+ },
+ "scr_1790638766023_fjwva": {
+  "q_hi": "Confidence score dikhata hai ki model apni prediction par kitna blank hai.",
+  "q_mr": "Confidence score दाखवतो की model आपल्या prediction बद्दल किती रिकामी जागा आहे.",
+  "e_en": null,
+  "e_hi": "Confidence score batata hai ki model kitna sure hai, ye nahi ki prediction sahi hai ya nahi.",
+  "e_mr": "Confidence score सांगतो की model किती sure आहे, prediction बरोबर आहे की नाही हे नाही."
+ },
+ "scr_1790638766025_3tpou": {
+  "q_hi": "Ek image model Cat ko 51 percent aur Dog ko 49 percent deta hai. Sahi response kya hoga?",
+  "q_mr": "एक image model Cat ला 51 percent आणि Dog ला 49 percent देतो. योग्य प्रतिसाद कोणता?",
+  "e_en": null,
+  "e_hi": "51 aur 49 percent lagbhag barabar hain, to model sure nahi hai. Sahi kadam hai dobara check karna ya aur information lena, na ki thode se zyada score par bharosa karna.",
+  "e_mr": "51 आणि 49 percent जवळजवळ सारखे आहेत, म्हणजे model sure नाही. थोड्या जास्त score वर भरवसा ठेवण्याऐवजी पुन्हा check करणं किंवा आणखी माहिती घेणं योग्य आहे."
+ },
+ "scr_1790638766026_1xzq9": {
+  "q_hi": "Kaun sa result model ki sabse majboot pasand dikhata hai?",
+  "q_mr": "कोणता result model ची सर्वात मजबूत पसंती दाखवतो?",
+  "e_en": null,
+  "e_hi": "Is case mein model A ko bahut zyada support kar raha hai, 96 percent aur 4 percent ka bada fark hai.",
+  "e_mr": "या case मध्ये model A ला खूप जास्त support करतो आहे, 96 percent आणि 4 percent यात मोठा फरक आहे."
+ },
+ "scr_1790638766028_usza6": {
+  "q_hi": "Confidence score ke baare mein sochne ka sabse achha tareeka kya hai?",
+  "q_mr": "Confidence score बद्दल विचार करण्याची सर्वात चांगली पद्धत कोणती?",
+  "e_en": null,
+  "e_hi": "Confidence se pata chalta hai ki model kitna sure hai, lekin zaroori results ko phir bhi check karna chahiye.",
+  "e_mr": "Confidence वरून कळतं की model किती sure आहे, पण महत्त्वाचे results तरीही check करावेत."
+ },
+ "scr_1790638766116_zucnh": {
+  "q_hi": "Prediction kya hoti hai?",
+  "q_mr": "Prediction म्हणजे काय?",
+  "e_en": null,
+  "e_hi": "Prediction ek soch-samajh kar lagaya gaya andaza hota hai, guarantee nahi.",
+  "e_mr": "Prediction म्हणजे विचार करून लावलेला अंदाज, हमी नाही."
+ },
+ "scr_1790638766117_yn97e": {
+  "q_hi": "Inme se kaun sa ek prediction hai?",
+  "q_mr": "यापैकी कोणती एक prediction आहे?",
+  "e_en": null,
+  "e_hi": "Safar ka estimated time future ke result ke baare mein ek prediction hai.",
+  "e_mr": "प्रवासाचा अंदाजित वेळ ही भविष्यातील result बद्दलची prediction आहे."
+ },
+ "scr_1790638766119_njdp8": {
+  "q_hi": "Google Maps ka travel-time estimate kyun badal sakta hai?",
+  "q_mr": "Google Maps चा travel-time estimate का बदलू शकतो?",
+  "e_en": null,
+  "e_hi": "Nayi information aane par prediction update ho sakti hai, jaise naya traffic ya road ki khabar.",
+  "e_mr": "नवी माहिती आली की prediction update होऊ शकते, जसं नवा traffic किंवा रस्त्याची बातमी."
+ },
+ "scr_1790638766121_o2vj5": {
+  "q_hi": "Clue ko us prediction se match karo jo wo support karta hai.",
+  "q_mr": "Clue ला तो support करत असलेल्या prediction शी जुळवा.",
+  "e_en": null,
+  "e_hi": "Har clue badal sakta hai ki kaun si prediction zyada sahi lagti hai. Jaise taazi hawa ka matlab bahar se connection ho sakta hai.",
+  "e_mr": "प्रत्येक clue मुळे कोणती prediction जास्त योग्य वाटते ते बदलू शकतं. जसं ताजी हवा म्हणजे बाहेरून connection असू शकतो."
+ },
+ "scr_1790638766122_1dz8t": {
+  "q_hi": "Nayi information aane par prediction badal sakti hai. Sach ya jhooth?",
+  "q_mr": "नवी माहिती आली की prediction बदलू शकते. खरं की खोटं?",
+  "e_en": null,
+  "e_hi": "Jab evidence badalta hai, to prediction ko update karna chahiye.",
+  "e_mr": "Evidence बदललं की prediction update केली पाहिजे."
+ },
+ "scr_1790638766123_efypy": {
+  "q_hi": "Prediction ek blank hai ki kya ho sakta hai ya kya sach ho sakta hai.",
+  "q_mr": "Prediction म्हणजे काय होऊ शकतं किंवा काय खरं असू शकतं याबद्दलचा रिकामी जागा.",
+  "e_en": null,
+  "e_hi": "Prediction ka matlab hai available information par based ek estimate.",
+  "e_mr": "Prediction म्हणजे उपलब्ध माहितीवर आधारित estimate."
+ },
+ "scr_1790638766125_x9ef8": {
+  "q_hi": "Prediction loop ko sahi order mein lagao.",
+  "q_mr": "Prediction loop योग्य क्रमाने लावा.",
+  "e_en": null,
+  "e_hi": "Jab system apne estimate ko nayi information se compare karke update karta hai, tab predictions behtar hoti jaati hain.",
+  "e_mr": "जेव्हा सिस्टम आपला estimate नव्या माहितीशी compare करून update करते, तेव्हा predictions सुधारत जातात."
+ },
+ "scr_1790638766126_wmw4m": {
+  "q_hi": "Ek weather system baarish predict karta hai, lekin nayi data dikhata hai ki toofan door chala gaya. Kya hona chahiye?",
+  "q_mr": "एक weather system पाऊस predict करते, पण नवा data दाखवतो की वादळ दूर गेलं. काय झालं पाहिजे?",
+  "e_en": null,
+  "e_hi": "Nayi evidence se best estimate badal sakta hai, isliye prediction update karni chahiye.",
+  "e_mr": "नव्या evidence मुळे best estimate बदलू शकतो, म्हणून prediction update केली पाहिजे."
+ },
+ "scr_1790638766128_jciih": {
+  "q_hi": "Clues ke hisaab se upar wala raasta sabse achhi prediction kyun hai?",
+  "q_mr": "Clues नुसार वरचा रस्ता सर्वात चांगली prediction का आहे?",
+  "e_en": null,
+  "e_hi": "Taazi hawa aur bahar ki zyada tez awaaz dono upar wale raaste ki taraf ishara karte hain. Garam raasta neeche wala hai, aur baaki raaston ne bhi clues diye the, bas kamzor.",
+  "e_mr": "ताजी हवा आणि बाहेरचा जास्त मोठा आवाज दोन्ही वरच्या रस्त्याकडे इशारा करतात. उबदार रस्ता खालचा आहे, आणि बाकीच्या रस्त्यांनीही clues दिले होते, फक्त कमकुवत."
+ },
+ "scr_1790638766216_zb4ba": {
+  "q_hi": "Feedback loop kya hota hai?",
+  "q_mr": "Feedback loop म्हणजे काय?",
+  "e_en": null,
+  "e_hi": "Feedback tab useful hota hai jab wo agle step ko badalta ya behtar banata hai.",
+  "e_mr": "Feedback तेव्हा उपयोगी ठरतो जेव्हा तो पुढचा step बदलतो किंवा सुधारतो."
+ },
+ "scr_1790638766217_ejue0": {
+  "q_hi": "Ek recommendation system aapko video dikhata hai aur aap use Not interested mark karte ho. Wo action kya hai?",
+  "q_mr": "एक recommendation system तुम्हाला video दाखवते आणि तुम्ही त्याला Not interested मार्क करता. ती action काय आहे?",
+  "e_en": null,
+  "e_hi": "Aapka action recommendation system ko signal deta hai ki aapko kya nahi chahiye. Yehi feedback hai.",
+  "e_mr": "तुमची action recommendation system ला signal देते की तुम्हाला काय नको आहे. हेच feedback आहे."
+ },
+ "scr_1790638766219_o95if": {
+  "q_hi": "Kaun si action recommendation system ko useful feedback deti hai?",
+  "q_mr": "कोणती action recommendation system ला उपयोगी feedback देते?",
+  "e_en": null,
+  "e_hi": "Recommendation systems is tarah ke feedback se aage ke suggestions ko tune kar sakte hain.",
+  "e_mr": "Recommendation systems अशा feedback मधून पुढच्या suggestions tune करू शकतात."
+ },
+ "scr_1790638766221_6sr85": {
+  "q_hi": "Feedback AI system ke agle kaam ko badal sakta hai. Sach ya jhooth?",
+  "q_mr": "Feedback AI सिस्टमचं पुढचं काम बदलू शकतो. खरं की खोटं?",
+  "e_en": null,
+  "e_hi": "Feedback tab useful hai jab wo baad ke decision ya result ko behtar banata hai.",
+  "e_mr": "Feedback तेव्हा उपयोगी असतो जेव्हा तो नंतरचा निर्णय किंवा result सुधारतो."
+ },
+ "scr_1790638766222_qmdz1": {
+  "q_hi": "Feedback ke step ko uske role se match karo.",
+  "q_mr": "Feedback चा step त्याच्या कामाशी जुळवा.",
+  "e_en": null,
+  "e_hi": "Feedback loop results ko aisi information mein badalta hai jo agle step ko guide kare.",
+  "e_mr": "Feedback loop results ला अशा माहितीत बदलतो जी पुढच्या step ला मार्गदर्शन करते."
+ },
+ "scr_1790638766223_id79x": {
+  "q_hi": "Feedback system ko future results blank karne mein help karta hai.",
+  "q_mr": "Feedback सिस्टमला भविष्यातील results रिकामी जागा करायला मदत करतो.",
+  "e_en": null,
+  "e_hi": "Feedback loop ka purpose hai feedback use karke baad ke results ko behtar banana.",
+  "e_mr": "Feedback loop चा उद्देश feedback वापरून नंतरचे results सुधारणं हा आहे."
+ },
+ "scr_1790638766225_72jug": {
+  "q_hi": "Feedback loop ko sahi order mein lagao.",
+  "q_mr": "Feedback loop योग्य क्रमाने लावा.",
+  "e_en": null,
+  "e_hi": "Loop ek action se shuru hota hai, phir result ko feedback ki tarah use karke agla attempt behtar banate hain.",
+  "e_mr": "Loop एका action ने सुरू होतो, मग result ला feedback म्हणून वापरून पुढचा प्रयत्न चांगला करतात."
+ },
+ "scr_1790638766226_wtgwc": {
+  "q_hi": "Ek study app aapko aur mushkil sawaal deta hai jab aap aasaan sawaal lagataar sahi karte ho. Yeh kis idea ke sabse kareeb hai?",
+  "q_mr": "एक study app तुम्ही सोपे प्रश्न सतत बरोबर सोडवले की तुम्हाला जास्त अवघड प्रश्न देतो. ही कोणत्या कल्पनेच्या सर्वात जवळची आहे?",
+  "e_en": null,
+  "e_hi": "Pichhle results se tay hota hai ki agla learning step kaisa ho. Yehi feedback ka use hai.",
+  "e_mr": "मागच्या results वरून ठरतं की पुढचा learning step कसा असेल. हाच feedback चा वापर आहे."
+ },
+ "scr_1790638766228_ggkkh": {
+  "q_hi": "Feedback loop ek hi action baar baar dohrane se alag kaise hai?",
+  "q_mr": "Feedback loop एकच action पुन्हा पुन्हा करण्यापेक्षा वेगळा कसा आहे?",
+  "e_en": null,
+  "e_hi": "Feedback loop pehle jo hua usse agle kadam ko guide karta hai, isliye agla action badalta hai.",
+  "e_mr": "Feedback loop आधी जे झालं त्यावरून पुढच्या step ला मार्गदर्शन करतो, म्हणून पुढची action बदलते."
+ },
+ "scr_1790638766230_et50t": {
+  "q_hi": "Kaun sa sequence batata hai ki ye ideas saath mein kaise kaam kar sakte hain?",
+  "q_mr": "कोणता क्रम दाखवतो की या कल्पना एकत्र कशा काम करू शकतात?",
+  "e_en": null,
+  "e_hi": "Real AI systems ek perfect step par nahi, balki kai ideas ko milakar kaam karte hain.",
+  "e_mr": "Real AI systems एका perfect step वर अवलंबून न राहता अनेक कल्पना एकत्र करून काम करतात."
+ },
+ "scr_1790638766232_wg331": {
+  "q_hi": "Jab nayi evidence situation badal de, to Chikoo ko kya karna chahiye?",
+  "q_mr": "नवी evidence परिस्थिती बदलते तेव्हा Chikoo ने काय करावं?",
+  "e_en": null,
+  "e_hi": "Nayi information aur feedback agle step ko badal dein, to AI problem-solving behtar ho sakti hai.",
+  "e_mr": "नवी माहिती आणि feedback पुढचा step बदलतात, तेव्हा AI problem-solving सुधारू शकतं."
+ },
+ "scr_1790893301136_xzbus": {
+  "q_hi": "Jadoo ke map mein ek bridge dikhta hai jo pichhle mahine khula tha. Aaj wo band hai. Map ki information stale kyun hai?",
+  "q_mr": "Jadoo च्या map मध्ये एक पूल दिसतो जो गेल्या महिन्यात खुला होता. आज तो बंद आहे. Map ची माहिती stale का आहे?",
+  "e_en": null,
+  "e_hi": "Stale data collect karte waqt sahi hota hai. Problem tab hoti hai jab map save hone ke baad real duniya badal jaati hai.",
+  "e_mr": "Stale data गोळा करताना बरोबर असतो. Map save झाल्यावर खरं जग बदलतं, तेव्हा problem होतो."
+ },
+ "scr_w1fix_31_1": {
+  "q_hi": "Stale data jis din collect hua, us din bhi galat tha. Sach ya jhooth?",
+  "q_mr": "Stale data ज्या दिवशी गोळा झाला त्या दिवशीही चुकीचा होता. खरं की खोटं?",
+  "e_en": null,
+  "e_hi": "Stale data aksar collect karte waqt sahi hota hai. Wo baad mein galat hota hai, jab duniya badal jaati hai aur data update nahi hota.",
+  "e_mr": "Stale data सहसा गोळा करताना बरोबर असतो. नंतर जग बदलतं आणि data update होत नाही, तेव्हा तो चुकीचा ठरतो."
+ },
+ "scr_1790893301138_3g776": {
+  "q_hi": "Us example ko cross out karo jo stale data nahi hai.",
+  "q_mr": "जे उदाहरण stale data नाही ते cross out करा.",
+  "e_en": null,
+  "e_hi": "Ek minute pehle update hua score fresh hai. Baaki teen kabhi sahi the, lekin ab duniya se match nahi karte.",
+  "e_mr": "एक मिनिटापूर्वी update झालेला score fresh आहे. बाकीचे तिन्ही कधीतरी बरोबर होते, पण आता जगाशी जुळत नाहीत."
+ },
+ "scr_w1fix_31_2": {
+  "q_hi": "Jo information collect karte waqt sahi thi par ab purani ho gayi hai, use blank data kehte hain.",
+  "q_mr": "जी माहिती गोळा करताना बरोबर होती पण आता जुनी झाली आहे, तिला रिकामी जागा data म्हणतात.",
+  "e_en": null,
+  "e_hi": "Stale data purana hota hai, fake nahi. Wo kabhi sach tha, lekin tab se duniya badal gayi hai.",
+  "e_mr": "Stale data जुना असतो, fake नाही. तो कधीतरी खरा होता, पण तेव्हापासून जग बदललं आहे."
+ },
+ "scr_1790893301140_3xysi": {
+  "q_hi": "Google Maps mein typical traffic road ko green dikhata hai, lekin live traffic red. Aap abhi nikal rahe ho. Kispar bharosa karoge?",
+  "q_mr": "Google Maps मध्ये typical traffic रस्ता green दाखवतो, पण live traffic red. तुम्ही आत्ता निघत आहात. कशावर भरवसा ठेवाल?",
+  "e_en": null,
+  "e_hi": "Typical traffic purane dinon se bana hota hai, to aaj ke liye out of date ho sakta hai. Live traffic is pal ka fresh data hai.",
+  "e_mr": "Typical traffic जुन्या दिवसांवरून बनतो, म्हणून आजसाठी out of date असू शकतो. Live traffic या क्षणाचा fresh data आहे."
+ },
+ "scr_1790893301142_9lk74": {
+  "q_hi": "Jadoo ka map 34 din pehle save hua tha aur kehta hai ki bridge khula hai. Aaj ka sign kehta hai band hai. Team ko kispar bharosa karna chahiye?",
+  "q_mr": "Jadoo चा map 34 दिवसांपूर्वी save झाला होता आणि म्हणतो की पूल खुला आहे. आजचा sign म्हणतो बंद आहे. टीमने कशावर भरवसा ठेवावा?",
+  "e_en": null,
+  "e_hi": "Dono ek hi bridge ke baare mein hain, lekin sign aaj ka hai. Jab purana aur naya data alag ho, to aam taur par fresh information jeetti hai.",
+  "e_mr": "दोन्ही एकाच पुलाबद्दल आहेत, पण sign आजचा आहे. जुना आणि नवा data वेगळा असेल तर सहसा fresh माहिती जिंकते."
+ },
+ "scr_1790893301143_99x88": {
+  "q_hi": "Ek shopping app May mein bhi Aarav ko woollen jackets dikhata rehta hai, kyunki usne December mein gloves kharide the. Ise sabse achhe se kya theek karega?",
+  "q_mr": "एक shopping app Aarav ला May मध्येही woollen jackets दाखवत राहतो, कारण त्याने December मध्ये gloves घेतले होते. हे सर्वात चांगलं कशामुळे सुधारेल?",
+  "e_en": null,
+  "e_hi": "App Aarav ka stale data use kar raha hai. Recent activity ko zyada importance dene se useful history bhi rehti hai aur fresh data aage rehta hai.",
+  "e_mr": "App Aarav चा stale data वापरत आहे. Recent activity ला जास्त importance दिल्यावर उपयोगी history राहते आणि fresh data पुढे राहतो."
+ },
+ "scr_w1fix_31_3": {
+  "q_hi": "Stale data se bachne ke steps ko sahi order mein lagao.",
+  "q_mr": "Stale data टाळण्याचे steps योग्य क्रमाने लावा.",
+  "e_en": null,
+  "e_hi": "Pehle dekho ki kaun sa data use kar rahe ho, phir check karo wo kitna purana hai, zaroorat ho to fresh dhundo, aur tab decide karo.",
+  "e_mr": "आधी बघा कोणता data वापरत आहात, मग तो किती जुना आहे ते तपासा, गरज असेल तर fresh शोधा, आणि मगच ठरवा."
+ },
+ "scr_1790893301236_hi4jo": {
+  "q_hi": "Jadoo kehti hai: Bus horn 60 percent, truck horn 25 percent, kuch aur 15 percent. Iska kya matlab hai?",
+  "q_mr": "Jadoo म्हणते: Bus horn 60 percent, truck horn 25 percent, काहीतरी वेगळं 15 percent. याचा अर्थ काय?",
+  "e_en": null,
+  "e_hi": "60 percent sabse zyada hai, to bus horn Jadoo ka best guess hai. Lekin baaki answers ka bhi chance hai, isliye wo pakki nahi hai.",
+  "e_mr": "60 percent सर्वात जास्त आहे, म्हणून bus horn हा Jadoo चा best guess आहे. पण बाकी उत्तरांचीही शक्यता आहे, म्हणून ती पक्की नाही."
+ },
+ "scr_w1fix_32_1": {
+  "q_hi": "Agar AI dikhaye ki wo uncertain hai, to AI kharab hona chahiye. Sach ya jhooth?",
+  "q_mr": "जर AI ने दाखवलं की ते uncertain आहे, तर AI बिघडलेला असला पाहिजे. खरं की खोटं?",
+  "e_en": null,
+  "e_hi": "Uncertainty dikhana imaandaar aur useful hai, isse pata chalta hai ki answer par kitna bharosa karna hai. Bahut se sawaalon ka 100 percent pakka jawab hota hi nahi.",
+  "e_mr": "Uncertainty दाखवणं प्रामाणिक आणि उपयोगी आहे, त्यावरून कळतं की उत्तरावर किती भरवसा ठेवायचा. अनेक प्रश्नांचं 100 percent पक्कं उत्तर नसतंच."
+ },
+ "scr_1790893301238_xqeuh": {
+  "q_hi": "Har chance ko uske matlab se match karo.",
+  "q_mr": "प्रत्येक chance त्याच्या अर्थाशी जुळवा.",
+  "e_en": null,
+  "e_hi": "Percentage batata hai ki kuch hone ka chance kitna hai. Sirf 100 percent pakka hota hai, usse kam mein doosre result ki jagah rehti hai.",
+  "e_mr": "Percentage सांगते की काहीतरी होण्याची शक्यता किती आहे. फक्त 100 percent पक्कं असतं, त्यापेक्षा कमी असेल तर दुसऱ्या result ला जागा राहते."
+ },
+ "scr_w1fix_32_2": {
+  "q_hi": "Jab AI ko pakka nahi pata ki kaun sa answer sahi hai, to hum kehte hain ki blank hai.",
+  "q_mr": "जेव्हा AI ला नक्की माहीत नसतं की कोणतं उत्तर बरोबर आहे, तेव्हा आपण म्हणतो की रिकामी जागा आहे.",
+  "e_en": null,
+  "e_hi": "Uncertainty ka matlab hai ki ek se zyada answer abhi bhi possible hain. Stale data alag problem hai, jisme information purani hoti hai.",
+  "e_mr": "Uncertainty म्हणजे एकापेक्षा जास्त उत्तरं अजूनही शक्य आहेत. Stale data ही वेगळी problem आहे, ज्यात माहिती जुनी असते."
+ },
+ "scr_1790893301240_zmfbm": {
+  "q_hi": "Google weather kal baarish ka 70 percent chance dikhata hai. Sabse smart plan kya hai?",
+  "q_mr": "Google weather उद्या पावसाची 70 percent शक्यता दाखवतं. सर्वात हुशार plan कोणता?",
+  "e_en": null,
+  "e_hi": "70 percent ka matlab baarish hone ka chance zyada hai, par pakka nahi. Likely result ke liye umbrella le jaana samajhdari hai.",
+  "e_mr": "70 percent म्हणजे पाऊस पडण्याची शक्यता जास्त आहे, पण पक्कं नाही. शक्यता असलेल्या result साठी umbrella घेऊन जाणं समजूतदारपणाचं आहे."
+ },
+ "scr_1790893301242_t6hrd": {
+  "q_hi": "Awaaz tez hoti hai aur Jadoo ka bus horn chance 60 se 75 percent ho jaata hai. Ab bhi kya sach hai?",
+  "q_mr": "आवाज वाढतो आणि Jadoo चा bus horn chance 60 वरून 75 percent होतो. आता तरीही काय खरं आहे?",
+  "e_en": null,
+  "e_hi": "75 percent zyada likely hai, lekin 100 percent nahi. Truck horn ka chance asal mein kam hua, phir bhi wo possible hai.",
+  "e_mr": "75 percent जास्त likely आहे, पण 100 percent नाही. Truck horn चा chance प्रत्यक्षात कमी झाला, तरी तो शक्य आहे."
+ },
+ "scr_1790893301243_4h7ds": {
+  "q_hi": "Ek photo app blurry picture dekhkar kehta hai Dog 51 percent, Cat 49 percent. App ke liye sabse samajhdaar kaam kya hai?",
+  "q_mr": "एक photo app धूसर picture बघून म्हणतो Dog 51 percent, Cat 49 percent. App साठी सर्वात समजूतदार गोष्ट कोणती?",
+  "e_en": null,
+  "e_hi": "51 aur 49 percent lagbhag tie hai, to app bahut uncertain hai. Imaandari se bolkar saaf photo maangna pakka hone ka natak karne se behtar hai.",
+  "e_mr": "51 आणि 49 percent जवळजवळ बरोबरी आहे, म्हणजे app खूप uncertain आहे. पक्का असल्याचं नाटक करण्यापेक्षा प्रामाणिकपणे सांगून स्पष्ट photo मागणं चांगलं."
+ },
+ "scr_w1fix_32_3": {
+  "q_hi": "Wo sentence banao jo uncertainty ko explain kare.",
+  "q_mr": "Uncertainty समजावणारं वाक्य बनवा.",
+  "e_en": null,
+  "e_hi": "Uncertainty ka matlab no idea nahi hai. Matlab kai answers abhi possible hain, aur kuch zyada likely hain.",
+  "e_mr": "Uncertainty म्हणजे काहीच कल्पना नाही असं नाही. म्हणजे अनेक उत्तरं अजून शक्य आहेत, आणि काही जास्त likely आहेत."
+ },
+ "scr_1790893301336_kf3xd": {
+  "q_hi": "Rocky Chikoo ke school logo wali ek paani ki bottle laata hai. Ye evidence kyun hai?",
+  "q_mr": "Rocky Chikoo च्या शाळेचा logo असलेली पाण्याची बाटली आणतो. हे evidence का आहे?",
+  "e_en": null,
+  "e_hi": "Bottle is idea ko support karti hai ki class yahan se gayi. Wo ye prove nahi karti ki bus abhi kahan hai, isliye wo evidence hai, proof nahi.",
+  "e_mr": "बाटली या कल्पनेला support करते की class इथून गेली. ती बस आत्ता कुठे आहे हे सिद्ध करत नाही, म्हणून ते evidence आहे, proof नाही."
+ },
+ "scr_w1fix_33_1": {
+  "q_hi": "Do alag clues jo ek hi taraf ishara karein, ek akele clue se zyada majboot evidence hote hain. Sach ya jhooth?",
+  "q_mr": "एकाच दिशेला इशारा करणारे दोन वेगळे clues एकट्या clue पेक्षा जास्त मजबूत evidence असतात. खरं की खोटं?",
+  "e_en": null,
+  "e_hi": "Ek clue ki koi aur wajah ho sakti hai. Jab alag clues mel khaate hain, to wo doosri wajah kam likely ho jaati hai.",
+  "e_mr": "एका clue चं दुसरं कारण असू शकतं. वेगवेगळे clues जुळले की ते दुसरं कारण कमी likely होतं."
+ },
+ "scr_1790893301338_po6qe": {
+  "q_hi": "Wo ek cross out karo jo kal raat baarish hone ka evidence nahi hai.",
+  "q_mr": "कालच्या रात्री पाऊस पडल्याचं evidence नसलेली एक गोष्ट cross out करा.",
+  "e_en": null,
+  "e_hi": "Dost ko baarish pasand hai, isse pata nahi chalta ki baarish hui. Puddles, geele patte aur weather record sab support karte hain ki baarish hui thi.",
+  "e_mr": "मित्राला पाऊस आवडतो यावरून पाऊस पडला का ते कळत नाही. Puddles, ओली पानं आणि weather record हे सगळे support करतात की पाऊस पडला होता."
+ },
+ "scr_w1fix_33_2": {
+  "q_hi": "Jo facts ya clues kisi idea ko support karte hain, unhe blank kehte hain.",
+  "q_mr": "जे facts किंवा clues एखाद्या कल्पनेला support करतात, त्यांना रिकामी जागा म्हणतात.",
+  "e_en": null,
+  "e_hi": "Evidence wo information hai jo kisi idea ko support karti hai ya uske khilaf jaati hai. Uncertainty aur stale data pichhle lessons ke alag ideas hain.",
+  "e_mr": "Evidence म्हणजे अशी माहिती जी एखाद्या कल्पनेला support करते किंवा तिच्या विरोधात जाते. Uncertainty आणि stale data या मागच्या lessons मधल्या वेगळ्या कल्पना आहेत."
+ },
+ "scr_1790893301340_f2viq": {
+  "q_hi": "Perplexity kehta hai: Cheetahs lagbhag 100 km per hour tak daud sakte hain, ek ka number. Wo ek ka number kis liye hai?",
+  "q_mr": "Perplexity म्हणतं: Cheetahs सुमारे 100 km per hour पर्यंत धावू शकतात, एक नंबर. तो एक नंबर कशासाठी आहे?",
+  "e_en": null,
+  "e_hi": "Chhota number batata hai ki information kahan se aayi. Use kholkar aap evidence khud check kar sakte ho.",
+  "e_mr": "छोटा number सांगतो की माहिती कुठून आली. तो उघडून तुम्ही evidence स्वतः check करू शकता."
+ },
+ "scr_1790893301342_0s2mx": {
+  "q_hi": "Tomy diesel ki smell follow karta hai. Rocky class ki paani ki bottle dhundta hai. Dono north-east ki taraf le jaate hain. Isse team ka confidence kyun badhta hai?",
+  "q_mr": "Tomy डिझेलचा वास follow करतो. Rocky class ची पाण्याची बाटली शोधतो. दोन्ही north-east कडे नेतात. यामुळे टीमचा confidence का वाढतो?",
+  "e_en": null,
+  "e_hi": "Har clue akela kisi aur tarah se samjhaya ja sakta hai. Do alag tarah ke clues north-east ki taraf ishara karein, to idea bahut majboot ho jaata hai.",
+  "e_mr": "प्रत्येक clue एकटा दुसऱ्या प्रकारे समजावला जाऊ शकतो. दोन वेगळ्या प्रकारचे clues north-east कडे इशारा करतात, तेव्हा कल्पना खूप मजबूत होते."
+ },
+ "scr_1790893301343_hww28": {
+  "q_hi": "Ek app kehta hai ki jungli mushroom khaane ke liye safe hai, lekin koi reason ya source nahi dikhata. Aapko kya karna chahiye?",
+  "q_mr": "एक app म्हणतो की जंगली मशरूम खायला safe आहे, पण कोणतं कारण किंवा source दाखवत नाही. तुम्ही काय करावं?",
+  "e_en": null,
+  "e_hi": "Bina evidence ka answer check nahi ho sakta, aur yahan galat answer se aap bahut beemar ho sakte ho. Risky cheezon ke liye asli expert se poochho.",
+  "e_mr": "Evidence नसलेलं उत्तर check करता येत नाही, आणि इथे चुकीच्या उत्तराने तुम्ही खूप आजारी पडू शकता. धोकादायक गोष्टींसाठी खऱ्या तज्ञाला विचारा."
+ },
+ "scr_w1fix_33_3": {
+  "q_hi": "Har word ko uske matlab se match karo.",
+  "q_mr": "प्रत्येक शब्द त्याच्या अर्थाशी जुळवा.",
+  "e_en": null,
+  "e_hi": "Clue jab kisi idea ko support kare, tab wo evidence ban jaata hai. Source batata hai ki evidence kahan se aaya, aur conclusion sabse last mein aata hai, sab tolne ke baad.",
+  "e_mr": "Clue एखाद्या कल्पनेला support करतो तेव्हा तो evidence बनतो. Source सांगतो की evidence कुठून आलं, आणि conclusion सर्वात शेवटी येतो, सगळं तोलून झाल्यावर."
+ },
+ "scr_1790893301436_a5di4": {
+  "q_hi": "Kaun sa clues ka set sabse reliable prediction deta hai?",
+  "q_mr": "कोणता clues चा set सर्वात reliable prediction देतो?",
+  "e_en": null,
+  "e_hi": "Fresh, related clues jo ek dusre se mel khaate hain, wo majboot prediction banate hain. Feeling evidence nahi hoti, bahut purane clues stale ho sakte hain, aur sirf pasand ke clues chunna sach chhupata hai.",
+  "e_mr": "Fresh, related clues जे एकमेकांशी जुळतात ते मजबूत prediction बनवतात. Feeling हे evidence नसतं, खूप जुने clues stale असू शकतात, आणि फक्त आवडते clues निवडणं सत्य लपवतं."
+ },
+ "scr_w1fix_34_1": {
+  "q_hi": "Clues ko combine karte waqt har clue ko barabar count karna chahiye, chahe wo kitna bhi purana ya kamzor ho. Sach ya jhooth?",
+  "q_mr": "Clues एकत्र करताना प्रत्येक clue ला सारखंच महत्त्व दिलं पाहिजे, मग तो कितीही जुना किंवा कमकुवत असो. खरं की खोटं?",
+  "e_en": null,
+  "e_hi": "Fresh aur strong clue purane ya kamzor clue se zyada batata hai, isliye prediction mein use zyada count karna chahiye.",
+  "e_mr": "Fresh आणि strong clue जुन्या किंवा कमकुवत clue पेक्षा जास्त सांगतो, म्हणून prediction मध्ये त्याला जास्त महत्त्व दिलं पाहिजे."
+ },
+ "scr_1790893301438_c80s5": {
+  "q_hi": "Wo clue cross out karo jo aaj school bus late hogi ya nahi, ye predict karte waqt sabse kam count hona chahiye.",
+  "q_mr": "आज school bus उशिरा येईल का ते predict करताना सर्वात कमी महत्त्व मिळायला हवा तो clue cross out करा.",
+  "e_en": null,
+  "e_hi": "Do saal pehle ek baar hua, wo purana aur kamzor clue hai. Baaki teen aaj ke fresh clues hain.",
+  "e_mr": "दोन वर्षांपूर्वी एकदा घडलेली गोष्ट जुना आणि कमकुवत clue आहे. बाकीचे तीन आजचे fresh clues आहेत."
+ },
+ "scr_w1fix_34_2": {
+  "q_hi": "Prediction tab majboot hoti hai jab wo kai blank clues ko milati hai jo ek dusre se agree karte hain.",
+  "q_mr": "Prediction तेव्हा मजबूत असते जेव्हा ती एकमेकांशी जुळणारे अनेक रिकामी जागा clues एकत्र करते.",
+  "e_en": null,
+  "e_hi": "Fresh clues duniya ko waisa dikhate hain jaisi wo abhi hai. Purane clues stale ho sakte hain, aur random ya secret clues check nahi kiye ja sakte.",
+  "e_mr": "Fresh clues जग आत्ता जसं आहे तसं दाखवतात. जुने clues stale असू शकतात, आणि random किंवा secret clues check करता येत नाहीत."
+ },
+ "scr_1790893301440_9d5w5": {
+  "q_hi": "Akinator guess karne se pehle usually bahut saare sawaal kyun poochta hai?",
+  "q_mr": "Akinator अंदाज लावण्याआधी साधारणपणे खूप प्रश्न का विचारतो?",
+  "e_en": null,
+  "e_hi": "Har answer kuch characters ko bahar kar deta hai. Bahut saare answers milane se aakhri guess sahi hone ka chance bahut badh jaata hai.",
+  "e_mr": "प्रत्येक उत्तर काही characters ना बाहेर काढतं. खूप उत्तरं एकत्र केल्यावर शेवटचा अंदाज बरोबर येण्याची शक्यता खूप वाढते."
+ },
+ "scr_1790893301442_yyd79": {
+  "q_hi": "Zyadatar clues north-east ki taraf hain, lekin ek purana sookha hua footprint river ki taraf hai. Jadoo ko kya predict karna chahiye?",
+  "q_mr": "बहुतेक clues north-east कडे आहेत, पण एक जुना सुकलेला footprint river कडे आहे. Jadoo ने काय predict करावं?",
+  "e_en": null,
+  "e_hi": "Ek purana clue kai fresh clues ko haraa nahi sakta jo mel khaate hain. Jadoo phir bhi prediction karti hai, bas footprint kam count hota hai.",
+  "e_mr": "एक जुना clue एकमेकांशी जुळणाऱ्या अनेक fresh clues वर मात करू शकत नाही. Jadoo तरीही prediction करते, फक्त footprint ला कमी महत्त्व मिळतं."
+ },
+ "scr_1790893301443_ge0lh": {
+  "q_hi": "Ek video app predict karna chahta hai ki Riya ko agla kaun sa cartoon pasand aayega. Kaun se clues sabse zyada matter karne chahiye?",
+  "q_mr": "एक video app predict करू इच्छितो की Riya ला पुढचा कोणता cartoon आवडेल. कोणते clues सर्वात जास्त महत्त्वाचे असावेत?",
+  "e_en": null,
+  "e_hi": "Is hafte ke jo shows Riya ne poore dekhe, wo uski pasand ke baare mein fresh aur related evidence hain. Purane, general ya unrelated clues kam batate hain.",
+  "e_mr": "या आठवड्यात Riya ने पूर्ण पाहिलेले shows तिच्या आवडीबद्दल fresh आणि related evidence आहेत. जुने, general किंवा unrelated clues कमी सांगतात."
+ },
+ "scr_w1fix_34_3": {
+  "q_hi": "Evidence se prediction banane ke steps ko sahi order mein lagao.",
+  "q_mr": "Evidence वरून prediction बनवण्याचे steps योग्य क्रमाने लावा.",
+  "e_en": null,
+  "e_hi": "Pehle clues jama karo, phir dekho har clue kitna fresh aur strong hai, majboot clues ko zyada importance do, aur aakhir mein prediction karo.",
+  "e_mr": "आधी clues गोळा करा, मग प्रत्येक clue किती fresh आणि strong आहे ते बघा, मजबूत clues ना जास्त महत्त्व द्या, आणि शेवटी prediction करा."
+ },
+ "scr_1790893301536_ttxfo": {
+  "q_hi": "Ek ensemble ek akele model se behtar kyun kar sakta hai?",
+  "q_mr": "Ensemble एकट्या model पेक्षा चांगलं का करू शकतो?",
+  "e_en": null,
+  "e_hi": "Alag alag models alag tarah se galat hote hain. Unke answers milane par ek model ki galti baaki models se alag pad sakti hai.",
+  "e_mr": "वेगवेगळे models वेगवेगळ्या प्रकारे चुकतात. त्यांची उत्तरं एकत्र केली की एका model ची चूक बाकीच्या models च्या बहुमतात मागे पडू शकते."
+ },
+ "scr_w1fix_35_1": {
+  "q_hi": "Ek hi model ki teen copies, bilkul ek jaise train ki gayi, ek copy se kahin behtar ensemble banati hain. Sach ya jhooth?",
+  "q_mr": "एकाच model च्या तीन copies, अगदी सारख्याच train केलेल्या, एका copy पेक्षा खूप चांगला ensemble बनवतात. खरं की खोटं?",
+  "e_en": null,
+  "e_hi": "Ek jaisi copies ek jaisi galtiyan karti hain, isliye unhe milane se kuch naya nahi milta. Ensemble isliye kaam karta hai kyunki uske members alag hote hain.",
+  "e_mr": "एकसारख्या copies एकसारख्या चुका करतात, म्हणून त्यांना एकत्र करून काही नवं मिळत नाही. Ensemble काम करतो कारण त्याचे members वेगळे असतात."
+ },
+ "scr_1790893301538_7qufv": {
+  "q_hi": "Teen weather apps baarish ka 60, 70 aur 80 percent chance batate hain. Ek simple ensemble answer kya hoga?",
+  "q_mr": "तीन weather apps पावसाची 60, 70 आणि 80 percent शक्यता सांगतात. एक साधं ensemble उत्तर कोणतं?",
+  "e_en": null,
+  "e_hi": "Average lena predictions milane ka simple tareeka hai: 60 plus 70 plus 80 ko 3 se bhaag karo, to 70 percent. Sab jodna kaam nahi karta, kyunki chance 100 percent se zyada nahi ho sakta.",
+  "e_mr": "Average काढणं predictions एकत्र करण्याची साधी पद्धत आहे: 60 अधिक 70 अधिक 80 ला 3 ने भागा, तर 70 percent. सगळे बेरीज करणं चालत नाही, कारण शक्यता 100 percent पेक्षा जास्त असू शकत नाही."
+ },
+ "scr_w1fix_35_2": {
+  "q_hi": "Kai alag models ki predictions ko milane ko blank kehte hain.",
+  "q_mr": "अनेक वेगळ्या models च्या predictions एकत्र करण्याला रिकामी जागा म्हणतात.",
+  "e_en": null,
+  "e_hi": "Ensemble models ki ek team hai jiske answers milaye jaate hain. Evidence, uncertainty aur update is unit ke doosre ideas hain.",
+  "e_mr": "Ensemble म्हणजे models ची एक टीम, जिची उत्तरं एकत्र केली जातात. Evidence, uncertainty आणि update हे या unit मधले इतर ideas आहेत."
+ },
+ "scr_1790893301540_awior": {
+  "q_hi": "Fair ask three sources check mein jo step nahi aana chahiye, use cross out karo.",
+  "q_mr": "योग्य ask three sources check मध्ये जो step येऊ नये तो cross out करा.",
+  "e_en": null,
+  "e_hi": "Ensemble tabhi fair hai jab har answer count ho. Sirf apna favourite answer rakhne se baaki do opinions fenk diye jaate hain.",
+  "e_mr": "Ensemble तेव्हाच fair असतो जेव्हा प्रत्येक उत्तराला महत्त्व मिळतं. फक्त आपलं आवडतं उत्तर ठेवलं तर बाकीची दोन मतं फेकून दिली जातात."
+ },
+ "scr_1790893301542_ayhli": {
+  "q_hi": "Teen checks agree karne ke baad team zyada confident kyun hai?",
+  "q_mr": "तीन checks जुळल्यावर टीम जास्त confident का आहे?",
+  "e_en": null,
+  "e_hi": "Signal, smell aur upar se view, teeno alag tarah se galat ho sakte hain. Teeno agree karein, to direction par bharosa bahut badh jaata hai, bhale hi kisi ne abhi tak bus nahi dekhi.",
+  "e_mr": "Signal, वास आणि वरून दिसणारं दृश्य, तिन्ही वेगवेगळ्या प्रकारे चुकू शकतात. तिन्ही जुळले की दिशेवरचा भरवसा खूप वाढतो, जरी कोणीही अजून बस पाहिली नसली तरी."
+ },
+ "scr_1790893301543_l40wq": {
+  "q_hi": "Chaar models predict karte hain ki bus 10, 11, 10 aur 45 minute mein aayegi. Agla sabse samajhdaar kadam kya hai?",
+  "q_mr": "चार models predict करतात की बस 10, 11, 10 आणि 45 मिनिटांत येईल. पुढची सर्वात समजूतदार step कोणती?",
+  "e_en": null,
+  "e_hi": "Teen models lagbhag same kehte hain aur ek bahut door hai. Wo galat ho sakta hai, ya use kuch naya pata ho sakta hai jaise traffic jam, to milane se pehle use check karo.",
+  "e_mr": "तीन models जवळजवळ सारखं सांगतात आणि एक खूप दूर आहे. तो चुकलेला असू शकतो, किंवा त्याला काही नवं माहीत असू शकतं जसं traffic jam, म्हणून एकत्र करण्याआधी तो check करा."
+ },
+ "scr_w1fix_35_3": {
+  "q_hi": "Ensembles ke baare mein sentence banao.",
+  "q_mr": "Ensembles बद्दल वाक्य बनवा.",
+  "e_en": null,
+  "e_hi": "Ensemble isliye kaam karta hai kyunki uske models alag hote hain. Unki galtiyan cancel ho sakti hain, to saath mein wo aksar zyada accurate hote hain.",
+  "e_mr": "Ensemble काम करतो कारण त्याचे models वेगळे असतात. त्यांच्या चुका एकमेकांना रद्द करू शकतात, म्हणून एकत्र ते बहुतेक जास्त accurate असतात."
+ },
+ "scr_1790893301636_btufz": {
+  "q_hi": "Hum AI ko aise examples par test kyun karte hain jinka sahi answer hume pehle se pata hota hai?",
+  "q_mr": "आपण AI ला अशा examples वर test का करतो ज्यांचं बरोबर उत्तर आपल्याला आधीच माहीत असतं?",
+  "e_en": null,
+  "e_hi": "Sahi answers pata ho to hum unhe AI ke answers se compare karke ginti kar sakte hain ki wo kitni baar sahi hai.",
+  "e_mr": "बरोबर उत्तरं माहीत असतील तर आपण ती AI च्या उत्तरांशी compare करून मोजू शकतो की ते किती वेळा बरोबर आहे."
+ },
+ "scr_w1fix_36_1": {
+  "q_hi": "AI ko fairly test karne ke liye wahi photos use karni chahiye jin par wo train hua tha. Sach ya jhooth?",
+  "q_mr": "AI ला नीट test करण्यासाठी ज्या photos वर तो train झाला होता तेच photos वापरले पाहिजेत. खरं की खोटं?",
+  "e_en": null,
+  "e_hi": "AI shayad apni training photos ko bas yaad rakh le. Sirf nayi photos se pata chalta hai ki usne pattern sach mein seekha hai.",
+  "e_mr": "AI कदाचित आपले training photos फक्त लक्षात ठेवेल. फक्त नवे photos दाखवतात की त्याने pattern खरंच शिकला आहे."
+ },
+ "scr_1790893301638_2tk8y": {
+  "q_hi": "Ek AI 10 nayi test photos sort karta hai aur 8 sahi karta hai. Uski accuracy kitni hai?",
+  "q_mr": "एक AI 10 नवे test photos sort करतो आणि 8 बरोबर करतो. त्याची accuracy किती?",
+  "e_en": null,
+  "e_hi": "Accuracy barabar sahi answers bhaag total answers. 8 bhaag 10 barabar 0.8 hota hai, yaani 80 percent.",
+  "e_mr": "Accuracy म्हणजे बरोबर उत्तरं भागिले एकूण उत्तरं. 8 भागिले 10 बरोबर 0.8, म्हणजे 80 percent."
+ },
+ "scr_w1fix_36_2": {
+  "q_hi": "Nayi examples par AI ko test karna, jinke answers pata hote hain, AI blank kehlata hai.",
+  "q_mr": "ज्यांची उत्तरं माहीत असतात अशा नव्या examples वर AI ला test करण्याला AI रिकामी जागा म्हणतात.",
+  "e_en": null,
+  "e_hi": "Training se AI seekhta hai. Evaluation se hum check karte hain ki usne kya seekha, aise test examples se jinke answers pata hote hain.",
+  "e_mr": "Training मधून AI शिकतो. Evaluation मधून आपण check करतो की त्याने काय शिकलं, ज्यांची उत्तरं माहीत आहेत अशा test examples वरून."
+ },
+ "scr_1790893301640_eoqve": {
+  "q_hi": "Aapne Teachable Machine ko sirf apne blue pen se train kiya. Kaun sa test batata hai ki wo asal mein kitna achha hai?",
+  "q_mr": "तुम्ही Teachable Machine ला फक्त तुमच्या blue pen ने train केलं. कोणता test सांगतो की ते खरंच किती चांगलं आहे?",
+  "e_en": null,
+  "e_hi": "Jin pens ko usne kabhi nahi dekha, unse pata chalta hai ki usne pen kaisa dikhta hai ye seekha, ya bas aapka blue pen yaad rakha.",
+  "e_mr": "ज्या pens ना त्याने कधी पाहिलं नाही त्यांच्यावरून कळतं की त्याने pen कसा दिसतो हे शिकलं, की फक्त तुमचा blue pen लक्षात ठेवला."
+ },
+ "scr_1790893301642_6vvgs": {
+  "q_hi": "Direction sahi thi, par jagah galat thi. Prediction ko test karne se team ne kya seekha?",
+  "q_mr": "दिशा बरोबर होती, पण जागा चुकीची होती. Prediction test केल्यातून टीम काय शिकली?",
+  "e_en": null,
+  "e_hi": "Prediction ko reality se compare karne se dikha ki kaun sa hissa chala, yaani direction, aur kaun sa theek karna hai, yaani jagah, jo purane map se aayi thi.",
+  "e_mr": "Prediction ला reality शी compare केल्यावर दिसलं की कोणता भाग चालला, म्हणजे दिशा, आणि कोणता दुरुस्त करायचा, म्हणजे जागा, जी जुन्या map वरून आली होती."
+ },
+ "scr_1790893301643_7li7p": {
+  "q_hi": "Ek fruit-sorting AI training photos par 99 percent score karta hai lekin nayi photos par sirf 60 percent. Isse kya pata chalta hai?",
+  "q_mr": "एक fruit-sorting AI training photos वर 99 percent score करतो पण नव्या photos वर फक्त 60 percent. यावरून काय कळतं?",
+  "e_en": null,
+  "e_hi": "Training photos aur nayi photos ke beech bada fark batata hai ki model ne pattern seekhne ki jagah yaad kar liya. Nayi photos ka 60 percent uska asli score hai.",
+  "e_mr": "Training photos आणि नव्या photos मधला मोठा फरक सांगतो की model ने pattern शिकण्याऐवजी पाठ केलं. नव्या photos वरचे 60 percent हा त्याचा खरा score आहे."
+ },
+ "scr_w1fix_36_3": {
+  "q_hi": "AI ko test karne ke steps ko sahi order mein lagao.",
+  "q_mr": "AI ला test करण्याचे steps योग्य क्रमाने लावा.",
+  "e_en": null,
+  "e_hi": "Pehle model ko train karte hain. Phir use nayi test examples dete hain jinke answers pata hain, wo har ek predict karta hai, aur hum ginte hain kitne sahi hue.",
+  "e_mr": "आधी model ला train करतात. मग त्याला नवे test examples देतात ज्यांची उत्तरं माहीत आहेत, तो प्रत्येकाचं predict करतो, आणि आपण मोजतो किती बरोबर आले."
+ }
+}

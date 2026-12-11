@@ -60,8 +60,8 @@ export default function DiffCard({ result, location, busy, onApply, onReject, on
     <article className={`rounded-2xl border p-3.5 space-y-3 ${rejected ? 'border-red-200 bg-red-50/40' : 'border-slate-200 bg-white'}`}>
       <header className="flex items-start justify-between gap-2">
         <h3 className="text-sm font-extrabold text-slate-900 break-words min-w-0">{where}</h3>
-        <span className={`shrink-0 text-[11px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-md ${rejected ? 'bg-red-100 text-red-800' : 'bg-emerald-100 text-emerald-800'}`}>
-          {rejected ? 'Rejected by checks' : 'Ready'}
+        <span className={`shrink-0 text-[11px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-md ${rejected ? 'bg-red-100 text-red-800' : result.requiresConfirmation ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-800'}`}>
+          {rejected ? 'Rejected by checks' : result.requiresConfirmation ? 'Confirm delete' : 'Ready'}
         </span>
       </header>
 

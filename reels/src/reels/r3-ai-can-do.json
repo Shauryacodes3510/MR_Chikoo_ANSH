@@ -1,0 +1,56 @@
+{
+  "id": "r3-ai-can-do",
+  "title": "4 Things AI Can Do",
+  "lesson": "Lesson 1 · What can AI do?",
+  "bed": [{ "sfx": "pad", "volume": 0.45, "loop": true }],
+  "scenes": [
+    {
+      "kind": "image",
+      "image": "scenes/ai_recognise.jpg",
+      "move": "zoomIn",
+      "fx": ["scan"],
+      "direction": "Say this energetically, like a fun kids' show host:",
+      "line": "AI can do four big things. One: recognise! Like your phone knowing your face.",
+      "tag": "1 · RECOGNISE",
+      "sfx": [{ "name": "whoosh", "at": 0 }, { "name": "correct", "at": 2.6, "volume": 0.5 }]
+    },
+    {
+      "kind": "image",
+      "image": "scenes/ai_predict.jpg",
+      "move": "panUp",
+      "fx": ["sparkle"],
+      "direction": "Say this energetically:",
+      "line": "Two: predict! Like guessing if it will rain tomorrow.",
+      "tag": "2 · PREDICT",
+      "sfx": [{ "name": "whoosh", "at": 0 }, { "name": "thunder", "at": 2.2, "volume": 0.35 }]
+    },
+    {
+      "kind": "image",
+      "image": "scenes/ai_recommend.jpg",
+      "move": "zoomOut",
+      "fx": ["sparkle"],
+      "direction": "Say this energetically:",
+      "line": "Three: recommend! Like picking your next favourite song.",
+      "tag": "3 · RECOMMEND",
+      "sfx": [{ "name": "whoosh", "at": 0 }, { "name": "sparkle", "at": 1.2 }]
+    },
+    {
+      "kind": "image",
+      "image": "scenes/ai_decide.jpg",
+      "move": "panLeft",
+      "fx": ["glow"],
+      "direction": "Say this energetically, building up:",
+      "line": "Four: decide! Like a map choosing the fastest way home.",
+      "tag": "4 · DECIDE",
+      "sfx": [{ "name": "whoosh", "at": 0 }, { "name": "riser", "at": 1.6, "volume": 0.5 }]
+    },
+    {
+      "kind": "end",
+      "direction": "Say this brightly to the viewer:",
+      "line": "Which one did you use today? Learn more on Chikoo!",
+      "headline": "Which one did YOU use today?",
+      "cta": "Learn AI with Chikoo",
+      "sfx": [{ "name": "ding", "at": 0.2, "volume": 0.7 }]
+    }
+  ]
+}

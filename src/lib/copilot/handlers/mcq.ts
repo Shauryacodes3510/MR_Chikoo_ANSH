@@ -45,15 +45,32 @@ const plan = (screen: ScreenLike, fields: Record<string, unknown>): HandlerOutco
   if (Object.keys(fields).length === 0) errors.push('No fields to change.');
 
   const currentOptions: unknown = screen.options;
+  const tfImplicitOptions =
+    isTF &&
+    (currentOptions === undefined ||
+      currentOptions === null ||
+      (Array.isArray(currentOptions) && currentOptions.length === 0));
   const currentOptionsOk =
-    Array.isArray(currentOptions) && currentOptions.length >= 2 && currentOptions.every(o => typeof o === 'string');
+    tfImplicitOptions ||
+    (Array.isArray(currentOptions) && currentOptions.length >= 2 && currentOptions.every(o => typeof o === 'string')) ||
+    (isTF &&
+      Array.isArray(currentOptions) &&
+      currentOptions.length === 2 &&
+      currentOptions.every(o => o && typeof o === 'object' && typeof (o as any).text === 'string'));
   if (!currentOptionsOk) errors.push('This screen has an unexpected options format and cannot be edited.');
-  if (isTF && currentOptionsOk && !sameValue(currentOptions, ['True', 'False'])) {
+  const normalizedOptions: string[] = tfImplicitOptions
+    ? ['True', 'False']
+    : Array.isArray(currentOptions) && currentOptions.every(o => typeof o === 'string')
+      ? (currentOptions as string[])
+      : Array.isArray(currentOptions)
+        ? (currentOptions as any[]).map(o => String(o?.text ?? ''))
+        : [];
+  if (isTF && currentOptionsOk && !sameValue(normalizedOptions.map(s => s.toLowerCase()), ['true', 'false'])) {
     errors.push('This True/False screen has unexpected options and cannot be edited.');
   }
   if (errors.length) return fail(errors);
 
-  const oldOptions = currentOptions as string[];
+  const oldOptions = normalizedOptions;
   const warnings: string[] = [];
   const diff: DiffEntry[] = [];
   let next: ScreenLike = { ...screen };

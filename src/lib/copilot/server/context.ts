@@ -7,6 +7,7 @@
 import type { CopilotScope, ModuleLike, ScreenLike } from '../types';
 import { findHandlerByAction, HANDLERS } from '../handlers';
 import { getExplanationText, isPlainObject } from '../shared';
+import { screenKind, screenTypeLabel, type ScreenKind } from '../screenCatalog';
 
 /** Hard cap on the JSON sent to the LLM (characters). */
 export const MAX_CONTEXT_CHARS = 120_000;
@@ -17,6 +18,10 @@ export const handlerForType = (type: string) => HANDLERS.find(h => h.types.inclu
 export interface AiScreenView {
   id: string;
   type: string;
+  /** Human name of the type, e.g. "Meme screen". Every screen type has one. */
+  typeLabel: string;
+  /** reading = story/concept screen, question = interactive screen, unknown = type not in the catalog yet. */
+  kind: ScreenKind;
   /** false = Ask can read it, but Action/Audit cannot change it in v1. */
   editable: boolean;
   [key: string]: unknown;
@@ -30,17 +35,33 @@ const pick = (src: Record<string, any> | undefined, keys: string[]): Record<stri
 };
 
 
-const MAX_STRING = 600;
+export const MAX_TEXT_STRING = 4000;
 const MAX_DEPTH = 6;
 /** Keys never shown to the LLM: audio, hashes, ids of voices, duplicated/mirror blobs. */
 const HIDDEN_KEY = /(^audioNarrations$|audio|hash|voice|ttsModel|^explanation_(?!marathi)|^contentScreen$|^visualLessonScreen$|^updatedAt$|^durationMs$)/i;
 
-/** Copy of a value without hidden keys, long strings cut, depth limited. */
-const sanitize = (v: unknown, depth = 0): unknown => {
-  if (typeof v === 'string') return v.length > MAX_STRING ? v.slice(0, MAX_STRING) + '…' : v;
+/** Placeholder the AI sees instead of an image/video/file link or an embedded data URI. */
+export const MEDIA_PLACEHOLDER = '[media link]';
+const MAX_ARRAY_ITEMS = 40;
+/** A string that is ONLY a link or embedded media (never normal text that happens to contain a link). */
+const isMediaLink = (s: string): boolean => /^(data:|blob:)/i.test(s) || /^https?:\/\/\S+$/i.test(s);
+
+/**
+ * Copy of a value without hidden keys, long strings cut, depth limited.
+ * Media links become a short placeholder: the AI learns that a screen HAS an image/video,
+ * but never sees (or copies) a URL. Arrays longer than the cap say how many items were left out.
+ */
+export const sanitize = (v: unknown, depth = 0): unknown => {
+  if (typeof v === 'string') {
+    if (isMediaLink(v)) return MEDIA_PLACEHOLDER;
+    return v.length > MAX_TEXT_STRING ? v.slice(0, MAX_TEXT_STRING) + '…' : v;
+  }
   if (v === null || typeof v !== 'object') return v;
   if (depth >= MAX_DEPTH) return undefined;
-  if (Array.isArray(v)) return v.slice(0, 40).map(x => sanitize(x, depth + 1));
+  if (Array.isArray(v)) {
+    const kept = v.slice(0, MAX_ARRAY_ITEMS).map(x => sanitize(x, depth + 1));
+    return v.length > MAX_ARRAY_ITEMS ? [...kept, `…(${v.length - MAX_ARRAY_ITEMS} more items not shown)`] : kept;
+  }
   const out: Record<string, unknown> = {};
   for (const [k, val] of Object.entries(v as Record<string, unknown>)) {
     if (HIDDEN_KEY.test(k)) continue;
@@ -50,9 +71,70 @@ const sanitize = (v: unknown, depth = 0): unknown => {
   return out;
 };
 
+/** Text of a value that may be a plain string or an explanation object ({ text, audioUrl, ... }). Never returns the object. */
+const asText = (v: unknown): string =>
+  typeof v === 'string' ? v : isPlainObject(v) && typeof (v as any).text === 'string' ? ((v as any).text as string) : '';
+
+const QUESTION_KEYS = ['question', 'prompt', 'decisionPrompt', 'situation', 'headline', 'title', 'heading', 'instruction'];
+const ANSWER_ARRAY_KEYS = ['options', 'items', 'scenarioOptions', 'outputs', 'cards', 'choices'];
+const ANSWER_TEXT_KEYS = ['text', 'label', 'name', 'title', 'value', 'content'];
+
+const firstText = (src: Record<string, any>): string => {
+  for (const k of QUESTION_KEYS) {
+    const val = src[k];
+    if (typeof val === 'string' && val.trim() && !isMediaLink(val.trim())) return val.trim().slice(0, MAX_TEXT_STRING);
+  }
+  return '';
+};
+
+/**
+ * Best-effort "what is the question" for types that keep it inside a nested object
+ * (mythBuster, promptBattle, ...). Looks at the top level, then one level down. Never guesses beyond that.
+ */
+const deriveQuestion = (screen: Record<string, any>): string => {
+  const top = firstText(screen);
+  if (top) return top;
+  for (const val of Object.values(screen)) {
+    if (isPlainObject(val)) {
+      const nested = firstText(val as Record<string, any>);
+      if (nested) return nested;
+    }
+  }
+  return '';
+};
+
+/** Texts of options that are marked `isCorrect: true` (a common shape for object options). */
+const deriveCorrectTexts = (screen: Record<string, any>): string[] => {
+  const out: string[] = [];
+  const scan = (arr: unknown) => {
+    if (!Array.isArray(arr)) return;
+    for (const el of arr) {
+      if (!isPlainObject(el) || (el as any).isCorrect !== true) continue;
+      for (const k of ANSWER_TEXT_KEYS) {
+        const t = (el as any)[k];
+        if (typeof t === 'string' && t.trim() && !isMediaLink(t.trim())) {
+          out.push(t.trim());
+          break;
+        }
+      }
+    }
+  };
+  for (const k of ANSWER_ARRAY_KEYS) scan(screen[k]);
+  for (const val of Object.values(screen)) {
+    if (isPlainObject(val)) for (const k of ANSWER_ARRAY_KEYS) scan((val as any)[k]);
+  }
+  return out.slice(0, 20);
+};
+
 export const toAiScreenView = (screen: ScreenLike): AiScreenView => {
   const editable = isEditableType(screen.type);
-  const base = { id: screen.id, type: screen.type, editable };
+  const base = {
+    id: screen.id,
+    type: screen.type,
+    typeLabel: screenTypeLabel(screen.type),
+    kind: screenKind(screen.type),
+    editable,
+  };
   if (screen.type === 'c1_multiple_choice' || screen.type === 'c9_true_false') {
     const options: unknown = screen.options;
     const idx = Array.isArray(options) && typeof screen.correctAnswer === 'string' ? options.indexOf(screen.correctAnswer) : -1;
@@ -70,7 +152,7 @@ export const toAiScreenView = (screen: ScreenLike): AiScreenView => {
     const vs = isPlainObject(screen.visualLessonScreen) ? screen.visualLessonScreen : {};
     const merged: Record<string, any> = { ...screen, ...vs, ...cs };
     const heading = merged.heading || screen.question || screen.title || '';
-    const contentBody = merged.contentBody || merged.explanation || screen.explanation || '';
+    const contentBody = merged.contentBody || asText(merged.explanation) || getExplanationText(screen);
     const subheading = merged.subheading || '';
     const badge = merged.badge || '';
     const quote = merged.quote || '';
@@ -93,7 +175,7 @@ export const toAiScreenView = (screen: ScreenLike): AiScreenView => {
       ...base,
       title: story.title || screen.question || '',
       panels: (sanitize(story.panels) as any[]) || [],
-      takeaway: story.takeaway || screen.explanation || '',
+      takeaway: story.takeaway || getExplanationText(screen),
     };
   }
   if (screen.type === 'visual_analogy') {
@@ -105,7 +187,7 @@ export const toAiScreenView = (screen: ScreenLike): AiScreenView => {
       conceptRight: va.conceptRight || '',
       explanationLeft: va.explanationLeft || '',
       explanationRight: va.explanationRight || '',
-      mainExplanation: va.mainExplanation || screen.explanation || '',
+      mainExplanation: va.mainExplanation || getExplanationText(screen),
     };
   }
   if (screen.type === 'student_story') {
@@ -115,7 +197,7 @@ export const toAiScreenView = (screen: ScreenLike): AiScreenView => {
       studentName: ss.studentName || '',
       scenario: ss.scenario || screen.question || '',
       outcome: ss.outcome || '',
-      quote: ss.quote || screen.explanation || '',
+      quote: ss.quote || getExplanationText(screen),
     };
   }
   if (screen.type === 'image_explainer') {
@@ -123,7 +205,7 @@ export const toAiScreenView = (screen: ScreenLike): AiScreenView => {
     return {
       ...base,
       title: ie.title || screen.question || '',
-      text: ie.text || screen.explanation || '',
+      text: ie.text || getExplanationText(screen),
       caption: ie.caption || '',
     };
   }
@@ -132,7 +214,7 @@ export const toAiScreenView = (screen: ScreenLike): AiScreenView => {
     return {
       ...base,
       headline: ff.headline || screen.question || '',
-      text: ff.text || screen.explanation || '',
+      text: ff.text || getExplanationText(screen),
       triviaSource: ff.triviaSource || '',
     };
   }
@@ -141,7 +223,7 @@ export const toAiScreenView = (screen: ScreenLike): AiScreenView => {
     return {
       ...base,
       title: ms.title || screen.question || '',
-      explanation: ms.explanation || screen.explanation || '',
+      explanation: asText(ms.explanation) || getExplanationText(screen),
     };
   }
   if (screen.type === 'before_after_story') {
@@ -153,7 +235,7 @@ export const toAiScreenView = (screen: ScreenLike): AiScreenView => {
       beforeText: bas.beforeText || '',
       afterTitle: bas.afterTitle || '',
       afterText: bas.afterText || '',
-      takeaway: bas.takeaway || screen.explanation || '',
+      takeaway: bas.takeaway || getExplanationText(screen),
     };
   }
   if (screen.type === 'ai_around_you') {
@@ -164,28 +246,48 @@ export const toAiScreenView = (screen: ScreenLike): AiScreenView => {
       examples: (sanitize(aay.examples) as any[]) || [],
     };
   }
-  if (screen.type === 'fill_in_blank' || screen.type === 'tap_right_answer') {
+  if (screen.type === 'fill_in_blank' || screen.type === 'tap_right_answer' || screen.type === 'c2_fill_in_blank' || screen.type === 'c16_eliminate_wrong') {
+    const options: unknown = screen.options;
+    const isObjOpts = Array.isArray(options) && options.some(o => isPlainObject(o) && typeof o.text === 'string');
+    const optionTexts = isObjOpts
+      ? (options as any[]).map(o => String(o?.text ?? ''))
+      : Array.isArray(options) ? options : [];
+    const idx = isObjOpts
+      ? (options as any[]).findIndex(o => o?.isCorrect === true)
+      : (Array.isArray(options) && typeof screen.correctAnswer === 'string' ? options.indexOf(screen.correctAnswer) : -1);
     return {
       ...base,
-      question: screen.question || '',
-      correctAnswer: screen.correctAnswer ?? '',
-      options: screen.options || [],
+      question: screen.question || (screen as any).sentence || '',
+      options: optionTexts,
+      correctOptionIndex: idx >= 0 ? idx : null,
+      ...(idx < 0 && screen.correctAnswer !== undefined ? { correctAnswer: screen.correctAnswer } : {}),
       explanation: getExplanationText(screen),
     };
   }
-  if (screen.type === 'match_pairs') {
+  if (screen.type === 'c3_sentence_builder') {
     return {
       ...base,
       question: screen.question || '',
-      pairs: (sanitize(screen.pairs) as any[]) || [],
+      targetSentence: screen.targetSentence || '',
+      chipsCorrect: (sanitize(screen.chipsCorrect) as any[]) || [],
+      chipsDistractor: (sanitize(screen.chipsDistractor) as any[]) || [],
       explanation: getExplanationText(screen),
     };
   }
-  if (screen.type === 'sort_sequence') {
+  if (screen.type === 'match_pairs' || screen.type === 'c4_concept_matcher') {
+    const rawPairs = screen.pairs || (screen as any).matchingPairs || (screen as any).conceptPairs || (screen as any).options || (screen as any).items;
     return {
       ...base,
       question: screen.question || '',
-      steps: (sanitize(screen.steps) as any[]) || [],
+      pairs: (sanitize(rawPairs) as any[]) || [],
+      explanation: getExplanationText(screen),
+    };
+  }
+  if (screen.type === 'sort_sequence' || screen.type === 'c6_timeline_sort' || screen.type === 'c7_sequence_builder') {
+    return {
+      ...base,
+      question: screen.question || '',
+      steps: (sanitize(screen.steps || screen.items) as any[]) || [],
       correctOrder: screen.correctOrder || [],
       explanation: getExplanationText(screen),
     };
@@ -194,7 +296,15 @@ export const toAiScreenView = (screen: ScreenLike): AiScreenView => {
   // AI gets the real data (dialogues, scenes, panels, options, answers, pairs...),
   // minus audio/hash/mirror fields.
   const { id: _id, type: _type, ...rest } = screen;
-  return { ...base, ...(sanitize(rest) as Record<string, unknown>) };
+  const clean = sanitize(rest) as Record<string, unknown>;
+  const extras: Record<string, unknown> = {};
+  if (typeof clean.question !== 'string' || !clean.question) {
+    const q = deriveQuestion(rest);
+    if (q) extras.question = q;
+  }
+  const correct = deriveCorrectTexts(rest);
+  if (correct.length) extras.correctOptionTexts = correct;
+  return { ...base, ...clean, ...extras };
 };
 
 export interface AiScopeView {
@@ -244,6 +354,85 @@ export const serializeView = (view: AiScopeView): { json: string } | { error: st
     return { error: 'Selection is too large for the AI. Select a single lesson or screen.' };
   }
   return { json };
+};
+
+/**
+ * Splits a scoped module list into chunks of whole lessons (or screens if a single lesson exceeds maxChars)
+ * so each serialized AiScopeView fits within maxChars.
+ */
+export const chunkScopeView = (scoped: ModuleLike[], maxChars = MAX_CONTEXT_CHARS): AiScopeView[] => {
+  const chunks: AiScopeView[] = [];
+  let currentUnits: AiScopeView['units'] = [];
+
+  const pushCurrent = () => {
+    if (currentUnits.length > 0) {
+      chunks.push({ units: currentUnits });
+      currentUnits = [];
+    }
+  };
+
+  const appendLesson = (unitId: string, unitTitle: string | undefined, lessonView: AiScopeView['units'][0]['lessons'][0]) => {
+    const candidateUnits = [...currentUnits];
+    const existingUnitIdx = candidateUnits.findIndex(u => u.id === unitId);
+    if (existingUnitIdx >= 0) {
+      candidateUnits[existingUnitIdx] = {
+        ...candidateUnits[existingUnitIdx],
+        lessons: [...candidateUnits[existingUnitIdx].lessons, lessonView],
+      };
+    } else {
+      candidateUnits.push({ id: unitId, title: unitTitle, lessons: [lessonView] });
+    }
+    const serialized = JSON.stringify({ units: candidateUnits });
+    if (serialized.length <= maxChars) {
+      currentUnits = candidateUnits;
+      return true;
+    }
+    return false;
+  };
+
+  for (const m of scoped) {
+    const unitTitle = m.title ?? m.name;
+    for (const l of m.lessons || []) {
+      const lessonView = {
+        id: l.id,
+        title: l.title,
+        screens: (l.challenges || []).map(toAiScreenView),
+      };
+
+      if (appendLesson(m.id, unitTitle, lessonView)) continue;
+
+      // Current chunk is full; flush it and try putting this whole lesson in a fresh chunk
+      pushCurrent();
+      if (appendLesson(m.id, unitTitle, lessonView)) continue;
+
+      // Single lesson alone exceeds maxChars: split by screens
+      let screenSlice: AiScreenView[] = [];
+      for (const s of lessonView.screens) {
+        const nextSlice = [...screenSlice, s];
+        const candidate: AiScopeView = {
+          units: [{ id: m.id, title: unitTitle, lessons: [{ id: l.id, title: l.title, screens: nextSlice }] }],
+        };
+        if (JSON.stringify(candidate).length <= maxChars) {
+          screenSlice = nextSlice;
+        } else {
+          if (screenSlice.length > 0) {
+            chunks.push({
+              units: [{ id: m.id, title: unitTitle, lessons: [{ id: l.id, title: l.title, screens: screenSlice }] }],
+            });
+          }
+          screenSlice = [s];
+        }
+      }
+      if (screenSlice.length > 0) {
+        chunks.push({
+          units: [{ id: m.id, title: unitTitle, lessons: [{ id: l.id, title: l.title, screens: screenSlice }] }],
+        });
+      }
+    }
+  }
+
+  pushCurrent();
+  return chunks;
 };
 
 /** All screens in scope for the audit batches. Audits all content, story, visual, and challenge screens. */

@@ -5,12 +5,15 @@
  */
 import type { ActionResult, CopilotAction, CopilotScope, LessonLike, ModuleLike, RunOptions } from './types';
 import { applyActions, validateActions } from './applyActions';
+import { isPlainObject } from './shared';
 
-/** What one Apply changed, per lesson. Enough to undo it safely. */
+/** What one Apply changed, per lesson. Enough to undo edits, addLesson, and deleteLesson safely. */
 export interface LessonChange {
   lessonId: string;
-  before: LessonLike;
-  after: LessonLike;
+  moduleId?: string;
+  listKind?: 'space' | 'prac';
+  before: LessonLike | null;
+  after: LessonLike | null;
 }
 
 export interface ListsRunResult {
@@ -27,8 +30,14 @@ export interface ListsRunResult {
 const hasLesson = (list: ModuleLike[], lessonId: string) =>
   list.some(m => (m.lessons || []).some(l => l.id === lessonId));
 
-const findLesson = (list: ModuleLike[], lessonId: string): LessonLike | undefined => {
-  for (const m of list) for (const l of m.lessons || []) if (l.id === lessonId) return l;
+const findLessonWithModule = (
+  list: ModuleLike[],
+  lessonId: string,
+): { lesson: LessonLike; moduleId: string } | undefined => {
+  for (const m of list) {
+    const found = (m.lessons || []).find(l => l.id === lessonId);
+    if (found) return { lesson: found, moduleId: m.id };
+  }
   return undefined;
 };
 
@@ -46,6 +55,17 @@ const run = (
   const byPrac: { a: CopilotAction; i: number }[] = [];
   const nowhere: number[] = [];
   actions.forEach((a, i) => {
+    if (a.action === 'addLesson') {
+      const unitId = isPlainObject(a.fields) && typeof a.fields.unitId === 'string' && a.fields.unitId
+        ? a.fields.unitId
+        : scope.kind === 'unit'
+          ? scope.unitId
+          : '';
+      if (space.some(m => m.id === unitId)) bySpace.push({ a, i });
+      else if (prac.some(m => m.id === unitId)) byPrac.push({ a, i });
+      else nowhere.push(i);
+      return;
+    }
     if (hasLesson(space, a.lessonId)) bySpace.push({ a, i });
     else if (hasLesson(prac, a.lessonId)) byPrac.push({ a, i });
     else nowhere.push(i);
@@ -78,9 +98,17 @@ const run = (
   const changes: LessonChange[] = [];
   if (!aborted) {
     changedIds.forEach(id => {
-      const before = findLesson(space, id) ?? findLesson(prac, id);
-      const after = findLesson(nextSpace, id) ?? findLesson(nextPrac, id);
-      if (before && after) changes.push({ lessonId: id, before, after });
+      const beforeSpace = findLessonWithModule(space, id);
+      const beforePrac = findLessonWithModule(prac, id);
+      const afterSpace = findLessonWithModule(nextSpace, id);
+      const afterPrac = findLessonWithModule(nextPrac, id);
+      const before = beforeSpace?.lesson ?? beforePrac?.lesson ?? null;
+      const after = afterSpace?.lesson ?? afterPrac?.lesson ?? null;
+      const moduleId = afterSpace?.moduleId ?? afterPrac?.moduleId ?? beforeSpace?.moduleId ?? beforePrac?.moduleId;
+      const listKind: 'space' | 'prac' = (afterSpace || beforeSpace) ? 'space' : 'prac';
+      if (before || after) {
+        changes.push({ lessonId: id, moduleId, listKind, before, after });
+      }
     });
   }
 
@@ -114,6 +142,46 @@ const replaceLesson = (list: ModuleLike[], lesson: LessonLike): ModuleLike[] =>
       : m,
   );
 
+const removeLessonFromList = (list: ModuleLike[], lessonId: string): ModuleLike[] =>
+  list.map(m => {
+    if (!(m.lessons || []).some(l => l.id === lessonId)) return m;
+    const nextMod: ModuleLike = {
+      ...m,
+      lessons: (m.lessons || []).filter(l => l.id !== lessonId),
+    };
+    if (Array.isArray(m.metadata?.learningPath)) {
+      nextMod.metadata = {
+        ...m.metadata,
+        learningPath: m.metadata.learningPath.filter((n: any) => n?.id !== lessonId && n?.lessonId !== lessonId),
+      };
+    }
+    return nextMod;
+  });
+
+const restoreLessonToList = (list: ModuleLike[], moduleId: string, lesson: LessonLike): { list: ModuleLike[]; restored: boolean } => {
+  const idx = list.findIndex(m => m.id === moduleId);
+  if (idx < 0) return { list, restored: false };
+  const m = list[idx];
+  const existing = m.lessons || [];
+  if (existing.some(l => l.id === lesson.id)) return { list, restored: false };
+  const nextLessons = [...existing, lesson].sort((a, b) => (a.order_index ?? 9999) - (b.order_index ?? 9999));
+  const nextMod: ModuleLike = { ...m, lessons: nextLessons };
+  if (Array.isArray(m.metadata?.learningPath)) {
+    const lp = m.metadata.learningPath;
+    if (!lp.some((n: any) => n?.id === lesson.id || n?.lessonId === lesson.id)) {
+      const laneIdx = lp.length % 3;
+      const lane = laneIdx === 0 ? 'left' : laneIdx === 1 ? 'center' : 'right';
+      nextMod.metadata = {
+        ...m.metadata,
+        learningPath: [...lp, { id: lesson.id, type: 'lesson', lane, sort_order: lp.length }],
+      };
+    }
+  }
+  const out = [...list];
+  out[idx] = nextMod;
+  return { list: out, restored: true };
+};
+
 export interface UndoResult {
   nextSpace: ModuleLike[];
   nextPrac: ModuleLike[];
@@ -123,8 +191,8 @@ export interface UndoResult {
 }
 
 /**
- * Restores only the lessons the Apply touched, and only if they still look exactly like the
- * version the Apply produced. Anything edited since is left alone and reported.
+ * Restores only the lessons the Apply touched (including addLesson and deleteLesson),
+ * and only if they still look like the version the Apply produced.
  */
 export const undoChanges = (space: ModuleLike[], prac: ModuleLike[], changes: LessonChange[]): UndoResult => {
   let nextSpace = space;
@@ -132,8 +200,47 @@ export const undoChanges = (space: ModuleLike[], prac: ModuleLike[], changes: Le
   const restoredLessonIds: string[] = [];
   const conflictLessonIds: string[] = [];
   for (const c of changes) {
-    const current = findLesson(nextSpace, c.lessonId) ?? findLesson(nextPrac, c.lessonId);
-    if (!current || JSON.stringify(current) !== JSON.stringify(c.after)) {
+    const currentInfo = findLessonWithModule(nextSpace, c.lessonId) ?? findLessonWithModule(nextPrac, c.lessonId);
+    const current = currentInfo?.lesson;
+
+    // 1. Undo addLesson (before === null, after !== null): remove if untouched
+    if (!c.before && c.after) {
+      if (!current || JSON.stringify(current) !== JSON.stringify(c.after)) {
+        conflictLessonIds.push(c.lessonId);
+        continue;
+      }
+      if (hasLesson(nextSpace, c.lessonId)) nextSpace = removeLessonFromList(nextSpace, c.lessonId);
+      else nextPrac = removeLessonFromList(nextPrac, c.lessonId);
+      restoredLessonIds.push(c.lessonId);
+      continue;
+    }
+
+    // 2. Undo deleteLesson (before !== null, after === null): re-insert into parent module
+    if (c.before && !c.after) {
+      if (current) {
+        conflictLessonIds.push(c.lessonId);
+        continue;
+      }
+      const targetModuleId = c.moduleId || c.before.module_id;
+      if (!targetModuleId) {
+        conflictLessonIds.push(c.lessonId);
+        continue;
+      }
+      if (c.listKind === 'prac' || (!c.listKind && prac.some(m => m.id === targetModuleId))) {
+        const res = restoreLessonToList(nextPrac, targetModuleId, c.before);
+        if (!res.restored) { conflictLessonIds.push(c.lessonId); continue; }
+        nextPrac = res.list;
+      } else {
+        const res = restoreLessonToList(nextSpace, targetModuleId, c.before);
+        if (!res.restored) { conflictLessonIds.push(c.lessonId); continue; }
+        nextSpace = res.list;
+      }
+      restoredLessonIds.push(c.lessonId);
+      continue;
+    }
+
+    // 3. Standard lesson edit undo (before !== null, after !== null)
+    if (!current || !c.before || JSON.stringify(current) !== JSON.stringify(c.after)) {
       conflictLessonIds.push(c.lessonId);
       continue;
     }

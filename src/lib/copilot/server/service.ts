@@ -14,8 +14,10 @@ import type { LlmAdapter } from './llm';
 import { ACTION_SYSTEM, ASK_SYSTEM, AUDIT_SYSTEM, CHAT_SYSTEM } from './prompts';
 import {
   buildScopeView,
+  chunkScopeView,
   handlerForType,
   listEditableScreens,
+  MAX_CONTEXT_CHARS,
   resolveScope,
   serializeView,
   toAiScreenView,
@@ -25,6 +27,7 @@ export const MAX_INSTRUCTION_CHARS = 2000;
 export const MAX_HISTORY_TURNS = 10;
 export const AUDIT_BATCH_SIZE = 12;
 export const AUDIT_MAX_SCREENS = 120;
+export const MAX_ASK_CHUNKS = 8;
 const MAX_FINDINGS_PER_BATCH = 50;
 
 export interface ChatTurn { role: 'user' | 'assistant'; text: string }
@@ -62,14 +65,44 @@ export const parseHistory = (raw: unknown): ChatTurn[] => {
     .map(t => ({ role: t.role, text: t.text.slice(0, MAX_INSTRUCTION_CHARS) }));
 };
 
-const prepare = (modulesRaw: unknown, scopeRaw: unknown) => {
+const resolveScopeOnly = (modulesRaw: unknown, scopeRaw: unknown) => {
   const scope = parseScope(scopeRaw);
   const resolved = resolveScope(parseModules(modulesRaw), scope);
   if (resolved.error) throw new CopilotInputError(resolved.error);
-  const scoped = resolved.modules;
+  return { scope, scoped: resolved.modules };
+};
+
+const prepare = (modulesRaw: unknown, scopeRaw: unknown) => {
+  const { scope, scoped } = resolveScopeOnly(modulesRaw, scopeRaw);
   const ser = serializeView(buildScopeView(scoped));
   if ('error' in ser) throw new CopilotInputError(ser.error, 413);
   return { scope, scoped, contextJson: ser.json };
+};
+
+const runAskChunked = async (
+  llm: LlmAdapter,
+  scoped: ModuleLike[],
+  question: string,
+  history: string,
+  maxChars = MAX_CONTEXT_CHARS,
+): Promise<string> => {
+  const chunks = chunkScopeView(scoped, maxChars);
+  if (chunks.length > MAX_ASK_CHUNKS) {
+    throw new CopilotInputError(
+      `Selection is too large to analyze at once (${chunks.length} parts, max ${MAX_ASK_CHUNKS}). Select a smaller unit or a single lesson.`,
+      413,
+    );
+  }
+  const notes: string[] = [];
+  for (let i = 0; i < chunks.length; i++) {
+    const chunkJson = JSON.stringify(chunks[i]);
+    const user = `CURRICULUM PART ${i + 1} OF ${chunks.length}:\n${chunkJson}\n\n${history ? `CHAT SO FAR:\n${history}\n\n` : ''}ADMIN QUESTION:\n${question}\n\nReturn ONLY concise factual notes from this part that are relevant to answering the admin's question. Mention lesson/screen ids.`;
+    const note = (await llm.generate({ system: ASK_SYSTEM, user })).trim();
+    if (note) notes.push(`[Part ${i + 1}]\n${note}`);
+  }
+  const combineUser = `NOTES FROM ${chunks.length} CURRICULUM PARTS:\n${notes.join('\n\n')}\n\n${history ? `CHAT SO FAR:\n${history}\n\n` : ''}ADMIN QUESTION:\n${question}\n\nCombine the notes above into a clear, concise final answer for the admin.`;
+  const answer = (await llm.generate({ system: ASK_SYSTEM, user: combineUser })).trim();
+  return answer || 'No answer was returned. Please try again.';
 };
 
 const safeJson = (raw: string): unknown => {
@@ -83,14 +116,22 @@ const safeJson = (raw: string): unknown => {
 // ───────────────────────── ASK ─────────────────────────
 export const runAsk = async (
   llm: LlmAdapter,
-  input: { modules: unknown; scope: unknown; question: unknown; history?: unknown },
+  input: { modules: unknown; scope: unknown; question: unknown; history?: unknown; maxChars?: number },
 ) => {
-  const { contextJson } = prepare(input.modules, input.scope);
+  const { scoped } = resolveScopeOnly(input.modules, input.scope);
   const question = cleanText(input.question, 'question');
   const history = parseHistory(input.history)
     .map(t => `${t.role === 'user' ? 'Admin' : 'Copilot'}: ${t.text}`)
     .join('\n');
-  const user = `CURRICULUM (selected scope):\n${contextJson}\n\n${history ? `CHAT SO FAR:\n${history}\n\n` : ''}ADMIN QUESTION:\n${question}`;
+
+  const maxChars = typeof input.maxChars === 'number' && input.maxChars > 0 ? input.maxChars : MAX_CONTEXT_CHARS;
+  const json = JSON.stringify(buildScopeView(scoped));
+  if (json.length > maxChars) {
+    const answer = await runAskChunked(llm, scoped, question, history, maxChars);
+    return { answer };
+  }
+
+  const user = `CURRICULUM (selected scope):\n${json}\n\n${history ? `CHAT SO FAR:\n${history}\n\n` : ''}ADMIN QUESTION:\n${question}`;
   const answer = (await llm.generate({ system: ASK_SYSTEM, user })).trim();
   return { answer: answer || 'No answer was returned. Please try again.' };
 };
@@ -268,14 +309,13 @@ export const isAuditMessage = (msg: string): boolean => {
 
 export const runChat = async (
   llm: LlmAdapter,
-  input: { modules: unknown; scope: unknown; message: unknown; history?: unknown },
+  input: { modules: unknown; scope: unknown; message: unknown; history?: unknown; maxChars?: number },
 ): Promise<ChatResponse> => {
-  const { scope, scoped, contextJson } = prepare(input.modules, input.scope);
+  const { scope, scoped } = resolveScopeOnly(input.modules, input.scope);
   const message = cleanText(input.message, 'message');
   const history = parseHistory(input.history)
     .map(t => `${t.role === 'user' ? 'Admin' : 'Copilot'}: ${t.text}`)
     .join('\n');
-  const user = `CURRICULUM (selected scope):\n${contextJson}\n\n${history ? `CHAT SO FAR:\n${history}\n\n` : ''}ADMIN MESSAGE:\n${message}`;
 
   // Direct keyword short-circuit for audit commands to ensure 100% reliable audit triggering
   const isAuditIntent = isAuditMessage(message);
@@ -297,6 +337,15 @@ export const runChat = async (
       skippedUnsupported: auditRes.skippedUnsupported,
     };
   }
+
+  const maxChars = typeof input.maxChars === 'number' && input.maxChars > 0 ? input.maxChars : MAX_CONTEXT_CHARS;
+  const contextJson = JSON.stringify(buildScopeView(scoped));
+  if (contextJson.length > maxChars) {
+    const answer = await runAskChunked(llm, scoped, message, history, maxChars);
+    return { intent: 'ask', reply: answer };
+  }
+
+  const user = `CURRICULUM (selected scope):\n${contextJson}\n\n${history ? `CHAT SO FAR:\n${history}\n\n` : ''}ADMIN MESSAGE:\n${message}`;
 
   let raw = await llm.generate({ system: CHAT_SYSTEM, user, json: true });
   let parsedJson = safeJson(raw) as any;

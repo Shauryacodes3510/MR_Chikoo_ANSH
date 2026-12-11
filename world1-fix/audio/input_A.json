@@ -1,0 +1,2400 @@
+[
+ {
+  "id": "scr_1790636806171_px17w",
+  "lesson": "The Bus Ride",
+  "unit": 1,
+  "type": "c2_fill_in_blank",
+  "question": "AI helps a computer work with [BLANK] to perform a task.",
+  "options": [
+   "information",
+   "batteries",
+   "wires",
+   "screens"
+  ],
+  "correctAnswer": "information",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Arey bhai, bina information ke AI kya tumhare dimaag ke blank space pe chalega? 😭 AI koi jaadugar nahi hai! AI ko koi bhi task karne ke liye information yaani data ki zaroorat hoti hai. Bina information ke AI bilkul dabba hai. Jaise Google Maps ko tumhari location ki information chahiye rasta dikhane ke liye, waise hi AI ko data chahiye kaam karne ke liye. Agla question dhyan se solve karna, varna AI bhi bol dega 'Bhai rehne do'! 😂",
+  "explanation_speech_script": "Arey bhai, bina information ke AI kya tumhare dimaag ke blank space pe chalega? 😭 AI koi jaadugar nahi hai! AI ko koi bhi task karne ke liye information yaani data ki zaroorat hoti hai. Bina information ke AI bilkul dabba hai. Jaise Google Maps ko tumhari location ki information chahiye rasta dikhane ke liye, waise hi AI ko data chahiye kaam karne ke liye. Agla question dhyan se solve karna, varna AI bhi bol dega 'Bhai rehne do'! 😂",
+  "explanation_concept": "AI ko koi bhi task karne ke liye information yaani data ki zaroorat hoti hai. Bina information ke AI bilkul dabba hai.",
+  "already_has_audio": {
+   "en": false,
+   "hi": true,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806172_6281x",
+  "lesson": "The Bus Ride",
+  "unit": 1,
+  "type": "c1_multiple_choice",
+  "question": "Which example uses AI?",
+  "options": [
+   "A torch that turns on when pressed",
+   "A phone that recognises your face",
+   "A calculator that adds two numbers",
+   "A fan with three speed settings"
+  ],
+  "correctAnswer": "A phone that recognises your face",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Face unlock uses AI to recognise patterns in your face.",
+  "explanation_speech_script": null,
+  "explanation_concept": "Face unlock uses AI to recognise patterns in your face.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806174_8jfym",
+  "lesson": "The Bus Ride",
+  "unit": 1,
+  "type": "c16_eliminate_wrong",
+  "question": "Cross out the activity that is NOT a common AI task.",
+  "options": [
+   "Answer questions",
+   "Switch on a torch",
+   "Write a story",
+   "Translate languages"
+  ],
+  "correctAnswer": null,
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Answering questions, writing a story and translating languages all need AI to work with information. A torch just turns on when you press it; it uses no information, so it is not an AI task.",
+  "explanation_speech_script": "Answering questions, writing a story and translating languages all need AI to work with information. A torch just turns on when you press it; it uses no information, so it is not an AI task.",
+  "explanation_concept": "Answering questions, writing a story and translating languages all need AI to work with information. A torch just turns on when you press it; it uses no information, so it is not an AI task.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806175_ai14r",
+  "lesson": "The Bus Ride",
+  "unit": 1,
+  "type": "c9_true_false",
+  "question": "AI can recognise things from information such as pictures.",
+  "options": [],
+  "correctAnswer": "true",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Bhai, ye answer dekh ke tumhare phone ka Face ID bhi rone laga hoga! AI ko 'False' bol ke uski sabse badi superpower hi chheen li tumne. 😭 AI bilkul hamari tarah kaam karta hai. Wo pictures ke patterns aur pixels ko analyze karke objects ko fatafat pehchan leta hai. Jaise Instagram par camera on karte hi filter tumhara chehra pehchan leta hai na? Wo AI ka hi dimaag hai, koi jadoo nahi! Agli baar dhyan se, nahi toh AI ne strike kar di toh bina filter ke jeena padega! 😂",
+  "explanation_speech_script": "Bhai, ye answer dekh ke tumhare phone ka Face ID bhi rone laga hoga! AI ko 'False' bol ke uski sabse badi superpower hi chheen li tumne. 😭 AI bilkul hamari tarah kaam karta hai. Wo pictures ke patterns aur pixels ko analyze karke objects ko fatafat pehchan leta hai. Jaise Instagram par camera on karte hi filter tumhara chehra pehchan leta hai na? Wo AI ka hi dimaag hai, koi jadoo nahi! Agli baar dhyan se, nahi toh AI ne strike kar di toh bina filter ke jeena padega! 😂",
+  "explanation_concept": "AI bilkul hamari tarah kaam karta hai. Wo pictures ke patterns aur pixels ko analyze karke objects ko fatafat pehchan leta hai.",
+  "already_has_audio": {
+   "en": false,
+   "hi": true,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806177_0dvat",
+  "lesson": "The Bus Ride",
+  "unit": 1,
+  "type": "c1_multiple_choice",
+  "question": "What should I do first if I want an AI system to help?",
+  "options": [
+   "Guess a path immediately",
+   "Collect useful information",
+   "Ignore the surroundings",
+   "Choose randomly"
+  ],
+  "correctAnswer": "Collect useful information",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Arey bhai, bina details jaane seedha guess maar diya? AI hai, koi tantrik baba nahi jo tumhare dimaag ki baat khud hi jaan lega! 😭 AI ko help karne ke liye sabse pehle useful information collect karni padti hai. Bina data ke toh AI bhi dabba hai. Jaise Google Maps ko bina destination bataye chalane ki koshish karoge toh wo bhi bolega, 'Bhai, jaana kaha hai pehle ye toh bata do!' 🗺️ Ab jaldi se agli baar sahi information collect karo aur next question pe chakka maaro! 🚀",
+  "explanation_speech_script": "Arey bhai, bina details jaane seedha guess maar diya? AI hai, koi tantrik baba nahi jo tumhare dimaag ki baat khud hi jaan lega! 😭 AI ko help karne ke liye sabse pehle useful information collect karni padti hai. Bina data ke toh AI bhi dabba hai. Jaise Google Maps ko bina destination bataye chalane ki koshish karoge toh wo bhi bolega, 'Bhai, jaana kaha hai pehle ye toh bata do!' 🗺️ Ab jaldi se agli baar sahi information collect karo aur next question pe chakka maaro! 🚀",
+  "explanation_concept": "AI ko help karne ke liye sabse pehle useful information collect karni padti hai. Bina data ke toh AI bhi dabba hai.",
+  "already_has_audio": {
+   "en": false,
+   "hi": true,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806180_f2z36",
+  "lesson": "The Bus Ride",
+  "unit": 1,
+  "type": "c3_sentence_builder",
+  "question": "Build the sentence: what does AI need to do a task?",
+  "options": null,
+  "correctAnswer": null,
+  "pairs": null,
+  "items": null,
+  "targetSentence": "AI uses information to do tasks",
+  "explanation_text": "This lesson showed that AI works with information: it uses it to recognise, predict, recommend or decide. Without information, AI cannot do a task.",
+  "explanation_speech_script": "This lesson showed that AI works with information: it uses it to recognise, predict, recommend or decide. Without information, AI cannot do a task.",
+  "explanation_concept": "This lesson showed that AI works with information: it uses it to recognise, predict, recommend or decide. Without information, AI cannot do a task.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806181_001as",
+  "lesson": "The Bus Ride",
+  "unit": 1,
+  "type": "c4_concept_matcher",
+  "question": "Match the AI task to what it does.",
+  "options": null,
+  "correctAnswer": null,
+  "pairs": [
+   {
+    "left": "Recognition",
+    "right": "Identify something"
+   },
+   {
+    "left": "Prediction",
+    "right": "Estimate what may happen"
+   },
+   {
+    "left": "Decision",
+    "right": "Choose an action"
+   }
+  ],
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Recognition identifies something (like a face), prediction estimates what may happen (like rain tomorrow), and a decision chooses an action (like which path to take).",
+  "explanation_speech_script": "Recognition identifies something (like a face), prediction estimates what may happen (like rain tomorrow), and a decision chooses an action (like which path to take).",
+  "explanation_concept": "Recognition identifies something (like a face), prediction estimates what may happen (like rain tomorrow), and a decision chooses an action (like which path to take).",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806183_gculq",
+  "lesson": "The Bus Ride",
+  "unit": 1,
+  "type": "c1_multiple_choice",
+  "question": "The box is warm, and something inside was recently active. What is most likely inside?",
+  "options": [
+   "A device that was switched on",
+   "A plastic water bottle",
+   "A paper storybook",
+   "A box of crayons"
+  ],
+  "correctAnswer": "A device that was switched on",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Use the clues: the box is warm and something inside was recently active. Bottles, books and crayons do not warm up or switch on by themselves, but an electronic device does.",
+  "explanation_speech_script": "Use the clues: the box is warm and something inside was recently active. Bottles, books and crayons do not warm up or switch on by themselves, but an electronic device does.",
+  "explanation_concept": "Use the clues: the box is warm and something inside was recently active. Bottles, books and crayons do not warm up or switch on by themselves, but an electronic device does.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806272_1ogc6",
+  "lesson": "Jadoo Wakes Up",
+  "unit": 1,
+  "type": "c2_fill_in_blank",
+  "question": "An AI [BLANK] learns patterns from examples.",
+  "options": [
+   "data",
+   "answer",
+   "model",
+   "intelligence"
+  ],
+  "correctAnswer": "model",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Arey yaar... AI bina 'model' ke kaise seekhega? Tumne toh AI ko bina dimaag ka dabba bana diya! 😭 AI model ek smart computer program hota hai jo bohot saare data ko dekh kar patterns pehchanna seekhta hai. Jaise tum 100 memes dekh kar samajh jaate ho ki kaunsa trend chal raha hai, wahi 'dimaag' AI ka model hota hai. Ab jaldi se agla question sahi karo aur apna confidence waapas lao! 😉",
+  "explanation_speech_script": "Arey yaar... AI bina 'model' ke kaise seekhega? Tumne toh AI ko bina dimaag ka dabba bana diya! 😭 AI model ek smart computer program hota hai jo bohot saare data ko dekh kar patterns pehchanna seekhta hai. Jaise tum 100 memes dekh kar samajh jaate ho ki kaunsa trend chal raha hai, wahi 'dimaag' AI ka model hota hai. Ab jaldi se agla question sahi karo aur apna confidence waapas lao! 😉",
+  "explanation_concept": "AI model ek smart computer program hota hai jo bohot saare data ko dekh kar patterns pehchanna seekhta hai.",
+  "already_has_audio": {
+   "en": false,
+   "hi": true,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806273_1gtym",
+  "lesson": "Jadoo Wakes Up",
+  "unit": 1,
+  "type": "c1_multiple_choice",
+  "question": "What is an AI model?",
+  "options": [
+   "A screen with buttons",
+   "A trained system that learned patterns",
+   "A battery",
+   "A random folder"
+  ],
+  "correctAnswer": "A trained system that learned patterns",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Arey bhai, AI model ko random folder ya battery samajh liya? AI be like: 'Itni padhai karke bhi mujhe recycle bin bana diya!' 😭 AI model actually ek trained system hota hai jo data dekh kar patterns seekhta hai aur predictions karta hai. Jaise tum baar-baar momos khakar pehchan jaate ho ki kaunsa outlet best hai, waise hi AI hazaaron examples se pattern seekhta hai. Agli baar AI ko folder mat bolna, nahi toh Alexa gusse mein tumhare dabba gaane bajayegi! 😂",
+  "explanation_speech_script": "Arey bhai, AI model ko random folder ya battery samajh liya? AI be like: 'Itni padhai karke bhi mujhe recycle bin bana diya!' 😭 AI model actually ek trained system hota hai jo data dekh kar patterns seekhta hai aur predictions karta hai. Jaise tum baar-baar momos khakar pehchan jaate ho ki kaunsa outlet best hai, waise hi AI hazaaron examples se pattern seekhta hai. Agli baar AI ko folder mat bolna, nahi toh Alexa gusse mein tumhare dabba gaane bajayegi! 😂",
+  "explanation_concept": "AI model actually ek trained system hota hai jo data dekh kar patterns seekhta hai aur predictions karta hai.",
+  "already_has_audio": {
+   "en": false,
+   "hi": true,
+   "mr": true
+  }
+ },
+ {
+  "id": "scr_1790636806275_2pi1r",
+  "lesson": "Jadoo Wakes Up",
+  "unit": 1,
+  "type": "c9_true_false",
+  "question": "A trained AI model can use learned patterns on new input.",
+  "options": null,
+  "correctAnswer": "true",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Bhai, AI model ko tumne rata-toota student samajh liya kya jo naya question dekhke blank ho jayega? 😭😂 AI ka pura point hi yahi hai! Wo training data se patterns seekhta hai taaki naye, unseen inputs par apna dimaag chala sake. Jaise ek baar driving seekhne ke baad tum kisi bhi nayi sadak par gaadi chala sakte ho, waise hi trained AI kaam karta hai. Chalo, ab overthinking band karo aur next question par chakka maaro! 😉",
+  "explanation_speech_script": "Bhai, AI model ko tumne rata-toota student samajh liya kya jo naya question dekhke blank ho jayega? 😭😂 AI ka pura point hi yahi hai! Wo training data se patterns seekhta hai taaki naye, unseen inputs par apna dimaag chala sake. Jaise ek baar driving seekhne ke baad tum kisi bhi nayi sadak par gaadi chala sakte ho, waise hi trained AI kaam karta hai. Chalo, ab overthinking band karo aur next question par chakka maaro! 😉",
+  "explanation_concept": "AI ka pura point hi yahi hai! Wo training data se patterns seekhta hai taaki naye, unseen inputs par apna dimaag chala sake.",
+  "already_has_audio": {
+   "en": false,
+   "hi": true,
+   "mr": true
+  }
+ },
+ {
+  "id": "scr_1790636806277_7e7hb",
+  "lesson": "Jadoo Wakes Up",
+  "unit": 1,
+  "type": "c1_multiple_choice",
+  "question": "What does a trained AI model do with new information?",
+  "options": [
+   "Forgets what it learned",
+   "Starts learning everything from zero",
+   "Uses what it learned from examples",
+   "Stops working when it sees something new"
+  ],
+  "correctAnswer": "Uses what it learned from examples",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "A trained model keeps the patterns it learned from examples and uses them on the new information. It does not forget, start again from zero, or stop just because something is new.",
+  "explanation_speech_script": "A trained model keeps the patterns it learned from examples and uses them on the new information. It does not forget, start again from zero, or stop just because something is new.",
+  "explanation_concept": "A trained model keeps the patterns it learned from examples and uses them on the new information. It does not forget, start again from zero, or stop just because something is new.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806278_am31l",
+  "lesson": "Jadoo Wakes Up",
+  "unit": 1,
+  "type": "c4_concept_matcher",
+  "question": "Match the model idea to its role.",
+  "options": null,
+  "correctAnswer": null,
+  "pairs": [
+   {
+    "left": "Training examples",
+    "right": "Examples used to learn"
+   },
+   {
+    "left": "Model",
+    "right": "Uses learned patterns"
+   },
+   {
+    "left": "New input",
+    "right": "Fresh information for the model"
+   }
+  ],
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Training examples are what the model learns from. The model is the part that uses the learned patterns. New input is fresh information the model has not seen before.",
+  "explanation_speech_script": "Training examples are what the model learns from. The model is the part that uses the learned patterns. New input is fresh information the model has not seen before.",
+  "explanation_concept": "Training examples are what the model learns from. The model is the part that uses the learned patterns. New input is fresh information the model has not seen before.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806281_wtg7a",
+  "lesson": "Jadoo Wakes Up",
+  "unit": 1,
+  "type": "c2_fill_in_blank",
+  "question": "Complete the idea: New input → AI model → useful [BLANK].",
+  "options": [
+   "output",
+   "input",
+   "examples",
+   "training"
+  ],
+  "correctAnswer": "output",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "A model takes input, uses its learned patterns, and produces an output, such as a label, prediction or recommendation. Input goes in; the useful thing that comes out is the output.",
+  "explanation_speech_script": "A model takes input, uses its learned patterns, and produces an output, such as a label, prediction or recommendation. Input goes in; the useful thing that comes out is the output.",
+  "explanation_concept": "A model takes input, uses its learned patterns, and produces an output, such as a label, prediction or recommendation. Input goes in; the useful thing that comes out is the output.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806282_lfq3f",
+  "lesson": "Jadoo Wakes Up",
+  "unit": 1,
+  "type": "c1_multiple_choice",
+  "question": "A model sees a new animal photo after training on many animal examples. What can it do?",
+  "options": [
+   "Make a useful prediction",
+   "Forget training",
+   "Turn off the camera",
+   "Randomly rename it"
+  ],
+  "correctAnswer": "Make a useful prediction",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Arey yaar... photo dekhte hi model camera band kar dega? Wo tumhare online class ka backbencher nahi hai jo test dekh kar camera off kar le! 😭😂 Bhai, AI ko training isiliye milti hai taaki naya photo dekh ke wo predict kar sake ki wo kya hai. Jaise bachpan mein bahut saare dogs dekhne ke baad, naya dog dekh ke tum use 'billi' toh nahi bolte na! Bas wahi dimaag AI ke paas bhi hai. Chalo, ab agla question dhyan se padhna aur please camera off mat kar dena! 😉",
+  "explanation_speech_script": "Arey yaar... photo dekhte hi model camera band kar dega? Wo tumhare online class ka backbencher nahi hai jo test dekh kar camera off kar le! 😭😂 Bhai, AI ko training isiliye milti hai taaki naya photo dekh ke wo predict kar sake ki wo kya hai. Jaise bachpan mein bahut saare dogs dekhne ke baad, naya dog dekh ke tum use 'billi' toh nahi bolte na! Bas wahi dimaag AI ke paas bhi hai. Chalo, ab agla question dhyan se padhna aur please camera off mat kar dena! 😉",
+  "explanation_concept": "Bhai, AI ko training isiliye milti hai taaki naya photo dekh ke wo predict kar sake ki wo kya hai. Uska kaam hi prediction banana hai.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": true
+  }
+ },
+ {
+  "id": "scr_1790636806284_lneti",
+  "lesson": "Jadoo Wakes Up",
+  "unit": 1,
+  "type": "c1_multiple_choice",
+  "question": "I hear a voice but cannot see who it is. What does Jadoo need before she can help me find out?",
+  "options": [
+   "More information about what is around us",
+   "Nothing, because AI already knows everything",
+   "Just a quick random guess",
+   "Only the time of day"
+  ],
+  "correctAnswer": "More information about what is around us",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Jadoo just told me she needs to know what is around us. AI does not know things by magic; it needs information (like a picture or a clear sound) before it can give a useful answer.",
+  "explanation_speech_script": "Jadoo just told me she needs to know what is around us. AI does not know things by magic; it needs information (like a picture or a clear sound) before it can give a useful answer.",
+  "explanation_concept": "Jadoo just told me she needs to know what is around us. AI does not know things by magic; it needs information (like a picture or a clear sound) before it can give a useful answer.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806371_q61at",
+  "lesson": "Jadoo Needs to See",
+  "unit": 1,
+  "type": "c2_fill_in_blank",
+  "question": "Pictures, sounds, and text can all be types of [BLANK].",
+  "options": [
+   "data",
+   "battery",
+   "screen",
+   "signal"
+  ],
+  "correctAnswer": "data",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Arey bhai... pictures aur sounds ko battery bol diya? Battery mein photo ghusane ki koshish karoge toh phone toh blast hi hoga na! 😭 Computer ke liye har ek cheez 'data' hoti hai, chahe wo tumhari favourite meme image ho, gaana ho ya chat ka text. Sab data ke hi roop hain. Jaise kitchen mein aloo, paneer aur gobhi sab ultimately 'sabzi' hi hain, waise hi computer ke liye audio, video aur text sab 'data' hain! Ab chalo, agla question sahi karke thoda apna dimaag wala data udhar bhi kharch karo! 😂",
+  "explanation_speech_script": "Arey bhai... pictures aur sounds ko battery bol diya? Battery mein photo ghusane ki koshish karoge toh phone toh blast hi hoga na! 😭 Computer ke liye har ek cheez 'data' hoti hai, chahe wo tumhari favourite meme image ho, gaana ho ya chat ka text. Sab data ke hi roop hain. Jaise kitchen mein aloo, paneer aur gobhi sab ultimately 'sabzi' hi hain, waise hi computer ke liye audio, video aur text sab 'data' hain! Ab chalo, agla question sahi karke thoda apna dimaag wala data udhar bhi kharch karo! 😂",
+  "explanation_concept": "Computer ke liye har ek cheez 'data' hoti hai, chahe wo tumhari favourite meme image ho, gaana ho ya chat ka text. Sab data ke hi roop hain.",
+  "already_has_audio": {
+   "en": false,
+   "hi": true,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806372_fs0hi",
+  "lesson": "Jadoo Needs to See",
+  "unit": 1,
+  "type": "c1_multiple_choice",
+  "question": "What is data?",
+  "options": [
+   "Information an AI system can use",
+   "A prediction",
+   "A magic word",
+   "A rule"
+  ],
+  "correctAnswer": "Information an AI system can use",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Arey bhai... data ko magic word ya prediction samajh liya? Harry Potter ka spell nahi hai jo 'abracadabra' bolte hi AI chalne lagega! 😭 Data simple terms mein wo raw facts aur information hai jo hum AI system ko feed karte hain taaki wo kuch kaam ka seekh sake. Jaise kitchen mein bina aate aur paani ke roti nahi ban sakti, waise hi bina data ke AI bilkul dabba hai. Agli baar data ko magic bolne se pehle thoda dimaag ka internet pack recharge kar lena! 😂",
+  "explanation_speech_script": "bhaiii kya yaar tumhi naa data ko magic word ya prediction samajh liya? Harry Potter ka spell nahi hai jo 'abracadabra' bolte hi AI chalne lagega! 😭 Data simple terms mein wo raw facts aur information hai jo hum AI system ko feed karte hain taaki wo kuch kaam ka seekh sake. Jaise kitchen mein bina aate aur paani ke roti nahi ban sakti, waise hi bina data ke AI bilkul dabba hai. Agli baar data ko magic bolne se pehle thoda dimaag ka internet pack recharge kar lena! 😂",
+  "explanation_concept": "Data simple terms mein wo raw facts aur information hai jo hum AI system ko feed karte hain taaki wo kuch seekh sake.",
+  "already_has_audio": {
+   "en": false,
+   "hi": true,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806374_maz84",
+  "lesson": "Jadoo Needs to See",
+  "unit": 1,
+  "type": "c9_true_false",
+  "question": "Data can be text, sound, images, numbers, and more.",
+  "options": null,
+  "correctAnswer": "true",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Bhai, data ko sirf boring numbers samajh ke chhod diya? WhatsApp pe bheje gaye memes aur voice notes kya kachra hain? 😭 Data ka matlab sirf numbers nahi hota. Jo bhi raw information hum computer ko dete hain—chahe wo text ho, audio ho, ya images—sab computer ke liye data hi hai! Jaise tumhari plate mein dal, chawal, paneer sab alag-alag hone ke baad bhi 'khana' hi kehlate hain, waise hi ye sab data hain. Ab agle question mein data ka definition mat badal dena, chalo focus karo! 😎",
+  "explanation_speech_script": "Bhai, data ko sirf boring numbers samajh ke chhod diya? WhatsApp pe bheje gaye memes aur voice notes kya kachra hain? 😭 Data ka matlab sirf numbers nahi hota. Jo bhi raw information hum computer ko dete hain—chahe wo text ho, audio ho, ya images—sab computer ke liye data hi hai! Jaise tumhari plate mein dal, chawal, paneer sab alag-alag hone ke baad bhi 'khana' hi kehlate hain, waise hi ye sab data hain. Ab agle question mein data ka definition mat badal dena, chalo focus karo! 😎",
+  "explanation_concept": "Data ka matlab sirf numbers nahi hota. Jo bhi raw information hum computer ko dete hain—chahe wo text ho, audio ho, ya images—sab computer ke liye data hi hai!",
+  "already_has_audio": {
+   "en": false,
+   "hi": true,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806376_muxzx",
+  "lesson": "Jadoo Needs to See",
+  "unit": 1,
+  "type": "c4_concept_matcher",
+  "question": "Match the data type to an example.",
+  "options": null,
+  "correctAnswer": null,
+  "pairs": [
+   {
+    "left": "Image",
+    "right": "Photo of the jungle"
+   },
+   {
+    "left": "Audio",
+    "right": "Sound of the river"
+   },
+   {
+    "left": "Number",
+    "right": "Distance to the river"
+   },
+   {
+    "left": "Text",
+    "right": "A note on the ground"
+   }
+  ],
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "A photo is image data, the river's sound is audio data, the distance is a number, and a note on the ground is text. All four are kinds of data Jadoo can use.",
+  "explanation_speech_script": "A photo is image data, the river's sound is audio data, the distance is a number, and a note on the ground is text. All four are kinds of data Jadoo can use.",
+  "explanation_concept": "A photo is image data, the river's sound is audio data, the distance is a number, and a note on the ground is text. All four are kinds of data Jadoo can use.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806377_mnlnd",
+  "lesson": "Jadoo Needs to See",
+  "unit": 1,
+  "type": "c16_eliminate_wrong",
+  "question": "Cross out the option that is NOT useful data for understanding the jungle.",
+  "options": [
+   "Photos of the jungle",
+   "Sounds from the jungle",
+   "Footprints on the ground",
+   "Chikoo's favourite colour"
+  ],
+  "correctAnswer": null,
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Photos, sounds and footprints all tell Jadoo something about the jungle. Chikoo's favourite colour tells her nothing about where we are, so it is not useful data for this task.",
+  "explanation_speech_script": "Photos, sounds and footprints all tell Jadoo something about the jungle. Chikoo's favourite colour tells her nothing about where we are, so it is not useful data for this task.",
+  "explanation_concept": "Photos, sounds and footprints all tell Jadoo something about the jungle. Chikoo's favourite colour tells her nothing about where we are, so it is not useful data for this task.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806379_2aype",
+  "lesson": "Jadoo Needs to See",
+  "unit": 1,
+  "type": "c1_multiple_choice",
+  "question": "Why does useful data help AI?",
+  "options": [
+   "It gives the system relevant information",
+   "It makes the AI always correct",
+   "It lets the AI skip the task",
+   "It fills the memory with more files"
+  ],
+  "correctAnswer": "It gives the system relevant information",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Relevant information helps the AI work on the actual task.",
+  "explanation_speech_script": "",
+  "explanation_concept": "Relevant information helps the AI work on the actual task.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806381_disjw",
+  "lesson": "Jadoo Needs to See",
+  "unit": 1,
+  "type": "c9_true_false",
+  "question": "Adding lots of random data always makes an AI system better.",
+  "options": null,
+  "correctAnswer": "false",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "False. Data must be relevant to the task. Random extra data, like Chikoo's favourite colour, does not help Jadoo find the way and can even confuse her.",
+  "explanation_speech_script": "False. Data must be relevant to the task. Random extra data, like Chikoo's favourite colour, does not help Jadoo find the way and can even confuse her.",
+  "explanation_concept": "False. Data must be relevant to the task. Random extra data, like Chikoo's favourite colour, does not help Jadoo find the way and can even confuse her.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806383_146fg",
+  "lesson": "Jadoo Needs to See",
+  "unit": 1,
+  "type": "c1_multiple_choice",
+  "question": "Now that Jadoo has useful data, what should she do next?",
+  "options": [
+   "Wait for someone to find us",
+   "Collect more random data",
+   "Guess randomly",
+   "Make a step-by-step plan"
+  ],
+  "correctAnswer": "Make a step-by-step plan",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Arey yaar! Itni mehnat se data mila aur tumne bola guess maaro? Yeh toh wahi baat hui ki haath mein pizza aaya aur tumne dustbin mein daal diya! 😭 Data milne ke baad sabse pehle step-by-step plan banana hota hai taaki pata chale ki us information ka sahi use kaise karna hai. Jaise Goa trip par jaane se pehle hum packing aur hotel booking karte hain, direct highway par thodi khade ho jaate hain! Ab jaldi-baazi wala overconfidence side mein rakho aur agle question par sahi nishana lagao! 😉",
+  "explanation_speech_script": "Arey yaar! Itni mehnat se data mila aur tumne bola guess maaro? Yeh toh wahi baat hui ki haath mein pizza aaya aur tumne dustbin mein daal diya! 😭 Data milne ke baad sabse pehle step-by-step plan banana hota hai taaki pata chale ki us information ka sahi use kaise karna hai. Jaise Goa trip par jaane se pehle hum packing aur hotel booking karte hain, direct highway par thodi khade ho jaate hain! Ab jaldi-baazi wala overconfidence side mein rakho aur agle question par sahi nishana lagao! 😉",
+  "explanation_concept": "Data milne ke baad sabse pehle step-by-step plan banana hota hai taaki pata chale ki us information ka sahi use kaise karna hai.",
+  "already_has_audio": {
+   "en": false,
+   "hi": true,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806471_7shol",
+  "lesson": "The First Plan",
+  "unit": 1,
+  "type": "c2_fill_in_blank",
+  "question": "An algorithm is a clear set of [BLANK] done in a useful order.",
+  "options": [
+   "steps",
+   "guesses",
+   "pictures",
+   "answers"
+  ],
+  "correctAnswer": "steps",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "An algorithm is a clear, ordered set of steps for a task.",
+  "explanation_speech_script": "An algorithm is a clear, ordered set of steps for a task.",
+  "explanation_concept": "An algorithm is a clear, ordered set of steps for a task.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806472_nkjyx",
+  "lesson": "The First Plan",
+  "unit": 1,
+  "type": "c1_multiple_choice",
+  "question": "What is an algorithm?",
+  "options": [
+   "A list of steps to complete a task",
+   "A type of computer chip",
+   "A random guess that sometimes works",
+   "A collection of photos used as data"
+  ],
+  "correctAnswer": "A list of steps to complete a task",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Algorithms turn a task into an ordered process.",
+  "explanation_speech_script": "",
+  "explanation_concept": "Algorithms turn a task into an ordered process.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806474_wk0u0",
+  "lesson": "The First Plan",
+  "unit": 1,
+  "type": "c9_true_false",
+  "question": "The order of steps can affect whether an algorithm works.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "correctAnswer": "true",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "A step may depend on an earlier step.",
+  "explanation_speech_script": "Sequence matters.",
+  "explanation_concept": "A step may depend on an earlier step.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806477_pk5zc",
+  "lesson": "The First Plan",
+  "unit": 1,
+  "type": "c16_eliminate_wrong",
+  "question": "Cross out the option that is NOT a useful algorithm step.",
+  "options": [
+   "Give clear instructions",
+   "Follow the steps in order",
+   "Do the steps in any random order",
+   "Check the result"
+  ],
+  "correctAnswer": null,
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "A useful algorithm gives clear instructions, follows them in order and checks the result. Doing the steps in a random order can break the plan, so it does not belong.",
+  "explanation_speech_script": "A useful algorithm gives clear instructions, follows them in order and checks the result. Doing the steps in a random order can break the plan, so it does not belong.",
+  "explanation_concept": "A useful algorithm gives clear instructions, follows them in order and checks the result. Doing the steps in a random order can break the plan, so it does not belong.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806479_h9jc2",
+  "lesson": "The First Plan",
+  "unit": 1,
+  "type": "c1_multiple_choice",
+  "question": "What can happen if an algorithm uses the wrong order?",
+  "options": [
+   "It will always run faster",
+   "It will automatically fix itself",
+   "Nothing will change",
+   "It may produce the wrong result"
+  ],
+  "correctAnswer": "It may produce the wrong result",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Some steps depend on previous steps.",
+  "explanation_speech_script": null,
+  "explanation_concept": "Some steps depend on previous steps.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806481_0o6hg",
+  "lesson": "The First Plan",
+  "unit": 1,
+  "type": "c2_fill_in_blank",
+  "question": "An algorithm can break a big task into smaller [BLANK].",
+  "options": [
+   "information",
+   "schedules",
+   "steps",
+   "pixels"
+  ],
+  "correctAnswer": "steps",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Algorithms make tasks easier to follow by breaking them into steps.",
+  "explanation_speech_script": "Algorithms make tasks easier to follow by breaking them into steps.",
+  "explanation_concept": "Algorithms make tasks easier to follow by breaking them into steps.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806482_w01h0",
+  "lesson": "The First Plan",
+  "unit": 1,
+  "type": "c1_multiple_choice",
+  "question": "What should happen when a planned path is blocked?",
+  "options": [
+   "Keep following the old plan",
+   "Use the new information to change the plan",
+   "Wait for the path to clear by itself",
+   "Choose a direction randomly"
+  ],
+  "correctAnswer": "Use the new information to change the plan",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Real places can change after a plan is made. A good system uses the new information (the path is blocked) to update the plan instead of ignoring it or guessing.",
+  "explanation_speech_script": "Real places can change after a plan is made. A good system uses the new information (the path is blocked) to update the plan instead of ignoring it or guessing.",
+  "explanation_concept": "Real places can change after a plan is made. A good system uses the new information (the path is blocked) to update the plan instead of ignoring it or guessing.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806571_4erwy",
+  "lesson": "A Blocked Path",
+  "unit": 1,
+  "type": "c2_fill_in_blank",
+  "question": "During AI training, a model learns [BLANK] from examples.",
+  "options": [
+   "patterns",
+   "exact answers only",
+   "computer hardware",
+   "random guesses"
+  ],
+  "correctAnswer": "patterns",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Training uses examples so a model can learn useful patterns.",
+  "explanation_speech_script": "Training uses examples so a model can learn useful patterns.",
+  "explanation_concept": "Training uses examples so a model can learn useful patterns.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806572_boxi5",
+  "lesson": "A Blocked Path",
+  "unit": 1,
+  "type": "c1_multiple_choice",
+  "question": "What happens during AI training?",
+  "options": [
+   "A model learns patterns from examples",
+   "A model memorises one fixed answer",
+   "A model gets a faster processor",
+   "A person types in every answer"
+  ],
+  "correctAnswer": "A model learns patterns from examples",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Training gives the model examples to learn from.",
+  "explanation_speech_script": "",
+  "explanation_concept": "Training gives the model examples to learn from.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806574_40m59",
+  "lesson": "A Blocked Path",
+  "unit": 1,
+  "type": "c9_true_false",
+  "question": "Training means using examples so a model can learn patterns.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "correctAnswer": "true",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Examples are central to training.",
+  "explanation_speech_script": "Training = learning from examples.",
+  "explanation_concept": "Examples are central to training.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806576_riits",
+  "lesson": "A Blocked Path",
+  "unit": 1,
+  "type": "c16_eliminate_wrong",
+  "question": "Cross out the action that is NOT part of learning from examples.",
+  "options": [
+   "Learning from mistakes",
+   "Finding patterns in examples",
+   "Comparing examples",
+   "Guessing without looking at examples"
+  ],
+  "correctAnswer": null,
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Learning from examples means comparing them, finding patterns and fixing mistakes. Guessing without looking at the examples learns nothing, so it does not belong.",
+  "explanation_speech_script": "Learning from examples means comparing them, finding patterns and fixing mistakes. Guessing without looking at the examples learns nothing, so it does not belong.",
+  "explanation_concept": "Learning from examples means comparing them, finding patterns and fixing mistakes. Guessing without looking at the examples learns nothing, so it does not belong.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806577_vdd35",
+  "lesson": "A Blocked Path",
+  "unit": 1,
+  "type": "c4_concept_matcher",
+  "question": "Match each training term.",
+  "options": null,
+  "correctAnswer": null,
+  "pairs": [
+   {
+    "left": "Example",
+    "right": "A case shown during learning"
+   },
+   {
+    "left": "Pattern",
+    "right": "A useful relationship in examples"
+   },
+   {
+    "left": "Model",
+    "right": "The trained system that uses patterns"
+   }
+  ],
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Training connects examples, patterns, and a model.",
+  "explanation_speech_script": "Training connects examples, patterns, and a model.",
+  "explanation_concept": "Training connects examples, patterns, and a model.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806580_0idty",
+  "lesson": "A Blocked Path",
+  "unit": 1,
+  "type": "c2_fill_in_blank",
+  "question": "More useful examples can help a model learn better [BLANK].",
+  "options": [
+   "patterns",
+   "random guesses",
+   "fixed answers",
+   "unrelated facts"
+  ],
+  "correctAnswer": "patterns",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Useful examples can help a model learn patterns that transfer to new inputs.",
+  "explanation_speech_script": "Useful examples can help a model learn patterns that transfer to new inputs.",
+  "explanation_concept": "Useful examples can help a model learn patterns that transfer to new inputs.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806581_xmoff",
+  "lesson": "A Blocked Path",
+  "unit": 1,
+  "type": "c1_multiple_choice",
+  "question": "Why can training help an AI system?",
+  "options": [
+   "It helps the model learn useful patterns",
+   "It guarantees every answer",
+   "It lets the model skip examples",
+   "It makes mistakes impossible"
+  ],
+  "correctAnswer": "It helps the model learn useful patterns",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Training provides examples that guide learning.",
+  "explanation_speech_script": "",
+  "explanation_concept": "Training provides examples that guide learning.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806583_sgt31",
+  "lesson": "A Blocked Path",
+  "unit": 1,
+  "type": "c1_multiple_choice",
+  "question": "What should we inspect next?",
+  "options": [
+   "The fallen tree again",
+   "The sky for rain clouds",
+   "The footprint pattern",
+   "The old route on Jadoo’s map"
+  ],
+  "correctAnswer": "The footprint pattern",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "The footprints repeat in a strange pattern, and repeated details can hold useful information. The tree and the old route are already known, and the sky says nothing about the tracks.",
+  "explanation_speech_script": "The footprints repeat in a strange pattern, and repeated details can hold useful information. The tree and the old route are already known, and the sky says nothing about the tracks.",
+  "explanation_concept": "The footprints repeat in a strange pattern, and repeated details can hold useful information. The tree and the old route are already known, and the sky says nothing about the tracks.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806671_c9mrp",
+  "lesson": "Strange Footprints",
+  "unit": 1,
+  "type": "c1_multiple_choice",
+  "question": "What does a model do when it recognises patterns in information?",
+  "options": [
+   "Ignores repeated information",
+   "Makes random guesses",
+   "Memorizes every example perfectly",
+   "Finds useful connections"
+  ],
+  "correctAnswer": "Finds useful connections",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Pattern recognition means finding useful repeated features or connections in information. It does not ignore repeats, guess randomly, or need to memorise every example perfectly.",
+  "explanation_speech_script": "Pattern recognition means finding useful repeated features or connections in information. It does not ignore repeats, guess randomly, or need to memorise every example perfectly.",
+  "explanation_concept": "Pattern recognition means finding useful repeated features or connections in information. It does not ignore repeats, guess randomly, or need to memorise every example perfectly.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806672_jpf4p",
+  "lesson": "Strange Footprints",
+  "unit": 1,
+  "type": "c1_multiple_choice",
+  "question": "How can AI recognise a cat in a new picture?",
+  "options": [
+   "By looking up \"cat\" in a dictionary",
+   "By remembering one cat picture exactly",
+   "By guessing from the picture’s file size",
+   "By using patterns learned from many cat examples"
+  ],
+  "correctAnswer": "By using patterns learned from many cat examples",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "The model uses patterns learned during training.",
+  "explanation_speech_script": "",
+  "explanation_concept": "The model uses patterns learned during training.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806675_ca561",
+  "lesson": "Strange Footprints",
+  "unit": 1,
+  "type": "c9_true_false",
+  "question": "Repeated useful details can help AI find patterns.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "correctAnswer": "true",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Repeated structure can support recognition and prediction.",
+  "explanation_speech_script": "Repeated structure can carry information.",
+  "explanation_concept": "Repeated structure can support recognition and prediction.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806677_moffh",
+  "lesson": "Strange Footprints",
+  "unit": 1,
+  "type": "c16_eliminate_wrong",
+  "question": "Cross out the detail that is NOT useful for recognising a repeated footprint pattern.",
+  "options": [
+   "Footprint size",
+   "Footprint shape",
+   "Distance between footprints",
+   "Colour of Chikoo's backpack"
+  ],
+  "correctAnswer": null,
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Size, shape and the distance between steps all describe the footprints, so they help find the pattern. The colour of Chikoo's backpack has nothing to do with the tracks.",
+  "explanation_speech_script": "Size, shape and the distance between steps all describe the footprints, so they help find the pattern. The colour of Chikoo's backpack has nothing to do with the tracks.",
+  "explanation_concept": "Size, shape and the distance between steps all describe the footprints, so they help find the pattern. The colour of Chikoo's backpack has nothing to do with the tracks.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806678_9rwl8",
+  "lesson": "Strange Footprints",
+  "unit": 1,
+  "type": "c4_concept_matcher",
+  "question": "Match the pattern idea to its role.",
+  "options": null,
+  "correctAnswer": null,
+  "pairs": [
+   {
+    "left": "Feature",
+    "right": "A useful detail in data"
+   },
+   {
+    "left": "Pattern",
+    "right": "A repeated relationship or structure"
+   },
+   {
+    "left": "Recognition",
+    "right": "Using patterns to identify something"
+   }
+  ],
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Pattern recognition uses useful features to recognise a new case.",
+  "explanation_speech_script": "Pattern recognition uses useful features to recognise a new case.",
+  "explanation_concept": "Pattern recognition uses useful features to recognise a new case.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806681_b33pt",
+  "lesson": "Strange Footprints",
+  "unit": 1,
+  "type": "c1_multiple_choice",
+  "question": "How does AI help a phone recognise its owner?",
+  "options": [
+   "It recognises patterns in the owner’s face",
+   "It guesses who usually holds the phone",
+   "It reads the name typed on the lock screen",
+   "It checks how tightly the phone is held"
+  ],
+  "correctAnswer": "It recognises patterns in the owner’s face",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Face unlock learned the patterns of the owner’s face (eyes, nose, face shape) and looks for them in the camera picture. Guessing or reading a name would not prove who is holding the phone.",
+  "explanation_speech_script": "Face unlock learned the patterns of the owner’s face (eyes, nose, face shape) and looks for them in the camera picture. Guessing or reading a name would not prove who is holding the phone.",
+  "explanation_concept": "Face unlock learned the patterns of the owner’s face (eyes, nose, face shape) and looks for them in the camera picture. Guessing or reading a name would not prove who is holding the phone.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806682_t539t",
+  "lesson": "Strange Footprints",
+  "unit": 1,
+  "type": "c1_multiple_choice",
+  "question": "What can pattern recognition help AI do?",
+  "options": [
+   "Recognise or predict using repeated features",
+   "Forget the examples it saw",
+   "Guarantee every answer is right",
+   "Store photos without using them"
+  ],
+  "correctAnswer": "Recognise or predict using repeated features",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Patterns can support recognition and prediction.",
+  "explanation_speech_script": "",
+  "explanation_concept": "Patterns can support recognition and prediction.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806684_selun",
+  "lesson": "Strange Footprints",
+  "unit": 1,
+  "type": "c1_multiple_choice",
+  "question": "An app names a bird just from a recording of its song. What is the AI looking for?",
+  "options": [
+   "Patterns in the sound of the song",
+   "The colour of the bird’s feathers",
+   "How loud your phone volume is",
+   "A random bird name from a list"
+  ],
+  "correctAnswer": "Patterns in the sound of the song",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "The app only gets sound as input, so it compares patterns in the song (pitch, rhythm, repeats) with songs it learned from. It cannot see feathers, and volume alone does not say which bird it is.",
+  "explanation_speech_script": "The app only gets sound as input, so it compares patterns in the song (pitch, rhythm, repeats) with songs it learned from. It cannot see feathers, and volume alone does not say which bird it is.",
+  "explanation_concept": "The app only gets sound as input, so it compares patterns in the song (pitch, rhythm, repeats) with songs it learned from. It cannot see feathers, and volume alone does not say which bird it is.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806772_7vhvm",
+  "lesson": "Two Paths at the River",
+  "unit": 1,
+  "type": "c2_fill_in_blank",
+  "question": "An if–then rule connects a [BLANK] to an action.",
+  "options": [
+   "condition",
+   "pattern",
+   "result",
+   "guess"
+  ],
+  "correctAnswer": "condition",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "An if–then rule says what to do when a condition is true.",
+  "explanation_speech_script": "An if–then rule says what to do when a condition is true.",
+  "explanation_concept": "An if–then rule says what to do when a condition is true.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806773_ml5y1",
+  "lesson": "Two Paths at the River",
+  "unit": 1,
+  "type": "c1_multiple_choice",
+  "question": "What is an if–then rule?",
+  "options": [
+   "A list of examples used for training",
+   "A pattern found in many pictures",
+   "A guess about what might happen",
+   "If a condition is true, take a certain action"
+  ],
+  "correctAnswer": "If a condition is true, take a certain action",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "The rule connects a condition to an action.",
+  "explanation_speech_script": "",
+  "explanation_concept": "The rule connects a condition to an action.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806775_8eux5",
+  "lesson": "Two Paths at the River",
+  "unit": 1,
+  "type": "c9_true_false",
+  "question": "“If the water is deep, then use the bridge” is an if–then rule.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "correctAnswer": "true",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "It has a condition and an action.",
+  "explanation_speech_script": "Rules connect conditions to actions.",
+  "explanation_concept": "It has a condition and an action.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806777_j7a4q",
+  "lesson": "Two Paths at the River",
+  "unit": 1,
+  "type": "c4_concept_matcher",
+  "question": "Match each condition to its action.",
+  "options": null,
+  "correctAnswer": null,
+  "pairs": [
+   {
+    "left": "Water is deep",
+    "right": "Use the bridge"
+   },
+   {
+    "left": "Path is blocked",
+    "right": "Find another route"
+   },
+   {
+    "left": "It is dark",
+    "right": "Turn on a light"
+   }
+  ],
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "A useful rule links a relevant condition to a sensible action.",
+  "explanation_speech_script": "A useful rule links a relevant condition to a sensible action.",
+  "explanation_concept": "A useful rule links a relevant condition to a sensible action.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806778_ses9a",
+  "lesson": "Two Paths at the River",
+  "unit": 1,
+  "type": "c1_multiple_choice",
+  "question": "Which is an if–then rule?",
+  "options": [
+   "A rule that gives an action based on a condition",
+   "A rule that finds patterns in data",
+   "A rule that stores data for later use",
+   "A rule that repeats an action many times"
+  ],
+  "correctAnswer": "A rule that gives an action based on a condition",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "An if–then rule has both a condition and an action.",
+  "explanation_speech_script": "An if–then rule has both a condition and an action.",
+  "explanation_concept": "An if–then rule has both a condition and an action.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806780_grksn",
+  "lesson": "Two Paths at the River",
+  "unit": 1,
+  "type": "c1_multiple_choice",
+  "question": "Why did the rule help the team?",
+  "options": [
+   "It gave a clear action after checking the condition",
+   "It found a pattern in the footprints",
+   "It guaranteed nothing could go wrong",
+   "It let us skip checking the water"
+  ],
+  "correctAnswer": "It gave a clear action after checking the condition",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "The rule made the next step clear after checking the situation.",
+  "explanation_speech_script": "",
+  "explanation_concept": "The rule made the next step clear after checking the situation.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806782_puhv8",
+  "lesson": "Two Paths at the River",
+  "unit": 1,
+  "type": "c2_fill_in_blank",
+  "question": "Build the rule: If the water is deep, then [BLANK] the bridge.",
+  "options": [
+   "cross",
+   "avoid",
+   "ignore",
+   "skip"
+  ],
+  "correctAnswer": "cross",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "The condition is deep water, so the safe action is to cross the river using the bridge. Avoiding or skipping the bridge would leave only the deep water.",
+  "explanation_speech_script": "The condition is deep water, so the safe action is to cross the river using the bridge. Avoiding or skipping the bridge would leave only the deep water.",
+  "explanation_concept": "The condition is deep water, so the safe action is to cross the river using the bridge. Avoiding or skipping the bridge would leave only the deep water.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806783_wbzh8",
+  "lesson": "Two Paths at the River",
+  "unit": 1,
+  "type": "c9_true_false",
+  "question": "If–then rules are only used by AI, never in daily life.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "correctAnswer": "false",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "People use if–then logic all the time.",
+  "explanation_speech_script": "Rules exist in everyday life too.",
+  "explanation_concept": "People use if–then logic all the time.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806785_u5c6v",
+  "lesson": "Two Paths at the River",
+  "unit": 1,
+  "type": "c1_multiple_choice",
+  "question": "Which rule is a useful safety rule?",
+  "options": [
+   "If water is deep, then use the bridge",
+   "If water is deep, then jump in",
+   "If a path is blocked, ignore it",
+   "If it is dark, run randomly"
+  ],
+  "correctAnswer": "If water is deep, then use the bridge",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "The condition and action are directly connected.",
+  "explanation_speech_script": "",
+  "explanation_concept": "The condition and action are directly connected.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806872_j6yye",
+  "lesson": "Almost There",
+  "unit": 1,
+  "type": "c2_fill_in_blank",
+  "question": "A simple AI workflow can start with [BLANK] and end with a result.",
+  "options": [
+   "input",
+   "a guess",
+   "an output",
+   "a rule"
+  ],
+  "correctAnswer": "input",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Input is information given to a system so it can process it and produce a result.",
+  "explanation_speech_script": "Input is information given to a system so it can process it and produce a result.",
+  "explanation_concept": "Input is information given to a system so it can process it and produce a result.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806873_l3rj1",
+  "lesson": "Almost There",
+  "unit": 1,
+  "type": "c1_multiple_choice",
+  "question": "What did Jadoo need first before making useful decisions?",
+  "options": [
+   "Data about the jungle",
+   "A random guess",
+   "A finished answer",
+   "A faster processor"
+  ],
+  "correctAnswer": "Data about the jungle",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Data gives the system information to work with.",
+  "explanation_speech_script": "",
+  "explanation_concept": "Data gives the system information to work with.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806875_3m2tk",
+  "lesson": "Almost There",
+  "unit": 1,
+  "type": "c4_concept_matcher",
+  "question": "Match each description to its Unit 1 idea.",
+  "options": null,
+  "correctAnswer": null,
+  "pairs": [
+   {
+    "left": "Useful information",
+    "right": "Data"
+   },
+   {
+    "left": "Ordered steps",
+    "right": "Algorithm"
+   },
+   {
+    "left": "Learn from examples",
+    "right": "Training"
+   },
+   {
+    "left": "Repeated structure",
+    "right": "Pattern recognition"
+   },
+   {
+    "left": "Condition → action",
+    "right": "If–then rule"
+   }
+  ],
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Data is useful information, an algorithm is a set of ordered steps, training is learning from examples, pattern recognition finds repeated structure, and an if–then rule turns a condition into an action.",
+  "explanation_speech_script": "Data is useful information, an algorithm is a set of ordered steps, training is learning from examples, pattern recognition finds repeated structure, and an if–then rule turns a condition into an action.",
+  "explanation_concept": "Data is useful information, an algorithm is a set of ordered steps, training is learning from examples, pattern recognition finds repeated structure, and an if–then rule turns a condition into an action.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806876_9jep2",
+  "lesson": "Almost There",
+  "unit": 1,
+  "type": "c16_eliminate_wrong",
+  "question": "Cross out the step that does NOT belong in the basic AI workflow.",
+  "options": [
+   "Input",
+   "Process",
+   "Result",
+   "Random guessing with no information"
+  ],
+  "correctAnswer": null,
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "The basic AI workflow is input → process → result. Random guessing with no information skips the input and the processing, so it does not belong.",
+  "explanation_speech_script": "The basic AI workflow is input → process → result. Random guessing with no information skips the input and the processing, so it does not belong.",
+  "explanation_concept": "The basic AI workflow is input → process → result. Random guessing with no information skips the input and the processing, so it does not belong.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806879_39els",
+  "lesson": "Almost There",
+  "unit": 1,
+  "type": "c1_multiple_choice",
+  "question": "Why is checking information important before acting?",
+  "options": [
+   "Useful evidence can improve a decision",
+   "AI never needs evidence",
+   "Every guess is correct",
+   "Rules are always perfect"
+  ],
+  "correctAnswer": "Useful evidence can improve a decision",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Checking helps avoid acting on a weak or wrong clue.",
+  "explanation_speech_script": "",
+  "explanation_concept": "Checking helps avoid acting on a weak or wrong clue.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806881_i6mk2",
+  "lesson": "Almost There",
+  "unit": 1,
+  "type": "c3_sentence_builder",
+  "question": "Build the sentence: what does a simple AI workflow do?",
+  "options": null,
+  "correctAnswer": null,
+  "pairs": null,
+  "items": null,
+  "targetSentence": "AI turns input into a result",
+  "explanation_text": "A simple AI workflow takes input, processes it, and produces a result. That is the flow Jadoo used all through this unit.",
+  "explanation_speech_script": "A simple AI workflow takes input, processes it, and produces a result. That is the flow Jadoo used all through this unit.",
+  "explanation_concept": "A simple AI workflow takes input, processes it, and produces a result. That is the flow Jadoo used all through this unit.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806883_e96aq",
+  "lesson": "Almost There",
+  "unit": 1,
+  "type": "c9_true_false",
+  "question": "The ideas in this Unit can work together inside real AI systems.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "correctAnswer": "true",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "AI systems often combine data, models, algorithms, and decision logic.",
+  "explanation_speech_script": "You now have the foundation for the next AI ideas.",
+  "explanation_concept": "AI systems often combine data, models, algorithms, and decision logic.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790636806884_903f1",
+  "lesson": "Almost There",
+  "unit": 1,
+  "type": "c1_multiple_choice",
+  "question": "Jadoo says the blue signal is not from her. What should we do before deciding who sent it?",
+  "options": [
+   "Collect more clues about the signal",
+   "Assume it is our school group",
+   "Ignore it and run to the voices",
+   "Pick a random guess and move on"
+  ],
+  "correctAnswer": "Collect more clues about the signal",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "All through this unit, Jadoo needed information before acting. We do not know enough about the signal yet, so the smart move is to collect more clues first. The adventure continues in the next unit.",
+  "explanation_speech_script": "All through this unit, Jadoo needed information before acting. We do not know enough about the signal yet, so the smart move is to collect more clues first. The adventure continues in the next unit.",
+  "explanation_concept": "All through this unit, Jadoo needed information before acting. We do not know enough about the signal yet, so the smart move is to collect more clues first. The adventure continues in the next unit.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765516_dy5ww",
+  "lesson": "Not Our Group",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "What is a signal?",
+  "options": [
+   "A piece of useful information",
+   "The final decision itself",
+   "Any sound or light",
+   "A random guess"
+  ],
+  "correctAnswer": "A piece of useful information",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "A signal is one piece of useful information that helps a system understand a situation or decide. It is not the decision itself, and a sound or light only counts if it tells the system something useful.",
+  "explanation_speech_script": "A signal is one piece of useful information that helps a system understand a situation or decide. It is not the decision itself, and a sound or light only counts if it tells the system something useful.",
+  "explanation_concept": "A signal is one piece of useful information that helps a system understand a situation or decide. It is not the decision itself, and a sound or light only counts if it tells the system something useful.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765517_2n9ks",
+  "lesson": "Not Our Group",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "The torchlights are one clue. What should Chikoo do next?",
+  "options": [
+   "Check more useful clues",
+   "Run toward them without checking",
+   "Ignore everything else",
+   "Guess the group from the torchlight only"
+  ],
+  "correctAnswer": "Check more useful clues",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Chikoo should combine relevant clues before deciding.",
+  "explanation_speech_script": "Chikoo should combine relevant clues before deciding.",
+  "explanation_concept": "Chikoo should combine relevant clues before deciding.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765519_ylc7y",
+  "lesson": "Not Our Group",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "You find an unknown leaf. Which tool is a useful first step?",
+  "options": [
+   "Google Lens",
+   "Google Maps",
+   "A voice recorder",
+   "A calculator app"
+  ],
+  "correctAnswer": "Google Lens",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Google Lens can use an image to search for information about what you see.",
+  "explanation_speech_script": "Google Lens can use an image to search for information about what you see.",
+  "explanation_concept": "Google Lens can use an image to search for information about what you see.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765521_nu5uc",
+  "lesson": "Not Our Group",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "Which combination gives stronger evidence that this is NOT Chikoo’s class?",
+  "options": [
+   "Strange voices + no uniforms",
+   "Torchlights + people talking",
+   "Footsteps + backpacks",
+   "Rain + dark trees"
+  ],
+  "correctAnswer": "Strange voices + no uniforms",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Strange voices and no school uniforms both point away from a school group. Torchlights, talking, footsteps and backpacks could belong to any group, including Chikoo's class.",
+  "explanation_speech_script": "Strange voices and no school uniforms both point away from a school group. Torchlights, talking, footsteps and backpacks could belong to any group, including Chikoo's class.",
+  "explanation_concept": "Strange voices and no school uniforms both point away from a school group. Torchlights, talking, footsteps and backpacks could belong to any group, including Chikoo's class.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765522_c6d85",
+  "lesson": "Not Our Group",
+  "unit": 2,
+  "type": "c9_true_false",
+  "question": "A signal must be enough by itself to make a correct decision.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "correctAnswer": "false",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "A signal is only one piece of information. A system may need more signals.",
+  "explanation_speech_script": "A signal is only one piece of information. A system may need more signals.",
+  "explanation_concept": "A signal is only one piece of information. A system may need more signals.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765523_ghp26",
+  "lesson": "Not Our Group",
+  "unit": 2,
+  "type": "c4_concept_matcher",
+  "question": "Match each signal to what it tells us.",
+  "options": null,
+  "correctAnswer": null,
+  "pairs": [
+   {
+    "left": "GPS location",
+    "right": "Where you are"
+   },
+   {
+    "left": "Traffic alert",
+    "right": "Road condition"
+   },
+   {
+    "left": "Temperature",
+    "right": "How warm or cold it is"
+   }
+  ],
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Each signal adds a different piece of information.",
+  "explanation_speech_script": "Each signal adds a different piece of information.",
+  "explanation_concept": "Each signal adds a different piece of information.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765524_1b3la",
+  "lesson": "Not Our Group",
+  "unit": 2,
+  "type": "c2_fill_in_blank",
+  "question": "A [BLANK] is one piece of information that can help a system decide.",
+  "options": [
+   "signal",
+   "prediction",
+   "memory",
+   "model"
+  ],
+  "correctAnswer": "signal",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "The word signal means a useful piece of information.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765526_wadge",
+  "lesson": "Not Our Group",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "A music app wants to recommend a song. Which is a useful signal?",
+  "options": [
+   "Songs you often play",
+   "How loud your phone volume is",
+   "How long each song title is",
+   "The date you installed the app"
+  ],
+  "correctAnswer": "Songs you often play",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Past listening behaviour is relevant to a music recommendation.",
+  "explanation_speech_script": "Past listening behaviour is relevant to a music recommendation.",
+  "explanation_concept": "Past listening behaviour is relevant to a music recommendation.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765527_vl3bz",
+  "lesson": "Not Our Group",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "Which choice shows the strongest use of signals?",
+  "options": [
+   "Combine location, traffic and road closures",
+   "Use only your current location",
+   "Use only last year's traffic records",
+   "Always pick the shortest road on the map"
+  ],
+  "correctAnswer": "Combine location, traffic and road closures",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Location, live traffic and road closures are all relevant to planning a route, and together they give a fuller picture than any single clue or old data.",
+  "explanation_speech_script": "Location, live traffic and road closures are all relevant to planning a route, and together they give a fuller picture than any single clue or old data.",
+  "explanation_concept": "Location, live traffic and road closures are all relevant to planning a route, and together they give a fuller picture than any single clue or old data.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765529_kzz0p",
+  "lesson": "Not Our Group",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "Before following a signal, what is the best habit?",
+  "options": [
+   "Check whether other clues agree",
+   "Follow it if it is bright or loud",
+   "Trust the first signal you notice",
+   "Follow it because Jadoo found it"
+  ],
+  "correctAnswer": "Check whether other clues agree",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "One signal can be wrong or misleading. Good decisions check whether other useful clues agree, even when the signal is strong or comes from an AI like Jadoo.",
+  "explanation_speech_script": "One signal can be wrong or misleading. Good decisions check whether other useful clues agree, even when the signal is strong or comes from an AI like Jadoo.",
+  "explanation_concept": "One signal can be wrong or misleading. Good decisions check whether other useful clues agree, even when the signal is strong or comes from an AI like Jadoo.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765616_7uyh9",
+  "lesson": "The Cave",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "What does multimodal AI mean?",
+  "options": [
+   "Using more than one type of input",
+   "Using a lot of one type of input",
+   "Running on more than one device",
+   "Giving more than one answer"
+  ],
+  "correctAnswer": "Using more than one type of input",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Multimodal means using multiple kinds of input in a task.",
+  "explanation_speech_script": "Multimodal means using multiple kinds of input in a task.",
+  "explanation_concept": "Multimodal means using multiple kinds of input in a task.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765617_44cmd",
+  "lesson": "The Cave",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "Jadoo has a cave photo and a written question. Is that multimodal?",
+  "options": [
+   "Yes, because it uses an image and text",
+   "No, because there is no map",
+   "No, because images cannot be used",
+   "Yes, but only if the cave is bright"
+  ],
+  "correctAnswer": "Yes, because it uses an image and text",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "An image plus text are two different input types.",
+  "explanation_speech_script": "An image plus text are two different input types.",
+  "explanation_concept": "An image plus text are two different input types.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765619_nlkbj",
+  "lesson": "The Cave",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "Which action is a simple multimodal task?",
+  "options": [
+   "Upload a photo and ask about it",
+   "Type a long question into a chatbot",
+   "Upload three photos with no question",
+   "Type a list of words into a translator"
+  ],
+  "correctAnswer": "Upload a photo and ask about it",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Uploading a photo and asking about it gives the AI two kinds of input: an image and text. The other actions use only one kind of input.",
+  "explanation_speech_script": "Uploading a photo and asking about it gives the AI two kinds of input: an image and text. The other actions use only one kind of input.",
+  "explanation_concept": "Uploading a photo and asking about it gives the AI two kinds of input: an image and text. The other actions use only one kind of input.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765621_evclh",
+  "lesson": "The Cave",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "Why can multimodal AI be useful in a dark cave?",
+  "options": [
+   "Different inputs can add different information",
+   "It removes the need for data",
+   "It guarantees the answer",
+   "It only needs a camera"
+  ],
+  "correctAnswer": "Different inputs can add different information",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Different input types can contribute different clues.",
+  "explanation_speech_script": "Different input types can contribute different clues.",
+  "explanation_concept": "Different input types can contribute different clues.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765622_f0649",
+  "lesson": "The Cave",
+  "unit": 2,
+  "type": "c9_true_false",
+  "question": "Multimodal AI means an AI system can use only pictures.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "correctAnswer": "false",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Multimodal AI can use several input types, not only images.",
+  "explanation_speech_script": "Multimodal AI can use several input types, not only images.",
+  "explanation_concept": "Multimodal AI can use several input types, not only images.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765623_r65d8",
+  "lesson": "The Cave",
+  "unit": 2,
+  "type": "c4_concept_matcher",
+  "question": "Match the input type to an example.",
+  "options": null,
+  "correctAnswer": null,
+  "pairs": [
+   {
+    "left": "Image",
+    "right": "Photo of a rock"
+   },
+   {
+    "left": "Audio",
+    "right": "Sound of dripping water"
+   },
+   {
+    "left": "Text",
+    "right": "“What is this?”"
+   },
+   {
+    "left": "Video",
+    "right": "Moving scene"
+   }
+  ],
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Each input type carries information in a different form.",
+  "explanation_speech_script": "Each input type carries information in a different form.",
+  "explanation_concept": "Each input type carries information in a different form.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765624_05ghx",
+  "lesson": "The Cave",
+  "unit": 2,
+  "type": "c2_fill_in_blank",
+  "question": "Image + text is an example of [BLANK] AI.",
+  "options": [
+   "multimodal",
+   "single-mode",
+   "random",
+   "offline"
+  ],
+  "correctAnswer": "multimodal",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Multimodal AI works with more than one kind of input.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765626_ce5mi",
+  "lesson": "The Cave",
+  "unit": 2,
+  "type": "c6_timeline_sort",
+  "question": "Put this multimodal workflow in order.",
+  "options": null,
+  "correctAnswer": null,
+  "pairs": null,
+  "items": [
+   "Collect different inputs",
+   "Process the inputs",
+   "Combine useful information",
+   "Produce a result"
+  ],
+  "targetSentence": null,
+  "explanation_text": "The system first receives inputs, then processes and combines useful information before producing a result.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765627_j28pg",
+  "lesson": "The Cave",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "A student uploads a science diagram and asks, “Explain this label.” Why is this multimodal?",
+  "options": [
+   "It uses an image and a written question",
+   "It uses a long, detailed question",
+   "The diagram is about science",
+   "The answer will have several parts"
+  ],
+  "correctAnswer": "It uses an image and a written question",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "The picture and the written question are different input types.",
+  "explanation_speech_script": "The picture and the written question are different input types.",
+  "explanation_concept": "The picture and the written question are different input types.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765629_7nrmf",
+  "lesson": "The Cave",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "What is the main advantage of multimodal input?",
+  "options": [
+   "It can give the system a fuller picture",
+   "It always gives a perfect answer",
+   "It makes the AI run faster",
+   "It needs less information overall"
+  ],
+  "correctAnswer": "It can give the system a fuller picture",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Different input types can provide complementary information.",
+  "explanation_speech_script": "Different input types can provide complementary information.",
+  "explanation_concept": "Different input types can provide complementary information.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765716_w3s49",
+  "lesson": "Clues in the Dark",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "What is sensor fusion?",
+  "options": [
+   "Combining information from multiple sensors",
+   "Using only the most accurate sensor",
+   "Making one sensor more powerful",
+   "Storing sensor readings for later"
+  ],
+  "correctAnswer": "Combining information from multiple sensors",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Sensor fusion combines several sensor readings to understand a situation.",
+  "explanation_speech_script": "Sensor fusion combines several sensor readings to understand a situation.",
+  "explanation_concept": "Sensor fusion combines several sensor readings to understand a situation.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765717_hkqq5",
+  "lesson": "Clues in the Dark",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "Which example uses sensor fusion?",
+  "options": [
+   "A phone combines GPS and motion readings",
+   "A camera takes one photo",
+   "A thermometer shows the temperature",
+   "A phone shows a saved map"
+  ],
+  "correctAnswer": "A phone combines GPS and motion readings",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "The phone combines two different sensors, GPS and motion. The other examples each use only one sensor or no sensor at all.",
+  "explanation_speech_script": "The phone combines two different sensors, GPS and motion. The other examples each use only one sensor or no sensor at all.",
+  "explanation_concept": "The phone combines two different sensors, GPS and motion. The other examples each use only one sensor or no sensor at all.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765719_tibl7",
+  "lesson": "Clues in the Dark",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "What should a navigation system combine to understand movement better?",
+  "options": [
+   "GPS location + motion sensor",
+   "GPS location only",
+   "Motion sensor only",
+   "Saved home address + time"
+  ],
+  "correctAnswer": "GPS location + motion sensor",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "GPS shows where the phone is and the motion sensor shows how it is moving. Combining both describes movement better than either one alone.",
+  "explanation_speech_script": "GPS shows where the phone is and the motion sensor shows how it is moving. Combining both describes movement better than either one alone.",
+  "explanation_concept": "GPS shows where the phone is and the motion sensor shows how it is moving. Combining both describes movement better than either one alone.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765721_r8tjo",
+  "lesson": "Clues in the Dark",
+  "unit": 2,
+  "type": "c4_concept_matcher",
+  "question": "Match each sensor clue to what it can tell a system.",
+  "options": null,
+  "correctAnswer": null,
+  "pairs": [
+   {
+    "left": "GPS",
+    "right": "Location"
+   },
+   {
+    "left": "Microphone",
+    "right": "Sound"
+   },
+   {
+    "left": "Temperature sensor",
+    "right": "Heat or cold"
+   }
+  ],
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Different sensors observe different parts of the same situation.",
+  "explanation_speech_script": "Different sensors observe different parts of the same situation.",
+  "explanation_concept": "Different sensors observe different parts of the same situation.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765722_39kjz",
+  "lesson": "Clues in the Dark",
+  "unit": 2,
+  "type": "c9_true_false",
+  "question": "Sensor fusion means every sensor must say exactly the same thing.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "correctAnswer": "false",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Sensor fusion is useful because different sensors can provide different but related information.",
+  "explanation_speech_script": "Sensor fusion is useful because different sensors can provide different but related information.",
+  "explanation_concept": "Sensor fusion is useful because different sensors can provide different but related information.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765723_gez1b",
+  "lesson": "Clues in the Dark",
+  "unit": 2,
+  "type": "c2_fill_in_blank",
+  "question": "Sensor [BLANK] combines readings from more than one sensor.",
+  "options": [
+   "fusion",
+   "memory",
+   "prediction",
+   "search"
+  ],
+  "correctAnswer": "fusion",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "The term sensor fusion means combining sensor information.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765725_8kz8n",
+  "lesson": "Clues in the Dark",
+  "unit": 2,
+  "type": "c16_eliminate_wrong",
+  "question": "Cross out the option that is NOT a sensor-fusion example.",
+  "options": [
+   "Use only GPS to decide everything",
+   "Combine GPS + motion + map information",
+   "Combine camera + radar in a smart vehicle",
+   "Combine sound + location in a search task"
+  ],
+  "correctAnswer": null,
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Using only GPS is one sensor, so it is not sensor fusion. The other three combine readings from more than one sensor.",
+  "explanation_speech_script": "Using only GPS is one sensor, so it is not sensor fusion. The other three combine readings from more than one sensor.",
+  "explanation_concept": "Using only GPS is one sensor, so it is not sensor fusion. The other three combine readings from more than one sensor.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765726_lijdo",
+  "lesson": "Clues in the Dark",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "A phone is inside a tunnel and GPS becomes weak. Why might another sensor help?",
+  "options": [
+   "It can give another clue about movement",
+   "It boosts the GPS signal in the tunnel",
+   "It guarantees the exact location",
+   "It switches the phone to a new map"
+  ],
+  "correctAnswer": "It can give another clue about movement",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Another sensor can add information when one source is weak.",
+  "explanation_speech_script": "Another sensor can add information when one source is weak.",
+  "explanation_concept": "Another sensor can add information when one source is weak.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765728_79bbp",
+  "lesson": "Clues in the Dark",
+  "unit": 2,
+  "type": "c6_timeline_sort",
+  "question": "Put the sensor-fusion idea in order.",
+  "options": null,
+  "correctAnswer": null,
+  "pairs": null,
+  "items": [
+   "Collect sensor readings",
+   "Compare the readings",
+   "Combine useful information",
+   "Understand the situation"
+  ],
+  "targetSentence": null,
+  "explanation_text": "Sensor readings are collected first, then compared and combined to help the system understand the situation.",
+  "explanation_speech_script": null,
+  "explanation_concept": null,
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ },
+ {
+  "id": "scr_1790638765729_41x17",
+  "lesson": "Clues in the Dark",
+  "unit": 2,
+  "type": "c1_multiple_choice",
+  "question": "Why is sensor fusion useful in a difficult environment?",
+  "options": [
+   "Different sensors can cover each other's weaknesses",
+   "The best sensor is used and the rest ignored",
+   "It always removes all uncertainty",
+   "More sensors always give a faster answer"
+  ],
+  "correctAnswer": "Different sensors can cover each other's weaknesses",
+  "pairs": null,
+  "items": null,
+  "targetSentence": null,
+  "explanation_text": "Combining sources can make the system better informed, although it does not guarantee perfection.",
+  "explanation_speech_script": "Combining sources can make the system better informed, although it does not guarantee perfection.",
+  "explanation_concept": "Combining sources can make the system better informed, although it does not guarantee perfection.",
+  "already_has_audio": {
+   "en": false,
+   "hi": false,
+   "mr": false
+  }
+ }
+]

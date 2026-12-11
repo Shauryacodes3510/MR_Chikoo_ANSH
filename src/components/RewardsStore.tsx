@@ -431,7 +431,7 @@ function RewardsStore({
   const [showChestModal, setShowChestModal] = useState(false);
   const [chestReward, setChestReward] = useState<{ title: string; subtitle: string; icon: string; valueText: string; } | null>(null);
   const [showHistoryModal, setShowHistoryModal] = useState(false);
-  const [showOpeningTransition, setShowOpeningTransition] = useState(true);
+  const [showOpeningTransition, setShowOpeningTransition] = useState(false);
   const isActionLockedRef = useRef(false);
 
   // Real countdown timer ticking down to midnight UTC
@@ -851,6 +851,33 @@ function RewardsStore({
       id="rewards-jackpot-showcase"
       className="w-full h-full text-white font-sans flex flex-col justify-start overflow-y-auto overflow-x-hidden relative select-none scrollbar-hide bg-gradient-to-b from-[#1b202e] via-[#0f121a] via-[#080911] to-[#000000]"
     >
+      {/* Crossed "CLOSED FOR MAINTENANCE" tape overlay: stays visible while scrolling, blocks clicks inside Rewards without blocking navigation */}
+      <div
+        aria-label="Rewards Vault Closed For Maintenance"
+        className="sticky top-0 left-0 w-full h-0 z-[80] pointer-events-none overflow-visible"
+      >
+        <div className="relative w-full h-[100dvh] flex items-center justify-center overflow-hidden pointer-events-none">
+          {/* Strip 1: bottom-left to top-right */}
+          <div
+            className="absolute w-[150%] py-2.5 sm:py-3 bg-[#ff4136] border-y-2 border-red-300/60 shadow-[0_10px_28px_rgba(0,0,0,0.65)] flex items-center justify-center -rotate-[24deg]"
+          >
+            <span className="text-white font-black text-sm sm:text-xl md:text-2xl tracking-[0.18em] uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)] whitespace-nowrap">
+              CLOSED FOR MAINTENANCE
+            </span>
+          </div>
+          {/* Strip 2: top-left to bottom-right */}
+          <div
+            className="absolute w-[150%] py-2.5 sm:py-3 bg-[#ff4136] border-y-2 border-red-300/60 shadow-[0_10px_28px_rgba(0,0,0,0.65)] flex items-center justify-center rotate-[24deg]"
+          >
+            <span className="text-white font-black text-sm sm:text-xl md:text-2xl tracking-[0.18em] uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)] whitespace-nowrap">
+              CLOSED FOR MAINTENANCE
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Rewards content: scrollable & visible, but interactions disabled while under maintenance */}
+      <div className="pointer-events-none flex-1 flex flex-col">
       {/* Fullscreen Opening Transition Animation */}
       <AnimatePresence>
         {showOpeningTransition && (
@@ -986,6 +1013,14 @@ function RewardsStore({
               </div>
             </div>
           </header>
+
+          {/* Coming Soon Tag */}
+          <div className="flex justify-center pt-1.5">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 text-[11px] font-black uppercase tracking-wider shadow-[0_0_12px_rgba(245,158,11,0.25)] backdrop-blur-md">
+              <Clock className="w-3 h-3" />
+              <span>Coming Soon</span>
+            </span>
+          </div>
         </div>
 
         {/* 4. Dual Tilted Marquee Ribbons (Mega Jackpot) */}
@@ -1645,6 +1680,7 @@ function RewardsStore({
           </div>
         )}
       </AnimatePresence>
+      </div>
 
     </div>
   );

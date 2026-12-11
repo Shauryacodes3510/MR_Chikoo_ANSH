@@ -10,7 +10,7 @@ export interface LanguageInfo {
 
 export const MASTER_LANGUAGE_CODE = 'en';
 
-export const SUPPORTED_LANGUAGES: LanguageInfo[] = [
+const ALL_LANGUAGES: LanguageInfo[] = [
   {
     code: 'en',
     name: 'English',
@@ -148,6 +148,18 @@ export const SUPPORTED_LANGUAGES: LanguageInfo[] = [
     region: 'International',
     sampleGreeting: 'مرحبا'
   }
+];
+
+/** Only languages with full content + narration audio are offered to users. */
+export const ENABLED_LANGUAGE_CODES = ['en', 'hi', 'mr'] as const;
+export const SUPPORTED_LANGUAGES: LanguageInfo[] = ALL_LANGUAGES.filter(l => (ENABLED_LANGUAGE_CODES as readonly string[]).includes(l.code));
+
+/** Narration (lesson audio) languages. Stored audio exists as en / hinglish / mr. */
+export type NarrationLanguage = 'en' | 'hi' | 'mr';
+export const NARRATION_LANGUAGES: { code: NarrationLanguage; name: string; nativeName: string }[] = [
+  { code: 'en', name: 'English', nativeName: 'English' },
+  { code: 'hi', name: 'Hindi', nativeName: 'हिन्दी' },
+  { code: 'mr', name: 'Marathi', nativeName: 'मराठी' },
 ];
 
 // Pre-warmed core UI strings for instantaneous instant-switch response

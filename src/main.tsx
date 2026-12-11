@@ -3,6 +3,21 @@ import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import VerifyCertificatePage from './components/certificate/VerifyCertificatePage';
 import './index.css';
+import { initAppPlatform } from './lib/appPlatform';
+import { initSignupAttribution } from './lib/signupAttribution';
+import { syncRobotsMeta } from './lib/robotsMeta';
+import { redirectWebSignupToMainSite } from './lib/mainSite';
+import { installGooglePlayAutoVerify } from './lib/certificate';
+
+// Android app: remember ?source=android (survives the Google login redirect) before anything else runs
+initAppPlatform();
+// Web browsers on learn.mrchikoo.com: signup / login / test happen on mrchikoo.com.
+redirectWebSignupToMainSite();
+// Marketing CTA params (utm_*, ref, name) -> localStorage, first-touch. Never touches ?source / chikoo_app_source.
+initSignupAttribution();
+// Default noindex; only exactly /signup becomes index,follow (/verify/* stays noindex)
+syncRobotsMeta();
+installGooglePlayAutoVerify();
 
 // Diagnostic: Intercept React duplicate key warnings safely
 if (import.meta.env.DEV) {

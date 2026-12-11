@@ -19,6 +19,7 @@ export default function AccountDeletionPage({ onLaunchApp }: AccountDeletionPage
   // Unauthenticated deletion request state
   const [requestEmail, setRequestEmail] = useState('');
   const [requestReason, setRequestReason] = useState('');
+  const [requestPhone, setRequestPhone] = useState('');
   const [isSubmittingRequest, setIsSubmittingRequest] = useState(false);
   const [ticketId, setTicketId] = useState<string | null>(null);
   const [requestError, setRequestError] = useState('');
@@ -108,13 +109,14 @@ export default function AccountDeletionPage({ onLaunchApp }: AccountDeletionPage
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           email: cleanEmail,
+          phone: requestPhone.trim() || undefined,
           reason: requestReason.trim()
         })
       });
 
       const data = await res.json();
-      if (data.success) {
-        setTicketId(data.ticketId || `DEL-CHK-${Math.floor(100000 + Math.random() * 900000)}`);
+      if (data.success && data.ticketId) {
+        setTicketId(data.ticketId);
       } else {
         setRequestError(data.error || 'Failed to submit request. Please try again.');
       }
@@ -221,7 +223,7 @@ export default function AccountDeletionPage({ onLaunchApp }: AccountDeletionPage
             <h2>Web Deletion Request Form (No Login Required)</h2>
           </div>
           <p className="text-slate-300 text-sm mb-6">
-            If you no longer have access to the app or prefer to request account deletion manually, submit your registered account email address below. Our support team processes all requests within 48 hours.
+            If you no longer have access to the app or prefer to request account deletion manually, submit your registered account email address below. We process every request within 30 days. If a parent shared a WhatsApp number for a Chikoo school or free test, add it too so we can delete that record.
           </p>
 
           {ticketId ? (
@@ -234,7 +236,7 @@ export default function AccountDeletionPage({ onLaunchApp }: AccountDeletionPage
                 Your request reference ticket ID is: <strong className="font-mono text-white text-sm bg-slate-950 px-2.5 py-1 rounded border border-slate-800">{ticketId}</strong>
               </p>
               <p className="text-xs text-slate-400">
-                A confirmation has been logged for <strong className="text-slate-200">{requestEmail}</strong>. Associated personal data will be completely scrubbed within 48 hours.
+                Your request for <strong className="text-slate-200">{requestEmail}</strong> has been saved. We will process it within 30 days.
               </p>
             </div>
           ) : (
@@ -255,6 +257,20 @@ export default function AccountDeletionPage({ onLaunchApp }: AccountDeletionPage
                   value={requestEmail}
                   onChange={(e) => setRequestEmail(e.target.value)}
                   placeholder="student@example.com"
+                  className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:outline-none focus:border-sky-500 transition-all"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                  WhatsApp / Phone Number (Optional)
+                </label>
+                <input
+                  type="tel"
+                  inputMode="tel"
+                  value={requestPhone}
+                  onChange={(e) => setRequestPhone(e.target.value)}
+                  placeholder="Only if it was given for a school / free test"
                   className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:outline-none focus:border-sky-500 transition-all"
                 />
               </div>
@@ -295,6 +311,9 @@ export default function AccountDeletionPage({ onLaunchApp }: AccountDeletionPage
               <li><strong className="text-white">Account Profile:</strong> User email, hashed password, display name, avatar, and settings.</li>
               <li><strong className="text-white">Learning History:</strong> Completed units, node progress, quiz attempt scores, XP logs, and streak metrics.</li>
               <li><strong className="text-white">Gamification Rewards:</strong> Cosmic cookies, energy states, claim logs, and leaderboard rankings.</li>
+              <li><strong className="text-white">Certificate:</strong> The name, photo and score on your AI Skills Certificate, and the uploaded photo file.</li>
+              <li><strong className="text-white">Purchase records we store:</strong> Our record of your certificate purchase (Google Play in the app, Razorpay on the website). Google and Razorpay keep their own transaction records under their own policies.</li>
+              <li><strong className="text-white">AI reports:</strong> Any reports you sent about Chikoo's AI answers.</li>
             </ul>
           </div>
 
@@ -325,8 +344,16 @@ export default function AccountDeletionPage({ onLaunchApp }: AccountDeletionPage
       <footer className="border-t border-slate-800 bg-slate-900/40 py-8 px-6 text-center text-xs text-slate-500">
         <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <span>© {new Date().getFullYear()} Chikoo. All rights reserved.</span>
-          <div className="flex items-center gap-4 text-slate-400 font-medium">
+          <div className="flex items-center justify-center flex-wrap gap-x-4 gap-y-2 text-slate-400 font-medium">
+            <a href="/about-us" className="hover:text-sky-400 transition-colors">About Us</a>
+            <span>•</span>
+            <a href="/contact" className="hover:text-sky-400 transition-colors">Contact Us</a>
+            <span>•</span>
+            <a href="/terms" className="hover:text-sky-400 transition-colors">Terms & Conditions</a>
+            <span>•</span>
             <a href="/privacy-policy" className="hover:text-sky-400 transition-colors">Privacy Policy</a>
+            <span>•</span>
+            <a href="/refund-policy" className="hover:text-sky-400 transition-colors">Refund Policy</a>
             <span>•</span>
             <a href="/delete-account" className="hover:text-sky-400 transition-colors">Account Deletion</a>
           </div>

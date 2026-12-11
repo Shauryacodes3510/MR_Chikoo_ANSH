@@ -75,6 +75,15 @@ export const en: TranslationDictionary = {
   'profile.cadet': 'Space Cadet',
   'profile.language': 'Interface Language',
   'settings.language': 'Language',
+  'settings.title': 'Settings',
+  'settings.app_language': 'App Language',
+  'settings.app_language_hint': 'Changes all menus and text in the app',
+  'settings.narration_language': 'Narration Language',
+  'settings.narration_language_hint': 'Language of the lesson voice (audio)',
+  'settings.same_as_app': 'Same as app',
+  'settings.theme': 'Theme',
+  'settings.account': 'Account',
+  'settings.music': 'Music',
 };
 
 export const hi: TranslationDictionary = {
@@ -149,6 +158,15 @@ export const hi: TranslationDictionary = {
   'profile.cadet': 'अंतरिक्ष कैडेट',
   'profile.language': 'इंटरफ़ेस भाषा',
   'settings.language': 'भाषा',
+  'settings.title': 'सेटिंग्स',
+  'settings.app_language': 'ऐप की भाषा',
+  'settings.app_language_hint': 'ऐप के सभी मेनू और टेक्स्ट की भाषा बदलती है',
+  'settings.narration_language': 'आवाज़ (नैरेशन) की भाषा',
+  'settings.narration_language_hint': 'पाठ में सुनाई देने वाली आवाज़ की भाषा',
+  'settings.same_as_app': 'ऐप जैसी',
+  'settings.theme': 'थीम',
+  'settings.account': 'खाता',
+  'settings.music': 'संगीत',
 };
 
 export const mr: TranslationDictionary = {
@@ -223,6 +241,15 @@ export const mr: TranslationDictionary = {
   'profile.cadet': 'स्पेस कॅडेट',
   'profile.language': 'भाषा निवडा',
   'settings.language': 'भाषा',
+  'settings.title': 'सेटिंग्ज',
+  'settings.app_language': 'ॲपची भाषा',
+  'settings.app_language_hint': 'ॲपमधील सर्व मेनू आणि मजकुराची भाषा बदलते',
+  'settings.narration_language': 'आवाजाची (निवेदनाची) भाषा',
+  'settings.narration_language_hint': 'धड्यातील आवाजाची भाषा',
+  'settings.same_as_app': 'ॲपप्रमाणे',
+  'settings.theme': 'थीम',
+  'settings.account': 'खाते',
+  'settings.music': 'संगीत',
 };
 
 export const gu: TranslationDictionary = {

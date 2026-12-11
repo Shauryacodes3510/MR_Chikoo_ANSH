@@ -1,5 +1,7 @@
-import express from "express";
+import express, { type Request } from "express";
 import { registerPaymentRoutes } from "./server_payments";
+import { registerGooglePlayRoutes } from "./server_google_play";
+import { registerAccountRoutes } from "./server_account";
 import crypto from "crypto";
 import path from "path";
 import fs from "fs";
@@ -26,11 +28,42 @@ import {
 } from "./src/lib/serverLessonPipeline";
 import { generateDirectChikooLesson } from "./src/lib/serverDirectLessonGenerator";
 import { registerCopilotRoutes } from "./src/lib/copilot/server/routes";
-import { generateSitemapXml, generateRobotsTxt, CHIKOO_PLATFORM_SEO } from "./src/lib/seoRegistry";
-import { resolveSeoForPath, injectSeoIntoHtml } from "./src/lib/serverSeo";
+import { CHIKOO_PLATFORM_SEO } from "./src/lib/seoRegistry";
+import { resolveSeoForPath, injectSeoIntoHtml, type SeoRenderResult } from "./src/lib/serverSeo";
 import { redis, CACHE_TTL } from "./src/lib/redis";
 import { getISTWeekStart } from "./src/lib/questConfig";
 import { logProductionError } from "./src/lib/errorUtils";
+import { createAiRateLimiter } from "./src/lib/aiRateLimit";
+
+// App SEO. The app is served on two hosts:
+//  - mrchikoo.com: the web/ (Next.js) service proxies app routes (/signup, /test, /app, /api, ...)
+//    here, with X-Forwarded-Host: mrchikoo.com. Web users sign up, take the test and pay here.
+//  - learn.mrchikoo.com: mapped straight to this service (Android app).
+// Everything is noindex except /signup on mrchikoo.com. Kept in sync with index.html
+// (inline robots script) and src/lib/robotsMeta.ts.
+const APP_INDEXABLE_PATH = "/signup";
+const MAIN_PUBLIC_HOST = "mrchikoo.com";
+const APP_ROBOTS_TXT = "User-agent: *\nAllow: /\n";
+
+/** Host the visitor actually used (X-Forwarded-Host from the mrchikoo.com proxy, else Host). */
+function publicHostOf(req: Request): string {
+  const fwd = req.headers['x-forwarded-host'];
+  const raw = (Array.isArray(fwd) ? fwd[0] : fwd) || req.get('host') || '';
+  return String(raw).split(',')[0].trim().toLowerCase().replace(/:\d+$/, '');
+}
+
+function isIndexableRequest(req: Request): boolean {
+  return req.path === APP_INDEXABLE_PATH && publicHostOf(req) === MAIN_PUBLIC_HOST;
+}
+
+function applyAppHostRobots(seo: SeoRenderResult, indexable: boolean, baseUrl: string): SeoRenderResult {
+  return {
+    ...seo,
+    noindex: !indexable,
+    // Self-canonical on this host only (never a mrchikoo.com marketing URL); /signup drops utm params.
+    canonicalUrl: indexable ? `${baseUrl}${APP_INDEXABLE_PATH}` : seo.canonicalUrl,
+  };
+}
 
 dotenv.config();
 
@@ -147,6 +180,11 @@ async function startServer() {
 
     // 9. X-DNS-Prefetch-Control
     res.setHeader("X-DNS-Prefetch-Control", "off");
+
+    // 10. App host is not for search engines (except /signup). On Vercel, vercel.json sets this header.
+    if (!process.env.VERCEL && !isIndexableRequest(req)) {
+      res.setHeader("X-Robots-Tag", "noindex");
+    }
 
     next();
   });
@@ -311,8 +349,13 @@ async function startServer() {
     }
   }
 
-  // In-memory rate limiter and auth verification for AI / generation endpoints
-  const aiRateLimitMap = new Map<string, { count: number; resetAt: number }>();
+  // AI / generation endpoint rate limiter: Redis when available, in-memory fixed window otherwise
+  const aiRateLimiter = createAiRateLimiter({
+    getRedis: () => redis,
+    windowSeconds: 60,
+    redisTimeoutMs: 2000,
+    onRedisError: (operation, err) => logProductionError(operation, 'server.app.ts', 'network', err),
+  });
 
   // Normalize and hash raw IP addresses securely using HMAC-SHA256 with production secret validation
   function getNormalizedIpHash(req: express.Request): string {
@@ -361,37 +404,10 @@ async function startServer() {
     }
 
     const identifier = userId ? `user:${userId}` : `ip_hash:${getNormalizedIpHash(req)}`;
-    const key = `ratelimit:ai:${identifier}`;
-    const windowSeconds = 60;
-
-    const rateLimitLuaScript = `
-      local current = redis.call('INCR', KEYS[1])
-      if current == 1 then
-          redis.call('EXPIRE', KEYS[1], ARGV[1])
-      end
-      return current
-    `;
-
-    try {
-      if (!redis) {
-        logProductionError('redis_rate_limit_unavailable', 'server.app.ts', 'network', new Error("Redis client is null"));
-        res.status(503).json({ success: false, error: "Service temporarily unavailable due to high load. Please try again later." });
-        return false;
-      }
-
-      const result = await Promise.race([
-        redis.eval(rateLimitLuaScript, 1, key, windowSeconds),
-        new Promise((_, reject) => setTimeout(() => reject(new Error("Redis operation timeout")), 2000))
-      ]) as any;
-
-      const currentCount = Number(result) || 1;
-      if (currentCount > maxRequests) {
-        res.status(429).json({ success: false, error: "Rate limit exceeded: Too many AI requests. Please wait a minute." });
-        return false;
-      }
-    } catch (redisErr) {
-      logProductionError('redis_rate_limit_error', 'server.app.ts', 'network', redisErr);
-      res.status(503).json({ success: false, error: "Service temporarily unavailable due to high load. Please try again later." });
+    // Redis null / error / timeout falls back to the in-memory limiter inside check(); never a 503.
+    const { allowed } = await aiRateLimiter.check(identifier, maxRequests);
+    if (!allowed) {
+      res.status(429).json({ success: false, error: "Rate limit exceeded: Too many AI requests. Please wait a minute." });
       return false;
     }
 
@@ -403,94 +419,16 @@ async function startServer() {
   // Health check endpoint
   // Razorpay: create-order / verify / webhook (see server_payments.ts)
   registerPaymentRoutes(app, getSupabaseServer);
+  // Google Play Billing (Android app): verify + unlock + acknowledge (see server_google_play.ts)
+  registerGooglePlayRoutes(app, getSupabaseServer);
 
   app.get("/api/health", (req, res) => {
     res.setHeader("Content-Type", "application/json");
     res.json({ status: "ok", timestamp: new Date().toISOString() });
   });
 
-  // Account Deletion Endpoints (Google Play Console Policy Compliance)
-  app.post("/api/account/delete", async (req, res) => {
-    res.setHeader("Content-Type", "application/json");
-
-    // 1. Enforce strict Bearer token authorization
-    const authHeader = req.headers.authorization;
-    if (!authHeader || !authHeader.startsWith("Bearer ")) {
-      return res.status(401).json({ success: false, error: "Unauthorized: Missing authentication token." });
-    }
-
-    const token = authHeader.replace(/^Bearer\s+/i, '').trim();
-    if (!token) {
-      return res.status(401).json({ success: false, error: "Unauthorized: Invalid authentication token." });
-    }
-
-    const client = getSupabaseServer();
-    if (!client) {
-      return res.status(503).json({ success: false, error: "Database not configured" });
-    }
-
-    try {
-      // 2. Verify identity with Supabase Auth
-      const { data: { user }, error: authError } = await client.auth.getUser(token);
-      if (authError || !user || !user.id) {
-        return res.status(401).json({ success: false, error: "Unauthorized: Invalid or expired session." });
-      }
-
-      // 3. Derive target account strictly from verified authenticated user
-      const targetUserId = user.id;
-      const targetUserEmail = (user.email || '').toLowerCase().trim();
-
-      console.log(`[Account Deletion] Verified deletion request for authenticated user ID: ${targetUserId} (${targetUserEmail})`);
-
-      // 4. Scrub related user data across application tables
-      await Promise.allSettled([
-        client.from("profiles").delete().eq("id", targetUserId),
-        client.from("user_world_progress").delete().eq("user_id", targetUserId),
-        client.from("spin_wheel_claims").delete().eq("user_id", targetUserId),
-        client.from("user_bookmarks").delete().eq("user_id", targetUserId),
-        client.from("user_lesson_progress").delete().eq("user_id", targetUserId),
-        client.from("user_challenge_progress").delete().eq("user_id", targetUserId),
-        client.from("spin_wheel_daily_usage").delete().eq("user_id", targetUserId)
-      ]);
-
-      // 5. Delete Auth user via Supabase admin API
-      try {
-        if (client.auth?.admin?.deleteUser) {
-          await client.auth.admin.deleteUser(targetUserId);
-          console.log(`[Account Deletion] Auth user deleted via admin API: ${targetUserId}`);
-        }
-      } catch (authDeleteErr) {
-        console.warn("[Account Deletion] Auth admin deleteUser warning:", authDeleteErr);
-      }
-
-      return res.json({
-        success: true,
-        message: "Account and associated personal data deleted successfully."
-      });
-    } catch (err: any) {
-      console.error("[Account Deletion Error]:", err);
-      return res.status(500).json({ success: false, error: err?.message || "Failed to process account deletion." });
-    }
-  });
-
-  app.post("/api/account/request-deletion", async (req, res) => {
-    res.setHeader("Content-Type", "application/json");
-    const { email, reason } = req.body || {};
-
-    if (!email || typeof email !== 'string' || !email.includes('@')) {
-      return res.status(400).json({ success: false, error: "Valid account email is required." });
-    }
-
-    const cleanEmail = email.toLowerCase().trim();
-    const ticketId = `DEL-CHK-${Math.floor(100000 + Math.random() * 900000)}`;
-    console.log(`[Account Deletion Ticket Logged] Ticket: ${ticketId}, Email: ${cleanEmail}, Reason: ${reason || 'N/A'}`);
-
-    return res.json({
-      success: true,
-      ticketId,
-      message: `Account deletion request logged under reference ${ticketId}. Associated data will be processed within 48 hours.`
-    });
-  });
+  // Account deletion + deletion requests + AI reports (see server_account.ts)
+  registerAccountRoutes(app, getSupabaseServer, getNormalizedIpHash);
 
   // Admin route protection middleware
   app.use("/api/admin", async (req, res, next) => {
@@ -572,20 +510,90 @@ async function startServer() {
   const CURRICULUM_CACHE_TTL_MS = 60 * 1000; // 60 seconds TTL
 
   app.get("/api/database/curriculum", async (req, res) => {
+    const startMs = Date.now();
     res.setHeader("Content-Type", "application/json");
-    res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+    const isLight = req.query.light === '1' || req.query.light === 'true';
+    res.setHeader(
+      "Cache-Control",
+      isLight ? "public, s-maxage=60, stale-while-revalidate=600" : "no-cache, no-store, must-revalidate"
+    );
 
     const forceFresh = req.query.fresh === 'true' || req.query.fresh === '1';
+    const redisKey = isLight ? 'curriculum_light' : 'curriculum_data';
 
     // Try Redis cache
     if (!forceFresh && redis) {
       try {
-        const cached = await redis.get('curriculum_data');
+        const cached = await redis.get(redisKey);
         if (cached) {
+          const elapsedMs = Date.now() - startMs;
+          const bytes = Buffer.byteLength(cached, 'utf8');
+          res.setHeader("Server-Timing", `redis;dur=${elapsedMs}`);
+          console.log(`[Curriculum${isLight ? ':light' : ''}] redis hit: ${bytes} bytes in ${elapsedMs}ms`);
           return res.json(JSON.parse(cached));
         }
       } catch (err) {
         logProductionError('redis_get', 'server.ts', 'network', err);
+      }
+    }
+
+    if (isLight) {
+      try {
+        const client = getSupabaseServer();
+        if (!client) {
+          return res.status(503).json({ success: false, error: "Database not configured" });
+        }
+
+        const LIGHT_COLS_PRIMARY = "id, module_id, learning_path_id, title, description, difficulty, xp_reward, order_index";
+        const LIGHT_COLS_FALLBACK = "id, module_id, title, description, difficulty, xp_reward, order_index";
+
+        const [modulesRes, lessonsRes] = await Promise.all([
+          client.from("modules").select("*").order("order", { ascending: true }),
+          client.from("lessons").select(LIGHT_COLS_PRIMARY).order("order_index", { ascending: true })
+        ]);
+
+        let modulesData: any[] = modulesRes.data || [];
+        let lessonsData: any[] = lessonsRes.data || [];
+
+        if (modulesRes.error && modulesData.length === 0) {
+          const mRetry = await client.from("modules").select("*");
+          modulesData = mRetry.data || [];
+        }
+
+        if (lessonsRes.error) {
+          const lRetry = await client
+            .from("lessons")
+            .select(LIGHT_COLS_FALLBACK)
+            .order("order_index", { ascending: true });
+          if (lRetry.error) {
+            const lRetry2 = await client.from("lessons").select(LIGHT_COLS_FALLBACK);
+            lessonsData = lRetry2.data || [];
+          } else {
+            lessonsData = lRetry.data || [];
+          }
+        }
+
+        const responsePayload = {
+          success: true,
+          light: true,
+          modules: modulesData,
+          lessons: lessonsData
+        };
+        const payloadJson = JSON.stringify(responsePayload);
+        const bytes = Buffer.byteLength(payloadJson, 'utf8');
+        const elapsedMs = Date.now() - startMs;
+        res.setHeader("Server-Timing", `db;dur=${elapsedMs}`);
+        console.log(`[Curriculum:light] fresh: ${bytes} bytes in ${elapsedMs}ms`);
+
+        if (lessonsData.length > 0) {
+          await redis?.set('curriculum_light', payloadJson, 'EX', CACHE_TTL).catch(err => logProductionError('redis_set', 'server.ts', 'network', err));
+        }
+
+        return res.json(responsePayload);
+      } catch (err: any) {
+        logProductionError('fetch_curriculum_light', 'server.ts', 'server', err);
+        console.error("[Curriculum:light Fetch Error]:", err);
+        return res.status(500).json({ success: false, error: err?.message || "Failed to fetch light curriculum" });
       }
     }
 
@@ -652,8 +660,14 @@ async function startServer() {
       };
       if (warnings.length > 0) responsePayload.warnings = warnings;
 
+      const payloadJson = JSON.stringify(responsePayload);
+      const bytes = Buffer.byteLength(payloadJson, 'utf8');
+      const elapsedMs = Date.now() - startMs;
+      res.setHeader("Server-Timing", `db;dur=${elapsedMs}`);
+      console.log(`[Curriculum] fresh: ${bytes} bytes in ${elapsedMs}ms`);
+
       if (lessonsData.length > 0) {
-        await redis?.set('curriculum_data', JSON.stringify(responsePayload), 'EX', CACHE_TTL).catch(err => logProductionError('redis_set', 'server.ts', 'network', err));
+        await redis?.set('curriculum_data', payloadJson, 'EX', CACHE_TTL).catch(err => logProductionError('redis_set', 'server.ts', 'network', err));
       }
 
       return res.json(responsePayload);
@@ -667,6 +681,7 @@ async function startServer() {
   // Get single lesson by id with server credentials
   app.get("/api/database/lessons/:id", async (req, res) => {
     res.setHeader("Content-Type", "application/json");
+    res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
     try {
       const client = getSupabaseServer();
       if (!client) {
@@ -762,7 +777,7 @@ async function startServer() {
       return res.status(403).json({ success: false, error: "Unauthorized: Admin access required" });
     }
     res.setHeader("Content-Type", "application/json");
-    await redis?.del('curriculum_data').catch(err => logProductionError('redis_del', 'server.ts', 'network', err));
+    await redis?.del('curriculum_data', 'curriculum_light').catch(err => logProductionError('redis_del', 'server.ts', 'network', err));
 
     const lessonData = req.body;
     if (!lessonData || !lessonData.id || !lessonData.module_id) {
@@ -833,7 +848,7 @@ async function startServer() {
     }
     try {
       curriculumMemoryCache = null;
-      await redis?.del('curriculum_data').catch(err => logProductionError('redis_del', 'server.ts', 'network', err));
+      await redis?.del('curriculum_data', 'curriculum_light').catch(err => logProductionError('redis_del', 'server.ts', 'network', err));
       const client = getSupabaseServer();
       if (!client) {
         return res.json({ success: true, localOnly: true, module: modData });
@@ -864,7 +879,7 @@ async function startServer() {
     }
     try {
       curriculumMemoryCache = null;
-      await redis?.del('curriculum_data').catch(err => logProductionError('redis_del', 'server.ts', 'network', err));
+      await redis?.del('curriculum_data', 'curriculum_light').catch(err => logProductionError('redis_del', 'server.ts', 'network', err));
       const client = getSupabaseServer();
       if (!client) {
         return res.json({ success: true, localOnly: true, count: modules.length });
@@ -1314,7 +1329,7 @@ Strict Requirements:
     }
 
     // Invalidate server-side curriculum cache immediately
-    await redis?.del('curriculum_data').catch(err => logProductionError('redis_del', 'server.ts', 'network', err));
+    await redis?.del('curriculum_data', 'curriculum_light').catch(err => logProductionError('redis_del', 'server.ts', 'network', err));
 
     try {
       const client = getSupabaseServer();
@@ -1362,7 +1377,7 @@ Strict Requirements:
       return res.status(400).json({ success: false, error: "Lesson ID is required" });
     }
 
-    await redis.del('curriculum_data').catch(console.error);
+    await redis.del('curriculum_data', 'curriculum_light').catch(console.error);
 
     try {
       const client = getSupabaseServer();
@@ -1376,6 +1391,7 @@ Strict Requirements:
         console.error(`[Supabase Server] Error deleting lesson ${lessonId}:`, error);
         return res.status(500).json({ success: false, error: error.message });
       }
+      await client.from("lesson_screen_audio").delete().eq("lesson_id", lessonId).catch(() => {});
 
       console.log(`[Supabase Server] Lesson '${lessonId}' successfully deleted.`);
       return res.json({ success: true, deletedId: lessonId });
@@ -1391,7 +1407,7 @@ Strict Requirements:
       return res.status(403).json({ success: false, error: "Unauthorized: Admin access required" });
     }
     res.setHeader("Content-Type", "application/json");
-    await redis?.del('curriculum_data').catch(err => logProductionError('redis_del', 'server.ts', 'network', err));
+    await redis?.del('curriculum_data', 'curriculum_light').catch(err => logProductionError('redis_del', 'server.ts', 'network', err));
     return res.json({ success: true, message: "Curriculum cache cleared" });
   });
 
@@ -3556,7 +3572,7 @@ Tone Guidelines:
   });
 
   // AI Copilot v1 (Wave 2): /api/copilot/ask | action | audit (admin only, nothing is saved server-side)
-  registerCopilotRoutes(app, { isAdmin });
+  registerCopilotRoutes(app, { isAdmin, rateLimit: checkAiRateLimitAndAuth });
 
   // Admin High-Quality TTS Generation Pipeline:
   // Strictly uses the actual screen text approved by admin without AI rewriting.
@@ -5035,31 +5051,17 @@ Return your response as a JSON object with a single "messages" field which is an
     return undefined;
   }
 
-  // GET /robots.txt
+  // GET /robots.txt — app host: allow crawling (so crawlers can see the noindex signals), no sitemap.
   app.get("/robots.txt", (req, res) => {
-    const protocol = req.headers['x-forwarded-proto'] || req.protocol || 'https';
-    const host = req.headers['x-forwarded-host'] || req.get('host') || 'chikoo.ai';
-    const baseUrl = `${protocol}://${host}`;
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
     res.setHeader("Cache-Control", "public, max-age=86400");
-    res.send(generateRobotsTxt(baseUrl));
+    res.send(APP_ROBOTS_TXT);
   });
 
-  // GET /sitemap.xml
-  app.get("/sitemap.xml", async (req, res) => {
-    try {
-      const protocol = req.headers['x-forwarded-proto'] || req.protocol || 'https';
-      const host = req.headers['x-forwarded-host'] || req.get('host') || 'chikoo.ai';
-      const baseUrl = `${protocol}://${host}`;
-      const dynamicModules = await getDynamicModulesForSeo();
-      const sitemap = generateSitemapXml(baseUrl, dynamicModules);
-      res.setHeader("Content-Type", "application/xml; charset=utf-8");
-      res.setHeader("Cache-Control", "public, max-age=3600, stale-while-revalidate=86400");
-      res.send(sitemap);
-    } catch (err: any) {
-      console.error("[SEO Error] Failed generating sitemap.xml:", err);
-      res.status(500).send("Failed to generate sitemap.");
-    }
+  // GET /sitemap.xml — the app host has no sitemap (the marketing sitemap is https://mrchikoo.com/sitemap.xml).
+  // Explicit 404 so the SPA fallback below doesn't answer with index.html.
+  app.get("/sitemap.xml", (req, res) => {
+    res.status(404).type("text/plain").send("Not found");
   });
 
   // =========================================================================
@@ -5124,7 +5126,11 @@ Return your response as a JSON object with a single "messages" field which is an
       "/learn", 
       "/learn/*",
       "/privacy-policy",
-      "/delete-account"
+      "/delete-account",
+      "/terms",
+      "/refund-policy",
+      "/contact",
+      "/about-us"
     ], async (req, res, next) => {
       try {
         if (req.path.startsWith('/api') || req.originalUrl.startsWith('/api')) {
@@ -5134,7 +5140,7 @@ Return your response as a JSON object with a single "messages" field which is an
         const host = req.headers['x-forwarded-host'] || req.get('host') || 'chikoo.ai';
         const baseUrl = `${protocol}://${host}`;
         const dynamicModules = await getDynamicModulesForSeo();
-        const seo = resolveSeoForPath(req.path, dynamicModules, baseUrl);
+        const seo = applyAppHostRobots(resolveSeoForPath(req.path, dynamicModules, baseUrl), isIndexableRequest(req), baseUrl);
 
         const templatePath = path.resolve(process.cwd(), 'index.html');
         let template = fs.readFileSync(templatePath, 'utf-8');
@@ -5179,7 +5185,7 @@ Return your response as a JSON object with a single "messages" field which is an
       const host = req.headers['x-forwarded-host'] || req.get('host') || 'chikoo.ai';
       const baseUrl = `${protocol}://${host}`;
       const dynamicModules = await getDynamicModulesForSeo();
-      const seo = resolveSeoForPath(req.path, dynamicModules, baseUrl);
+      const seo = applyAppHostRobots(resolveSeoForPath(req.path, dynamicModules, baseUrl), isIndexableRequest(req), baseUrl);
 
       const indexPath = path.join(distPath, 'index.html');
       if (fs.existsSync(indexPath)) {

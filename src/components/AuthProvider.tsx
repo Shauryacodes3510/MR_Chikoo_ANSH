@@ -2,6 +2,7 @@ import { createContext, useContext, useState, useEffect, ReactNode } from 'react
 import { supabase, isSupabaseConfigured, clearUserSessionData } from '../lib/supabase';
 import { progressService } from '../lib/progressService';
 import { schoolService } from '../lib/schoolService';
+import { setSharedLoggedIn } from '../lib/sharedLoginCookie';
 
 interface AuthContextType {
   sessionUser: string | null;
@@ -172,6 +173,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     };
   }, []);
+
+  // Tell mrchikoo.com (marketing site) whether to show "Open the app" instead of signup CTAs.
+  useEffect(() => {
+    if (isRestoringSession) return;
+    setSharedLoggedIn(!!sessionUser);
+  }, [sessionUser, isRestoringSession]);
 
   const logout = async () => {
     if (isSupabaseConfigured && supabase) {

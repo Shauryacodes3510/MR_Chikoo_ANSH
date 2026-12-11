@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Lesson } from '../lib/curriculumTypes';
 import { preloadLessonAssets } from '../lib/lessonPreloader';
 import { fetchLessonContentById } from '../lib/curriculumLoader';
-import { getFifteenPremiumChallenges } from '../lib/premiumChallengesGenerator';
 import { soundManager } from '../lib/sounds';
 import { CHIKOO_CLOUD_MASCOT_URL } from './CloudTransition';
 
@@ -27,13 +26,14 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
   onReady,
   onFinished,
   onCancel,
-  maxTimeoutMs = 3000
+  maxTimeoutMs = 10000
 }) => {
   const [phase, setPhase] = useState<CloudPhase>('entering');
   const [mounted, setMounted] = useState(false);
   const [progress, setProgress] = useState(0);
   const [displayProgress, setDisplayProgress] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  const [retryCount, setRetryCount] = useState(0);
 
   const timersRef = useRef<NodeJS.Timeout[]>([]);
   const hasTriggeredReady = useRef(false);
@@ -111,7 +111,7 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
     hasTriggeredFinish.current = false;
     clearAllTimers();
     setError(null);
-    setProgress(15);
+    setProgress(10);
 
     const runLoader = async () => {
       const requestUuid = typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `req_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
@@ -124,124 +124,42 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
       let fullLesson: Lesson | null = null;
       const initialLessonVal = initialLessonRef.current;
 
-      // 1. Check if initialLesson was directly provided and valid
-      if (initialLessonVal && initialLessonVal.id) {
-        const endTimeMs = performance.now();
-        const endTimeIso = new Date().toISOString();
-        const durationMs = Math.round(endTimeMs - startTimeMs);
-
-        console.log(`[LessonTransition][${requestUuid}] ℹ️ initialLesson provided directly via props at ${endTimeIso}`);
+      // 1. Use initialLesson directly ONLY if it has real challenges and is not a light stub
+      if (
+        initialLessonVal &&
+        initialLessonVal.id &&
+        Array.isArray(initialLessonVal.challenges) &&
+        initialLessonVal.challenges.length > 0 &&
+        !initialLessonVal.isLight
+      ) {
         fullLesson = { ...initialLessonVal };
-        if (!fullLesson.challenges || fullLesson.challenges.length === 0) {
-          console.warn(`[LessonTransition][${requestUuid}] ⚠️ initialLesson had 0 challenges. Generating 15 premium challenges for "${fullLesson.title}"`);
-          fullLesson.challenges = getFifteenPremiumChallenges(fullLesson.id, fullLesson.title || 'AI Lesson');
-        }
-
-        const idMatch = fullLesson.id.toLowerCase() === lessonId.toLowerCase() || fullLesson.id === lessonId;
-        const screenContentValid = Array.isArray(fullLesson.challenges) && fullLesson.challenges.length > 0;
-
-        console.log(`[LessonTransition][${requestUuid}] 📊 PROPS LESSON VALIDATION RESULTS:`, {
-          requestUuid,
-          startTimeIso,
-          responseTimeIso: endTimeIso,
-          durationMs,
-          targetLessonId: lessonId,
-          returnedLessonId: fullLesson.id,
-          idMatch,
-          title: fullLesson.title,
-          titleValid: !!fullLesson.title && fullLesson.title.trim().length > 0,
-          screenCount: fullLesson.challenges.length,
-          screenContentValid,
-          screenTypes: fullLesson.challenges.map(c => c.type || 'unknown'),
-          source: 'Props'
-        });
-
         setProgress(40);
       } else {
-        // 2. Fetch content via fetchLessonContentById
+        // 2. Fetch full lesson content via fetchLessonContentById
         try {
           console.log(`[LessonTransition][${requestUuid}] 📡 Requesting fetchLessonContentById for ID="${lessonId}"...`);
           const fetched = await fetchLessonContentById(lessonId, { requestUuid, startTimeMs });
-          const endTimeMs = performance.now();
-          const endTimeIso = new Date().toISOString();
-          const durationMs = Math.round(endTimeMs - startTimeMs);
-
+          if (!isMounted) return;
           fullLesson = fetched;
-
-          if (!fullLesson.challenges || fullLesson.challenges.length === 0) {
-            console.warn(`[LessonTransition][${requestUuid}] ⚠️ Fetched lesson had 0 challenges. Generating 15 premium challenges for "${fullLesson.title}"`);
-            fullLesson.challenges = getFifteenPremiumChallenges(fullLesson.id, fullLesson.title || 'AI Lesson');
-          }
-
-          const idMatch = fullLesson.id.toLowerCase() === lessonId.toLowerCase() || fullLesson.id === lessonId;
-          const screenContentValid = Array.isArray(fullLesson.challenges) && fullLesson.challenges.length > 0;
-
-          console.log(`[LessonTransition][${requestUuid}] 📊 FETCHED LESSON VALIDATION RESULTS:`, {
-            requestUuid,
-            startTimeIso,
-            responseTimeIso: endTimeIso,
-            durationMs,
-            targetLessonId: lessonId,
-            returnedLessonId: fullLesson.id,
-            idMatch,
-            title: fullLesson.title,
-            titleValid: !!fullLesson.title && fullLesson.title.trim().length > 0,
-            screenCount: fullLesson.challenges.length,
-            screenContentValid,
-            screenTypes: fullLesson.challenges.map(c => c.type || 'unknown'),
-            source: 'fetchLessonContentById'
-          });
-
           setProgress(40);
         } catch (err: any) {
-          const endTimeMs = performance.now();
-          const endTimeIso = new Date().toISOString();
-          const durationMs = Math.round(endTimeMs - startTimeMs);
-
-          console.error(`[LessonTransition][${requestUuid}] ❌ Content fetch exception at ${endTimeIso} after ${durationMs}ms:`, err);
-          fullLesson = {
-            id: lessonId,
-            title: lessonId.replace(/[_-]/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
-            description: 'Explore and master this interactive lesson.',
-            difficulty: 'Easy',
-            xpReward: 50,
-            challenges: getFifteenPremiumChallenges(lessonId, lessonId)
-          };
-
-          console.log(`[LessonTransition][${requestUuid}] 📊 EXCEPTION FALLBACK LESSON VALIDATION RESULTS:`, {
-            requestUuid,
-            startTimeIso,
-            responseTimeIso: endTimeIso,
-            durationMs,
-            targetLessonId: lessonId,
-            returnedLessonId: fullLesson.id,
-            idMatch: true,
-            title: fullLesson.title,
-            titleValid: true,
-            screenCount: fullLesson.challenges.length,
-            screenContentValid: true,
-            screenTypes: fullLesson.challenges.map(c => c.type || 'unknown'),
-            source: 'Exception Fallback'
-          });
-
-          setProgress(40);
+          if (!isMounted) return;
+          console.error(`[LessonTransition][${requestUuid}] ❌ Content fetch failed:`, err);
+          setError(err?.message || 'Unable to load lesson. Please check your connection and try again.');
+          return;
         }
       }
 
-      if (!fullLesson) {
-        fullLesson = {
-          id: lessonId,
-          title: 'AI Adventure',
-          description: 'Master AI concepts through hands-on challenges.',
-          difficulty: 'Easy',
-          xpReward: 50,
-          challenges: getFifteenPremiumChallenges(lessonId, 'AI Adventure')
-        };
+      if (!fullLesson || !Array.isArray(fullLesson.challenges) || fullLesson.challenges.length === 0) {
+        if (isMounted) {
+          setError('Lesson content is currently unavailable. Please try again.');
+        }
+        return;
       }
 
       console.log(`[LessonTransition][${requestUuid}] 🏁 Final Resolved Lesson: ID="${fullLesson.id}", Title="${fullLesson.title}", TotalScreens=${fullLesson.challenges.length}`);
 
-      // 2. Preload assets
+      // 2. Preload assets (capped at 2000ms)
       try {
         console.log(`[LessonTransition][${requestUuid}] 🖼️ Preloading assets for "${fullLesson.title}"...`);
         await preloadLessonAssets(
@@ -280,22 +198,11 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
 
     runLoader();
 
-    // Absolute failsafe timer to prevent any freeze
+    // Failsafe timer: show Retry UI instead of opening a fake lesson
     const failsafeTimer = setTimeout(() => {
       if (isMounted && !hasTriggeredReady.current) {
-        console.warn(`[LessonLoader] Failsafe triggered for ${lessonId}`);
-        const fallbackLesson: Lesson = initialLessonRef.current || {
-          id: lessonId,
-          title: lessonId.replace(/[_-]/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
-          description: 'Explore and master this interactive lesson.',
-          difficulty: 'Easy',
-          xpReward: 50,
-          challenges: getFifteenPremiumChallenges(lessonId, lessonId)
-        };
-        hasTriggeredReady.current = true;
-        onReadyRef.current?.(fallbackLesson);
-        onFinishedRef.current?.();
-        setPhase('idle');
+        console.warn(`[LessonLoader] Failsafe timeout triggered for ${lessonId}`);
+        setError('Lesson is taking longer than expected to load. Please retry.');
       }
     }, maxTimeoutMs + 1000);
 
@@ -304,7 +211,7 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
       clearTimeout(failsafeTimer);
       clearAllTimers();
     };
-  }, [lessonId, maxTimeoutMs]);
+  }, [lessonId, maxTimeoutMs, retryCount]);
 
   if (!mounted || phase === 'idle') {
     return null;
@@ -354,25 +261,51 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
               />
             </div>
 
-            <div className="mt-3 flex flex-col items-center justify-center w-48 sm:w-56">
-              <div className="flex items-center justify-between w-full px-1 mb-1.5 text-[11px] sm:text-xs font-black text-slate-700 select-none">
-                <span className="truncate">{getStatusText(displayProgress)}</span>
-                <span className="font-mono font-extrabold text-amber-600 bg-amber-100/90 px-1.5 py-0.5 rounded-md border border-amber-300/80 shadow-2xs ml-1.5 shrink-0">
-                  {Math.round(displayProgress)}%
-                </span>
+            {error ? (
+              <div className="mt-4 flex flex-col items-center gap-3 w-64 sm:w-72 pointer-events-auto text-center">
+                <p className="text-xs sm:text-sm font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
+                  {error}
+                </p>
+                <div className="flex items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setRetryCount(c => c + 1)}
+                    className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm shadow-sm transition-colors"
+                  >
+                    Retry
+                  </button>
+                  {onCancel && (
+                    <button
+                      type="button"
+                      onClick={() => onCancelRef.current?.()}
+                      className="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm transition-colors"
+                    >
+                      Cancel
+                    </button>
+                  )}
+                </div>
               </div>
-              <div className="w-full h-3 bg-white/95 rounded-full p-0.5 border-2 border-amber-300 shadow-inner overflow-hidden relative">
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-amber-400 via-yellow-400 to-emerald-500 relative overflow-hidden"
-                  style={{ 
-                    width: '100%',
-                    transform: `scaleX(${displayProgress / 100})`,
-                    transformOrigin: 'left',
-                    willChange: 'transform'
-                  }}
-                />
+            ) : (
+              <div className="mt-3 flex flex-col items-center justify-center w-48 sm:w-56">
+                <div className="flex items-center justify-between w-full px-1 mb-1.5 text-[11px] sm:text-xs font-black text-slate-700 select-none">
+                  <span className="truncate">{getStatusText(displayProgress)}</span>
+                  <span className="font-mono font-extrabold text-amber-600 bg-amber-100/90 px-1.5 py-0.5 rounded-md border border-amber-300/80 shadow-2xs ml-1.5 shrink-0">
+                    {Math.round(displayProgress)}%
+                  </span>
+                </div>
+                <div className="w-full h-3 bg-white/95 rounded-full p-0.5 border-2 border-amber-300 shadow-inner overflow-hidden relative">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-amber-400 via-yellow-400 to-emerald-500 relative overflow-hidden"
+                    style={{ 
+                      width: '100%',
+                      transform: `scaleX(${displayProgress / 100})`,
+                      transformOrigin: 'left',
+                      willChange: 'transform'
+                    }}
+                  />
+                </div>
               </div>
-            </div>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

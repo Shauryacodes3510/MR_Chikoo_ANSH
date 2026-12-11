@@ -1,9 +1,7 @@
-const CACHE_NAME = 'chikoo-cache-v4';
+const CACHE_NAME = 'chikoo-cache-v5';
 
 // Assets to cache immediately on service worker installation
 const PRECACHE_ASSETS = [
-  '/',
-  '/index.html',
   '/manifest.json',
   '/splash_screen.webp',
   '/Chest.webp',
@@ -115,6 +113,23 @@ self.addEventListener('fetch', (event) => {
             );
           });
         })
+    );
+    return;
+  }
+
+  // Page navigations (index.html): NETWORK-FIRST so users never get an old
+  // index.html pointing to JS bundles that no longer exist (blank page after deploy).
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const copy = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put('/', copy));
+          }
+          return networkResponse;
+        })
+        .catch(() => caches.match('/'))
     );
     return;
   }

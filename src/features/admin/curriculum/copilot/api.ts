@@ -3,8 +3,9 @@ import { supabase } from '../../../../lib/supabase';
 import type { CopilotScope, ModuleLike } from '../../../../lib/copilot/types';
 import { resolveScope } from '../../../../lib/copilot/server/context';
 import type { ActionResponse, AuditResponse, AuditFinding, ChatResponse } from '../../../../lib/copilot/server/service';
+import type { FinalizeScreenInput, FinalizeScreenResult } from '../../../../lib/copilot/server/finalize';
 
-export type { ActionResponse, AuditResponse, AuditFinding, ChatResponse };
+export type { ActionResponse, AuditResponse, AuditFinding, ChatResponse, FinalizeScreenInput, FinalizeScreenResult };
 
 /** Server body limit is 1 MB; stay well under it. */
 const MAX_BODY_CHARS = 900_000;
@@ -81,4 +82,50 @@ export const sendCopilotChat = async (args: {
     history: args.history ?? [],
   });
   return out as ChatResponse;
+};
+
+/** Post-Apply pipeline: auto-translate to Marathi & Hinglish and regenerate audio for changed screens. */
+export const finalizeCopilotScreens = async (
+  screens: FinalizeScreenInput[],
+): Promise<{ results: FinalizeScreenResult[] }> => {
+  const out = await post('/api/copilot/finalize', { screens });
+  return { results: Array.isArray(out.results) ? out.results : [] };
+};
+
+/** Merges finalized screen translations & audioNarrations back into space & prac module lists. */
+export const mergeFinalizedScreens = (
+  space: ModuleLike[],
+  prac: ModuleLike[],
+  results: FinalizeScreenResult[],
+): { nextSpace: ModuleLike[]; nextPrac: ModuleLike[]; updatedCount: number } => {
+  const okMap = new Map<string, FinalizeScreenResult>();
+  for (const r of results) {
+    if (r.status === 'ok' && r.screen) {
+      okMap.set(`${r.lessonId}::${r.screenId}`, r);
+    }
+  }
+  if (okMap.size === 0) return { nextSpace: space, nextPrac: prac, updatedCount: 0 };
+
+  let updatedCount = 0;
+  const patchList = (list: ModuleLike[]): ModuleLike[] =>
+    list.map((m) => ({
+      ...m,
+      lessons: (m.lessons || []).map((l) => {
+        let touched = false;
+        const nextChallenges = (l.challenges || []).map((s) => {
+          const hit = okMap.get(`${l.id}::${s.id}`);
+          if (!hit) return s;
+          touched = true;
+          updatedCount++;
+          return hit.screen;
+        });
+        return touched ? { ...l, challenges: nextChallenges } : l;
+      }),
+    }));
+
+  return {
+    nextSpace: patchList(space),
+    nextPrac: patchList(prac),
+    updatedCount,
+  };
 };

@@ -25,11 +25,16 @@ export const MinimalStoryAudioControl: React.FC<StoryAudioControlProps> = ({
   onLangChange = () => {},
   className = ""
 }) => {
+  // Narration language ('en' | 'hi' | 'mr'); the change is saved as the Settings narration preference.
   const languages = [
     { id: 'en', label: 'English' },
-    { id: 'hinglish', label: 'Hinglish' },
+    { id: 'hi', label: 'हिन्दी' },
     { id: 'mr', label: 'मराठी' }
   ];
+  const selectedLang = currentLang === 'hinglish' || currentLang === 'hindi' ? 'hi'
+    : currentLang === 'marathi' ? 'mr'
+    : currentLang === 'english' ? 'en'
+    : currentLang;
 
   return (
     <div
@@ -60,7 +65,8 @@ export const MinimalStoryAudioControl: React.FC<StoryAudioControlProps> = ({
       <div className="w-[1px] h-3.5 bg-white/20" />
 
       <select
-        value={currentLang}
+        data-no-translate="true"
+        value={selectedLang}
         onChange={(e) => {
           e.stopPropagation();
           onLangChange(e.target.value);

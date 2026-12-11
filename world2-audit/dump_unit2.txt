@@ -1,0 +1,174 @@
+UNIT 2  module=mod_913159 desc='Beginner|lessons:les_913159,les_913160,les_913161,les_913162,les_913163,les_913164,les_913165,les_913166,les_913167'
+
+=== 2.1 'What Is Generative AI?' id=les_913159 diff=Intermediate xp=100 screens=10 desc='Learn what makes Generative AI different: it can create new content.'
+[2.1 s1] visual_lesson_screen | AI Can Create? | 'Chikoo asks an AI to write a short story. Instead of only recognizing or sorting something, the AI creates something new.' | hl='' q='' btm='' media=False
+[2.1 s2] content_screen | What Is Generative AI? | 'Generative AI is AI that can create new content such as text, images, audio, video, or code.' | hl='' q='' btm='' media=False
+[2.1 s3] c1_multiple_choice | Q: What makes Generative AI different? | opts=['It can create new content', 'It only counts things', 'It only sorts information', 'It only stores files'] | ans='It can create new content'
+      expl: 'Generative AI can create new content instead of only recognizing or sorting information.'  audio=False  extra=[]
+[2.1 s4] c2_fill_in_blank | Q: AI that creates new content is called [BLANK] AI. | opts=['Generative', 'Sorting', 'Searching', 'Counting'] | ans='Generative'
+      expl: 'Generative means creating or producing something.'  audio=False  extra=[]
+[2.1 s5] content_screen | Generate = Create | 'When an AI system creates new content, we call this Generative AI.' | hl='' q='' btm='' media=False
+[2.1 s6] c4_concept_matcher | Q: Match the AI task with what it does. | opts=[] | ans=None | pairs=[('Recognize', 'Identify something'), ('Classify', 'Put something into a group'), ('Predict', 'Make a likely guess'), ('Generate', 'Create new content')]
+      expl: ''  audio=False  extra=[]
+[2.1 s7] c1_multiple_choice | Q: Which is an example of Generative AI? | opts=['Writing a new poem', 'Counting students in a class', 'Sorting names alphabetically', 'Checking whether a photo has a cat'] | ans='Writing a new poem'
+      expl: 'A new poem is newly created content.'  audio=False  extra=[]
+[2.1 s8] c9_true_false | Q: Generative AI can create more than just text. | opts=['True', 'False'] | ans='True'
+      expl: ''  audio=False  extra=[]
+[2.1 s9] content_screen | GENERATIVE AI = AI THAT CREATES | 'Generative AI creates new digital content from an instruction or request.' | hl='' q='' btm='' media=False
+[2.1 s10] content_screen | GEN AI EXPLORER | '' | hl='' q='' btm='' media=False
+
+=== 2.2 'What Can Generative AI Create?' id=les_913160 diff=Intermediate xp=100 screens=10 desc='Discover the different kinds of content Generative AI systems can create.'
+[2.2 s1] visual_lesson_screen | More Than Text | 'Chikoo sees an AI create a story, an image, a song, a video, and a computer program.' | hl='' q='' btm='' media=False
+[2.2 s2] content_screen | Many Kinds of Content | 'Generative AI can create text, images, audio, video, and code.' | hl='' q='' btm='' media=False
+[2.2 s3] c5_bucket_sort | Q: Sort each request by the type of content it creates. | opts=[] | ans=None | buckets={"items": [{"id": "a", "text": "Write a birthday message", "correctBucket": "text"}, {"id": "b", "text": "Draw a flying elephant", "correctBucket": "image"}, {"id": "c", "text": "Make a short song", "correctBucket": "audio"}, {"id": "d", "text": "Create a short animated clip", "correctBucket": "vide
+      expl: ''  audio=False  extra=[]
+[2.2 s4] c1_multiple_choice | Q: You ask an AI to write a Python calculator. What is it creating? | opts=['Code', 'Audio', 'A physical computer', 'A photograph'] | ans='Code'
+      expl: 'A Python program is code.'  audio=False  extra=[]
+[2.2 s5] content_screen | Different Systems, Different Outputs | 'Some Generative AI systems focus on text, images, audio, video, or code. Some systems can work with more than one type.' | hl='' q='' btm='' media=False
+[2.2 s6] c4_concept_matcher | Q: Match the request with its output. | opts=[] | ans=None | pairs=[('Write a story', 'Text'), ('Draw a robot', 'Image'), ('Make a song', 'Audio'), ('Create a program', 'Code')]
+      expl: ''  audio=False  extra=[]
+[2.2 s7] c16_eliminate_wrong | Q: Which one is NOT digital content that Generative AI could create? | opts=['A song', 'A video', 'A story', 'A physical laptop'] | ans='A physical laptop' | c16opts=['A song', 'A video', 'A story', 'A physical laptop']
+      expl: 'Generative AI can create digital content. It does not directly manufacture a physical laptop.'  audio=False  extra=[]
+[2.2 s8] c1_multiple_choice | Q: Why can two Generative AI tools feel different? | opts=['They may be built to create different kinds of content', 'They all have exactly the same job', 'They cannot create anything', 'They only store files'] | ans='They may be built to create different kinds of content'
+      expl: ''  audio=False  extra=[]
+[2.2 s9] content_screen | ONE IDEA. MANY OUTPUTS. | 'Generative AI can create different kinds of digital content. What it creates depends on the system.' | hl='' q='' btm='' media=False
+[2.2 s10] content_screen | GEN AI CREATOR | '' | hl='' q='' btm='' media=False
+
+=== 2.3 'How Does AI Create Text?' id=les_913161 diff=Intermediate xp=100 screens=11 desc='Learn the core idea behind language models: predicting what comes next.'
+[2.3 s1] visual_lesson_screen | How Did It Know? | 'Chikoo watches an AI complete a sentence. The AI keeps choosing what could come next until a response is built.' | hl='' q='' btm='' media=False
+[2.3 s2] content_screen | Text Is Built Step by Step | 'A language model looks at the text so far and predicts what token could come next. It repeats this process to build the response.' | hl='' q='' btm='' media=False
+[2.3 s3] c1_multiple_choice | Q: What does a language model predict while creating text? | opts=['What could come next', 'What happened tomorrow', 'What is inside your computer', 'Which button you will press'] | ans='What could come next'
+      expl: ''  audio=False  extra=[]
+[2.3 s4] content_screen | What Is a Token? | 'A token is a small piece of text that a language model works with. It can be a whole word, part of a word, or punctuation.' | hl='' q='' btm='' media=False
+[2.3 s5] c2_fill_in_blank | Q: The model predicts the next [BLANK] to continue the response. | opts=['token', 'screen', 'image', 'button'] | ans='token'
+      expl: ''  audio=False  extra=[]
+[2.3 s6] c4_concept_matcher | Q: Match the term with its meaning. | opts=[] | ans=None | pairs=[('Language model', 'AI model that works with language'), ('Token', 'Small piece of text'), ('Prediction', 'What could come next'), ('Generation', 'Creating the response')]
+      expl: ''  audio=False  extra=[]
+[2.3 s7] c7_sequence_builder | Q: Put the text-generation loop in order. | opts=[] | ans=None | steps=['Read the text so far', 'Predict what could come next', 'Add the next token', 'Repeat'] order=['Read the text so far', 'Predict what could come next', 'Add the next token', 'Repeat']
+      expl: ''  audio=False  extra=[]
+[2.3 s8] c1_multiple_choice | Q: Complete: "The sun rises in the..." | opts=['east', 'sandwich', 'keyboard', 'ocean'] | ans='east'
+      expl: 'The words already written give context for predicting what could come next.'  audio=False  extra=[]
+[2.3 s9] c9_true_false | Q: A language model can use the text already written to help choose what comes next. | opts=['True', 'False'] | ans='True'
+      expl: ''  audio=False  extra=[]
+[2.3 s10] content_screen | READ → PREDICT → ADD → REPEAT | 'Language models build responses step by step by predicting the next token.' | hl='' q='' btm='' media=False
+[2.3 s11] content_screen | TEXT EXPLORER | '' | hl='' q='' btm='' media=False
+
+=== 2.4 'How Does AI Create Images?' id=les_913162 diff=Intermediate xp=100 screens=12 desc='Learn the basic idea behind diffusion-based image generation.'
+[2.4 s1] visual_lesson_screen | From Noise to Picture | 'Chikoo asks an image AI to create a picture and discovers that many image-generation systems use a gradual process to create the result.' | hl='' q='' btm='' media=False
+[2.4 s2] content_screen | Images Can Be Built Gradually | 'Many image-generation models can start with random visual noise and gradually change it until a meaningful image appears.' | hl='' q='' btm='' media=False
+[2.4 s3] c1_multiple_choice | Q: What can the image-generation process start with? | opts=['Random visual noise', 'A finished image', 'A printer', 'A physical camera'] | ans='Random visual noise'
+      expl: ''  audio=False  extra=[]
+[2.4 s4] content_screen | What Is Noise? | 'Noise is random visual information that does not look like a clear finished picture.' | hl='' q='' btm='' media=False
+[2.4 s5] c2_fill_in_blank | Q: Random visual information used as a messy starting point can be called [BLANK]. | opts=['noise', 'prompt', 'token', 'code'] | ans='noise'
+      expl: ''  audio=False  extra=[]
+[2.4 s6] content_screen | What Is Diffusion? | 'Diffusion is a process used by many image-generation systems to gradually turn noisy visual information into a meaningful image.' | hl='' q='' btm='' media=False
+[2.4 s7] c7_sequence_builder | Q: Put the simple diffusion idea in order. | opts=[] | ans=None | steps=['Start with noise', 'Gradually change it', 'A meaningful image appears'] order=['Start with noise', 'Gradually change it', 'A meaningful image appears']
+      expl: ''  audio=False  extra=[]
+[2.4 s8] c4_concept_matcher | Q: Match each idea with its role. | opts=[] | ans=None | pairs=[('Prompt', 'Describes what to create'), ('Noise', 'Messy visual starting point'), ('Diffusion', 'Gradual image-generation process'), ('Final image', 'Generated result')]
+      expl: ''  audio=False  extra=[]
+[2.4 s9] c1_multiple_choice | Q: Which sequence shows the basic idea? | opts=['Noise → gradual changes → image', 'Image → printer → noise', 'Prompt → physical camera → image', 'Noise → music → image'] | ans='Noise → gradual changes → image'
+      expl: ''  audio=False  extra=[]
+[2.4 s10] c9_true_false | Q: Every Generative AI system creates images using exactly the same process. | opts=['True', 'False'] | ans='False'
+      expl: ''  audio=False  extra=[]
+[2.4 s11] content_screen | NOISE → CHANGE → IMAGE | 'Many image-generation systems use a gradual process to turn noisy visual information into an image.' | hl='' q='' btm='' media=False
+[2.4 s12] content_screen | IMAGE EXPLORER | '' | hl='' q='' btm='' media=False
+
+=== 2.5 'What Is a Prompt?' id=les_913163 diff=Intermediate xp=100 screens=10 desc='Learn how a prompt gives an AI instructions and direction.'
+[2.5 s1] visual_lesson_screen | Chikoo Gives AI an Idea | 'Chikoo asks an image AI to make a picture, but gives almost no details.' | hl='' q='' btm='' media=False
+[2.5 s2] c1_multiple_choice | Q: What does AI know from "Make a picture!"? | opts=['Very little about the exact picture', 'Exactly what Chikoo imagined', 'The exact colors', 'The exact character'] | ans='Very little about the exact picture'
+      expl: ''  audio=False  extra=[]
+[2.5 s3] content_screen | What Is a Prompt? | 'A prompt is an instruction or request that you give to an AI. It tells the AI what you want it to create, answer, change, or do.' | hl='' q='' btm='' media=False
+[2.5 s4] c2_fill_in_blank | Q: An instruction given to an AI is called a [BLANK]. | opts=['prompt', 'pixel', 'model', 'dataset'] | ans='prompt'
+      expl: ''  audio=False  extra=[]
+[2.5 s5] content_screen | A Prompt Gives Direction | 'A prompt tells AI what you want it to do and can include details that guide the result.' | hl='' q='' btm='' media=False
+[2.5 s6] c3_sentence_builder | Q: Build a clear image prompt. | opts=['Create', 'a', 'blue', 'robot', 'walking', 'on', 'Mars'] | ans='Create a blue robot walking on Mars' | target=None chips=None dis=None
+      expl: ''  audio=False  extra=[]
+[2.5 s7] c1_multiple_choice | Q: What can happen when you change the prompt? | opts=["The AI's result can change", 'The AI must give exactly the same result', 'Nothing can change', 'The AI stops working forever'] | ans="The AI's result can change"
+      expl: ''  audio=False  extra=[]
+[2.5 s8] c9_true_false | Q: A prompt must use complicated words to work well. | opts=['True', 'False'] | ans='False'
+      expl: ''  audio=False  extra=[]
+[2.5 s9] content_screen | PROMPT = DIRECTION | 'A prompt is an instruction or request that gives AI direction.' | hl='' q='' btm='' media=False
+[2.5 s10] content_screen | PROMPT STARTER | '' | hl='' q='' btm='' media=False
+
+=== 2.6 'What Makes a Prompt Good?' id=les_913164 diff=Intermediate xp=100 screens=12 desc='Learn how clear goals, useful details, and constraints can make prompts more useful.'
+[2.6 s1] visual_lesson_screen | Chikoo Wants Something Specific | 'Chikoo asks AI for a robot, but the result is very different from what he imagined.' | hl='' q='' btm='' media=False
+[2.6 s2] content_screen | Good Prompts Give Useful Direction | 'A useful prompt tells AI what you want and includes important details that help guide the result.' | hl='' q='' btm='' media=False
+[2.6 s3] c1_multiple_choice | Q: What matters most in a useful prompt? | opts=['Clear direction and useful information', 'The longest possible sentence', 'Complicated vocabulary', 'Repeating the same request'] | ans='Clear direction and useful information'
+      expl: ''  audio=False  extra=[]
+[2.6 s4] content_screen | Four Useful Prompt Parts | 'A prompt can include a goal, the subject, useful details, and constraints such as limits or rules.' | hl='' q='' btm='' media=False
+[2.6 s5] c4_concept_matcher | Q: Match each prompt part with its purpose. | opts=[] | ans=None | pairs=[('Goal', 'What you want AI to do'), ('Subject', 'What the output is about'), ('Details', 'Extra useful information'), ('Constraint', 'A limit or rule')]
+      expl: ''  audio=False  extra=[]
+[2.6 s6] c16_eliminate_wrong | Q: Which prompt gives the least useful direction? | opts=['Create a blue robot walking on Mars.', 'Make a picture of a robot on Mars.', 'Robot.', 'Create a small robot standing on Mars.'] | ans='Robot.' | c16opts=['Create a blue robot walking on Mars.', 'Make a picture of a robot on Mars.', 'Robot.', 'Create a small robot standing on Mars.']
+      expl: 'It gives very little information about what should be created.'  audio=False  extra=[]
+[2.6 s7] c3_sentence_builder | Q: Build a useful prompt. | opts=['Explain', 'photosynthesis', 'in', 'simple', 'words', 'for', 'a', 'student'] | ans='Explain photosynthesis in simple words for a student' | target=None chips=None dis=None
+      expl: ''  audio=False  extra=[]
+[2.6 s8] c1_multiple_choice | Q: Which detail is useful when asking AI to explain a difficult topic? | opts=['Explain it for a beginner using simple words', 'Use random complicated words', 'Say nothing else', 'Ask it to guess'] | ans='Explain it for a beginner using simple words'
+      expl: ''  audio=False  extra=[]
+[2.6 s9] c9_true_false | Q: A good prompt must always be very long. | opts=['True', 'False'] | ans='False'
+      expl: ''  audio=False  extra=[]
+[2.6 s10] c1_multiple_choice | Q: Chikoo wants exactly 5 bullet points. What should he add to his prompt? | opts=['A clear constraint', 'Random extra words', 'A completely different topic', 'Nothing'] | ans='A clear constraint'
+      expl: ''  audio=False  extra=[]
+[2.6 s11] content_screen | CLEAR BEATS COMPLICATED | 'A good prompt has a clear goal and useful details. It does not need difficult words or unnecessary length.' | hl='' q='' btm='' media=False
+[2.6 s12] content_screen | PROMPT BUILDER | '' | hl='' q='' btm='' media=False
+
+=== 2.7 'Why Can AI Give Different Answers?' id=les_913165 diff=Intermediate xp=100 screens=12 desc='Understand why Generative AI can produce different outputs for similar requests.'
+[2.7 s1] visual_lesson_screen | Same Request, New Result | 'Chikoo asks AI for a creative story more than once. The stories are related, but they are not exactly the same.' | hl='' q='' btm='' media=False
+[2.7 s2] content_screen | Generation Can Vary | 'Generative AI can produce different outputs for similar requests because generation can involve different possible choices.' | hl='' q='' btm='' media=False
+[2.7 s3] c1_multiple_choice | Q: You ask AI twice for a creative story. What can happen? | opts=['The stories can be different', 'The stories must always be identical', 'AI cannot write stories', 'The computer must shut down'] | ans='The stories can be different'
+      expl: ''  audio=False  extra=[]
+[2.7 s4] content_screen | What Is Variation? | 'Variation means that a Generative AI system can produce different outputs for similar requests.' | hl='' q='' btm='' media=False
+[2.7 s5] c2_fill_in_blank | Q: Different possible results from similar requests are called [BLANK]. | opts=['variation', 'training', 'sorting', 'classification'] | ans='variation'
+      expl: ''  audio=False  extra=[]
+[2.7 s6] c4_concept_matcher | Q: Match the idea with its meaning. | opts=[] | ans=None | pairs=[('Prompt', 'Instruction given to AI'), ('Output', 'What the AI produces'), ('Variation', 'Differences between possible outputs'), ('Constraint', 'A rule or limit')]
+      expl: ''  audio=False  extra=[]
+[2.7 s7] c1_multiple_choice | Q: If you need AI to follow a specific format, what can help? | opts=['Give clear instructions and constraints', 'Give no instructions', 'Use random words', 'Ask for anything'] | ans='Give clear instructions and constraints'
+      expl: ''  audio=False  extra=[]
+[2.7 s8] c16_eliminate_wrong | Q: Which statement is wrong? | opts=['Generative AI can produce different outputs.', 'A prompt guides the result.', 'Every generation must be exactly identical.', 'Different outputs can still follow the same request.'] | ans='Every generation must be exactly identical.' | c16opts=['Generative AI can produce different outputs.', 'A prompt guides the result.', 'Every generation must be exactly identical.', 'Different outputs can still follow the same request.']
+      expl: ''  audio=False  extra=[]
+[2.7 s9] c9_true_false | Q: Clear instructions can guide an AI's output even though generation can still vary. | opts=['True', 'False'] | ans='True'
+      expl: ''  audio=False  extra=[]
+[2.7 s10] c1_multiple_choice | Q: Two image generations use the same idea but look slightly different. What does this show? | opts=['Generative AI can have variation', 'The AI ignored the prompt completely', 'The AI cannot create images', 'The images must be copied'] | ans='Generative AI can have variation'
+      expl: ''  audio=False  extra=[]
+[2.7 s11] content_screen | GENERATION HAS POSSIBILITIES | 'Generative AI can produce different results. Clear prompts and constraints can guide the result, but variation can still happen.' | hl='' q='' btm='' media=False
+[2.7 s12] content_screen | OUTPUT EXPLORER | '' | hl='' q='' btm='' media=False
+
+=== 2.8 'Why Does AI Sometimes Make Things Up?' id=les_913166 diff=Intermediate xp=100 screens=11 desc='Learn what hallucination means and why a confident AI answer can still be wrong.'
+[2.8 s1] visual_lesson_screen | That Sounds Real... | 'Chikoo gets an AI answer that sounds very convincing. But when he checks it, some information is wrong.' | hl='' q='' btm='' media=False
+[2.8 s2] c1_multiple_choice | Q: What is the problem with the answer? | opts=['It sounds correct but contains wrong information', 'It is written in sentences', 'It contains words', 'It answers a question'] | ans='It sounds correct but contains wrong information'
+      expl: ''  audio=False  extra=[]
+[2.8 s3] content_screen | AI Can Sound Right and Be Wrong | 'Generative AI can sometimes produce information that sounds believable but is incorrect. This is often called a hallucination.' | hl='' q='' btm='' media=False
+[2.8 s4] c2_fill_in_blank | Q: A believable but incorrect AI-generated answer can be called a [BLANK]. | opts=['hallucination', 'database', 'token', 'prompt'] | ans='hallucination'
+      expl: ''  audio=False  extra=[]
+[2.8 s5] c9_true_false | Q: If an AI sounds confident, its answer must be correct. | opts=['True', 'False'] | ans='False'
+      expl: ''  audio=False  extra=[]
+[2.8 s6] content_screen | Generation Is Not Fact-Checking | 'A language model is built to generate likely text. A generated statement is not automatically a verified fact.' | hl='' q='' btm='' media=False
+[2.8 s7] c1_multiple_choice | Q: Why can an AI answer sound believable even when it is wrong? | opts=['The model is generating a likely response, not automatically proving every fact', 'AI always knows every fact', 'AI checks every answer with a human', 'AI cannot produce sentences'] | ans='The model is generating a likely response, not automatically proving every fact'
+      expl: ''  audio=False  extra=[]
+[2.8 s8] c16_eliminate_wrong | Q: Which is a bad way to treat an important AI answer? | opts=['Check important facts', 'Compare with a reliable source', 'Assume confidence means truth', 'Look for supporting evidence'] | ans='Assume confidence means truth' | c16opts=['Check important facts', 'Compare with a reliable source', 'Assume confidence means truth', 'Look for supporting evidence']
+      expl: ''  audio=False  extra=[]
+[2.8 s9] c1_multiple_choice | Q: AI gives you an important historical date. What should you do? | opts=['Check it with a reliable source', 'Believe it immediately', 'Share it without checking', 'Assume it must be true'] | ans='Check it with a reliable source'
+      expl: ''  audio=False  extra=[]
+[2.8 s10] content_screen | CONFIDENT ≠ CORRECT | 'A hallucination is believable but incorrect AI-generated information. Important answers should be checked.' | hl='' q='' btm='' media=False
+[2.8 s11] content_screen | FACT CHECKER | '' | hl='' q='' btm='' media=False
+
+=== 2.9 'How Can We Check an AI Answer?' id=les_913167 diff=Intermediate xp=100 screens=13 desc='Learn a simple process for checking whether an AI answer is trustworthy.'
+[2.9 s1] visual_lesson_screen | Chikoo Checks the Answer | 'Chikoo receives an AI answer about an important topic. Instead of trusting it immediately, he decides to check it.' | hl='' q='' btm='' media=False
+[2.9 s2] content_screen | AI Answers Need Checking | 'AI can give helpful answers, but important information should be checked before you trust or share it.' | hl='' q='' btm='' media=False
+[2.9 s3] c1_multiple_choice | Q: What should you do with an important AI-generated fact? | opts=['Check it with a reliable source', 'Trust it immediately', 'Share it immediately', 'Assume it is correct'] | ans='Check it with a reliable source'
+      expl: ''  audio=False  extra=[]
+[2.9 s4] content_screen | Ask: Does It Make Sense? | 'Read the answer carefully. Look for strange claims, missing details, contradictions, or information that does not make sense.' | hl='' q='' btm='' media=False
+[2.9 s5] c1_multiple_choice | Q: What is one warning sign in an AI answer? | opts=['A claim that seems strange or unsupported', 'A clear sentence', 'A short answer', 'A normal word'] | ans='A claim that seems strange or unsupported'
+      expl: ''  audio=False  extra=[]
+[2.9 s6] content_screen | Check a Reliable Source | "For important facts, compare the AI's answer with a trustworthy source such as an official website, textbook, or reliable reference." | hl='' q='' btm='' media=False
+[2.9 s7] c4_concept_matcher | Q: Match the checking step with what you do. | opts=[] | ans=None | pairs=[('Read carefully', 'Look for strange or unclear claims'), ('Find a source', 'Look for reliable information'), ('Compare', 'Check whether the claims agree'), ('Decide', 'Choose whether the information is trustworthy enough')]
+      expl: ''  audio=False  extra=[]
+[2.9 s8] c7_sequence_builder | Q: Put this simple fact-checking process in order. | opts=[] | ans=None | steps=['Read the AI answer', 'Find a reliable source', 'Compare the important claim', 'Decide whether to trust or use it'] order=['Read the AI answer', 'Find a reliable source', 'Compare the important claim', 'Decide whether to trust or use it']
+      expl: ''  audio=False  extra=[]
+[2.9 s9] c1_multiple_choice | Q: AI gives you a medical, legal, or financial claim. What is especially important? | opts=['Check it with an appropriate reliable source or expert', 'Trust it because it sounds confident', 'Share it immediately', 'Assume AI cannot be wrong'] | ans='Check it with an appropriate reliable source or expert'
+      expl: ''  audio=False  extra=[]
+[2.9 s10] c16_eliminate_wrong | Q: Which habit should you avoid? | opts=['Checking important claims', 'Comparing sources', 'Treating every AI answer as automatically true', 'Looking for evidence'] | ans='Treating every AI answer as automatically true' | c16opts=['Checking important claims', 'Comparing sources', 'Treating every AI answer as automatically true', 'Looking for evidence']
+      expl: ''  audio=False  extra=[]
+[2.9 s11] c9_true_false | Q: Checking an AI answer is especially important when the information could affect an important decision. | opts=['True', 'False'] | ans='True'
+      expl: ''  audio=False  extra=[]
+[2.9 s12] content_screen | USE AI → THINK → CHECK | 'AI can help you generate ideas and answers. For important information, think critically and check reliable sources.' | hl='' q='' btm='' media=False
+[2.9 s13] content_screen | AI FACT CHECKER | '' | hl='' q='' btm='' media=False

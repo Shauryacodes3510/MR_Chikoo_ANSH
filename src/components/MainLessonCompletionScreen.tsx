@@ -6,7 +6,6 @@ import { soundManager } from '../lib/sounds';
 import { useScreenAudio } from '../hooks/useScreenAudio';
 import { Challenge } from '../lib/curriculumTypes';
 import { useTranslation } from '../lib/translation/TranslationContext';
-import { LanguageSelector } from './LanguageSelector';
 // @ts-ignore
 import cookiesIcon from '@/cookies.webp';
 
@@ -90,6 +89,7 @@ export interface MainLessonCompletionScreenProps {
   onRatingChange?: (rating: number) => void;
   onProceed: () => void;
   onRetry?: () => void;
+  isSubmitting?: boolean;
   lessonId?: string | null;
   screenId?: string | null;
   language?: string | null;
@@ -463,6 +463,7 @@ export const MainLessonCompletionScreen: React.FC<MainLessonCompletionScreenProp
   onRatingChange,
   onProceed,
   onRetry,
+  isSubmitting = false,
   lessonId,
   screenId,
   language,
@@ -471,8 +472,9 @@ export const MainLessonCompletionScreen: React.FC<MainLessonCompletionScreenProp
 }) => {
   const isCompletingRef = useRef(false);
   const prefersReducedMotion = useReducedMotion();
-  const { language: contextLanguage } = useTranslation();
-  const activeLanguage = language || contextLanguage;
+  // Narration follows the Settings "Narration language" (defaults to the app language).
+  const { narrationLanguage } = useTranslation();
+  const activeLanguage = language || narrationLanguage;
 
   // Determine if session contains interactive screens (c1-c18)
   const isInteractiveScreenSession = useMemo(() => {
@@ -577,7 +579,7 @@ export const MainLessonCompletionScreen: React.FC<MainLessonCompletionScreenProp
 
   // Action handlers
   const handleProceedClick = () => {
-    if (isCompletingRef.current) return;
+    if (isSubmitting || isCompletingRef.current) return;
     isCompletingRef.current = true;
     setTimeout(() => { isCompletingRef.current = false; }, 2000);
     stopAllVoice();
@@ -590,7 +592,7 @@ export const MainLessonCompletionScreen: React.FC<MainLessonCompletionScreenProp
   };
 
   const handleRetryClick = () => {
-    if (isCompletingRef.current) return;
+    if (isSubmitting || isCompletingRef.current) return;
     isCompletingRef.current = true;
     setTimeout(() => { isCompletingRef.current = false; }, 2000);
     stopAllVoice();
@@ -642,16 +644,6 @@ export const MainLessonCompletionScreen: React.FC<MainLessonCompletionScreenProp
         </motion.div>
       )}
 
-      {/* Top Bar: Language Selector */}
-      <motion.div
-        initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
-        className="absolute top-3 right-3 sm:top-5 sm:right-6 z-40"
-      >
-        <LanguageSelector variant="embedded" />
-      </motion.div>
-
       {/* ========================================================
           3D-INSPIRED FLOATING PHONE FRAME COMPOSITION
           Responsive: Tilted 3D floating perspective on desktop,
@@ -673,17 +665,16 @@ export const MainLessonCompletionScreen: React.FC<MainLessonCompletionScreenProp
           animate={prefersReducedMotion ? { opacity: 1, scale: 1 } : { 
             opacity: 1, 
             scale: 1, 
-            rotateY: [-10, -5, -4], 
-            rotateX: [8, 4, 3], 
+            rotateY: [-10, 0], 
+            rotateX: [8, 0], 
             y: 0 
           }}
           transition={{
-            duration: 0.75,
+            duration: 0.55,
             ease: [0.22, 1, 0.36, 1]
           }}
           className="relative w-full rounded-[38px] sm:rounded-[46px] p-2.5 sm:p-3.5 bg-gradient-to-b from-[#F7F2E7] via-[#EDE4D0] to-[#E3D7C1] dark:from-[#1e263d] dark:via-[#161c2d] dark:to-[#0f1422] border-[5px] sm:border-[7px] border-[#FFFFFF]/90 dark:border-slate-700/80 shadow-[0_28px_60px_-15px_rgba(180,140,80,0.32)] dark:shadow-[0_28px_60px_-15px_rgba(0,0,0,0.6)]"
           style={{
-            transformStyle: 'preserve-3d',
             backfaceVisibility: 'hidden'
           }}
         >
@@ -908,17 +899,16 @@ export const MainLessonCompletionScreen: React.FC<MainLessonCompletionScreenProp
             <motion.div
               initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 1.05, ease: "easeOut" }}
-              className="w-full mt-4"
+              transition={{ duration: 0.35, delay: 0.2, ease: "easeOut" }}
+              className="w-full mt-4 relative z-30"
             >
               {didPass ? (
-                <motion.button
+                <button
                   id="completion-proceed-btn"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
                   type="button"
+                  disabled={isSubmitting}
                   onClick={handleProceedClick}
-                  className="relative overflow-hidden w-full py-3.5 px-5 rounded-2xl bg-[#FF6B00] hover:bg-[#F06100] active:bg-[#D95500] text-white font-black text-sm sm:text-base uppercase tracking-wider shadow-[0_10px_22px_rgba(255,107,0,0.35)] border border-orange-400/40 flex items-center justify-center gap-2 cursor-pointer transition-all duration-150"
+                  className="relative overflow-hidden w-full py-3.5 px-5 rounded-2xl bg-[#FF6B00] hover:bg-[#F06100] active:bg-[#D95500] active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed text-white font-black text-sm sm:text-base uppercase tracking-wider shadow-[0_10px_22px_rgba(255,107,0,0.35)] border border-orange-400/40 flex items-center justify-center gap-2 cursor-pointer transition-colors duration-150"
                 >
                   {/* Subtle Shimmer across the primary action button */}
                   <motion.div
@@ -934,23 +924,24 @@ export const MainLessonCompletionScreen: React.FC<MainLessonCompletionScreenProp
                       ease: "easeInOut",
                     }}
                   />
-                  <span className="relative z-10 flex items-center justify-center gap-1.5 font-display">
-                    <span>Continue Adventure</span>
-                    <ChevronRight size={18} className="stroke-[3]" />
+                  <span className="relative z-10 flex items-center justify-center gap-1.5 font-display pointer-events-none">
+                    <span>{isSubmitting ? 'Saving...' : 'Continue Adventure'}</span>
+                    {!isSubmitting && <ChevronRight size={18} className="stroke-[3]" />}
                   </span>
-                </motion.button>
+                </button>
               ) : (
-                <motion.button
+                <button
                   id="completion-try-again-btn"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
                   type="button"
+                  disabled={isSubmitting}
                   onClick={handleRetryClick}
-                  className="relative overflow-hidden w-full py-3.5 px-5 rounded-2xl bg-[#2563EB] hover:bg-[#1D4ED8] active:bg-[#1E40AF] text-white font-black text-sm sm:text-base uppercase tracking-wider shadow-[0_8px_20px_rgba(37,99,235,0.25)] border border-blue-400/30 flex items-center justify-center gap-2 cursor-pointer transition-all duration-150 font-display"
+                  className="relative overflow-hidden w-full py-3.5 px-5 rounded-2xl bg-[#2563EB] hover:bg-[#1D4ED8] active:bg-[#1E40AF] active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed text-white font-black text-sm sm:text-base uppercase tracking-wider shadow-[0_8px_20px_rgba(37,99,235,0.25)] border border-blue-400/30 flex items-center justify-center gap-2 cursor-pointer transition-colors duration-150 font-display"
                 >
-                  <RotateCcw size={16} className="stroke-[3]" />
-                  <span>Try Again Together</span>
-                </motion.button>
+                  <span className="flex items-center justify-center gap-2 pointer-events-none">
+                    <RotateCcw size={16} className="stroke-[3]" />
+                    <span>{isSubmitting ? 'Saving...' : 'Try Again Together'}</span>
+                  </span>
+                </button>
               )}
             </motion.div>
 

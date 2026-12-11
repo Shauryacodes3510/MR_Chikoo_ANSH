@@ -1,0 +1,57 @@
+{
+  "id": "r1-lost-photo",
+  "title": "Chikoo is Lost (photo version)",
+  "lesson": "Lesson 1 · The Bus Ride",
+  "bed": [
+    { "sfx": "rain", "volume": 0.35, "loop": true },
+    { "sfx": "wind", "volume": 0.25, "loop": true }
+  ],
+  "scenes": [
+    {
+      "kind": "image",
+      "image": "scenes/storm_bus.jpg",
+      "move": "zoomIn",
+      "fx": ["rain", "lightning"],
+      "direction": "Say this urgently, like a scared little kid telling a story:",
+      "line": "A storm hit our school jungle trip... and the bus just drove away!",
+      "sfx": [{ "name": "thunder", "at": 0.1, "volume": 0.9 }, { "name": "swoosh_low", "at": 2.4, "volume": 0.6 }]
+    },
+    {
+      "kind": "image",
+      "image": "scenes/lost_closeup.jpg",
+      "move": "pushFace",
+      "fx": ["rain"],
+      "direction": "Say this softly and nervously, almost whispering:",
+      "line": "I'm Chikoo. I can't find my group anywhere... I'm lost.",
+      "sfx": [{ "name": "heartbeat", "at": 0.2, "volume": 0.7 }]
+    },
+    {
+      "kind": "image",
+      "image": "scenes/clue_rock.jpg",
+      "move": "panDown",
+      "fx": ["sparkle"],
+      "direction": "Say this with sudden curiosity, excited:",
+      "line": "Wait! This rock has weird glowing marks. Why is this one different?",
+      "sfx": [{ "name": "whoosh", "at": 0, "volume": 0.6 }, { "name": "sparkle", "at": 0.6, "volume": 0.7 }],
+      "tag": "CLUE #1"
+    },
+    {
+      "kind": "image",
+      "image": "scenes/glowing_box.jpg",
+      "move": "zoomIn",
+      "fx": ["fireflies", "glow"],
+      "direction": "Say this in an amazed, hushed voice:",
+      "line": "And under the leaves... a box. It's still warm!",
+      "sfx": [{ "name": "riser", "at": 0.4, "volume": 0.6 }]
+    },
+    {
+      "kind": "end",
+      "heroImage": "mascot/hero.webp",
+      "direction": "Say this brightly and warmly to the viewer:",
+      "line": "Will you help me find out what's inside? Start lesson one on Chikoo!",
+      "headline": "Help Chikoo solve it!",
+      "cta": "Lesson 1 · The Bus Ride",
+      "sfx": [{ "name": "ding", "at": 0.2, "volume": 0.7 }]
+    }
+  ]
+}

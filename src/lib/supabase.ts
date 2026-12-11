@@ -210,6 +210,7 @@ export interface SupabaseLesson {
   xp_reward: number;
   challenges: any[]; // JSON array of challenges
   order_index?: number;
+  isLight?: boolean;
 }
 
 /**
@@ -871,6 +872,8 @@ async function getProfileNoCache(email: string, knownAuthUserId?: string | null)
           const created = await createOrEnsureProfile(authUserId, cleanEmail, {
             username: cachedProfile?.username || cleanEmail.split('@')[0]
           });
+          // Fresh profile row: best-effort signup attribution (never throws, not awaited)
+          import('./signupAttribution').then((m) => m.applySignupAttribution(authUserId)).catch(() => {});
           const duration = Date.now() - startTime;
           console.log(`[DATA_INIT] query: getProfile completed (created fresh)`);
           console.log(`[DATA_INIT] duration: ${duration}ms`);
@@ -1754,6 +1757,133 @@ export async function getCustomCurriculum(forceFresh = false): Promise<{ modules
       lessons: []
     }
   });
+}
+
+const LIGHT_CURRICULUM_CACHE_KEY = 'CHIKOO_LIGHT_CURRICULUM_V1';
+const LIGHT_CURRICULUM_STORAGE_KEY = 'CHIKOO_LIGHT_CURRICULUM_CACHE_V1';
+
+/**
+ * Synchronous read of cached light curriculum from memory or localStorage.
+ */
+export function getLightCurriculumCachedSync(): { modules: SupabaseModule[]; lessons: SupabaseLesson[] } | null {
+  const cached = getCachedSync<{ modules: SupabaseModule[]; lessons: SupabaseLesson[] }>(
+    LIGHT_CURRICULUM_CACHE_KEY,
+    LIGHT_CURRICULUM_STORAGE_KEY,
+    undefined
+  );
+  if (cached && Array.isArray(cached.modules) && cached.modules.length > 0) {
+    return cached;
+  }
+  return null;
+}
+
+function mapLightLessons(rawLessons: any[]): SupabaseLesson[] {
+  return rawLessons.map((item: any) => ({
+    id: item.id,
+    module_id: item.module_id,
+    title: item.title,
+    description: item.description,
+    difficulty: item.difficulty || 'Easy',
+    xp_reward: Number(item.xp_reward ?? 100),
+    challenges: [],
+    order_index: item.order_index ?? 0,
+    isLight: true,
+  }));
+}
+
+/**
+ * Light Curriculum Loader: Fetches modules and lesson metadata only (no challenges JSONB).
+ * Uses its own cache key/storageKey so it never collides with getCustomCurriculum.
+ */
+export async function getLightCurriculum(forceFresh = false): Promise<{ modules: SupabaseModule[]; lessons: SupabaseLesson[] }> {
+  if (forceFresh) {
+    invalidateCache(LIGHT_CURRICULUM_CACHE_KEY, LIGHT_CURRICULUM_STORAGE_KEY);
+  }
+
+  return fetchWithCache<{ modules: SupabaseModule[]; lessons: SupabaseLesson[] }>(
+    LIGHT_CURRICULUM_CACHE_KEY,
+    async () => {
+      // 0. Consume early inline HTML preload if available
+      if (!forceFresh && typeof window !== 'undefined' && (window as any).__CHIKOO_EARLY_LIGHT__) {
+        try {
+          const earlyPromise = (window as any).__CHIKOO_EARLY_LIGHT__;
+          delete (window as any).__CHIKOO_EARLY_LIGHT__;
+          const earlyJson = await earlyPromise;
+          if (earlyJson && earlyJson.success === true && Array.isArray(earlyJson.modules) && earlyJson.modules.length > 0) {
+            return {
+              modules: earlyJson.modules,
+              lessons: Array.isArray(earlyJson.lessons) ? mapLightLessons(earlyJson.lessons) : [],
+            };
+          }
+        } catch {
+          // fall through to normal request
+        }
+      }
+
+      // 1. Try light server curriculum endpoint
+      try {
+        const url = forceFresh ? '/api/database/curriculum?light=1&fresh=true' : '/api/database/curriculum?light=1';
+        const apiRes = await fetch(url);
+        if (apiRes.ok) {
+          const json = await apiRes.json();
+          if (json && json.success && Array.isArray(json.modules) && json.modules.length > 0) {
+            return {
+              modules: json.modules,
+              lessons: Array.isArray(json.lessons) ? mapLightLessons(json.lessons) : [],
+            };
+          }
+        }
+      } catch (apiErr) {
+        console.warn('Light curriculum API fetch error, trying direct Supabase:', apiErr);
+      }
+
+      // 2. Direct Supabase fallback with light columns only
+      if (supabase) {
+        try {
+          const LIGHT_COLS_PRIMARY = 'id, module_id, learning_path_id, title, description, difficulty, xp_reward, order_index';
+          const LIGHT_COLS_FALLBACK = 'id, module_id, title, description, difficulty, xp_reward, order_index';
+
+          let mRes = await supabase.from('modules').select('*').order('order', { ascending: true });
+          if (!mRes.data || mRes.data.length === 0) {
+            mRes = await supabase.from('modules').select('*');
+          }
+
+          let lData: any[] = [];
+          const lRes1 = await supabase.from('lessons').select(LIGHT_COLS_PRIMARY).order('order_index', { ascending: true });
+          if (!lRes1.error) {
+            lData = lRes1.data || [];
+          } else {
+            const lRes2 = await supabase.from('lessons').select(LIGHT_COLS_FALLBACK).order('order_index', { ascending: true });
+            if (!lRes2.error) {
+              lData = lRes2.data || [];
+            } else {
+              const lRes3 = await supabase.from('lessons').select(LIGHT_COLS_FALLBACK);
+              lData = lRes3.data || [];
+            }
+          }
+
+          const mData = mRes.data || [];
+          if (mData.length > 0) {
+            return {
+              modules: mData,
+              lessons: mapLightLessons(lData),
+            };
+          }
+        } catch (dbErr) {
+          console.warn('Direct Supabase light curriculum fetch error:', dbErr);
+        }
+      }
+
+      return { modules: [], lessons: [] };
+    },
+    {
+      ttlMs: 15 * 60 * 1000,
+      storageKey: LIGHT_CURRICULUM_STORAGE_KEY,
+      timeoutMs: 8000,
+      forceFresh,
+      fallback: { modules: [], lessons: [] },
+    }
+  );
 }
 
 /**

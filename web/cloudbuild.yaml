@@ -1,0 +1,41 @@
+# Cloud Build config for the marketing site (mrchikoo.com) -> Cloud Run service `mrchikoo-web`.
+# Trigger: config file "web/cloudbuild.yaml", included files filter "web/**".
+# The app (learn.mrchikoo.com) is built by the root cloudbuild.yaml instead.
+substitutions:
+  _AR_HOSTNAME: europe-west1-docker.pkg.dev
+  _AR_REPOSITORY: cloud-run-source-deploy
+  _DEPLOY_REGION: europe-west1
+  _SERVICE_NAME: mrchikoo-web
+  # Google Analytics 4 measurement ID (G-XXXXXXXXXX). Empty = no analytics.
+  _GA_ID: ""
+  # The app service (`mrchikoo`) URL, e.g. https://mrchikoo-xxxxxxxx-ew.a.run.app
+  # mrchikoo.com forwards signup / test / payment / app pages to it.
+  _APP_ORIGIN: "https://learn.mrchikoo.com"
+options:
+  substitutionOption: ALLOW_LOOSE
+  # Required when the trigger runs as a user-managed service account.
+  logging: CLOUD_LOGGING_ONLY
+steps:
+  - name: gcr.io/cloud-builders/docker
+    dir: web
+    args:
+      - build
+      - -t
+      - $_AR_HOSTNAME/$PROJECT_ID/$_AR_REPOSITORY/$_SERVICE_NAME:$BUILD_ID
+      - --build-arg=NEXT_PUBLIC_GA_ID=$_GA_ID
+      - --build-arg=APP_ORIGIN=$_APP_ORIGIN
+      - .
+  - name: gcr.io/cloud-builders/docker
+    args: [push, "$_AR_HOSTNAME/$PROJECT_ID/$_AR_REPOSITORY/$_SERVICE_NAME:$BUILD_ID"]
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - $_SERVICE_NAME
+      - --image=$_AR_HOSTNAME/$PROJECT_ID/$_AR_REPOSITORY/$_SERVICE_NAME:$BUILD_ID
+      - --region=$_DEPLOY_REGION
+      - --port=8080
+      - --allow-unauthenticated
+images:
+  - $_AR_HOSTNAME/$PROJECT_ID/$_AR_REPOSITORY/$_SERVICE_NAME:$BUILD_ID

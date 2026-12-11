@@ -45,7 +45,17 @@ export default function ReviewModal({ title, proposed, current, onClose }: Props
   const shown = tab === 'proposed' ? proposed : current ?? proposed;
   // The shared admin preview draws only the options / True-False buttons for these two types
   // (the student app shows the question in its own header), so show the question here too.
-  const showQuestion = (shown.type === 'c1_multiple_choice' || shown.type === 'c9_true_false') && typeof shown.question === 'string' && shown.question;
+  const QUESTION_HEADER_TYPES = new Set([
+    'c1_multiple_choice',
+    'c9_true_false',
+    'c2_fill_in_blank',
+    'c4_concept_matcher',
+    'c16_eliminate_wrong',
+    'c7_sequence_builder',
+    'c6_timeline_sort',
+    'c3_sentence_builder',
+  ]);
+  const showQuestion = QUESTION_HEADER_TYPES.has(shown.type) && typeof shown.question === 'string' && shown.question;
 
   // Portal to <body>: a transformed ancestor in the admin layout would otherwise trap `fixed`.
   return createPortal(

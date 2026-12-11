@@ -1,0 +1,2211 @@
+{
+  "unitNumber": 2,
+  "module": {
+    "id": "mod_913159",
+    "title": "Generative AI and Prompts",
+    "description": "Beginner|lessons:les_913159,les_913160,les_913161,les_913162,les_913163,les_913164,les_913165,les_913166,les_913167",
+    "sort_order": 3
+  },
+  "lessons": [
+    {
+      "id": "les_913159",
+      "title": "What Is Generative AI?",
+      "description": "Learn what makes Generative AI different: it can create new content.",
+      "difficulty": "Intermediate",
+      "xp_reward": 100,
+      "order_index": 0,
+      "challenges": [
+        {
+          "id": "scr_1790467913159_wonzi",
+          "type": "visual_lesson_screen",
+          "heading": "AI Can Create?",
+          "dialogue": "Nobody wrote this before? The AI made it up just now?",
+          "character": "Chikoo",
+          "contentBody": "Chikoo and Minkuu need a poster and a short story for the school science fair. Jadoo opens an AI app, and Chikoo types: \"Write a 4-line story about a robot who loves mangoes.\"\n\nSeconds later, a brand-new story appears.",
+          "visualLessonScreen": {
+            "badge": "🎬 Visual Story",
+            "quote": "",
+            "heading": "AI Can Create?",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "Chikoo and Minkuu need a poster and a short story for the school science fair. Jadoo opens an AI app, and Chikoo types: \"Write a 4-line story about a robot who loves mangoes.\"\n\nSeconds later, a brand-new story appears.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790467913160_owdop",
+          "type": "content_screen",
+          "badge": "NEW CONCEPT",
+          "heading": "What Is Generative AI?",
+          "imageUrl": "",
+          "subheading": "AI that creates new content.",
+          "contentBody": "In Unit 1, Chikoo's AI recognised things: it looked at a photo and said \"cat\" or \"dog\".\n\nGenerative AI creates new content instead, such as text, images, audio, video or code.",
+          "contentScreen": {
+            "badge": "NEW CONCEPT",
+            "quote": "",
+            "heading": "What Is Generative AI?",
+            "mediaUrl": "",
+            "subheading": "AI that creates new content.",
+            "contentBody": "In Unit 1, Chikoo's AI recognised things: it looked at a photo and said \"cat\" or \"dog\".\n\nGenerative AI creates new content instead, such as text, images, audio, video or code.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "What makes Generative AI different from Chikoo's cat-or-dog AI?",
+          "options": [
+            "It creates new content",
+            "It needs no training data",
+            "It always gives one answer",
+            "It only labels photos"
+          ],
+          "correctAnswer": "It creates new content",
+          "explanation": {
+            "text": "Chikoo's Unit 1 AI chose a label for a photo. Generative AI makes something new, like a story. It still learns from training data.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913161_gupq9"
+        },
+        {
+          "id": "scr_1790467913163_xq248",
+          "type": "content_screen",
+          "badge": "KEY IDEA",
+          "heading": "Four Things AI Can Do",
+          "imageUrl": "",
+          "subheading": "That is the big idea.",
+          "contentBody": "Recognise: spot what something is (\"this photo shows a cat\").\nClassify: put things into groups (\"spam\" or \"not spam\").\nPredict: make a likely guess (\"it may rain tomorrow\").\nGenerate: create something new (\"a poem about mangoes\").",
+          "contentScreen": {
+            "badge": "KEY IDEA",
+            "quote": "",
+            "heading": "Four Things AI Can Do",
+            "mediaUrl": "",
+            "subheading": "That is the big idea.",
+            "contentBody": "Recognise: spot what something is (\"this photo shows a cat\").\nClassify: put things into groups (\"spam\" or \"not spam\").\nPredict: make a likely guess (\"it may rain tomorrow\").\nGenerate: create something new (\"a poem about mangoes\").",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c2_fill_in_blank",
+          "question": "An app that writes a brand-new poem is AI that can [BLANK].",
+          "options": [
+            "recognise",
+            "generate",
+            "sort",
+            "classify"
+          ],
+          "correctAnswer": "generate",
+          "explanation": {
+            "text": "Writing something new is generating. Classifying and recognising work with things that already exist.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913162_iyux9"
+        },
+        {
+          "type": "c4_concept_matcher",
+          "question": "Match each AI task with an example.",
+          "pairs": [
+            {
+              "left": "Recognise",
+              "right": "Spot a cat in a photo"
+            },
+            {
+              "left": "Classify",
+              "right": "Sort emails into spam or not"
+            },
+            {
+              "left": "Predict",
+              "right": "Guess if it will rain tomorrow"
+            },
+            {
+              "left": "Generate",
+              "right": "Write a new poem"
+            }
+          ],
+          "explanation": {
+            "text": "Only generating makes something new. The other three tasks label, sort or guess about things that already exist.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913164_svx86"
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "Which is an example of Generative AI?",
+          "options": [
+            "Writing a new poem",
+            "Spotting spam emails",
+            "Guessing tomorrow's weather",
+            "Finding a cat in a photo"
+          ],
+          "correctAnswer": "Writing a new poem",
+          "explanation": {
+            "text": "A new poem is newly created content. The others classify, recognise or predict.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913165_ys9zl"
+        },
+        {
+          "type": "c9_true_false",
+          "question": "Generative AI can create images, audio and code, not just text.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "true",
+          "explanation": {
+            "text": "Text is only one kind of output. Image, audio, video and code generators exist too.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913166_n1h2w"
+        },
+        {
+          "id": "scr_1790467913167_4tnjo",
+          "type": "content_screen",
+          "badge": "REMEMBER THIS",
+          "heading": "GENERATIVE AI = AI THAT CREATES",
+          "imageUrl": "",
+          "subheading": "Text. Images. Audio. Video. Code.",
+          "contentBody": "Generative AI creates new digital content from an instruction or request.",
+          "contentScreen": {
+            "badge": "REMEMBER THIS",
+            "quote": "",
+            "heading": "GENERATIVE AI = AI THAT CREATES",
+            "mediaUrl": "",
+            "subheading": "Text. Images. Audio. Video. Code.",
+            "contentBody": "Generative AI creates new digital content from an instruction or request.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790467913168_jlip4",
+          "type": "content_screen",
+          "badge": "GEN AI EXPLORER",
+          "heading": "GEN AI EXPLORER",
+          "xpReward": 120,
+          "contentScreen": {
+            "badge": "GEN AI EXPLORER",
+            "quote": "",
+            "heading": "GEN AI EXPLORER",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "You can now explain what Generative AI is: AI that creates new content.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          },
+          "celebrationText": "You learned the core idea of Generative AI: it can create.",
+          "contentBody": "You can now explain what Generative AI is: AI that creates new content."
+        }
+      ]
+    },
+    {
+      "id": "les_913160",
+      "title": "What Can Generative AI Create?",
+      "description": "Discover the different kinds of content Generative AI systems can create.",
+      "difficulty": "Intermediate",
+      "xp_reward": 100,
+      "order_index": 1,
+      "challenges": [
+        {
+          "id": "scr_1790467913259_5n6g9",
+          "type": "visual_lesson_screen",
+          "heading": "More Than Text",
+          "dialogue": "It can make all of that?",
+          "character": "Chikoo",
+          "contentBody": "Minkuu wants more than a story for the science fair: a poster picture, a short jingle, a tiny animation and even a quiz game.\n\nJadoo says different AI tools can make each one.",
+          "visualLessonScreen": {
+            "badge": "🎬 Visual Story",
+            "quote": "",
+            "heading": "More Than Text",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "Minkuu wants more than a story for the science fair: a poster picture, a short jingle, a tiny animation and even a quiz game.\n\nJadoo says different AI tools can make each one.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790467913260_s8r6t",
+          "type": "content_screen",
+          "badge": "NEW IDEA",
+          "heading": "Many Kinds of Content",
+          "imageUrl": "",
+          "subheading": "Generative AI is not only about text.",
+          "contentBody": "Generative AI can create text, images, audio, video and code.\n\nCode is the set of instructions that makes apps and games work, so AI can even help write a simple quiz game.",
+          "contentScreen": {
+            "badge": "NEW IDEA",
+            "quote": "",
+            "heading": "Many Kinds of Content",
+            "mediaUrl": "",
+            "subheading": "Generative AI is not only about text.",
+            "contentBody": "Generative AI can create text, images, audio, video and code.\n\nCode is the set of instructions that makes apps and games work, so AI can even help write a simple quiz game.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c5_bucket_sort",
+          "question": "What kind of content is each science-fair item?",
+          "buckets": [
+            {
+              "id": "b0",
+              "label": "Text"
+            },
+            {
+              "id": "b1",
+              "label": "Image"
+            },
+            {
+              "id": "b2",
+              "label": "Code"
+            }
+          ],
+          "items": [
+            {
+              "id": "item_5",
+              "text": "A program that adds numbers",
+              "correct_bucket": "b2"
+            },
+            {
+              "id": "item_0",
+              "text": "A birthday message",
+              "correct_bucket": "b0"
+            },
+            {
+              "id": "item_3",
+              "text": "A cartoon of a robot",
+              "correct_bucket": "b1"
+            },
+            {
+              "id": "item_4",
+              "text": "A small quiz game",
+              "correct_bucket": "b2"
+            },
+            {
+              "id": "item_1",
+              "text": "A summary of a chapter",
+              "correct_bucket": "b0"
+            },
+            {
+              "id": "item_2",
+              "text": "A poster of a flying elephant",
+              "correct_bucket": "b1"
+            }
+          ],
+          "explanation": {
+            "text": "Messages and summaries are text, posters and cartoons are images, and anything that makes an app or game work is code.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913261_i1ek6"
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "You ask an AI to write a Python calculator. What is it creating?",
+          "options": [
+            "A video",
+            "Audio",
+            "An image",
+            "Code"
+          ],
+          "correctAnswer": "Code",
+          "explanation": {
+            "text": "A Python program is code: instructions a computer can run.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913262_ptnj6"
+        },
+        {
+          "id": "scr_1790467913263_c4v7v",
+          "type": "content_screen",
+          "badge": "KEY IDEA",
+          "heading": "Different Systems, Different Outputs",
+          "imageUrl": "",
+          "subheading": "Not every AI system creates the same things.",
+          "contentBody": "Some Generative AI systems focus on text, images, audio, video, or code. Some systems can work with more than one type.",
+          "contentScreen": {
+            "badge": "KEY IDEA",
+            "quote": "",
+            "heading": "Different Systems, Different Outputs",
+            "mediaUrl": "",
+            "subheading": "Not every AI system creates the same things.",
+            "contentBody": "Some Generative AI systems focus on text, images, audio, video, or code. Some systems can work with more than one type.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c4_concept_matcher",
+          "question": "Match each science-fair job with the right AI tool.",
+          "pairs": [
+            {
+              "left": "A jingle for the stall",
+              "right": "Audio generator"
+            },
+            {
+              "left": "A 10-second animation",
+              "right": "Video generator"
+            },
+            {
+              "left": "The poster picture",
+              "right": "Image generator"
+            },
+            {
+              "left": "A quiz game",
+              "right": "Code assistant"
+            }
+          ],
+          "explanation": {
+            "text": "Each tool is built for one kind of content, so you pick the tool that matches what you need.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913264_98pdq"
+        },
+        {
+          "type": "c16_eliminate_wrong",
+          "question": "Cross out what an AI generator cannot make from a prompt.",
+          "options": [
+            {
+              "id": "opt_w2fix_918288_0",
+              "text": "A story",
+              "isCorrect": true
+            },
+            {
+              "id": "opt_w2fix_918288_1",
+              "text": "A short video",
+              "isCorrect": true
+            },
+            {
+              "id": "opt_w2fix_918288_2",
+              "text": "A song",
+              "isCorrect": true
+            },
+            {
+              "id": "opt_w2fix_918288_3",
+              "text": "A real, working laptop",
+              "isCorrect": false
+            }
+          ],
+          "explanation": {
+            "text": "Generators make digital content. An AI could help design a laptop, but it cannot build a real one from a prompt.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913265_v7py5"
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "One AI tool makes pictures and another writes stories. Why?",
+          "options": [
+            "Each was built for a different job",
+            "One of them is broken and needs fixing",
+            "Pictures need no AI at all",
+            "Only one is real AI"
+          ],
+          "correctAnswer": "Each was built for a different job",
+          "explanation": {
+            "text": "Tools are trained on different kinds of data for different jobs: an image tool learns from pictures, a writing tool from text.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913266_uib2g"
+        },
+        {
+          "id": "scr_1790467913267_2qwym",
+          "type": "content_screen",
+          "badge": "REMEMBER THIS",
+          "heading": "ONE IDEA. MANY OUTPUTS.",
+          "imageUrl": "",
+          "subheading": "Text. Images. Audio. Video. Code.",
+          "contentBody": "Generative AI can create different kinds of digital content. What it creates depends on the system.",
+          "contentScreen": {
+            "badge": "REMEMBER THIS",
+            "quote": "",
+            "heading": "ONE IDEA. MANY OUTPUTS.",
+            "mediaUrl": "",
+            "subheading": "Text. Images. Audio. Video. Code.",
+            "contentBody": "Generative AI can create different kinds of digital content. What it creates depends on the system.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790467913268_569ih",
+          "type": "content_screen",
+          "badge": "GEN AI CREATOR",
+          "heading": "GEN AI CREATOR",
+          "xpReward": 130,
+          "contentScreen": {
+            "badge": "GEN AI CREATOR",
+            "quote": "",
+            "heading": "GEN AI CREATOR",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "You now know the five kinds of content Generative AI can create: text, images, audio, video and code.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          },
+          "celebrationText": "You discovered the many kinds of content Generative AI can create.",
+          "contentBody": "You now know the five kinds of content Generative AI can create: text, images, audio, video and code."
+        }
+      ]
+    },
+    {
+      "id": "les_913161",
+      "title": "How Does AI Create Text?",
+      "description": "Learn the core idea behind language models: predicting what comes next.",
+      "difficulty": "Intermediate",
+      "xp_reward": 100,
+      "order_index": 2,
+      "challenges": [
+        {
+          "id": "scr_1790467913359_ql1gr",
+          "type": "visual_lesson_screen",
+          "heading": "How Did It Know?",
+          "dialogue": "How did it know what to write next?",
+          "character": "Chikoo",
+          "contentBody": "Chikoo types \"Once upon a time, a brave...\" and watches the AI finish it, one small piece at a time: \"...robot climbed the mango tree.\"",
+          "visualLessonScreen": {
+            "badge": "🎬 Visual Story",
+            "quote": "",
+            "heading": "How Did It Know?",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "Chikoo types \"Once upon a time, a brave...\" and watches the AI finish it, one small piece at a time: \"...robot climbed the mango tree.\"",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790467913360_xvcry",
+          "type": "content_screen",
+          "badge": "NEW CONCEPT",
+          "heading": "Text Is Built Step by Step",
+          "imageUrl": "",
+          "subheading": "Predict → add → repeat.",
+          "contentBody": "A language model is an AI trained on huge amounts of text, so it learns which words usually follow others.\n\nIt looks at the text so far, predicts what could come next, adds it, and repeats until the answer is finished.",
+          "contentScreen": {
+            "badge": "NEW CONCEPT",
+            "quote": "",
+            "heading": "Text Is Built Step by Step",
+            "mediaUrl": "",
+            "subheading": "Predict → add → repeat.",
+            "contentBody": "A language model is an AI trained on huge amounts of text, so it learns which words usually follow others.\n\nIt looks at the text so far, predicts what could come next, adds it, and repeats until the answer is finished.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "What does a language model predict while creating text?",
+          "options": [
+            "The whole answer at once",
+            "What the user is thinking",
+            "What could come next",
+            "Which website to copy"
+          ],
+          "correctAnswer": "What could come next",
+          "explanation": {
+            "text": "It builds the answer piece by piece, each time predicting what is likely to come next.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913361_3wspl"
+        },
+        {
+          "id": "scr_1790467913362_yxx4p",
+          "type": "content_screen",
+          "badge": "NEW TERM",
+          "heading": "What Is a Token?",
+          "imageUrl": "",
+          "subheading": "A small piece of text.",
+          "contentBody": "A token is a small piece of text that a language model works with. It can be a whole word, part of a word, or punctuation.\n\nFor example, \"unhappy\" might be split into \"un\" + \"happy\".",
+          "contentScreen": {
+            "badge": "NEW TERM",
+            "quote": "",
+            "heading": "What Is a Token?",
+            "mediaUrl": "",
+            "subheading": "A small piece of text.",
+            "contentBody": "A token is a small piece of text that a language model works with. It can be a whole word, part of a word, or punctuation.\n\nFor example, \"unhappy\" might be split into \"un\" + \"happy\".",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c2_fill_in_blank",
+          "question": "The model predicts the next [BLANK] to continue the response.",
+          "options": [
+            "chapter",
+            "image",
+            "page",
+            "token"
+          ],
+          "correctAnswer": "token",
+          "explanation": {
+            "text": "Language models work in tokens, small pieces of text, adding one at a time.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913363_uv87g"
+        },
+        {
+          "type": "c4_concept_matcher",
+          "question": "Match each term with its meaning.",
+          "pairs": [
+            {
+              "left": "Language model",
+              "right": "AI trained on lots of text"
+            },
+            {
+              "left": "Token",
+              "right": "A small piece of text, like \"un\""
+            },
+            {
+              "left": "Prediction",
+              "right": "Its guess for the next token"
+            },
+            {
+              "left": "Generation",
+              "right": "Building the answer token by token"
+            }
+          ],
+          "explanation": {
+            "text": "A language model predicts one token at a time, and generation is repeating that until the answer is built.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913364_b6opz"
+        },
+        {
+          "type": "c7_sequence_builder",
+          "question": "Put the text-generation loop in order.",
+          "steps": [
+            {
+              "id": "step_0",
+              "text": "Read the text so far"
+            },
+            {
+              "id": "step_1",
+              "text": "Predict the next token"
+            },
+            {
+              "id": "step_2",
+              "text": "Add that token"
+            },
+            {
+              "id": "step_3",
+              "text": "Repeat until the answer is done"
+            }
+          ],
+          "correctOrder": [
+            "step_0",
+            "step_1",
+            "step_2",
+            "step_3"
+          ],
+          "explanation": {
+            "text": "Each new token depends on the text before it, so the model must read, predict, add, and then go round again.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913365_3ymju"
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "\"Minkuu opened his umbrella because it was starting to...\" Which next word is most likely?",
+          "options": [
+            "sing",
+            "dance",
+            "rain",
+            "sleep"
+          ],
+          "correctAnswer": "rain",
+          "explanation": {
+            "text": "Words already in the sentence, like \"umbrella\", make \"rain\" much more likely. The model uses the text so far as clues.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913366_33xy3"
+        },
+        {
+          "type": "c9_true_false",
+          "question": "A language model builds its answer one token at a time.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "true",
+          "explanation": {
+            "text": "It reads the text so far, predicts the next token, adds it, and repeats until the answer is done.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913367_9xf7j"
+        },
+        {
+          "id": "scr_1790467913368_eq738",
+          "type": "content_screen",
+          "badge": "REMEMBER THIS",
+          "heading": "READ → PREDICT → ADD → REPEAT",
+          "imageUrl": "",
+          "subheading": "The basic text-generation loop.",
+          "contentBody": "Language models build responses step by step by predicting the next token.\n\nAt each step, several tokens could fit, and the model picks one.",
+          "contentScreen": {
+            "badge": "REMEMBER THIS",
+            "quote": "",
+            "heading": "READ → PREDICT → ADD → REPEAT",
+            "mediaUrl": "",
+            "subheading": "The basic text-generation loop.",
+            "contentBody": "Language models build responses step by step by predicting the next token.\n\nAt each step, several tokens could fit, and the model picks one.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790467913369_1hres",
+          "type": "content_screen",
+          "badge": "TEXT EXPLORER",
+          "heading": "TEXT EXPLORER",
+          "xpReward": 160,
+          "contentScreen": {
+            "badge": "TEXT EXPLORER",
+            "quote": "",
+            "heading": "TEXT EXPLORER",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "You now know how AI builds text: read, predict, add, repeat.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          },
+          "celebrationText": "You now understand the basic idea behind how language models create text.",
+          "contentBody": "You now know how AI builds text: read, predict, add, repeat."
+        }
+      ]
+    },
+    {
+      "id": "les_913162",
+      "title": "How Does AI Create Images?",
+      "description": "Learn the basic idea behind diffusion-based image generation.",
+      "difficulty": "Intermediate",
+      "xp_reward": 100,
+      "order_index": 3,
+      "challenges": [
+        {
+          "id": "scr_1790467913459_hvouz",
+          "type": "visual_lesson_screen",
+          "heading": "From Noise to Picture",
+          "dialogue": "How can random noise become a picture?",
+          "character": "Chikoo",
+          "contentBody": "For the poster, Chikoo asks an image AI for \"a robot in a mango tree\". First the screen fills with grey fuzz. Then, like fog lifting, it slowly clears until the robot appears.",
+          "visualLessonScreen": {
+            "badge": "🎬 Visual Story",
+            "quote": "",
+            "heading": "From Noise to Picture",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "For the poster, Chikoo asks an image AI for \"a robot in a mango tree\". First the screen fills with grey fuzz. Then, like fog lifting, it slowly clears until the robot appears.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790467913460_gut68",
+          "type": "content_screen",
+          "badge": "NEW CONCEPT",
+          "heading": "Images Can Be Built Gradually",
+          "imageUrl": "",
+          "subheading": "Noise → change → image.",
+          "contentBody": "Many image models start with random noise and change it step by step until an image appears.\n\nAt each step, the words you typed guide what the picture should become.",
+          "contentScreen": {
+            "badge": "NEW CONCEPT",
+            "quote": "",
+            "heading": "Images Can Be Built Gradually",
+            "mediaUrl": "",
+            "subheading": "Noise → change → image.",
+            "contentBody": "Many image models start with random noise and change it step by step until an image appears.\n\nAt each step, the words you typed guide what the picture should become.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "What can the image-generation process start with?",
+          "options": [
+            "A photo copied from the internet",
+            "A drawing made by a person",
+            "Random visual noise",
+            "A list of colours"
+          ],
+          "correctAnswer": "Random visual noise",
+          "explanation": {
+            "text": "Diffusion models start from random noise, not from a copied photo, and turn it into a new image step by step.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913461_l6evz"
+        },
+        {
+          "id": "scr_1790467913462_onr40",
+          "type": "content_screen",
+          "badge": "NEW TERM",
+          "heading": "What Is Noise?",
+          "imageUrl": "",
+          "subheading": "A messy visual starting point.",
+          "contentBody": "Noise is random dots of colour, like the fuzzy static on an old TV. It doesn't look like anything yet.",
+          "contentScreen": {
+            "badge": "NEW TERM",
+            "quote": "",
+            "heading": "What Is Noise?",
+            "mediaUrl": "",
+            "subheading": "A messy visual starting point.",
+            "contentBody": "Noise is random dots of colour, like the fuzzy static on an old TV. It doesn't look like anything yet.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c2_fill_in_blank",
+          "question": "Random dots used as a messy starting point are called [BLANK].",
+          "options": [
+            "noise",
+            "a label",
+            "an outline",
+            "a pattern"
+          ],
+          "correctAnswer": "noise",
+          "explanation": {
+            "text": "Noise is the random, fuzzy starting point that the model slowly cleans up into a picture.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913463_t4x5e"
+        },
+        {
+          "id": "scr_1790467913464_eet4f",
+          "type": "content_screen",
+          "badge": "NEW TERM",
+          "heading": "What Is Diffusion?",
+          "imageUrl": "",
+          "subheading": "A gradual image-generation process.",
+          "contentBody": "Diffusion is the process of gradually turning noise into a meaningful image.\n\nThe model learned how to do this by training on millions of real images. Many image AIs work this way, but not all of them.",
+          "contentScreen": {
+            "badge": "NEW TERM",
+            "quote": "",
+            "heading": "What Is Diffusion?",
+            "mediaUrl": "",
+            "subheading": "A gradual image-generation process.",
+            "contentBody": "Diffusion is the process of gradually turning noise into a meaningful image.\n\nThe model learned how to do this by training on millions of real images. Many image AIs work this way, but not all of them.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c7_sequence_builder",
+          "question": "Put the diffusion process in order.",
+          "steps": [
+            {
+              "id": "step_0",
+              "text": "Start with random noise"
+            },
+            {
+              "id": "step_1",
+              "text": "Remove a little noise, guided by the request"
+            },
+            {
+              "id": "step_2",
+              "text": "Repeat many times"
+            },
+            {
+              "id": "step_3",
+              "text": "A clear image appears"
+            }
+          ],
+          "correctOrder": [
+            "step_0",
+            "step_1",
+            "step_2",
+            "step_3"
+          ],
+          "explanation": {
+            "text": "The picture appears gradually: each round removes a bit more noise, steered by what you asked for.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913465_nrl0o"
+        },
+        {
+          "type": "c4_concept_matcher",
+          "question": "Match each idea with its role.",
+          "pairs": [
+            {
+              "left": "Your request",
+              "right": "Describes what to create"
+            },
+            {
+              "left": "Noise",
+              "right": "Messy starting point"
+            },
+            {
+              "left": "Diffusion",
+              "right": "Step-by-step clean-up process"
+            },
+            {
+              "left": "Final image",
+              "right": "The finished result"
+            }
+          ],
+          "explanation": {
+            "text": "Your request guides the clean-up, diffusion turns the noise into a picture, and the final image is what you get.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913466_okpwi"
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "Chikoo asks for the same robot twice and gets two different pictures. Based on this lesson, why?",
+          "options": [
+            "Each began from different noise",
+            "The AI copied two different photos",
+            "The second one is an error",
+            "He typed it differently"
+          ],
+          "correctAnswer": "Each began from different noise",
+          "explanation": {
+            "text": "Each image starts from its own random noise, so even the same request can end in a different picture.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913467_kyarc"
+        },
+        {
+          "id": "scr_1790467913468_cnb8h",
+          "type": "c9_true_false",
+          "options": [
+            "True",
+            "False"
+          ],
+          "question": "Diffusion is one of several ways AI can make images.",
+          "correctAnswer": "true",
+          "explanation": {
+            "text": "Many image AIs use diffusion, but not all of them. Different systems can use different methods.",
+            "audioUrl": "",
+            "audioDuration": 0
+          }
+        },
+        {
+          "id": "scr_1790467913469_le6pl",
+          "type": "content_screen",
+          "badge": "REMEMBER THIS",
+          "heading": "NOISE → CHANGE → IMAGE",
+          "imageUrl": "",
+          "subheading": "A simple mental model for diffusion.",
+          "contentBody": "Many image-generation systems use a gradual process to turn noisy visual information into an image.",
+          "contentScreen": {
+            "badge": "REMEMBER THIS",
+            "quote": "",
+            "heading": "NOISE → CHANGE → IMAGE",
+            "mediaUrl": "",
+            "subheading": "A simple mental model for diffusion.",
+            "contentBody": "Many image-generation systems use a gradual process to turn noisy visual information into an image.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790467913470_wajye",
+          "type": "content_screen",
+          "badge": "IMAGE EXPLORER",
+          "heading": "IMAGE EXPLORER",
+          "xpReward": 160,
+          "contentScreen": {
+            "badge": "IMAGE EXPLORER",
+            "quote": "",
+            "heading": "IMAGE EXPLORER",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "You now know how many image AIs work: start with noise, then clean it up step by step.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          },
+          "celebrationText": "You now understand the basic idea behind diffusion and image generation.",
+          "contentBody": "You now know how many image AIs work: start with noise, then clean it up step by step."
+        }
+      ]
+    },
+    {
+      "id": "les_913163",
+      "title": "What Is a Prompt?",
+      "description": "Learn how a prompt gives an AI instructions and direction.",
+      "difficulty": "Intermediate",
+      "xp_reward": 100,
+      "order_index": 4,
+      "challenges": [
+        {
+          "id": "scr_1790467913559_84gph",
+          "type": "visual_lesson_screen",
+          "heading": "Chikoo Gives AI an Idea",
+          "dialogue": "Make a picture!",
+          "character": "Chikoo",
+          "contentBody": "For the poster, Chikoo types just \"Make a picture!\" The AI shows a bowl of fruit. Not a robot in sight.",
+          "visualLessonScreen": {
+            "badge": "🎬 Visual Story",
+            "quote": "",
+            "heading": "Chikoo Gives AI an Idea",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "For the poster, Chikoo types just \"Make a picture!\" The AI shows a bowl of fruit. Not a robot in sight.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790467913561_aq5am",
+          "type": "content_screen",
+          "badge": "NEW CONCEPT",
+          "heading": "What Is a Prompt?",
+          "imageUrl": "",
+          "subheading": "Your instruction or request to AI.",
+          "contentBody": "A prompt is an instruction or request that you give to an AI. It tells the AI what you want it to create, answer, change or do.\n\nExamples: \"Draw a robot in a mango tree.\" \"Explain tokens in two sentences.\" \"Make this story funnier.\"",
+          "contentScreen": {
+            "badge": "NEW CONCEPT",
+            "quote": "",
+            "heading": "What Is a Prompt?",
+            "mediaUrl": "",
+            "subheading": "Your instruction or request to AI.",
+            "contentBody": "A prompt is an instruction or request that you give to an AI. It tells the AI what you want it to create, answer, change or do.\n\nExamples: \"Draw a robot in a mango tree.\" \"Explain tokens in two sentences.\" \"Make this story funnier.\"",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "Chikoo typed \"Make a picture!\" Why didn't he get his robot?",
+          "options": [
+            "He didn't say what he wanted",
+            "Image AIs can't draw robots",
+            "He needed harder words",
+            "The AI was broken"
+          ],
+          "correctAnswer": "He didn't say what he wanted",
+          "explanation": {
+            "text": "The AI only knows what the prompt tells it. \"Make a picture!\" says nothing about a robot.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913560_63ch2"
+        },
+        {
+          "type": "c2_fill_in_blank",
+          "question": "An instruction or request given to an AI is called a [BLANK].",
+          "options": [
+            "prompt",
+            "model",
+            "token",
+            "label"
+          ],
+          "correctAnswer": "prompt",
+          "explanation": {
+            "text": "A prompt is what you type or say to tell the AI what you want.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913562_i17v7"
+        },
+        {
+          "id": "scr_1790467913563_8tkr5",
+          "type": "content_screen",
+          "badge": "KEY IDEA",
+          "heading": "Details Give Direction",
+          "imageUrl": "",
+          "subheading": "Prompt = direction.",
+          "contentBody": "\"Make a picture!\" could be anything.\n\n\"Draw a friendly robot sitting in a mango tree, cartoon style\" is much closer to what Chikoo imagined.",
+          "contentScreen": {
+            "badge": "KEY IDEA",
+            "quote": "",
+            "heading": "Details Give Direction",
+            "mediaUrl": "",
+            "subheading": "Prompt = direction.",
+            "contentBody": "\"Make a picture!\" could be anything.\n\n\"Draw a friendly robot sitting in a mango tree, cartoon style\" is much closer to what Chikoo imagined.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c3_sentence_builder",
+          "question": "Build a clear prompt for Chikoo's poster.",
+          "targetSentence": "Draw a friendly robot in a mango tree",
+          "chipsCorrect": [
+            "Draw",
+            "a",
+            "friendly",
+            "robot",
+            "in",
+            "a",
+            "mango",
+            "tree"
+          ],
+          "chipsDistractor": [
+            "something",
+            "maybe",
+            "whatever"
+          ],
+          "explanation": {
+            "text": "A clear prompt says what to make (a robot), what it is like (friendly) and where it is (in a mango tree).",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913564_ubv4z"
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "Chikoo changes \"a robot\" to \"a robot wearing a raincoat\". What happens?",
+          "options": [
+            "Nothing: the picture stays the same",
+            "The AI has to be retrained",
+            "The picture changes to match",
+            "The AI ignores the new words"
+          ],
+          "correctAnswer": "The picture changes to match",
+          "explanation": {
+            "text": "The prompt steers the result, so new details in the prompt change what the AI makes. No retraining is needed.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913565_2oll7"
+        },
+        {
+          "id": "scr_1790467913566_el3kb",
+          "type": "c9_true_false",
+          "options": [
+            "True",
+            "False"
+          ],
+          "question": "Simple, everyday words can make a good prompt.",
+          "correctAnswer": "true",
+          "explanation": {
+            "text": "A prompt works well when it is clear about what you want. Hard words are not needed.",
+            "audioUrl": "",
+            "audioDuration": 0
+          }
+        },
+        {
+          "id": "scr_1790467913567_f6mxf",
+          "type": "content_screen",
+          "badge": "REMEMBER THIS",
+          "heading": "PROMPT = DIRECTION",
+          "imageUrl": "",
+          "subheading": "Tell AI what you want.",
+          "contentBody": "A prompt is an instruction or request that gives AI direction.",
+          "contentScreen": {
+            "badge": "REMEMBER THIS",
+            "quote": "",
+            "heading": "PROMPT = DIRECTION",
+            "mediaUrl": "",
+            "subheading": "Tell AI what you want.",
+            "contentBody": "A prompt is an instruction or request that gives AI direction.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790467913568_yg9yn",
+          "type": "content_screen",
+          "badge": "PROMPT STARTER",
+          "heading": "PROMPT STARTER",
+          "xpReward": 150,
+          "contentScreen": {
+            "badge": "PROMPT STARTER",
+            "quote": "",
+            "heading": "PROMPT STARTER",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "You now know what a prompt is: the instruction that gives AI direction.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          },
+          "celebrationText": "You learned what a prompt is and how it gives AI direction.",
+          "contentBody": "You now know what a prompt is: the instruction that gives AI direction."
+        }
+      ]
+    },
+    {
+      "id": "les_913164",
+      "title": "What Makes a Prompt Good?",
+      "description": "Learn how clear goals, useful details, and constraints can make prompts more useful.",
+      "difficulty": "Intermediate",
+      "xp_reward": 100,
+      "order_index": 5,
+      "challenges": [
+        {
+          "id": "scr_1790467913659_4lvc9",
+          "type": "visual_lesson_screen",
+          "heading": "Chikoo Wants Something Specific",
+          "dialogue": "That's not what I imagined!",
+          "character": "Chikoo",
+          "contentBody": "Chikoo types \"Draw a robot\". He gets a scary metal giant. He wanted a small, friendly robot for a kids' poster.",
+          "visualLessonScreen": {
+            "badge": "🎬 Visual Story",
+            "quote": "",
+            "heading": "Chikoo Wants Something Specific",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "Chikoo types \"Draw a robot\". He gets a scary metal giant. He wanted a small, friendly robot for a kids' poster.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790467913660_u8jjk",
+          "type": "content_screen",
+          "badge": "NEW IDEA",
+          "heading": "Good Prompts Give Useful Direction",
+          "imageUrl": "",
+          "subheading": "Clear goal + useful details.",
+          "contentBody": "A useful prompt tells AI what you want and includes important details that help guide the result.",
+          "contentScreen": {
+            "badge": "NEW IDEA",
+            "quote": "",
+            "heading": "Good Prompts Give Useful Direction",
+            "mediaUrl": "",
+            "subheading": "Clear goal + useful details.",
+            "contentBody": "A useful prompt tells AI what you want and includes important details that help guide the result.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "Chikoo got a scary robot instead of a friendly one. What should he change?",
+          "options": [
+            "Add details: \"small, friendly\"",
+            "Use longer and more difficult words",
+            "Type the same prompt again",
+            "Remove the word \"robot\""
+          ],
+          "correctAnswer": "Add details: \"small, friendly\"",
+          "explanation": {
+            "text": "The AI can only follow details it is given. Adding \"small\" and \"friendly\" tells it what Chikoo imagined.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913661_bqy91"
+        },
+        {
+          "id": "scr_1790467913662_2pyyz",
+          "type": "content_screen",
+          "badge": "NEW TERMS",
+          "heading": "Four Useful Prompt Parts",
+          "imageUrl": "",
+          "subheading": "Goal. Subject. Details. Constraints.",
+          "contentBody": "Chikoo's new prompt: \"Draw a friendly robot in a mango tree, cartoon style, with no words in the picture.\"\n\nGoal: Draw\nSubject: a robot\nDetails: friendly, in a mango tree, cartoon style\nConstraint (a rule): no words in the picture",
+          "contentScreen": {
+            "badge": "NEW TERMS",
+            "quote": "",
+            "heading": "Four Useful Prompt Parts",
+            "mediaUrl": "",
+            "subheading": "Goal. Subject. Details. Constraints.",
+            "contentBody": "Chikoo's new prompt: \"Draw a friendly robot in a mango tree, cartoon style, with no words in the picture.\"\n\nGoal: Draw\nSubject: a robot\nDetails: friendly, in a mango tree, cartoon style\nConstraint (a rule): no words in the picture",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c4_concept_matcher",
+          "question": "Match each part of Chikoo's prompt.",
+          "pairs": [
+            {
+              "left": "Goal",
+              "right": "Draw"
+            },
+            {
+              "left": "Subject",
+              "right": "a robot"
+            },
+            {
+              "left": "Details",
+              "right": "friendly, in a mango tree"
+            },
+            {
+              "left": "Constraint",
+              "right": "no words in the picture"
+            }
+          ],
+          "explanation": {
+            "text": "The goal is the action, the subject is what it is about, details describe it, and a constraint is a rule the result must follow.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913663_tpksa"
+        },
+        {
+          "type": "c16_eliminate_wrong",
+          "question": "Cross out the prompt that is too vague.",
+          "options": [
+            {
+              "id": "opt_w2fix_68060_0",
+              "text": "Draw a blue robot walking on Mars.",
+              "isCorrect": true
+            },
+            {
+              "id": "opt_w2fix_68060_1",
+              "text": "Draw a small robot waving, cartoon style.",
+              "isCorrect": true
+            },
+            {
+              "id": "opt_w2fix_68060_2",
+              "text": "Robot.",
+              "isCorrect": false
+            },
+            {
+              "id": "opt_w2fix_68060_3",
+              "text": "Draw a robot reading in a library.",
+              "isCorrect": true
+            }
+          ],
+          "explanation": {
+            "text": "\"Robot.\" has no goal, details or constraint, so the AI has to guess everything else.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913664_ppnmc"
+        },
+        {
+          "type": "c3_sentence_builder",
+          "question": "Minkuu wants a short, simple explanation. Build his prompt.",
+          "targetSentence": "Explain photosynthesis in three short sentences",
+          "chipsCorrect": [
+            "Explain",
+            "photosynthesis",
+            "in",
+            "three",
+            "short",
+            "sentences"
+          ],
+          "chipsDistractor": [
+            "long",
+            "maybe",
+            "paragraphs"
+          ],
+          "explanation": {
+            "text": "\"In three short sentences\" is a constraint: it tells the AI exactly how long the answer should be.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913665_22gav"
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "Which detail helps when asking AI to explain a difficult topic?",
+          "options": [
+            "Explain it any way you like",
+            "Use as many big words as you can",
+            "Make it as long as possible",
+            "Explain it for a beginner"
+          ],
+          "correctAnswer": "Explain it for a beginner",
+          "explanation": {
+            "text": "Saying who the answer is for helps the AI pick simple words and examples.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913666_xlneo"
+        },
+        {
+          "type": "c9_true_false",
+          "question": "A short prompt can be a good prompt if it is clear.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "true",
+          "explanation": {
+            "text": "Length doesn't make a prompt good. \"List 5 volcano facts\" is short but clear.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913667_zvaw8"
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "Chikoo wants exactly 5 bullet points about volcanoes. Which prompt is best?",
+          "options": [
+            "Volcanoes, please, thank you",
+            "Please write a lot about volcanoes for me",
+            "List 5 volcano facts as bullet points",
+            "Tell me about volcanoes"
+          ],
+          "correctAnswer": "List 5 volcano facts as bullet points",
+          "explanation": {
+            "text": "Only this prompt has a constraint (\"5\", \"bullet points\") that tells the AI the exact format.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913668_k8zcc"
+        },
+        {
+          "id": "scr_1790467913669_2knij",
+          "type": "content_screen",
+          "badge": "REMEMBER THIS",
+          "heading": "CLEAR BEATS COMPLICATED",
+          "imageUrl": "",
+          "subheading": "Good prompts are useful, not fancy.",
+          "contentBody": "A good prompt has a clear goal and useful details. It does not need difficult words or unnecessary length.",
+          "contentScreen": {
+            "badge": "REMEMBER THIS",
+            "quote": "",
+            "heading": "CLEAR BEATS COMPLICATED",
+            "mediaUrl": "",
+            "subheading": "Good prompts are useful, not fancy.",
+            "contentBody": "A good prompt has a clear goal and useful details. It does not need difficult words or unnecessary length.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790467913670_x5z1d",
+          "type": "content_screen",
+          "badge": "PROMPT BUILDER",
+          "heading": "PROMPT BUILDER",
+          "xpReward": 170,
+          "contentScreen": {
+            "badge": "PROMPT BUILDER",
+            "quote": "",
+            "heading": "PROMPT BUILDER",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "You can now write a good prompt: a goal, a subject, useful details and constraints.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          },
+          "celebrationText": "You learned how to give AI clearer and more useful instructions.",
+          "contentBody": "You can now write a good prompt: a goal, a subject, useful details and constraints."
+        }
+      ]
+    },
+    {
+      "id": "les_913165",
+      "title": "Why Can AI Give Different Answers?",
+      "description": "Understand why Generative AI can produce different outputs for similar requests.",
+      "difficulty": "Intermediate",
+      "xp_reward": 100,
+      "order_index": 6,
+      "challenges": [
+        {
+          "id": "scr_1790467913759_dpuf5",
+          "type": "visual_lesson_screen",
+          "heading": "Same Request, New Result",
+          "dialogue": "Why didn't I get exactly the same answer?",
+          "character": "Chikoo",
+          "contentBody": "Chikoo asks the AI for a robot story twice, with the same prompt. In the first, the robot loves mangoes. In the second, it loves kites!",
+          "visualLessonScreen": {
+            "badge": "🎬 Visual Story",
+            "quote": "",
+            "heading": "Same Request, New Result",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "Chikoo asks the AI for a robot story twice, with the same prompt. In the first, the robot loves mangoes. In the second, it loves kites!",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790467913760_wu508",
+          "type": "content_screen",
+          "badge": "NEW CONCEPT",
+          "heading": "Why Do Answers Change?",
+          "imageUrl": "",
+          "subheading": "One request can have multiple possible outputs.",
+          "contentBody": "Remember lesson 2.3: at each step, several next tokens are likely. After \"The robot loved...\", \"mangoes\", \"kites\" and \"music\" could all fit, and the AI picks one, with a bit of chance.\n\nImage AIs start from random noise (lesson 2.4), and different noise gives a different picture.",
+          "contentScreen": {
+            "badge": "NEW CONCEPT",
+            "quote": "",
+            "heading": "Why Do Answers Change?",
+            "mediaUrl": "",
+            "subheading": "One request can have multiple possible outputs.",
+            "contentBody": "Remember lesson 2.3: at each step, several next tokens are likely. After \"The robot loved...\", \"mangoes\", \"kites\" and \"music\" could all fit, and the AI picks one, with a bit of chance.\n\nImage AIs start from random noise (lesson 2.4), and different noise gives a different picture.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "You ask AI twice for a story, using the same prompt. What can happen?",
+          "options": [
+            "The AI refuses to answer twice",
+            "The second must be identical",
+            "The stories can be different",
+            "Only the title can change"
+          ],
+          "correctAnswer": "The stories can be different",
+          "explanation": {
+            "text": "Because the AI picks among several likely tokens, the same prompt can lead to different stories.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913761_8xxrw"
+        },
+        {
+          "id": "scr_1790467913762_xqyds",
+          "type": "content_screen",
+          "badge": "NEW TERM",
+          "heading": "What Is Variation?",
+          "imageUrl": "",
+          "subheading": "Different possible generated results.",
+          "contentBody": "The output is whatever the AI produces.\n\nVariation means a Generative AI system can produce different outputs for similar requests.",
+          "contentScreen": {
+            "badge": "NEW TERM",
+            "quote": "",
+            "heading": "What Is Variation?",
+            "mediaUrl": "",
+            "subheading": "Different possible generated results.",
+            "contentBody": "The output is whatever the AI produces.\n\nVariation means a Generative AI system can produce different outputs for similar requests.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c2_fill_in_blank",
+          "question": "Different results from the same request are called [BLANK].",
+          "options": [
+            "prediction",
+            "variation",
+            "training",
+            "error"
+          ],
+          "correctAnswer": "variation",
+          "explanation": {
+            "text": "Variation is the natural difference between outputs. It is not an error.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913763_bg13b"
+        },
+        {
+          "id": "scr_1790467913764_pbq7z",
+          "type": "c4_concept_matcher",
+          "pairs": [
+            {
+              "left": "Prompt",
+              "right": "Instruction given to AI"
+            },
+            {
+              "left": "Output",
+              "right": "What the AI produces"
+            },
+            {
+              "left": "Variation",
+              "right": "Differences between possible outputs"
+            },
+            {
+              "left": "Constraint",
+              "right": "A rule or limit"
+            }
+          ],
+          "question": "Match the idea with its meaning.",
+          "explanation": {
+            "text": "The prompt is what you ask, the output is what you get, variation is how outputs differ, and a constraint is a rule that narrows them.",
+            "audioUrl": "",
+            "audioDuration": 0
+          }
+        },
+        {
+          "type": "content_screen",
+          "badge": "CORE CONCEPT",
+          "heading": "Less Variation, Please",
+          "subheading": "",
+          "contentBody": "Clear instructions and constraints narrow the choices the AI can make.\n\n\"Write a story\" can go anywhere. \"Write a 3-line story about a robot who loves mangoes\" varies much less.",
+          "contentScreen": {
+            "badge": "CORE CONCEPT",
+            "quote": "",
+            "heading": "Less Variation, Please",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "Clear instructions and constraints narrow the choices the AI can make.\n\n\"Write a story\" can go anywhere. \"Write a 3-line story about a robot who loves mangoes\" varies much less.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          },
+          "id": "scr_w2fix_27_1"
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "Chikoo needs the AI to always reply in exactly 3 lines. What reduces the variation?",
+          "options": [
+            "Adding \"in exactly 3 lines\"",
+            "Asking the same thing again",
+            "Giving fewer details",
+            "Nothing can change it"
+          ],
+          "correctAnswer": "Adding \"in exactly 3 lines\"",
+          "explanation": {
+            "text": "A constraint like \"in exactly 3 lines\" narrows what the AI can produce, so the format stays the same.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913765_mkzsx"
+        },
+        {
+          "type": "c16_eliminate_wrong",
+          "question": "Cross out the wrong reasons why AI answers can vary.",
+          "options": [
+            {
+              "id": "opt_w2fix_441846_0",
+              "text": "The AI is broken",
+              "isCorrect": false
+            },
+            {
+              "id": "opt_w2fix_441846_1",
+              "text": "Several next tokens can fit",
+              "isCorrect": true
+            },
+            {
+              "id": "opt_w2fix_441846_2",
+              "text": "Images start from different noise",
+              "isCorrect": true
+            },
+            {
+              "id": "opt_w2fix_441846_3",
+              "text": "The AI forgets its training each time",
+              "isCorrect": false
+            }
+          ],
+          "explanation": {
+            "text": "Answers vary because of choices among likely tokens and different starting noise. The AI is not broken and keeps its training.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913766_ht8xh"
+        },
+        {
+          "type": "c9_true_false",
+          "question": "Clear instructions can make AI answers vary less.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "true",
+          "explanation": {
+            "text": "Clear instructions and constraints narrow the choices, so outputs become more alike, though some variation can remain.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913767_41hyp"
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "Two pictures from the same prompt look slightly different. What does this show?",
+          "options": [
+            "Generation can vary",
+            "One of the pictures is wrong",
+            "The AI was retrained in between",
+            "Each was copied from the web"
+          ],
+          "correctAnswer": "Generation can vary",
+          "explanation": {
+            "text": "Different starting noise gives different pictures. Both can be correct answers to the same prompt.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913768_wa2ie"
+        },
+        {
+          "id": "scr_1790467913769_3lt1v",
+          "type": "content_screen",
+          "badge": "REMEMBER THIS",
+          "heading": "GENERATION HAS POSSIBILITIES",
+          "imageUrl": "",
+          "subheading": "Similar request ≠ guaranteed identical output.",
+          "contentBody": "Generative AI can produce different results. Clear prompts and constraints narrow the choices, but some variation can still happen.",
+          "contentScreen": {
+            "badge": "REMEMBER THIS",
+            "quote": "",
+            "heading": "GENERATION HAS POSSIBILITIES",
+            "mediaUrl": "",
+            "subheading": "Similar request ≠ guaranteed identical output.",
+            "contentBody": "Generative AI can produce different results. Clear prompts and constraints narrow the choices, but some variation can still happen.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790467913770_bul47",
+          "type": "content_screen",
+          "badge": "OUTPUT EXPLORER",
+          "heading": "OUTPUT EXPLORER",
+          "xpReward": 160,
+          "contentScreen": {
+            "badge": "OUTPUT EXPLORER",
+            "quote": "",
+            "heading": "OUTPUT EXPLORER",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "You now know why AI answers can change, and how clear prompts reduce it.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          },
+          "celebrationText": "You learned why Generative AI can produce different results.",
+          "contentBody": "You now know why AI answers can change, and how clear prompts reduce it."
+        }
+      ]
+    },
+    {
+      "id": "les_913166",
+      "title": "Why Does AI Sometimes Make Things Up?",
+      "description": "Learn what hallucination means and why a confident AI answer can still be wrong.",
+      "difficulty": "Intermediate",
+      "xp_reward": 100,
+      "order_index": 7,
+      "challenges": [
+        {
+          "id": "scr_1790467913859_6pg3h",
+          "type": "visual_lesson_screen",
+          "heading": "That Sounds Real...",
+          "dialogue": "Wait... did AI just invent that?",
+          "character": "Chikoo",
+          "contentBody": "For the poster, the AI writes: \"Mount Everest is 6,250 metres tall.\" It sounds very sure.\n\nBut Minkuu's geography book says 8,849 metres.",
+          "visualLessonScreen": {
+            "badge": "🎬 Visual Story",
+            "quote": "",
+            "heading": "That Sounds Real...",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "For the poster, the AI writes: \"Mount Everest is 6,250 metres tall.\" It sounds very sure.\n\nBut Minkuu's geography book says 8,849 metres.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790467913861_vwevn",
+          "type": "content_screen",
+          "badge": "NEW CONCEPT",
+          "heading": "AI Can Sound Right and Be Wrong",
+          "imageUrl": "",
+          "subheading": "Confident does not mean correct.",
+          "contentBody": "Generative AI can produce information that sounds believable but is wrong. This is called a hallucination.\n\nThe AI is not lying. It doesn't know it is wrong.",
+          "contentScreen": {
+            "badge": "NEW CONCEPT",
+            "quote": "",
+            "heading": "AI Can Sound Right and Be Wrong",
+            "mediaUrl": "",
+            "subheading": "Confident does not mean correct.",
+            "contentBody": "Generative AI can produce information that sounds believable but is wrong. This is called a hallucination.\n\nThe AI is not lying. It doesn't know it is wrong.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790467913864_u8f2q",
+          "type": "content_screen",
+          "badge": "IMPORTANT",
+          "heading": "Generation Is Not Fact-Checking",
+          "imageUrl": "",
+          "subheading": "AI can generate without verifying.",
+          "contentBody": "Remember lesson 2.3: a language model builds answers by predicting likely next tokens. It is not looking facts up.\n\nSo a sentence can sound smooth and sure, and still be wrong.",
+          "contentScreen": {
+            "badge": "IMPORTANT",
+            "quote": "",
+            "heading": "Generation Is Not Fact-Checking",
+            "mediaUrl": "",
+            "subheading": "AI can generate without verifying.",
+            "contentBody": "Remember lesson 2.3: a language model builds answers by predicting likely next tokens. It is not looking facts up.\n\nSo a sentence can sound smooth and sure, and still be wrong.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "What is the problem with the AI's Everest answer?",
+          "options": [
+            "It sounds sure but is wrong",
+            "It is written too simply",
+            "It answered too quickly",
+            "It does not sound confident"
+          ],
+          "correctAnswer": "It sounds sure but is wrong",
+          "explanation": {
+            "text": "The number is wrong even though the sentence sounds confident. That is a hallucination.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913860_m2b8z"
+        },
+        {
+          "type": "c2_fill_in_blank",
+          "question": "A believable but wrong AI-generated answer is called a [BLANK].",
+          "options": [
+            "constraint",
+            "variation",
+            "prediction",
+            "hallucination"
+          ],
+          "correctAnswer": "hallucination",
+          "explanation": {
+            "text": "A hallucination sounds real but is false. Variation is just a different, still-valid answer.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913862_xdirm"
+        },
+        {
+          "id": "scr_1790467913863_wmuqg",
+          "type": "c9_true_false",
+          "options": [
+            "True",
+            "False"
+          ],
+          "question": "A confident-sounding AI answer is a sign that it is correct.",
+          "correctAnswer": "false",
+          "explanation": {
+            "text": "The AI sounded sure about Everest and was wrong. Confidence comes from how the text is written, not from checking facts.",
+            "audioUrl": "",
+            "audioDuration": 0
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "Why can an AI answer sound believable even when it is wrong?",
+          "options": [
+            "It wanted to trick Minkuu",
+            "Its prompt had a typo",
+            "It predicts text, not facts",
+            "It looked up a wrong website"
+          ],
+          "correctAnswer": "It predicts text, not facts",
+          "explanation": {
+            "text": "The model writes what is likely to come next. Likely-sounding is not the same as true, and it has no wish to trick anyone.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913865_v0pi6"
+        },
+        {
+          "type": "c16_eliminate_wrong",
+          "question": "Cross out the bad habits with an important AI answer.",
+          "options": [
+            {
+              "id": "opt_w2fix_581163_0",
+              "text": "Compare with a trusted source",
+              "isCorrect": true
+            },
+            {
+              "id": "opt_w2fix_581163_1",
+              "text": "Check important facts",
+              "isCorrect": true
+            },
+            {
+              "id": "opt_w2fix_581163_2",
+              "text": "Trust it because it sounds sure",
+              "isCorrect": false
+            },
+            {
+              "id": "opt_w2fix_581163_3",
+              "text": "Share it before checking",
+              "isCorrect": false
+            }
+          ],
+          "explanation": {
+            "text": "Sounding sure is not proof. Checking and comparing first stops a hallucination from spreading.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913866_t43ij"
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "Which AI answer most needs checking before Chikoo uses it?",
+          "options": [
+            "Colour ideas for the poster",
+            "Ideas for a poster title",
+            "A funny name for the robot",
+            "The height of Everest"
+          ],
+          "correctAnswer": "The height of Everest",
+          "explanation": {
+            "text": "Facts can be right or wrong, so they need checking. Creative ideas like titles and colours are suggestions, not facts.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913867_aadwv"
+        },
+        {
+          "id": "scr_1790467913868_2dj5x",
+          "type": "content_screen",
+          "badge": "REMEMBER THIS",
+          "heading": "CONFIDENT ≠ CORRECT",
+          "imageUrl": "",
+          "subheading": "AI can sound sure and still be wrong.",
+          "contentBody": "A hallucination is believable but incorrect AI-generated information. Important answers should be checked.",
+          "contentScreen": {
+            "badge": "REMEMBER THIS",
+            "quote": "",
+            "heading": "CONFIDENT ≠ CORRECT",
+            "mediaUrl": "",
+            "subheading": "AI can sound sure and still be wrong.",
+            "contentBody": "A hallucination is believable but incorrect AI-generated information. Important answers should be checked.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790467913869_dtbs7",
+          "type": "content_screen",
+          "badge": "FACT CHECKER",
+          "heading": "FACT CHECKER",
+          "xpReward": 180,
+          "contentScreen": {
+            "badge": "FACT CHECKER",
+            "quote": "",
+            "heading": "FACT CHECKER",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "You can now spot why AI sometimes makes things up: confident is not the same as correct.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          },
+          "celebrationText": "You learned why AI can sometimes make things up and why checking matters.",
+          "contentBody": "You can now spot why AI sometimes makes things up: confident is not the same as correct."
+        }
+      ]
+    },
+    {
+      "id": "les_913167",
+      "title": "How Can We Check an AI Answer?",
+      "description": "Learn a simple process for checking whether an AI answer is trustworthy.",
+      "difficulty": "Intermediate",
+      "xp_reward": 100,
+      "order_index": 8,
+      "challenges": [
+        {
+          "id": "scr_1790467913959_0ugpv",
+          "type": "visual_lesson_screen",
+          "heading": "Chikoo Checks the Answer",
+          "dialogue": "Sounds convincing... but let's check.",
+          "character": "Chikoo",
+          "contentBody": "Minkuu burns his finger on the hot-glue gun while building the stall. He asks AI what to do. The answer sounds helpful, but this is about health, so Chikoo decides to check it.",
+          "visualLessonScreen": {
+            "badge": "🎬 Visual Story",
+            "quote": "",
+            "heading": "Chikoo Checks the Answer",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "Minkuu burns his finger on the hot-glue gun while building the stall. He asks AI what to do. The answer sounds helpful, but this is about health, so Chikoo decides to check it.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790467913960_h0hwq",
+          "type": "content_screen",
+          "badge": "NEW CONCEPT",
+          "heading": "AI Answers Need Checking",
+          "imageUrl": "",
+          "subheading": "Useful does not mean automatically true.",
+          "contentBody": "AI can give helpful answers, but important information should be checked before you trust or share it.",
+          "contentScreen": {
+            "badge": "NEW CONCEPT",
+            "quote": "",
+            "heading": "AI Answers Need Checking",
+            "mediaUrl": "",
+            "subheading": "Useful does not mean automatically true.",
+            "contentBody": "AI can give helpful answers, but important information should be checked before you trust or share it.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "The AI says: \"Put butter on a burn.\" What should Minkuu do?",
+          "options": [
+            "Check with an adult or first-aid guide",
+            "Try it now, because AI is usually right",
+            "Ask the AI again until it agrees",
+            "Share the tip with friends"
+          ],
+          "correctAnswer": "Check with an adult or first-aid guide",
+          "explanation": {
+            "text": "Butter on a burn is a common myth; first-aid guides say cool running water. For health questions, check a trusted source or ask an adult.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913961_6v969"
+        },
+        {
+          "id": "scr_1790467913962_w6ul3",
+          "type": "content_screen",
+          "badge": "STEP 1",
+          "heading": "Ask: Does It Make Sense?",
+          "imageUrl": "",
+          "subheading": "Look for obvious problems.",
+          "contentBody": "Read the answer carefully. Watch for missing sources, very exact numbers, or parts that disagree with each other.\n\nBut remember lesson 2.8: wrong answers often sound normal. So always check important facts, even when nothing looks strange.",
+          "contentScreen": {
+            "badge": "STEP 1",
+            "quote": "",
+            "heading": "Ask: Does It Make Sense?",
+            "mediaUrl": "",
+            "subheading": "Look for obvious problems.",
+            "contentBody": "Read the answer carefully. Watch for missing sources, very exact numbers, or parts that disagree with each other.\n\nBut remember lesson 2.8: wrong answers often sound normal. So always check important facts, even when nothing looks strange.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "Which of these is a warning sign in an AI answer?",
+          "options": [
+            "No source for a big claim",
+            "It uses simple words",
+            "It sounds polite",
+            "It uses clear sentences"
+          ],
+          "correctAnswer": "No source for a big claim",
+          "explanation": {
+            "text": "A big claim with nothing to back it up is worth checking. Clear, polite, simple writing says nothing about whether it is true.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913963_ycasi"
+        },
+        {
+          "id": "scr_1790467913964_9ddqw",
+          "type": "content_screen",
+          "badge": "STEP 2",
+          "heading": "Check a Reliable Source",
+          "imageUrl": "",
+          "subheading": "Compare the important claim.",
+          "contentBody": "For important facts, compare the AI's answer with a trustworthy source such as an official website, a textbook, or a teacher or parent.\n\nSources can be wrong too, so for big decisions check more than one.",
+          "contentScreen": {
+            "badge": "STEP 2",
+            "quote": "",
+            "heading": "Check a Reliable Source",
+            "mediaUrl": "",
+            "subheading": "Compare the important claim.",
+            "contentBody": "For important facts, compare the AI's answer with a trustworthy source such as an official website, a textbook, or a teacher or parent.\n\nSources can be wrong too, so for big decisions check more than one.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c4_concept_matcher",
+          "question": "Match each step with what Chikoo did for the Everest fact.",
+          "pairs": [
+            {
+              "left": "Read carefully",
+              "right": "Noticed it gave no source"
+            },
+            {
+              "left": "Find a source",
+              "right": "Opened his geography book"
+            },
+            {
+              "left": "Compare",
+              "right": "Saw 6,250 m vs 8,849 m"
+            },
+            {
+              "left": "Decide",
+              "right": "Used the book's number"
+            }
+          ],
+          "explanation": {
+            "text": "These are the four checking steps, applied to the Everest mistake from lesson 2.8.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913965_fee54"
+        },
+        {
+          "type": "c7_sequence_builder",
+          "question": "Put the fact-checking steps in order.",
+          "steps": [
+            {
+              "id": "step_0",
+              "text": "Read the AI answer"
+            },
+            {
+              "id": "step_1",
+              "text": "Find a reliable source"
+            },
+            {
+              "id": "step_2",
+              "text": "Compare the claim"
+            },
+            {
+              "id": "step_3",
+              "text": "Decide whether to use it"
+            }
+          ],
+          "correctOrder": [
+            "step_0",
+            "step_1",
+            "step_2",
+            "step_3"
+          ],
+          "explanation": {
+            "text": "You can only compare once you have a source, and you can only decide after comparing.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913966_q7dg2"
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "AI gives you a health, legal or money claim. What is especially important?",
+          "options": [
+            "Trust it if it sounds sure",
+            "Check with a doctor, parent or teacher",
+            "Find one website that agrees with the AI",
+            "Ask the AI to say it again"
+          ],
+          "correctAnswer": "Check with a doctor, parent or teacher",
+          "explanation": {
+            "text": "Mistakes here can really hurt. A qualified person or trusted adult can check it properly; asking the AI again just repeats the guess.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913967_4l754"
+        },
+        {
+          "type": "c16_eliminate_wrong",
+          "question": "Cross out the sources that are not reliable for checking a science fact.",
+          "options": [
+            {
+              "id": "opt_w2fix_277000_0",
+              "text": "An official science website",
+              "isCorrect": true
+            },
+            {
+              "id": "opt_w2fix_277000_1",
+              "text": "A random comment online",
+              "isCorrect": false
+            },
+            {
+              "id": "opt_w2fix_277000_2",
+              "text": "A school textbook",
+              "isCorrect": true
+            },
+            {
+              "id": "opt_w2fix_277000_3",
+              "text": "The same AI, asked again",
+              "isCorrect": false
+            }
+          ],
+          "explanation": {
+            "text": "Textbooks and official sites are checked by experts. A random comment, or the same AI again, can repeat the same mistake.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913968_23576"
+        },
+        {
+          "type": "c9_true_false",
+          "question": "If two AI chatbots give the same answer, you can skip checking it.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "false",
+          "explanation": {
+            "text": "Two AIs can make the same mistake. Check important facts with a reliable source, not another AI.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790467913969_oimmx"
+        },
+        {
+          "id": "scr_1790467913970_telt2",
+          "type": "content_screen",
+          "badge": "REMEMBER THIS",
+          "heading": "READ → FIND → COMPARE → DECIDE",
+          "imageUrl": "",
+          "subheading": "Do not switch off your own judgment.",
+          "contentBody": "AI can help you with ideas and answers. For important information, read carefully, find a reliable source, compare, then decide.",
+          "contentScreen": {
+            "badge": "REMEMBER THIS",
+            "quote": "",
+            "heading": "READ → FIND → COMPARE → DECIDE",
+            "mediaUrl": "",
+            "subheading": "Do not switch off your own judgment.",
+            "contentBody": "AI can help you with ideas and answers. For important information, read carefully, find a reliable source, compare, then decide.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790467913971_xkasc",
+          "type": "content_screen",
+          "badge": "AI FACT CHECKER",
+          "heading": "AI FACT CHECKER",
+          "xpReward": 190,
+          "contentScreen": {
+            "badge": "AI FACT CHECKER",
+            "quote": "",
+            "heading": "AI FACT CHECKER",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "You can now check AI answers. Unit 2 complete! The science-fair poster is ready, with a checked Everest fact. Next, Jadoo shows Chikoo how language models read words.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          },
+          "celebrationText": "You learned how to use AI while still checking important information.",
+          "contentBody": "You can now check AI answers. Unit 2 complete! The science-fair poster is ready, with a checked Everest fact. Next, Jadoo shows Chikoo how language models read words."
+        }
+      ]
+    }
+  ]
+}

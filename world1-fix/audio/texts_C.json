@@ -1,0 +1,562 @@
+{
+ "scr_1790893301736_v9p8u": {
+  "q_hi": "Inme se kaun sa false positive hai?",
+  "q_mr": "यापैकी कोणता false positive आहे?",
+  "e_en": null,
+  "e_hi": "Filter ne spam bola, jabki email spam tha hi nahi, yaani sach mein jawab nahi tha. Scam email ko andar aane dena iski ulti galti hai, jisme asli cheez miss ho jaati hai.",
+  "e_mr": "Filter ने spam म्हटले, पण तो email spam नव्हताच, म्हणजे खरे उत्तर नाही होते. स्कॅम email आत येऊ देणे ही उलटी चूक आहे, ज्यात खरी गोष्ट चुकते."
+ },
+ "scr_w1fix_37_1": {
+  "q_hi": "False positive ka matlab hai ki system ne haan bola, jabki asli jawab nahi tha.",
+  "q_mr": "False positive म्हणजे सिस्टीमने हो म्हटले, पण खरे उत्तर नाही होते.",
+  "e_en": null,
+  "e_hi": "Bilkul sahi! False positive ek false alarm hai, jaise Jadoo ne bus bola, jabki wo bus thi hi nahi.",
+  "e_mr": "अगदी बरोबर! False positive म्हणजे खोटा अलार्म, जसे जादूने bus म्हटले, पण ती bus नव्हतीच."
+ },
+ "scr_1790893301738_ufdcy": {
+  "q_hi": "Jo false positive nahi hai, use cross out karo.",
+  "q_mr": "जो false positive नाही, त्याला cross out करा.",
+  "e_en": null,
+  "e_hi": "Metal detector sahi tha, kyunki sach mein ek coin thi. Baaki teeno mein system ne aisi cheez ko haan bola jo asli target nahi thi.",
+  "e_mr": "Metal detector बरोबर होता, कारण खरोखर एक coin होते. बाकी तिन्हींमध्ये सिस्टीमने जी गोष्ट खरा target नव्हती तिला हो म्हटले."
+ },
+ "scr_w1fix_37_2": {
+  "q_hi": "Jab system kehta hai ki kuch wahan hai, par asal mein nahi hai, to wo false blank hota hai.",
+  "q_mr": "जेव्हा सिस्टीम म्हणते की काहीतरी तिथे आहे, पण प्रत्यक्षात नाही, तेव्हा ती false रिकामी जागा असते.",
+  "e_en": null,
+  "e_hi": "Jab jawab nahi ho aur system haan bole, to wo false positive hai. False negative iska ulta hai, jisme jo cheez sach mein wahan hai wo miss ho jaati hai.",
+  "e_mr": "उत्तर नाही असताना सिस्टीमने हो म्हणणे म्हणजे false positive. False negative उलट असते, ज्यात जी गोष्ट खरोखर तिथे आहे ती चुकते."
+ },
+ "scr_1790893301740_ocvjb": {
+  "q_hi": "Google Lens strawberry jaise eraser ko dekhta hai aur asli strawberries ki photos dikhata hai. Aisa kyun ho sakta hai?",
+  "q_mr": "Google Lens स्ट्रॉबेरीसारख्या दिसणाऱ्या eraser ला पाहतो आणि खऱ्या स्ट्रॉबेरीचे फोटो दाखवतो. असे का होऊ शकते?",
+  "e_en": null,
+  "e_hi": "Lens wahi match karta hai jo wo dekhta hai: shape, colour aur patterns. Eraser mein ye features asli strawberry jaise hain, isliye Lens false positive de deta hai.",
+  "e_mr": "Lens जे पाहतो तेच match करतो: shape, colour आणि patterns. Eraser मध्ये हे features खऱ्या स्ट्रॉबेरीसारखे आहेत, म्हणून Lens false positive देतो."
+ },
+ "scr_1790893301742_3iuog": {
+  "q_hi": "Jadoo ne bus bola kyunki shape badi, safed thi aur usme wheels the. Is false positive se bachne ke liye wo kya check kare?",
+  "q_mr": "जादूने bus म्हटले कारण आकार मोठा, पांढरा होता आणि चाके होती. हा false positive टाळण्यासाठी तिने काय तपासावे?",
+  "e_en": null,
+  "e_hi": "Bahut saari gaadiyan badi, safed aur wheels wali hoti hain. Jo feature sirf unki bus mein hai, jaise school ka naam, wo asli target ko look-alikes se alag karta hai.",
+  "e_mr": "खूप गाड्या मोठ्या, पांढऱ्या आणि चाके असलेल्या असतात. जे वैशिष्ट्य फक्त त्यांच्या bus मध्येच आहे, जसे शाळेचे नाव, ते खऱ्या target ला सारख्या दिसणाऱ्यांपासून वेगळे करते."
+ },
+ "scr_1790893301743_xljcv": {
+  "q_hi": "School gate ka camera kisi bhi student face ke liye khulta hai. Ek din wo ek ajnabi ke liye khul jaata hai jo student jaisa dikhta hai. Ye false positive serious kyun hai?",
+  "q_mr": "शाळेच्या गेटचा camera कोणत्याही विद्यार्थ्याच्या चेहऱ्यासाठी उघडतो. एके दिवशी तो विद्यार्थ्यासारख्या दिसणाऱ्या अनोळखी माणसासाठी उघडतो. हा false positive गंभीर का आहे?",
+  "e_en": null,
+  "e_hi": "Security gate ke liye false positive ka matlab hai ki ajnabi andar aa gaya. Kuch false alarms sirf irritating hote hain, par kuch khatarnak bhi ho sakte hain.",
+  "e_mr": "Security gate साठी false positive म्हणजे अनोळखी माणूस आत येतो. काही false alarms फक्त त्रासदायक असतात, पण काही धोकादायक असू शकतात."
+ },
+ "scr_w1fix_37_3": {
+  "q_hi": "Har term ko uske matlab se match karo.",
+  "q_mr": "प्रत्येक term ला त्याच्या अर्थाशी जोडा.",
+  "e_en": null,
+  "e_hi": "False positive ek galat haan hai, jo look-alikes ki wajah se hota hai. Correct detection ek sahi haan hai, aur ek special feature ko double-check karne se dono ko alag karna aasan hota hai.",
+  "e_mr": "False positive म्हणजे चुकीचे हो, जे सारख्या दिसणाऱ्या गोष्टींमुळे होते. Correct detection म्हणजे बरोबर हो, आणि एखादे खास वैशिष्ट्य double-check केल्याने दोन्हींमधला फरक कळतो."
+ },
+ "scr_1790893301836_5r35s": {
+  "q_hi": "Prediction ko update karna kya hota hai?",
+  "q_mr": "Prediction update करणे म्हणजे काय?",
+  "e_en": null,
+  "e_hi": "Update karne ka matlab hai naya evidence aane par apna estimate badalna. Jo ab bhi sahi lagta hai use rakho, aur jo nahi lagta use badlo.",
+  "e_mr": "Update करणे म्हणजे नवा पुरावा आल्यावर आपला अंदाज बदलणे. जे अजूनही बरोबर वाटते ते ठेवा, आणि जे बसत नाही ते बदला."
+ },
+ "scr_w1fix_38_1": {
+  "q_hi": "Ek chhota, kamzor clue prediction ko utna hi badle jitna ek strong, fresh clue, sahi ya galat?",
+  "q_mr": "एक लहान, कमकुवत clue ने prediction तितकेच बदलावे जितके एका मजबूत, ताज्या clue ने, बरोबर की चूक?",
+  "e_en": null,
+  "e_hi": "Strong, fresh evidence prediction ko kaafi zyada hilata hai. Kamzor clue sirf thoda sa nudge karta hai.",
+  "e_mr": "मजबूत, ताजा पुरावा prediction खूप बदलतो. कमकुवत clue फक्त थोडासा धक्का देतो."
+ },
+ "scr_1790893301838_v35l9": {
+  "q_hi": "Win predictor Team A ko 50 percent dikha raha hai. Phir Team A ka best batter out ho jaata hai. Kya hona chahiye?",
+  "q_mr": "Win predictor Team A ला 50 percent दाखवतो आहे. मग Team A चा सर्वोत्तम batter out होतो. काय व्हायला हवे?",
+  "e_en": null,
+  "e_hi": "Best batter ka out hona Team A ke khilaf strong evidence hai, isliye uske jeetne ka chance neeche jaana chahiye.",
+  "e_mr": "सर्वोत्तम batter out होणे हा Team A विरुद्ध मजबूत पुरावा आहे, म्हणून तिच्या जिंकण्याची शक्यता कमी व्हायला हवी."
+ },
+ "scr_w1fix_38_2": {
+  "q_hi": "Jab strong naya evidence aata hai, to ek achha AI apni prediction ko blank karta hai.",
+  "q_mr": "जेव्हा मजबूत नवा पुरावा येतो, तेव्हा चांगला AI आपले prediction रिकामी जागा करतो.",
+  "e_en": null,
+  "e_hi": "Naya evidence aaye to estimate badalna chahiye. Use ignore karna, delete karna ya chhupana AI ko purani prediction ke saath chhod deta hai.",
+  "e_mr": "नवा पुरावा आला की अंदाज बदलायला हवा. त्याकडे दुर्लक्ष करणे, तो delete करणे किंवा लपवणे AI ला जुन्याच prediction सोबत सोडते."
+ },
+ "scr_1790893301840_nyt8a": {
+  "q_hi": "Subah Google shaam ko baarish ka 20 percent chance dikhata hai. Dopahar tak wo 70 percent dikhata hai. Sabse zyada sambhavna kya hui?",
+  "q_mr": "सकाळी Google संध्याकाळी पावसाची 20 percent शक्यता दाखवतो. दुपारपर्यंत तो 70 percent दाखवतो. बहुधा काय झाले?",
+  "e_en": null,
+  "e_hi": "Weather forecast lagatar naya data leta rehta hai. Taza information se baarish zyada likely lagi, isliye forecast update ho gaya.",
+  "e_mr": "Weather forecast सतत नवा data घेत असतो. ताज्या माहितीमुळे पाऊस जास्त शक्य वाटला, म्हणून forecast update झाला."
+ },
+ "scr_1790893301842_bh2sz": {
+  "q_hi": "Jadoo ka purana guess east tha. Phir horn north se aaya aur taaze tracks north ki taraf mude. Use kya karna chahiye?",
+  "q_mr": "जादूचा जुना अंदाज पूर्व होता. मग horn उत्तरेकडून आला आणि ताजे tracks उत्तरेकडे वळले. तिने काय करावे?",
+  "e_en": null,
+  "e_hi": "Naye clues taaze, strong hain aur ek doosre se match karte hain, isliye guess north ki taraf jaana chahiye. Beech ka rasta lena evidence jo kehta hai usse ignore karna hoga.",
+  "e_mr": "नवे clues ताजे, मजबूत आहेत आणि एकमेकांशी जुळतात, म्हणून अंदाज उत्तरेकडे जायला हवा. मधला रस्ता घेणे म्हणजे पुरावा जे सांगतो त्याकडे दुर्लक्ष करणे."
+ },
+ "scr_1790893301843_jdzop": {
+  "q_hi": "Jadoo ka estimate tha, bus east mein hai, 60 percent. Phir teen taaze clues sab north ki taraf ishara karte hain. Kaun sa update sabse sahi hai?",
+  "q_mr": "जादूचा अंदाज होता, bus पूर्वेला आहे, 60 percent. मग तीन ताजे clues सगळे उत्तरेकडे बोट दाखवतात. कोणता update सर्वात योग्य आहे?",
+  "e_en": null,
+  "e_hi": "Strong aur ek jaise clues north ko top guess banate hain, zyada confidence ke saath. Seedha 100 percent par jaana zyada ho jaata hai, kyunki thodi uncertainty hamesha bachi rehti hai.",
+  "e_mr": "मजबूत आणि सारखे clues उत्तरेला सर्वात वरचा अंदाज बनवतात, जास्त confidence सह. थेट 100 percent वर जाणे जास्त होते, कारण थोडी अनिश्चितता नेहमी उरते."
+ },
+ "scr_w1fix_38_4": {
+  "q_hi": "Team ki bus ki khoj ko sahi order mein lagao.",
+  "q_mr": "टीमच्या bus च्या शोधाला योग्य क्रमात लावा.",
+  "e_en": null,
+  "e_hi": "Ye poori unit ka raasta hai: purana data, evidence, ensemble, prediction ko test karna, ek false positive, aur aakhir mein guess update karna.",
+  "e_mr": "हा संपूर्ण unit चा प्रवास आहे: जुना data, पुरावा, ensemble, prediction ची चाचणी, एक false positive, आणि शेवटी अंदाज update करणे."
+ },
+ "scr_1791714646274_23k8c": {
+  "q_hi": "Label kya hota hai?",
+  "q_mr": "Label म्हणजे काय?",
+  "e_en": null,
+  "e_hi": "Label wo naam hai jo batata hai ki example kya dikhata hai.",
+  "e_mr": "Label हे नाव आहे जे सांगते की example काय दाखवतो."
+ },
+ "scr_1791714646276_a3hw0": {
+  "q_hi": "Ek folder mein cat ki photos hain, par kisi ka naam nahi hai. Sabse pehle kya madad karega?",
+  "q_mr": "एका folder मध्ये मांजरीचे फोटो आहेत, पण कोणालाही नाव नाही. सर्वात आधी काय मदत करेल?",
+  "e_en": null,
+  "e_hi": "Labels learner ko batate hain ki har example mein kya dikh raha hai. Isliye har cat photo par cat label lagana pehla kadam hai.",
+  "e_mr": "Labels learner ला सांगतात की प्रत्येक example मध्ये काय दिसत आहे. म्हणून प्रत्येक cat फोटोला cat label लावणे हे पहिले पाऊल आहे."
+ },
+ "scr_1791714646278_xja4y": {
+  "q_hi": "Teachable Machine mein Bus jaisa class name kiske jaisa kaam karta hai?",
+  "q_mr": "Teachable Machine मध्ये Bus सारखे class name कशासारखे काम करते?",
+  "e_en": null,
+  "e_hi": "Class name project ko batata hai ki wo examples kya dikhate hain, bilkul ek label ki tarah.",
+  "e_mr": "Class name प्रोजेक्टला सांगते की ते examples काय दाखवतात, अगदी label प्रमाणे."
+ },
+ "scr_1791714646280_n52es": {
+  "q_hi": "Ek photo mein station par ek bus hai. Vehicles pehchanne wale task ke liye kaun sa label sabse sahi hai?",
+  "q_mr": "एका फोटोत स्टेशनवर एक bus आहे. वाहने ओळखण्याच्या कामासाठी कोणते label सर्वात योग्य आहे?",
+  "e_en": null,
+  "e_hi": "Wo label chuno jo model ko pehchanne wali main cheez ka ho, yahan wo bus hai.",
+  "e_mr": "model ला ओळखायच्या मुख्य वस्तूचे label निवडा, इथे ती bus आहे."
+ },
+ "scr_1791714646282_8cith": {
+  "q_hi": "Ek model ne car photos se seekha jinhe galti se bus label kiya gaya tha. Ab wo chhoti cars ko bus bolta hai. Sabse achha fix kya hai?",
+  "q_mr": "एका model ने car फोटोंमधून शिकले ज्यांना चुकून bus label लावले होते. आता तो लहान cars ना bus म्हणतो. सर्वात चांगला उपाय कोणता?",
+  "e_en": null,
+  "e_hi": "Model ne galat labels se galat pattern seekh liya. Labels theek karke dobara train karne se wo sahi pattern seekhega, aur wahi galti zyada baar dohrane se kuch nahi hoga.",
+  "e_mr": "Model ने चुकीच्या labels मुळे चुकीचा pattern शिकला. Labels दुरुस्त करून पुन्हा train केल्यास तो योग्य pattern शिकेल, आणि तीच चूक अजून जास्त वेळा केल्याने काही फायदा होणार नाही."
+ },
+ "scr_1791714646283_1f4ne": {
+  "q_hi": "Har idea ko uske role se match karo.",
+  "q_mr": "प्रत्येक idea ला त्याच्या भूमिकेशी जोडा.",
+  "e_en": null,
+  "e_hi": "Example photo ek item hai jisse model seekhta hai, label us par laga naam hai, aur galat label ek galti hai jo model ko galat cheez sikha deti hai.",
+  "e_mr": "Example photo हा एक item आहे ज्यातून model शिकतो, label हे त्यावर लावलेले नाव आहे, आणि चुकीचे label ही चूक आहे जी model ला चुकीची गोष्ट शिकवते."
+ },
+ "scr_1791714646284_wp88o": {
+  "q_hi": "Example ko diya gaya naam uska blank hota hai.",
+  "q_mr": "Example ला दिलेले नाव त्याचे रिकामी जागा असते.",
+  "e_en": null,
+  "e_hi": "Key word hai label. Label wo naam hai jo ek example ko diya jaata hai.",
+  "e_mr": "मुख्य शब्द आहे label. Label म्हणजे example ला दिलेले नाव."
+ },
+ "scr_1791714646285_5gv49": {
+  "q_hi": "Ek nayi bus photo par abhi label nahi hai. Use labelled training example banane se pehle kya hona chahiye?",
+  "q_mr": "एका नव्या bus फोटोला अजून label नाही. त्याला labelled training example म्हणून वापरण्याआधी काय व्हायला हवे?",
+  "e_en": null,
+  "e_hi": "Label hamesha asli example se match hona chahiye. Isliye pehle photo check karo aur phir sahi label do.",
+  "e_mr": "Label नेहमी खऱ्या example शी जुळायला हवे. म्हणून आधी फोटो तपासा आणि मग योग्य label द्या."
+ },
+ "scr_1791714646374_49ezo": {
+  "q_hi": "Feature kya hota hai?",
+  "q_mr": "Feature म्हणजे काय?",
+  "e_en": null,
+  "e_hi": "Feature input ki ek kaam ki property hoti hai, yaani example ke baare mein ek useful detail.",
+  "e_mr": "Feature म्हणजे input चा एक उपयोगी गुणधर्म, म्हणजे example बद्दलचा एक कामाचा तपशील."
+ },
+ "scr_1791714646376_39aqw": {
+  "q_hi": "Bus detector ke liye sabse zyada kaun sa useful feature hoga?",
+  "q_mr": "Bus detector साठी सर्वात जास्त कोणते feature उपयोगी असेल?",
+  "e_en": null,
+  "e_hi": "Features task se related hone chahiye. Gaadi ki shape bus pehchanne mein madad karti hai.",
+  "e_mr": "Features कामाशी संबंधित असायला हवेत. गाडीचा आकार bus ओळखायला मदत करतो."
+ },
+ "scr_1791714646378_gltbf": {
+  "q_hi": "Jab tum ChatGPT se picture mein useful details batane ko kehte ho, to tum kya explore kar rahe ho?",
+  "q_mr": "जेव्हा तुम्ही ChatGPT ला चित्रातील उपयोगी तपशील सांगायला सांगता, तेव्हा तुम्ही काय शोधत असता?",
+  "e_en": null,
+  "e_hi": "Tum aisi properties dhoondh rahe ho jo task solve karne mein madad kar sakti hain, yaani image ke possible features.",
+  "e_mr": "तुम्ही अशा गुणधर्मांचा शोध घेत आहात जे काम सोडवायला मदत करू शकतात, म्हणजे image मधील संभाव्य features."
+ },
+ "scr_1791714646380_6xf47": {
+  "q_hi": "Ek model ko pake kele pehchanne hain. Kaun sa feature madad kar sakta hai?",
+  "q_mr": "एका model ला पिकलेली केळी ओळखायची आहेत. कोणते feature मदत करू शकते?",
+  "e_en": null,
+  "e_hi": "Colour pakne ka ek useful visual clue ho sakta hai, isliye kele ka colour sahi feature hai.",
+  "e_mr": "रंग हा पिकण्याचा एक उपयोगी visual clue असू शकतो, म्हणून केळ्याचा रंग हे योग्य feature आहे."
+ },
+ "scr_1791714646382_217l7": {
+  "q_hi": "Ek feature ek task ke liye achha kaam karta hai par doosre ke liye nahi. Aisa kyun?",
+  "q_mr": "एक feature एका कामासाठी चांगले चालते पण दुसऱ्यासाठी नाही. असे का?",
+  "e_en": null,
+  "e_hi": "Ek detail tab useful hoti hai jab wo us khaas task mein madad kare. Isliye useful details is par depend karti hain ki model ko kya decide karna hai.",
+  "e_mr": "एखादा तपशील तेव्हाच उपयोगी असतो जेव्हा तो त्या खास कामात मदत करतो. म्हणून उपयोगी तपशील model ने काय ठरवायचे आहे यावर अवलंबून असतात."
+ },
+ "scr_1791714646383_43p6v": {
+  "q_hi": "Har idea ko uske role se match karo.",
+  "q_mr": "प्रत्येक idea ला त्याच्या भूमिकेशी जोडा.",
+  "e_en": null,
+  "e_hi": "Gaadi ki shape ek detail hai jo madad karti hai, yaani feature. Bus us example ka naam hai, yaani label. Aur background se aam taur par ye pata nahi chalta ki gaadi kaun si hai.",
+  "e_mr": "गाडीचा आकार हा मदत करणारा तपशील आहे, म्हणजे feature. Bus हे त्या example चे नाव आहे, म्हणजे label. आणि background वरून सहसा गाडी कोणती ते कळत नाही."
+ },
+ "scr_1791714646385_33xyu": {
+  "q_hi": "Ek bus photo mein ped aur bus dono hain. Vehicle pehchanne ke liye sabse achha choice kaun sa hai?",
+  "q_mr": "एका bus फोटोत झाडे आणि bus दोन्ही आहेत. वाहन ओळखण्यासाठी सर्वात चांगला पर्याय कोणता?",
+  "e_en": null,
+  "e_hi": "Relevant features model ko task par focus karne mein madad karte hain, isliye vehicle par dhyan do, background par nahi.",
+  "e_mr": "संबंधित features model ला कामावर लक्ष केंद्रित करायला मदत करतात, म्हणून वाहनावर लक्ष द्या, background वर नाही."
+ },
+ "scr_1791714646474_xj48a": {
+  "q_hi": "Model parameter kya hota hai?",
+  "q_mr": "Model parameter म्हणजे काय?",
+  "e_en": null,
+  "e_hi": "Parameters model ke andar ki wo values hain jinhe training badal sakti hai.",
+  "e_mr": "Parameters म्हणजे model च्या आतील values ज्या training बदलू शकते."
+ },
+ "scr_1791714646476_54gbu": {
+  "q_hi": "Model ke parameters kab badal sakte hain?",
+  "q_mr": "Model चे parameters केव्हा बदलू शकतात?",
+  "e_en": null,
+  "e_hi": "Training model ki values ko adjust karti hai taaki uska behaviour behtar ho. Isliye parameters training ke dauraan badalte hain, jab wo examples se seekhta hai.",
+  "e_mr": "Training model च्या values adjust करते जेणेकरून त्याचे वर्तन सुधारेल. म्हणून parameters training दरम्यान बदलतात, जेव्हा तो examples मधून शिकतो."
+ },
+ "scr_1791714646478_16w4g": {
+  "q_hi": "Model visualisation mein badalti internal values kya samjhane mein madad karti hain?",
+  "q_mr": "Model visualisation मध्ये बदलणाऱ्या internal values काय समजवायला मदत करतात?",
+  "e_en": null,
+  "e_hi": "Internal values decide karti hain ki model inputs ko kaise process karta hai. Isliye wo dikhati hain ki seekhi hui values model ka behaviour kaise badalti hain.",
+  "e_mr": "Internal values ठरवतात की model inputs वर कशी प्रक्रिया करतो. म्हणून त्या दाखवतात की शिकलेल्या values model चे वर्तन कसे बदलतात."
+ },
+ "scr_1791714646480_78n16": {
+  "q_hi": "Ek model kharab jawab deta hai, phir training ke baad behtar ho jaata hai. Kya badla ho sakta hai?",
+  "q_mr": "एक model खराब उत्तरे देतो, मग training नंतर सुधारतो. काय बदलले असू शकते?",
+  "e_en": null,
+  "e_hi": "Training wo process hai jo parameters adjust karti hai, isliye training ke baad behtar jawab aane ka matlab aam taur par kuch parameters badle hain.",
+  "e_mr": "Training ही प्रक्रिया parameters adjust करते, म्हणून training नंतर चांगली उत्तरे येणे म्हणजे सहसा काही parameters बदलले आहेत."
+ },
+ "scr_1791714646482_5m0ys": {
+  "q_hi": "Parameters labels ke same kyun nahi hote?",
+  "q_mr": "Parameters म्हणजे labels नाहीत, असे का?",
+  "e_en": null,
+  "e_hi": "Dono learning mein alag kaam karte hain. Parameters model ki andar ki seekhi hui values hain, aur labels examples ko naam dete hain.",
+  "e_mr": "दोन्ही शिकण्यात वेगळे काम करतात. Parameters म्हणजे model च्या आतील शिकलेल्या values, आणि labels examples ला नावे देतात."
+ },
+ "scr_1791714646483_x5t2x": {
+  "q_hi": "Har idea ko uske role se match karo.",
+  "q_mr": "प्रत्येक idea ला त्याच्या भूमिकेशी जोडा.",
+  "e_en": null,
+  "e_hi": "Training wo process hai jo seekhi hui values adjust karti hai, parameter un andar ki values mein se ek hai, aur label sirf example ko diya gaya naam hai.",
+  "e_mr": "Training ही प्रक्रिया शिकलेल्या values adjust करते, parameter ही त्या आतील values पैकी एक आहे, आणि label हे फक्त example ला दिलेले नाव आहे."
+ },
+ "scr_1791714646484_6570p": {
+  "q_hi": "Ek model andar ki values seekh sakta hai, jinhe blank kehte hain.",
+  "q_mr": "एक model आतील values शिकू शकतो, ज्यांना रिकामी जागा म्हणतात.",
+  "e_en": null,
+  "e_hi": "Key word hai parameters. Model parameter ek value hai jo model training ke dauraan seekhta hai.",
+  "e_mr": "मुख्य शब्द आहे parameters. Model parameter ही एक value आहे जी model training दरम्यान शिकतो."
+ },
+ "scr_1791714646485_q84bg": {
+  "q_hi": "Ek model ke paas bahut saare parameters hain. Kya sirf isse wo hamesha sahi hoga?",
+  "q_mr": "एका model कडे खूप parameters आहेत. फक्त यामुळे तो नेहमी बरोबर असेल का?",
+  "e_en": null,
+  "e_hi": "Zyada parameters ka matlab apne aap behtar results nahi hota. Data, training aur task bhi utne hi matter karte hain.",
+  "e_mr": "जास्त parameters म्हणजे आपोआप चांगले results नाहीत. Data, training आणि task देखील तितकेच महत्त्वाचे आहेत."
+ },
+ "scr_1791714646574_97qgu": {
+  "q_hi": "Model mein weight kya control karta hai?",
+  "q_mr": "Model मध्ये weight काय नियंत्रित करते?",
+  "e_en": null,
+  "e_hi": "Weights inputs ya connections ka influence tay karte hain, yaani ek input kitna zyada count hota hai.",
+  "e_mr": "Weights inputs किंवा connections चा प्रभाव ठरवतात, म्हणजे एक input किती जास्त महत्त्वाचा ठरतो."
+ },
+ "scr_1791714646576_aussv": {
+  "q_hi": "Agar ek input ka weight bada hai, to isse kya lagta hai?",
+  "q_mr": "जर एका input चे weight मोठे असेल, तर त्यावरून काय वाटते?",
+  "e_en": null,
+  "e_hi": "Weight yeh badalta hai ki input kitna contribute karta hai. Isse ye guarantee nahi milti ki input sahi hai.",
+  "e_mr": "Weight हे बदलते की input किती योगदान देतो. यावरून input बरोबर असल्याची खात्री मिळत नाही."
+ },
+ "scr_w1fix_44_2": {
+  "q_hi": "TensorFlow Playground mein ek moti line dikhati hai, weight 2.5. Isse kya lagta hai?",
+  "q_mr": "TensorFlow Playground मध्ये एक जाड रेषा दाखवते, weight 2.5. यावरून काय वाटते?",
+  "e_en": null,
+  "e_hi": "Line ki motai weight ka size dikhati hai. Bada weight matlab us connection ka signal agli calculation mein zyada count hota hai, par iska ye matlab nahi ki jawab sahi hai.",
+  "e_mr": "रेषेची जाडी weight चा आकार दाखवते. मोठे weight म्हणजे त्या connection चा signal पुढच्या calculation मध्ये जास्त महत्त्वाचा ठरतो, पण याचा अर्थ उत्तर बरोबर आहे असा नाही."
+ },
+ "scr_1791714646578_lc9rh": {
+  "q_hi": "TensorFlow Playground mein, ek connection ka weight kis par asar daal sakta hai?",
+  "q_mr": "TensorFlow Playground मध्ये, एका connection चे weight कशावर परिणाम करू शकते?",
+  "e_en": null,
+  "e_hi": "Weights model ke andar ki calculations ko influence karte hain, yaani ek signal aage jaakar kitna count hota hai.",
+  "e_mr": "Weights model च्या आतील calculations वर प्रभाव टाकतात, म्हणजे एक signal पुढे जाऊन किती महत्त्वाचा ठरतो."
+ },
+ "scr_1791714646580_ckaut": {
+  "q_hi": "Ek route model traffic aur road closures use karta hai. Weights kyun matter kar sakte hain?",
+  "q_mr": "एक route model traffic आणि road closures वापरतो. Weights महत्त्वाचे का असू शकतात?",
+  "e_en": null,
+  "e_hi": "Weights ye tay karne mein madad karte hain ki signals result par kaise asar daalte hain. Isliye model alag signals ko alag influence de sakta hai.",
+  "e_mr": "Weights हे ठरवायला मदत करतात की signals चा result वर कसा परिणाम होतो. म्हणून model वेगवेगळ्या signals ना वेगवेगळा प्रभाव देऊ शकतो."
+ },
+ "scr_1791714646582_82flc": {
+  "q_hi": "Ek signal ka weight zyada hai, par wo kharab sensor par based hai. Sabse safe nateeja kya hai?",
+  "q_mr": "एका signal चे weight जास्त आहे, पण तो खराब sensor वर आधारित आहे. सर्वात सुरक्षित निष्कर्ष कोणता?",
+  "e_en": null,
+  "e_hi": "Zyada influence ka matlab bharosemand information nahi hota. Isliye wo signal phir bhi model ko galat raaste par le ja sakta hai.",
+  "e_mr": "जास्त प्रभाव म्हणजे विश्वासार्ह माहिती नाही. म्हणून तो signal तरीही model ला चुकीच्या मार्गावर नेऊ शकतो."
+ },
+ "scr_1791714646583_23r9h": {
+  "q_hi": "Har idea ko uske role se match karo.",
+  "q_mr": "प्रत्येक idea ला त्याच्या भूमिकेशी जोडा.",
+  "e_en": null,
+  "e_hi": "Input signal wo information hai jo andar aati hai, weight control karta hai ki wo signal kitna count hoga, aur output processing ke baad ka result hai.",
+  "e_mr": "Input signal ही आत येणारी माहिती आहे, weight नियंत्रित करते की तो signal किती महत्त्वाचा ठरेल, आणि output म्हणजे processing नंतरचा result."
+ },
+ "scr_1791714646584_fhjmw": {
+  "q_hi": "Model ke connection ki strength ko ek blank se dikhaya jaata hai.",
+  "q_mr": "Model च्या connection ची ताकद एका रिकामी जागा ने दाखवली जाते.",
+  "e_en": null,
+  "e_hi": "Key word hai weight. Weight control karta hai ki ek input model ke andar kitna zyada contribute karta hai.",
+  "e_mr": "मुख्य शब्द आहे weight. Weight नियंत्रित करते की एक input model च्या आत किती जास्त योगदान देतो."
+ },
+ "scr_1791714646585_gwvku": {
+  "q_hi": "Jab ek connection ka weight badalta hai to model ka output badal jaata hai. Isse kya pata chalta hai?",
+  "q_mr": "जेव्हा एका connection चे weight बदलते तेव्हा model चा output बदलतो. यावरून काय कळते?",
+  "e_en": null,
+  "e_hi": "Weights badalne se model ki calculations badal sakti hain. Isse pata chalta hai ki weight badalta hai ki ek input kitna count hota hai.",
+  "e_mr": "Weights बदलल्याने model ची calculations बदलू शकतात. यावरून कळते की weight बदलते की एक input किती महत्त्वाचा ठरतो."
+ },
+ "scr_1791714646674_m8bsf": {
+  "q_hi": "Neural network mein layer kya hoti hai?",
+  "q_mr": "Neural network मध्ये layer म्हणजे काय?",
+  "e_en": null,
+  "e_hi": "Layers processing units ke groups hote hain jo information ko process karte hain.",
+  "e_mr": "Layers म्हणजे processing units चे गट जे माहितीवर प्रक्रिया करतात."
+ },
+ "scr_1791714646676_3sbdm": {
+  "q_hi": "Layers se guzarte hue information ke saath kya ho sakta hai?",
+  "q_mr": "Layers मधून जाताना माहितीचे काय होऊ शकते?",
+  "e_en": null,
+  "e_hi": "Har layer apne paas aayi information ko process kar sakti hai, isliye information step by step badalti ja sakti hai.",
+  "e_mr": "प्रत्येक layer तिच्याकडे आलेल्या माहितीवर प्रक्रिया करू शकते, म्हणून माहिती टप्प्याटप्प्याने बदलत जाऊ शकते."
+ },
+ "scr_1791714646678_xh6qi": {
+  "q_hi": "TensorFlow Playground mein hidden layer add karne se tum kya explore kar sakte ho?",
+  "q_mr": "TensorFlow Playground मध्ये hidden layer जोडून तुम्ही काय शोधू शकता?",
+  "e_en": null,
+  "e_hi": "Ye tool tumhe network ke structure ke saath experiment karne deta hai. Isse dikhta hai ki ek extra stage se model kya seekhta hai.",
+  "e_mr": "हे tool तुम्हाला network च्या रचनेसोबत प्रयोग करू देते. यातून दिसते की एका अतिरिक्त टप्प्यामुळे model काय शिकतो."
+ },
+ "scr_1791714646680_q7l82": {
+  "q_hi": "Ek simple neural network ko kaun sa order sabse achhe se batata hai?",
+  "q_mr": "एका साध्या neural network ला कोणता क्रम सर्वात चांगला वर्णन करतो?",
+  "e_en": null,
+  "e_hi": "Information andar aati hai, processing stages se guzarti hai, aur phir output deti hai. Yaani input, hidden layers, phir output.",
+  "e_mr": "माहिती आत येते, processing टप्प्यांमधून जाते, आणि मग output देते. म्हणजे input, hidden layers, मग output."
+ },
+ "scr_1791714646682_vjswu": {
+  "q_hi": "Ek network ek se zyada layers kyun use kar sakta hai?",
+  "q_mr": "एक network एकापेक्षा जास्त layers का वापरू शकतो?",
+  "e_en": null,
+  "e_hi": "Kai stages milkar zyada complex patterns ko represent kar sakte hain. Alag stages alag patterns seekhkar unhe jod sakte hain.",
+  "e_mr": "अनेक टप्पे मिळून जास्त complex patterns दाखवू शकतात. वेगवेगळे टप्पे वेगवेगळे patterns शिकून ते जोडू शकतात."
+ },
+ "scr_1791714646683_1dngn": {
+  "q_hi": "Har idea ko uske role se match karo.",
+  "q_mr": "प्रत्येक idea ला त्याच्या भूमिकेशी जोडा.",
+  "e_en": null,
+  "e_hi": "Input layer values receive karti hai, hidden layers unhe network ke andar process karti hain, aur output layer model ka result deti hai.",
+  "e_mr": "Input layer values स्वीकारते, hidden layers त्यांच्यावर network च्या आत प्रक्रिया करतात, आणि output layer model चा result देते."
+ },
+ "scr_1791714646684_854di": {
+  "q_hi": "Network mein processing units ke group ko blank kehte hain.",
+  "q_mr": "Network मधील processing units च्या गटाला रिकामी जागा म्हणतात.",
+  "e_en": null,
+  "e_hi": "Key word hai layer. Layer neural network mein processing units ka ek group hoti hai.",
+  "e_mr": "मुख्य शब्द आहे layer. Layer म्हणजे neural network मधील processing units चा एक गट."
+ },
+ "scr_1791714646685_8e0e4": {
+  "q_hi": "Ek network mein bahut layers hain, par training examples achhe nahi hain. Tum kya expect karoge?",
+  "q_mr": "एका network मध्ये खूप layers आहेत, पण training examples चांगले नाहीत. तुम्ही काय अपेक्षा कराल?",
+  "e_en": null,
+  "e_hi": "Layers badhane se kharab training examples theek nahi hote. Model sirf wahi seekh sakta hai jo use dikhaya jaata hai.",
+  "e_mr": "Layers वाढवल्याने खराब training examples सुधारत नाहीत. Model फक्त तेच शिकू शकतो जे त्याला दाखवले जाते."
+ },
+ "scr_1791714646775_rkrca": {
+  "q_hi": "Inference kya hai?",
+  "q_mr": "Inference म्हणजे काय?",
+  "e_en": null,
+  "e_hi": "Inference model ka use karne wala phase hai, jisme trained model input se output banata hai.",
+  "e_mr": "Inference हा model चा वापराचा टप्पा आहे, ज्यात trained model input मधून output तयार करतो."
+ },
+ "scr_1791714646777_ttejl": {
+  "q_hi": "Ek trained model ek nayi photo dekhta hai aur bolta hai bus. Yahan kya ho raha hai?",
+  "q_mr": "एक trained model नवा फोटो पाहतो आणि म्हणतो bus. इथे काय होत आहे?",
+  "e_en": null,
+  "e_hi": "Model ne jo seekha hai use naye input par laga raha hai. Yahi inference hai.",
+  "e_mr": "Model ने जे शिकले आहे ते नव्या input वर लावत आहे. हेच inference आहे."
+ },
+ "scr_1791714646779_hk4y5": {
+  "q_hi": "Jab ChatGPT tumhare naye prompt ka jawab deta hai, to tum mainly kya dekh rahe ho?",
+  "q_mr": "जेव्हा ChatGPT तुमच्या नव्या prompt ला उत्तर देतो, तेव्हा तुम्ही मुख्यतः काय पाहत असता?",
+  "e_en": null,
+  "e_hi": "Model tumhare prompt ko input banata hai aur uska response generate karta hai. Ye inference hai, yaani trained model ka output banana.",
+  "e_mr": "Model तुमचा prompt input म्हणून घेतो आणि त्याचे response तयार करतो. हे inference आहे, म्हणजे trained model चा output तयार करणे."
+ },
+ "scr_1791714646781_iteyo": {
+  "q_hi": "Ek chatbot ek naye sawal ka jawab deta hai. Wo kaun si process use kar raha hai?",
+  "q_mr": "एक chatbot एका नव्या प्रश्नाचे उत्तर देतो. तो कोणती process वापरत आहे?",
+  "e_en": null,
+  "e_hi": "Model maujooda input se response generate karta hai. Ye inference hai.",
+  "e_mr": "Model सध्याच्या input मधून response तयार करतो. हे inference आहे."
+ },
+ "scr_1791714646783_52btm": {
+  "q_hi": "Training ke baad bhi ek naye example ko check kyun karna chahiye?",
+  "q_mr": "Training नंतरही एका नव्या example ला तपासले का पाहिजे?",
+  "e_en": null,
+  "e_hi": "Model ka output galat bhi ho sakta hai. Isliye trained model bhi galat prediction de sakta hai, to check karna achha hai.",
+  "e_mr": "Model चा output चुकीचा असू शकतो. म्हणून trained model देखील चुकीचा अंदाज देऊ शकतो, त्यामुळे तपासणे चांगले."
+ },
+ "scr_1791714646784_qk977": {
+  "q_hi": "Har idea ko uske role se match karo.",
+  "q_mr": "प्रत्येक idea ला त्याच्या भूमिकेशी जोडा.",
+  "e_en": null,
+  "e_hi": "Tumhara naya prompt input hai, trained model pehle seekhe patterns use karta hai, aur uska response output hai. Ye poora step inference kehlata hai.",
+  "e_mr": "तुमचा नवा prompt हा input आहे, trained model आधी शिकलेले patterns वापरतो, आणि त्याचे response हा output आहे. या संपूर्ण टप्प्याला inference म्हणतात."
+ },
+ "scr_1791714646785_2vtwm": {
+  "q_hi": "Trained model se output banane ko blank kehte hain.",
+  "q_mr": "Trained model ने output तयार करण्याला रिकामी जागा म्हणतात.",
+  "e_en": null,
+  "e_hi": "Key word hai inference. Inference tab hota hai jab trained model naye input se output banata hai.",
+  "e_mr": "मुख्य शब्द आहे inference. Inference तेव्हा होते जेव्हा trained model नव्या input मधून output तयार करतो."
+ },
+ "scr_1791714646786_5h0rb": {
+  "q_hi": "Ek model dhoop wale din ki road photos par train hua, phir use kohre wali road dikhti hai. Sabse sahi expectation kya hai?",
+  "q_mr": "एक model उन्हाळी दिवसातील रस्त्याच्या फोटोंवर train झाला, मग त्याला धुक्याचा रस्ता दिसतो. सर्वात योग्य अपेक्षा कोणती?",
+  "e_en": null,
+  "e_hi": "Nayi conditions training examples se alag ho sakti hain. Model phir bhi prediction de sakta hai, par wo result kam bharosemand ho sakta hai.",
+  "e_mr": "नव्या परिस्थिती training examples पेक्षा वेगळ्या असू शकतात. Model तरीही अंदाज देऊ शकतो, पण तो result कमी विश्वासार्ह असू शकतो."
+ },
+ "scr_1791714646875_5w4dj": {
+  "q_hi": "Neural network mein neuron kya hota hai?",
+  "q_mr": "Neural network मध्ये neuron म्हणजे काय?",
+  "e_en": null,
+  "e_hi": "Neuron network ke andar ek chhota processing unit hai jo signals ko process karta hai.",
+  "e_mr": "Neuron म्हणजे network मधील एक लहान processing unit जो signals वर प्रक्रिया करतो."
+ },
+ "scr_1791714646877_x9tv6": {
+  "q_hi": "Ek neuron aane wale signals ke saath kya kar sakta hai?",
+  "q_mr": "एक neuron येणाऱ्या signals सोबत काय करू शकतो?",
+  "e_en": null,
+  "e_hi": "Neuron ek chhoti si calculation karta hai. Wo signals ko combine karke result aage bhej deta hai.",
+  "e_mr": "Neuron एक लहानशी calculation करतो. तो signals एकत्र करून result पुढे पाठवतो."
+ },
+ "scr_1791714646879_i9sld": {
+  "q_hi": "Network visualisation mein circles aam taur par kya dikhate hain?",
+  "q_mr": "Network visualisation मध्ये वर्तुळे सहसा काय दाखवतात?",
+  "e_en": null,
+  "e_hi": "Circles un units ko dikhate hain jo values ko process karte hain, yaani neurons.",
+  "e_mr": "वर्तुळे त्या units ना दाखवतात जे values वर प्रक्रिया करतात, म्हणजे neurons."
+ },
+ "scr_1791714646881_1uxjk": {
+  "q_hi": "Bahut saare neurons milkar kaam kyun kar sakte hain?",
+  "q_mr": "खूप neurons मिळून काम का करू शकतात?",
+  "e_en": null,
+  "e_hi": "Jude hue units zyada complex patterns ko represent kar sakte hain. Isliye saath mein wo zyada mushkil patterns sambhal lete hain.",
+  "e_mr": "जोडलेले units जास्त complex patterns दाखवू शकतात. म्हणून एकत्र ते जास्त अवघड patterns हाताळतात."
+ },
+ "scr_1791714646883_9z5ks": {
+  "q_hi": "Agar ek neuron apna output badalta hai, to sabse safe nateeja kya hai?",
+  "q_mr": "जर एका neuron ने आपला output बदलला, तर सर्वात सुरक्षित निष्कर्ष कोणता?",
+  "e_en": null,
+  "e_hi": "Asar network ke structure aur weights par depend karta hai. Isliye wo aage ke steps ko affect kar sakta hai, par hamesha poora jawab nahi badalta.",
+  "e_mr": "परिणाम network च्या रचनेवर आणि weights वर अवलंबून असतो. म्हणून तो पुढच्या टप्प्यांवर परिणाम करू शकतो, पण नेहमी संपूर्ण उत्तर बदलतोच असे नाही."
+ },
+ "scr_1791714646884_mhe8x": {
+  "q_hi": "Har idea ko uske role se match karo.",
+  "q_mr": "प्रत्येक idea ला त्याच्या भूमिकेशी जोडा.",
+  "e_en": null,
+  "e_hi": "Neuron ek chhota processing unit hai, connection weight badalta hai ki ek signal kitna count hoga, aur network bahut saare aise units ka jude hue group hai.",
+  "e_mr": "Neuron हा एक लहान processing unit आहे, connection weight बदलते की एक signal किती महत्त्वाचा ठरेल, आणि network म्हणजे असे खूप units जोडलेला गट."
+ },
+ "scr_1791714646885_d3auo": {
+  "q_hi": "Neural network mein ek chhote processing unit ko blank kehte hain.",
+  "q_mr": "Neural network मधील एका लहान processing unit ला रिकामी जागा म्हणतात.",
+  "e_en": null,
+  "e_hi": "Key word hai neuron. Neuron neural network mein ek chhota processing unit hota hai.",
+  "e_mr": "मुख्य शब्द आहे neuron. Neuron म्हणजे neural network मधील एक लहान processing unit."
+ },
+ "scr_1791714646886_qx9i3": {
+  "q_hi": "Ye kehna ki ek neuron sab kuch samajhta hai, misleading kyun hai?",
+  "q_mr": "एक neuron सगळे काही समजतो असे म्हणणे दिशाभूल करणारे का आहे?",
+  "e_en": null,
+  "e_hi": "Ek akela neuron ek bade system ka sirf ek hissa hai. Network ka result bahut saari jude hue calculations se aata hai.",
+  "e_mr": "एकटा neuron हा मोठ्या सिस्टीमचा फक्त एक भाग आहे. Network चा result खूप जोडलेल्या calculations मधून येतो."
+ },
+ "scr_1791714646975_4jcyp": {
+  "q_hi": "Model training ke dauraan loss kya measure karta hai?",
+  "q_mr": "Model training दरम्यान loss काय मोजते?",
+  "e_en": null,
+  "e_hi": "Loss model ke jawab aur target ke beech ka gap napta hai. Confidence alag cheez hai: wo batata hai model kitna sure hai, ye nahi ki wo kitna galat hai.",
+  "e_mr": "Loss म्हणजे model चे उत्तर आणि target यांच्यातील अंतर मोजते. Confidence वेगळी गोष्ट आहे: ती सांगते की model किती खात्रीचा आहे, तो किती चुकला आहे हे नाही."
+ },
+ "scr_1791714646977_2d86q": {
+  "q_hi": "Agar prediction apne target se zyada door hai, to loss ka kya ho sakta hai?",
+  "q_mr": "जर prediction त्याच्या target पासून जास्त दूर असेल, तर loss चे काय होऊ शकते?",
+  "e_en": null,
+  "e_hi": "Jawab aur target ke beech bada gap aam taur par zyada loss ka matlab hota hai.",
+  "e_mr": "उत्तर आणि target मधील मोठे अंतर म्हणजे सहसा जास्त loss."
+ },
+ "scr_1791714646979_m43gh": {
+  "q_hi": "TensorFlow Playground mein training karte waqt loss value tumhe kya track karne mein madad karti hai?",
+  "q_mr": "TensorFlow Playground मध्ये training करताना loss value तुम्हाला काय track करायला मदत करते?",
+  "e_en": null,
+  "e_hi": "Loss training setup ke liye prediction ki galti ko track karta hai, yaani predictions targets ke kitne kareeb hain.",
+  "e_mr": "Loss training setup साठी prediction च्या चुकीला track करते, म्हणजे predictions targets च्या किती जवळ आहेत."
+ },
+ "scr_1791714646981_z01xv": {
+  "q_hi": "Training loss kyun calculate karti hai?",
+  "q_mr": "Training loss का calculate करते?",
+  "e_en": null,
+  "e_hi": "Loss training ko batata hai ki model kitna door hai, taaki wo jaan sake ki parameters kaise adjust karne hain.",
+  "e_mr": "Loss training ला सांगते की model किती दूर आहे, जेणेकरून parameters कसे adjust करायचे ते कळेल."
+ },
+ "scr_1791714646983_qpany": {
+  "q_hi": "Ek model ka training examples par loss kam hai, par naye examples par galtiyan karta hai. Isse kya pata chalta hai?",
+  "q_mr": "एका model चा training examples वर loss कमी आहे, पण नव्या examples वर चुका करतो. यावरून काय कळते?",
+  "e_en": null,
+  "e_hi": "Ek model training examples sahi kar sakta hai par naye examples mein struggle kar sakta hai. Isliye kam training loss poori kahani nahi batata.",
+  "e_mr": "एक model training examples बरोबर करू शकतो पण नव्या examples मध्ये अडखळू शकतो. म्हणून कमी training loss पूर्ण गोष्ट सांगत नाही."
+ },
+ "scr_1791714646984_vcnda": {
+  "q_hi": "Har idea ko uske role se match karo.",
+  "q_mr": "प्रत्येक idea ला त्याच्या भूमिकेशी जोडा.",
+  "e_en": null,
+  "e_hi": "Prediction wo hai jo model output karta hai, target wo jawab hai jo use dena chahiye tha, aur loss in dono ke beech ke gap ko napta hai.",
+  "e_mr": "Prediction म्हणजे model जे output करतो, target म्हणजे त्याने जे उत्तर द्यायला हवे होते, आणि loss या दोघांमधील अंतर मोजते."
+ },
+ "scr_1791714646985_58lob": {
+  "q_hi": "Output aur target ke beech ke mismatch ko napne wale measure ko blank kehte hain.",
+  "q_mr": "Output आणि target मधील फरक मोजणाऱ्या मापाला रिकामी जागा म्हणतात.",
+  "e_en": null,
+  "e_hi": "Key word hai loss. Loss ek number hai jo dikhata hai ki model ka jawab target se kitna door hai.",
+  "e_mr": "मुख्य शब्द आहे loss. Loss हा एक number आहे जो दाखवतो की model चे उत्तर target पासून किती दूर आहे."
+ },
+ "scr_1791714646986_rfj7e": {
+  "q_hi": "Ek model ka loss 0.3 hai aur doosre ka 12. Kya bina aur kuch check kiye tum keh sakte ho ki pehla model behtar hai?",
+  "q_mr": "एका model चा loss 0.3 आहे आणि दुसऱ्याचा 12. काहीही अजून न तपासता तुम्ही म्हणू शकता का की पहिला model चांगला आहे?",
+  "e_en": null,
+  "e_hi": "Kam training loss achha sign hai, par isse ye prove nahi hota ki model naye examples par achha chalega. Faisla karne se pehle dono ko naye examples par test karo.",
+  "e_mr": "कमी training loss हे चांगले चिन्ह आहे, पण यावरून सिद्ध होत नाही की model नव्या examples वर चांगला चालेल. निर्णय घेण्याआधी दोन्हींची नव्या examples वर चाचणी करा."
+ }
+}

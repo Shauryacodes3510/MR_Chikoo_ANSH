@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { REWARDS_ENABLED } from '../../lib/features';
 
 interface DesktopLandingPageProps {
   onStartAdventure: () => void;
@@ -149,12 +150,14 @@ export function DesktopLandingPage({
 
           <nav className="hidden md:flex items-center gap-8">
             <a href="#home" className="text-sm font-bold text-slate-600 hover:text-blue-600 transition-colors">Home</a>
+            {REWARDS_ENABLED && (
             <a href="#gifts" className="text-sm font-bold text-slate-600 hover:text-blue-600 transition-colors flex items-center gap-1.5">
               Prizes
               <span className="bg-amber-100 text-amber-700 text-[10px] font-black px-2 py-0.5 rounded-full border border-amber-300">
                 MacBook Neo
               </span>
             </a>
+            )}
             <a href="#how" className="text-sm font-bold text-slate-600 hover:text-blue-600 transition-colors">How It Works</a>
             <a href="#faq" className="text-sm font-bold text-slate-600 hover:text-blue-600 transition-colors">FAQ</a>
           </nav>
@@ -211,7 +214,7 @@ export function DesktopLandingPage({
           <div className="a-heroL flex flex-col items-start">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50/90 backdrop-blur-sm border border-blue-100 mb-8 shadow-sm">
               <span className="text-xs font-bold tracking-wide text-blue-700 uppercase">
-                Free AI Test · Certificate · Win Gifts
+                {REWARDS_ENABLED ? 'Free AI Test · Certificate · Win Gifts' : 'Free AI Test · Certificate'}
               </span>
             </div>
 
@@ -221,7 +224,7 @@ export function DesktopLandingPage({
             </h1>
 
             <p className="text-lg lg:text-xl text-slate-700 mb-8 max-w-lg leading-relaxed font-medium">
-              Take the free 15-question AI test, score 80%+ and unlock a certificate with <b>your photo &amp; name</b>. Then get pre-access to Mr Chikoo and a chance to win gifts.
+              Take the free 15-question AI test, score 80%+ and unlock a certificate with <b>your photo &amp; name</b>. Then get pre-access to Mr Chikoo{REWARDS_ENABLED ? ' and a chance to win gifts' : ''}.
             </p>
 
             <div className="w-full max-w-md bg-white rounded-3xl p-2 pl-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shadow-lg mb-4">
@@ -249,9 +252,11 @@ export function DesktopLandingPage({
               <span className="inline-flex items-center gap-1.5"><span className="w-6 h-6 rounded-full bg-white shadow flex items-center justify-center text-xs">3</span>Get certificate</span>
             </div>
 
+            {REWARDS_ENABLED && (
             <a href="#gifts" className="inline-flex items-center gap-2 text-sm font-bold text-slate-800 underline decoration-2 underline-offset-4 hover:text-blue-700">
               See the gifts you can win <svg className="ico w-4 h-4"><use href="#i-arrow-right" /></svg>
             </a>
+            )}
           </div>
 
           {/* Certificate Live Preview */}
@@ -300,6 +305,7 @@ export function DesktopLandingPage({
 
             <img src="/assets/mascot-floating.webp" alt="Mr Chikoo" className="a-floatM absolute -bottom-12 -right-2 sm:right-[-3%] w-28 sm:w-40 z-20 drop-shadow-2xl pointer-events-none" />
 
+            {REWARDS_ENABLED && (
             <div className="a-chipA hidden md:flex absolute -top-2 left-0 lg:left-[-4%] z-20 items-center gap-3 bg-white rounded-2xl px-4 py-3 shadow-xl border border-emerald-100">
               <img src="/assets/mascot-mini.webp" alt="" className="w-9 h-9 object-contain" />
               <div>
@@ -307,11 +313,13 @@ export function DesktopLandingPage({
                 <div className="text-[11px] font-semibold text-emerald-600">MacBook, iPad &amp; more</div>
               </div>
             </div>
+            )}
           </div>
         </div>
       </section>
 
       {/* 3. GIFTS SECTION (Tilted Strip & Ticker) */}
+      {REWARDS_ENABLED && (
       <section id="gifts" className="bg-[#E2F0E5] pt-28 pb-24 lg:pb-32 overflow-hidden">
         <div className="max-w-3xl mx-auto px-6 text-center mb-14">
           <div className="inline-flex items-center gap-2 bg-amber-300 text-slate-900 font-black text-xs sm:text-sm px-4 py-1.5 rounded-full mb-5 shadow">
@@ -380,6 +388,7 @@ export function DesktopLandingPage({
           </p>
         </div>
       </section>
+      )}
 
       {/* 4. HOW IT WORKS */}
       <section id="how" className="bg-white py-20 lg:py-28">
@@ -730,7 +739,9 @@ export function DesktopLandingPage({
               <ul className="space-y-4">
                 <li><a href="#home" className="text-sm text-slate-600 hover:text-blue-600 transition-colors">Home</a></li>
                 <li><a href="#features" className="text-sm text-slate-600 hover:text-blue-600 transition-colors">Features</a></li>
+                {REWARDS_ENABLED && (
                 <li><a href="#gifts" className="text-sm text-slate-600 hover:text-blue-600 transition-colors">Gifts</a></li>
+                )}
                 <li><a href="#faq" className="text-sm text-slate-600 hover:text-blue-600 transition-colors">FAQ</a></li>
                 <li><a href="#social-proof" className="text-sm text-slate-600 hover:text-blue-600 transition-colors">Why Chikoo</a></li>
                 <li><a href="#get-chikoo" className="text-sm text-slate-600 hover:text-blue-600 transition-colors">Download</a></li>
@@ -738,12 +749,14 @@ export function DesktopLandingPage({
             </div>
 
             <div className="flex flex-col">
-              <h4 className="font-bold text-slate-900 mb-6">Support</h4>
+              <h4 className="font-bold text-slate-900 mb-6">Support &amp; Legal</h4>
               <ul className="space-y-4 text-sm text-slate-600">
-                <li>Help Center</li>
-                <li>Terms &amp; Conditions</li>
-                <li>Privacy Policy</li>
-                <li>Accessibility</li>
+                <li><a href="/about-us" className="hover:text-blue-600 transition-colors">About Us</a></li>
+                <li><a href="/contact" className="hover:text-blue-600 transition-colors">Contact Us</a></li>
+                <li><a href="/terms" className="hover:text-blue-600 transition-colors">Terms &amp; Conditions</a></li>
+                <li><a href="/privacy-policy" className="hover:text-blue-600 transition-colors">Privacy Policy</a></li>
+                <li><a href="/refund-policy" className="hover:text-blue-600 transition-colors">Refund Policy</a></li>
+                <li><a href="/delete-account" className="text-red-500 hover:text-red-600 transition-colors">Account Deletion</a></li>
               </ul>
             </div>
 

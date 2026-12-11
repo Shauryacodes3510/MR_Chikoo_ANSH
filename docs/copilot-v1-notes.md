@@ -193,3 +193,47 @@ addScreen / addLesson / updateLesson, Marathi & Hinglish editing, bulk edits ("c
 3. **The shared admin preview does not draw the question for c1/c9** (only options / True-False buttons). `ReviewModal` shows the question separately.
 4. **Server code is not hot-reloaded.** After pulling patches: stop all `node` processes and run `npm run dev` again; `npm start` runs the stale `dist-server/server.js`.
 5. `dist-server/server.js` is tracked in git but changes on every build; keep it out of patches.
+
+---
+
+## 15. Copilot Roadmap Status (branch `feat/copilot-roadmap`)
+
+- **Phase C1 (Bugs 6, 7, 8) ✅ DONE**:
+  - Bug 6: `context.ts` `MAX_TEXT_STRING = 4000` (was `600`).
+  - Bug 7: `prompts.ts` `AUDIT_SYSTEM` requests `fix.fields` only for `c1_multiple_choice`, `c9_true_false`, `content_screen`, `visual_lesson_screen`; `context.ts` `toAiScreenView` adds special views for `c2_fill_in_blank`, `c4_concept_matcher`, `c6_timeline_sort`, `c7_sequence_builder`.
+  - Bug 8: `context.ts` `chunkScopeView` + `service.ts` chunked Ask (`runAsk` and `runChat` ask branch, capped at `MAX_ASK_CHUNKS = 8`).
+  - Verified: `npx tsc --noEmit` (0 errors), `npx vitest run src/lib/copilot` (6 files, 99 tests passing).
+- **Phase C2 (Saved change log & persistent undo) ✅ DONE**:
+  - Migration `supabase/migrations/20261207_copilot_change_log.sql` (`copilot_change_log` table, admin-only RLS).
+  - `changeLog.ts` (`buildSummary`, `extractScreenChanges`, `restoreScreenChanges`, `saveChangeRecord`, `listChangeRecords`, `markUndone`).
+  - `HistoryView.tsx` + Chat/History tab toggle in `CopilotPanel.tsx` + `ActionView.tsx` persistence.
+  - Verified: `npx tsc --noEmit` (0 errors), `npx vitest run src/lib/copilot` (7 files, 102 tests passing).
+- **Phase C3 (Auto audio & Marathi/Hinglish translation) ✅ DONE**:
+  - Design note in `docs/copilot-auto-pipeline.md` (D-F confirmed: Marathi + Hinglish).
+  - `src/lib/copilot/server/finalize.ts` + `POST /api/copilot/finalize` in `routes.ts`: translates spoken English text to Marathi + Hinglish (`autoTranslated: true`) and regenerates audio via `/api/admin/generate-screen-narration` with `approvedTexts`, never rolling back English edits on failure.
+  - Fixed `BulkNarrationQueue.tsx` to call `/api/admin/generate-screen-narration` with `approvedTexts` and sync returned `audioNarrations` back into curriculum lists.
+  - Wired `finalizeCopilotScreens` + `mergeFinalizedScreens` + Retry UI into `ActionView.tsx` and `CopilotPanel.tsx`.
+  - Verified: `npx tsc --noEmit` (0 errors), `npx vitest run src/lib/copilot` (8 files, 104 tests passing).
+- **Phase C4 (Screen type handlers) ✅ DONE**:
+  - Added 5 validated handlers in `src/lib/copilot/handlers/`: `fillBlank.ts` (`updateFillBlank` for `c2_fill_in_blank`/`fill_in_blank`), `matcher.ts` (`updateMatcher` for `c4_concept_matcher`/`match_pairs`), `eliminateWrong.ts` (`updateEliminateWrong` for `c16_eliminate_wrong`), `sequence.ts` (`updateSequence` for `c7_sequence_builder`/`c6_timeline_sort`/`sort_sequence`), `sentenceBuilder.ts` (`updateSentenceBuilder` for `c3_sentence_builder`), all built from real DB JSON shapes.
+  - Registered in `handlers/index.ts`, updated `prompts.ts`, `context.ts`, and `ReviewModal.tsx` question header types.
+  - Verified: `npx tsc --noEmit` (0 errors), `npx vitest run src/lib/copilot` (9 files, 109 tests passing).
+- **Phase C5 (Lesson & screen structure operations) ✅ DONE**:
+  - Added `src/lib/copilot/handlers/lessonOps.ts` (`addScreen`, `updateLesson`, `addLesson`, `reorderScreens`, `deleteScreen`, `deleteLesson`) with template-based screen creation, code-generated IDs (`scr_*`, `lesson_*`), `metadata.learningPath` sync for `addLesson`/`deleteLesson`, and `requiresConfirmation: true` for deletes.
+  - Wired into `applyActions.ts`, `applyToLists.ts`, `prompts.ts`, `DiffCard.tsx`, `ActionView.tsx`, and `CopilotPanel.tsx`.
+  - Added `src/lib/copilot/__tests__/lessonOps.test.ts` (5 tests).
+
+- **Phase C6 (Read-everything layer, Ask/Audit) ✅ DONE** (branch `feat/copilot-read-all`):
+  - New `src/lib/copilot/screenCatalog.ts`: human label + `kind` (`reading` / `question` / `unknown`) for ALL 84 `ChallengeType`s (+ aliases). A test reads the union from `curriculumTypes.ts`, so a new type can never be forgotten.
+  - `server/context.ts`: every screen view now has `type`, `typeLabel`, `kind`, `editable`. Types without a special view get `question` (also from nested objects) and `correctOptionTexts` (options with `isCorrect: true`) next to their real fields. Media links / data URIs become `[media link]`; arrays cut at 40 items say how many were left out.
+  - Bug fixed: when `explanation` was an object, its `audioUrl` could leak into the AI view via the content/story fallbacks.
+  - `prompts.ts` (ASK): explains these fields; AI must say "can read, cannot edit yet" for `editable: false`.
+  - Read ≠ edit: `HANDLERS` (editable types) is unchanged. Next step = text/other edits per type.
+  - Verified: `npx tsc --noEmit` (0 errors), `npx vite build` passes, `npx vitest run src/lib/copilot` (11 files, 125 tests), new tests mutation-checked.
+- **Work Packages WP1–WP7 (v1 Completion) ✅ DONE**:
+  - **WP1**: `handlers/eliminateWrong.ts` & `context.ts` support BOTH string options and `{id, text, isCorrect}` object options (e.g. "The Bus Ride" screen 7).
+  - **WP2**: `AdminPanel.tsx` `onCommit` deletes removed lessons via `deleteCustomLesson()`, and `DELETE /api/database/lessons/:id` cleans up `lesson_screen_audio` rows.
+  - **WP3**: `applyToLists.ts` (`LessonChange` + `undoChanges`) and `changeLog.ts` support full Undo & History for `addLesson` and `deleteLesson` (including `metadata.learningPath`).
+  - **WP4**: `lessonOps.ts` `addScreen` template for `content_screen` / `visual_lesson_screen` now includes `visualLessonScreen`, `xpValue`, `difficulty`, `continueText`, and `explanation_*` mirrors.
+  - **WP5 & WP6**: Added handlers for `c5_bucket_sort` (`updateBucketSort`), `c10_swipe_left_right` (`updateSwipe`), `c15_drag_complete_diagram` (`updateDiagram`), and implicit `['True','False']` options for `c9_true_false`. Real-data sweep across all **903** production screens (all 13 production types) passed **903/903 (0 failures)**.
+  - **WP7**: Connected `/api/copilot/*` routes to `checkAiRateLimitAndAuth` via `routes.ts` `deps.rateLimit`.

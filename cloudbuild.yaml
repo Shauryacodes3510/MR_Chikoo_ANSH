@@ -1,0 +1,33 @@
+# Cloud Build config for the APP (learn.mrchikoo.com) -> Cloud Run service `mrchikoo`.
+# Builds the repo root (root Dockerfile). The marketing site in web/ has its own
+# web/cloudbuild.yaml + trigger; set this trigger's "Ignored files filter" to web/** and seo-aeo-plan/**.
+substitutions:
+  _AR_HOSTNAME: europe-west1-docker.pkg.dev
+  _AR_REPOSITORY: cloud-run-source-deploy
+  _DEPLOY_REGION: europe-west1
+  _SERVICE_NAME: mrchikoo
+  _SUPABASE_URL: ""
+  _SUPABASE_ANON_KEY: ""
+options:
+  substitutionOption: ALLOW_LOOSE
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -t
+      - $_AR_HOSTNAME/$PROJECT_ID/$_AR_REPOSITORY/$_SERVICE_NAME:$BUILD_ID
+      - --build-arg=VITE_SUPABASE_URL=$_SUPABASE_URL
+      - --build-arg=VITE_SUPABASE_ANON_KEY=$_SUPABASE_ANON_KEY
+      - .
+  - name: gcr.io/cloud-builders/docker
+    args: [push, "$_AR_HOSTNAME/$PROJECT_ID/$_AR_REPOSITORY/$_SERVICE_NAME:$BUILD_ID"]
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - $_SERVICE_NAME
+      - --image=$_AR_HOSTNAME/$PROJECT_ID/$_AR_REPOSITORY/$_SERVICE_NAME:$BUILD_ID
+      - --region=$_DEPLOY_REGION
+images:
+  - $_AR_HOSTNAME/$PROJECT_ID/$_AR_REPOSITORY/$_SERVICE_NAME:$BUILD_ID

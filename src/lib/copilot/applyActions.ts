@@ -21,6 +21,7 @@ import type {
   ScreenLike,
 } from './types';
 import { findHandlerByAction } from './handlers';
+import { applyLessonOp, isLessonOpAction } from './handlers/lessonOps';
 import { markAudioStale } from './shared';
 import { checkScope } from './validate';
 
@@ -76,6 +77,16 @@ const run = (
   const staleScreens = new Set<string>();
 
   actions.forEach((action, index) => {
+    if (isLessonOpAction(action.action)) {
+      const op = applyLessonOp(working, action, index, scope);
+      results.push(op.result);
+      if (op.result.status === 'ok') {
+        working = op.nextModules;
+        if (op.changedLessonId) changedLessons.add(op.changedLessonId);
+      }
+      return;
+    }
+
     const loc = locate(working, action.lessonId);
     if (!loc) return results.push(reject(index, action, [`Lesson "${action.lessonId}" was not found.`]));
 
