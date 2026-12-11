@@ -8,6 +8,7 @@ import FAQSection from "@/components/FAQSection";
 import BottomCTA from "@/components/BottomCTA";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
+import AuthHashForward from "@/components/AuthHashForward";
 import { HomeProvider, HomeHero, HomeGifts } from "@/components/HomeClient";
 import { HOME_FAQS } from "@/data/faqs";
 import { buildMetadata } from "@/lib/seo";
@@ -54,6 +55,8 @@ export default function Home() {
   return (
     <main className="flex min-h-screen flex-col bg-[#FAFAFA] selection:bg-blue-600/20">
       <JsonLd data={[appSchema, faqSchema]} />
+      {/* Supabase sent the student back to "/" with their session in the URL -> hand it to the app. */}
+      <AuthHashForward />
       <HomeProvider>
         <Navbar campaign="home" />
         <HomeHero />
