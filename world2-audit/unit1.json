@@ -1,0 +1,1829 @@
+{
+ "unitNumber": 1,
+ "module": {
+  "id": "mod_313282",
+  "title": "Unit 1",
+  "description": "Beginner|lessons:les_313282,les_313283,les_313284,les_313285,les_313286,les_313287,les_313288,les_313289",
+  "sort_order": 1
+ },
+ "lessons": [
+  {
+   "id": "les_313282",
+   "title": "How Does AI Learn?",
+   "description": "Discover how AI learns useful patterns from examples.",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 0,
+   "challenges": [
+    {
+     "id": "scr_1790467313282_9lrd2",
+     "type": "visual_lesson_screen",
+     "heading": "Chikoo Has a Question",
+     "dialogue": "How can you tell which one is a cat?",
+     "character": "Chikoo",
+     "contentBody": "Chikoo shows an AI lots of pictures of cats and dogs.",
+     "visualLessonScreen": {
+      "badge": "🎬 Visual Story",
+      "quote": "",
+      "heading": "Chikoo Has a Question",
+      "mediaUrl": "",
+      "subheading": "",
+      "contentBody": "Chikoo shows an AI lots of pictures of cats and dogs.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313283_k19v4",
+     "type": "content_screen",
+     "badge": "CORE CONCEPT",
+     "heading": "AI Learns From Examples",
+     "subheading": "The basic idea",
+     "contentBody": "AI can learn by studying examples.\n\nThese examples give the model information to learn from.",
+     "contentScreen": {
+      "badge": "CORE CONCEPT",
+      "quote": "",
+      "heading": "AI Learns From Examples",
+      "mediaUrl": "",
+      "subheading": "The basic idea",
+      "contentBody": "AI can learn by studying examples.\n\nThese examples give the model information to learn from.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313284_uwg2y",
+     "type": "c1_multiple_choice",
+     "options": [
+      "Examples and data",
+      "Only one example",
+      "Random guesses",
+      "Nothing"
+     ],
+     "question": "What does an AI learn from?",
+     "explanation": "AI models learn patterns from examples and data.",
+     "correctAnswer": "Examples and data"
+    },
+    {
+     "id": "scr_1790467313285_ibwhq",
+     "type": "content_screen",
+     "badge": "DEFINITION",
+     "heading": "What Is Training?",
+     "subheading": "How a model learns",
+     "contentBody": "Training is the process of helping an AI model learn useful patterns from data.",
+     "contentScreen": {
+      "badge": "DEFINITION",
+      "quote": "",
+      "heading": "What Is Training?",
+      "mediaUrl": "",
+      "subheading": "How a model learns",
+      "contentBody": "Training is the process of helping an AI model learn useful patterns from data.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313286_b89ps",
+     "type": "c2_fill_in_blank",
+     "options": [
+      "training",
+      "testing",
+      "prediction",
+      "generation"
+     ],
+     "question": "The process of helping a model learn from data is called [BLANK].",
+     "correctAnswer": "training"
+    },
+    {
+     "id": "scr_1790467313287_5tmf1",
+     "type": "content_screen",
+     "badge": "NEW TERM",
+     "heading": "What Is a Pattern?",
+     "subheading": "Something useful found across examples",
+     "contentBody": "A pattern is something the model can notice across many examples.\n\nFor example, many dog pictures can share features that help an AI recognize dogs.",
+     "contentScreen": {
+      "badge": "NEW TERM",
+      "quote": "",
+      "heading": "What Is a Pattern?",
+      "mediaUrl": "",
+      "subheading": "Something useful found across examples",
+      "contentBody": "A pattern is something the model can notice across many examples.\n\nFor example, many dog pictures can share features that help an AI recognize dogs.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313288_524m3",
+     "type": "c4_concept_matcher",
+     "pairs": [
+      {
+       "left": "Data",
+       "right": "Information or examples used by AI"
+      },
+      {
+       "left": "Pattern",
+       "right": "Something useful found across examples"
+      },
+      {
+       "left": "Training",
+       "right": "Helping a model learn from data"
+      }
+     ],
+     "question": "Match the concept with its meaning."
+    },
+    {
+     "id": "scr_1790467313289_3iqml",
+     "type": "content_screen",
+     "badge": "EXAMPLE",
+     "heading": "A Simple Example",
+     "subheading": "Learning cats and dogs",
+     "contentBody": "The AI sees many pictures labeled “cat” and “dog”.\n\nIt looks for patterns that help separate the two.",
+     "contentScreen": {
+      "badge": "EXAMPLE",
+      "quote": "",
+      "heading": "A Simple Example",
+      "mediaUrl": "",
+      "subheading": "Learning cats and dogs",
+      "contentBody": "The AI sees many pictures labeled “cat” and “dog”.\n\nIt looks for patterns that help separate the two.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313290_arp3e",
+     "type": "c1_multiple_choice",
+     "options": [
+      "Patterns that help tell cats and dogs apart",
+      "The exact pixels of one picture",
+      "The name of every photographer",
+      "A random answer for each picture"
+     ],
+     "question": "The AI sees thousands of cat and dog pictures. What is it trying to learn?",
+     "explanation": "The goal is to learn useful patterns across many examples.",
+     "correctAnswer": "Patterns that help tell cats and dogs apart"
+    },
+    {
+     "id": "scr_1790467313291_jeism",
+     "type": "c7_sequence_builder",
+     "steps": [
+      "Receive examples",
+      "Find useful patterns",
+      "Use the learned patterns"
+     ],
+     "question": "Put the basic learning process in order.",
+     "correctOrder": [
+      "Receive examples",
+      "Find useful patterns",
+      "Use the learned patterns"
+     ]
+    },
+    {
+     "id": "scr_1790467313292_tg7kt",
+     "type": "c16_eliminate_wrong",
+     "options": [
+      "AI can learn from examples",
+      "Training helps a model learn",
+      "AI can find patterns in data",
+      "AI must memorize every example exactly"
+     ],
+     "question": "Which statement is WRONG?",
+     "explanation": "The goal is to learn useful patterns, not simply memorize every example.",
+     "correctAnswer": "AI must memorize every example exactly"
+    },
+    {
+     "id": "scr_1790467313293_ou8tr",
+     "type": "content_screen",
+     "badge": "MEMORY HOOK",
+     "heading": "Remember",
+     "subheading": "The core idea",
+     "contentBody": "EXAMPLES → PATTERNS → USEFUL OUTPUT",
+     "contentScreen": {
+      "badge": "MEMORY HOOK",
+      "quote": "",
+      "heading": "Remember",
+      "mediaUrl": "",
+      "subheading": "The core idea",
+      "contentBody": "EXAMPLES → PATTERNS → USEFUL OUTPUT",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313294_ccipn",
+     "type": "content_screen",
+     "badge": "PATTERN FINDER",
+     "heading": "Pattern Finder!",
+     "xpReward": 150,
+     "contentScreen": {
+      "badge": "PATTERN FINDER",
+      "quote": "",
+      "heading": "Pattern Finder!",
+      "mediaUrl": "",
+      "subheading": "",
+      "contentBody": "",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     },
+     "celebrationText": "You now understand how AI learns from examples."
+    }
+   ]
+  },
+  {
+   "id": "les_313283",
+   "title": "How Does AI Learn From Mistakes?",
+   "description": "Learn how errors can help a model improve during training.",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 1,
+   "challenges": [
+    {
+     "id": "scr_1790467313382_qp0bt",
+     "type": "visual_lesson_screen",
+     "heading": "Chikoo Gets It Wrong",
+     "dialogue": "Oops! I got that one wrong.",
+     "character": "Chikoo",
+     "contentBody": "Chikoo's AI sees a picture and predicts “cat”. The correct answer is “dog”.",
+     "visualLessonScreen": {
+      "badge": "🎬 Visual Story",
+      "quote": "",
+      "heading": "Chikoo Gets It Wrong",
+      "mediaUrl": "",
+      "subheading": "",
+      "contentBody": "Chikoo's AI sees a picture and predicts “cat”. The correct answer is “dog”.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313383_vvdud",
+     "type": "content_screen",
+     "badge": "CORE CONCEPT",
+     "heading": "AI Can Make Mistakes",
+     "subheading": "Predictions are not always correct",
+     "contentBody": "During training, an AI model can make incorrect predictions.\n\nMistakes are part of the learning process.",
+     "contentScreen": {
+      "badge": "CORE CONCEPT",
+      "quote": "",
+      "heading": "AI Can Make Mistakes",
+      "mediaUrl": "",
+      "subheading": "Predictions are not always correct",
+      "contentBody": "During training, an AI model can make incorrect predictions.\n\nMistakes are part of the learning process.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313384_nndpe",
+     "type": "c1_multiple_choice",
+     "options": [
+      "Yes",
+      "No",
+      "Only after training",
+      "Only when it sees pictures"
+     ],
+     "question": "Can an AI make mistakes while training?",
+     "explanation": "Models can make incorrect predictions during training.",
+     "correctAnswer": "Yes"
+    },
+    {
+     "id": "scr_1790467313385_t5igh",
+     "type": "content_screen",
+     "badge": "DEFINITION",
+     "heading": "What Is an Error?",
+     "subheading": "When the prediction and answer don't match",
+     "contentBody": "An error is the difference between what the model predicted and what the correct answer was.",
+     "contentScreen": {
+      "badge": "DEFINITION",
+      "quote": "",
+      "heading": "What Is an Error?",
+      "mediaUrl": "",
+      "subheading": "When the prediction and answer don't match",
+      "contentBody": "An error is the difference between what the model predicted and what the correct answer was.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313386_mfh8b",
+     "type": "c2_fill_in_blank",
+     "options": [
+      "error",
+      "input",
+      "pattern",
+      "example"
+     ],
+     "question": "The difference between a prediction and the correct answer is an [BLANK].",
+     "correctAnswer": "error"
+    },
+    {
+     "id": "scr_1790467313387_vbx35",
+     "type": "content_screen",
+     "badge": "WHY IT MATTERS",
+     "heading": "Why Is an Error Useful?",
+     "subheading": "It gives the model information",
+     "contentBody": "An error can show the training process that something needs to change.\n\nThe model can use this information to adjust.",
+     "contentScreen": {
+      "badge": "WHY IT MATTERS",
+      "quote": "",
+      "heading": "Why Is an Error Useful?",
+      "mediaUrl": "",
+      "subheading": "It gives the model information",
+      "contentBody": "An error can show the training process that something needs to change.\n\nThe model can use this information to adjust.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313388_fhx15",
+     "type": "c1_multiple_choice",
+     "options": [
+      "It can show what needs to improve",
+      "It automatically makes every answer correct",
+      "It deletes the training data",
+      "It stops the model from learning"
+     ],
+     "question": "Why can an error be useful during training?",
+     "explanation": "Errors provide information that can help adjust the model.",
+     "correctAnswer": "It can show what needs to improve"
+    },
+    {
+     "id": "scr_1790467313389_trq1k",
+     "type": "content_screen",
+     "badge": "HOW IT WORKS",
+     "heading": "Then It Tries Again",
+     "subheading": "Learning happens through repetition",
+     "contentBody": "The model makes more predictions, finds errors, adjusts, and repeats the process with more examples.",
+     "contentScreen": {
+      "badge": "HOW IT WORKS",
+      "quote": "",
+      "heading": "Then It Tries Again",
+      "mediaUrl": "",
+      "subheading": "Learning happens through repetition",
+      "contentBody": "The model makes more predictions, finds errors, adjusts, and repeats the process with more examples.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313390_sngxp",
+     "type": "c7_sequence_builder",
+     "steps": [
+      "Make a prediction",
+      "Compare with the answer",
+      "Find the error",
+      "Adjust",
+      "Repeat"
+     ],
+     "question": "Build the learning loop.",
+     "correctOrder": [
+      "Make a prediction",
+      "Compare with the answer",
+      "Find the error",
+      "Adjust",
+      "Repeat"
+     ]
+    },
+    {
+     "id": "scr_1790467313391_ejrwv",
+     "type": "c10_swipe_left_right",
+     "cards": [
+      "Compare a prediction with the correct answer",
+      "Use an error to adjust",
+      "Ignore every mistake",
+      "Repeat training with more examples"
+     ],
+     "question": "Could this help a model improve?",
+     "leftLabel": "Can Help",
+     "rightLabel": "Doesn't Help"
+    },
+    {
+     "id": "scr_1790467313392_hslf0",
+     "type": "c16_eliminate_wrong",
+     "options": [
+      "A model can make mistakes while learning",
+      "Errors can provide useful information",
+      "A model can adjust during training",
+      "A model must be perfect before training starts"
+     ],
+     "question": "Which statement is NOT correct?",
+     "explanation": "Models can make mistakes while they are learning.",
+     "correctAnswer": "A model must be perfect before training starts"
+    },
+    {
+     "id": "scr_1790467313393_td1n0",
+     "type": "content_screen",
+     "badge": "MEMORY HOOK",
+     "heading": "Remember the Loop",
+     "subheading": "One pattern to keep",
+     "contentBody": "PREDICT → COMPARE → ADJUST → REPEAT",
+     "contentScreen": {
+      "badge": "MEMORY HOOK",
+      "quote": "",
+      "heading": "Remember the Loop",
+      "mediaUrl": "",
+      "subheading": "One pattern to keep",
+      "contentBody": "PREDICT → COMPARE → ADJUST → REPEAT",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313394_irinx",
+     "type": "content_screen",
+     "badge": "LEARNING LOOP",
+     "heading": "Learning Loop!",
+     "xpReward": 160,
+     "contentScreen": {
+      "badge": "LEARNING LOOP",
+      "quote": "",
+      "heading": "Learning Loop!",
+      "mediaUrl": "",
+      "subheading": "",
+      "contentBody": "",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     },
+     "celebrationText": "You learned how errors can help AI improve."
+    }
+   ]
+  },
+  {
+   "id": "les_313284",
+   "title": "How Does AI Make a Prediction?",
+   "description": "Understand how an input moves through a model to produce a prediction.",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 2,
+   "challenges": [
+    {
+     "id": "scr_1790467313482_6tk12",
+     "type": "visual_lesson_screen",
+     "heading": "What Happens Inside?",
+     "dialogue": "Something goes in... and a prediction comes out!",
+     "character": "Jadoo",
+     "contentBody": "Jadoo gives an AI a picture of an animal.",
+     "visualLessonScreen": {
+      "badge": "🎬 Visual Story",
+      "quote": "",
+      "heading": "What Happens Inside?",
+      "mediaUrl": "",
+      "subheading": "",
+      "contentBody": "Jadoo gives an AI a picture of an animal.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313483_twxte",
+     "type": "content_screen",
+     "badge": "DEFINITION",
+     "heading": "What Is a Prediction?",
+     "subheading": "An output from an AI model",
+     "contentBody": "A prediction is the answer or result produced by an AI model after it processes an input.",
+     "contentScreen": {
+      "badge": "DEFINITION",
+      "quote": "",
+      "heading": "What Is a Prediction?",
+      "mediaUrl": "",
+      "subheading": "An output from an AI model",
+      "contentBody": "A prediction is the answer or result produced by an AI model after it processes an input.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313484_ji43k",
+     "type": "c1_multiple_choice",
+     "options": [
+      "An output produced by a model",
+      "The data used for training",
+      "The model itself",
+      "A mistake in the data"
+     ],
+     "question": "What is a prediction?",
+     "explanation": "A prediction is the output produced after the model processes an input.",
+     "correctAnswer": "An output produced by a model"
+    },
+    {
+     "id": "scr_1790467313485_pravn",
+     "type": "content_screen",
+     "badge": "STEP 1",
+     "heading": "Step 1: Input",
+     "subheading": "Something goes into the model",
+     "contentBody": "An input is information given to an AI model.\n\nIt could be a picture, sentence, sound, or number.",
+     "contentScreen": {
+      "badge": "STEP 1",
+      "quote": "",
+      "heading": "Step 1: Input",
+      "mediaUrl": "",
+      "subheading": "Something goes into the model",
+      "contentBody": "An input is information given to an AI model.\n\nIt could be a picture, sentence, sound, or number.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313486_beg5d",
+     "type": "c2_fill_in_blank",
+     "options": [
+      "input",
+      "prediction",
+      "error",
+      "model"
+     ],
+     "question": "A picture given to an image AI is an [BLANK].",
+     "correctAnswer": "input"
+    },
+    {
+     "id": "scr_1790467313487_knp1z",
+     "type": "content_screen",
+     "badge": "STEP 2",
+     "heading": "Step 2: Model",
+     "subheading": "The trained model processes the input",
+     "contentBody": "The model uses patterns learned during training to process the new input.",
+     "contentScreen": {
+      "badge": "STEP 2",
+      "quote": "",
+      "heading": "Step 2: Model",
+      "mediaUrl": "",
+      "subheading": "The trained model processes the input",
+      "contentBody": "The model uses patterns learned during training to process the new input.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313488_e8157",
+     "type": "content_screen",
+     "badge": "STEP 3",
+     "heading": "Step 3: Prediction",
+     "subheading": "The model produces an output",
+     "contentBody": "For example, an image model may receive a picture of an animal and predict “dog”.",
+     "contentScreen": {
+      "badge": "STEP 3",
+      "quote": "",
+      "heading": "Step 3: Prediction",
+      "mediaUrl": "",
+      "subheading": "The model produces an output",
+      "contentBody": "For example, an image model may receive a picture of an animal and predict “dog”.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313489_ce8p5",
+     "type": "c15_drag_complete_diagram",
+     "question": "Complete the basic prediction flow.",
+     "diagramUrl": "https://i.postimg.cc/fRtTZB0y/sqkpdeoaeu9f1rerithx.webp",
+     "draggableParts": [
+      "Input",
+      "Model",
+      "Prediction"
+     ]
+    },
+    {
+     "id": "scr_1790467313490_o3glm",
+     "type": "c4_concept_matcher",
+     "pairs": [
+      {
+       "left": "Input",
+       "right": "Information given to the AI"
+      },
+      {
+       "left": "Model",
+       "right": "Trained system that processes the input"
+      },
+      {
+       "left": "Prediction",
+       "right": "Output produced by the model"
+      }
+     ],
+     "question": "Match each part with its role."
+    },
+    {
+     "id": "scr_1790467313491_psm9s",
+     "type": "c1_multiple_choice",
+     "options": [
+      "Dog",
+      "The photo",
+      "The model",
+      "The training data"
+     ],
+     "question": "A model receives a photo of a dog and predicts “dog”. What is the prediction?",
+     "explanation": "“Dog” is the output produced by the model.",
+     "correctAnswer": "Dog"
+    },
+    {
+     "id": "scr_1790467313492_ho5qt",
+     "type": "c9_true_false",
+     "options": [
+      "True",
+      "False"
+     ],
+     "question": "The input comes before the prediction.",
+     "correctAnswer": "True"
+    },
+    {
+     "id": "scr_1790467313493_odja7",
+     "type": "content_screen",
+     "badge": "MEMORY HOOK",
+     "heading": "Remember the Flow",
+     "subheading": "The basic prediction pipeline",
+     "contentBody": "INPUT → MODEL → PREDICTION",
+     "contentScreen": {
+      "badge": "MEMORY HOOK",
+      "quote": "",
+      "heading": "Remember the Flow",
+      "mediaUrl": "",
+      "subheading": "The basic prediction pipeline",
+      "contentBody": "INPUT → MODEL → PREDICTION",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313494_dgiph",
+     "type": "content_screen",
+     "badge": "PREDICTION PRO",
+     "heading": "Prediction Pro!",
+     "xpReward": 160,
+     "contentScreen": {
+      "badge": "PREDICTION PRO",
+      "quote": "",
+      "heading": "Prediction Pro!",
+      "mediaUrl": "",
+      "subheading": "",
+      "contentBody": "",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     },
+     "celebrationText": "You now understand how an AI prediction is produced."
+    }
+   ]
+  },
+  {
+   "id": "les_313285",
+   "title": "Training or Testing?",
+   "description": "Learn why training teaches a model while testing checks it.",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 3,
+   "challenges": [
+    {
+     "id": "scr_1790467313582_890ih",
+     "type": "content_screen",
+     "badge": "DEFINITION",
+     "heading": "What Is Training?",
+     "imageUrl": "https://i.postimg.cc/sXwfzcww/eee0b3aa-f8d4-48d4-b7bb-dd04ea75e516.webp",
+     "subheading": "Training helps the model learn",
+     "contentBody": "Training is the process of helping an AI model learn useful patterns from training data.",
+     "contentScreen": {
+      "badge": "DEFINITION",
+      "quote": "",
+      "heading": "What Is Training?",
+      "mediaUrl": "https://i.postimg.cc/sXwfzcww/eee0b3aa-f8d4-48d4-b7bb-dd04ea75e516.webp",
+      "subheading": "Training helps the model learn",
+      "contentBody": "Training is the process of helping an AI model learn useful patterns from training data.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313583_j0hng",
+     "type": "c1_multiple_choice",
+     "options": [
+      "To help the model learn patterns",
+      "To check the final model",
+      "To delete examples",
+      "To give the model its final answer"
+     ],
+     "question": "What is the main purpose of training?",
+     "explanation": "Training helps the model learn from data.",
+     "correctAnswer": "To help the model learn patterns"
+    },
+    {
+     "id": "scr_1790467313584_o542t",
+     "type": "content_screen",
+     "badge": "DEFINITION",
+     "heading": "What Is Testing?",
+     "subheading": "Testing checks the trained model",
+     "contentBody": "Testing is the process of evaluating how well a trained model works on test examples.",
+     "contentScreen": {
+      "badge": "DEFINITION",
+      "quote": "",
+      "heading": "What Is Testing?",
+      "mediaUrl": "",
+      "subheading": "Testing checks the trained model",
+      "contentBody": "Testing is the process of evaluating how well a trained model works on test examples.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313585_m4wlv",
+     "type": "c2_fill_in_blank",
+     "options": [
+      "model",
+      "password",
+      "screen",
+      "dataset"
+     ],
+     "question": "Testing checks how well a trained [BLANK] works.",
+     "correctAnswer": "model"
+    },
+    {
+     "id": "scr_1790467313586_wx0zh",
+     "type": "content_screen",
+     "badge": "WHY IT MATTERS",
+     "heading": "Why Use Separate Test Data?",
+     "subheading": "We want a useful check",
+     "contentBody": "A model may perform very well on examples it already saw during training.\n\nSeparate test examples help us see how it performs on data it was not trained on.",
+     "contentScreen": {
+      "badge": "WHY IT MATTERS",
+      "quote": "",
+      "heading": "Why Use Separate Test Data?",
+      "mediaUrl": "",
+      "subheading": "We want a useful check",
+      "contentBody": "A model may perform very well on examples it already saw during training.\n\nSeparate test examples help us see how it performs on data it was not trained on.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313587_bfsf2",
+     "type": "c5_bucket_sort",
+     "items": [
+      "Learn from examples",
+      "Adjust the model",
+      "Check performance",
+      "Evaluate test examples"
+     ],
+     "buckets": [
+      "Training",
+      "Testing"
+     ],
+     "question": "Put each action in the correct bucket."
+    },
+    {
+     "id": "scr_1790467313588_whg8o",
+     "type": "c1_multiple_choice",
+     "options": [
+      "They help us check how the model works on new data",
+      "They teach the model every test answer",
+      "They remove the need for training",
+      "They guarantee perfect accuracy"
+     ],
+     "question": "Why are separate test examples useful?",
+     "explanation": "Separate test examples give us a better evaluation of the trained model.",
+     "correctAnswer": "They help us check how the model works on new data"
+    },
+    {
+     "id": "scr_1790467313589_md9kv",
+     "type": "c16_eliminate_wrong",
+     "options": [
+      "Training helps the model learn",
+      "Testing helps evaluate the model",
+      "Training and testing have different purposes",
+      "Testing teaches the model every test answer"
+     ],
+     "question": "Which statement is WRONG?",
+     "explanation": "Testing is for evaluation, not teaching test answers.",
+     "correctAnswer": "Testing teaches the model every test answer"
+    },
+    {
+     "id": "scr_1790467313590_z7psr",
+     "type": "content_screen",
+     "badge": "MEMORY HOOK",
+     "heading": "Remember",
+     "subheading": "Two different jobs",
+     "contentBody": "TRAINING = TEACH\nTESTING = CHECK",
+     "contentScreen": {
+      "badge": "MEMORY HOOK",
+      "quote": "",
+      "heading": "Remember",
+      "mediaUrl": "",
+      "subheading": "Two different jobs",
+      "contentBody": "TRAINING = TEACH\nTESTING = CHECK",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313591_extg1",
+     "type": "content_screen",
+     "badge": "MODEL TESTER",
+     "heading": "Training & Testing!",
+     "xpReward": 160,
+     "contentScreen": {
+      "badge": "MODEL TESTER",
+      "quote": "",
+      "heading": "Training & Testing!",
+      "mediaUrl": "",
+      "subheading": "",
+      "contentBody": "",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     },
+     "celebrationText": "You now understand the difference between training and testing."
+    }
+   ]
+  },
+  {
+   "id": "les_313286",
+   "title": "Did AI Actually Learn?",
+   "description": "Learn how to tell whether a model learned useful patterns or memorized examples.",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 4,
+   "challenges": [
+    {
+     "id": "scr_1790467313682_zbiqx",
+     "type": "content_screen",
+     "badge": "CORE CONCEPT",
+     "heading": "Did AI Actually Learn?",
+     "imageUrl": "https://i.postimg.cc/5yFWJL4K/39a81e82-738b-4e1a-85ed-af04deb1ce8c.webp",
+     "subheading": "Good learning should work on new data",
+     "contentBody": "A model can perform very well on examples it has already seen.\n\nBut that does not always mean it learned useful patterns.",
+     "contentScreen": {
+      "badge": "CORE CONCEPT",
+      "quote": "",
+      "heading": "Did AI Actually Learn?",
+      "mediaUrl": "https://i.postimg.cc/5yFWJL4K/39a81e82-738b-4e1a-85ed-af04deb1ce8c.webp",
+      "subheading": "Good learning should work on new data",
+      "contentBody": "A model can perform very well on examples it has already seen.\n\nBut that does not always mean it learned useful patterns.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313683_4kgwy",
+     "type": "c1_multiple_choice",
+     "options": [
+      "No",
+      "Yes",
+      "Only for image AI",
+      "Only when the score is 100%"
+     ],
+     "question": "Is high performance on training examples alone enough to prove real learning?",
+     "explanation": "A model can perform well on training data and still struggle with new data.",
+     "correctAnswer": "No"
+    },
+    {
+     "id": "scr_1790467313684_soyve",
+     "type": "content_screen",
+     "badge": "KEY IDEA",
+     "heading": "The Real Test",
+     "subheading": "Give the model new examples",
+     "contentBody": "If the model can use what it learned on new examples, that is stronger evidence that it learned useful patterns.",
+     "contentScreen": {
+      "badge": "KEY IDEA",
+      "quote": "",
+      "heading": "The Real Test",
+      "mediaUrl": "",
+      "subheading": "Give the model new examples",
+      "contentBody": "If the model can use what it learned on new examples, that is stronger evidence that it learned useful patterns.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313685_ccyeb",
+     "type": "content_screen",
+     "badge": "DEFINITION",
+     "heading": "What Is Overfitting?",
+     "subheading": "Learning the training examples too closely",
+     "contentBody": "Overfitting happens when a model learns the training examples too closely and struggles with new examples.",
+     "contentScreen": {
+      "badge": "DEFINITION",
+      "quote": "",
+      "heading": "What Is Overfitting?",
+      "mediaUrl": "",
+      "subheading": "Learning the training examples too closely",
+      "contentBody": "Overfitting happens when a model learns the training examples too closely and struggles with new examples.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313686_zq4vs",
+     "type": "c2_fill_in_blank",
+     "options": [
+      "overfitting",
+      "testing",
+      "generating",
+      "predicting"
+     ],
+     "question": "When a model learns training examples too closely, it may be [BLANK].",
+     "correctAnswer": "overfitting"
+    },
+    {
+     "id": "scr_1790467313687_4azsf",
+     "type": "content_screen",
+     "badge": "EXAMPLE",
+     "heading": "A Student Example",
+     "subheading": "Memorizing is not the same as understanding",
+     "contentBody": "Imagine a student memorizes the exact questions from a practice sheet.\n\nThey may score well when the same questions appear but struggle when the questions change.",
+     "contentScreen": {
+      "badge": "EXAMPLE",
+      "quote": "",
+      "heading": "A Student Example",
+      "mediaUrl": "",
+      "subheading": "Memorizing is not the same as understanding",
+      "contentBody": "Imagine a student memorizes the exact questions from a practice sheet.\n\nThey may score well when the same questions appear but struggle when the questions change.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313688_3mn9r",
+     "type": "content_screen",
+     "badge": "DEFINITION",
+     "heading": "What Is Generalization?",
+     "subheading": "Using learned patterns on new data",
+     "contentBody": "Generalization means a trained model can use what it learned to handle new examples.",
+     "contentScreen": {
+      "badge": "DEFINITION",
+      "quote": "",
+      "heading": "What Is Generalization?",
+      "mediaUrl": "",
+      "subheading": "Using learned patterns on new data",
+      "contentBody": "Generalization means a trained model can use what it learned to handle new examples.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313689_dwubh",
+     "type": "c2_fill_in_blank",
+     "options": [
+      "generalization",
+      "overfitting",
+      "training",
+      "generation"
+     ],
+     "question": "Using learned patterns successfully on new data is called [BLANK].",
+     "correctAnswer": "generalization"
+    },
+    {
+     "id": "scr_1790467313690_4nkzz",
+     "type": "c4_concept_matcher",
+     "pairs": [
+      {
+       "left": "Generalization",
+       "right": "Using learned patterns on new data"
+      },
+      {
+       "left": "Overfitting",
+       "right": "Learning training examples too closely"
+      },
+      {
+       "left": "New data",
+       "right": "Examples the model was not trained on"
+      }
+     ],
+     "question": "Match each concept with its meaning."
+    },
+    {
+     "id": "scr_1790467313691_pv48e",
+     "type": "c1_multiple_choice",
+     "options": [
+      "It may be overfitting",
+      "It definitely learned perfectly",
+      "Testing is unnecessary",
+      "The model has no training data"
+     ],
+     "question": "A model gets 99% on training data but performs badly on new examples. What might be happening?",
+     "explanation": "Overfitting can make a model perform well on training data but poorly on new data.",
+     "correctAnswer": "It may be overfitting"
+    },
+    {
+     "id": "scr_1790467313692_hld4q",
+     "type": "c10_swipe_left_right",
+     "cards": [
+      "99% accuracy on training examples",
+      "Good performance on unseen examples",
+      "Poor performance on new examples",
+      "Good performance on training and new examples"
+     ],
+     "question": "Does this alone prove the AI learned useful patterns?",
+     "leftLabel": "Not Enough",
+     "rightLabel": "Strong Evidence"
+    },
+    {
+     "id": "scr_1790467313693_y3tk5",
+     "type": "c9_true_false",
+     "options": [
+      "True",
+      "False"
+     ],
+     "question": "A model can memorize training examples and still perform poorly on new examples.",
+     "correctAnswer": "True"
+    },
+    {
+     "id": "scr_1790467313694_n3h8b",
+     "type": "content_screen",
+     "badge": "MEMORY HOOK",
+     "heading": "The Big Idea",
+     "subheading": "Real learning is more than memorizing",
+     "contentBody": "LEARN PATTERNS, NOT JUST EXAMPLES.",
+     "contentScreen": {
+      "badge": "MEMORY HOOK",
+      "quote": "",
+      "heading": "The Big Idea",
+      "mediaUrl": "",
+      "subheading": "Real learning is more than memorizing",
+      "contentBody": "LEARN PATTERNS, NOT JUST EXAMPLES.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313695_p7bw9",
+     "type": "content_screen",
+     "badge": "GENERALIZATION",
+     "heading": "Generalization Unlocked!",
+     "xpReward": 170,
+     "contentScreen": {
+      "badge": "GENERALIZATION",
+      "quote": "",
+      "heading": "Generalization Unlocked!",
+      "mediaUrl": "",
+      "subheading": "",
+      "contentBody": "",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     },
+     "celebrationText": "You now understand overfitting and generalization."
+    }
+   ]
+  },
+  {
+   "id": "les_313287",
+   "title": "Good Data, Bad Data",
+   "description": "Understand how data quality affects what AI learns.",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 5,
+   "challenges": [
+    {
+     "id": "scr_1790467313782_hbq7k",
+     "type": "content_screen",
+     "badge": "DEFINITION",
+     "heading": "What Is Data Quality?",
+     "imageUrl": "https://i.postimg.cc/zBCPF7GP/c84a101a-65f0-4798-bdba-dd36fb7ed557.webp",
+     "subheading": "How useful and reliable the data is",
+     "contentBody": "Data quality describes how useful, correct, complete, and reliable data is for a task.",
+     "contentScreen": {
+      "badge": "DEFINITION",
+      "quote": "",
+      "heading": "What Is Data Quality?",
+      "mediaUrl": "https://i.postimg.cc/zBCPF7GP/c84a101a-65f0-4798-bdba-dd36fb7ed557.webp",
+      "subheading": "How useful and reliable the data is",
+      "contentBody": "Data quality describes how useful, correct, complete, and reliable data is for a task.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313783_tur7u",
+     "type": "c1_multiple_choice",
+     "options": [
+      "How useful and reliable the data is",
+      "How fast the AI runs",
+      "How colorful the app is",
+      "How many buttons the app has"
+     ],
+     "question": "What does data quality tell us?",
+     "explanation": "Data quality is about how useful and reliable the data is for the task.",
+     "correctAnswer": "How useful and reliable the data is"
+    },
+    {
+     "id": "scr_1790467313784_erawp",
+     "type": "content_screen",
+     "badge": "WHY IT MATTERS",
+     "heading": "Why Does It Matter?",
+     "subheading": "AI learns from its data",
+     "contentBody": "A model learns patterns from training data.\n\nIf the data contains problems, those problems can affect what the model learns.",
+     "contentScreen": {
+      "badge": "WHY IT MATTERS",
+      "quote": "",
+      "heading": "Why Does It Matter?",
+      "mediaUrl": "",
+      "subheading": "AI learns from its data",
+      "contentBody": "A model learns patterns from training data.\n\nIf the data contains problems, those problems can affect what the model learns.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313785_bakja",
+     "type": "c2_fill_in_blank",
+     "options": [
+      "data",
+      "screen",
+      "password",
+      "button"
+     ],
+     "question": "A model learns patterns from its training [BLANK].",
+     "correctAnswer": "data"
+    },
+    {
+     "id": "scr_1790467313786_8k2yx",
+     "type": "content_screen",
+     "badge": "EXAMPLE",
+     "heading": "Problem 1: Wrong Labels",
+     "subheading": "The example says the wrong thing",
+     "contentBody": "A dog picture labeled “cat” gives the model incorrect information.",
+     "contentScreen": {
+      "badge": "EXAMPLE",
+      "quote": "",
+      "heading": "Problem 1: Wrong Labels",
+      "mediaUrl": "",
+      "subheading": "The example says the wrong thing",
+      "contentBody": "A dog picture labeled “cat” gives the model incorrect information.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313787_xyygp",
+     "type": "c1_multiple_choice",
+     "options": [
+      "The model may learn the wrong pattern",
+      "The model automatically fixes all labels",
+      "The model stops learning completely",
+      "Nothing can happen"
+     ],
+     "question": "What could happen if many training examples have wrong labels?",
+     "explanation": "Incorrect labels provide incorrect information during training.",
+     "correctAnswer": "The model may learn the wrong pattern"
+    },
+    {
+     "id": "scr_1790467313788_oy4rh",
+     "type": "content_screen",
+     "badge": "EXAMPLE",
+     "heading": "Problem 2: Missing Information",
+     "subheading": "Important details are absent",
+     "contentBody": "If useful information is missing from many examples, the model may not learn the full pattern.",
+     "contentScreen": {
+      "badge": "EXAMPLE",
+      "quote": "",
+      "heading": "Problem 2: Missing Information",
+      "mediaUrl": "",
+      "subheading": "Important details are absent",
+      "contentBody": "If useful information is missing from many examples, the model may not learn the full pattern.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313789_6xnxf",
+     "type": "content_screen",
+     "badge": "EXAMPLE",
+     "heading": "Problem 3: Duplicate Data",
+     "subheading": "The same example appears repeatedly",
+     "contentBody": "Many duplicates can give a dataset less variety than it appears to have.",
+     "contentScreen": {
+      "badge": "EXAMPLE",
+      "quote": "",
+      "heading": "Problem 3: Duplicate Data",
+      "mediaUrl": "",
+      "subheading": "The same example appears repeatedly",
+      "contentBody": "Many duplicates can give a dataset less variety than it appears to have.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313790_x3x9g",
+     "type": "c5_bucket_sort",
+     "items": [
+      "Correct labels",
+      "Clear examples",
+      "Wrong labels",
+      "Missing information",
+      "Many duplicate examples"
+     ],
+     "buckets": [
+      "Useful Data",
+      "Problematic Data"
+     ],
+     "question": "Sort these examples."
+    },
+    {
+     "id": "scr_1790467313791_9bhew",
+     "type": "c4_concept_matcher",
+     "pairs": [
+      {
+       "left": "Wrong label",
+       "right": "A dog image labeled as cat"
+      },
+      {
+       "left": "Missing information",
+       "right": "Important details are absent"
+      },
+      {
+       "left": "Duplicate data",
+       "right": "The same example appears repeatedly"
+      }
+     ],
+     "question": "Match the problem with the example."
+    },
+    {
+     "id": "scr_1790467313792_f7qhc",
+     "type": "c16_eliminate_wrong",
+     "options": [
+      "Wrong labels",
+      "Missing information",
+      "Duplicate examples",
+      "Correct and useful examples"
+     ],
+     "question": "Which one is NOT a data-quality problem?",
+     "explanation": "Correct and useful examples provide better information for learning.",
+     "correctAnswer": "Correct and useful examples"
+    },
+    {
+     "id": "scr_1790467313793_ra6kb",
+     "type": "c9_true_false",
+     "options": [
+      "True",
+      "False"
+     ],
+     "question": "Simply collecting more data always fixes every data-quality problem.",
+     "correctAnswer": "False"
+    },
+    {
+     "id": "scr_1790467313794_tj22n",
+     "type": "content_screen",
+     "badge": "MEMORY HOOK",
+     "heading": "Remember",
+     "subheading": "Data affects learning",
+     "contentBody": "BETTER DATA → BETTER LEARNING",
+     "contentScreen": {
+      "badge": "MEMORY HOOK",
+      "quote": "",
+      "heading": "Remember",
+      "mediaUrl": "",
+      "subheading": "Data affects learning",
+      "contentBody": "BETTER DATA → BETTER LEARNING",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313795_7oho2",
+     "type": "content_screen",
+     "badge": "DATA DETECTIVE",
+     "heading": "Data Detective!",
+     "xpReward": 160,
+     "contentScreen": {
+      "badge": "DATA DETECTIVE",
+      "quote": "",
+      "heading": "Data Detective!",
+      "mediaUrl": "",
+      "subheading": "",
+      "contentBody": "",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     },
+     "celebrationText": "You can now spot common data-quality problems."
+    }
+   ]
+  },
+  {
+   "id": "les_313288",
+   "title": "Can AI Be Unfair?",
+   "description": "Understand what bias is and how it can affect AI.",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 6,
+   "challenges": [
+    {
+     "id": "scr_1790467313882_zsl4n",
+     "type": "visual_lesson_screen",
+     "heading": "Something Looks Different",
+     "dialogue": "Could the AI have learned an unfair pattern?",
+     "character": "Chikoo",
+     "contentBody": "Chikoo tests an AI system with different groups and notices that the results are different.",
+     "visualLessonScreen": {
+      "badge": "🎬 Visual Story",
+      "quote": "",
+      "heading": "Something Looks Different",
+      "mediaUrl": "",
+      "subheading": "",
+      "contentBody": "Chikoo tests an AI system with different groups and notices that the results are different.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313883_58ys7",
+     "type": "content_screen",
+     "badge": "DEFINITION",
+     "heading": "What Is Bias?",
+     "subheading": "An unfair or unbalanced pattern",
+     "contentBody": "Bias is an unfair or unbalanced pattern in data, a system, or its results.",
+     "contentScreen": {
+      "badge": "DEFINITION",
+      "quote": "",
+      "heading": "What Is Bias?",
+      "mediaUrl": "",
+      "subheading": "An unfair or unbalanced pattern",
+      "contentBody": "Bias is an unfair or unbalanced pattern in data, a system, or its results.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313884_ox5sn",
+     "type": "c1_multiple_choice",
+     "options": [
+      "An unfair or unbalanced pattern",
+      "A type of computer",
+      "A prediction that is always correct",
+      "A way to train faster"
+     ],
+     "question": "What does bias mean in this lesson?",
+     "explanation": "Bias can describe an unfair or unbalanced pattern.",
+     "correctAnswer": "An unfair or unbalanced pattern"
+    },
+    {
+     "id": "scr_1790467313885_lapku",
+     "type": "content_screen",
+     "badge": "CORE IDEA",
+     "heading": "How Can AI Learn Bias?",
+     "subheading": "AI learns from data",
+     "contentBody": "If training data contains a biased pattern, an AI model can learn that pattern too.",
+     "contentScreen": {
+      "badge": "CORE IDEA",
+      "quote": "",
+      "heading": "How Can AI Learn Bias?",
+      "mediaUrl": "",
+      "subheading": "AI learns from data",
+      "contentBody": "If training data contains a biased pattern, an AI model can learn that pattern too.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313886_pc3tl",
+     "type": "c2_fill_in_blank",
+     "options": [
+      "learn",
+      "delete",
+      "hide",
+      "ignore"
+     ],
+     "question": "If training data contains a biased pattern, the model may [BLANK] that pattern.",
+     "explanation": "Arey yaar! Tumne toh AI ko swarg se utra hua farishta samajh liya jo bias dekh kar use khud hi ignore ya delete kar dega! 😭 AI ke paas apna dimaag nahi hota, wo ek copycat hai. Agar training data mein biased pattern hoga, toh model chupchaap use hi 'learn' kar lega. Jaise agar tum chhote bachhe ke samne din-raat sirf jhoot bologe, toh wo sach bolna nahi, balki jhoot bolna hi seekhega! Ab AI ko zyada shaktimaan mat samjho aur agla question dhyan se solve karo! 😂",
+     "correctAnswer": "learn",
+     "explanation_concept": "AI ke paas apna dimaag nahi hota, wo ek copycat hai. Agar training data mein biased pattern hoga, toh model chupchaap use hi 'learn' kar lega.",
+     "explanation_example": "Jaise agar tum chhote bachhe ke samne din-raat sirf jhoot bologe, toh wo sach bolna nahi, balki jhoot bolna hi seekhega!",
+     "explanation_marathi": "अरे भावा! तुला काय वाटलं, AI म्हणजे काय गंगाजल आहे का, जे स्वतःहून सगळी घाण साफ करेल? मॉडेल एवढं शहाणं नसतं की चुकीचा डेटा स्वतःहून 'ignore' किंवा 'delete' करेल. AI मॉडेल अगदी लहान बाळासारखं असतं यार! आपण 'training data' मध्ये जे देऊ, तेच ते डोळे झाकून 'learn' करणार, मग तो डेटा कितीही 'biased' किंवा चुकीचा असो. हे अगदी तसंच आहे, जसं शेजारच्या चिडक्या काकांकडून ऐकलेल्या वाईट गोष्टी तू लगेच 'learn' करतोस, 'ignore' नाही करत! चल, आता जास्त ओव्हरथिंकिंग नको, डोक्याला 'restart' मार आणि पुढच्या प्रश्नावर लक्ष दे!",
+     "explanation_confused": "Arey yaar! Tumne toh AI ko swarg se utra hua farishta samajh liya jo bias dekh kar use khud hi ignore ya delete kar dega! 😭",
+     "explanation_takeaway": "Ab AI ko zyada shaktimaan mat samjho aur agla question dhyan se solve karo! 😂",
+     "explanation_speech_script": "Arey yaar! Tumne toh AI ko swarg se utra hua farishta samajh liya jo bias dekh kar use khud hi ignore ya delete kar dega! 😭 AI ke paas apna dimaag nahi hota, wo ek copycat hai. Agar training data mein biased pattern hoga, toh model chupchaap use hi 'learn' kar lega. Jaise agar tum chhote bachhe ke samne din-raat sirf jhoot bologe, toh wo sach bolna nahi, balki jhoot bolna hi seekhega! Ab AI ko zyada shaktimaan mat samjho aur agla question dhyan se solve karo! 😂",
+     "explanation_marathi_concept": "AI मॉडेल अगदी लहान बाळासारखं असतं. त्याला आपण 'training data' मध्ये जे दाखवू, तो अगदी तेच 'learn' करतो, मग तो डेटा कितीही 'biased' किंवा चुकीचा असो.",
+     "explanation_marathi_example": "हे अगदी तसंच आहे, जसं शेजारच्या काकांकडून ऐकलेल्या शिव्या तू लगेच 'learn' करतोस, 'ignore' नाही करत!",
+     "explanation_marathi_audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/audio/pre_recorded_1791293557530_dv2h4g.wav",
+     "explanation_marathi_confused": "अरे भावा! तुला काय वाटलं, AI म्हणजे काय गंगाजल आहे का, जे स्वतःहून डेटा स्वच्छ करेल? मॉडेल एवढं शहाणं नसतं की चुकीचा डेटा स्वतःहून 'ignore' किंवा 'delete' करेल!",
+     "explanation_marathi_takeaway": "चल, आता डोक्याला थोडा 'restart' मार आणि पुढच्या प्रश्नावर लक्ष दे!",
+     "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/audio/pre_recorded_1791293557530_dv2h4g.wav",
+     "explanation_marathi_audioDuration": 33.56,
+     "explanation_marathi_speech_script": "अरे भावा! तुला काय वाटलं, AI म्हणजे काय गंगाजल आहे का, जे स्वतःहून सगळी घाण साफ करेल? मॉडेल एवढं शहाणं नसतं की चुकीचा डेटा स्वतःहून 'ignore' किंवा 'delete' करेल. AI मॉडेल अगदी लहान बाळासारखं असतं यार! आपण 'training data' मध्ये जे देऊ, तेच ते डोळे झाकून 'learn' करणार, मग तो डेटा कितीही 'biased' किंवा चुकीचा असो. हे अगदी तसंच आहे, जसं शेजारच्या चिडक्या काकांकडून ऐकलेल्या वाईट गोष्टी तू लगेच 'learn' करतोस, 'ignore' नाही करत! चल, आता जास्त ओव्हरथिंकिंग नको, डोक्याला 'restart' मार आणि पुढच्या प्रश्नावर लक्ष दे!",
+     "explanation_marathi_audio_duration": 33.56
+    },
+    {
+     "id": "scr_1790467313887_c9fsn",
+     "type": "content_screen",
+     "badge": "EXAMPLE",
+     "heading": "Example: Missing Groups",
+     "subheading": "Representation matters",
+     "contentBody": "Imagine a dataset has many examples from one group but very few from another.\n\nThe model may not learn equally useful patterns for both.",
+     "contentScreen": {
+      "badge": "EXAMPLE",
+      "quote": "",
+      "heading": "Example: Missing Groups",
+      "mediaUrl": "",
+      "subheading": "Representation matters",
+      "contentBody": "Imagine a dataset has many examples from one group but very few from another.\n\nThe model may not learn equally useful patterns for both.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313888_fcsgl",
+     "type": "c1_multiple_choice",
+     "options": [
+      "The model may not learn enough about that group",
+      "Missing examples always make AI faster",
+      "The model automatically creates the missing examples",
+      "Missing data can never affect AI"
+     ],
+     "question": "Why could missing examples from a group be a warning sign?",
+     "explanation": "Missing representation can affect what patterns the model learns.",
+     "correctAnswer": "The model may not learn enough about that group"
+    },
+    {
+     "id": "scr_1790467313889_3o6uh",
+     "type": "content_screen",
+     "badge": "GO DEEPER",
+     "heading": "Bias Can Have Different Sources",
+     "subheading": "It is not always just one problem",
+     "contentBody": "Bias can come from training data, missing examples, incorrect labels, or parts of how an AI system is designed or used.",
+     "contentScreen": {
+      "badge": "GO DEEPER",
+      "quote": "",
+      "heading": "Bias Can Have Different Sources",
+      "mediaUrl": "",
+      "subheading": "It is not always just one problem",
+      "contentBody": "Bias can come from training data, missing examples, incorrect labels, or parts of how an AI system is designed or used.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313890_k45ct",
+     "type": "c5_bucket_sort",
+     "items": [
+      "One group is barely represented",
+      "Important examples are missing",
+      "Different groups are represented",
+      "The system is tested across groups"
+     ],
+     "buckets": [
+      "Possible Warning Sign",
+      "Not Clearly a Warning Sign"
+     ],
+     "question": "Which situations could be warning signs for bias?"
+    },
+    {
+     "id": "scr_1790467313891_v4p75",
+     "type": "c10_swipe_left_right",
+     "cards": [
+      "One group is missing from most training examples",
+      "An AI performs differently across groups",
+      "The dataset contains varied examples",
+      "The AI is tested across different groups"
+     ],
+     "question": "Is this situation worth checking for possible bias?",
+     "leftLabel": "Check It",
+     "rightLabel": "No Clear Warning"
+    },
+    {
+     "id": "scr_1790467313892_t4lpv",
+     "type": "c16_eliminate_wrong",
+     "options": [
+      "AI can learn patterns from data",
+      "Biased data can affect AI results",
+      "Bias can have different sources",
+      "AI automatically removes every bias"
+     ],
+     "question": "Which statement is NOT correct?",
+     "explanation": "AI does not automatically remove bias from data or systems.",
+     "correctAnswer": "AI automatically removes every bias"
+    },
+    {
+     "id": "scr_1790467313893_u7z75",
+     "type": "content_screen",
+     "badge": "MEMORY HOOK",
+     "heading": "Remember",
+     "subheading": "AI learns from what it sees",
+     "contentBody": "IF THE DATA HAS A PROBLEM, THE MODEL MAY LEARN THAT PROBLEM.",
+     "contentScreen": {
+      "badge": "MEMORY HOOK",
+      "quote": "",
+      "heading": "Remember",
+      "mediaUrl": "",
+      "subheading": "AI learns from what it sees",
+      "contentBody": "IF THE DATA HAS A PROBLEM, THE MODEL MAY LEARN THAT PROBLEM.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313894_le5t4",
+     "type": "content_screen",
+     "badge": "BIAS DETECTOR",
+     "heading": "Bias Detector!",
+     "xpReward": 160,
+     "contentScreen": {
+      "badge": "BIAS DETECTOR",
+      "quote": "",
+      "heading": "Bias Detector!",
+      "mediaUrl": "",
+      "subheading": "",
+      "contentBody": "",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     },
+     "celebrationText": "You now understand what bias is and how it can affect AI."
+    }
+   ]
+  },
+  {
+   "id": "les_313289",
+   "title": "How Do We Test AI for Fairness?",
+   "description": "Learn how to compare AI performance across groups and investigate possible fairness problems.",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 7,
+   "challenges": [
+    {
+     "id": "scr_1790467313982_w6p5h",
+     "type": "content_screen",
+     "badge": "DEFINITION",
+     "heading": "What Is Fairness Testing?",
+     "imageUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMWJ4Z2hnbWcydWdvNDA0Zm12c2F2NDdkZmJramN1emx4MnBxM2JpMyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/ZBK7b4vHYyb0n70zJq/giphy.gif",
+     "subheading": "Checking how AI performs across groups",
+     "contentBody": "Fairness testing means checking how an AI system performs across different groups and situations.",
+     "contentScreen": {
+      "badge": "DEFINITION",
+      "quote": "",
+      "heading": "What Is Fairness Testing?",
+      "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMWJ4Z2hnbWcydWdvNDA0Zm12c2F2NDdkZmJramN1emx4MnBxM2JpMyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/ZBK7b4vHYyb0n70zJq/giphy.gif",
+      "subheading": "Checking how AI performs across groups",
+      "contentBody": "Fairness testing means checking how an AI system performs across different groups and situations.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313983_1bs20",
+     "type": "c1_multiple_choice",
+     "options": [
+      "To check how the AI performs across different groups",
+      "To make the AI faster",
+      "To remove all training data",
+      "To guarantee every prediction is correct"
+     ],
+     "question": "What is the purpose of fairness testing?",
+     "explanation": "Fairness testing helps us examine how AI performs across groups and situations.",
+     "correctAnswer": "To check how the AI performs across different groups"
+    },
+    {
+     "id": "scr_1790467313984_48mms",
+     "type": "content_screen",
+     "badge": "STEP 1",
+     "heading": "Step 1: Test Different Groups",
+     "subheading": "Don't test only one group",
+     "contentBody": "We can test the AI using examples from different groups or situations.",
+     "contentScreen": {
+      "badge": "STEP 1",
+      "quote": "",
+      "heading": "Step 1: Test Different Groups",
+      "mediaUrl": "",
+      "subheading": "Don't test only one group",
+      "contentBody": "We can test the AI using examples from different groups or situations.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313985_0j000",
+     "type": "c1_multiple_choice",
+     "options": [
+      "It can miss problems affecting another group",
+      "It always makes the model more accurate",
+      "It removes the need for testing",
+      "It guarantees fairness"
+     ],
+     "question": "Why can testing only one group be a problem?",
+     "explanation": "Different groups can experience different model performance.",
+     "correctAnswer": "It can miss problems affecting another group"
+    },
+    {
+     "id": "scr_1790467313986_gii3s",
+     "type": "content_screen",
+     "badge": "STEP 2",
+     "heading": "Step 2: Compare Results",
+     "subheading": "Look at how the AI performs",
+     "contentBody": "After testing different groups, we can compare their results.\n\nThis helps us notice important differences.",
+     "contentScreen": {
+      "badge": "STEP 2",
+      "quote": "",
+      "heading": "Step 2: Compare Results",
+      "mediaUrl": "",
+      "subheading": "Look at how the AI performs",
+      "contentBody": "After testing different groups, we can compare their results.\n\nThis helps us notice important differences.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313987_mskkt",
+     "type": "c4_concept_matcher",
+     "pairs": [
+      {
+       "left": "Groups",
+       "right": "Different sets of people or cases being compared"
+      },
+      {
+       "left": "Performance",
+       "right": "How well the AI works"
+      },
+      {
+       "left": "Comparison",
+       "right": "Looking for differences in results"
+      }
+     ],
+     "question": "Match each idea with its role."
+    },
+    {
+     "id": "scr_1790467313988_9dwi2",
+     "type": "content_screen",
+     "badge": "IMPORTANT",
+     "heading": "Why Isn't One Score Enough?",
+     "subheading": "An overall number can hide differences",
+     "contentBody": "Imagine an AI has 90% overall accuracy.\n\nThat score combines many results together.\n\nThe AI could still perform differently for different groups.",
+     "contentScreen": {
+      "badge": "IMPORTANT",
+      "quote": "",
+      "heading": "Why Isn't One Score Enough?",
+      "mediaUrl": "",
+      "subheading": "An overall number can hide differences",
+      "contentBody": "Imagine an AI has 90% overall accuracy.\n\nThat score combines many results together.\n\nThe AI could still perform differently for different groups.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313989_r2qtv",
+     "type": "c1_multiple_choice",
+     "options": [
+      "No. We should also compare performance across groups",
+      "Yes. One score tells the whole story",
+      "Yes. Fairness cannot be tested",
+      "No. Accuracy should never be measured"
+     ],
+     "question": "An AI has 90% overall accuracy. Is that alone enough to know whether it works fairly for every group?",
+     "explanation": "An overall score can hide differences between groups.",
+     "correctAnswer": "No. We should also compare performance across groups"
+    },
+    {
+     "id": "scr_1790467313990_8g62b",
+     "type": "content_screen",
+     "badge": "STEP 3",
+     "heading": "Step 3: Investigate Differences",
+     "subheading": "A difference is a signal to look closer",
+     "contentBody": "If two groups get different results, that does not automatically explain why.\n\nWe need to investigate the data, model, and testing process.",
+     "contentScreen": {
+      "badge": "STEP 3",
+      "quote": "",
+      "heading": "Step 3: Investigate Differences",
+      "mediaUrl": "",
+      "subheading": "A difference is a signal to look closer",
+      "contentBody": "If two groups get different results, that does not automatically explain why.\n\nWe need to investigate the data, model, and testing process.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313991_nsjmn",
+     "type": "c7_sequence_builder",
+     "steps": [
+      "Choose groups to compare",
+      "Test the AI",
+      "Compare the results",
+      "Investigate important differences"
+     ],
+     "question": "Build a simple fairness-testing process.",
+     "correctOrder": [
+      "Choose groups to compare",
+      "Test the AI",
+      "Compare the results",
+      "Investigate important differences"
+     ]
+    },
+    {
+     "id": "scr_1790467313992_vjqph",
+     "type": "c5_bucket_sort",
+     "items": [
+      "Compare performance across groups",
+      "Test different situations",
+      "Only look at one overall score",
+      "Check whether important groups are missing"
+     ],
+     "buckets": [
+      "Useful Check",
+      "Not Enough Alone"
+     ],
+     "question": "Which actions help investigate fairness?"
+    },
+    {
+     "id": "scr_1790467313993_v2sxc",
+     "type": "c16_eliminate_wrong",
+     "options": [
+      "We can compare AI performance across groups",
+      "Different situations can be tested",
+      "One overall score may hide differences",
+      "A high overall score automatically proves fairness"
+     ],
+     "question": "Which statement is NOT correct?",
+     "explanation": "A high overall score does not automatically prove that performance is similar across groups.",
+     "correctAnswer": "A high overall score automatically proves fairness"
+    },
+    {
+     "id": "scr_1790467313994_asf03",
+     "type": "c9_true_false",
+     "options": [
+      "True",
+      "False"
+     ],
+     "question": "Testing different groups can help reveal differences in AI performance.",
+     "correctAnswer": "True"
+    },
+    {
+     "id": "scr_1790467313995_2q0ks",
+     "type": "content_screen",
+     "badge": "MEMORY HOOK",
+     "heading": "Remember the Process",
+     "subheading": "A simple fairness check",
+     "contentBody": "TEST → COMPARE → INVESTIGATE",
+     "contentScreen": {
+      "badge": "MEMORY HOOK",
+      "quote": "",
+      "heading": "Remember the Process",
+      "mediaUrl": "",
+      "subheading": "A simple fairness check",
+      "contentBody": "TEST → COMPARE → INVESTIGATE",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790467313996_5grj5",
+     "type": "content_screen",
+     "badge": "FAIRNESS TESTER",
+     "heading": "Fairness Tester!",
+     "xpReward": 170,
+     "contentScreen": {
+      "badge": "FAIRNESS TESTER",
+      "quote": "",
+      "heading": "Fairness Tester!",
+      "mediaUrl": "",
+      "subheading": "",
+      "contentBody": "",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     },
+     "celebrationText": "You now know how AI fairness can be tested."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,205 @@
+ERR  1.1 s5     no explanation text
+ERR  1.1 s7     no explanation text
+ERR  1.1 s10    no explanation text
+ERR  1.1 s11    c16 options are plain strings
+ERR  1.1 s13    story body empty
+ERR  1.2 s5     no explanation text
+ERR  1.2 s9     no explanation text
+ERR  1.2 s10    no explanation text
+ERR  1.2 s11    c16 options are plain strings
+ERR  1.2 s13    story body empty
+ERR  1.3 s5     no explanation text
+ERR  1.3 s8     no explanation text
+ERR  1.3 s9     no explanation text
+ERR  1.3 s11    no explanation text
+ERR  1.3 s13    story body empty
+ERR  1.4 s4     no explanation text
+ERR  1.4 s6     no explanation text
+ERR  1.4 s8     c16 options are plain strings
+ERR  1.4 s10    story body empty
+ERR  1.5 s5     no explanation text
+ERR  1.5 s8     no explanation text
+ERR  1.5 s9     no explanation text
+ERR  1.5 s11    no explanation text
+ERR  1.5 s12    no explanation text
+ERR  1.5 s14    story body empty
+ERR  1.6 s4     no explanation text
+ERR  1.6 s9     no explanation text
+ERR  1.6 s10    no explanation text
+ERR  1.6 s11    c16 options are plain strings
+ERR  1.6 s12    no explanation text
+ERR  1.6 s14    story body empty
+ERR  1.7 s9     no explanation text
+ERR  1.7 s10    no explanation text
+ERR  1.7 s11    c16 options are plain strings
+ERR  1.7 s13    story body empty
+WARN 1.8 s2     correct option is much longer than others
+ERR  1.8 s6     no explanation text
+ERR  1.8 s10    no explanation text
+ERR  1.8 s11    no explanation text
+ERR  1.8 s12    c16 options are plain strings
+ERR  1.8 s13    no explanation text
+ERR  1.8 s15    story body empty
+WARN unit1      question repeated 2x in unit: 'which statement is wrong?'
+WARN unit1      question repeated 3x in unit: 'which statement is not correct?'
+ERR  2.1 s6     no explanation text
+ERR  2.1 s8     no explanation text
+ERR  2.1 s10    story body empty
+ERR  2.2 s3     no explanation text
+ERR  2.2 s6     no explanation text
+ERR  2.2 s7     c16 options are plain strings
+ERR  2.2 s8     no explanation text
+WARN 2.2 s8     correct option is much longer than others
+ERR  2.2 s10    story body empty
+ERR  2.3 s3     no explanation text
+ERR  2.3 s5     no explanation text
+ERR  2.3 s6     no explanation text
+ERR  2.3 s7     no explanation text
+ERR  2.3 s9     no explanation text
+ERR  2.3 s11    story body empty
+ERR  2.4 s3     no explanation text
+ERR  2.4 s5     no explanation text
+ERR  2.4 s7     no explanation text
+ERR  2.4 s8     no explanation text
+ERR  2.4 s9     no explanation text
+ERR  2.4 s10    no explanation text
+ERR  2.4 s12    story body empty
+ERR  2.5 s2     no explanation text
+WARN 2.5 s2     correct option is much longer than others
+ERR  2.5 s4     no explanation text
+ERR  2.5 s6     no explanation text
+ERR  2.5 s6     chipsCorrect do not join to targetSentence
+ERR  2.5 s7     no explanation text
+ERR  2.5 s8     no explanation text
+ERR  2.5 s10    story body empty
+ERR  2.6 s3     no explanation text
+ERR  2.6 s5     no explanation text
+ERR  2.6 s6     c16 options are plain strings
+ERR  2.6 s7     no explanation text
+ERR  2.6 s7     chipsCorrect do not join to targetSentence
+ERR  2.6 s8     no explanation text
+WARN 2.6 s8     correct option is much longer than others
+ERR  2.6 s9     no explanation text
+ERR  2.6 s10    no explanation text
+ERR  2.6 s12    story body empty
+ERR  2.7 s3     no explanation text
+ERR  2.7 s5     no explanation text
+ERR  2.7 s6     no explanation text
+ERR  2.7 s7     no explanation text
+WARN 2.7 s7     correct option is much longer than others
+ERR  2.7 s8     no explanation text
+ERR  2.7 s8     c16 options are plain strings
+ERR  2.7 s9     no explanation text
+ERR  2.7 s10    no explanation text
+ERR  2.7 s12    story body empty
+ERR  2.8 s2     no explanation text
+WARN 2.8 s2     correct option is much longer than others
+ERR  2.8 s4     no explanation text
+ERR  2.8 s5     no explanation text
+ERR  2.8 s7     no explanation text
+WARN 2.8 s7     correct option is much longer than others
+ERR  2.8 s8     no explanation text
+ERR  2.8 s8     c16 options are plain strings
+ERR  2.8 s9     no explanation text
+ERR  2.8 s11    story body empty
+ERR  2.9 s3     no explanation text
+ERR  2.9 s5     no explanation text
+WARN 2.9 s5     correct option is much longer than others
+ERR  2.9 s7     no explanation text
+ERR  2.9 s8     no explanation text
+ERR  2.9 s9     no explanation text
+WARN 2.9 s9     correct option is much longer than others
+ERR  2.9 s10    no explanation text
+ERR  2.9 s10    c16 options are plain strings
+ERR  2.9 s11    no explanation text
+ERR  2.9 s13    story body empty
+ERR  3.1 s7     no explanation text
+ERR  3.1 s8     no explanation text
+WARN 3.2 s3     correct option is much longer than others
+ERR  3.2 s5     no explanation text
+ERR  3.2 s6     no explanation text
+ERR  3.2 s8     no explanation text
+WARN 3.3 s2     correct option is much longer than others
+ERR  3.3 s4     no explanation text
+WARN 3.3 s4     2 pairs
+ERR  3.3 s6     no explanation text
+ERR  3.3 s10    no explanation text
+ERR  3.4 s4     no explanation text
+WARN 3.4 s6     correct option is much longer than others
+ERR  3.4 s8     no explanation text
+WARN 3.4 s8     2 pairs
+ERR  3.4 s9     no explanation text
+WARN 3.4 s11    correct option is much longer than others
+ERR  3.5 s4     no explanation text
+ERR  3.5 s8     no explanation text
+ERR  3.5 s9     no explanation text
+ERR  3.5 s9     chipsCorrect do not join to targetSentence
+WARN 3.6 s3     correct option is much longer than others
+ERR  3.6 s4     no explanation text
+ERR  3.6 s6     no explanation text
+WARN 3.6 s6     2 pairs
+WARN 3.6 s8     correct option is much longer than others
+ERR  3.6 s9     no explanation text
+ERR  3.6 s10    no explanation text
+ERR  3.6 s10    chipsCorrect do not join to targetSentence
+ERR  3.7 s5     no explanation text
+ERR  3.7 s8     no explanation text
+ERR  3.7 s9     no explanation text
+WARN 3.8 s2     correct option is much longer than others
+ERR  3.8 s5     no explanation text
+ERR  3.8 s9     no explanation text
+ERR  3.8 s10    no explanation text
+ERR  3.8 s12    no explanation text
+WARN 3.8 s12    2 pairs
+WARN 3.9 s2     correct option is much longer than others
+ERR  3.9 s4     no explanation text
+ERR  3.9 s8     no explanation text
+ERR  3.9 s9     no explanation text
+ERR  3.9 s12    no explanation text
+ERR  3.9 s14    story body empty
+WARN unit3      question repeated 2x in unit: 'build the correct sentence.'
+WARN 4.1 s4     correct option is much longer than others
+ERR  4.1 s6     no explanation text
+ERR  4.1 s7     no explanation text
+ERR  4.2 s3     no explanation text
+ERR  4.2 s5     no explanation text
+WARN 4.2 s5     2 pairs
+ERR  4.2 s6     no explanation text
+ERR  4.2 s8     no explanation text
+WARN 4.3 s2     correct option is much longer than others
+WARN 4.3 s4     correct option is much longer than others
+ERR  4.3 s6     no explanation text
+ERR  4.3 s8     no explanation text
+ERR  4.3 s9     no explanation text
+ERR  4.3 s10    no explanation text
+ERR  4.4 s5     no explanation text
+ERR  4.4 s6     no explanation text
+ERR  4.4 s7     no explanation text
+ERR  4.5 s4     no explanation text
+ERR  4.5 s6     no explanation text
+ERR  4.5 s7     no explanation text
+WARN 4.5 s9     correct option is much longer than others
+ERR  4.5 s10    no explanation text
+ERR  4.6 s5     no explanation text
+WARN 4.6 s7     correct option is much longer than others
+ERR  4.6 s9     no explanation text
+ERR  4.6 s10    no explanation text
+ERR  4.7 s7     no explanation text
+ERR  4.7 s8     no explanation text
+ERR  4.8 s2     no explanation text
+WARN 4.8 s2     2 pairs
+ERR  4.8 s7     no explanation text
+ERR  4.8 s9     no explanation text
+ERR  4.8 s10    no explanation text
+ERR  4.8 s10    chipsCorrect do not join to targetSentence
+ERR  4.9 s8     no explanation text
+ERR  4.9 s10    no explanation text
+ERR  4.9 s11    no explanation text
+ERR  4.10 s2    no explanation text
+WARN 4.10 s2    7 pairs
+ERR  4.10 s3    no explanation text
+WARN 4.10 s7    correct option is much longer than others
+ERR  4.10 s8    no explanation text
+ERR  4.10 s8    chipsCorrect do not join to targetSentence
+ERR  4.10 s9    no explanation text
+ERR  4.10 s12   story body empty

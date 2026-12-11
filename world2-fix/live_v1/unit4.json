@@ -1,0 +1,2429 @@
+{
+  "unitNumber": 4,
+  "module": {
+    "id": "mod_627598",
+    "title": "RAG: AI That Looks Things Up",
+    "description": "Beginner|lessons:les_627599,les_627600,les_627601,les_627602,les_627603,les_627604,les_627605,les_627606,les_627607,les_627608",
+    "sort_order": 6
+  },
+  "lessons": [
+    {
+      "id": "les_627599",
+      "title": "Why Does AI Need External Information?",
+      "description": "Find out why AI sometimes needs information from outside.",
+      "difficulty": "Easy",
+      "xp_reward": 100,
+      "order_index": 0,
+      "challenges": [
+        {
+          "type": "visual_lesson_screen",
+          "heading": "The School Helper Idea",
+          "contentBody": "Chikoo asks Jadoo: \"When does our school library close?\" She answers \"5 pm\" with total confidence.\n\nIt actually closes at 4:30, and that rule changed this term.",
+          "visualLessonScreen": {
+            "badge": "🎬 Visual Story",
+            "quote": "",
+            "heading": "The School Helper Idea",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "Chikoo asks Jadoo: \"When does our school library close?\" She answers \"5 pm\" with total confidence.\n\nIt actually closes at 4:30, and that rule changed this term.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          },
+          "dialogue": "Jadoo, you made that up! How can we stop that?",
+          "character": "Chikoo",
+          "id": "scr_w2fix_41_1"
+        },
+        {
+          "id": "scr_1790468627599_ek9xa",
+          "type": "content_screen",
+          "badge": "START",
+          "heading": "AI Does Not Know Everything",
+          "subheading": "Sometimes it needs information",
+          "contentBody": "A language model only knows patterns from its training data. So it can miss:\n• New information that appeared after training (its knowledge cutoff).\n• Private information, like your school's own rules.\n\nWhen it doesn't know, it may still guess confidently: a hallucination, like the Everest mistake in lesson 2.8.",
+          "contentScreen": {
+            "badge": "START",
+            "quote": "",
+            "heading": "AI Does Not Know Everything",
+            "mediaUrl": "",
+            "subheading": "Sometimes it needs information",
+            "contentBody": "A language model only knows patterns from its training data. So it can miss:\n• New information that appeared after training (its knowledge cutoff).\n• Private information, like your school's own rules.\n\nWhen it doesn't know, it may still guess confidently: a hallucination, like the Everest mistake in lesson 2.8.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "Why did Jadoo get the library time wrong?",
+          "options": [
+            "She forgets everything after each chat",
+            "It wasn't in her training data",
+            "She can only work with images",
+            "She was trained too recently"
+          ],
+          "correctAnswer": "It wasn't in her training data",
+          "explanation": {
+            "text": "The school's new rule was never in Jadoo's training data, so she guessed. That guess was a hallucination.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468627600_c8mf9"
+        },
+        {
+          "id": "scr_1790468627601_nu351",
+          "type": "content_screen",
+          "badge": "EXAMPLE",
+          "heading": "Imagine a School Assistant",
+          "subheading": "The answer is in a document",
+          "contentBody": "Suppose you ask an AI, \"When does our school library close?\"\n\nThe model was never trained on your school's rules. Where could the right answer come from?",
+          "contentScreen": {
+            "badge": "EXAMPLE",
+            "quote": "",
+            "heading": "Imagine a School Assistant",
+            "mediaUrl": "",
+            "subheading": "The answer is in a document",
+            "contentBody": "Suppose you ask an AI, \"When does our school library close?\"\n\nThe model was never trained on your school's rules. Where could the right answer come from?",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "What would help the AI answer the library question correctly?",
+          "options": [
+            "This term's library rules",
+            "The school's sports schedule",
+            "An article about libraries",
+            "Last year's library rules"
+          ],
+          "correctAnswer": "This term's library rules",
+          "explanation": {
+            "text": "Only this term's rules have the current closing time. Last year's rules would give the old, wrong time.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468627602_9q42l"
+        },
+        {
+          "id": "scr_1790468627603_s48hd",
+          "type": "content_screen",
+          "badge": "KEY IDEA",
+          "heading": "Find Information First",
+          "subheading": "Then answer",
+          "contentBody": "One idea: first find the relevant information, then hand it to the model together with the question.\n\nThat extra text handed to the model is called context.",
+          "contentScreen": {
+            "badge": "KEY IDEA",
+            "quote": "",
+            "heading": "Find Information First",
+            "mediaUrl": "",
+            "subheading": "Then answer",
+            "contentBody": "One idea: first find the relevant information, then hand it to the model together with the question.\n\nThat extra text handed to the model is called context.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c2_fill_in_blank",
+          "question": "A system can first find relevant information and give it to the AI as [BLANK].",
+          "options": [
+            "training data",
+            "context",
+            "labels",
+            "weights"
+          ],
+          "correctAnswer": "context",
+          "explanation": {
+            "text": "Information handed over with the question is context. It is used for this answer only; it is not training data.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468627604_yx847"
+        },
+        {
+          "type": "c9_true_false",
+          "question": "An AI trained last year can tell you this term's library hours without looking anything up.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "false",
+          "explanation": {
+            "text": "The new hours were never in its training data. Without looking them up, it can only guess.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468627605_y1xo2"
+        },
+        {
+          "id": "scr_1790468627606_i6jta",
+          "type": "content_screen",
+          "badge": "MEMORY HOOK",
+          "heading": "Search First, Then Answer",
+          "subheading": "Search first, answer second",
+          "contentBody": "Modern AI systems can look things up first and then write the answer. This idea is called Retrieval-Augmented Generation, or RAG.\n\nChikoo has a plan: build a School Helper for his school that uses RAG.",
+          "contentScreen": {
+            "badge": "MEMORY HOOK",
+            "quote": "",
+            "heading": "Search First, Then Answer",
+            "mediaUrl": "",
+            "subheading": "Search first, answer second",
+            "contentBody": "Modern AI systems can look things up first and then write the answer. This idea is called Retrieval-Augmented Generation, or RAG.\n\nChikoo has a plan: build a School Helper for his school that uses RAG.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "les_627600",
+      "title": "What Is RAG?",
+      "description": "Learn what RAG is: find information first, then answer.",
+      "difficulty": "Easy",
+      "xp_reward": 100,
+      "order_index": 1,
+      "challenges": [
+        {
+          "id": "scr_w2fix_42_1",
+          "type": "visual_lesson_screen",
+          "heading": "A Name for the Idea",
+          "dialogue": "So Jadoo reads the handbook first, and then answers?",
+          "character": "Minkuu",
+          "contentBody": "Chikoo explains his plan for the School Helper: before answering, Jadoo looks up the right page of the school handbook.\n\nMinkuu likes it. \"Does this idea have a name?\" It does, and it has three letters.",
+          "visualLessonScreen": {
+            "badge": "🎬 Visual Story",
+            "quote": "",
+            "heading": "A Name for the Idea",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "Chikoo explains his plan for the School Helper: before answering, Jadoo looks up the right page of the school handbook.\n\nMinkuu likes it. \"Does this idea have a name?\" It does, and it has three letters.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790468627699_5ebaj",
+          "type": "content_screen",
+          "badge": "DEFINITION",
+          "heading": "Meet RAG",
+          "subheading": "Retrieval-Augmented Generation",
+          "contentBody": "RAG stands for Retrieval-Augmented Generation:\nRetrieval = finding useful information\nAugmented = added to\nGeneration = writing the answer\n\nSo the AI's answer is helped by information it finds first.",
+          "contentScreen": {
+            "badge": "DEFINITION",
+            "quote": "",
+            "heading": "Meet RAG",
+            "mediaUrl": "",
+            "subheading": "Retrieval-Augmented Generation",
+            "contentBody": "RAG stands for Retrieval-Augmented Generation:\nRetrieval = finding useful information\nAugmented = added to\nGeneration = writing the answer\n\nSo the AI's answer is helped by information it finds first.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790468627700_az8na",
+          "type": "c1_multiple_choice",
+          "options": [
+            "Retrieval-Augmented Generation",
+            "Random Answer Generator",
+            "Rapid AI Guidance",
+            "Retrained Automatic Generation"
+          ],
+          "question": "What does RAG stand for?",
+          "explanation": {
+            "text": "Retrieval-Augmented Generation: the answer (generation) is boosted (augmented) by information that was found (retrieval).",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "correctAnswer": "Retrieval-Augmented Generation"
+        },
+        {
+          "type": "c2_fill_in_blank",
+          "question": "In RAG, retrieval happens [BLANK] generation.",
+          "options": [
+            "before",
+            "instead of",
+            "after",
+            "without"
+          ],
+          "correctAnswer": "before",
+          "explanation": {
+            "text": "The system must find the information first; only then can the model use it to write the answer.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468627701_nprg0"
+        },
+        {
+          "id": "scr_1790468627702_k0kj4",
+          "type": "content_screen",
+          "badge": "CORE IDEA",
+          "heading": "RAG Has Two Main Ideas",
+          "subheading": "Retrieve + Generate",
+          "contentBody": "First, the system retrieves useful information. Then, the language model uses that information to generate an answer.",
+          "contentScreen": {
+            "badge": "CORE IDEA",
+            "quote": "",
+            "heading": "RAG Has Two Main Ideas",
+            "mediaUrl": "",
+            "subheading": "Retrieve + Generate",
+            "contentBody": "First, the system retrieves useful information. Then, the language model uses that information to generate an answer.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c4_concept_matcher",
+          "question": "Match each part of RAG with its job.",
+          "pairs": [
+            {
+              "left": "Retrieval",
+              "right": "Find useful information"
+            },
+            {
+              "left": "Context",
+              "right": "Found text handed to the model"
+            },
+            {
+              "left": "Generation",
+              "right": "Write the answer"
+            }
+          ],
+          "explanation": {
+            "text": "Retrieval finds the text, it is handed over as context, and generation writes the answer using it.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468627703_siwz1"
+        },
+        {
+          "type": "c7_sequence_builder",
+          "question": "Put the basic RAG process in order.",
+          "steps": [
+            {
+              "id": "step_0",
+              "text": "User asks a question"
+            },
+            {
+              "id": "step_1",
+              "text": "System retrieves relevant information"
+            },
+            {
+              "id": "step_2",
+              "text": "Information is given to the model"
+            },
+            {
+              "id": "step_3",
+              "text": "Model generates an answer"
+            }
+          ],
+          "correctOrder": [
+            "step_0",
+            "step_1",
+            "step_2",
+            "step_3"
+          ],
+          "explanation": {
+            "text": "Retrieval needs a question to search for, and the model can only use the information after it has been found and handed over.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468627704_nt05k"
+        },
+        {
+          "id": "scr_1790468627705_5t5zi",
+          "type": "content_screen",
+          "badge": "IMPORTANT",
+          "heading": "RAG Does Not Retrain the Model",
+          "subheading": "This is important",
+          "contentBody": "RAG does not change what the model learned in training.\n\nThe model reads the found text, uses it for this one answer, and then it's gone.",
+          "contentScreen": {
+            "badge": "IMPORTANT",
+            "quote": "",
+            "heading": "RAG Does Not Retrain the Model",
+            "mediaUrl": "",
+            "subheading": "This is important",
+            "contentBody": "RAG does not change what the model learned in training.\n\nThe model reads the found text, uses it for this one answer, and then it's gone.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c9_true_false",
+          "question": "After a RAG answer, the model has permanently learned the document.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "false",
+          "explanation": {
+            "text": "RAG only hands the document over as context for one answer. The model itself does not change.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468627706_arzqf"
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "What does the model do with the retrieved text?",
+          "options": [
+            "Ignores it and guesses",
+            "Memorises it forever",
+            "Shows it without answering",
+            "Uses it to write the answer"
+          ],
+          "correctAnswer": "Uses it to write the answer",
+          "explanation": {
+            "text": "The retrieved text is context: the model reads it and uses it to write this answer.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468627707_9yo5u"
+        },
+        {
+          "id": "scr_1790468627708_kz9su",
+          "type": "content_screen",
+          "badge": "MEMORY HOOK",
+          "heading": "Remember",
+          "subheading": "RAG = retrieve + generate",
+          "contentBody": "RAG: find the library rule first, then answer using it.\n\nRetrieval finds, context carries, generation answers.",
+          "contentScreen": {
+            "badge": "MEMORY HOOK",
+            "quote": "",
+            "heading": "Remember",
+            "mediaUrl": "",
+            "subheading": "RAG = retrieve + generate",
+            "contentBody": "RAG: find the library rule first, then answer using it.\n\nRetrieval finds, context carries, generation answers.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "les_627601",
+      "title": "How Does RAG Use Documents?",
+      "description": "See how RAG splits documents into chunks.",
+      "difficulty": "Easy",
+      "xp_reward": 100,
+      "order_index": 2,
+      "challenges": [
+        {
+          "id": "scr_w2fix_43_1",
+          "type": "visual_lesson_screen",
+          "heading": "A Pile of Paper",
+          "dialogue": "Jadoo can't read all of this every time, can she?",
+          "character": "Minkuu",
+          "contentBody": "Minkuu drops a heavy stack on the desk: the handbook, the library rules, the exam policy and the FAQ.\n\nThis is everything the School Helper should know. But how does Jadoo use so many pages?",
+          "visualLessonScreen": {
+            "badge": "🎬 Visual Story",
+            "quote": "",
+            "heading": "A Pile of Paper",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "Minkuu drops a heavy stack on the desk: the handbook, the library rules, the exam policy and the FAQ.\n\nThis is everything the School Helper should know. But how does Jadoo use so many pages?",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790468627799_jll6p",
+          "type": "content_screen",
+          "badge": "START",
+          "heading": "Give AI Your Knowledge",
+          "subheading": "Documents can become useful context",
+          "contentBody": "The School Helper will answer from the school's own documents: the 300-page handbook, the library rules, the exam policy and the FAQ.\n\nA RAG system can work with documents like these, or notes, manuals and help pages.",
+          "contentScreen": {
+            "badge": "START",
+            "quote": "",
+            "heading": "Give AI Your Knowledge",
+            "mediaUrl": "",
+            "subheading": "Documents can become useful context",
+            "contentBody": "The School Helper will answer from the school's own documents: the 300-page handbook, the library rules, the exam policy and the FAQ.\n\nA RAG system can work with documents like these, or notes, manuals and help pages.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "Which could be a source for the School Helper?",
+          "options": [
+            "Chikoo's guess about the rules",
+            "The school handbook",
+            "A random website about schools",
+            "A photo of the school gate"
+          ],
+          "correctAnswer": "The school handbook",
+          "explanation": {
+            "text": "The handbook is the school's own, official text. A random website or a guess would not have this school's rules.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468627800_nk5ii"
+        },
+        {
+          "id": "scr_1790468627801_wpqso",
+          "type": "content_screen",
+          "badge": "PROBLEM",
+          "heading": "But Documents Are Large",
+          "subheading": "A 100-page file is a lot of information",
+          "contentBody": "The handbook has 300 pages. Remember the desk from lesson 3.4: Jadoo's context window can't hold it all at once.\n\nAnd most pages have nothing to do with the question, so the system needs a way to find the useful parts.",
+          "contentScreen": {
+            "badge": "PROBLEM",
+            "quote": "",
+            "heading": "But Documents Are Large",
+            "mediaUrl": "",
+            "subheading": "A 100-page file is a lot of information",
+            "contentBody": "The handbook has 300 pages. Remember the desk from lesson 3.4: Jadoo's context window can't hold it all at once.\n\nAnd most pages have nothing to do with the question, so the system needs a way to find the useful parts.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "Why does the School Helper need retrieval?",
+          "options": [
+            "To retrain Jadoo on the handbook",
+            "To make the handbook shorter",
+            "To memorise the handbook forever",
+            "To find the pages that matter"
+          ],
+          "correctAnswer": "To find the pages that matter",
+          "explanation": {
+            "text": "The whole handbook will not fit, so retrieval picks out the few parts that answer the question.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468627802_gav7e"
+        },
+        {
+          "id": "scr_1790468627803_ukwbv",
+          "type": "content_screen",
+          "badge": "NEW CONCEPT",
+          "heading": "Break Documents Into Chunks",
+          "subheading": "Smaller pieces are easier to retrieve",
+          "contentBody": "A document can be split into smaller pieces called chunks, such as a section or a few paragraphs.\n\nThe 300-page handbook might become 600 chunks: one about library hours, one about uniforms, one about exams...",
+          "contentScreen": {
+            "badge": "NEW CONCEPT",
+            "quote": "",
+            "heading": "Break Documents Into Chunks",
+            "mediaUrl": "",
+            "subheading": "Smaller pieces are easier to retrieve",
+            "contentBody": "A document can be split into smaller pieces called chunks, such as a section or a few paragraphs.\n\nThe 300-page handbook might become 600 chunks: one about library hours, one about uniforms, one about exams...",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c2_fill_in_blank",
+          "question": "A large document can be divided into smaller pieces called [BLANK].",
+          "options": [
+            "prompts",
+            "chunks",
+            "vectors",
+            "tokens"
+          ],
+          "correctAnswer": "chunks",
+          "explanation": {
+            "text": "Chunks are sections of a document, each made of many tokens. Tokens are much smaller pieces of text.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468627804_m3xfp"
+        },
+        {
+          "id": "scr_1790468627805_0xi5j",
+          "type": "content_screen",
+          "badge": "EXAMPLE",
+          "heading": "Good Chunks",
+          "subheading": "A simple example",
+          "contentBody": "A good chunk holds one complete idea, like the whole library-hours rule.\n\nIf a chunk cuts a rule in half, the helper may only find part of the answer.",
+          "contentScreen": {
+            "badge": "EXAMPLE",
+            "quote": "",
+            "heading": "Good Chunks",
+            "mediaUrl": "",
+            "subheading": "A simple example",
+            "contentBody": "A good chunk holds one complete idea, like the whole library-hours rule.\n\nIf a chunk cuts a rule in half, the helper may only find part of the answer.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c4_concept_matcher",
+          "question": "Match each term with an example from the School Helper.",
+          "pairs": [
+            {
+              "left": "Document",
+              "right": "The whole 300-page handbook"
+            },
+            {
+              "left": "Chunk",
+              "right": "The section on library hours"
+            },
+            {
+              "left": "Retrieval",
+              "right": "Finding chunks that match a question"
+            }
+          ],
+          "explanation": {
+            "text": "The handbook is the document, its sections are chunks, and retrieval finds the right chunks for each question.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468627806_z7rd0"
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "Which chunk is most useful for \"When does the library close?\"",
+          "options": [
+            "Exams: bring two pens",
+            "Library: open 8 am to 4:30 pm on weekdays",
+            "Uniform: black shoes on Mondays",
+            "Library: please return books on time"
+          ],
+          "correctAnswer": "Library: open 8 am to 4:30 pm on weekdays",
+          "explanation": {
+            "text": "Only this chunk contains the closing time. The other library chunk is about the right topic but does not answer the question.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468627807_4qrrr"
+        },
+        {
+          "type": "c9_true_false",
+          "question": "If a chunk cuts the library rule in half, the helper might miss part of the answer.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "true",
+          "explanation": {
+            "text": "Retrieval returns whole chunks. If the rule is split, the chunk it finds may hold only half of it.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468627808_nc0w7"
+        },
+        {
+          "id": "scr_1790468627809_28or3",
+          "type": "content_screen",
+          "badge": "MEMORY HOOK",
+          "heading": "Remember",
+          "subheading": "Documents → chunks",
+          "contentBody": "RAG systems often break large documents into smaller chunks so relevant information can be found more easily.",
+          "contentScreen": {
+            "badge": "MEMORY HOOK",
+            "quote": "",
+            "heading": "Remember",
+            "mediaUrl": "",
+            "subheading": "Documents → chunks",
+            "contentBody": "RAG systems often break large documents into smaller chunks so relevant information can be found more easily.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "les_627602",
+      "title": "How Does RAG Retrieve Information?",
+      "description": "Learn how RAG finds the chunks that match a question.",
+      "difficulty": "Easy",
+      "xp_reward": 100,
+      "order_index": 3,
+      "challenges": [
+        {
+          "id": "scr_w2fix_44_1",
+          "type": "visual_lesson_screen",
+          "heading": "The First Real Question",
+          "dialogue": "Okay, School Helper. Let's test you!",
+          "character": "Chikoo",
+          "contentBody": "The handbook is cut into chunks and ready. Chikoo, Minkuu and Jadoo crowd around the screen.\n\nChikoo has a maths exam tomorrow, and one question on his mind.",
+          "visualLessonScreen": {
+            "badge": "🎬 Visual Story",
+            "quote": "",
+            "heading": "The First Real Question",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "The handbook is cut into chunks and ready. Chikoo, Minkuu and Jadoo crowd around the screen.\n\nChikoo has a maths exam tomorrow, and one question on his mind.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790468627899_ye0vg",
+          "type": "content_screen",
+          "badge": "START",
+          "heading": "Finding the Right Chunk",
+          "subheading": "Search happens before generation",
+          "contentBody": "Chikoo types into the School Helper: \"Can I bring a calculator to the maths exam?\"\n\nThe handbook has 600 chunks. Which ones should Jadoo read?",
+          "contentScreen": {
+            "badge": "START",
+            "quote": "",
+            "heading": "Finding the Right Chunk",
+            "mediaUrl": "",
+            "subheading": "Search happens before generation",
+            "contentBody": "Chikoo types into the School Helper: \"Can I bring a calculator to the maths exam?\"\n\nThe handbook has 600 chunks. Which ones should Jadoo read?",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790468627900_33srj",
+          "type": "content_screen",
+          "badge": "CONNECTION",
+          "heading": "Turn the Query Into Meaning",
+          "subheading": "Embeddings return",
+          "contentBody": "Remember lesson 3.6: an embedding is a list of numbers that places text on a map of meaning. Similar meanings land close together.\n\nChikoo's question becomes an embedding. Every chunk already has one.",
+          "contentScreen": {
+            "badge": "CONNECTION",
+            "quote": "",
+            "heading": "Turn the Query Into Meaning",
+            "mediaUrl": "",
+            "subheading": "Embeddings return",
+            "contentBody": "Remember lesson 3.6: an embedding is a list of numbers that places text on a map of meaning. Similar meanings land close together.\n\nChikoo's question becomes an embedding. Every chunk already has one.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "Why can embeddings help RAG retrieve information?",
+          "options": [
+            "They prove each chunk is true",
+            "They find similar-meaning chunks",
+            "They write the final answer",
+            "They match the exact words only"
+          ],
+          "correctAnswer": "They find similar-meaning chunks",
+          "explanation": {
+            "text": "Close embeddings mean similar meaning, so the system can find chunks about calculators in exams even if the words differ.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468627901_2mnf3"
+        },
+        {
+          "id": "scr_1790468627902_hvhrz",
+          "type": "content_screen",
+          "badge": "RETRIEVE",
+          "heading": "Compare the Query With Chunks",
+          "subheading": "Which chunks are related?",
+          "contentBody": "The system compares the question's embedding with each chunk's embedding and picks the closest ones.\n\nThis is one common way. Some systems use keyword search instead, or both together.",
+          "contentScreen": {
+            "badge": "RETRIEVE",
+            "quote": "",
+            "heading": "Compare the Query With Chunks",
+            "mediaUrl": "",
+            "subheading": "Which chunks are related?",
+            "contentBody": "The system compares the question's embedding with each chunk's embedding and picks the closest ones.\n\nThis is one common way. Some systems use keyword search instead, or both together.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c4_concept_matcher",
+          "question": "Match each part of the retrieval process.",
+          "pairs": [
+            {
+              "left": "Query",
+              "right": "Chikoo's calculator question"
+            },
+            {
+              "left": "Embedding",
+              "right": "Its spot on the map of meaning"
+            },
+            {
+              "left": "Chunk",
+              "right": "A section of the handbook"
+            },
+            {
+              "left": "Similarity",
+              "right": "How close two spots are"
+            }
+          ],
+          "explanation": {
+            "text": "The query and each chunk get spots on the map of meaning; similarity is how close those spots are.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468627903_p3vs5"
+        },
+        {
+          "type": "c7_sequence_builder",
+          "question": "Put the retrieval process in order.",
+          "steps": [
+            {
+              "id": "step_0",
+              "text": "User asks a question"
+            },
+            {
+              "id": "step_1",
+              "text": "Question becomes an embedding"
+            },
+            {
+              "id": "step_2",
+              "text": "It is compared with chunk embeddings"
+            },
+            {
+              "id": "step_3",
+              "text": "The closest chunks are picked"
+            }
+          ],
+          "correctOrder": [
+            "step_0",
+            "step_1",
+            "step_2",
+            "step_3"
+          ],
+          "explanation": {
+            "text": "The question must become an embedding before it can be compared, and the closest chunks are picked only after comparing.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468627904_wwwu1"
+        },
+        {
+          "type": "c2_fill_in_blank",
+          "question": "Retrieval looks for chunks with a similar [BLANK] to the question.",
+          "options": [
+            "spelling",
+            "title",
+            "length",
+            "meaning"
+          ],
+          "correctAnswer": "meaning",
+          "explanation": {
+            "text": "Embeddings capture meaning, so retrieval finds chunks that mean something close to the question.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468627905_rlbfj"
+        },
+        {
+          "id": "scr_1790468627906_4qzsz",
+          "type": "content_screen",
+          "badge": "KEY IDEA",
+          "heading": "Top Results",
+          "subheading": "Usually, only useful chunks continue",
+          "contentBody": "The system usually picks just the top few chunks, often 3 to 5, instead of sending every document to the model.",
+          "contentScreen": {
+            "badge": "KEY IDEA",
+            "quote": "",
+            "heading": "Top Results",
+            "mediaUrl": "",
+            "subheading": "Usually, only useful chunks continue",
+            "contentBody": "The system usually picks just the top few chunks, often 3 to 5, instead of sending every document to the model.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "Why might the School Helper retrieve only a few chunks?",
+          "options": [
+            "So the other chunks get deleted",
+            "So Jadoo can be retrained",
+            "To give focused context",
+            "Because only one chunk is true"
+          ],
+          "correctAnswer": "To give focused context",
+          "explanation": {
+            "text": "A few relevant chunks fit in the context window and keep the model focused on what answers the question.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468627907_7698q"
+        },
+        {
+          "id": "scr_1790468627908_awy5a",
+          "type": "content_screen",
+          "badge": "MEMORY HOOK",
+          "heading": "Remember",
+          "subheading": "Retrieve what matters",
+          "contentBody": "RAG uses retrieval to find relevant pieces of stored information before asking the language model to generate an answer.",
+          "contentScreen": {
+            "badge": "MEMORY HOOK",
+            "quote": "",
+            "heading": "Remember",
+            "mediaUrl": "",
+            "subheading": "Retrieve what matters",
+            "contentBody": "RAG uses retrieval to find relevant pieces of stored information before asking the language model to generate an answer.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "les_627603",
+      "title": "What Is a Vector Database?",
+      "description": "Discover where RAG keeps embeddings so it can search them fast.",
+      "difficulty": "Easy",
+      "xp_reward": 100,
+      "order_index": 4,
+      "challenges": [
+        {
+          "id": "scr_w2fix_45_1",
+          "type": "visual_lesson_screen",
+          "heading": "Where Do They Live?",
+          "dialogue": "I have 600 lists of numbers and nowhere to keep them!",
+          "character": "Jadoo",
+          "contentBody": "Every chunk of the handbook now has an embedding: its list of numbers from Unit 3.\n\nJadoo needs a place to keep them all, one that can find the closest ones in a flash.",
+          "visualLessonScreen": {
+            "badge": "🎬 Visual Story",
+            "quote": "",
+            "heading": "Where Do They Live?",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "Every chunk of the handbook now has an embedding: its list of numbers from Unit 3.\n\nJadoo needs a place to keep them all, one that can find the closest ones in a flash.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790468627999_905b3",
+          "type": "content_screen",
+          "badge": "START",
+          "heading": "Where Do Embeddings Go?",
+          "subheading": "We need somewhere to store them",
+          "contentBody": "The School Helper now has 600 chunk embeddings, and the school adds more every term.\n\nWhere should they all live so they can be searched fast?",
+          "contentScreen": {
+            "badge": "START",
+            "quote": "",
+            "heading": "Where Do Embeddings Go?",
+            "mediaUrl": "",
+            "subheading": "We need somewhere to store them",
+            "contentBody": "The School Helper now has 600 chunk embeddings, and the school adds more every term.\n\nWhere should they all live so they can be searched fast?",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790468628000_gud3u",
+          "type": "content_screen",
+          "badge": "DEFINITION",
+          "heading": "What Is a Vector Database?",
+          "subheading": "A database built for vector search",
+          "contentBody": "Remember lesson 3.5: a vector is an ordered list of numbers, and an embedding is a vector.\n\nA vector database stores lots of vectors and quickly finds the ones closest to a query vector. Think of a library index sorted by meaning instead of by title.",
+          "contentScreen": {
+            "badge": "DEFINITION",
+            "quote": "",
+            "heading": "What Is a Vector Database?",
+            "mediaUrl": "",
+            "subheading": "A database built for vector search",
+            "contentBody": "Remember lesson 3.5: a vector is an ordered list of numbers, and an embedding is a vector.\n\nA vector database stores lots of vectors and quickly finds the ones closest to a query vector. Think of a library index sorted by meaning instead of by title.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "What is a vector database used for?",
+          "options": [
+            "Writing the final answer",
+            "Storing vectors, finding close ones",
+            "Storing the full chat history forever",
+            "Checking if each chunk is true"
+          ],
+          "correctAnswer": "Storing vectors, finding close ones",
+          "explanation": {
+            "text": "It keeps embeddings ready and finds the ones closest to the question. It does not write answers or check facts.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628001_lly0d"
+        },
+        {
+          "type": "c2_fill_in_blank",
+          "question": "A vector database finds the stored vectors that are [BLANK] to the query vector.",
+          "options": [
+            "largest",
+            "longest",
+            "closest",
+            "newest"
+          ],
+          "correctAnswer": "closest",
+          "explanation": {
+            "text": "Closest vectors mean the most similar meaning, which is what retrieval needs.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628002_tj8mn"
+        },
+        {
+          "id": "scr_1790468628003_kgctc",
+          "type": "content_screen",
+          "badge": "PIPELINE",
+          "heading": "RAG Storage Flow",
+          "subheading": "Documents become searchable",
+          "contentBody": "Documents can be split into chunks. The chunks can be converted into embeddings. Those embeddings can then be stored for retrieval.",
+          "contentScreen": {
+            "badge": "PIPELINE",
+            "quote": "",
+            "heading": "RAG Storage Flow",
+            "mediaUrl": "",
+            "subheading": "Documents become searchable",
+            "contentBody": "Documents can be split into chunks. The chunks can be converted into embeddings. Those embeddings can then be stored for retrieval.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c7_sequence_builder",
+          "question": "Put the storage process in order.",
+          "steps": [
+            {
+              "id": "step_0",
+              "text": "Start with documents"
+            },
+            {
+              "id": "step_1",
+              "text": "Split them into chunks"
+            },
+            {
+              "id": "step_2",
+              "text": "Create an embedding for each chunk"
+            },
+            {
+              "id": "step_3",
+              "text": "Store them in a vector database"
+            }
+          ],
+          "correctOrder": [
+            "step_0",
+            "step_1",
+            "step_2",
+            "step_3"
+          ],
+          "explanation": {
+            "text": "This all happens before anyone asks a question, so the chunks are ready to search.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628004_bl0pm"
+        },
+        {
+          "type": "c4_concept_matcher",
+          "question": "Match each School Helper job with the part that does it.",
+          "pairs": [
+            {
+              "left": "Keep 600 embeddings ready to search",
+              "right": "Vector database"
+            },
+            {
+              "left": "Split the handbook into sections",
+              "right": "Chunking"
+            },
+            {
+              "left": "Write the reply to Chikoo",
+              "right": "Language model"
+            }
+          ],
+          "explanation": {
+            "text": "Chunking prepares the pieces, the vector database stores and searches them, and the language model writes the answer.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628005_tsyy0"
+        },
+        {
+          "id": "scr_1790468628006_vhg30",
+          "type": "content_screen",
+          "badge": "RETRIEVAL",
+          "heading": "Then a User Asks a Question",
+          "subheading": "Search the stored representations",
+          "contentBody": "The question is converted into an embedding. The system searches the stored vectors for relevant matches.",
+          "contentScreen": {
+            "badge": "RETRIEVAL",
+            "quote": "",
+            "heading": "Then a User Asks a Question",
+            "mediaUrl": "",
+            "subheading": "Search the stored representations",
+            "contentBody": "The question is converted into an embedding. The system searches the stored vectors for relevant matches.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "Which of these is a vector-database search?",
+          "options": [
+            "Write a friendly reply to Chikoo",
+            "Split the handbook into small chunks",
+            "Translate the answer into Hindi",
+            "Find chunks close to \"calculator rules\""
+          ],
+          "correctAnswer": "Find chunks close to \"calculator rules\"",
+          "explanation": {
+            "text": "Searching for the nearest embeddings is the vector database's job. Writing, splitting and translating are done by other parts.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628007_67rb2"
+        },
+        {
+          "type": "c9_true_false",
+          "question": "A vector database checks whether each chunk is true.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "false",
+          "explanation": {
+            "text": "It only finds chunks with similar meaning. If a stored chunk is wrong or out of date, it will still be found.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628008_evvyy"
+        },
+        {
+          "id": "scr_1790468628009_bz9us",
+          "type": "content_screen",
+          "badge": "MEMORY HOOK",
+          "heading": "Remember",
+          "subheading": "Store → search → retrieve",
+          "contentBody": "A vector database can store embeddings and help a RAG system find information with similar meaning.",
+          "contentScreen": {
+            "badge": "MEMORY HOOK",
+            "quote": "",
+            "heading": "Remember",
+            "mediaUrl": "",
+            "subheading": "Store → search → retrieve",
+            "contentBody": "A vector database can store embeddings and help a RAG system find information with similar meaning.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "les_627604",
+      "title": "How Does RAG Generate an Answer?",
+      "description": "See how found information becomes context for the answer.",
+      "difficulty": "Easy",
+      "xp_reward": 100,
+      "order_index": 5,
+      "challenges": [
+        {
+          "id": "scr_w2fix_46_1",
+          "type": "visual_lesson_screen",
+          "heading": "The Right Page, Found!",
+          "dialogue": "Jadoo found the page! Now what?",
+          "character": "Chikoo",
+          "contentBody": "The School Helper has searched its database and found the chunk about calculators.\n\nBut a chunk is not an answer yet. Jadoo still has to read it and reply to Chikoo.",
+          "visualLessonScreen": {
+            "badge": "🎬 Visual Story",
+            "quote": "",
+            "heading": "The Right Page, Found!",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "The School Helper has searched its database and found the chunk about calculators.\n\nBut a chunk is not an answer yet. Jadoo still has to read it and reply to Chikoo.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790468628099_6q8oz",
+          "type": "content_screen",
+          "badge": "START",
+          "heading": "We Found the Information",
+          "subheading": "Now what?",
+          "contentBody": "The vector database found this chunk: \"Calculators are allowed in maths exams, but not in science exams.\"\n\nNow Jadoo has to answer Chikoo.",
+          "contentScreen": {
+            "badge": "START",
+            "quote": "",
+            "heading": "We Found the Information",
+            "mediaUrl": "",
+            "subheading": "Now what?",
+            "contentBody": "The vector database found this chunk: \"Calculators are allowed in maths exams, but not in science exams.\"\n\nNow Jadoo has to answer Chikoo.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790468628100_wfedu",
+          "type": "content_screen",
+          "badge": "STEP 1",
+          "heading": "What Jadoo Actually Receives",
+          "subheading": "Give the model useful material",
+          "contentBody": "The system builds one message like this:\n\nCONTEXT: \"Calculators are allowed in maths exams, but not in science exams.\" (Handbook, page 42)\nQUESTION: \"Can I bring a calculator to the maths exam?\"\nUse only the context to answer.",
+          "contentScreen": {
+            "badge": "STEP 1",
+            "quote": "",
+            "heading": "What Jadoo Actually Receives",
+            "mediaUrl": "",
+            "subheading": "Give the model useful material",
+            "contentBody": "The system builds one message like this:\n\nCONTEXT: \"Calculators are allowed in maths exams, but not in science exams.\" (Handbook, page 42)\nQUESTION: \"Can I bring a calculator to the maths exam?\"\nUse only the context to answer.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "What happens to the retrieved chunks in a RAG system?",
+          "options": [
+            "They go to the model as context",
+            "They replace the question",
+            "They are deleted after the search",
+            "They become new model weights"
+          ],
+          "correctAnswer": "They go to the model as context",
+          "explanation": {
+            "text": "Chunks are added to the message as context, next to the question. The model's weights do not change.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628101_xea7s"
+        },
+        {
+          "id": "scr_1790468628102_ocxqb",
+          "type": "content_screen",
+          "badge": "STEP 2",
+          "heading": "The Model Uses the Context",
+          "subheading": "Question + useful information",
+          "contentBody": "The language model receives the question together with the retrieved context and uses both while generating its response.",
+          "contentScreen": {
+            "badge": "STEP 2",
+            "quote": "",
+            "heading": "The Model Uses the Context",
+            "mediaUrl": "",
+            "subheading": "Question + useful information",
+            "contentBody": "The language model receives the question together with the retrieved context and uses both while generating its response.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "In the message Jadoo receives, which part is the context?",
+          "options": [
+            "The handbook text about calculators",
+            "Jadoo's final answer",
+            "The line \"Use only the context\"",
+            "Chikoo's question"
+          ],
+          "correctAnswer": "The handbook text about calculators",
+          "explanation": {
+            "text": "The context is the retrieved handbook text. The question and the instruction are separate parts of the same message.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628103_h1uh9"
+        },
+        {
+          "id": "scr_1790468628104_ff476",
+          "type": "content_screen",
+          "badge": "EXAMPLE",
+          "heading": "A Simple Example",
+          "subheading": "School policy assistant",
+          "contentBody": "Jadoo reads the context and answers:\n\n\"Yes! Calculators are allowed in maths exams, but not in science exams. (Handbook, page 42)\"",
+          "contentScreen": {
+            "badge": "EXAMPLE",
+            "quote": "",
+            "heading": "A Simple Example",
+            "mediaUrl": "",
+            "subheading": "School policy assistant",
+            "contentBody": "Jadoo reads the context and answers:\n\n\"Yes! Calculators are allowed in maths exams, but not in science exams. (Handbook, page 42)\"",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "What would Jadoo probably do without the calculator chunk?",
+          "options": [
+            "Look it up in the handbook herself",
+            "Know the school rule anyway",
+            "Guess, and maybe get it wrong",
+            "Refuse to answer anything"
+          ],
+          "correctAnswer": "Guess, and maybe get it wrong",
+          "explanation": {
+            "text": "Without context she only has her training, which never included this school's rules, so she might hallucinate like the library answer.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628105_x302e"
+        },
+        {
+          "id": "scr_1790468628106_rnks1",
+          "type": "content_screen",
+          "badge": "BIG PICTURE",
+          "heading": "The Complete RAG Loop",
+          "subheading": "From question to answer",
+          "contentBody": "QUESTION → RETRIEVE → ADD AS CONTEXT → GENERATE",
+          "contentScreen": {
+            "badge": "BIG PICTURE",
+            "quote": "",
+            "heading": "The Complete RAG Loop",
+            "mediaUrl": "",
+            "subheading": "From question to answer",
+            "contentBody": "QUESTION → RETRIEVE → ADD AS CONTEXT → GENERATE",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "Next term the calculator rule changes. What does the School Helper need?",
+          "options": [
+            "An updated handbook chunk",
+            "Chikoo to ask more politely",
+            "A brand-new language model",
+            "Nothing: Jadoo will just know"
+          ],
+          "correctAnswer": "An updated handbook chunk",
+          "explanation": {
+            "text": "RAG reads the documents at question time, so updating the document is enough. The model itself never changes.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628107_ytv0p"
+        },
+        {
+          "type": "c9_true_false",
+          "question": "The message the model receives contains both the question and the retrieved chunks.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "true",
+          "explanation": {
+            "text": "That is what \"add as context\" means: the chunks travel to the model together with the question.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628108_ksmgu"
+        },
+        {
+          "id": "scr_1790468628109_4vq7k",
+          "type": "content_screen",
+          "badge": "MEMORY HOOK",
+          "heading": "Remember",
+          "subheading": "Retrieve → context → generate",
+          "contentBody": "RAG connects information retrieval with language generation so the model can use relevant external information while answering.",
+          "contentScreen": {
+            "badge": "MEMORY HOOK",
+            "quote": "",
+            "heading": "Remember",
+            "mediaUrl": "",
+            "subheading": "Retrieve → context → generate",
+            "contentBody": "RAG connects information retrieval with language generation so the model can use relevant external information while answering.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "les_627605",
+      "title": "What Does Grounding Mean?",
+      "description": "Learn how sources make AI answers easier to check.",
+      "difficulty": "Easy",
+      "xp_reward": 100,
+      "order_index": 6,
+      "challenges": [
+        {
+          "id": "scr_w2fix_47_1",
+          "type": "visual_lesson_screen",
+          "heading": "Minkuu Wants Proof",
+          "dialogue": "Prove it, School Helper!",
+          "character": "Minkuu",
+          "contentBody": "The School Helper says calculators are allowed in maths exams. Chikoo is happy. Minkuu folds his arms.\n\nAfter Jadoo's Everest mistake, he wants proof before he believes any AI.",
+          "visualLessonScreen": {
+            "badge": "🎬 Visual Story",
+            "quote": "",
+            "heading": "Minkuu Wants Proof",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "The School Helper says calculators are allowed in maths exams. Chikoo is happy. Minkuu folds his arms.\n\nAfter Jadoo's Everest mistake, he wants proof before he believes any AI.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790468628199_i48kl",
+          "type": "content_screen",
+          "badge": "START",
+          "heading": "Can We Support the Answer?",
+          "subheading": "Where did the information come from?",
+          "contentBody": "Minkuu doesn't trust the School Helper. \"How do I know it isn't making things up, like the Everest mistake?\"\n\nChikoo points to the note at the end of the answer: (Handbook, page 42).",
+          "contentScreen": {
+            "badge": "START",
+            "quote": "",
+            "heading": "Can We Support the Answer?",
+            "mediaUrl": "",
+            "subheading": "Where did the information come from?",
+            "contentBody": "Minkuu doesn't trust the School Helper. \"How do I know it isn't making things up, like the Everest mistake?\"\n\nChikoo points to the note at the end of the answer: (Handbook, page 42).",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790468628200_x7xv1",
+          "type": "content_screen",
+          "badge": "DEFINITION",
+          "heading": "What Is Grounding?",
+          "subheading": "Connect the answer to information",
+          "contentBody": "Grounding means the AI's answer is tied to a real source you can check, instead of just sounding right.",
+          "contentScreen": {
+            "badge": "DEFINITION",
+            "quote": "",
+            "heading": "What Is Grounding?",
+            "mediaUrl": "",
+            "subheading": "Connect the answer to information",
+            "contentBody": "Grounding means the AI's answer is tied to a real source you can check, instead of just sounding right.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "What does grounding mean in an AI system?",
+          "options": [
+            "Tying an answer to a source",
+            "Making the AI answer faster",
+            "Making answers extra long",
+            "Training the AI on more data"
+          ],
+          "correctAnswer": "Tying an answer to a source",
+          "explanation": {
+            "text": "A grounded answer comes from, and points to, real source text that you can check.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628201_hwugp"
+        },
+        {
+          "id": "scr_1790468628202_4wc90",
+          "type": "content_screen",
+          "badge": "WHY IT MATTERS",
+          "heading": "Why Does Grounding Matter?",
+          "subheading": "It gives the answer something to rely on",
+          "contentBody": "If an AI answers a question using relevant source information, the user has a clearer basis for understanding where the answer came from.",
+          "contentScreen": {
+            "badge": "WHY IT MATTERS",
+            "quote": "",
+            "heading": "Why Does Grounding Matter?",
+            "mediaUrl": "",
+            "subheading": "It gives the answer something to rely on",
+            "contentBody": "If an AI answers a question using relevant source information, the user has a clearer basis for understanding where the answer came from.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "Which answer is best supported?",
+          "options": [
+            "Closes at 4:30 (Handbook 2026)",
+            "Closes at 5:00, I think",
+            "Closes at 4:30 (no source)",
+            "Closes at 4:00 (Handbook 2019)"
+          ],
+          "correctAnswer": "Closes at 4:30 (Handbook 2026)",
+          "explanation": {
+            "text": "It gives a source you can check, and the source is current. An old handbook is a source too, but it is out of date.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628203_tnb0f"
+        },
+        {
+          "id": "scr_1790468628204_9oeyw",
+          "type": "content_screen",
+          "badge": "EXAMPLE",
+          "heading": "Citations Can Help",
+          "subheading": "Show the source",
+          "contentBody": "A RAG app can show which document supplied the information. This is called a citation.\n\nBut a citation is not proof: the source can be old, or the AI can quote it wrongly. Open it and check.",
+          "contentScreen": {
+            "badge": "EXAMPLE",
+            "quote": "",
+            "heading": "Citations Can Help",
+            "mediaUrl": "",
+            "subheading": "Show the source",
+            "contentBody": "A RAG app can show which document supplied the information. This is called a citation.\n\nBut a citation is not proof: the source can be old, or the AI can quote it wrongly. Open it and check.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c4_concept_matcher",
+          "question": "Match each idea with an example.",
+          "pairs": [
+            {
+              "left": "Source",
+              "right": "The school handbook"
+            },
+            {
+              "left": "Retrieved chunk",
+              "right": "The library-hours section"
+            },
+            {
+              "left": "Citation",
+              "right": "(Handbook, page 12)"
+            }
+          ],
+          "explanation": {
+            "text": "The source is the whole document, the chunk is the part that was found, and the citation tells you where to look.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628205_bundu"
+        },
+        {
+          "type": "c9_true_false",
+          "question": "If an answer has a citation, you don't need to check it.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "false",
+          "explanation": {
+            "text": "The cited source might be out of date, or the AI might misread it. A citation helps you check; it does not replace checking.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628206_5qyn2"
+        },
+        {
+          "id": "scr_1790468628207_t2e6r",
+          "type": "content_screen",
+          "badge": "IMPORTANT",
+          "heading": "Grounding Is Not Magic",
+          "subheading": "Bad retrieval can still cause problems",
+          "contentBody": "If the system retrieves irrelevant or wrong information, the model may use it too.\n\nAnd even with good chunks, the model can misread them or add things. Grounding makes answers easier to check, not automatically true.",
+          "contentScreen": {
+            "badge": "IMPORTANT",
+            "quote": "",
+            "heading": "Grounding Is Not Magic",
+            "mediaUrl": "",
+            "subheading": "Bad retrieval can still cause problems",
+            "contentBody": "If the system retrieves irrelevant or wrong information, the model may use it too.\n\nAnd even with good chunks, the model can misread them or add things. Grounding makes answers easier to check, not automatically true.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "What can happen if a RAG system retrieves irrelevant information?",
+          "options": [
+            "The chunk gets corrected",
+            "The model will spot and ignore it",
+            "The answer gets more detailed",
+            "The answer may be wrong or unhelpful"
+          ],
+          "correctAnswer": "The answer may be wrong or unhelpful",
+          "explanation": {
+            "text": "The model works with whatever context it receives. Poor context usually means a poor answer.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628208_e4ucr"
+        },
+        {
+          "id": "scr_1790468628209_pn0ku",
+          "type": "content_screen",
+          "badge": "MEMORY HOOK",
+          "heading": "Remember",
+          "subheading": "Grounded answers have support",
+          "contentBody": "Grounding connects AI generation to relevant source information. Good retrieval is essential for good grounding.",
+          "contentScreen": {
+            "badge": "MEMORY HOOK",
+            "quote": "",
+            "heading": "Remember",
+            "mediaUrl": "",
+            "subheading": "Grounded answers have support",
+            "contentBody": "Grounding connects AI generation to relevant source information. Good retrieval is essential for good grounding.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "les_627606",
+      "title": "RAG vs Fine-Tuning",
+      "description": "Compare looking things up with training the model further.",
+      "difficulty": "Easy",
+      "xp_reward": 100,
+      "order_index": 7,
+      "challenges": [
+        {
+          "id": "scr_w2fix_48_1",
+          "type": "visual_lesson_screen",
+          "heading": "Minkuu's Shortcut",
+          "dialogue": "Why not just teach Jadoo the whole handbook?",
+          "character": "Minkuu",
+          "contentBody": "Minkuu has an idea: train Jadoo on the handbook until she knows it by heart. Then she would never need to look anything up.\n\nChikoo isn't sure. What happens when the rules change next term?",
+          "visualLessonScreen": {
+            "badge": "🎬 Visual Story",
+            "quote": "",
+            "heading": "Minkuu's Shortcut",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "Minkuu has an idea: train Jadoo on the handbook until she knows it by heart. Then she would never need to look anything up.\n\nChikoo isn't sure. What happens when the rules change next term?",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790468628299_wc1tl",
+          "type": "content_screen",
+          "badge": "COMPARE",
+          "heading": "Two Ways to Adapt AI",
+          "subheading": "RAG and fine-tuning are different",
+          "contentBody": "Should the School Helper use RAG or fine-tuning?\n\nRAG is like an open-book exam: the model looks up the right pages while answering. Fine-tuning is like studying more before the exam: the model is trained further on examples, which changes its settings.",
+          "contentScreen": {
+            "badge": "COMPARE",
+            "quote": "",
+            "heading": "Two Ways to Adapt AI",
+            "mediaUrl": "",
+            "subheading": "RAG and fine-tuning are different",
+            "contentBody": "Should the School Helper use RAG or fine-tuning?\n\nRAG is like an open-book exam: the model looks up the right pages while answering. Fine-tuning is like studying more before the exam: the model is trained further on examples, which changes its settings.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "Which approach looks up current information from documents while answering?",
+          "options": [
+            "Chunking",
+            "RAG",
+            "Fine-tuning",
+            "Embedding"
+          ],
+          "correctAnswer": "RAG",
+          "explanation": {
+            "text": "RAG retrieves information at question time. Fine-tuning happens before, and chunking and embedding are steps inside RAG.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628301_gmo8b"
+        },
+        {
+          "id": "scr_1790468628302_jmh5l",
+          "type": "content_screen",
+          "badge": "RAG",
+          "heading": "RAG Changes the Context",
+          "subheading": "The model can use different information",
+          "contentBody": "Today the School Helper reads the library chunk; tomorrow, the exam chunk.\n\nSame model, different context.",
+          "contentScreen": {
+            "badge": "RAG",
+            "quote": "",
+            "heading": "RAG Changes the Context",
+            "mediaUrl": "",
+            "subheading": "The model can use different information",
+            "contentBody": "Today the School Helper reads the library chunk; tomorrow, the exam chunk.\n\nSame model, different context.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790468628303_4qosc",
+          "type": "content_screen",
+          "badge": "FINE-TUNING",
+          "heading": "Fine-Tuning Changes the Model",
+          "subheading": "Learn from more examples",
+          "contentBody": "Fine-tuning trains a model further on chosen examples, so its behaviour changes. It is good for style, like always answering in a short, friendly way.\n\nIt is a poor way to add fresh facts: every time a rule changed, the model would need training again.",
+          "contentScreen": {
+            "badge": "FINE-TUNING",
+            "quote": "",
+            "heading": "Fine-Tuning Changes the Model",
+            "mediaUrl": "",
+            "subheading": "Learn from more examples",
+            "contentBody": "Fine-tuning trains a model further on chosen examples, so its behaviour changes. It is good for style, like always answering in a short, friendly way.\n\nIt is a poor way to add fresh facts: every time a rule changed, the model would need training again.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c4_concept_matcher",
+          "question": "Match each idea with what it does.",
+          "pairs": [
+            {
+              "left": "RAG",
+              "right": "Looks up pages while answering"
+            },
+            {
+              "left": "Fine-tuning",
+              "right": "Trains the model further on examples"
+            },
+            {
+              "left": "A rule changes",
+              "right": "With RAG, just update the document"
+            }
+          ],
+          "explanation": {
+            "text": "RAG changes what the model reads; fine-tuning changes the model. That is why RAG is easier when facts change.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628300_xkzvk"
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "Which statement describes fine-tuning?",
+          "options": [
+            "Training a model more on examples",
+            "Looking up documents while answering",
+            "Storing vectors in a database",
+            "Splitting documents into chunks"
+          ],
+          "correctAnswer": "Training a model more on examples",
+          "explanation": {
+            "text": "Fine-tuning is extra training. The other options are parts of RAG.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628304_wzxp3"
+        },
+        {
+          "type": "c5_bucket_sort",
+          "question": "Sort each idea for the School Helper into RAG or Fine-tuning.",
+          "buckets": [
+            {
+              "id": "b0",
+              "label": "RAG"
+            },
+            {
+              "id": "b1",
+              "label": "Fine-tuning"
+            }
+          ],
+          "items": [
+            {
+              "id": "item_4",
+              "text": "Always reply in a cheerful style",
+              "correct_bucket": "b1"
+            },
+            {
+              "id": "item_3",
+              "text": "Train the model on extra examples",
+              "correct_bucket": "b1"
+            },
+            {
+              "id": "item_1",
+              "text": "Answer from this term's new timetable",
+              "correct_bucket": "b0"
+            },
+            {
+              "id": "item_0",
+              "text": "Look up the policy during a question",
+              "correct_bucket": "b0"
+            },
+            {
+              "id": "item_2",
+              "text": "Add found chunks to the context",
+              "correct_bucket": "b0"
+            }
+          ],
+          "explanation": {
+            "text": "Anything about finding current facts is RAG. Changing how the model behaves, like its style, is fine-tuning.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628305_h3wr3"
+        },
+        {
+          "id": "scr_1790468628306_6zfue",
+          "type": "content_screen",
+          "badge": "IMPORTANT",
+          "heading": "They Can Also Work Together",
+          "subheading": "Not always one or the other",
+          "contentBody": "An AI application can use a fine-tuned model and also use RAG when it needs external information.",
+          "contentScreen": {
+            "badge": "IMPORTANT",
+            "quote": "",
+            "heading": "They Can Also Work Together",
+            "mediaUrl": "",
+            "subheading": "Not always one or the other",
+            "contentBody": "An AI application can use a fine-tuned model and also use RAG when it needs external information.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c9_true_false",
+          "question": "To teach an AI today's news, you should fine-tune it again every day.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "false",
+          "explanation": {
+            "text": "Fresh facts are what RAG is for: just give the model today's articles as context.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628307_pwp5d"
+        },
+        {
+          "type": "c2_fill_in_blank",
+          "question": "For facts that change every term, the school should use [BLANK].",
+          "options": [
+            "chunking only",
+            "a bigger model",
+            "RAG",
+            "fine-tuning"
+          ],
+          "correctAnswer": "RAG",
+          "explanation": {
+            "text": "With RAG, the school just updates the document. Fine-tuning would mean retraining every time a rule changed.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628308_7353c"
+        },
+        {
+          "id": "scr_1790468628309_1r2vo",
+          "type": "content_screen",
+          "badge": "MEMORY HOOK",
+          "heading": "Remember",
+          "subheading": "Context vs training",
+          "contentBody": "RAG gives the model useful information during a request. Fine-tuning further trains the model.",
+          "contentScreen": {
+            "badge": "MEMORY HOOK",
+            "quote": "",
+            "heading": "Remember",
+            "mediaUrl": "",
+            "subheading": "Context vs training",
+            "contentBody": "RAG gives the model useful information during a request. Fine-tuning further trains the model.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "les_627607",
+      "title": "What Can Go Wrong With RAG?",
+      "description": "Spot what can go wrong in a RAG system.",
+      "difficulty": "Easy",
+      "xp_reward": 100,
+      "order_index": 8,
+      "challenges": [
+        {
+          "id": "scr_w2fix_49_2",
+          "type": "visual_lesson_screen",
+          "heading": "The Missed Library Trip",
+          "dialogue": "Your School Helper made me miss the library!",
+          "character": "Minkuu",
+          "contentBody": "Minkuu skipped the library today because the School Helper said it closes at 4:00. Then he saw his friends walking out at 4:25.\n\nSomething in the School Helper went wrong. Time to find out where.",
+          "visualLessonScreen": {
+            "badge": "🎬 Visual Story",
+            "quote": "",
+            "heading": "The Missed Library Trip",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "Minkuu skipped the library today because the School Helper said it closes at 4:00. Then he saw his friends walking out at 4:25.\n\nSomething in the School Helper went wrong. Time to find out where.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790468628399_uvyu3",
+          "type": "content_screen",
+          "badge": "START",
+          "heading": "RAG Is Powerful",
+          "subheading": "But it is not perfect",
+          "contentBody": "The School Helper tells Minkuu the library closes at 4:00. It actually closes at 4:30 now. What went wrong?\n\nA RAG system depends on its documents, chunks, retrieval and generation.",
+          "contentScreen": {
+            "badge": "START",
+            "quote": "",
+            "heading": "RAG Is Powerful",
+            "mediaUrl": "",
+            "subheading": "But it is not perfect",
+            "contentBody": "The School Helper tells Minkuu the library closes at 4:00. It actually closes at 4:30 now. What went wrong?\n\nA RAG system depends on its documents, chunks, retrieval and generation.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "Which part can affect the quality of a RAG answer?",
+          "options": [
+            "The information it retrieves",
+            "The time of day he asked",
+            "How fast Minkuu typed",
+            "How politely Minkuu asked the question"
+          ],
+          "correctAnswer": "The information it retrieves",
+          "explanation": {
+            "text": "The answer is built from the retrieved information. If that is wrong or off-topic, the answer will be too.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628400_dvpwv"
+        },
+        {
+          "id": "scr_1790468628401_psaat",
+          "type": "content_screen",
+          "badge": "PROBLEM",
+          "heading": "Problem 1: Bad Documents",
+          "subheading": "Garbage in, problems out",
+          "contentBody": "The helper still had the 2019 handbook, which said 4:00.\n\nIf the documents are outdated, wrong or incomplete, retrieval cannot fix that.",
+          "contentScreen": {
+            "badge": "PROBLEM",
+            "quote": "",
+            "heading": "Problem 1: Bad Documents",
+            "mediaUrl": "",
+            "subheading": "Garbage in, problems out",
+            "contentBody": "The helper still had the 2019 handbook, which said 4:00.\n\nIf the documents are outdated, wrong or incomplete, retrieval cannot fix that.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "If the school's document is outdated, what can happen?",
+          "options": [
+            "RAG checks the web and fixes it",
+            "The model knows the new rule anyway",
+            "It may retrieve the old rule",
+            "Retrieval skips old documents itself"
+          ],
+          "correctAnswer": "It may retrieve the old rule",
+          "explanation": {
+            "text": "RAG can only find what is stored. An old document gives an old answer, said just as confidently.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628402_cp5hf"
+        },
+        {
+          "id": "scr_1790468628403_7rado",
+          "type": "content_screen",
+          "badge": "PROBLEM",
+          "heading": "Problem 2: Bad Retrieval",
+          "subheading": "The wrong chunk can hurt",
+          "contentBody": "Minkuu asks about library fines, and the helper retrieves the chunk about library hours instead. Close in meaning, but the wrong chunk.\n\nWith poor context, the model may give an unhelpful answer.",
+          "contentScreen": {
+            "badge": "PROBLEM",
+            "quote": "",
+            "heading": "Problem 2: Bad Retrieval",
+            "mediaUrl": "",
+            "subheading": "The wrong chunk can hurt",
+            "contentBody": "Minkuu asks about library fines, and the helper retrieves the chunk about library hours instead. Close in meaning, but the wrong chunk.\n\nWith poor context, the model may give an unhelpful answer.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "What happens if the system retrieves the wrong chunk?",
+          "options": [
+            "The database repairs the chunk",
+            "The answer may be off-topic or wrong",
+            "The wrong chunk is ignored by itself",
+            "The model will notice and fix it"
+          ],
+          "correctAnswer": "The answer may be off-topic or wrong",
+          "explanation": {
+            "text": "The model trusts the context it is given, so a wrong chunk leads to a wrong or unhelpful answer.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628404_udpk5"
+        },
+        {
+          "id": "scr_1790468628405_02ddl",
+          "type": "content_screen",
+          "badge": "PROBLEM",
+          "heading": "Problem 3: Too Much Context",
+          "subheading": "More is not always better",
+          "contentBody": "Sending too many irrelevant chunks can make the useful information harder to focus on and can consume the available context.",
+          "contentScreen": {
+            "badge": "PROBLEM",
+            "quote": "",
+            "heading": "Problem 3: Too Much Context",
+            "mediaUrl": "",
+            "subheading": "More is not always better",
+            "contentBody": "Sending too many irrelevant chunks can make the useful information harder to focus on and can consume the available context.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "content_screen",
+          "badge": "CORE CONCEPT",
+          "heading": "Problem 4: Slips and Secrets",
+          "subheading": "",
+          "contentBody": "Even with the right chunk, the model can misread it or add made-up details.\n\nPrivate documents need care too: if the helper could read staff-only files, it might repeat them to students. Only give it documents its users are allowed to see.",
+          "contentScreen": {
+            "badge": "CORE CONCEPT",
+            "quote": "",
+            "heading": "Problem 4: Slips and Secrets",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "Even with the right chunk, the model can misread it or add made-up details.\n\nPrivate documents need care too: if the helper could read staff-only files, it might repeat them to students. Only give it documents its users are allowed to see.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          },
+          "id": "scr_w2fix_49_1"
+        },
+        {
+          "type": "c5_bucket_sort",
+          "question": "For a question about this year's exam policy, sort the retrieved chunks.",
+          "buckets": [
+            {
+              "id": "b0",
+              "label": "Useful"
+            },
+            {
+              "id": "b1",
+              "label": "Not useful"
+            }
+          ],
+          "items": [
+            {
+              "id": "item_2",
+              "text": "Last year's exam policy",
+              "correct_bucket": "b1"
+            },
+            {
+              "id": "item_1",
+              "text": "The rule on calculators in exams",
+              "correct_bucket": "b0"
+            },
+            {
+              "id": "item_0",
+              "text": "This year's exam policy",
+              "correct_bucket": "b0"
+            },
+            {
+              "id": "item_3",
+              "text": "The canteen menu",
+              "correct_bucket": "b1"
+            }
+          ],
+          "explanation": {
+            "text": "Only current, on-topic chunks help. Last year's policy is on topic but outdated, and too many extra chunks bury the useful ones.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628406_yp75j"
+        },
+        {
+          "id": "scr_1790468628407_azxuv",
+          "type": "content_screen",
+          "badge": "BIG PICTURE",
+          "heading": "The Whole Pipeline Matters",
+          "subheading": "Every step can affect the answer",
+          "contentBody": "PREPARE: Documents → Chunks → Embeddings → Vector database\nANSWER: Question → Retrieve → Context → Generate\n\nA problem at any step can affect the final answer.",
+          "contentScreen": {
+            "badge": "BIG PICTURE",
+            "quote": "",
+            "heading": "The Whole Pipeline Matters",
+            "mediaUrl": "",
+            "subheading": "Every step can affect the answer",
+            "contentBody": "PREPARE: Documents → Chunks → Embeddings → Vector database\nANSWER: Question → Retrieve → Context → Generate\n\nA problem at any step can affect the final answer.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "The helper says 4:00, but the current handbook says 4:30. What should the school check first?",
+          "options": [
+            "How fast the answer came",
+            "How big the model is",
+            "Minkuu's spelling",
+            "Which handbook is stored"
+          ],
+          "correctAnswer": "Which handbook is stored",
+          "explanation": {
+            "text": "The wrong time matches the old 2019 handbook, so the stored document is the likely problem.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628408_1s4r1"
+        },
+        {
+          "type": "c9_true_false",
+          "question": "Even with the right chunk in its context, a model can still give a wrong answer.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "true",
+          "explanation": {
+            "text": "The model can misread the chunk or add made-up details, so important answers still need checking.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628409_aw114"
+        },
+        {
+          "id": "scr_1790468628410_s77ub",
+          "type": "content_screen",
+          "badge": "MEMORY HOOK",
+          "heading": "Remember",
+          "subheading": "Good retrieval matters",
+          "contentBody": "RAG does not automatically make AI correct. The documents, retrieval, context and generation all matter, and so does keeping private files out.",
+          "contentScreen": {
+            "badge": "MEMORY HOOK",
+            "quote": "",
+            "heading": "Remember",
+            "mediaUrl": "",
+            "subheading": "Good retrieval matters",
+            "contentBody": "RAG does not automatically make AI correct. The documents, retrieval, context and generation all matter, and so does keeping private files out.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "les_627608",
+      "title": "Build the RAG Mental Model",
+      "description": "Put the whole RAG system together and fix a broken one.",
+      "difficulty": "Easy",
+      "xp_reward": 100,
+      "order_index": 9,
+      "challenges": [
+        {
+          "id": "scr_w2fix_410_1",
+          "type": "visual_lesson_screen",
+          "heading": "Showtime!",
+          "dialogue": "Tomorrow we show the School Helper to the whole school!",
+          "character": "Chikoo",
+          "contentBody": "The principal has asked Chikoo, Minkuu and Jadoo to demo the School Helper in assembly.\n\nFirst they check every piece one last time, from the handbook pages all the way to the answer.",
+          "visualLessonScreen": {
+            "badge": "🎬 Visual Story",
+            "quote": "",
+            "heading": "Showtime!",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "The principal has asked Chikoo, Minkuu and Jadoo to demo the School Helper in assembly.\n\nFirst they check every piece one last time, from the handbook pages all the way to the answer.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790468628499_k1abq",
+          "type": "content_screen",
+          "badge": "FINAL CHALLENGE",
+          "heading": "You Know the Pieces",
+          "subheading": "Now connect them",
+          "contentBody": "Chikoo, Minkuu and Jadoo have every piece of the School Helper. Now connect them into one system, and fix it when it breaks.",
+          "contentScreen": {
+            "badge": "FINAL CHALLENGE",
+            "quote": "",
+            "heading": "You Know the Pieces",
+            "mediaUrl": "",
+            "subheading": "Now connect them",
+            "contentBody": "Chikoo, Minkuu and Jadoo have every piece of the School Helper. Now connect them into one system, and fix it when it breaks.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c4_concept_matcher",
+          "question": "Match each part with its job.",
+          "pairs": [
+            {
+              "left": "Vector database",
+              "right": "Finds the closest chunk embeddings"
+            },
+            {
+              "left": "Context",
+              "right": "Chunks sent with the question"
+            },
+            {
+              "left": "Citation",
+              "right": "Shows which page the answer used"
+            },
+            {
+              "left": "Fine-tuning",
+              "right": "Best for style, not fresh facts"
+            }
+          ],
+          "explanation": {
+            "text": "These are the four parts that make RAG answers useful and checkable, plus the one tool that is not for facts.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628500_ilou4"
+        },
+        {
+          "type": "c7_sequence_builder",
+          "question": "Build the complete School Helper pipeline.",
+          "steps": [
+            {
+              "id": "step_0",
+              "text": "Collect documents"
+            },
+            {
+              "id": "step_1",
+              "text": "Split them into chunks"
+            },
+            {
+              "id": "step_2",
+              "text": "Create embeddings"
+            },
+            {
+              "id": "step_3",
+              "text": "Store them in a vector database"
+            },
+            {
+              "id": "step_4",
+              "text": "User asks a question"
+            },
+            {
+              "id": "step_5",
+              "text": "Retrieve the closest chunks"
+            },
+            {
+              "id": "step_6",
+              "text": "Generate an answer from the context"
+            }
+          ],
+          "correctOrder": [
+            "step_0",
+            "step_1",
+            "step_2",
+            "step_3",
+            "step_4",
+            "step_5",
+            "step_6"
+          ],
+          "explanation": {
+            "text": "First the documents are prepared and stored. Then, for each question, the closest chunks are retrieved and used as context.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628501_z6pcb"
+        },
+        {
+          "id": "scr_1790468628502_fpwec",
+          "type": "content_screen",
+          "badge": "CHALLENGE",
+          "heading": "Challenge: Fix the Helper",
+          "subheading": "You are building one",
+          "contentBody": "A student asks if sports shoes are allowed on Fridays. The School Helper says: \"No, black shoes are required.\" But the handbook says sports shoes are fine on Fridays.\n\nHelp Chikoo debug it.",
+          "contentScreen": {
+            "badge": "CHALLENGE",
+            "quote": "",
+            "heading": "Challenge: Fix the Helper",
+            "mediaUrl": "",
+            "subheading": "You are building one",
+            "contentBody": "A student asks if sports shoes are allowed on Fridays. The School Helper says: \"No, black shoes are required.\" But the handbook says sports shoes are fine on Fridays.\n\nHelp Chikoo debug it.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "The retrieved chunk was about Monday uniform, not Friday. Which step went wrong?",
+          "options": [
+            "The question was too short",
+            "The model needs fine-tuning",
+            "The vector database deleted it",
+            "Retrieval picked the wrong chunk"
+          ],
+          "correctAnswer": "Retrieval picked the wrong chunk",
+          "explanation": {
+            "text": "The right rule exists, but the search found a different chunk. That is a retrieval problem.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628503_3nhhi"
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "The Friday rule was cut in half between two chunks. What should Chikoo fix?",
+          "options": [
+            "Fine-tune the model on uniforms",
+            "Keep each rule whole in one chunk",
+            "Remove the citations",
+            "Ask students to retype"
+          ],
+          "correctAnswer": "Keep each rule whole in one chunk",
+          "explanation": {
+            "text": "A good chunk holds one complete idea. Re-chunking so the Friday rule stays together lets retrieval find all of it.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628504_x71xi"
+        },
+        {
+          "type": "c1_multiple_choice",
+          "question": "After the fix, which answer should the helper give?",
+          "options": [
+            "I think any shoes are fine",
+            "Black shoes every day (Handbook 2019)",
+            "Sports shoes are fine on Fridays (Handbook, p. 18)",
+            "Sports shoes are fine on Fridays, I believe"
+          ],
+          "correctAnswer": "Sports shoes are fine on Fridays (Handbook, p. 18)",
+          "explanation": {
+            "text": "It is correct, grounded in the current handbook, and gives a citation so anyone can check it.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628505_65g5r"
+        },
+        {
+          "type": "c3_sentence_builder",
+          "question": "Build the core RAG idea.",
+          "targetSentence": "RAG retrieves relevant information and uses it as context",
+          "chipsCorrect": [
+            "RAG",
+            "retrieves",
+            "relevant",
+            "information",
+            "and",
+            "uses",
+            "it",
+            "as",
+            "context"
+          ],
+          "chipsDistractor": [
+            "retrains",
+            "forever",
+            "deletes"
+          ],
+          "explanation": {
+            "text": "This is the whole unit in one line: find the right information first, then hand it to the model as context.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628506_sdoqv"
+        },
+        {
+          "type": "c9_true_false",
+          "question": "RAG can work without embeddings, for example by using keyword search.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "true",
+          "explanation": {
+            "text": "Lesson 4.4 showed that embeddings are one common way to retrieve; keyword search, or a mix of both, also works.",
+            "audioUrl": "",
+            "audioDuration": 0
+          },
+          "id": "scr_1790468628507_urm2b"
+        },
+        {
+          "id": "scr_1790468628508_9tjmb",
+          "type": "content_screen",
+          "badge": "MEMORY HOOK",
+          "heading": "Your RAG Mental Model",
+          "subheading": "The entire idea in one line",
+          "contentBody": "PREPARE: DOCUMENTS → CHUNKS → EMBEDDINGS → VECTOR DATABASE\nANSWER: QUESTION → RETRIEVE → CONTEXT → GENERATE",
+          "contentScreen": {
+            "badge": "MEMORY HOOK",
+            "quote": "",
+            "heading": "Your RAG Mental Model",
+            "mediaUrl": "",
+            "subheading": "The entire idea in one line",
+            "contentBody": "PREPARE: DOCUMENTS → CHUNKS → EMBEDDINGS → VECTOR DATABASE\nANSWER: QUESTION → RETRIEVE → CONTEXT → GENERATE",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790468628509_v39k2",
+          "type": "content_screen",
+          "badge": "COMPLETE",
+          "heading": "Unit 4 Complete",
+          "subheading": "You can now explain RAG",
+          "contentBody": "The School Helper is live! It looks up the handbook, answers with a page number, and when a rule changes, the school just updates the document.\n\nYou now understand the basic pipeline behind many AI knowledge systems.",
+          "contentScreen": {
+            "badge": "COMPLETE",
+            "quote": "",
+            "heading": "Unit 4 Complete",
+            "mediaUrl": "",
+            "subheading": "You can now explain RAG",
+            "contentBody": "The School Helper is live! It looks up the handbook, answers with a page number, and when a rule changes, the school just updates the document.\n\nYou now understand the basic pipeline behind many AI knowledge systems.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          }
+        },
+        {
+          "id": "scr_1790468628510_6o6y0",
+          "type": "content_screen",
+          "badge": "RAG BUILDER",
+          "heading": "RAG Builder Unlocked!",
+          "xpReward": 120,
+          "contentScreen": {
+            "badge": "RAG BUILDER",
+            "quote": "",
+            "heading": "RAG Builder Unlocked!",
+            "mediaUrl": "",
+            "subheading": "",
+            "contentBody": "RAG Builder unlocked! World 2 complete: from how AI learns, to how it creates, reads and looks things up. Jadoo is proud of her team.",
+            "quoteAuthor": "",
+            "highlightBox": "",
+            "bottomMessage": ""
+          },
+          "celebrationText": "You just learned how AI can search for knowledge and use it to answer questions!",
+          "contentBody": "RAG Builder unlocked! World 2 complete: from how AI learns, to how it creates, reads and looks things up. Jadoo is proud of her team."
+        }
+      ]
+    }
+  ]
+}

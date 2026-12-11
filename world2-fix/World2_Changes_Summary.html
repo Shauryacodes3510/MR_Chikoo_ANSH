@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>World 2: What Changed</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm 18mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1f2933; font-size: 10.5pt; line-height: 1.45; margin: 0; }
+  h1 { font-size: 21pt; margin: 0 0 2px; color: #111827; letter-spacing: -0.3px; }
+  .sub { color: #52606d; margin: 0 0 14px; font-size: 10.5pt; }
+  h2 { font-size: 13.5pt; color: #b45309; border-bottom: 2px solid #fde68a; padding-bottom: 3px; margin: 18px 0 8px; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 12px 0 4px; color: #111827; break-after: avoid; }
+  ul { margin: 0 0 6px; padding-left: 18px; }
+  li { margin: 2px 0; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0 4px; }
+  .stat { border: 1px solid #e4e7eb; border-radius: 8px; padding: 8px 10px; background: #fffbeb; }
+  .stat b { display: block; font-size: 16pt; color: #92400e; line-height: 1.1; }
+  .stat span { font-size: 8.5pt; color: #52606d; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 4px; font-size: 9.5pt; }
+  th, td { border: 1px solid #e4e7eb; padding: 4px 7px; text-align: left; vertical-align: top; }
+  th { background: #f5f7fa; }
+  .unit { break-inside: avoid-page; }
+  .note { background: #f5f7fa; border-left: 3px solid #9aa5b1; padding: 6px 10px; margin: 8px 0; font-size: 9.5pt; }
+  .footer { margin-top: 16px; font-size: 8.5pt; color: #7b8794; }
+</style></head><body>
+
+<h1>World 2 "Understand Modern AI": what changed</h1>
+<p class="sub">Content fix based on the World 2 audit of 10 Dec 2026. Applied to the live app on 11 Dec 2026.</p>
+
+<div class="stats">
+  <div class="stat"><b>36</b><span>lessons updated (4 units)</span></div>
+  <div class="stat"><b>214</b><span>questions, all with an explanation (was 78)</span></div>
+  <div class="stat"><b>18</b><span>broken screens made gradable</span></div>
+  <div class="stat"><b>0</b><span>lesson or screen ids changed: student progress is safe</span></div>
+</div>
+
+<h2>The big fixes</h2>
+<ul>
+  <li><b>Answers could be guessed.</b> The right answer was always option A. The app now shuffles the options on every screen (this also fixes World 1), and the stored answers are spread across positions A/B/C/D.</li>
+  <li><b>18 screens could not be marked correctly.</b> Bucket sorts had no answer key, swipe cards and one diagram were in a format the app could not read, all sentence builders were stored wrongly, and "cross out" questions would have marked students backwards. All 18 now work.</li>
+  <li><b>Every question explains itself.</b> 136 questions had no explanation. Now all 214 say in 1 to 3 plain sentences why the answer is right.</li>
+  <li><b>No more joke options.</b> Wrong answers like "keyboard", "wallpaper", "pixels" and "random recipe" are replaced with real mistakes students make, and the right answer is no longer the obviously longest option.</li>
+  <li><b>Teach first, then test.</b> Words like prediction, label, accuracy, context, semantic, vector and embedding are now explained (with examples) before any question uses them.</li>
+  <li><b>Less repetition.</b> Questions that asked the same fact 3 or 4 times in a row are replaced with scenario and "apply it" questions. True/False is now balanced (17 true, 13 false) without "always/never" giveaways.</li>
+  <li><b>A real story.</b> Chikoo, Jadoo and Minkuu now run through every unit, picking up from the end of World 1. Units have names, and empty lesson descriptions and end screens are filled in.</li>
+  <li><b>Every lesson opens with a story card.</b> 19 lessons had none (1.4, 1.5, 1.6, 1.8, 3.3, 3.4, 3.6 to 3.9, 4.2 to 4.10). Each now starts with a short "🎬 Visual Story" scene, so all 36 lessons have one. <b>These 19 are temporary</b>: they will be replaced with story videos in the next few days.</li>
+  <li><b>Inappropriate content removed.</b> Lesson 1.7 had a Hinglish "roast" shown even on right answers, and its Marathi version used swearing as an example. Both are gone.</li>
+</ul>
+
+<h2>Temporary story cards</h2>
+<div style="display:flex;gap:18px;align-items:flex-start;break-inside:avoid">
+  <img src="story_card_example.png" style="width:190px;border-radius:14px;border:1px solid #e4e7eb">
+  <div>
+    <p style="margin:0 0 6px">This is how one of the new story cards looks in the app (lesson 1.5, "Too Good to Be True?").</p>
+    <ul>
+      <li>19 lessons that had no story got a short text story card at the start: 1.4, 1.5, 1.6, 1.8, 3.3, 3.4, 3.6 to 3.9 and 4.2 to 4.10.</li>
+      <li>Each card sets up the lesson's question as a scene with Chikoo, Jadoo and Minkuu, then leads into the first teaching screen.</li>
+      <li><b>These are temporary.</b> They fill the gap for now and will be replaced with story videos in the next few days.</li>
+      <li>Each card is its own screen, so swapping it for a video does not touch any question or student progress.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>App language</h2>
+<ul>
+  <li>The app language is fixed. There is now one place to change it: <b>Profile, then Settings, then App Language</b> (English, Hindi or Marathi).</li>
+  <li>Once a student picks a language there, the whole app runs in that language.</li>
+  <li>Narration has its own setting (Narration Language), which follows the app language by default.</li>
+  <li>The choice is saved to the student's account, so it stays the same on every device they log in from.</li>
+  <li>The old language pickers scattered around the app (side panel, lesson screen, completion screen) were removed, so there is no confusion.</li>
+</ul>
+
+<h2>Unit by unit</h2>
+
+<div class="unit">
+<h3>Unit 1: How AI Learns From Data <span style="font-weight:400;color:#52606d">(8 lessons)</span></h3>
+<ul>
+  <li>New opening: back home after World 1, Chikoo teaches a tiny AI to tell cats from dogs. That example runs through the unit.</li>
+  <li>"Model", "data", "label" and "accuracy" are defined at first use; "prediction" is explained in 1.2 instead of only in 1.3.</li>
+  <li>1.2 now explains how a model adjusts after a mistake (its settings, the weights from World 1).</li>
+  <li>1.4 uses a practice-sheet vs real-exam analogy; 1.5 compares two models' scores with numbers.</li>
+  <li>1.6 gives each data problem a concrete example and adds a screen on why more bad data does not help.</li>
+  <li>1.7 and 1.8 show bias through a real example (a voice app that mishears one accent: 95% vs 70%) and what to do about it.</li>
+</ul>
+</div>
+
+<div class="unit">
+<h3>Unit 2: Generative AI and Prompts <span style="font-weight:400;color:#52606d">(9 lessons)</span></h3>
+<ul>
+  <li>Story thread: Chikoo and Minkuu use AI to make a science-fair poster and story.</li>
+  <li>2.1 teaches recognise / classify / predict / generate before testing them.</li>
+  <li>2.3 defines "language model" and "token" with examples; the "sun rises" question is replaced with one that really shows context.</li>
+  <li>2.4 explains image generation as fog clearing from TV static; "prompt" is no longer tested before it is taught.</li>
+  <li>2.6 breaks a real prompt into goal, subject, details and constraint.</li>
+  <li>2.7 now explains <i>why</i> answers vary (several likely next words, different starting noise) and how constraints reduce it.</li>
+  <li>2.8 and 2.9 use a real hallucination (a wrong Mount Everest height) and a 4-step check: read, find a source, compare, decide. Health questions point to a doctor, parent or teacher.</li>
+</ul>
+</div>
+
+<div class="unit">
+<h3>Unit 3: How Language Models Read <span style="font-weight:400;color:#52606d">(9 lessons)</span></h3>
+<ul>
+  <li>Story: Chikoo looks inside how Jadoo reads, ending with the idea for Unit 4.</li>
+  <li>Tokens shown being split ("unbelievable" becomes un + believ + able).</li>
+  <li>Context taught with "bank" (money vs river) and clear pronoun examples.</li>
+  <li>Context window: a desk analogy with papers sliding off, plus a sense of size.</li>
+  <li>Vectors explained with colour codes (mango yellow vs lemon yellow); embeddings as a "map of meaning" where puppy sits near dog.</li>
+  <li>Similarity and semantic search use near-miss examples ("learn Python" vs "teach Python" vs "learn Java").</li>
+</ul>
+</div>
+
+<div class="unit">
+<h3>Unit 4: RAG, AI That Looks Things Up <span style="font-weight:400;color:#52606d">(10 lessons)</span></h3>
+<ul>
+  <li>First story for this unit: Jadoo gets the school library's closing time wrong, so the team builds a "School Helper" that answers from the school handbook.</li>
+  <li>4.1 now teaches hallucination and knowledge cutoff, the reasons RAG exists.</li>
+  <li>Embeddings and vector databases link back to Unit 3's examples (a library index sorted by meaning).</li>
+  <li>4.6 shows the actual message the AI receives: the found handbook text plus the question.</li>
+  <li>4.7: a citation helps you check an answer but is not proof. 4.8: RAG is an open-book exam, fine-tuning is studying more beforehand.</li>
+  <li>4.9 adds failure cases: an outdated handbook, the wrong chunk, mistakes even with the right chunk, and keeping private files out.</li>
+  <li>4.10 is now a real challenge: debug a helper that gives the wrong uniform rule.</li>
+  <li>The same RAG pipeline is shown everywhere: Documents, Chunks, Embeddings, Vector database, then Question, Retrieve, Context, Generate. The 6+ repeated "put the steps in order" questions are cut down.</li>
+</ul>
+</div>
+
+<h2>How it was checked</h2>
+<ul>
+  <li>Every lesson has concept (teaching) screens, questions and a story card; no screen is empty.</li>
+  <li>An automated validator reports 0 errors across all 4 units.</li>
+  <li>Every question was run through the app's own marking rules (229 checks passed); the fixed question types were also rendered to confirm they display.</li>
+  <li>All app tests pass (184). Before writing, the database was checked to make sure nobody had edited these lessons since the backup; after writing, every row was read back and matches exactly.</li>
+  <li>An untouched backup of the original World 2 is kept, so the change can be undone.</li>
+</ul>
+
+<h2>Still to do</h2>
+<ul>
+  <li><b>Story videos:</b> replace the 19 temporary story cards with story videos (planned for the next few days).</li>
+  <li><b>Audio:</b> World 2 has no narration yet. It all still needs generating.</li>
+  <li><b>Pictures:</b> almost no World 2 screen has an image. The most useful would be one RAG pipeline diagram, a noise-to-image strip (2.4), the token split (3.2) and the "map of meaning" (3.6).</li>
+  <li><b>Image check:</b> a few screens kept their old picture under new text (1.4, 1.5, 1.6, 1.8, 3.4) and should be looked at.</li>
+  <li><b>App update:</b> the option shuffle ships with the next app release. Until then, the stored answers are already mixed, so the quiz can't be passed by always tapping A.</li>
+</ul>
+
+<p class="footer">Full screen-by-screen changelog: world2-fix/CHANGES_unit1.md to CHANGES_unit4.md (about 400 rows).</p>
+</body></html>

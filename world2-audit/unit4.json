@@ -1,0 +1,1912 @@
+{
+ "unitNumber": 4,
+ "module": {
+  "id": "mod_627598",
+  "title": "Unit 4",
+  "description": "Beginner|lessons:les_627599,les_627600,les_627601,les_627602,les_627603,les_627604,les_627605,les_627606,les_627607,les_627608",
+  "sort_order": 6
+ },
+ "lessons": [
+  {
+   "id": "les_627599",
+   "title": "Why Does AI Need External Information?",
+   "description": "",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 0,
+   "challenges": [
+    {
+     "id": "scr_1790468627599_ek9xa",
+     "type": "content_screen",
+     "badge": "START",
+     "heading": "AI Does Not Know Everything",
+     "subheading": "Sometimes it needs information",
+     "contentBody": "A language model learns patterns from its training data, but a question may require information that is new, private, or not included in what the model knows.",
+     "contentScreen": {
+      "badge": "START",
+      "quote": "",
+      "heading": "AI Does Not Know Everything",
+      "mediaUrl": "",
+      "subheading": "Sometimes it needs information",
+      "contentBody": "A language model learns patterns from its training data, but a question may require information that is new, private, or not included in what the model knows.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468627600_c8mf9",
+     "type": "c1_multiple_choice",
+     "options": [
+      "The answer may depend on information outside what the model can use",
+      "The model cannot process any language",
+      "The model only works with images",
+      "External information automatically makes every answer correct"
+     ],
+     "question": "Why might an AI model need external information?",
+     "explanation": "Some questions require information that is new, private, or outside the model's available knowledge.",
+     "correctAnswer": "The answer may depend on information outside what the model can use"
+    },
+    {
+     "id": "scr_1790468627601_nu351",
+     "type": "content_screen",
+     "badge": "EXAMPLE",
+     "heading": "Imagine a School Assistant",
+     "subheading": "The answer is in a document",
+     "contentBody": "Suppose you ask an AI, 'When does our school library close?' The answer may be inside the school's latest policy document.",
+     "contentScreen": {
+      "badge": "EXAMPLE",
+      "quote": "",
+      "heading": "Imagine a School Assistant",
+      "mediaUrl": "",
+      "subheading": "The answer is in a document",
+      "contentBody": "Suppose you ask an AI, 'When does our school library close?' The answer may be inside the school's latest policy document.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468627602_9q42l",
+     "type": "c1_multiple_choice",
+     "options": [
+      "The school's current library policy",
+      "A random recipe",
+      "An unrelated news article",
+      "A list of movie names"
+     ],
+     "question": "What would help the AI answer the library question?",
+     "explanation": "The current policy contains information directly related to the question.",
+     "correctAnswer": "The school's current library policy"
+    },
+    {
+     "id": "scr_1790468627603_s48hd",
+     "type": "content_screen",
+     "badge": "KEY IDEA",
+     "heading": "Find Information First",
+     "subheading": "Then answer",
+     "contentBody": "One approach is to first find relevant information and then give that information to the AI model as context.",
+     "contentScreen": {
+      "badge": "KEY IDEA",
+      "quote": "",
+      "heading": "Find Information First",
+      "mediaUrl": "",
+      "subheading": "Then answer",
+      "contentBody": "One approach is to first find relevant information and then give that information to the AI model as context.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468627604_yx847",
+     "type": "c2_fill_in_blank",
+     "options": [
+      "context",
+      "hardware",
+      "pixels",
+      "passwords"
+     ],
+     "question": "A system can first find relevant information and give it to the AI as [BLANK].",
+     "correctAnswer": "context"
+    },
+    {
+     "id": "scr_1790468627605_y1xo2",
+     "type": "c9_true_false",
+     "options": [
+      "True",
+      "False"
+     ],
+     "question": "Every question can always be answered correctly using only the model's internal knowledge.",
+     "correctAnswer": "False"
+    },
+    {
+     "id": "scr_1790468627606_i6jta",
+     "type": "content_screen",
+     "badge": "MEMORY HOOK",
+     "heading": "The Big Idea",
+     "subheading": "Search first, answer second",
+     "contentBody": "Modern AI systems can combine search or retrieval with language generation. This idea leads us to Retrieval-Augmented Generation.",
+     "contentScreen": {
+      "badge": "MEMORY HOOK",
+      "quote": "",
+      "heading": "The Big Idea",
+      "mediaUrl": "",
+      "subheading": "Search first, answer second",
+      "contentBody": "Modern AI systems can combine search or retrieval with language generation. This idea leads us to Retrieval-Augmented Generation.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "les_627600",
+   "title": "What Is RAG?",
+   "description": "",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 1,
+   "challenges": [
+    {
+     "id": "scr_1790468627699_5ebaj",
+     "type": "content_screen",
+     "badge": "DEFINITION",
+     "heading": "Meet RAG",
+     "subheading": "Retrieval-Augmented Generation",
+     "contentBody": "RAG stands for Retrieval-Augmented Generation. It is a system that retrieves useful information and gives it to an AI model before the model generates an answer.",
+     "contentScreen": {
+      "badge": "DEFINITION",
+      "quote": "",
+      "heading": "Meet RAG",
+      "mediaUrl": "",
+      "subheading": "Retrieval-Augmented Generation",
+      "contentBody": "RAG stands for Retrieval-Augmented Generation. It is a system that retrieves useful information and gives it to an AI model before the model generates an answer.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468627700_az8na",
+     "type": "c1_multiple_choice",
+     "options": [
+      "Retrieval-Augmented Generation",
+      "Random Answer Generator",
+      "Rapid AI Guidance",
+      "Retrained Automatic Generation"
+     ],
+     "question": "What does RAG stand for?",
+     "explanation": "RAG means Retrieval-Augmented Generation.",
+     "correctAnswer": "Retrieval-Augmented Generation"
+    },
+    {
+     "id": "scr_1790468627701_nprg0",
+     "type": "c2_fill_in_blank",
+     "options": [
+      "context",
+      "code",
+      "pixels",
+      "noise"
+     ],
+     "question": "RAG retrieves useful information and gives it to the AI as [BLANK].",
+     "correctAnswer": "context"
+    },
+    {
+     "id": "scr_1790468627702_k0kj4",
+     "type": "content_screen",
+     "badge": "CORE IDEA",
+     "heading": "RAG Has Two Main Ideas",
+     "subheading": "Retrieve + Generate",
+     "contentBody": "First, the system retrieves useful information. Then, the language model uses that information to generate an answer.",
+     "contentScreen": {
+      "badge": "CORE IDEA",
+      "quote": "",
+      "heading": "RAG Has Two Main Ideas",
+      "mediaUrl": "",
+      "subheading": "Retrieve + Generate",
+      "contentBody": "First, the system retrieves useful information. Then, the language model uses that information to generate an answer.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468627703_siwz1",
+     "type": "c4_concept_matcher",
+     "pairs": [
+      {
+       "left": "Retrieval",
+       "right": "Find useful information"
+      },
+      {
+       "left": "Generation",
+       "right": "Create the answer"
+      }
+     ],
+     "question": "Match each part of RAG with its job."
+    },
+    {
+     "id": "scr_1790468627704_nt05k",
+     "type": "c7_sequence_builder",
+     "steps": [
+      "User asks a question",
+      "System retrieves relevant information",
+      "Information is given to the AI model",
+      "AI generates an answer"
+     ],
+     "question": "Put the basic RAG process in order.",
+     "correctOrder": [
+      "User asks a question",
+      "System retrieves relevant information",
+      "Information is given to the AI model",
+      "AI generates an answer"
+     ]
+    },
+    {
+     "id": "scr_1790468627705_5t5zi",
+     "type": "content_screen",
+     "badge": "IMPORTANT",
+     "heading": "RAG Does Not Retrain the Model",
+     "subheading": "This is important",
+     "contentBody": "RAG gives information to the model during a request. It does not normally retrain the model or permanently change its weights.",
+     "contentScreen": {
+      "badge": "IMPORTANT",
+      "quote": "",
+      "heading": "RAG Does Not Retrain the Model",
+      "mediaUrl": "",
+      "subheading": "This is important",
+      "contentBody": "RAG gives information to the model during a request. It does not normally retrain the model or permanently change its weights.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468627706_arzqf",
+     "type": "c9_true_false",
+     "options": [
+      "True",
+      "False"
+     ],
+     "question": "RAG normally retrains the language model every time it retrieves information.",
+     "correctAnswer": "False"
+    },
+    {
+     "id": "scr_1790468627707_9yo5u",
+     "type": "c1_multiple_choice",
+     "options": [
+      "Find useful information, give it to the model, then generate",
+      "Train the model again for every question",
+      "Only search the internet and show the results",
+      "Convert every document into an image"
+     ],
+     "question": "What is the simplest way to remember RAG?",
+     "explanation": "RAG combines retrieval with generation.",
+     "correctAnswer": "Find useful information, give it to the model, then generate"
+    },
+    {
+     "id": "scr_1790468627708_kz9su",
+     "type": "content_screen",
+     "badge": "MEMORY HOOK",
+     "heading": "Remember",
+     "subheading": "RAG = retrieve + generate",
+     "contentBody": "RAG retrieves relevant information and gives it to a language model so the model can use that information while generating an answer.",
+     "contentScreen": {
+      "badge": "MEMORY HOOK",
+      "quote": "",
+      "heading": "Remember",
+      "mediaUrl": "",
+      "subheading": "RAG = retrieve + generate",
+      "contentBody": "RAG retrieves relevant information and gives it to a language model so the model can use that information while generating an answer.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "les_627601",
+   "title": "How Does RAG Use Documents?",
+   "description": "",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 2,
+   "challenges": [
+    {
+     "id": "scr_1790468627799_jll6p",
+     "type": "content_screen",
+     "badge": "START",
+     "heading": "Give AI Your Knowledge",
+     "subheading": "Documents can become useful context",
+     "contentBody": "A RAG system can work with documents such as notes, manuals, school material, company documents, or FAQs.",
+     "contentScreen": {
+      "badge": "START",
+      "quote": "",
+      "heading": "Give AI Your Knowledge",
+      "mediaUrl": "",
+      "subheading": "Documents can become useful context",
+      "contentBody": "A RAG system can work with documents such as notes, manuals, school material, company documents, or FAQs.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468627800_nk5ii",
+     "type": "c1_multiple_choice",
+     "options": [
+      "A company's internal help document",
+      "Only the model's screen",
+      "Only a keyboard",
+      "A computer mouse"
+     ],
+     "question": "Which could be a source for a RAG system?",
+     "explanation": "RAG systems can retrieve information from collections of documents.",
+     "correctAnswer": "A company's internal help document"
+    },
+    {
+     "id": "scr_1790468627801_wpqso",
+     "type": "content_screen",
+     "badge": "PROBLEM",
+     "heading": "But Documents Are Large",
+     "subheading": "A 100-page file is a lot of information",
+     "contentBody": "Giving an entire large document to the model for every question may be inefficient. A RAG system needs a way to find the useful parts.",
+     "contentScreen": {
+      "badge": "PROBLEM",
+      "quote": "",
+      "heading": "But Documents Are Large",
+      "mediaUrl": "",
+      "subheading": "A 100-page file is a lot of information",
+      "contentBody": "Giving an entire large document to the model for every question may be inefficient. A RAG system needs a way to find the useful parts.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468627802_gav7e",
+     "type": "c1_multiple_choice",
+     "options": [
+      "To find the parts of the documents that are useful for the question",
+      "To make documents colorful",
+      "To permanently train the model",
+      "To delete information from the documents"
+     ],
+     "question": "Why does a RAG system need retrieval?",
+     "explanation": "Retrieval helps select relevant information instead of using everything.",
+     "correctAnswer": "To find the parts of the documents that are useful for the question"
+    },
+    {
+     "id": "scr_1790468627803_ukwbv",
+     "type": "content_screen",
+     "badge": "NEW CONCEPT",
+     "heading": "Break Documents Into Chunks",
+     "subheading": "Smaller pieces are easier to retrieve",
+     "contentBody": "A document can be divided into smaller sections called chunks. The system can then search these chunks for relevant information.",
+     "contentScreen": {
+      "badge": "NEW CONCEPT",
+      "quote": "",
+      "heading": "Break Documents Into Chunks",
+      "mediaUrl": "",
+      "subheading": "Smaller pieces are easier to retrieve",
+      "contentBody": "A document can be divided into smaller sections called chunks. The system can then search these chunks for relevant information.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468627804_m3xfp",
+     "type": "c2_fill_in_blank",
+     "options": [
+      "chunks",
+      "tokens",
+      "screens",
+      "pixels"
+     ],
+     "question": "A large document can be divided into smaller pieces called [BLANK].",
+     "correctAnswer": "chunks"
+    },
+    {
+     "id": "scr_1790468627805_0xi5j",
+     "type": "content_screen",
+     "badge": "EXAMPLE",
+     "heading": "Chunking",
+     "subheading": "A simple example",
+     "contentBody": "Imagine a 50-page science guide. Instead of treating it as one giant block, a system can split it into smaller sections such as chapters, topics, or passages.",
+     "contentScreen": {
+      "badge": "EXAMPLE",
+      "quote": "",
+      "heading": "Chunking",
+      "mediaUrl": "",
+      "subheading": "A simple example",
+      "contentBody": "Imagine a 50-page science guide. Instead of treating it as one giant block, a system can split it into smaller sections such as chapters, topics, or passages.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468627806_z7rd0",
+     "type": "c4_concept_matcher",
+     "pairs": [
+      {
+       "left": "Document",
+       "right": "A larger source of information"
+      },
+      {
+       "left": "Chunk",
+       "right": "A smaller piece of a document"
+      },
+      {
+       "left": "Retrieval",
+       "right": "Finding useful pieces"
+      }
+     ],
+     "question": "Match the term with its role."
+    },
+    {
+     "id": "scr_1790468627807_4qrrr",
+     "type": "c7_sequence_builder",
+     "steps": [
+      "Start with a document",
+      "Split the document into chunks",
+      "Represent the chunks for searching",
+      "Retrieve relevant chunks"
+     ],
+     "question": "Put these document preparation steps in order.",
+     "correctOrder": [
+      "Start with a document",
+      "Split the document into chunks",
+      "Represent the chunks for searching",
+      "Retrieve relevant chunks"
+     ]
+    },
+    {
+     "id": "scr_1790468627808_nc0w7",
+     "type": "c9_true_false",
+     "options": [
+      "True",
+      "False"
+     ],
+     "question": "Chunking means dividing a large document into smaller pieces.",
+     "correctAnswer": "True"
+    },
+    {
+     "id": "scr_1790468627809_28or3",
+     "type": "content_screen",
+     "badge": "MEMORY HOOK",
+     "heading": "Remember",
+     "subheading": "Documents → chunks",
+     "contentBody": "RAG systems often break large documents into smaller chunks so relevant information can be found more easily.",
+     "contentScreen": {
+      "badge": "MEMORY HOOK",
+      "quote": "",
+      "heading": "Remember",
+      "mediaUrl": "",
+      "subheading": "Documents → chunks",
+      "contentBody": "RAG systems often break large documents into smaller chunks so relevant information can be found more easily.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "les_627602",
+   "title": "How Does RAG Retrieve Information?",
+   "description": "",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 3,
+   "challenges": [
+    {
+     "id": "scr_1790468627899_ye0vg",
+     "type": "content_screen",
+     "badge": "START",
+     "heading": "Finding the Right Chunk",
+     "subheading": "Search happens before generation",
+     "contentBody": "When a user asks a question, the RAG system needs to find which chunks contain information related to that question.",
+     "contentScreen": {
+      "badge": "START",
+      "quote": "",
+      "heading": "Finding the Right Chunk",
+      "mediaUrl": "",
+      "subheading": "Search happens before generation",
+      "contentBody": "When a user asks a question, the RAG system needs to find which chunks contain information related to that question.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468627900_33srj",
+     "type": "content_screen",
+     "badge": "CONNECTION",
+     "heading": "Turn the Query Into Meaning",
+     "subheading": "Embeddings return",
+     "contentBody": "The user's question can be converted into an embedding. Stored document chunks can also have embeddings.",
+     "contentScreen": {
+      "badge": "CONNECTION",
+      "quote": "",
+      "heading": "Turn the Query Into Meaning",
+      "mediaUrl": "",
+      "subheading": "Embeddings return",
+      "contentBody": "The user's question can be converted into an embedding. Stored document chunks can also have embeddings.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468627901_2mnf3",
+     "type": "c1_multiple_choice",
+     "options": [
+      "They allow the system to compare representations of meaning",
+      "They automatically write the final answer",
+      "They replace all documents",
+      "They guarantee every retrieved chunk is correct"
+     ],
+     "question": "Why can embeddings help RAG retrieve information?",
+     "explanation": "Embeddings allow the system to compare the meaning of a query with stored information.",
+     "correctAnswer": "They allow the system to compare representations of meaning"
+    },
+    {
+     "id": "scr_1790468627902_hvhrz",
+     "type": "content_screen",
+     "badge": "RETRIEVE",
+     "heading": "Compare the Query With Chunks",
+     "subheading": "Which chunks are related?",
+     "contentBody": "The system compares the query representation with representations of stored chunks and identifies chunks that are similar or relevant.",
+     "contentScreen": {
+      "badge": "RETRIEVE",
+      "quote": "",
+      "heading": "Compare the Query With Chunks",
+      "mediaUrl": "",
+      "subheading": "Which chunks are related?",
+      "contentBody": "The system compares the query representation with representations of stored chunks and identifies chunks that are similar or relevant.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468627903_p3vs5",
+     "type": "c4_concept_matcher",
+     "pairs": [
+      {
+       "left": "Query",
+       "right": "What the user asks"
+      },
+      {
+       "left": "Embedding",
+       "right": "Numerical representation"
+      },
+      {
+       "left": "Chunk",
+       "right": "A piece of stored information"
+      },
+      {
+       "left": "Similarity",
+       "right": "How closely representations are related"
+      }
+     ],
+     "question": "Match each part of the retrieval process."
+    },
+    {
+     "id": "scr_1790468627904_wwwu1",
+     "type": "c7_sequence_builder",
+     "steps": [
+      "User asks a question",
+      "Question is represented as an embedding",
+      "The embedding is compared with stored chunk embeddings",
+      "Relevant chunks are selected"
+     ],
+     "question": "Put the retrieval process in order.",
+     "correctOrder": [
+      "User asks a question",
+      "Question is represented as an embedding",
+      "The embedding is compared with stored chunk embeddings",
+      "Relevant chunks are selected"
+     ]
+    },
+    {
+     "id": "scr_1790468627905_rlbfj",
+     "type": "c2_fill_in_blank",
+     "options": [
+      "question",
+      "screen",
+      "keyboard",
+      "font"
+     ],
+     "question": "RAG retrieves information by looking for chunks that are relevant to the user's [BLANK].",
+     "correctAnswer": "question"
+    },
+    {
+     "id": "scr_1790468627906_4qzsz",
+     "type": "content_screen",
+     "badge": "KEY IDEA",
+     "heading": "Top Results",
+     "subheading": "Usually, only useful chunks continue",
+     "contentBody": "A retrieval system can select the most relevant chunks instead of sending every stored document to the model.",
+     "contentScreen": {
+      "badge": "KEY IDEA",
+      "quote": "",
+      "heading": "Top Results",
+      "mediaUrl": "",
+      "subheading": "Usually, only useful chunks continue",
+      "contentBody": "A retrieval system can select the most relevant chunks instead of sending every stored document to the model.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468627907_7698q",
+     "type": "c1_multiple_choice",
+     "options": [
+      "To give the model focused information for the question",
+      "To hide all information from the model",
+      "To permanently delete other documents",
+      "To make the model forget its language ability"
+     ],
+     "question": "Why might a RAG system retrieve only a few relevant chunks?",
+     "explanation": "Relevant chunks provide focused context for the generation step.",
+     "correctAnswer": "To give the model focused information for the question"
+    },
+    {
+     "id": "scr_1790468627908_awy5a",
+     "type": "content_screen",
+     "badge": "MEMORY HOOK",
+     "heading": "Remember",
+     "subheading": "Retrieve what matters",
+     "contentBody": "RAG uses retrieval to find relevant pieces of stored information before asking the language model to generate an answer.",
+     "contentScreen": {
+      "badge": "MEMORY HOOK",
+      "quote": "",
+      "heading": "Remember",
+      "mediaUrl": "",
+      "subheading": "Retrieve what matters",
+      "contentBody": "RAG uses retrieval to find relevant pieces of stored information before asking the language model to generate an answer.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "les_627603",
+   "title": "What Is a Vector Database?",
+   "description": "",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 4,
+   "challenges": [
+    {
+     "id": "scr_1790468627999_905b3",
+     "type": "content_screen",
+     "badge": "START",
+     "heading": "Where Do Embeddings Go?",
+     "subheading": "We need somewhere to store them",
+     "contentBody": "RAG systems often need to store many embeddings so they can search through them efficiently.",
+     "contentScreen": {
+      "badge": "START",
+      "quote": "",
+      "heading": "Where Do Embeddings Go?",
+      "mediaUrl": "",
+      "subheading": "We need somewhere to store them",
+      "contentBody": "RAG systems often need to store many embeddings so they can search through them efficiently.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468628000_gud3u",
+     "type": "content_screen",
+     "badge": "DEFINITION",
+     "heading": "What Is a Vector Database?",
+     "subheading": "A database built for vector search",
+     "contentBody": "A vector database stores vectors and supports searching for vectors that are similar to a query vector.",
+     "contentScreen": {
+      "badge": "DEFINITION",
+      "quote": "",
+      "heading": "What Is a Vector Database?",
+      "mediaUrl": "",
+      "subheading": "A database built for vector search",
+      "contentBody": "A vector database stores vectors and supports searching for vectors that are similar to a query vector.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468628001_lly0d",
+     "type": "c1_multiple_choice",
+     "options": [
+      "Storing vectors and searching for similar vectors",
+      "Only storing photographs",
+      "Writing the final AI answer",
+      "Training every language model from scratch"
+     ],
+     "question": "What is a vector database used for?",
+     "explanation": "Vector databases are designed to store and search vector representations.",
+     "correctAnswer": "Storing vectors and searching for similar vectors"
+    },
+    {
+     "id": "scr_1790468628002_tj8mn",
+     "type": "c2_fill_in_blank",
+     "options": [
+      "vectors",
+      "screens",
+      "passwords",
+      "keyboards"
+     ],
+     "question": "A vector database can store [BLANK] and help search for similar ones.",
+     "correctAnswer": "vectors"
+    },
+    {
+     "id": "scr_1790468628003_kgctc",
+     "type": "content_screen",
+     "badge": "PIPELINE",
+     "heading": "RAG Storage Flow",
+     "subheading": "Documents become searchable",
+     "contentBody": "Documents can be split into chunks. The chunks can be converted into embeddings. Those embeddings can then be stored for retrieval.",
+     "contentScreen": {
+      "badge": "PIPELINE",
+      "quote": "",
+      "heading": "RAG Storage Flow",
+      "mediaUrl": "",
+      "subheading": "Documents become searchable",
+      "contentBody": "Documents can be split into chunks. The chunks can be converted into embeddings. Those embeddings can then be stored for retrieval.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468628004_bl0pm",
+     "type": "c7_sequence_builder",
+     "steps": [
+      "Start with documents",
+      "Split documents into chunks",
+      "Create embeddings for the chunks",
+      "Store the embeddings for retrieval"
+     ],
+     "question": "Put the basic storage process in order.",
+     "correctOrder": [
+      "Start with documents",
+      "Split documents into chunks",
+      "Create embeddings for the chunks",
+      "Store the embeddings for retrieval"
+     ]
+    },
+    {
+     "id": "scr_1790468628005_tsyy0",
+     "type": "c4_concept_matcher",
+     "pairs": [
+      {
+       "left": "Document",
+       "right": "Source information"
+      },
+      {
+       "left": "Chunk",
+       "right": "Smaller piece of the document"
+      },
+      {
+       "left": "Embedding",
+       "right": "Numerical representation"
+      },
+      {
+       "left": "Vector database",
+       "right": "Stores and searches vector representations"
+      }
+     ],
+     "question": "Match each component with its role."
+    },
+    {
+     "id": "scr_1790468628006_vhg30",
+     "type": "content_screen",
+     "badge": "RETRIEVAL",
+     "heading": "Then a User Asks a Question",
+     "subheading": "Search the stored representations",
+     "contentBody": "The question is converted into an embedding. The system searches the stored vectors for relevant matches.",
+     "contentScreen": {
+      "badge": "RETRIEVAL",
+      "quote": "",
+      "heading": "Then a User Asks a Question",
+      "mediaUrl": "",
+      "subheading": "Search the stored representations",
+      "contentBody": "The question is converted into an embedding. The system searches the stored vectors for relevant matches.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468628007_67rb2",
+     "type": "c1_multiple_choice",
+     "options": [
+      "The query can be represented as a vector and compared with stored vectors",
+      "Every document must always be sent to the model",
+      "The documents are automatically deleted",
+      "The model is retrained from scratch"
+     ],
+     "question": "What happens when the user asks a question in this system?",
+     "explanation": "Vector search can compare the query representation with stored document representations.",
+     "correctAnswer": "The query can be represented as a vector and compared with stored vectors"
+    },
+    {
+     "id": "scr_1790468628008_evvyy",
+     "type": "c9_true_false",
+     "options": [
+      "True",
+      "False"
+     ],
+     "question": "A vector database itself is the language model that writes the final answer.",
+     "correctAnswer": "False"
+    },
+    {
+     "id": "scr_1790468628009_bz9us",
+     "type": "content_screen",
+     "badge": "MEMORY HOOK",
+     "heading": "Remember",
+     "subheading": "Store → search → retrieve",
+     "contentBody": "A vector database can store embeddings and help a RAG system find information with similar meaning.",
+     "contentScreen": {
+      "badge": "MEMORY HOOK",
+      "quote": "",
+      "heading": "Remember",
+      "mediaUrl": "",
+      "subheading": "Store → search → retrieve",
+      "contentBody": "A vector database can store embeddings and help a RAG system find information with similar meaning.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "les_627604",
+   "title": "How Does RAG Generate an Answer?",
+   "description": "",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 5,
+   "challenges": [
+    {
+     "id": "scr_1790468628099_6q8oz",
+     "type": "content_screen",
+     "badge": "START",
+     "heading": "We Found the Information",
+     "subheading": "Now what?",
+     "contentBody": "Retrieval is only one part of RAG. The retrieved information now needs to be given to the language model.",
+     "contentScreen": {
+      "badge": "START",
+      "quote": "",
+      "heading": "We Found the Information",
+      "mediaUrl": "",
+      "subheading": "Now what?",
+      "contentBody": "Retrieval is only one part of RAG. The retrieved information now needs to be given to the language model.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468628100_wfedu",
+     "type": "content_screen",
+     "badge": "STEP 1",
+     "heading": "Retrieved Information Becomes Context",
+     "subheading": "Give the model useful material",
+     "contentBody": "The relevant chunks retrieved from the knowledge source can be placed into the model's context along with the user's question.",
+     "contentScreen": {
+      "badge": "STEP 1",
+      "quote": "",
+      "heading": "Retrieved Information Becomes Context",
+      "mediaUrl": "",
+      "subheading": "Give the model useful material",
+      "contentBody": "The relevant chunks retrieved from the knowledge source can be placed into the model's context along with the user's question.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468628101_xea7s",
+     "type": "c1_multiple_choice",
+     "options": [
+      "They can be provided to the language model as context",
+      "They are always deleted",
+      "They are turned into computer hardware",
+      "They automatically become new model weights"
+     ],
+     "question": "What happens to useful retrieved chunks in a RAG system?",
+     "explanation": "Retrieved information is used as context for generation.",
+     "correctAnswer": "They can be provided to the language model as context"
+    },
+    {
+     "id": "scr_1790468628102_ocxqb",
+     "type": "content_screen",
+     "badge": "STEP 2",
+     "heading": "The Model Uses the Context",
+     "subheading": "Question + useful information",
+     "contentBody": "The language model receives the question together with the retrieved context and uses both while generating its response.",
+     "contentScreen": {
+      "badge": "STEP 2",
+      "quote": "",
+      "heading": "The Model Uses the Context",
+      "mediaUrl": "",
+      "subheading": "Question + useful information",
+      "contentBody": "The language model receives the question together with the retrieved context and uses both while generating its response.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468628103_h1uh9",
+     "type": "c7_sequence_builder",
+     "steps": [
+      "Retrieve relevant chunks",
+      "Place the chunks into the available context",
+      "Give the question and context to the model",
+      "Generate the answer"
+     ],
+     "question": "Put the answer-generation part of RAG in order.",
+     "correctOrder": [
+      "Retrieve relevant chunks",
+      "Place the chunks into the available context",
+      "Give the question and context to the model",
+      "Generate the answer"
+     ]
+    },
+    {
+     "id": "scr_1790468628104_ff476",
+     "type": "content_screen",
+     "badge": "EXAMPLE",
+     "heading": "A Simple Example",
+     "subheading": "School policy assistant",
+     "contentBody": "Student: 'Can I bring a calculator?' RAG retrieves the relevant exam-policy section. The model reads that context and generates an answer based on it.",
+     "contentScreen": {
+      "badge": "EXAMPLE",
+      "quote": "",
+      "heading": "A Simple Example",
+      "mediaUrl": "",
+      "subheading": "School policy assistant",
+      "contentBody": "Student: 'Can I bring a calculator?' RAG retrieves the relevant exam-policy section. The model reads that context and generates an answer based on it.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468628105_x302e",
+     "type": "c1_multiple_choice",
+     "options": [
+      "It contains information related to the student's question",
+      "It makes the AI's screen larger",
+      "It trains the model permanently",
+      "It changes the student's question"
+     ],
+     "question": "Why is the exam-policy chunk useful in this example?",
+     "explanation": "Relevant retrieved context gives the model information connected to the question.",
+     "correctAnswer": "It contains information related to the student's question"
+    },
+    {
+     "id": "scr_1790468628106_rnks1",
+     "type": "content_screen",
+     "badge": "BIG PICTURE",
+     "heading": "The Complete RAG Loop",
+     "subheading": "From question to answer",
+     "contentBody": "Question → retrieve relevant information → add it as context → generate an answer.",
+     "contentScreen": {
+      "badge": "BIG PICTURE",
+      "quote": "",
+      "heading": "The Complete RAG Loop",
+      "mediaUrl": "",
+      "subheading": "From question to answer",
+      "contentBody": "Question → retrieve relevant information → add it as context → generate an answer.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468628107_ytv0p",
+     "type": "c6_timeline_sort",
+     "items": [
+      "User asks a question",
+      "System retrieves relevant information",
+      "Retrieved information becomes context",
+      "Language model generates an answer"
+     ],
+     "question": "Put the complete RAG process in order.",
+     "correctOrder": [
+      "User asks a question",
+      "System retrieves relevant information",
+      "Retrieved information becomes context",
+      "Language model generates an answer"
+     ]
+    },
+    {
+     "id": "scr_1790468628108_ksmgu",
+     "type": "c9_true_false",
+     "options": [
+      "True",
+      "False"
+     ],
+     "question": "In RAG, retrieval happens before the model uses the retrieved information to generate the answer.",
+     "correctAnswer": "True"
+    },
+    {
+     "id": "scr_1790468628109_4vq7k",
+     "type": "content_screen",
+     "badge": "MEMORY HOOK",
+     "heading": "Remember",
+     "subheading": "Retrieve → context → generate",
+     "contentBody": "RAG connects information retrieval with language generation so the model can use relevant external information while answering.",
+     "contentScreen": {
+      "badge": "MEMORY HOOK",
+      "quote": "",
+      "heading": "Remember",
+      "mediaUrl": "",
+      "subheading": "Retrieve → context → generate",
+      "contentBody": "RAG connects information retrieval with language generation so the model can use relevant external information while answering.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "les_627605",
+   "title": "What Does Grounding Mean?",
+   "description": "",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 6,
+   "challenges": [
+    {
+     "id": "scr_1790468628199_i48kl",
+     "type": "content_screen",
+     "badge": "START",
+     "heading": "Can We Support the Answer?",
+     "subheading": "Where did the information come from?",
+     "contentBody": "When an AI answer is based on retrieved information, we can connect the answer to the information that supports it.",
+     "contentScreen": {
+      "badge": "START",
+      "quote": "",
+      "heading": "Can We Support the Answer?",
+      "mediaUrl": "",
+      "subheading": "Where did the information come from?",
+      "contentBody": "When an AI answer is based on retrieved information, we can connect the answer to the information that supports it.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468628200_x7xv1",
+     "type": "content_screen",
+     "badge": "DEFINITION",
+     "heading": "What Is Grounding?",
+     "subheading": "Connect the answer to information",
+     "contentBody": "Grounding means generating an answer using relevant information from a source rather than relying only on unsupported generation.",
+     "contentScreen": {
+      "badge": "DEFINITION",
+      "quote": "",
+      "heading": "What Is Grounding?",
+      "mediaUrl": "",
+      "subheading": "Connect the answer to information",
+      "contentBody": "Grounding means generating an answer using relevant information from a source rather than relying only on unsupported generation.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468628201_hwugp",
+     "type": "c1_multiple_choice",
+     "options": [
+      "Connecting an answer to relevant supporting information",
+      "Making the AI physically touch the ground",
+      "Deleting the model's training data",
+      "Making every answer extremely long"
+     ],
+     "question": "What does grounding mean in an AI system?",
+     "explanation": "Grounding connects generated responses with relevant information from a source.",
+     "correctAnswer": "Connecting an answer to relevant supporting information"
+    },
+    {
+     "id": "scr_1790468628202_4wc90",
+     "type": "content_screen",
+     "badge": "WHY IT MATTERS",
+     "heading": "Why Does Grounding Matter?",
+     "subheading": "It gives the answer something to rely on",
+     "contentBody": "If an AI answers a question using relevant source information, the user has a clearer basis for understanding where the answer came from.",
+     "contentScreen": {
+      "badge": "WHY IT MATTERS",
+      "quote": "",
+      "heading": "Why Does Grounding Matter?",
+      "mediaUrl": "",
+      "subheading": "It gives the answer something to rely on",
+      "contentBody": "If an AI answers a question using relevant source information, the user has a clearer basis for understanding where the answer came from.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468628203_tnb0f",
+     "type": "c1_multiple_choice",
+     "options": [
+      "An answer that points to the relevant school policy",
+      "An answer that gives a confident guess with no source",
+      "An answer unrelated to the question",
+      "An answer made from random information"
+     ],
+     "question": "Which answer is better supported?",
+     "explanation": "The policy provides supporting information for the answer.",
+     "correctAnswer": "An answer that points to the relevant school policy"
+    },
+    {
+     "id": "scr_1790468628204_9oeyw",
+     "type": "content_screen",
+     "badge": "EXAMPLE",
+     "heading": "Citations Can Help",
+     "subheading": "Show the source",
+     "contentBody": "A RAG application can show which document or source supplied the retrieved information. This can help users inspect the basis of an answer.",
+     "contentScreen": {
+      "badge": "EXAMPLE",
+      "quote": "",
+      "heading": "Citations Can Help",
+      "mediaUrl": "",
+      "subheading": "Show the source",
+      "contentBody": "A RAG application can show which document or source supplied the retrieved information. This can help users inspect the basis of an answer.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468628205_bundu",
+     "type": "c4_concept_matcher",
+     "pairs": [
+      {
+       "left": "Source",
+       "right": "Where information comes from"
+      },
+      {
+       "left": "Retrieved chunk",
+       "right": "Relevant piece of source information"
+      },
+      {
+       "left": "Citation",
+       "right": "A reference showing the supporting source"
+      }
+     ],
+     "question": "Match each idea with its role."
+    },
+    {
+     "id": "scr_1790468628206_5qyn2",
+     "type": "c9_true_false",
+     "options": [
+      "True",
+      "False"
+     ],
+     "question": "Showing a source can help a user inspect the information behind an AI answer.",
+     "correctAnswer": "True"
+    },
+    {
+     "id": "scr_1790468628207_t2e6r",
+     "type": "content_screen",
+     "badge": "IMPORTANT",
+     "heading": "Grounding Is Not Magic",
+     "subheading": "Bad retrieval can still cause problems",
+     "contentBody": "If the system retrieves irrelevant or incorrect information, the model may use that information too. Good retrieval is therefore important.",
+     "contentScreen": {
+      "badge": "IMPORTANT",
+      "quote": "",
+      "heading": "Grounding Is Not Magic",
+      "mediaUrl": "",
+      "subheading": "Bad retrieval can still cause problems",
+      "contentBody": "If the system retrieves irrelevant or incorrect information, the model may use that information too. Good retrieval is therefore important.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468628208_e4ucr",
+     "type": "c1_multiple_choice",
+     "options": [
+      "The generated answer may be less useful or incorrect",
+      "The answer is guaranteed to become perfect",
+      "The model automatically learns a new language",
+      "The document becomes permanently correct"
+     ],
+     "question": "What can happen if a RAG system retrieves irrelevant information?",
+     "explanation": "The model depends on the context it receives, so poor retrieval can hurt the answer.",
+     "correctAnswer": "The generated answer may be less useful or incorrect"
+    },
+    {
+     "id": "scr_1790468628209_pn0ku",
+     "type": "content_screen",
+     "badge": "MEMORY HOOK",
+     "heading": "Remember",
+     "subheading": "Grounded answers have support",
+     "contentBody": "Grounding connects AI generation to relevant source information. Good retrieval is essential for good grounding.",
+     "contentScreen": {
+      "badge": "MEMORY HOOK",
+      "quote": "",
+      "heading": "Remember",
+      "mediaUrl": "",
+      "subheading": "Grounded answers have support",
+      "contentBody": "Grounding connects AI generation to relevant source information. Good retrieval is essential for good grounding.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "les_627606",
+   "title": "RAG vs Fine-Tuning",
+   "description": "",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 7,
+   "challenges": [
+    {
+     "id": "scr_1790468628299_wc1tl",
+     "type": "content_screen",
+     "badge": "COMPARE",
+     "heading": "Two Ways to Adapt AI",
+     "subheading": "RAG and fine-tuning are different",
+     "contentBody": "RAG gives a model relevant information during a request. Fine-tuning changes the model by training it further on examples.",
+     "contentScreen": {
+      "badge": "COMPARE",
+      "quote": "",
+      "heading": "Two Ways to Adapt AI",
+      "mediaUrl": "",
+      "subheading": "RAG and fine-tuning are different",
+      "contentBody": "RAG gives a model relevant information during a request. Fine-tuning changes the model by training it further on examples.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468628300_xkzvk",
+     "type": "c4_concept_matcher",
+     "pairs": [
+      {
+       "left": "RAG",
+       "right": "Provides retrieved information as context"
+      },
+      {
+       "left": "Fine-tuning",
+       "right": "Further trains the model on examples"
+      }
+     ],
+     "question": "Match each approach with what it does."
+    },
+    {
+     "id": "scr_1790468628301_gmo8b",
+     "type": "c1_multiple_choice",
+     "options": [
+      "RAG",
+      "Fine-tuning",
+      "Screen recording",
+      "Image compression"
+     ],
+     "question": "Which approach is designed to retrieve current information from a document collection during a request?",
+     "explanation": "RAG retrieves information at request time and provides it as context.",
+     "correctAnswer": "RAG"
+    },
+    {
+     "id": "scr_1790468628302_jmh5l",
+     "type": "content_screen",
+     "badge": "RAG",
+     "heading": "RAG Changes the Context",
+     "subheading": "The model can use different information",
+     "contentBody": "With RAG, the same model can receive different retrieved documents for different questions.",
+     "contentScreen": {
+      "badge": "RAG",
+      "quote": "",
+      "heading": "RAG Changes the Context",
+      "mediaUrl": "",
+      "subheading": "The model can use different information",
+      "contentBody": "With RAG, the same model can receive different retrieved documents for different questions.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468628303_4qosc",
+     "type": "content_screen",
+     "badge": "FINE-TUNING",
+     "heading": "Fine-Tuning Changes the Model",
+     "subheading": "Learn from more examples",
+     "contentBody": "Fine-tuning trains a model further using a selected dataset so its behavior or capabilities can change.",
+     "contentScreen": {
+      "badge": "FINE-TUNING",
+      "quote": "",
+      "heading": "Fine-Tuning Changes the Model",
+      "mediaUrl": "",
+      "subheading": "Learn from more examples",
+      "contentBody": "Fine-tuning trains a model further using a selected dataset so its behavior or capabilities can change.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468628304_wzxp3",
+     "type": "c1_multiple_choice",
+     "options": [
+      "Further training a model on a selected set of examples",
+      "Searching a document without using a model",
+      "Changing the color of an AI application",
+      "Splitting a document into screens"
+     ],
+     "question": "Which statement describes fine-tuning?",
+     "explanation": "Fine-tuning involves additional training on selected examples.",
+     "correctAnswer": "Further training a model on a selected set of examples"
+    },
+    {
+     "id": "scr_1790468628305_h3wr3",
+     "type": "c5_bucket_sort",
+     "items": [
+      {
+       "text": "Retrieve a relevant company policy during a question",
+       "correctBucket": "RAG"
+      },
+      {
+       "text": "Give a model additional training examples",
+       "correctBucket": "Fine-tuning"
+      },
+      {
+       "text": "Add retrieved document chunks to the model's context",
+       "correctBucket": "RAG"
+      },
+      {
+       "text": "Train the model further on a selected dataset",
+       "correctBucket": "Fine-tuning"
+      }
+     ],
+     "buckets": [
+      "RAG",
+      "Fine-tuning"
+     ],
+     "question": "Sort each action into RAG or Fine-tuning."
+    },
+    {
+     "id": "scr_1790468628306_6zfue",
+     "type": "content_screen",
+     "badge": "IMPORTANT",
+     "heading": "They Can Also Work Together",
+     "subheading": "Not always one or the other",
+     "contentBody": "An AI application can use a fine-tuned model and also use RAG when it needs external information.",
+     "contentScreen": {
+      "badge": "IMPORTANT",
+      "quote": "",
+      "heading": "They Can Also Work Together",
+      "mediaUrl": "",
+      "subheading": "Not always one or the other",
+      "contentBody": "An AI application can use a fine-tuned model and also use RAG when it needs external information.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468628307_pwp5d",
+     "type": "c9_true_false",
+     "options": [
+      "True",
+      "False"
+     ],
+     "question": "RAG and fine-tuning are exactly the same process.",
+     "correctAnswer": "False"
+    },
+    {
+     "id": "scr_1790468628308_7353c",
+     "type": "c3_sentence_builder",
+     "options": [
+      "RAG",
+      "retrieves",
+      "information",
+      "while",
+      "fine-tuning",
+      "further",
+      "trains",
+      "a",
+      "model"
+     ],
+     "question": "Build the correct sentence.",
+     "correctAnswer": "RAG retrieves information while fine-tuning further trains a model"
+    },
+    {
+     "id": "scr_1790468628309_1r2vo",
+     "type": "content_screen",
+     "badge": "MEMORY HOOK",
+     "heading": "Remember",
+     "subheading": "Context vs training",
+     "contentBody": "RAG gives the model useful information during a request. Fine-tuning further trains the model.",
+     "contentScreen": {
+      "badge": "MEMORY HOOK",
+      "quote": "",
+      "heading": "Remember",
+      "mediaUrl": "",
+      "subheading": "Context vs training",
+      "contentBody": "RAG gives the model useful information during a request. Fine-tuning further trains the model.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "les_627607",
+   "title": "What Can Go Wrong With RAG?",
+   "description": "",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 8,
+   "challenges": [
+    {
+     "id": "scr_1790468628399_uvyu3",
+     "type": "content_screen",
+     "badge": "START",
+     "heading": "RAG Is Powerful",
+     "subheading": "But it is not perfect",
+     "contentBody": "RAG can improve access to useful information, but the whole system still depends on the quality of its documents, chunks, retrieval, and generation.",
+     "contentScreen": {
+      "badge": "START",
+      "quote": "",
+      "heading": "RAG Is Powerful",
+      "mediaUrl": "",
+      "subheading": "But it is not perfect",
+      "contentBody": "RAG can improve access to useful information, but the whole system still depends on the quality of its documents, chunks, retrieval, and generation.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468628400_dvpwv",
+     "type": "c1_multiple_choice",
+     "options": [
+      "The quality of the retrieved information",
+      "Only the color of the interface",
+      "Only the computer wallpaper",
+      "Only the user's keyboard"
+     ],
+     "question": "Which part can affect the quality of a RAG answer?",
+     "explanation": "Poor or irrelevant retrieved information can lead to poor answers.",
+     "correctAnswer": "The quality of the retrieved information"
+    },
+    {
+     "id": "scr_1790468628401_psaat",
+     "type": "content_screen",
+     "badge": "PROBLEM",
+     "heading": "Problem 1: Bad Documents",
+     "subheading": "Garbage in, problems out",
+     "contentBody": "If the source documents contain outdated, wrong, or incomplete information, retrieval cannot magically fix those problems.",
+     "contentScreen": {
+      "badge": "PROBLEM",
+      "quote": "",
+      "heading": "Problem 1: Bad Documents",
+      "mediaUrl": "",
+      "subheading": "Garbage in, problems out",
+      "contentBody": "If the source documents contain outdated, wrong, or incomplete information, retrieval cannot magically fix those problems.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468628402_cp5hf",
+     "type": "c1_multiple_choice",
+     "options": [
+      "RAG may retrieve outdated information",
+      "RAG automatically updates the document",
+      "The model automatically knows the latest policy",
+      "The outdated document becomes correct"
+     ],
+     "question": "If a company's knowledge document is outdated, what can happen?",
+     "explanation": "RAG retrieves what is available in its knowledge source.",
+     "correctAnswer": "RAG may retrieve outdated information"
+    },
+    {
+     "id": "scr_1790468628403_7rado",
+     "type": "content_screen",
+     "badge": "PROBLEM",
+     "heading": "Problem 2: Bad Retrieval",
+     "subheading": "The wrong chunk can hurt",
+     "contentBody": "If the retrieval system selects irrelevant chunks, the model receives poor context and may produce an unhelpful answer.",
+     "contentScreen": {
+      "badge": "PROBLEM",
+      "quote": "",
+      "heading": "Problem 2: Bad Retrieval",
+      "mediaUrl": "",
+      "subheading": "The wrong chunk can hurt",
+      "contentBody": "If the retrieval system selects irrelevant chunks, the model receives poor context and may produce an unhelpful answer.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468628404_udpk5",
+     "type": "c1_multiple_choice",
+     "options": [
+      "The model may use poor context and produce a poor answer",
+      "The model automatically knows which information was wrong",
+      "The wrong information becomes true",
+      "The database repairs itself"
+     ],
+     "question": "What happens if the system retrieves the wrong information?",
+     "explanation": "The quality of retrieved context affects the generation step.",
+     "correctAnswer": "The model may use poor context and produce a poor answer"
+    },
+    {
+     "id": "scr_1790468628405_02ddl",
+     "type": "content_screen",
+     "badge": "PROBLEM",
+     "heading": "Problem 3: Too Much Context",
+     "subheading": "More is not always better",
+     "contentBody": "Sending too many irrelevant chunks can make the useful information harder to focus on and can consume the available context.",
+     "contentScreen": {
+      "badge": "PROBLEM",
+      "quote": "",
+      "heading": "Problem 3: Too Much Context",
+      "mediaUrl": "",
+      "subheading": "More is not always better",
+      "contentBody": "Sending too many irrelevant chunks can make the useful information harder to focus on and can consume the available context.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468628406_yp75j",
+     "type": "c5_bucket_sort",
+     "items": [
+      {
+       "text": "Current exam policy",
+       "correctBucket": "Useful"
+      },
+      {
+       "text": "Exam timetable",
+       "correctBucket": "Useful"
+      },
+      {
+       "text": "A recipe for pasta",
+       "correctBucket": "Not useful"
+      },
+      {
+       "text": "A movie review",
+       "correctBucket": "Not useful"
+      }
+     ],
+     "buckets": [
+      "Useful",
+      "Not useful"
+     ],
+     "question": "Sort these retrieval results for a question about a school's exam policy."
+    },
+    {
+     "id": "scr_1790468628407_azxuv",
+     "type": "content_screen",
+     "badge": "BIG PICTURE",
+     "heading": "The Whole Pipeline Matters",
+     "subheading": "Every step can affect the answer",
+     "contentBody": "Documents → chunks → embeddings → retrieval → context → generation. A problem at any step can affect the final result.",
+     "contentScreen": {
+      "badge": "BIG PICTURE",
+      "quote": "",
+      "heading": "The Whole Pipeline Matters",
+      "mediaUrl": "",
+      "subheading": "Every step can affect the answer",
+      "contentBody": "Documents → chunks → embeddings → retrieval → context → generation. A problem at any step can affect the final result.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468628408_1s4r1",
+     "type": "c6_timeline_sort",
+     "items": [
+      "Documents",
+      "Chunks",
+      "Embeddings",
+      "Retrieval",
+      "Context",
+      "Generation"
+     ],
+     "question": "Put the RAG pipeline in order.",
+     "correctOrder": [
+      "Documents",
+      "Chunks",
+      "Embeddings",
+      "Retrieval",
+      "Context",
+      "Generation"
+     ]
+    },
+    {
+     "id": "scr_1790468628409_aw114",
+     "type": "c9_true_false",
+     "options": [
+      "True",
+      "False"
+     ],
+     "question": "A RAG system can still produce a poor answer if the retrieved context is poor.",
+     "correctAnswer": "True"
+    },
+    {
+     "id": "scr_1790468628410_s77ub",
+     "type": "content_screen",
+     "badge": "MEMORY HOOK",
+     "heading": "Remember",
+     "subheading": "Good retrieval matters",
+     "contentBody": "RAG does not automatically make AI correct. The quality of the source data, retrieval, context, and generation all matter.",
+     "contentScreen": {
+      "badge": "MEMORY HOOK",
+      "quote": "",
+      "heading": "Remember",
+      "mediaUrl": "",
+      "subheading": "Good retrieval matters",
+      "contentBody": "RAG does not automatically make AI correct. The quality of the source data, retrieval, context, and generation all matter.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "les_627608",
+   "title": "Build the RAG Mental Model",
+   "description": "",
+   "difficulty": "Easy",
+   "xp_reward": 100,
+   "order_index": 9,
+   "challenges": [
+    {
+     "id": "scr_1790468628499_k1abq",
+     "type": "content_screen",
+     "badge": "FINAL CHALLENGE",
+     "heading": "You Know the Pieces",
+     "subheading": "Now connect them",
+     "contentBody": "You have learned documents, chunks, embeddings, vector search, retrieval, context, and generation. Now connect them into one system.",
+     "contentScreen": {
+      "badge": "FINAL CHALLENGE",
+      "quote": "",
+      "heading": "You Know the Pieces",
+      "mediaUrl": "",
+      "subheading": "Now connect them",
+      "contentBody": "You have learned documents, chunks, embeddings, vector search, retrieval, context, and generation. Now connect them into one system.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468628500_ilou4",
+     "type": "c4_concept_matcher",
+     "pairs": [
+      {
+       "left": "Document",
+       "right": "Source of information"
+      },
+      {
+       "left": "Chunk",
+       "right": "Smaller piece of a document"
+      },
+      {
+       "left": "Embedding",
+       "right": "Numerical representation"
+      },
+      {
+       "left": "Vector database",
+       "right": "Stores and searches vector representations"
+      },
+      {
+       "left": "Retrieval",
+       "right": "Finds relevant information"
+      },
+      {
+       "left": "Context",
+       "right": "Information provided to the model"
+      },
+      {
+       "left": "Generation",
+       "right": "Creates the answer"
+      }
+     ],
+     "question": "Match each component with its job."
+    },
+    {
+     "id": "scr_1790468628501_z6pcb",
+     "type": "c7_sequence_builder",
+     "steps": [
+      "Collect documents",
+      "Split documents into chunks",
+      "Create embeddings",
+      "Store the representations",
+      "Retrieve relevant chunks",
+      "Give retrieved information to the model",
+      "Generate the answer"
+     ],
+     "question": "Build the complete RAG pipeline.",
+     "correctOrder": [
+      "Collect documents",
+      "Split documents into chunks",
+      "Create embeddings",
+      "Store the representations",
+      "Retrieve relevant chunks",
+      "Give retrieved information to the model",
+      "Generate the answer"
+     ]
+    },
+    {
+     "id": "scr_1790468628502_fpwec",
+     "type": "content_screen",
+     "badge": "CHALLENGE",
+     "heading": "Challenge: School Assistant",
+     "subheading": "You are building one",
+     "contentBody": "A school wants an AI assistant that answers questions using its handbook. The handbook contains hundreds of pages.",
+     "contentScreen": {
+      "badge": "CHALLENGE",
+      "quote": "",
+      "heading": "Challenge: School Assistant",
+      "mediaUrl": "",
+      "subheading": "You are building one",
+      "contentBody": "A school wants an AI assistant that answers questions using its handbook. The handbook contains hundreds of pages.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468628503_3nhhi",
+     "type": "c1_multiple_choice",
+     "options": [
+      "It can be split into smaller chunks",
+      "It must be deleted",
+      "Every page must become a separate AI model",
+      "It must be converted into a password"
+     ],
+     "question": "What should happen to the handbook before efficient retrieval?",
+     "explanation": "Chunking makes smaller pieces of the handbook available for retrieval.",
+     "correctAnswer": "It can be split into smaller chunks"
+    },
+    {
+     "id": "scr_1790468628504_x71xi",
+     "type": "c1_multiple_choice",
+     "options": [
+      "Chunks related to the uniform policy",
+      "Random pages from the handbook",
+      "Only the first page",
+      "Unrelated school event information"
+     ],
+     "question": "A student asks about the school's uniform policy. What should retrieval try to find?",
+     "explanation": "The system should retrieve information relevant to the student's question.",
+     "correctAnswer": "Chunks related to the uniform policy"
+    },
+    {
+     "id": "scr_1790468628505_65g5r",
+     "type": "c1_multiple_choice",
+     "options": [
+      "The chunks can be provided to the language model as context",
+      "The chunks must always be deleted",
+      "The model must be retrained from scratch",
+      "The chunks become new hardware"
+     ],
+     "question": "After retrieving the relevant chunks, what happens next?",
+     "explanation": "Retrieved information becomes useful context for generation.",
+     "correctAnswer": "The chunks can be provided to the language model as context"
+    },
+    {
+     "id": "scr_1790468628506_sdoqv",
+     "type": "c3_sentence_builder",
+     "options": [
+      "RAG",
+      "retrieves",
+      "relevant",
+      "information",
+      "and",
+      "uses",
+      "it",
+      "as",
+      "context"
+     ],
+     "question": "Build the core RAG idea.",
+     "correctAnswer": "RAG retrieves relevant information and uses it as context"
+    },
+    {
+     "id": "scr_1790468628507_urm2b",
+     "type": "c9_true_false",
+     "options": [
+      "True",
+      "False"
+     ],
+     "question": "RAG can combine retrieval with language generation.",
+     "correctAnswer": "True"
+    },
+    {
+     "id": "scr_1790468628508_9tjmb",
+     "type": "content_screen",
+     "badge": "MEMORY HOOK",
+     "heading": "Your RAG Mental Model",
+     "subheading": "The entire idea in one line",
+     "contentBody": "DOCUMENTS → CHUNKS → EMBEDDINGS → RETRIEVAL → CONTEXT → GENERATION",
+     "contentScreen": {
+      "badge": "MEMORY HOOK",
+      "quote": "",
+      "heading": "Your RAG Mental Model",
+      "mediaUrl": "",
+      "subheading": "The entire idea in one line",
+      "contentBody": "DOCUMENTS → CHUNKS → EMBEDDINGS → RETRIEVAL → CONTEXT → GENERATION",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468628509_v39k2",
+     "type": "content_screen",
+     "badge": "COMPLETE",
+     "heading": "Unit 4 Complete",
+     "subheading": "You can now explain RAG",
+     "contentBody": "RAG lets an AI system retrieve useful information and give it to a language model as context before generating an answer. You now understand the basic pipeline behind many AI knowledge systems.",
+     "contentScreen": {
+      "badge": "COMPLETE",
+      "quote": "",
+      "heading": "Unit 4 Complete",
+      "mediaUrl": "",
+      "subheading": "You can now explain RAG",
+      "contentBody": "RAG lets an AI system retrieve useful information and give it to a language model as context before generating an answer. You now understand the basic pipeline behind many AI knowledge systems.",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     }
+    },
+    {
+     "id": "scr_1790468628510_6o6y0",
+     "type": "content_screen",
+     "badge": "RAG BUILDER",
+     "heading": "RAG Builder Unlocked!",
+     "xpReward": 120,
+     "contentScreen": {
+      "badge": "RAG BUILDER",
+      "quote": "",
+      "heading": "RAG Builder Unlocked!",
+      "mediaUrl": "",
+      "subheading": "",
+      "contentBody": "",
+      "quoteAuthor": "",
+      "highlightBox": "",
+      "bottomMessage": ""
+     },
+     "celebrationText": "You just learned how AI can search for knowledge and use it to answer questions!"
+    }
+   ]
+  }
+ ]
+}

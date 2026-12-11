@@ -1,0 +1,173 @@
+UNIT 1  module=mod_313282 desc='Beginner|lessons:les_313282,les_313283,les_313284,les_313285,les_313286,les_313287,les_313288,les_313289'
+
+=== 1.1 'How Does AI Learn?' id=les_313282 diff=Easy xp=100 screens=13 desc='Discover how AI learns useful patterns from examples.'
+[1.1 s1] visual_lesson_screen | Chikoo Has a Question | 'Chikoo shows an AI lots of pictures of cats and dogs.' | hl='' q='' btm='' media=False
+[1.1 s2] content_screen | AI Learns From Examples | 'AI can learn by studying examples.\n\nThese examples give the model information to learn from.' | hl='' q='' btm='' media=False
+[1.1 s3] c1_multiple_choice | Q: What does an AI learn from? | opts=['Examples and data', 'Only one example', 'Random guesses', 'Nothing'] | ans='Examples and data'
+      expl: 'AI models learn patterns from examples and data.'  audio=False  extra=[]
+[1.1 s4] content_screen | What Is Training? | 'Training is the process of helping an AI model learn useful patterns from data.' | hl='' q='' btm='' media=False
+[1.1 s5] c2_fill_in_blank | Q: The process of helping a model learn from data is called [BLANK]. | opts=['training', 'testing', 'prediction', 'generation'] | ans='training'
+      expl: ''  audio=False  extra=[]
+[1.1 s6] content_screen | What Is a Pattern? | 'A pattern is something the model can notice across many examples.\n\nFor example, many dog pictures can share features that help an AI recognize dogs.' | hl='' q='' btm='' media=False
+[1.1 s7] c4_concept_matcher | Q: Match the concept with its meaning. | opts=[] | ans=None | pairs=[('Data', 'Information or examples used by AI'), ('Pattern', 'Something useful found across examples'), ('Training', 'Helping a model learn from data')]
+      expl: ''  audio=False  extra=[]
+[1.1 s8] content_screen | A Simple Example | 'The AI sees many pictures labeled “cat” and “dog”.\n\nIt looks for patterns that help separate the two.' | hl='' q='' btm='' media=False
+[1.1 s9] c1_multiple_choice | Q: The AI sees thousands of cat and dog pictures. What is it trying to learn? | opts=['Patterns that help tell cats and dogs apart', 'The exact pixels of one picture', 'The name of every photographer', 'A random answer for each picture'] | ans='Patterns that help tell cats and dogs apart'
+      expl: 'The goal is to learn useful patterns across many examples.'  audio=False  extra=[]
+[1.1 s10] c7_sequence_builder | Q: Put the basic learning process in order. | opts=[] | ans=None | steps=['Receive examples', 'Find useful patterns', 'Use the learned patterns'] order=['Receive examples', 'Find useful patterns', 'Use the learned patterns']
+      expl: ''  audio=False  extra=[]
+[1.1 s11] c16_eliminate_wrong | Q: Which statement is WRONG? | opts=['AI can learn from examples', 'Training helps a model learn', 'AI can find patterns in data', 'AI must memorize every example exactly'] | ans='AI must memorize every example exactly' | c16opts=['AI can learn from examples', 'Training helps a model learn', 'AI can find patterns in data', 'AI must memorize every example exactly']
+      expl: 'The goal is to learn useful patterns, not simply memorize every example.'  audio=False  extra=[]
+[1.1 s12] content_screen | Remember | 'EXAMPLES → PATTERNS → USEFUL OUTPUT' | hl='' q='' btm='' media=False
+[1.1 s13] content_screen | Pattern Finder! | '' | hl='' q='' btm='' media=False
+
+=== 1.2 'How Does AI Learn From Mistakes?' id=les_313283 diff=Easy xp=100 screens=13 desc='Learn how errors can help a model improve during training.'
+[1.2 s1] visual_lesson_screen | Chikoo Gets It Wrong | "Chikoo's AI sees a picture and predicts “cat”. The correct answer is “dog”." | hl='' q='' btm='' media=False
+[1.2 s2] content_screen | AI Can Make Mistakes | 'During training, an AI model can make incorrect predictions.\n\nMistakes are part of the learning process.' | hl='' q='' btm='' media=False
+[1.2 s3] c1_multiple_choice | Q: Can an AI make mistakes while training? | opts=['Yes', 'No', 'Only after training', 'Only when it sees pictures'] | ans='Yes'
+      expl: 'Models can make incorrect predictions during training.'  audio=False  extra=[]
+[1.2 s4] content_screen | What Is an Error? | 'An error is the difference between what the model predicted and what the correct answer was.' | hl='' q='' btm='' media=False
+[1.2 s5] c2_fill_in_blank | Q: The difference between a prediction and the correct answer is an [BLANK]. | opts=['error', 'input', 'pattern', 'example'] | ans='error'
+      expl: ''  audio=False  extra=[]
+[1.2 s6] content_screen | Why Is an Error Useful? | 'An error can show the training process that something needs to change.\n\nThe model can use this information to adjust.' | hl='' q='' btm='' media=False
+[1.2 s7] c1_multiple_choice | Q: Why can an error be useful during training? | opts=['It can show what needs to improve', 'It automatically makes every answer correct', 'It deletes the training data', 'It stops the model from learning'] | ans='It can show what needs to improve'
+      expl: 'Errors provide information that can help adjust the model.'  audio=False  extra=[]
+[1.2 s8] content_screen | Then It Tries Again | 'The model makes more predictions, finds errors, adjusts, and repeats the process with more examples.' | hl='' q='' btm='' media=False
+[1.2 s9] c7_sequence_builder | Q: Build the learning loop. | opts=[] | ans=None | steps=['Make a prediction', 'Compare with the answer', 'Find the error', 'Adjust', 'Repeat'] order=['Make a prediction', 'Compare with the answer', 'Find the error', 'Adjust', 'Repeat']
+      expl: ''  audio=False  extra=[]
+[1.2 s10] c10_swipe_left_right | Q: Could this help a model improve? | opts=[] | ans=None | RAW={"cards": ["Compare a prediction with the correct answer", "Use an error to adjust", "Ignore every mistake", "Repeat training with more examples"], "question": "Could this help a model improve?", "leftLabel": "Can Help", "rightLabel": "Doesn't Help"}
+      expl: ''  audio=False  extra=[]
+[1.2 s11] c16_eliminate_wrong | Q: Which statement is NOT correct? | opts=['A model can make mistakes while learning', 'Errors can provide useful information', 'A model can adjust during training', 'A model must be perfect before training starts'] | ans='A model must be perfect before training starts' | c16opts=['A model can make mistakes while learning', 'Errors can provide useful information', 'A model can adjust during training', 'A model must be perfect before training starts']
+      expl: 'Models can make mistakes while they are learning.'  audio=False  extra=[]
+[1.2 s12] content_screen | Remember the Loop | 'PREDICT → COMPARE → ADJUST → REPEAT' | hl='' q='' btm='' media=False
+[1.2 s13] content_screen | Learning Loop! | '' | hl='' q='' btm='' media=False
+
+=== 1.3 'How Does AI Make a Prediction?' id=les_313284 diff=Easy xp=100 screens=13 desc='Understand how an input moves through a model to produce a prediction.'
+[1.3 s1] visual_lesson_screen | What Happens Inside? | 'Jadoo gives an AI a picture of an animal.' | hl='' q='' btm='' media=False
+[1.3 s2] content_screen | What Is a Prediction? | 'A prediction is the answer or result produced by an AI model after it processes an input.' | hl='' q='' btm='' media=False
+[1.3 s3] c1_multiple_choice | Q: What is a prediction? | opts=['An output produced by a model', 'The data used for training', 'The model itself', 'A mistake in the data'] | ans='An output produced by a model'
+      expl: 'A prediction is the output produced after the model processes an input.'  audio=False  extra=[]
+[1.3 s4] content_screen | Step 1: Input | 'An input is information given to an AI model.\n\nIt could be a picture, sentence, sound, or number.' | hl='' q='' btm='' media=False
+[1.3 s5] c2_fill_in_blank | Q: A picture given to an image AI is an [BLANK]. | opts=['input', 'prediction', 'error', 'model'] | ans='input'
+      expl: ''  audio=False  extra=[]
+[1.3 s6] content_screen | Step 2: Model | 'The model uses patterns learned during training to process the new input.' | hl='' q='' btm='' media=False
+[1.3 s7] content_screen | Step 3: Prediction | 'For example, an image model may receive a picture of an animal and predict “dog”.' | hl='' q='' btm='' media=False
+[1.3 s8] c15_drag_complete_diagram | Q: Complete the basic prediction flow. | opts=[] | ans=None | RAW={"question": "Complete the basic prediction flow.", "diagramUrl": "https://i.postimg.cc/fRtTZB0y/sqkpdeoaeu9f1rerithx.webp", "draggableParts": ["Input", "Model", "Prediction"]}
+      expl: ''  audio=False  extra=[]
+[1.3 s9] c4_concept_matcher | Q: Match each part with its role. | opts=[] | ans=None | pairs=[('Input', 'Information given to the AI'), ('Model', 'Trained system that processes the input'), ('Prediction', 'Output produced by the model')]
+      expl: ''  audio=False  extra=[]
+[1.3 s10] c1_multiple_choice | Q: A model receives a photo of a dog and predicts “dog”. What is the prediction? | opts=['Dog', 'The photo', 'The model', 'The training data'] | ans='Dog'
+      expl: '“Dog” is the output produced by the model.'  audio=False  extra=[]
+[1.3 s11] c9_true_false | Q: The input comes before the prediction. | opts=['True', 'False'] | ans='True'
+      expl: ''  audio=False  extra=[]
+[1.3 s12] content_screen | Remember the Flow | 'INPUT → MODEL → PREDICTION' | hl='' q='' btm='' media=False
+[1.3 s13] content_screen | Prediction Pro! | '' | hl='' q='' btm='' media=False
+
+=== 1.4 'Training or Testing?' id=les_313285 diff=Easy xp=100 screens=10 desc='Learn why training teaches a model while testing checks it.'
+[1.4 s1] content_screen | What Is Training? | 'Training is the process of helping an AI model learn useful patterns from training data.' | hl='' q='' btm='' media=True
+[1.4 s2] c1_multiple_choice | Q: What is the main purpose of training? | opts=['To help the model learn patterns', 'To check the final model', 'To delete examples', 'To give the model its final answer'] | ans='To help the model learn patterns'
+      expl: 'Training helps the model learn from data.'  audio=False  extra=[]
+[1.4 s3] content_screen | What Is Testing? | 'Testing is the process of evaluating how well a trained model works on test examples.' | hl='' q='' btm='' media=False
+[1.4 s4] c2_fill_in_blank | Q: Testing checks how well a trained [BLANK] works. | opts=['model', 'password', 'screen', 'dataset'] | ans='model'
+      expl: ''  audio=False  extra=[]
+[1.4 s5] content_screen | Why Use Separate Test Data? | 'A model may perform very well on examples it already saw during training.\n\nSeparate test examples help us see how it performs on data it was not trained on.' | hl='' q='' btm='' media=False
+[1.4 s6] c5_bucket_sort | Q: Put each action in the correct bucket. | opts=[] | ans=None | buckets={"items": ["Learn from examples", "Adjust the model", "Check performance", "Evaluate test examples"], "buckets": ["Training", "Testing"]}
+      expl: ''  audio=False  extra=[]
+[1.4 s7] c1_multiple_choice | Q: Why are separate test examples useful? | opts=['They help us check how the model works on new data', 'They teach the model every test answer', 'They remove the need for training', 'They guarantee perfect accuracy'] | ans='They help us check how the model works on new data'
+      expl: 'Separate test examples give us a better evaluation of the trained model.'  audio=False  extra=[]
+[1.4 s8] c16_eliminate_wrong | Q: Which statement is WRONG? | opts=['Training helps the model learn', 'Testing helps evaluate the model', 'Training and testing have different purposes', 'Testing teaches the model every test answer'] | ans='Testing teaches the model every test answer' | c16opts=['Training helps the model learn', 'Testing helps evaluate the model', 'Training and testing have different purposes', 'Testing teaches the model every test answer']
+      expl: 'Testing is for evaluation, not teaching test answers.'  audio=False  extra=[]
+[1.4 s9] content_screen | Remember | 'TRAINING = TEACH\nTESTING = CHECK' | hl='' q='' btm='' media=False
+[1.4 s10] content_screen | Training & Testing! | '' | hl='' q='' btm='' media=False
+
+=== 1.5 'Did AI Actually Learn?' id=les_313286 diff=Easy xp=100 screens=14 desc='Learn how to tell whether a model learned useful patterns or memorized examples.'
+[1.5 s1] content_screen | Did AI Actually Learn? | 'A model can perform very well on examples it has already seen.\n\nBut that does not always mean it learned useful patterns.' | hl='' q='' btm='' media=True
+[1.5 s2] c1_multiple_choice | Q: Is high performance on training examples alone enough to prove real learning? | opts=['No', 'Yes', 'Only for image AI', 'Only when the score is 100%'] | ans='No'
+      expl: 'A model can perform well on training data and still struggle with new data.'  audio=False  extra=[]
+[1.5 s3] content_screen | The Real Test | 'If the model can use what it learned on new examples, that is stronger evidence that it learned useful patterns.' | hl='' q='' btm='' media=False
+[1.5 s4] content_screen | What Is Overfitting? | 'Overfitting happens when a model learns the training examples too closely and struggles with new examples.' | hl='' q='' btm='' media=False
+[1.5 s5] c2_fill_in_blank | Q: When a model learns training examples too closely, it may be [BLANK]. | opts=['overfitting', 'testing', 'generating', 'predicting'] | ans='overfitting'
+      expl: ''  audio=False  extra=[]
+[1.5 s6] content_screen | A Student Example | 'Imagine a student memorizes the exact questions from a practice sheet.\n\nThey may score well when the same questions appear but struggle when the questions change.' | hl='' q='' btm='' media=False
+[1.5 s7] content_screen | What Is Generalization? | 'Generalization means a trained model can use what it learned to handle new examples.' | hl='' q='' btm='' media=False
+[1.5 s8] c2_fill_in_blank | Q: Using learned patterns successfully on new data is called [BLANK]. | opts=['generalization', 'overfitting', 'training', 'generation'] | ans='generalization'
+      expl: ''  audio=False  extra=[]
+[1.5 s9] c4_concept_matcher | Q: Match each concept with its meaning. | opts=[] | ans=None | pairs=[('Generalization', 'Using learned patterns on new data'), ('Overfitting', 'Learning training examples too closely'), ('New data', 'Examples the model was not trained on')]
+      expl: ''  audio=False  extra=[]
+[1.5 s10] c1_multiple_choice | Q: A model gets 99% on training data but performs badly on new examples. What might be happening? | opts=['It may be overfitting', 'It definitely learned perfectly', 'Testing is unnecessary', 'The model has no training data'] | ans='It may be overfitting'
+      expl: 'Overfitting can make a model perform well on training data but poorly on new data.'  audio=False  extra=[]
+[1.5 s11] c10_swipe_left_right | Q: Does this alone prove the AI learned useful patterns? | opts=[] | ans=None | RAW={"cards": ["99% accuracy on training examples", "Good performance on unseen examples", "Poor performance on new examples", "Good performance on training and new examples"], "question": "Does this alone prove the AI learned useful patterns?", "leftLabel": "Not Enough", "rightLabel": "Strong Evidence"}
+      expl: ''  audio=False  extra=[]
+[1.5 s12] c9_true_false | Q: A model can memorize training examples and still perform poorly on new examples. | opts=['True', 'False'] | ans='True'
+      expl: ''  audio=False  extra=[]
+[1.5 s13] content_screen | The Big Idea | 'LEARN PATTERNS, NOT JUST EXAMPLES.' | hl='' q='' btm='' media=False
+[1.5 s14] content_screen | Generalization Unlocked! | '' | hl='' q='' btm='' media=False
+
+=== 1.6 'Good Data, Bad Data' id=les_313287 diff=Easy xp=100 screens=14 desc='Understand how data quality affects what AI learns.'
+[1.6 s1] content_screen | What Is Data Quality? | 'Data quality describes how useful, correct, complete, and reliable data is for a task.' | hl='' q='' btm='' media=True
+[1.6 s2] c1_multiple_choice | Q: What does data quality tell us? | opts=['How useful and reliable the data is', 'How fast the AI runs', 'How colorful the app is', 'How many buttons the app has'] | ans='How useful and reliable the data is'
+      expl: 'Data quality is about how useful and reliable the data is for the task.'  audio=False  extra=[]
+[1.6 s3] content_screen | Why Does It Matter? | 'A model learns patterns from training data.\n\nIf the data contains problems, those problems can affect what the model learns.' | hl='' q='' btm='' media=False
+[1.6 s4] c2_fill_in_blank | Q: A model learns patterns from its training [BLANK]. | opts=['data', 'screen', 'password', 'button'] | ans='data'
+      expl: ''  audio=False  extra=[]
+[1.6 s5] content_screen | Problem 1: Wrong Labels | 'A dog picture labeled “cat” gives the model incorrect information.' | hl='' q='' btm='' media=False
+[1.6 s6] c1_multiple_choice | Q: What could happen if many training examples have wrong labels? | opts=['The model may learn the wrong pattern', 'The model automatically fixes all labels', 'The model stops learning completely', 'Nothing can happen'] | ans='The model may learn the wrong pattern'
+      expl: 'Incorrect labels provide incorrect information during training.'  audio=False  extra=[]
+[1.6 s7] content_screen | Problem 2: Missing Information | 'If useful information is missing from many examples, the model may not learn the full pattern.' | hl='' q='' btm='' media=False
+[1.6 s8] content_screen | Problem 3: Duplicate Data | 'Many duplicates can give a dataset less variety than it appears to have.' | hl='' q='' btm='' media=False
+[1.6 s9] c5_bucket_sort | Q: Sort these examples. | opts=[] | ans=None | buckets={"items": ["Correct labels", "Clear examples", "Wrong labels", "Missing information", "Many duplicate examples"], "buckets": ["Useful Data", "Problematic Data"]}
+      expl: ''  audio=False  extra=[]
+[1.6 s10] c4_concept_matcher | Q: Match the problem with the example. | opts=[] | ans=None | pairs=[('Wrong label', 'A dog image labeled as cat'), ('Missing information', 'Important details are absent'), ('Duplicate data', 'The same example appears repeatedly')]
+      expl: ''  audio=False  extra=[]
+[1.6 s11] c16_eliminate_wrong | Q: Which one is NOT a data-quality problem? | opts=['Wrong labels', 'Missing information', 'Duplicate examples', 'Correct and useful examples'] | ans='Correct and useful examples' | c16opts=['Wrong labels', 'Missing information', 'Duplicate examples', 'Correct and useful examples']
+      expl: 'Correct and useful examples provide better information for learning.'  audio=False  extra=[]
+[1.6 s12] c9_true_false | Q: Simply collecting more data always fixes every data-quality problem. | opts=['True', 'False'] | ans='False'
+      expl: ''  audio=False  extra=[]
+[1.6 s13] content_screen | Remember | 'BETTER DATA → BETTER LEARNING' | hl='' q='' btm='' media=False
+[1.6 s14] content_screen | Data Detective! | '' | hl='' q='' btm='' media=False
+
+=== 1.7 'Can AI Be Unfair?' id=les_313288 diff=Easy xp=100 screens=13 desc='Understand what bias is and how it can affect AI.'
+[1.7 s1] visual_lesson_screen | Something Looks Different | 'Chikoo tests an AI system with different groups and notices that the results are different.' | hl='' q='' btm='' media=False
+[1.7 s2] content_screen | What Is Bias? | 'Bias is an unfair or unbalanced pattern in data, a system, or its results.' | hl='' q='' btm='' media=False
+[1.7 s3] c1_multiple_choice | Q: What does bias mean in this lesson? | opts=['An unfair or unbalanced pattern', 'A type of computer', 'A prediction that is always correct', 'A way to train faster'] | ans='An unfair or unbalanced pattern'
+      expl: 'Bias can describe an unfair or unbalanced pattern.'  audio=False  extra=[]
+[1.7 s4] content_screen | How Can AI Learn Bias? | 'If training data contains a biased pattern, an AI model can learn that pattern too.' | hl='' q='' btm='' media=False
+[1.7 s5] c2_fill_in_blank | Q: If training data contains a biased pattern, the model may [BLANK] that pattern. | opts=['learn', 'delete', 'hide', 'ignore'] | ans='learn'
+      expl: "Arey yaar! Tumne toh AI ko swarg se utra hua farishta samajh liya jo bias dekh kar use khud hi ignore ya delete kar dega! 😭 AI ke paas apna dimaag nahi hota, wo ek copycat hai. Agar training data mein biased pattern hoga, toh model chupchaap use hi 'learn' kar lega. Jaise agar tum chhote bachhe ke samne din-raat sirf jhoot bologe, toh wo sach bolna nahi, balki jhoot bolna hi seekhega! Ab AI ko zyada shaktimaan mat samjho aur agla question dhyan se solve karo! 😂"  audio=False  extra=['explanation_concept', 'explanation_example', 'explanation_marathi', 'explanation_confused', 'explanation_takeaway', 'explanation_speech_script', 'explanation_marathi_concept', 'explanation_marathi_example', 'explanation_marathi_audioUrl', 'explanation_marathi_confused', 'explanation_marathi_takeaway', 'explanation_marathi_audio_url', 'explanation_marathi_audioDuration', 'explanation_marathi_speech_script', 'explanation_marathi_audio_duration']
+[1.7 s6] content_screen | Example: Missing Groups | 'Imagine a dataset has many examples from one group but very few from another.\n\nThe model may not learn equally useful patterns for both.' | hl='' q='' btm='' media=False
+[1.7 s7] c1_multiple_choice | Q: Why could missing examples from a group be a warning sign? | opts=['The model may not learn enough about that group', 'Missing examples always make AI faster', 'The model automatically creates the missing examples', 'Missing data can never affect AI'] | ans='The model may not learn enough about that group'
+      expl: 'Missing representation can affect what patterns the model learns.'  audio=False  extra=[]
+[1.7 s8] content_screen | Bias Can Have Different Sources | 'Bias can come from training data, missing examples, incorrect labels, or parts of how an AI system is designed or used.' | hl='' q='' btm='' media=False
+[1.7 s9] c5_bucket_sort | Q: Which situations could be warning signs for bias? | opts=[] | ans=None | buckets={"items": ["One group is barely represented", "Important examples are missing", "Different groups are represented", "The system is tested across groups"], "buckets": ["Possible Warning Sign", "Not Clearly a Warning Sign"]}
+      expl: ''  audio=False  extra=[]
+[1.7 s10] c10_swipe_left_right | Q: Is this situation worth checking for possible bias? | opts=[] | ans=None | RAW={"cards": ["One group is missing from most training examples", "An AI performs differently across groups", "The dataset contains varied examples", "The AI is tested across different groups"], "question": "Is this situation worth checking for possible bias?", "leftLabel": "Check It", "rightLabel": "No Clear Warning"}
+      expl: ''  audio=False  extra=[]
+[1.7 s11] c16_eliminate_wrong | Q: Which statement is NOT correct? | opts=['AI can learn patterns from data', 'Biased data can affect AI results', 'Bias can have different sources', 'AI automatically removes every bias'] | ans='AI automatically removes every bias' | c16opts=['AI can learn patterns from data', 'Biased data can affect AI results', 'Bias can have different sources', 'AI automatically removes every bias']
+      expl: 'AI does not automatically remove bias from data or systems.'  audio=False  extra=[]
+[1.7 s12] content_screen | Remember | 'IF THE DATA HAS A PROBLEM, THE MODEL MAY LEARN THAT PROBLEM.' | hl='' q='' btm='' media=False
+[1.7 s13] content_screen | Bias Detector! | '' | hl='' q='' btm='' media=False
+
+=== 1.8 'How Do We Test AI for Fairness?' id=les_313289 diff=Easy xp=100 screens=15 desc='Learn how to compare AI performance across groups and investigate possible fairness problems.'
+[1.8 s1] content_screen | What Is Fairness Testing? | 'Fairness testing means checking how an AI system performs across different groups and situations.' | hl='' q='' btm='' media=True
+[1.8 s2] c1_multiple_choice | Q: What is the purpose of fairness testing? | opts=['To check how the AI performs across different groups', 'To make the AI faster', 'To remove all training data', 'To guarantee every prediction is correct'] | ans='To check how the AI performs across different groups'
+      expl: 'Fairness testing helps us examine how AI performs across groups and situations.'  audio=False  extra=[]
+[1.8 s3] content_screen | Step 1: Test Different Groups | 'We can test the AI using examples from different groups or situations.' | hl='' q='' btm='' media=False
+[1.8 s4] c1_multiple_choice | Q: Why can testing only one group be a problem? | opts=['It can miss problems affecting another group', 'It always makes the model more accurate', 'It removes the need for testing', 'It guarantees fairness'] | ans='It can miss problems affecting another group'
+      expl: 'Different groups can experience different model performance.'  audio=False  extra=[]
+[1.8 s5] content_screen | Step 2: Compare Results | 'After testing different groups, we can compare their results.\n\nThis helps us notice important differences.' | hl='' q='' btm='' media=False
+[1.8 s6] c4_concept_matcher | Q: Match each idea with its role. | opts=[] | ans=None | pairs=[('Groups', 'Different sets of people or cases being compared'), ('Performance', 'How well the AI works'), ('Comparison', 'Looking for differences in results')]
+      expl: ''  audio=False  extra=[]
+[1.8 s7] content_screen | Why Isn't One Score Enough? | 'Imagine an AI has 90% overall accuracy.\n\nThat score combines many results together.\n\nThe AI could still perform differently for different groups.' | hl='' q='' btm='' media=False
+[1.8 s8] c1_multiple_choice | Q: An AI has 90% overall accuracy. Is that alone enough to know whether it works fairly for every group? | opts=['No. We should also compare performance across groups', 'Yes. One score tells the whole story', 'Yes. Fairness cannot be tested', 'No. Accuracy should never be measured'] | ans='No. We should also compare performance across groups'
+      expl: 'An overall score can hide differences between groups.'  audio=False  extra=[]
+[1.8 s9] content_screen | Step 3: Investigate Differences | 'If two groups get different results, that does not automatically explain why.\n\nWe need to investigate the data, model, and testing process.' | hl='' q='' btm='' media=False
+[1.8 s10] c7_sequence_builder | Q: Build a simple fairness-testing process. | opts=[] | ans=None | steps=['Choose groups to compare', 'Test the AI', 'Compare the results', 'Investigate important differences'] order=['Choose groups to compare', 'Test the AI', 'Compare the results', 'Investigate important differences']
+      expl: ''  audio=False  extra=[]
+[1.8 s11] c5_bucket_sort | Q: Which actions help investigate fairness? | opts=[] | ans=None | buckets={"items": ["Compare performance across groups", "Test different situations", "Only look at one overall score", "Check whether important groups are missing"], "buckets": ["Useful Check", "Not Enough Alone"]}
+      expl: ''  audio=False  extra=[]
+[1.8 s12] c16_eliminate_wrong | Q: Which statement is NOT correct? | opts=['We can compare AI performance across groups', 'Different situations can be tested', 'One overall score may hide differences', 'A high overall score automatically proves fairness'] | ans='A high overall score automatically proves fairness' | c16opts=['We can compare AI performance across groups', 'Different situations can be tested', 'One overall score may hide differences', 'A high overall score automatically proves fairness']
+      expl: 'A high overall score does not automatically prove that performance is similar across groups.'  audio=False  extra=[]
+[1.8 s13] c9_true_false | Q: Testing different groups can help reveal differences in AI performance. | opts=['True', 'False'] | ans='True'
+      expl: ''  audio=False  extra=[]
+[1.8 s14] content_screen | Remember the Process | 'TEST → COMPARE → INVESTIGATE' | hl='' q='' btm='' media=False
+[1.8 s15] content_screen | Fairness Tester! | '' | hl='' q='' btm='' media=False
