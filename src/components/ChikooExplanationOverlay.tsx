@@ -9,6 +9,8 @@ import {
   CheckCircle2
 } from 'lucide-react';
 import { soundManager } from '../lib/sounds';
+import { useTranslation } from '../lib/translation/TranslationContext';
+import { toNarrationLanguage, toExplanationLanguageId } from '../lib/translation/localizedContent';
 
 // ==========================================
 // 1. Types & Interfaces
@@ -45,6 +47,8 @@ interface LanguageDropdownProps {
 
 interface TranscriptViewProps {
   spokenText: string;
+  /** True when spokenText is already in its own (non-English) narration language: don't machine-translate it. */
+  noTranslate?: boolean;
   currentTime: number;
   duration: number;
   hasStartedPlaying: boolean;
@@ -68,6 +72,7 @@ interface ExplanationOverlayProps {
   hasCachedAudio: boolean;
   cachedAudioDuration: number;
   spokenText: string;
+  transcriptNoTranslate?: boolean;
   currentTime: number;
   isPlaying: boolean;
   hasFinishedPlaying: boolean;
@@ -156,14 +161,14 @@ export const LanguageDropdown = memo(({
   isLoadingAudio
 }: LanguageDropdownProps) => {
   return (
-    <div id="language-dropdown-wrapper" className="relative">
+    <div id="language-dropdown-wrapper" className="relative" data-no-translate="true">
       <button
         id="btn-language-selector"
         onClick={() => setIsDropdownOpen(!isDropdownOpen)}
         className="flex items-center gap-2 px-4 py-1.5 bg-white/5 border border-white/10 text-slate-200 hover:text-white rounded-xl text-sm font-extrabold cursor-pointer transition-all duration-200 active:scale-95"
       >
         <span>
-          {selectedLanguage === 'english' ? 'English' : selectedLanguage === 'marathi' ? 'मराठी (Marathi)' : 'Hinglish'}
+          {selectedLanguage === 'english' ? 'English' : selectedLanguage === 'marathi' ? 'मराठी (Marathi)' : 'हिन्दी (Hindi)'}
         </span>
         <svg xmlns="http://www.w3.org/2000/svg" className={`w-4 h-4 text-slate-400 transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6"/></svg>
       </button>
@@ -198,7 +203,7 @@ export const LanguageDropdown = memo(({
                 selectedLanguage === 'hinglish' ? 'bg-sky-500/10 text-sky-400' : 'text-slate-300 hover:bg-white/5 hover:text-white'
               }`}
             >
-              <span>🇮🇳 Hinglish</span>
+              <span>🇮🇳 हिन्दी (Hindi)</span>
               {selectedLanguage === 'hinglish' && <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5"/></svg>}
             </button>
             <button
@@ -264,6 +269,7 @@ ExplanationHeader.displayName = 'ExplanationHeader';
 // ==========================================
 export const TranscriptView = memo(({ 
   spokenText, 
+  noTranslate = false,
   currentTime, 
   duration, 
   hasStartedPlaying
@@ -305,7 +311,7 @@ export const TranscriptView = memo(({
   }, [activeSentenceIndex]);
 
   return (
-    <div id="transcript-canvas" className="w-full text-center min-h-[90px] max-h-[140px] overflow-y-auto flex items-center justify-center px-4 py-2 scrollbar-hide">
+    <div id="transcript-canvas" data-no-translate={noTranslate ? 'true' : undefined} className="w-full text-center min-h-[90px] max-h-[140px] overflow-y-auto flex items-center justify-center px-4 py-2 scrollbar-hide">
       <div ref={containerRef} className="flex flex-col gap-3 justify-center text-center w-full max-w-md h-full py-1">
         {sentences.map((sentence, idx) => {
           const isActive = idx === activeSentenceIndex;
@@ -403,6 +409,7 @@ export const ExplanationOverlay = memo(({
   hasCachedAudio,
   cachedAudioDuration,
   spokenText,
+  transcriptNoTranslate = false,
   currentTime,
   isPlaying,
   hasFinishedPlaying,
@@ -514,6 +521,7 @@ export const ExplanationOverlay = memo(({
           {/* Subtitle / Sentence Transcript container */}
           <TranscriptView 
             spokenText={spokenText}
+            noTranslate={transcriptNoTranslate}
             currentTime={currentTime}
             duration={duration}
             hasStartedPlaying={hasStartedPlaying}
@@ -587,8 +595,9 @@ const ChikooExplanationOverlay = memo(({
   // Dynamic audio narrations loaded from database (/api/screen-audio)
   const [dbNarrations, setDbNarrations] = useState<Record<string, any>>({});
 
-  // Multilingual states
-  const [selectedLanguage, setSelectedLanguage] = useState<'english' | 'hinglish' | 'marathi' | string>('hinglish');
+  // Explanation audio + subtitles follow the Settings narration language (defaults to the app language).
+  const { language: appLanguage, narrationLanguage, setNarrationPreference } = useTranslation();
+  const selectedLanguage = toExplanationLanguageId(narrationLanguage);
 
   // Time and duration trackers
   const [currentTime, setCurrentTime] = useState(0);
@@ -884,19 +893,11 @@ const ChikooExplanationOverlay = memo(({
       return;
     }
 
-    // Default or stored language preference
-    const savedLang = localStorage.getItem('chikoo_language_preference') || 'hinglish';
-    setSelectedLanguage(savedLang);
-  }, [isOpen, challenge]);
-
-  useEffect(() => {
-    if (!isOpen || !challenge) {
-      stopAudio();
-      return;
-    }
-
     let isCancelled = false;
     stopAudio();
+    // New screen or narration language (also when changed in Settings): start from the play prompt.
+    setHasStartedPlaying(false);
+    setHasFinishedPlaying(false);
     setIsLoadingAudio(true);
     setAudioReady(false);
     setAudioError(null);
@@ -1044,8 +1045,9 @@ const ChikooExplanationOverlay = memo(({
     setHasFinishedPlaying(false);
     setCurrentTime(0);
 
-    localStorage.setItem('chikoo_language_preference', lang);
-    setSelectedLanguage(lang);
+    const next = toNarrationLanguage(lang);
+    // Picking the app language again means "follow the app language".
+    setNarrationPreference(next === appLanguage ? 'same' : next);
   };
 
   const handleGotIt = () => {
@@ -1096,6 +1098,7 @@ const ChikooExplanationOverlay = memo(({
           hasCachedAudio={hasCachedAudio}
           cachedAudioDuration={cachedAudioDuration}
           spokenText={spokenText}
+          transcriptNoTranslate={narrationLanguage !== 'en'}
           currentTime={currentTime}
           isPlaying={isPlaying}
           hasFinishedPlaying={hasFinishedPlaying}

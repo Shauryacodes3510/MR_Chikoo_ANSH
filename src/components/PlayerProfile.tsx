@@ -4,13 +4,14 @@ import {
   Settings2, X, Lock, Sparkles, Moon, Sun,
   Globe, Music, Bell, Shield, Clock, HelpCircle,
   LogOut, Building2, ChevronRight, Award,
-  Smartphone, Star, Camera, Trash2
+  Smartphone, Star, Camera, Trash2, Volume2
 } from 'lucide-react';
 import { soundManager } from '../lib/sounds';
 import { AVATARS, ALL_BADGES } from '../constants';
 import { useProfileProgress } from '../hooks/useProfileProgress';
 import { useTranslation } from '../lib/translation/TranslationContext';
-import { LanguageSelector } from './LanguageSelector';
+import { NARRATION_LANGUAGES } from '../lib/translation/languages';
+import type { NarrationPreference } from '../lib/translation/TranslationContext';
 import { getWeeklyActivitySummary } from '../lib/streakCalendarStorage';
 import { uploadCertificatePhoto, removeProfilePhoto } from '../lib/certificateIdentity';
 import { getEffectiveXp, getLevelInfo } from '../lib/level';
@@ -120,7 +121,14 @@ export default function PlayerProfile({
   onOpenCertificatePaywall,
   onTakeAITest,
 }: PlayerProfileProps) {
-  const { t } = useTranslation();
+  const {
+    t,
+    language,
+    setLanguage,
+    languages,
+    narrationPreference,
+    setNarrationPreference,
+  } = useTranslation();
 
   // Navigation tab: 'stats' or 'achievements'
   const [profileTab, setProfileTab] = useState<'stats' | 'achievements'>('stats');
@@ -945,6 +953,10 @@ export default function PlayerProfile({
         {showSettingsModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
             <motion.div 
+              id="profile-settings"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="profile-settings-title"
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
@@ -952,7 +964,7 @@ export default function PlayerProfile({
             >
               {/* Header */}
               <div className="flex items-center justify-between p-4 border-b border-slate-100 dark:border-slate-800">
-                <h3 className="text-base font-black text-[#172033] dark:text-white">Settings</h3>
+                <h3 id="profile-settings-title" className="text-base font-black text-[#172033] dark:text-white">{t('settings.title', 'Settings')}</h3>
                 <button 
                   onClick={() => setShowSettingsModal(false)}
                   className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-full cursor-pointer"
@@ -967,7 +979,7 @@ export default function PlayerProfile({
                 {/* Account info */}
                 <div className="flex items-center justify-between pt-1">
                   <div className="min-w-0">
-                    <span className="text-xs font-bold text-slate-800 dark:text-slate-200 block">Account</span>
+                    <span className="text-xs font-bold text-slate-800 dark:text-slate-200 block">{t('settings.account', 'Account')}</span>
                     <span className="text-[11px] text-[#718096] dark:text-slate-400 block truncate max-w-[190px]">{sessionUser}</span>
                   </div>
                   <button 
@@ -989,7 +1001,7 @@ export default function PlayerProfile({
                       ) : (
                         <Smartphone size={15} className="text-blue-500" />
                       )}
-                      <span className="text-xs font-bold text-slate-800 dark:text-slate-200">Theme</span>
+                      <span className="text-xs font-bold text-slate-800 dark:text-slate-200">{t('settings.theme', 'Theme')}</span>
                     </div>
                     <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
                       {themePreference === 'system' ? 'System Default' : `${themePreference} Mode`}
@@ -1036,20 +1048,100 @@ export default function PlayerProfile({
                   </div>
                 </div>
 
-                {/* Interface Language */}
-                <div className="pt-3 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Globe size={15} className="text-[#8B35E8]" />
-                    <span className="text-xs font-bold text-slate-800 dark:text-slate-200">{t('profile.language', 'Language')}</span>
+                {/* App Language — switches the whole app UI */}
+                <div className="pt-3 flex flex-col gap-2" id="profile-settings-app-language">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <Globe size={15} className="text-[#8B35E8]" />
+                      <span className="text-xs font-bold text-slate-800 dark:text-slate-200">{t('settings.app_language', 'App Language')}</span>
+                    </div>
                   </div>
-                  <LanguageSelector variant="pill" />
+                  <span className="text-[11px] text-[#718096] dark:text-slate-400 -mt-1">
+                    {t('settings.app_language_hint', 'Changes all menus and text in the app')}
+                  </span>
+                  <div
+                    role="radiogroup"
+                    aria-label={t('settings.app_language', 'App Language')}
+                    className="grid gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200/60 dark:border-slate-700/60"
+                    style={{ gridTemplateColumns: `repeat(${languages.length}, minmax(0, 1fr))` }}
+                  >
+                    {languages.map((lang) => {
+                      const active = language === lang.code;
+                      return (
+                        <button
+                          key={lang.code}
+                          type="button"
+                          role="radio"
+                          aria-checked={active}
+                          data-no-translate="true"
+                          title={lang.name}
+                          onClick={() => {
+                            if (active) return;
+                            soundManager.play('click');
+                            setLanguage(lang.code);
+                          }}
+                          className={`flex items-center justify-center py-1.5 px-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                            active
+                              ? 'bg-white dark:bg-slate-700 text-[#8B35E8] dark:text-purple-300 shadow-xs'
+                              : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                          }`}
+                        >
+                          <span data-no-translate="true">{lang.nativeName}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Narration Language — lesson audio only */}
+                <div className="pt-3 flex flex-col gap-2" id="profile-settings-narration-language">
+                  <div className="flex items-center gap-2">
+                    <Volume2 size={15} className="text-blue-500" />
+                    <span className="text-xs font-bold text-slate-800 dark:text-slate-200">{t('settings.narration_language', 'Narration Language')}</span>
+                  </div>
+                  <span className="text-[11px] text-[#718096] dark:text-slate-400 -mt-1">
+                    {t('settings.narration_language_hint', 'Language of the lesson voice (audio)')}
+                  </span>
+                  <div
+                    role="radiogroup"
+                    aria-label={t('settings.narration_language', 'Narration Language')}
+                    className="grid grid-cols-4 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200/60 dark:border-slate-700/60"
+                  >
+                    {([
+                      { code: 'same' as NarrationPreference, label: t('settings.same_as_app', 'Same as app'), native: false },
+                      ...NARRATION_LANGUAGES.map((l) => ({ code: l.code as NarrationPreference, label: l.nativeName, native: true })),
+                    ]).map((opt) => {
+                      const active = narrationPreference === opt.code;
+                      return (
+                        <button
+                          key={opt.code}
+                          type="button"
+                          role="radio"
+                          aria-checked={active}
+                          {...(opt.native ? { 'data-no-translate': 'true' } : {})}
+                          onClick={() => {
+                            if (active) return;
+                            soundManager.play('click');
+                            setNarrationPreference(opt.code);
+                          }}
+                          className={`flex items-center justify-center py-1.5 px-1 rounded-lg text-[11px] leading-tight text-center font-bold transition-all cursor-pointer ${
+                            active
+                              ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-xs'
+                              : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                          }`}
+                        >
+                          <span {...(opt.native ? { 'data-no-translate': 'true' } : {})}>{opt.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
 
                 {/* Lesson Music */}
                 <div className="pt-3 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Music size={15} className="text-emerald-500" />
-                    <span className="text-xs font-bold text-slate-800 dark:text-slate-200">Music</span>
+                    <span className="text-xs font-bold text-slate-800 dark:text-slate-200">{t('settings.music', 'Music')}</span>
                   </div>
                   <button 
                     onClick={() => {

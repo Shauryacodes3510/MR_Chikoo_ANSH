@@ -9,7 +9,7 @@ import {
   isStoryScreen, 
   shouldUseCloudTransition 
 } from '../lib/content';
-import { LanguageSelector } from './LanguageSelector';
+import { toNarrationLanguage, pickLocalizedExplanationText } from '../lib/translation/localizedContent';
 import { normalizeChallengeShape } from '../lib/challengeShape';
 import { useTranslation } from '../lib/translation/TranslationContext';
 import { domTranslator } from '../lib/translation/domTranslator';
@@ -320,15 +320,14 @@ export default function LessonSession({
     soundManager.play('click');
   }, [onClose]);
 
-  const { language } = useTranslation();
-  const [ttsLanguage, setTtsLanguage] = useState<string>(() => language || 'en');
-
-  // Keep ttsLanguage synchronized if UI language changes, while allowing independent TTS language switching
-  useEffect(() => {
-    if (language) {
-      setTtsLanguage(language);
-    }
-  }, [language]);
+  // App language drives what is displayed; narration language (Settings, defaults to "same as app")
+  // drives which pre-recorded lesson audio is played.
+  const { language, narrationLanguage, setNarrationPreference } = useTranslation();
+  const handleNarrationLanguageChange = useCallback((newLang: string) => {
+    const next = toNarrationLanguage(newLang);
+    // Picking the app language again means "follow the app language".
+    setNarrationPreference(next === language ? 'same' : next);
+  }, [language, setNarrationPreference]);
 
   const currentChallenge = adaptiveChallenges[currentIndex];
 
@@ -339,7 +338,7 @@ export default function LessonSession({
     lessonId: lesson.id,
     screenId: currentChallenge?.id,
     challenge: currentChallenge,
-    language: ttsLanguage,
+    language: narrationLanguage,
     autoPlay: isCurrentScreenStory
   });
 
@@ -349,7 +348,9 @@ export default function LessonSession({
 
   useEffect(() => {
     const activeChallenge = adaptiveChallenges[currentIndex];
-    if (!activeChallenge?.question || isReadingChallenge(activeChallenge)) {
+    // In Hindi/Marathi the question is machine-translated in the DOM; typing it out letter by letter
+    // would send every partial string for translation, so show it whole.
+    if (!activeChallenge?.question || isReadingChallenge(activeChallenge) || language !== 'en') {
       setDisplayedQuestion(activeChallenge?.question || "");
       setIsQuestionTypingComplete(true);
       return;
@@ -393,7 +394,7 @@ export default function LessonSession({
     return () => {
       clearTimeout(timeoutId);
     };
-  }, [currentIndex, adaptiveChallenges]);
+  }, [currentIndex, adaptiveChallenges, language]);
 
   // Automatically trigger dynamic on-screen translation for all lesson content (questions, options, explanations, prompts)
   useEffect(() => {
@@ -1747,7 +1748,7 @@ export default function LessonSession({
         }}
         lessonId={lesson.id}
         screenId={currentChallenge?.id || 'completion'}
-        language={language}
+        language={narrationLanguage}
         fallbackNarrations={currentChallenge?.audioNarrations}
         challenges={adaptiveChallenges}
         mascotUrl={sessionMascotUrl}
@@ -1847,7 +1848,7 @@ export default function LessonSession({
                   ch.contentSubheading,
       contentBody: rawContentData.contentBody || 
                    ch.contentBody || 
-                   (typeof ch.explanation === 'string' ? ch.explanation : ch.explanation?.text) || 
+                   pickLocalizedExplanationText(ch, language) || 
                    ch.celebrationText || 
                    ch.content,
       highlightBox: rawContentData.highlightBox || 
@@ -1900,8 +1901,8 @@ export default function LessonSession({
           audioHasAudio={screenAudio.hasAudio}
           onTogglePlay={screenAudio.togglePlay}
           onReplay={screenAudio.replay}
-          language={ttsLanguage}
-          onLanguageChange={(newLang) => setTtsLanguage(newLang)}
+          language={narrationLanguage}
+          onLanguageChange={handleNarrationLanguageChange}
         />
 
         <QuitLessonConfirmationModal
@@ -2060,7 +2061,6 @@ export default function LessonSession({
         </button>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <LanguageSelector variant="hud" />
           <button
             onClick={() => {
               const nextState = !soundManager.isMusicEnabled();

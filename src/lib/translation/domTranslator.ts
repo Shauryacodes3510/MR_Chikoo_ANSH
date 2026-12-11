@@ -1,4 +1,4 @@
-import { isUserFacingText, isElementExcluded } from './filterUtils';
+import { isUserFacingText, isElementExcluded, isAlreadyInTargetScript } from './filterUtils';
 import { translationService } from './translationService';
 import { MASTER_LANGUAGE_CODE } from './languages';
 
@@ -44,6 +44,11 @@ class DOMTranslator {
   /**
    * Set active language and immediately translate or restore DOM.
    */
+  /** User-facing text that still needs machine translation into the active language. */
+  private needsTranslation(text: string | null | undefined): boolean {
+    return isUserFacingText(text) && !isAlreadyInTargetScript(text, this.activeLanguage);
+  }
+
   public setLanguage(targetLanguage: string) {
     if (this.activeLanguage === targetLanguage) return;
 
@@ -107,8 +112,8 @@ class DOMTranslator {
           acceptNode: (node) => {
             const parent = node.parentElement;
             if (!parent || isElementExcluded(parent)) return NodeFilter.FILTER_REJECT;
-            const text = node.nodeValue?.trim();
-            if (!text || !isUserFacingText(text)) return NodeFilter.FILTER_REJECT;
+            const text = (this.originalNodeTextMap.get(node) ?? node.nodeValue)?.trim();
+            if (!text || !this.needsTranslation(text)) return NodeFilter.FILTER_REJECT;
             return NodeFilter.FILTER_ACCEPT;
           }
         }
@@ -132,6 +137,7 @@ class DOMTranslator {
     const currentText = node.nodeValue || '';
     const trimmed = currentText.trim();
     if (!trimmed || !isUserFacingText(trimmed)) return;
+    if (this.originalNodeTextMap.get(node) === undefined && !this.needsTranslation(trimmed)) return;
 
     let original = this.originalNodeTextMap.get(node);
     if (original === undefined) {
@@ -175,7 +181,7 @@ class DOMTranslator {
           const orig = this.originalNodeTextMap.get(target);
 
           if (orig === undefined) {
-            if (isUserFacingText(currentVal)) {
+            if (this.needsTranslation(currentVal)) {
               this.originalNodeTextMap.set(target, currentVal);
               this.trackedNodes.add(target);
               const cached = translationService.getCached(currentVal, this.activeLanguage);
@@ -191,15 +197,16 @@ class DOMTranslator {
               // React re-rendered and placed the original English back into the DOM
               if (cachedForOrig && target.nodeValue !== cachedForOrig) {
                 target.nodeValue = cachedForOrig;
-              } else if (!cachedForOrig && isUserFacingText(orig)) {
+              } else if (!cachedForOrig && this.needsTranslation(orig)) {
                 shouldScan = true;
               }
             } else if (cachedForOrig && currentVal === cachedForOrig) {
               // Already displaying the translated string
             } else {
-              // React or dynamic state set a completely new string (e.g. next question or new feedback)
-              if (isUserFacingText(currentVal)) {
-                this.originalNodeTextMap.set(target, currentVal);
+              // React or dynamic state set a completely new string (e.g. next question or new feedback).
+              // Always record it as the node's original so an old translation is never re-applied over it.
+              this.originalNodeTextMap.set(target, currentVal);
+              if (this.needsTranslation(currentVal)) {
                 const newCached = translationService.getCached(currentVal, this.activeLanguage);
                 if (newCached && target.nodeValue !== newCached) {
                   target.nodeValue = newCached;
@@ -261,8 +268,8 @@ class DOMTranslator {
           if (!parent) return NodeFilter.FILTER_REJECT;
           if (isElementExcluded(parent)) return NodeFilter.FILTER_REJECT;
 
-          const text = node.nodeValue?.trim();
-          if (!text || !isUserFacingText(text)) {
+          const text = (this.originalNodeTextMap.get(node) ?? node.nodeValue)?.trim();
+          if (!text || !this.needsTranslation(text)) {
             return NodeFilter.FILTER_REJECT;
           }
 
@@ -349,7 +356,7 @@ class DOMTranslator {
 
       // Placeholder
       const placeholder = el.getAttribute('placeholder');
-      if (placeholder && isUserFacingText(placeholder)) {
+      if (placeholder && (origAttrs.placeholder !== undefined || this.needsTranslation(placeholder))) {
         if (origAttrs.placeholder === undefined) {
           origAttrs.placeholder = placeholder;
         }
@@ -363,7 +370,7 @@ class DOMTranslator {
 
       // Title
       const title = el.getAttribute('title');
-      if (title && isUserFacingText(title)) {
+      if (title && (origAttrs.title !== undefined || this.needsTranslation(title))) {
         if (origAttrs.title === undefined) {
           origAttrs.title = title;
         }

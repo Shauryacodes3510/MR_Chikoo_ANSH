@@ -126,3 +126,18 @@ export function isElementExcluded(element: HTMLElement | null): boolean {
 
   return false;
 }
+
+const DEVANAGARI_LANGS = new Set(['hi', 'mr']);
+
+/**
+ * True when the text is already written in the target language's script (e.g. Marathi/Hindi in
+ * Devanagari): stored translations and t() strings, which must not be sent through en->X machine
+ * translation again.
+ */
+export function isAlreadyInTargetScript(text: string | null | undefined, targetLanguage: string): boolean {
+  if (!text || !DEVANAGARI_LANGS.has(targetLanguage)) return false;
+  const devanagari = (text.match(/[\u0900-\u097F]/g) || []).length;
+  if (devanagari === 0) return false;
+  const latin = (text.match(/[A-Za-z]/g) || []).length;
+  return devanagari >= latin;
+}

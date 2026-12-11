@@ -69,7 +69,7 @@ export const ScreenAudioController: React.FC<ScreenAudioControllerProps> = ({
             <Play size={13} />
           )}
         </button>
-        <span className="text-[10px] font-mono font-bold text-slate-500 uppercase">{langBadge}</span>
+        <span data-no-translate="true" className="text-[10px] font-mono font-bold text-slate-500 uppercase">{langBadge}</span>
       </div>
     );
   }
@@ -95,7 +95,7 @@ export const ScreenAudioController: React.FC<ScreenAudioControllerProps> = ({
       </button>
 
       {/* Language Badge */}
-      <span className="text-[9px] font-mono font-extrabold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-100 uppercase tracking-wider">
+      <span data-no-translate="true" className="text-[9px] font-mono font-extrabold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-100 uppercase tracking-wider">
         {langBadge}
       </span>
 

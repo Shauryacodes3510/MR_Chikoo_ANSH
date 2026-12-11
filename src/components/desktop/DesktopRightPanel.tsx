@@ -16,7 +16,6 @@ import {
   Cookie
 } from 'lucide-react';
 import ChestIcon from '../ui/ChestIcon';
-import { LanguageSelector } from '../LanguageSelector';
 import { useTranslation } from '../../lib/translation/TranslationContext';
 import { soundManager } from '../../lib/sounds';
 import { rewardService } from '../../lib/rewardService';
@@ -339,11 +338,9 @@ export const DesktopRightPanel = memo(function DesktopRightPanel({
       <div className="p-4.5 space-y-5">
         {/* 1. TOP PLAYER HUD & STATUS PILLS */}
         <div className="space-y-2.5">
-          <div className="flex items-center justify-between">
-            <div className="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">
-              {t('quests.title', 'Player Stats')} & {t('settings.language', 'Language')}
-            </div>
-            <LanguageSelector variant="compact" />
+          {/* Language is changed only in Header → Settings (gear). */}
+          <div className="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">
+            {t('quests.title', 'Player Stats')}
           </div>
 
           <div className="grid grid-cols-4 gap-1.5">

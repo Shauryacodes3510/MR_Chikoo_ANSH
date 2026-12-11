@@ -6,7 +6,6 @@ import { soundManager } from '../lib/sounds';
 import { useScreenAudio } from '../hooks/useScreenAudio';
 import { Challenge } from '../lib/curriculumTypes';
 import { useTranslation } from '../lib/translation/TranslationContext';
-import { LanguageSelector } from './LanguageSelector';
 // @ts-ignore
 import cookiesIcon from '@/cookies.webp';
 
@@ -473,8 +472,9 @@ export const MainLessonCompletionScreen: React.FC<MainLessonCompletionScreenProp
 }) => {
   const isCompletingRef = useRef(false);
   const prefersReducedMotion = useReducedMotion();
-  const { language: contextLanguage } = useTranslation();
-  const activeLanguage = language || contextLanguage;
+  // Narration follows the Settings "Narration language" (defaults to the app language).
+  const { narrationLanguage } = useTranslation();
+  const activeLanguage = language || narrationLanguage;
 
   // Determine if session contains interactive screens (c1-c18)
   const isInteractiveScreenSession = useMemo(() => {
@@ -643,16 +643,6 @@ export const MainLessonCompletionScreen: React.FC<MainLessonCompletionScreenProp
           <FloatingDecorationLayer />
         </motion.div>
       )}
-
-      {/* Top Bar: Language Selector */}
-      <motion.div
-        initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
-        className="absolute top-3 right-3 sm:top-5 sm:right-6 z-40"
-      >
-        <LanguageSelector variant="embedded" />
-      </motion.div>
 
       {/* ========================================================
           3D-INSPIRED FLOATING PHONE FRAME COMPOSITION
