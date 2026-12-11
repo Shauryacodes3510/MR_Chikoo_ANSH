@@ -648,7 +648,12 @@ export function useScreenForm({
     const exists = (targetLes.challenges || []).some(c => c.id === finalChallenge.id);
     let newChallenges: Challenge[] = [];
     if (exists) {
-      newChallenges = (targetLes.challenges || []).map(c => c.id === finalChallenge.id ? finalChallenge : c);
+      newChallenges = (targetLes.challenges || []).map(c => {
+        if (c.id !== finalChallenge.id) return c;
+        // The editor has no field for the story video yet: keep it when the screen is re-saved.
+        const storyVideo = (c as any).storyVideo;
+        return storyVideo ? ({ ...finalChallenge, storyVideo } as Challenge) : finalChallenge;
+      });
     } else {
       newChallenges = [...(targetLes.challenges || []), finalChallenge];
     }
