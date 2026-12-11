@@ -74,7 +74,7 @@ import InteractiveReveal from './exercises/InteractiveReveal';
 import WhyShouldICare from './exercises/WhyShouldICare';
 import VisualLessonScreen from './exercises/VisualLessonScreen';
 import LessonVideoScreen from './exercises/LessonVideoScreen';
-import { pickStoryVideo, getStoryVideo, getVideoContinueLabel } from '../lib/lessonVideo';
+import { pickStoryVideo, getStoryVideo, getVideoContinueLabel, dropScreensCoveredByVideo } from '../lib/lessonVideo';
 import {
   C7SequenceBuilder,
   C8TapCorrectObject,
@@ -216,7 +216,10 @@ export default function LessonSession({
   // Generate challenges once when the session starts to prevent re-shuffling on every render
   const [adaptiveChallenges] = useState(() => {
     console.log(`[LessonSession] Initializing session for Lesson ID="${lesson?.id}", Title="${lesson?.title}", BaseChallengesCount=${lesson?.challenges?.length || 0}`);
-    const raw = generateAdaptiveSession(lesson, performance);
+    const raw = dropScreensCoveredByVideo(
+      generateAdaptiveSession(lesson, performance),
+      typeof navigator === 'undefined' || navigator.onLine !== false
+    );
     const filtered = raw.filter(c => c && c.type !== 'achievement_discovery');
     const safeList = filtered.length > 0 
       ? filtered 

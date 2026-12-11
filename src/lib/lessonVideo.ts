@@ -24,10 +24,13 @@ export interface StoryVideo {
 }
 
 /**
- * Narration languages the story videos can be shown in.
- * The videos have Hinglish voice + captions burned in, so only Hinglish (the app's
- * "Hindi" narration option) plays them. Add 'en' or 'mr' here once those videos exist.
+ * Play story videos for every narration language (English / Hindi / Marathi).
+ * Set to false to show videos only for the languages in STORY_VIDEO_LANGUAGES
+ * (other languages then get the old image + audio screen).
  */
+export const PLAY_STORY_VIDEO_FOR_ALL_LANGUAGES = true;
+
+/** Used only when PLAY_STORY_VIDEO_FOR_ALL_LANGUAGES is false. */
 export const STORY_VIDEO_LANGUAGES: readonly string[] = ['hinglish'];
 
 /** Maps any narration language code the app uses to the short codes above. */
@@ -46,15 +49,35 @@ export function getStoryVideo(challenge: any): StoryVideo | null {
   return v as StoryVideo;
 }
 
-/** True when the user's narration language matches the language of the video. */
-export function isVideoLanguageAllowed(video: StoryVideo, narrationLanguage?: string | null): boolean {
+/** True when the video may be shown for the user's narration language. */
+export function isVideoLanguageAllowed(
+  video: StoryVideo,
+  narrationLanguage?: string | null,
+  playForAll: boolean = PLAY_STORY_VIDEO_FOR_ALL_LANGUAGES
+): boolean {
+  if (playForAll) return true;
   const userLang = normalizeNarrationLanguage(narrationLanguage);
   const videoLang = normalizeNarrationLanguage(video.language || 'hinglish');
   return userLang === videoLang && STORY_VIDEO_LANGUAGES.includes(userLang);
 }
 
+/**
+ * Screens marked `"hideWhenStoryVideo": true` repeat what the lesson's story videos
+ * already say, so they are left out of the session when the lesson has a story video
+ * (and we're online, i.e. the video will most likely play).
+ */
+export function dropScreensCoveredByVideo<T>(challenges: T[], isOnline: boolean = true): T[] {
+  if (!isOnline) return challenges;
+  const hasVideo = challenges.some((c) => getStoryVideo(c) !== null);
+  if (!hasVideo) return challenges;
+  const kept = challenges.filter((c: any) => !c?.hideWhenStoryVideo);
+  return kept.length > 0 ? kept : challenges;
+}
+
 export interface VideoDecisionContext {
   narrationLanguage?: string | null;
+  /** Override PLAY_STORY_VIDEO_FOR_ALL_LANGUAGES (tests). */
+  playForAllLanguages?: boolean;
   /** navigator.onLine at render time. */
   isOnline?: boolean;
   /** Set once this screen's video failed to load / play in this session. */
@@ -70,7 +93,7 @@ export function pickStoryVideo(challenge: any, ctx: VideoDecisionContext): Story
   if (!video) return null;
   if (ctx.hasFailed) return null;
   if (ctx.isOnline === false) return null;
-  if (!isVideoLanguageAllowed(video, ctx.narrationLanguage)) return null;
+  if (!isVideoLanguageAllowed(video, ctx.narrationLanguage, ctx.playForAllLanguages ?? PLAY_STORY_VIDEO_FOR_ALL_LANGUAGES)) return null;
   return video;
 }
 
