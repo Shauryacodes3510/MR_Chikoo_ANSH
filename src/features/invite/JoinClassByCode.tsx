@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { CheckCircle2, Loader2, Users } from 'lucide-react';
 import { joinClassByCode, type MyHierarchy } from '../../lib/invitations';
+import ParentConsent from './ParentConsent';
 
 // Same alphabet as public.gen_class_join_code(): no 0/O/1/I/L.
 const CODE_LENGTH = 6;
@@ -22,14 +23,15 @@ export default function JoinClassByCode({ onJoined, className = '' }: JoinClassB
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [joined, setJoined] = useState<MyHierarchy | null>(null);
+  const [consent, setConsent] = useState(false);
 
   const submit = async (e?: React.FormEvent) => {
     e?.preventDefault();
-    if (code.length !== CODE_LENGTH || loading) return;
+    if (code.length !== CODE_LENGTH || !consent || loading) return;
     setLoading(true);
     setError(null);
     try {
-      const result = await joinClassByCode(code);
+      const result = await joinClassByCode(code, consent);
       setJoined(result);
       onJoined?.(result);
     } catch (err: any) {
@@ -93,10 +95,11 @@ export default function JoinClassByCode({ onJoined, className = '' }: JoinClassB
         aria-label="Class code"
         className="mt-4 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-center text-2xl font-black uppercase tracking-[0.4em] text-[#172033] placeholder:text-slate-300 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-200"
       />
+      <ParentConsent checked={consent} onChange={setConsent} className="mt-3" />
       {error && <p className="mt-2 text-center text-sm font-semibold text-rose-600">{error}</p>}
       <button
         type="submit"
-        disabled={code.length !== CODE_LENGTH || loading}
+        disabled={code.length !== CODE_LENGTH || !consent || loading}
         className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#172033] px-6 py-3 text-sm font-bold text-white active:scale-[0.98] transition-all disabled:opacity-50"
       >
         {loading && <Loader2 className="h-4 w-4 animate-spin" />}

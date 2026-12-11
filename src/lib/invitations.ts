@@ -159,14 +159,25 @@ export async function getInvitationPreview(token: string): Promise<InvitationPre
   return { ...data, valid: data.valid === true, reason: data.reason ?? null } as InvitationPreview;
 }
 
-export async function acceptInvitation(token: string): Promise<MyHierarchy> {
-  return normalizeHierarchy(await callRpc<any>('accept_invitation', { p_token: token }));
+/** Student invites need `parentConsent: true` (the database refuses with `parent_consent_required`). */
+export async function acceptInvitation(token: string, parentConsent = false): Promise<MyHierarchy> {
+  return normalizeHierarchy(
+    await callRpc<any>('accept_invitation', { p_token: token, p_parent_consent: parentConsent }),
+  );
 }
 
-export async function joinClassByCode(code: string): Promise<MyHierarchy> {
+/**
+ * Joins the class with this code. A wrong code comes back as `{error}` (not a raised error) so the
+ * database can count wrong attempts: 10 in 15 minutes -> `too_many_attempts`.
+ */
+export async function joinClassByCode(code: string, parentConsent = false): Promise<MyHierarchy> {
   const clean = String(code || '').trim().toUpperCase();
   if (!clean) throw new InvitationError('invalid_class_code');
-  return normalizeHierarchy(await callRpc<any>('join_class_by_code', { p_code: clean }));
+  const data = await callRpc<any>('join_class_by_code', { p_code: clean, p_parent_consent: parentConsent });
+  if (data && typeof data === 'object' && typeof data.error === 'string') {
+    throw new InvitationError(data.error);
+  }
+  return normalizeHierarchy(data);
 }
 
 export async function getMyHierarchy(): Promise<MyHierarchy> {

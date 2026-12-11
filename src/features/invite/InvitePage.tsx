@@ -11,6 +11,7 @@ import {
 } from '../../lib/invitations';
 import { invitePlaceName, roleLabel } from './inviteText';
 import { clearPendingInviteToken, savePendingInviteToken } from './pendingInvite';
+import ParentConsent from './ParentConsent';
 
 interface InvitePageProps {
   token: string;
@@ -66,6 +67,7 @@ export default function InvitePage({ token, onGoToApp, onSignInWithEmail }: Invi
   const [sessionChecked, setSessionChecked] = useState(false);
 
   const [accepting, setAccepting] = useState(false);
+  const [parentConsent, setParentConsent] = useState(false);
   const [acceptError, setAcceptError] = useState<{ code: string; message: string } | null>(null);
   const [accepted, setAccepted] = useState<MyHierarchy | null>(null);
   const [signInError, setSignInError] = useState<string | null>(null);
@@ -139,7 +141,7 @@ export default function InvitePage({ token, onGoToApp, onSignInWithEmail }: Invi
     setAccepting(true);
     setAcceptError(null);
     try {
-      const result = await acceptInvitation(token);
+      const result = await acceptInvitation(token, preview?.role === 'student' ? parentConsent : false);
       clearPendingInviteToken();
       setAccepted(result);
     } catch (err: any) {
@@ -319,7 +321,15 @@ export default function InvitePage({ token, onGoToApp, onSignInWithEmail }: Invi
           {acceptError && (
             <p className="mt-4 rounded-2xl bg-rose-50 px-4 py-3 text-center text-sm font-semibold text-rose-700">{acceptError.message}</p>
           )}
-          <button type="button" className={`${primaryBtn} mt-4`} onClick={() => void handleAccept()} disabled={accepting}>
+          {preview.role === 'student' && (
+            <ParentConsent checked={parentConsent} onChange={setParentConsent} className="mt-4" />
+          )}
+          <button
+            type="button"
+            className={`${primaryBtn} mt-4`}
+            onClick={() => void handleAccept()}
+            disabled={accepting || (preview.role === 'student' && !parentConsent)}
+          >
             {accepting && <Loader2 className="h-4 w-4 animate-spin" />}
             <span>{accepting ? 'Joining...' : 'Accept invite'}</span>
           </button>

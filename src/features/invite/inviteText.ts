@@ -46,6 +46,8 @@ export const INVITE_ERROR_MESSAGES: Record<string, string> = {
   email_mismatch: 'This invite was sent to a different email address. Sign in with that account.',
   scope_inactive: 'This school or class is no longer active.',
   invalid_class_code: 'That class code is not right. Check it with your teacher.',
+  parent_consent_required: 'Please tick the box to confirm your parent or guardian agrees.',
+  too_many_attempts: 'Too many wrong codes. Please wait 15 minutes and try again.',
   rate_limited: 'Too many invites in a short time. Please wait a few minutes and try again.',
   invalid_request: 'Some details are missing or not valid.',
   server_not_configured: 'Invites are not available right now. Please try again later.',

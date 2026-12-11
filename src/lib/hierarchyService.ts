@@ -421,7 +421,7 @@ export async function listOrgAdmins(orgId: string): Promise<MemberRow[]> {
 export async function listClasses(schoolId: string): Promise<ClassSummary[]> {
   const [classes, members] = await Promise.all([
     fetchAll<ClassRecord>((from, to) =>
-      db().from('school_classes').select(CLASS_COLUMNS).eq('school_id', schoolId)
+      db().from('school_classes').select(CLASS_COLUMNS).eq('school_id', schoolId).eq('status', 'active')
         .order('grade', { nullsFirst: false }).order('class_name').order('id').range(from, to)),
     listMembers('school_id', schoolId, ['teacher', 'student']),
   ]);
@@ -466,8 +466,12 @@ export async function updateClass(id: string, input: Partial<ClassInput> & { sta
   return data as ClassRecord;
 }
 
-export async function deleteClass(id: string): Promise<void> {
-  const { error } = await db().from('school_classes').delete().eq('id', id);
+/**
+ * Archives a class: hides it, turns its code off, removes its students/teachers and revokes its invites
+ * (all in one database call, written to the audit log). Students keep their Student ID.
+ */
+export async function archiveClass(id: string): Promise<void> {
+  const { error } = await db().rpc('archive_class', { p_class: id });
   fail(error);
 }
 
@@ -480,10 +484,12 @@ export async function regenerateJoinCode(classId: string, enabled = true): Promi
 
 /** Turns joining by code on or off without changing the code. */
 export async function setJoinCodeEnabled(classId: string, enabled: boolean): Promise<ClassRecord> {
-  const { data, error } = await db().from('school_classes').update({ join_code_enabled: enabled }).eq('id', classId)
-    .select(CLASS_COLUMNS).single();
+  // RPC (not a direct update) so class teachers can do it too.
+  const { error } = await db().rpc('set_class_join_code_enabled', { p_class: classId, p_enabled: enabled });
   fail(error);
-  return data as ClassRecord;
+  const updated = await getClass(classId);
+  if (!updated) throw new Error('That class could not be found.');
+  return updated;
 }
 
 // ---------------------------------------------------------------------------

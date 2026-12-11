@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ChevronRight, Edit3, GraduationCap, Layers, Mail, Plus, Power, PowerOff, RefreshCw, School as SchoolIcon, Send, Trash2, Users } from 'lucide-react';
+import { Archive, ChevronRight, Edit3, GraduationCap, Layers, Mail, Plus, Power, PowerOff, RefreshCw, School as SchoolIcon, Send, Users } from 'lucide-react';
 import {
   ClassRecord,
   ClassSummary,
-  deleteClass,
+  archiveClass,
   displayName,
   getSchool,
   getScopeOverview,
@@ -95,8 +95,8 @@ export function SchoolView({ id, ctx }: { id: string; ctx: ExplorerContext }) {
     setBusy(true);
     try {
       if (removal.kind === 'class') {
-        await deleteClass(removal.klass.id);
-        notify(`${removal.klass.class_name} deleted.`, 'success');
+        await archiveClass(removal.klass.id);
+        notify(`${removal.klass.class_name} archived.`, 'success');
       } else {
         await removeMembership(removal.membershipId);
         notify(removal.done, 'success');
@@ -275,8 +275,8 @@ export function SchoolView({ id, ctx }: { id: string; ctx: ExplorerContext }) {
                         <button type="button" className={secondaryBtn} onClick={() => setClassForm({ open: true, klass: c })} aria-label={`Edit ${c.class_name}`}>
                           <Edit3 size={13} />
                         </button>
-                        <button type="button" className={dangerBtn} onClick={() => setRemoval({ kind: 'class', klass: c })} aria-label={`Delete ${c.class_name}`}>
-                          <Trash2 size={13} />
+                        <button type="button" className={dangerBtn} onClick={() => setRemoval({ kind: 'class', klass: c })} aria-label={`Archive ${c.class_name}`}>
+                          <Archive size={13} />
                         </button>
                       </>
                     )}
@@ -409,13 +409,13 @@ export function SchoolView({ id, ctx }: { id: string; ctx: ExplorerContext }) {
       />
       <ConfirmDialog
         open={!!removal}
-        title={removal?.kind === 'class' ? 'Delete class?' : removal?.title || ''}
+        title={removal?.kind === 'class' ? 'Archive class?' : removal?.title || ''}
         message={
           removal?.kind === 'class'
-            ? `${removal.klass.class_name} will be deleted. Its ${removal.klass.studentCount} students leave the class (their accounts, progress and Student IDs stay) and its class code stops working. This cannot be undone.`
+            ? `${removal.klass.class_name} will be archived. Its ${removal.klass.studentCount} students and its teachers leave the class (their accounts, progress and Student IDs stay), its class code stops working and its pending invites are cancelled. The class history stays in the audit log.`
             : removal?.message
         }
-        confirmLabel={removal?.kind === 'class' ? 'Delete class' : 'Remove'}
+        confirmLabel={removal?.kind === 'class' ? 'Archive class' : 'Remove'}
         busy={busy}
         onConfirm={confirmRemoval}
         onCancel={() => setRemoval(null)}
