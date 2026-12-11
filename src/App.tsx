@@ -55,6 +55,8 @@ const AITestView = lazy(() => import('./components/AITestView'));
 const TeamOnlyRoute = lazy(() => import('./components/schooltest/TeamOnlyRoute'));
 const SchoolTestPage = lazy(() => import('./components/schooltest/SchoolTestPage'));
 const CertificatePaywallScreen = lazy(() => import('./components/certificate/CertificatePaywallScreen'));
+const InvitePage = lazy(() => import('./features/invite/InvitePage'));
+import { inviteTokenFromPath, readPendingInviteToken } from './features/invite/pendingInvite';
 import { DesktopLeftSidebar } from './components/desktop/DesktopLeftSidebar';
 import { DesktopRightPanel } from './components/desktop/DesktopRightPanel';
 import { generateSpinReference, rpcSyncEnergy, rpcAdjustEnergy } from './lib/supabaseRewards';
@@ -218,6 +220,15 @@ function AppContent() {
 
   const isDesktop = useViewport();
   const { currentPath, navigateTo } = useNavigation();
+
+  // Invite links (/invite/:token): after Google OAuth (which returns to the site root) or an email
+  // sign-in detour, send the user back to the invite they were accepting (token kept in sessionStorage).
+  useEffect(() => {
+    if (isRestoringSession || !authUserId) return;
+    if (inviteTokenFromPath(currentPath)) return;
+    const pendingInviteToken = readPendingInviteToken();
+    if (pendingInviteToken) navigateTo(`/invite/${encodeURIComponent(pendingInviteToken)}`);
+  }, [authUserId, isRestoringSession, currentPath, navigateTo]);
 
   // Patch 2: quiz result waiting for the user to confirm name + photo for the certificate
   const [certResult, setCertResult] = useState<UserTestResult | null>(() => loadCertResume()?.result ?? null);
@@ -3252,6 +3263,23 @@ function AppContent() {
             isAuthenticated={!showAuthView && !isCheckingUserStatus && !!sessionUser}
             username={username || sessionUser || 'Explorer'}
             onNavigateSeo={(path) => navigateTo(path)}
+          />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
+  // Invite link from an email or a school/class share: preview, sign in, accept (see features/invite).
+  const inviteToken = inviteTokenFromPath(currentPath);
+  if (inviteToken) {
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<ChikooReachingLoader fullScreen={true} />}>
+          <InvitePage
+            key={inviteToken}
+            token={inviteToken}
+            onGoToApp={() => navigateTo('/app')}
+            onSignInWithEmail={() => navigateTo('/login')}
           />
         </Suspense>
       </ErrorBoundary>
