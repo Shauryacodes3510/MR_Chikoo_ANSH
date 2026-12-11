@@ -2,7 +2,9 @@
  * Attach (or remove) story videos on lesson screens in public.lessons.challenges.
  *
  * Reads a patch file like supabase/patches/lesson1_story_videos.json:
- *   { "lessonId": "les_806168", "screens": { "<screenId>": { "url": ..., "posterUrl": ..., ... } } }
+ *   { "lessonId": "les_806168",
+ *     "screens": { "<screenId>": { "url": ..., "posterUrl": ..., ... } },
+ *     "hideWhenStoryVideo": ["<screenId>"] }      // optional: screens the videos already cover
  *
  * Only adds/replaces the `storyVideo` field on the listed screens. contentScreen /
  * visualLessonScreen (image + audio) are not touched, so they stay as the fallback.
@@ -28,7 +30,11 @@ async function main() {
   const dryRun = process.argv.includes('--dry-run');
   const remove = process.argv.includes('--remove');
   const patch = JSON.parse(fs.readFileSync(patchFile, 'utf-8'));
-  const { lessonId, screens } = patch as { lessonId: string; screens: Record<string, any> };
+  const { lessonId, screens, hideWhenStoryVideo = [] } = patch as {
+    lessonId: string;
+    screens: Record<string, any>;
+    hideWhenStoryVideo?: string[];
+  };
 
   const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY;
@@ -39,11 +45,19 @@ async function main() {
   if (error || !row) throw new Error(`Lesson ${lessonId} not found: ${error?.message}`);
   const challenges: any[] = Array.isArray(row.challenges) ? row.challenges : [];
 
-  const missing = Object.keys(screens).filter((id) => !challenges.some((c) => c?.id === id));
+  const missing = [...Object.keys(screens), ...hideWhenStoryVideo].filter((id) => !challenges.some((c) => c?.id === id));
   if (missing.length) throw new Error(`Screens not in ${lessonId}: ${missing.join(', ')}`);
 
   const updated = challenges.map((c) => {
-    if (!c || !(c.id in screens)) return c;
+    if (!c) return c;
+    if (hideWhenStoryVideo.includes(c.id)) {
+      const next = { ...c };
+      if (remove) delete next.hideWhenStoryVideo;
+      else next.hideWhenStoryVideo = true;
+      console.log(`${remove ? 'unhide' : 'hide (when video plays)'} ${c.id} (${c.contentScreen?.heading || c.type})`);
+      return next;
+    }
+    if (!(c.id in screens)) return c;
     const next = { ...c };
     if (remove) delete next.storyVideo;
     else next.storyVideo = screens[c.id];

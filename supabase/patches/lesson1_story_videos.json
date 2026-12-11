@@ -16,5 +16,8 @@
       "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806168/story_2.jpg",
       "language": "hinglish"
     }
-  }
+  },
+  "hideWhenStoryVideo": [
+    "scr_1790636806170_ipcvo"
+  ]
 }
