@@ -36,12 +36,17 @@ export default function LessonVideoScreen({
   const [isPlaying, setIsPlaying] = useState(false);
   const [isReady, setIsReady] = useState(false);
   const failedRef = useRef(false);
+  const endedRef = useRef(alreadyWatched);
+  // The parent passes a new onFail on every render; keep the latest in a ref so the
+  // callbacks below stay stable (otherwise a parent re-render restarted the video).
+  const onFailRef = useRef(onFail);
+  onFailRef.current = onFail;
 
   const fail = useCallback((reason: string) => {
     if (failedRef.current) return;
     failedRef.current = true;
-    onFail(reason);
-  }, [onFail]);
+    onFailRef.current(reason);
+  }, []);
 
   const tryPlay = useCallback(() => {
     const el = videoRef.current;
@@ -57,14 +62,16 @@ export default function LessonVideoScreen({
     }
   }, [fail]);
 
-  // Start playing on mount (the user already tapped Start, so sound is allowed in the app).
+  // Start playing once per video (the user already tapped Start, so sound is allowed in the app).
+  // Skipped when the screen was already watched: Continue shows and the video waits for Replay.
   useEffect(() => {
-    tryPlay();
-  }, [video.url, tryPlay]);
+    if (!endedRef.current) tryPlay();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [video.url]);
 
   // Don't block the lesson on a slow/broken network.
   useEffect(() => {
-    if (isReady) return;
+    if (isReady || ended) return;
     const t = setTimeout(() => fail('timeout'), LOAD_TIMEOUT_MS);
     return () => clearTimeout(t);
   }, [isReady, fail]);
@@ -94,12 +101,14 @@ export default function LessonVideoScreen({
     const el = videoRef.current;
     if (!el) return;
     el.currentTime = 0;
+    endedRef.current = false;
     setEnded(false);
     tryPlay();
     soundManager.play('click');
   };
 
   const handleEnded = () => {
+    endedRef.current = true;
     setEnded(true);
     setIsPlaying(false);
     soundManager.resumeLessonMusic();
@@ -113,7 +122,6 @@ export default function LessonVideoScreen({
         src={video.url}
         poster={video.posterUrl}
         playsInline
-        autoPlay
         preload="auto"
         controls={false}
         disablePictureInPicture
