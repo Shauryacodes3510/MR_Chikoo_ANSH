@@ -82,56 +82,47 @@ the database** from `memberships`. Users cannot change them from the app (a trig
 cards at each level, an Invite button at each level, and a Pending invites list (resend / revoke).
 The same explorer component is reused in the profile views above; each role just starts at their own level.
 
-## Work split (run one part at a time)
+## Status (branch `Deployment`, 2026-12-11)
 
-### Part 1: Database (written; dry run on the live DB passed 2026-12-11; not applied yet)
-`supabase/migrations/20261211_hierarchy_roles.sql` (+ rollback in `supabase/rollbacks/`)
-- New tables: `organizations`, `memberships`, `invitations`, `hierarchy_audit_log`; new columns on `schools`,
-  `school_classes`, `profiles`.
-- Permission helpers: `can_view_org`, `can_manage_org`, `can_view_school`, `can_manage_school`, `can_view_class`,
-  `can_manage_class`, `can_view_profile`.
-- RLS on every hierarchy table + "hierarchy can view profiles" policy on `profiles`.
-- RPCs: `create_invitation`, `revoke_invitation`, `get_invitation_preview`, `accept_invitation`,
-  `join_class_by_code`, `assign_teacher_to_class`, `remove_membership`, `regenerate_class_join_code`,
-  `get_my_hierarchy`.
-- Sync trigger: memberships → `profiles.role/school_id/school_class_id/student_code`.
-- Protect trigger extended so users cannot set their own role, Student ID or school.
-- Existing school moved into a default org; legacy `school_admins` rows copied into `memberships`.
-- **Done when:** migration dry-run passes, and simulated users (super admin, org admin, school admin, teacher,
-  student, and an outsider) each see exactly their part of the pyramid.
+All of the database is live on Supabase `aibo_web` (the one database used by both `main` and `Deployment`).
+Both migrations only add things, so the app on `main` keeps working.
 
-### Part 2: Invite delivery (server)
-- `POST /api/invitations` on our server: calls `create_invitation` as the logged-in user, then sends the email
-  (Resend, or Supabase Auth `inviteUserByEmail`) with the link `https://learn.mrchikoo.com/invite/<token>`.
-- `/invite/:token` page: shows `get_invitation_preview` ("You're invited as Teacher at XYZ School"), Google sign-in,
-  then `accept_invitation`.
-- Resend / revoke endpoints. Rate limit invites per user.
-- **Done when:** an email invite goes out and the invited Gmail lands in the app with the right role.
+| Part | What | Status |
+|---|---|---|
+| 1 | Database: orgs, memberships, invitations, roles, Student ID, RLS, RPCs (`20261211_hierarchy_roles.sql`) | ✅ applied |
+| 1b | Follow-ups: parent consent, class code attempt limit, archive class, teacher code toggle, every school in an org (`20261212_hierarchy_followups.sql`) | ✅ applied |
+| 2 | Invites: `POST /api/invitations` (+ Resend email), revoke, `/invite/:token` page (`server_invitations.ts`, `src/features/invite/`) | ✅ built |
+| 3 | Super admin explorer: Admin Panel → Organizations (`src/features/admin/hierarchy/`) | ✅ built |
+| 4 | `/dashboard` for org admins, principals, teachers (same explorer from their own level) | ✅ built |
+| 5 | Profile identity card (Student ID, class, school, teacher / staff role + dashboard / "Join your class") | ✅ built |
+| 6 | RLS test script `supabase/tests/hierarchy_rls_test.sql` | ✅ passes on live DB |
 
-### Part 3: Super admin explorer in the Admin Panel
-- Organizations list + create/edit/deactivate org; invite org admin.
-- Drill-down explorer (orgs → schools → classes/teachers → students), breadcrumb, count cards, pending invites.
-- Replace the old `SchoolsManagement` screen; new schools are always created under an org.
+### How to test the whole flow
+1. Super admin: Admin Panel → Organizations → create org → "Invite org admin" (email).
+2. Org admin opens the link, signs in with that Gmail, accepts → Profile shows "Organization Admin" → "Open my dashboard".
+3. Org admin creates a school → invites a principal; principal creates classes → invites teachers.
+4. Teacher opens the class → shares the 6-letter class code; a student goes to Profile → "Join your class",
+   ticks the parent-consent box, types the code → gets a Student ID (`MC-000123`).
+5. Re-run `supabase/tests/hierarchy_rls_test.sql` any time; every line must start with "ok".
 
-### Part 4: Org admin, school admin and teacher views
-- Reuse the explorer, starting at the user's own level, opened from their profile page.
-- School admin: create classes, invite teachers, assign teachers to classes.
-- Teacher: class list, students, class code + QR, remove/move a student.
-- Replace `SchoolAdminDashboard` and the legacy `schools.auth_user_id` login.
+### Environment variables (server: Cloud Run and the Vercel test deploy)
+- `RESEND_API_KEY`: turns on invite emails. Without it the admin gets the link to copy.
+- `INVITE_FROM_EMAIL`: default `Mr Chikoo <invites@mrchikoo.com>` (domain must be verified in Resend).
+- `APP_BASE_URL`: where invite links point. Default `https://learn.mrchikoo.com`.
+  For the Vercel test deploy set it to the Vercel URL, otherwise links open production.
 
-### Part 5: Profile identity card + student join flow
-- Identity card for every role (Student ID, school, class, teacher, org).
-- "Join your class" with class code (+ QR scan) and parent consent step.
-- Login routing by `profiles.role` (staff get their view; students get the normal app).
+### Deploying
+- Cloud Run (`main`): `npm run build` inside the Dockerfile rebuilds `dist-server/server.js`; nothing to do by hand.
+- Vercel (`Deployment` test deploy): runs only `vite build`, so `api/index.js` must be rebuilt with
+  `npm run build:api` and committed whenever server code changes (done for this work).
 
-### Part 6: Cleanup and tests
-- Drop `school_admins`, `schools.auth_user_id`, `get_my_school_id` once nothing uses them; make
-  `schools.organization_id` NOT NULL.
-- Remove duplicate old `profiles` policies; update `database.sql` to match the live schema.
-- Automated RLS tests per role (same scenarios as the Part 1 dry-run).
-- Performance check once real schools join: the `hierarchy_view_profiles` policy runs `can_view_profile()` per
-  row; staff dashboards should use RPCs/joins on `memberships` instead of scanning `profiles`.
-- Rate-limit `join_class_by_code` (server side) against code guessing.
+### Left for after `Deployment` is merged into `main` (the database is shared, so not before)
+- Drop legacy `school_admins`, `schools.auth_user_id`, the old `SchoolAdminDashboard` / `SchoolsManagement`
+  screens and the old `/api/schools` login endpoints. Until then `get_my_school_id()` reads both.
+- Remove the duplicate old `profiles` policies (harmless, they overlap).
+- QR code for the class code (the code itself works today).
+- Speed: counts are done in the browser; add a counting RPC once there are tens of thousands of students.
+- Regenerate `database.sql` from the live schema (it is out of date; migrations are the source of truth).
 
 ### Plan 2 (later): tracking
 Activity per student/class/school/org, progress dashboards, exports for the government.
@@ -139,5 +130,4 @@ Activity per student/class/school/org, progress dashboards, exports for the gove
 ## Open questions
 
 1. Team Gmails for super admin (today only the 2 existing `is_admin` accounts are super admins).
-2. Email provider for invites: Resend (recommended, simple) or Supabase built-in invite emails.
-3. Student ID format: `MC-000123` (global, never changes even if the student changes school) is what Part 1 uses.
+2. Resend account + domain verification for invite emails (see "Environment variables").

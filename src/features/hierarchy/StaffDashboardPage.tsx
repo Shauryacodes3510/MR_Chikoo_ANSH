@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Building2, GraduationCap, Layers, Loader2, School as SchoolIcon } from 'lucide-react';
 import HierarchyExplorer from '../admin/hierarchy/HierarchyExplorer';
 import { getMyHierarchy, type MyHierarchy } from '../../lib/invitations';
+import { supabase } from '../../lib/supabase';
 import { staffScopes } from './staffScopes';
 
 interface StaffDashboardPageProps {
@@ -25,14 +26,27 @@ type Toast = { id: number; message: string; type: 'success' | 'error' | 'info' }
 export default function StaffDashboardPage({ onBack }: StaffDashboardPageProps) {
   const [hierarchy, setHierarchy] = useState<MyHierarchy | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [signedOut, setSignedOut] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const [toasts, setToasts] = useState<Toast[]>([]);
 
   useEffect(() => {
     let alive = true;
-    getMyHierarchy()
-      .then((h) => alive && setHierarchy(h))
-      .catch((e) => alive && setError(e?.message || 'Could not load your dashboard.'));
+    (async () => {
+      const { data } = (await supabase?.auth.getSession()) ?? { data: { session: null } };
+      if (!data.session) {
+        if (alive) setSignedOut(true);
+        return;
+      }
+      try {
+        const h = await getMyHierarchy();
+        if (alive) setHierarchy(h);
+      } catch (e: any) {
+        if (!alive) return;
+        if (e?.code === 'not_authenticated') setSignedOut(true);
+        else setError(e?.message || 'Could not load your dashboard.');
+      }
+    })();
     return () => {
       alive = false;
     };
@@ -91,7 +105,16 @@ export default function StaffDashboardPage({ onBack }: StaffDashboardPageProps) 
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-4">
-        {!hierarchy && !error && (
+        {signedOut && (
+          <div className="mx-auto max-w-md rounded-3xl border border-slate-200 bg-white p-6 text-center">
+            <h2 className="text-lg font-black">Please sign in</h2>
+            <p className="mt-2 text-sm text-slate-600">Sign in with the email your invite was sent to, then open your dashboard from your profile.</p>
+            <button type="button" onClick={onBack} className="mt-4 rounded-2xl bg-[#172033] px-4 py-2 text-sm font-bold text-white">
+              Go to sign in
+            </button>
+          </div>
+        )}
+        {!hierarchy && !error && !signedOut && (
           <div className="flex justify-center py-20 text-slate-500">
             <Loader2 className="h-6 w-6 animate-spin" />
           </div>
