@@ -73,6 +73,8 @@ import StudentStory from './exercises/StudentStory';
 import InteractiveReveal from './exercises/InteractiveReveal';
 import WhyShouldICare from './exercises/WhyShouldICare';
 import VisualLessonScreen from './exercises/VisualLessonScreen';
+import LessonVideoScreen from './exercises/LessonVideoScreen';
+import { pickStoryVideo, getStoryVideo, getVideoContinueLabel } from '../lib/lessonVideo';
 import {
   C7SequenceBuilder,
   C8TapCorrectObject,
@@ -334,12 +336,36 @@ export default function LessonSession({
   // Direct Screen-Text Voice Narration hook (speaks exact displayed text directly without any LLM rewriting)
   const isCurrentScreenStory = isStoryScreen(currentChallenge);
 
+  // Story video (Hinglish only for now): replaces the image + narration screen.
+  // Any load error / no network marks the screen failed and the image screen comes back.
+  const [failedVideoScreenIds, setFailedVideoScreenIds] = useState<Set<string>>(() => new Set());
+  const [isOnline, setIsOnline] = useState(() => (typeof navigator === 'undefined' ? true : navigator.onLine !== false));
+  useEffect(() => {
+    const on = () => setIsOnline(true);
+    const off = () => setIsOnline(false);
+    window.addEventListener('online', on);
+    window.addEventListener('offline', off);
+    return () => { window.removeEventListener('online', on); window.removeEventListener('offline', off); };
+  }, []);
+  const currentStoryVideo = isCurrentScreenStory
+    ? pickStoryVideo(currentChallenge, {
+        narrationLanguage,
+        isOnline,
+        hasFailed: !!currentChallenge?.id && failedVideoScreenIds.has(currentChallenge.id),
+      })
+    : null;
+  const handleStoryVideoFail = useCallback((screenId: string, reason: string) => {
+    console.warn('[LessonSession] story video fallback to image:', screenId, reason);
+    setFailedVideoScreenIds(prev => new Set(prev).add(screenId));
+  }, []);
+
   const screenAudio = useScreenAudio({
     lessonId: lesson.id,
     screenId: currentChallenge?.id,
     challenge: currentChallenge,
     language: narrationLanguage,
-    autoPlay: isCurrentScreenStory
+    // The voice is already in the video, so don't also play the narration.
+    autoPlay: isCurrentScreenStory && !currentStoryVideo
   });
 
   // Typewriter logic for questions
@@ -1812,6 +1838,40 @@ export default function LessonSession({
   // Direct, optimized rendering of Story Scene layouts (Content Screen / Visual Lesson Screen)
   // This completely bypasses standard parent elements (Header, Question layout, empty Content areas, Check Footers)
   // to avoid white flashes, component rebuilds, flickering, and broken immersion.
+  if (currentChallenge && isStoryScreen(currentChallenge) && currentStoryVideo) {
+    const nextVideo = getStoryVideo(adaptiveChallenges[currentIndex + 1]);
+    const screenId = currentChallenge.id;
+    return (
+      <div className="absolute inset-0 z-[400] bg-black flex flex-col overflow-hidden">
+        <CloudTransition
+          isActive={isTransitioning}
+          onCovered={handleCloudCovered}
+          onFinished={handleCloudFinished}
+        />
+
+        <LessonVideoScreen
+          key={`video-${lesson.id}-${currentIndex}-${screenId}`}
+          video={currentStoryVideo}
+          nextVideoUrl={nextVideo?.url || null}
+          continueLabel={getVideoContinueLabel(currentStoryVideo, language)}
+          alreadyWatched={currentIndex < highestReachedIndex}
+          progress={progress}
+          onContinue={() => handleContinue(true)}
+          onClose={handleRequestClose}
+          onFail={(reason) => handleStoryVideoFail(screenId, reason)}
+        />
+
+        <QuitLessonConfirmationModal
+          isOpen={showQuitConfirm}
+          currentQuestionIndex={currentIndex}
+          totalQuestions={adaptiveChallenges.length}
+          onResume={() => setShowQuitConfirm(false)}
+          onQuit={handleConfirmQuit}
+        />
+      </div>
+    );
+  }
+
   if (currentChallenge && isStoryScreen(currentChallenge)) {
     const ch = currentChallenge as any;
     const rawContentData = ch.contentScreen || ch.visualLessonScreen || {};
