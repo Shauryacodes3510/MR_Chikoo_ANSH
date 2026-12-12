@@ -3,26 +3,18 @@
 import Image from "next/image";
 import { useLoggedIn } from "@/components/useLoggedIn";
 import { APP_HOME_URL } from "@/lib/session";
+import { signupUrl } from "@/lib/cta";
 
-interface HeroProps {
-  previewName: string;
-  setPreviewName: (name: string) => void;
-  onOpenTest: (initialName?: string) => void;
-}
+const PREVIEW_NAME = "Your Name";
 
-export default function Hero({
-  previewName,
-  setPreviewName,
-  onOpenTest,
-}: HeroProps) {
+export default function Hero() {
   // Already logged in to the app (shared cookie) -> show "Open the app"
   // instead of the free test. Guests and search engines see the form.
   const loggedIn = useLoggedIn();
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    onOpenTest(previewName);
-  };
+  // Straight to signup on mrchikoo.com; signup, onboarding and the test all
+  // happen there (see lib/cta.ts). No name/photo step on the landing page.
+  const signupHref = signupUrl({ medium: "home-test", campaign: "home" });
 
   return (
     <section
@@ -120,29 +112,17 @@ export default function Hero({
               </a>
             </div>
           ) : (
-            <form
-              onSubmit={handleSubmit}
-              className="w-full max-w-md bg-white rounded-3xl p-2 pl-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shadow-lg mb-4"
-            >
-              <input
-                id="h-name"
-                type="text"
-                maxLength={40}
-                value={previewName}
-                onChange={(e) => setPreviewName(e.target.value)}
-                placeholder="Type your name to preview"
-                className="flex-1 min-w-0 py-3 bg-transparent outline-none font-semibold text-slate-900 placeholder:text-slate-400"
-              />
-              <button
-                type="submit"
-                className="px-6 py-3.5 rounded-full bg-[#3B82F6] text-white font-bold hover:bg-[#1D4ED8] transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-2 group whitespace-nowrap shadow-md"
+            <div className="w-full max-w-md mb-4">
+              <a
+                href={signupHref}
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-[#3B82F6] text-white font-bold text-lg hover:bg-[#1D4ED8] transition-all active:scale-95 shadow-lg group"
               >
-                Make My Certificate{" "}
+                Take the free AI test{" "}
                 <svg className="ico w-5 h-5 group-hover:translate-x-1 transition-transform">
                   <use href="#i-arrow-right" />
                 </svg>
-              </button>
-            </form>
+              </a>
+            </div>
           )}
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-bold text-slate-800 mb-8">
@@ -209,7 +189,7 @@ export default function Hero({
                 This is proudly presented to
               </p>
               <div className="c-name font-script text-4xl sm:text-5xl font-bold text-[#1E3A8A] leading-tight mb-1">
-                {previewName.trim() || "Your Name"}
+                {PREVIEW_NAME}
               </div>
               <div className="mx-auto mb-3 h-px w-48 bg-slate-300"></div>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-xs mx-auto">

@@ -1,5 +1,6 @@
 import { logProductionError } from './errorUtils';
 import { createClient } from '@supabase/supabase-js';
+import { authStorage } from './authStorage';
 import { LeaderboardEntry } from '../types';
 import { 
   getStoredCompletedLessonIds, 
@@ -62,8 +63,24 @@ export const isSupabaseConfigured = !!(
 );
 
 // Initialize the Supabase client safely
-export const supabase = isSupabaseConfigured 
-  ? createClient(supabaseUrl, supabaseAnonKey) 
+// In the browser the session lives in cookies on .mrchikoo.com (see authStorage.ts), so a
+// login on mrchikoo.com (signup, onboarding, test, payment) carries over to learn.mrchikoo.com.
+// On the server (server.app.ts imports this module) supabase-js keeps its defaults.
+export const supabase = isSupabaseConfigured
+  ? createClient(
+      supabaseUrl,
+      supabaseAnonKey,
+      typeof window !== 'undefined'
+        ? {
+            auth: {
+              storage: authStorage,
+              persistSession: true,
+              autoRefreshToken: true,
+              detectSessionInUrl: true,
+            },
+          }
+        : undefined,
+    )
   : null;
 
 console.log('[Supabase Client] Config status:', {

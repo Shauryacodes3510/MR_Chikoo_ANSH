@@ -1,4 +1,4 @@
-import { SITE_URL } from "./site";
+import { APP_URL, SITE_URL } from "./site";
 
 /**
  * Logged-in hint shared with the app.
@@ -11,8 +11,8 @@ import { SITE_URL } from "./site";
  */
 export const LOGGED_IN_COOKIE = "chikoo_logged_in";
 
-/** Where logged-in students go instead of signup. */
-export const APP_HOME_URL = `${SITE_URL}/app`;
+/** Where logged-in students go instead of signup: the app on learn.mrchikoo.com. */
+export const APP_HOME_URL = `${APP_URL}/app`;
 
 /** Text used on CTA buttons for logged-in students. */
 export const OPEN_APP_LABEL = "Open the app";

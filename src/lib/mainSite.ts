@@ -26,8 +26,10 @@ const MAIN_SITE_PATHS = ['/signup', '/login', '/test'];
  * stuck on the landing page. `/app` has no page in web/src/app, so it falls
  * through to the app, where App.tsx already decides onboarding vs home.
  *
- * Same origin on purpose: the Supabase session is stored in localStorage, so
- * sending a browser to another host (learn.mrchikoo.com) would lose it.
+ * Same origin on purpose: signup, onboarding and the test happen on the host the
+ * student started on (mrchikoo.com). Once those are done, App.tsx moves them to
+ * learn.mrchikoo.com/app; the session goes with them because it is stored in a
+ * cookie on .mrchikoo.com (src/lib/authStorage.ts).
  */
 export const AUTH_CALLBACK_PATH = '/app';
 
@@ -36,6 +38,22 @@ export function authCallbackUrl(): string {
   const origin =
     typeof window !== 'undefined' ? window.location.origin : MAIN_SITE_ORIGIN;
   return `${origin}${AUTH_CALLBACK_PATH}`;
+}
+
+/** Where the app itself runs for web students. */
+export const LEARN_APP_URL = `https://${LEARN_HOST}/app`;
+
+/** True on mrchikoo.com (or www) in a normal browser (not the Android app). */
+export function isMainHostWeb(): boolean {
+  if (typeof window === 'undefined') return false;
+  const host = window.location.hostname;
+  if (host !== 'mrchikoo.com' && host !== 'www.mrchikoo.com') return false;
+  return !isAndroidApp();
+}
+
+/** Full-page move to the app on learn.mrchikoo.com. */
+export function goToLearnApp(): void {
+  window.location.replace(LEARN_APP_URL);
 }
 
 /** True on learn.mrchikoo.com in a normal browser (not the Android app). */

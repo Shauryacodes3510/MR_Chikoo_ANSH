@@ -71,7 +71,8 @@ import { trackEvent, startSession, endSession, sendHeartbeat, syncUserProfileToS
 import { assertUniqueKeys } from './lib/errorUtils';
 import { CelebrationProvider, useCelebration } from './components/CelebrationProvider';
 import { AuthProvider, useAuth } from './components/AuthProvider';
-import { isLearnHostWeb, goToMainSite } from './lib/mainSite';
+import { isLearnHostWeb, goToMainSite, isMainHostWeb, goToLearnApp } from './lib/mainSite';
+import { hasStoredAuthSession } from './lib/authStorage';
 import { SessionProvider, useSession } from './components/SessionProvider';
 import { TranslationProvider } from './lib/translation/TranslationContext';
 import { UserPerformance } from './lib/sessionGenerator';
@@ -498,6 +499,8 @@ function AppContent() {
 
   // Arriving from learn.mrchikoo.com's profile ("get certificate") as /app?open=certificate:
   // open the profile, where the "Unlock Verified Certificate · ₹9" button is.
+  // The ref keeps the student on mrchikoo.com (no hand-off to learn) while they pay.
+  const stayOnMainForCertificateRef = useRef(false);
   useEffect(() => {
     if (isRestoringSession || !sessionUser) return;
     try {
@@ -506,6 +509,7 @@ function AppContent() {
       params.delete('open');
       const qs = params.toString();
       window.history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}`);
+      stayOnMainForCertificateRef.current = true;
       setView('profile');
     } catch {
       /* ignore */
@@ -3156,6 +3160,42 @@ function AppContent() {
     return false;
   }, [sessionUser, dataLoaded, isProfileReady, onboardingVersion]);
 
+  // -------------------------------------------------------------------------
+  // Two hosts (web browsers only; the Android app is never moved):
+  //  - mrchikoo.com: signup, onboarding, the AI test and the ₹9 payment. When a
+  //    signed-in student is done with those and lands on /app, send them to the app
+  //    on learn.mrchikoo.com.
+  //  - learn.mrchikoo.com: the app. A student who still has to onboard goes back to
+  //    mrchikoo.com/app; a logged-out visitor goes to mrchikoo.com.
+  // Only when the session is in the shared .mrchikoo.com cookie (authStorage.ts), so a
+  // browser that blocks cookies just stays where it is instead of losing its login.
+  // -------------------------------------------------------------------------
+  useEffect(() => {
+    if (typeof window === 'undefined' || isRestoringSession) return;
+    const path = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+    const params = new URLSearchParams(window.location.search);
+    const statusKnown = !sessionUser || isOnboardingComplete || (isProfileReady && dataLoaded);
+    if (!statusKnown) return;
+
+    if (isMainHostWeb()) {
+      if (path !== '/app' || !sessionUser || !isOnboardingComplete) return;
+      if (showAITest || showWelcomeCinematic) return; // test / certificate step still open
+      if (params.get('open') === 'certificate') return;
+      if (stayOnMainForCertificateRef.current && view === 'profile') return; // paying for the certificate here
+      if (!hasStoredAuthSession()) return;
+      goToLearnApp();
+      return;
+    }
+
+    if (isLearnHostWeb()) {
+      if (!sessionUser) {
+        if (path === '/' || path === '/app' || path === '/landing' || path === '/home') goToMainSite('/');
+        return;
+      }
+      if (!isOnboardingComplete && hasStoredAuthSession()) goToMainSite('/app');
+    }
+  }, [isRestoringSession, sessionUser, isOnboardingComplete, isProfileReady, dataLoaded, showAITest, showWelcomeCinematic, view, currentPath]);
+
   // If visitor is browsing public SEO curriculum, features, or knowledge hub routes
   if (isSeoPath(currentPath)) {
     return (
@@ -3206,6 +3246,7 @@ function AppContent() {
     if (typeof window === 'undefined' || typeof localStorage === 'undefined') return false;
     try {
       if (sessionUser && sessionUser.trim().length > 0) return true;
+      if (hasStoredAuthSession()) return true; // session in the shared .mrchikoo.com cookie
       const savedUser = localStorage.getItem('CHIKOO_SESSION_USER');
       if (savedUser && savedUser.trim().length > 0) return true;
       for (let i = 0; i < localStorage.length; i++) {
