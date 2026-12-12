@@ -12,7 +12,21 @@
  *     "language": "hinglish",
  *     "continueText": { "en": "Let's help Chikoo", "hi": "...", "mr": "..." }
  *   }
+ *
+ * Every video screen gets the same layout (HUD, video card with "Watch & Discover",
+ * concept bottom sheet, locked Continue) from LessonVideoScreen. Its text comes from the
+ * screen's own data (contentScreen / visualLessonScreen heading, subheading, contentBody),
+ * see getVideoScreenText(). The optional fields below only override that text:
+ *
+ *     "title":       "How is Jadoo learning from examples?",   // over the video
+ *     "tag":         "STORY → CONCEPT",                        // bottom sheet tag
+ *     "sheetTitle":  "Learning from examples",                 // bottom sheet title
+ *     "description": "Jadoo looks at many pictures ..."        // bottom sheet text
+ *
+ * Each can be a plain string or { en, hi, mr }.
  */
+
+export type LocalizedText = Record<string, string> | string;
 
 export interface StoryVideo {
   url: string;
@@ -20,7 +34,12 @@ export interface StoryVideo {
   /** Narration language the voice in the video is in. Defaults to Hinglish. */
   language?: string;
   /** Continue button label per app language (en / hi / mr ...). Optional. */
-  continueText?: Record<string, string> | string;
+  continueText?: LocalizedText;
+  /** Optional overrides for the video screen text (defaults come from the screen data). */
+  title?: LocalizedText;
+  tag?: LocalizedText;
+  sheetTitle?: LocalizedText;
+  description?: LocalizedText;
 }
 
 /**
@@ -113,4 +132,79 @@ export function getVideoContinueLabel(video: StoryVideo | null, appLanguage?: st
     if (ct.en) return ct.en;
   }
   return DEFAULT_CONTINUE[lang] || DEFAULT_CONTINUE.en;
+}
+
+/** Picks the app-language string from a plain string or { en, hi, mr } (falls back to English). */
+export function pickLocalizedText(value: unknown, appLanguage?: string | null): string {
+  if (typeof value === 'string') return value.trim();
+  if (value && typeof value === 'object') {
+    const map = value as Record<string, unknown>;
+    const lang = (appLanguage || 'en').toLowerCase();
+    const hit = map[lang] ?? map.en ?? Object.values(map).find((v) => typeof v === 'string' && v.trim());
+    return typeof hit === 'string' ? hit.trim() : '';
+  }
+  return '';
+}
+
+export interface VideoScreenText {
+  /** Shown over the top-left of the video, under the "Watch & Discover" pill. */
+  title: string;
+  /** Small tag on the bottom sheet ("STORY → CONCEPT"). */
+  tag: string;
+  /** Bottom sheet title. */
+  sheetTitle: string;
+  /** 1-2 lines of bottom sheet text. */
+  description: string;
+}
+
+const DEFAULT_TAG = 'STORY → CONCEPT';
+
+/** Keeps the bottom sheet text to roughly two short lines (cuts at a sentence end when it can). */
+function shortenDescription(text: string, max = 140): string {
+  const clean = text.replace(/\|\|\|/g, ' ').replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max);
+  const sentenceEnd = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
+  if (sentenceEnd > 50) return cut.slice(0, sentenceEnd + 1);
+  return cut.slice(0, cut.lastIndexOf(' ') > 0 ? cut.lastIndexOf(' ') : max).replace(/[,;:\s]+$/, '') + '…';
+}
+
+/**
+ * Text for the video screen layout. Comes from storyVideo overrides first, then the same
+ * screen data the image version of the screen shows, so a new video needs no extra text.
+ */
+export function getVideoScreenText(challenge: any, video: StoryVideo | null, appLanguage?: string | null): VideoScreenText {
+  const ch = challenge || {};
+  const cs = ch.contentScreen || ch.visualLessonScreen || {};
+  const t = (v: unknown) => pickLocalizedText(v, appLanguage);
+  const firstOf = (...vals: unknown[]) => {
+    for (const v of vals) {
+      const s = t(v);
+      if (s) return s;
+    }
+    return '';
+  };
+
+  const heading = firstOf(cs.heading, ch.heading, ch.contentHeading, ch.title);
+  const subheading = firstOf(cs.subheading, ch.subheading, ch.contentSubheading);
+  const body = firstOf(cs.contentBody, ch.contentBody, ch.content, cs.bottomMessage, ch.bottomMessage);
+  const quote = firstOf(cs.quote, ch.quote).replace(/^["“”']+|["“”']+$/g, '');
+
+  const title = firstOf(video?.title, ch.question, heading, subheading) || 'Watch the story';
+  const sheetTitle =
+    firstOf(video?.sheetTitle) ||
+    (subheading && subheading !== title ? subheading : '') ||
+    (heading && heading !== title ? heading : '') ||
+    heading ||
+    'What will we discover?';
+  const description = shortenDescription(
+    firstOf(video?.description) || body || quote || 'Watch closely: the story hides a big idea.'
+  );
+
+  return {
+    title,
+    tag: firstOf(video?.tag) || DEFAULT_TAG,
+    sheetTitle,
+    description,
+  };
 }

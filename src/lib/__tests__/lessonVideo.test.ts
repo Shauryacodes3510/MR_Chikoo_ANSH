@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { pickStoryVideo, getStoryVideo, getVideoContinueLabel, normalizeNarrationLanguage, dropScreensCoveredByVideo } from '../lessonVideo';
+import { pickStoryVideo, getStoryVideo, getVideoContinueLabel, normalizeNarrationLanguage, dropScreensCoveredByVideo, getVideoScreenText } from '../lessonVideo';
 
 const video = {
   url: 'https://x.supabase.co/storage/v1/object/public/lesson_videos/les_806168/story_1.mp4',
@@ -83,5 +83,44 @@ describe('normalizeNarrationLanguage', () => {
     expect(normalizeNarrationLanguage('hi')).toBe('hinglish');
     expect(normalizeNarrationLanguage('marathi')).toBe('mr');
     expect(normalizeNarrationLanguage('english')).toBe('en');
+  });
+});
+
+describe('getVideoScreenText (video screen layout text)', () => {
+  const storyScreen = {
+    id: 'scr_2',
+    type: 'content_screen',
+    question: '',
+    contentScreen: {
+      heading: 'I Need More Than a Guess',
+      subheading: 'Why AI matters',
+      contentBody: 'I can look, listen, notice clues, and make a guess. AI helps computers work with information to do tasks like these.',
+    },
+    storyVideo: { url: video.url },
+  };
+
+  it('takes the text from the screen data by default', () => {
+    expect(getVideoScreenText(storyScreen, storyScreen.storyVideo, 'en')).toEqual({
+      title: 'I Need More Than a Guess',
+      tag: 'STORY → CONCEPT',
+      sheetTitle: 'Why AI matters',
+      description: 'I can look, listen, notice clues, and make a guess. AI helps computers work with information to do tasks like these.',
+    });
+  });
+
+  it('lets storyVideo override any field, per language', () => {
+    const v = { url: video.url, title: { en: 'How is Jadoo learning?', hi: 'जादू कैसे सीखता है?' }, tag: 'NEW IDEA' };
+    expect(getVideoScreenText(storyScreen, v, 'hi').title).toBe('जादू कैसे सीखता है?');
+    expect(getVideoScreenText(storyScreen, v, 'mr').title).toBe('How is Jadoo learning?');
+    expect(getVideoScreenText(storyScreen, v, 'en').tag).toBe('NEW IDEA');
+  });
+
+  it('has sensible defaults for a bare screen and keeps the description short', () => {
+    const t = getVideoScreenText({ id: 'x' }, { url: video.url }, 'en');
+    expect(t.title).toBeTruthy();
+    expect(t.sheetTitle).toBeTruthy();
+    expect(t.description).toBeTruthy();
+    const long = getVideoScreenText({ contentScreen: { heading: 'H', contentBody: 'word '.repeat(80) } }, null, 'en');
+    expect(long.description.length).toBeLessThanOrEqual(141);
   });
 });

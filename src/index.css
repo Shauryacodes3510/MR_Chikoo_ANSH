@@ -936,6 +936,13 @@ html.dark ::-webkit-scrollbar-thumb:hover {
   will-change: transform;
 }
 
+.chikoo-press {
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s ease;
+}
+.chikoo-press:active {
+  transform: translateY(2px) scale(0.985);
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
