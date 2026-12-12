@@ -201,7 +201,7 @@ function QuestsView({
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: idx * 0.06 }}
-        className={`relative overflow-hidden glass-panel p-5 flex flex-col gap-3.5 border border-white/60 dark:border-[rgba(226,232,240,0.14)] dark:bg-[#2a2927]/90 ${
+        className={`relative overflow-hidden glass-panel p-5 flex flex-col gap-3.5 border border-white/60 dark:border-[rgba(226,232,240,0.14)] dark:bg-[#242424]/90 ${
           claimed ? 'border-[#10b981]/30 bg-emerald-50/10 dark:bg-emerald-950/20' : ready ? 'border-amber-400/40 bg-amber-50/10 dark:bg-amber-950/20' : ''
         }`}
       >
@@ -313,7 +313,7 @@ function QuestsView({
             className={`px-8 py-3.5 rounded-2xl font-display font-black text-base uppercase tracking-wider transition-all w-full select-none ${
               isChestClaimed 
                 ? 'bg-amber-800/40 text-amber-400 cursor-not-allowed border-2 border-amber-900/45' 
-                : 'bg-white dark:bg-[#3a3936] text-amber-700 dark:text-amber-300 shadow-[0_4px_0_#d1d5db] dark:shadow-[0_4px_0_#172033] active:translate-y-1 active:shadow-none'
+                : 'bg-white dark:bg-[#303030] text-amber-700 dark:text-amber-300 shadow-[0_4px_0_#d1d5db] dark:shadow-[0_4px_0_#172033] active:translate-y-1 active:shadow-none'
             }`}
           >
             {isChestClaimed ? (
@@ -439,7 +439,7 @@ function QuestsView({
               onClick={() => { soundManager.play('click'); setTab(p); }}
               className={`flex-1 py-2.5 rounded-xl text-sm font-black uppercase tracking-wider transition-all cursor-pointer ${
                 tab === p
-                  ? 'bg-white dark:bg-[#3a3936] text-slate-900 dark:text-white shadow-sm'
+                  ? 'bg-white dark:bg-[#303030] text-slate-900 dark:text-white shadow-sm'
                   : 'text-slate-500 dark:text-slate-400'
               }`}
             >

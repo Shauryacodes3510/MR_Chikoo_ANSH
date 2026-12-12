@@ -673,13 +673,13 @@ export const MainLessonCompletionScreen: React.FC<MainLessonCompletionScreenProp
             duration: 0.55,
             ease: [0.22, 1, 0.36, 1]
           }}
-          className="relative w-full rounded-[38px] sm:rounded-[46px] p-2.5 sm:p-3.5 bg-gradient-to-b from-[#F7F2E7] via-[#EDE4D0] to-[#E3D7C1] dark:from-[#3a3936] dark:via-[#2a2927] dark:to-[#1f1e1d] border-[5px] sm:border-[7px] border-[#FFFFFF]/90 dark:border-slate-700/80 shadow-[0_28px_60px_-15px_rgba(180,140,80,0.32)] dark:shadow-[0_28px_60px_-15px_rgba(0,0,0,0.6)]"
+          className="relative w-full rounded-[38px] sm:rounded-[46px] p-2.5 sm:p-3.5 bg-gradient-to-b from-[#F7F2E7] via-[#EDE4D0] to-[#E3D7C1] dark:from-[#303030] dark:via-[#242424] dark:to-[#191919] border-[5px] sm:border-[7px] border-[#FFFFFF]/90 dark:border-slate-700/80 shadow-[0_28px_60px_-15px_rgba(180,140,80,0.32)] dark:shadow-[0_28px_60px_-15px_rgba(0,0,0,0.6)]"
           style={{
             backfaceVisibility: 'hidden'
           }}
         >
           {/* Inner Phone Screen */}
-          <div className="relative w-full rounded-[28px] sm:rounded-[36px] bg-gradient-to-b from-[#FFFDF9] via-[#FAF5EC] to-[#F5ECE0] dark:from-[#2a2927] dark:via-[#1f1e1d] dark:to-[#1f1e1d] border border-[#EADBCA]/60 dark:border-slate-800 p-5 sm:p-7 flex flex-col items-center text-center overflow-hidden shadow-inner">
+          <div className="relative w-full rounded-[28px] sm:rounded-[36px] bg-gradient-to-b from-[#FFFDF9] via-[#FAF5EC] to-[#F5ECE0] dark:from-[#242424] dark:via-[#191919] dark:to-[#191919] border border-[#EADBCA]/60 dark:border-slate-800 p-5 sm:p-7 flex flex-col items-center text-center overflow-hidden shadow-inner">
             
             {/* Phone Speaker Notch / Island */}
             <div className="w-20 sm:w-24 h-3.5 bg-[#E6DAC3]/70 dark:bg-slate-800 rounded-full mx-auto mb-3 flex items-center justify-center gap-1.5 shadow-inner" aria-hidden="true">
@@ -765,7 +765,7 @@ export const MainLessonCompletionScreen: React.FC<MainLessonCompletionScreenProp
               className="w-full grid grid-cols-2 gap-2.5 sm:gap-3 mt-4 px-1"
             >
               {/* 1. Score & Accuracy Card */}
-              <div className="bg-white/90 dark:bg-[#2a2927]/95 backdrop-blur-sm border border-[#EADBCA] dark:border-slate-700/60 rounded-2xl py-2.5 px-3 flex flex-col items-center justify-center text-center shadow-[0_4px_12px_rgba(200,160,100,0.08)] dark:shadow-none min-h-[66px]">
+              <div className="bg-white/90 dark:bg-[#242424]/95 backdrop-blur-sm border border-[#EADBCA] dark:border-slate-700/60 rounded-2xl py-2.5 px-3 flex flex-col items-center justify-center text-center shadow-[0_4px_12px_rgba(200,160,100,0.08)] dark:shadow-none min-h-[66px]">
                 <div className="flex items-center gap-1.5">
                   <CheckCircle2 size={18} className={isHighPerformance ? "text-emerald-500" : "text-amber-500"} />
                   <span className="text-base sm:text-lg font-black text-[#202536] dark:text-white tabular-nums">
@@ -778,7 +778,7 @@ export const MainLessonCompletionScreen: React.FC<MainLessonCompletionScreenProp
               </div>
 
               {/* 2. Earned Cookies Card (origin of the cookies that fly into the HUD on Continue) */}
-              <div data-cookie-source="lesson-complete" className="bg-white/90 dark:bg-[#2a2927]/95 backdrop-blur-sm border border-[#EADBCA] dark:border-slate-700/60 rounded-2xl py-2.5 px-3 flex flex-col items-center justify-center text-center shadow-[0_4px_12px_rgba(200,160,100,0.08)] dark:shadow-none min-h-[66px]">
+              <div data-cookie-source="lesson-complete" className="bg-white/90 dark:bg-[#242424]/95 backdrop-blur-sm border border-[#EADBCA] dark:border-slate-700/60 rounded-2xl py-2.5 px-3 flex flex-col items-center justify-center text-center shadow-[0_4px_12px_rgba(200,160,100,0.08)] dark:shadow-none min-h-[66px]">
                 <div className="flex items-center gap-1.5">
                   <img 
                     src={cookiesIcon} 
@@ -795,7 +795,7 @@ export const MainLessonCompletionScreen: React.FC<MainLessonCompletionScreenProp
               </div>
 
               {/* 3. Earned XP Card */}
-              <div className="bg-white/90 dark:bg-[#2a2927]/95 backdrop-blur-sm border border-[#EADBCA] dark:border-slate-700/60 rounded-2xl py-2.5 px-3 flex flex-col items-center justify-center text-center shadow-[0_4px_12px_rgba(200,160,100,0.08)] dark:shadow-none min-h-[66px]">
+              <div className="bg-white/90 dark:bg-[#242424]/95 backdrop-blur-sm border border-[#EADBCA] dark:border-slate-700/60 rounded-2xl py-2.5 px-3 flex flex-col items-center justify-center text-center shadow-[0_4px_12px_rgba(200,160,100,0.08)] dark:shadow-none min-h-[66px]">
                 <div className="flex items-center gap-1.5">
                   <Sparkles size={18} className="text-indigo-500 fill-indigo-500/20" />
                   <span className="text-base sm:text-lg font-black text-[#202536] dark:text-white tabular-nums">
@@ -808,7 +808,7 @@ export const MainLessonCompletionScreen: React.FC<MainLessonCompletionScreenProp
               </div>
 
               {/* 4. In a row / Answer Streak Card */}
-              <div className="bg-white/90 dark:bg-[#2a2927]/95 backdrop-blur-sm border border-[#EADBCA] dark:border-slate-700/60 rounded-2xl py-2.5 px-3 flex flex-col items-center justify-center text-center shadow-[0_4px_12px_rgba(200,160,100,0.08)] dark:shadow-none min-h-[66px]">
+              <div className="bg-white/90 dark:bg-[#242424]/95 backdrop-blur-sm border border-[#EADBCA] dark:border-slate-700/60 rounded-2xl py-2.5 px-3 flex flex-col items-center justify-center text-center shadow-[0_4px_12px_rgba(200,160,100,0.08)] dark:shadow-none min-h-[66px]">
                 <div className="flex items-center gap-1.5">
                   <Flame size={18} className="text-[#FF6B00] fill-[#FF6B00]/20" />
                   <span className="text-base sm:text-lg font-black text-[#202536] dark:text-white tabular-nums">

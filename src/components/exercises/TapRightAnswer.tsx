@@ -15,7 +15,7 @@ interface TapRightAnswerProps {
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 const BADGE_COLORS = [
-  'bg-slate-50 dark:bg-[#3a3936] text-slate-500 dark:text-slate-300 border-slate-200/80 dark:border-slate-700/80',
+  'bg-slate-50 dark:bg-[#303030] text-slate-500 dark:text-slate-300 border-slate-200/80 dark:border-slate-700/80',
 ];
 
 function TapRightAnswer({
@@ -46,7 +46,7 @@ function TapRightAnswer({
             ? String(option).toLowerCase().trim() === String(correctAnswer).toLowerCase().trim() 
             : false;
           
-          let cardStyle = "bg-white dark:bg-[#2a2927] border-2 border-slate-200/90 dark:border-slate-700/80 text-slate-800 dark:text-slate-100 shadow-[0_5px_0_#e2e8f0] dark:shadow-[0_5px_0_#0f1422] hover:border-amber-400 dark:hover:border-amber-400 hover:shadow-[0_6px_0_#fde68a] dark:hover:shadow-[0_6px_0_#b45309]";
+          let cardStyle = "bg-white dark:bg-[#242424] border-2 border-slate-200/90 dark:border-slate-700/80 text-slate-800 dark:text-slate-100 shadow-[0_5px_0_#e2e8f0] dark:shadow-[0_5px_0_#0f1422] hover:border-amber-400 dark:hover:border-amber-400 hover:shadow-[0_6px_0_#fde68a] dark:hover:shadow-[0_6px_0_#b45309]";
           let badgeStyle = BADGE_COLORS[index % BADGE_COLORS.length];
 
           if (isSelected) {
@@ -68,9 +68,9 @@ function TapRightAnswer({
               badgeStyle = 'bg-emerald-500 border-emerald-400 text-white';
             } else if (isActuallyCorrect) {
               // Wrong pick: keep the right answer neutral until the shake finishes.
-              cardStyle = 'bg-white dark:bg-[#2a2927] border-2 border-slate-200/90 dark:border-slate-700/80 text-slate-800 dark:text-slate-100 shadow-[0_5px_0_#e2e8f0] dark:shadow-[0_5px_0_#0f1422]';
+              cardStyle = 'bg-white dark:bg-[#242424] border-2 border-slate-200/90 dark:border-slate-700/80 text-slate-800 dark:text-slate-100 shadow-[0_5px_0_#e2e8f0] dark:shadow-[0_5px_0_#0f1422]';
             } else {
-              cardStyle = 'bg-slate-50 dark:bg-[#2a2927]/50 border-2 border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-600 shadow-none opacity-40 cursor-not-allowed scale-95';
+              cardStyle = 'bg-slate-50 dark:bg-[#242424]/50 border-2 border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-600 shadow-none opacity-40 cursor-not-allowed scale-95';
               badgeStyle = 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-400 dark:text-slate-500';
             }
           }

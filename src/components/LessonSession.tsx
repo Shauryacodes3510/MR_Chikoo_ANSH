@@ -2208,7 +2208,7 @@ export default function LessonSession({
   return (
     <div 
       onPointerDownCapture={() => soundManager.resumeLessonMusic()}
-      className="absolute inset-0 z-[400] bg-white dark:bg-[#1f1e1d] flex flex-col text-slate-800 dark:text-slate-100"
+      className="absolute inset-0 z-[400] bg-white dark:bg-[#191919] flex flex-col text-slate-800 dark:text-slate-100"
     >
       <CloudTransition
         isActive={isTransitioning}
@@ -2272,7 +2272,7 @@ export default function LessonSession({
       />
 
       {/* Top Bar with Playful Candy Gradient Progress Bar */}
-      <div className="px-4 py-3 sm:px-6 sm:py-4 flex items-center justify-between gap-2 sm:gap-4 border-b border-slate-100 dark:border-slate-800 bg-white/90 dark:bg-[#2a2927]/95 backdrop-blur-md sticky top-0 z-50">
+      <div className="px-4 py-3 sm:px-6 sm:py-4 flex items-center justify-between gap-2 sm:gap-4 border-b border-slate-100 dark:border-slate-800 bg-white/90 dark:bg-[#242424]/95 backdrop-blur-md sticky top-0 z-50">
         <button 
           onClick={handleRequestClose} 
           className="p-2.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-2xl transition-all cursor-pointer text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 active:scale-95"
@@ -2374,7 +2374,7 @@ export default function LessonSession({
             className={`p-2 rounded-2xl transition-all cursor-pointer ${
               isMusicEnabled 
                 ? 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 shadow-sm border border-indigo-200/50 dark:border-indigo-800/50' 
-                : 'bg-slate-100 dark:bg-[#3a3936] text-slate-400 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-[#2e3e5c]'
+                : 'bg-slate-100 dark:bg-[#303030] text-slate-400 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-[#2e3e5c]'
             }`}
             title={isMusicEnabled ? 'Storyline Music On' : 'Storyline Music Off'}
           >
@@ -2450,10 +2450,10 @@ export default function LessonSession({
                     initial={{ opacity: 0, x: 12, scale: 0.95 }}
                     animate={{ opacity: 1, x: 0, scale: 1 }}
                     transition={{ duration: 0.22, ease: "easeOut" }}
-                    className="flex-1 bg-white dark:bg-[#2a2927] border-2 border-slate-200 dark:border-slate-700/80 rounded-[1.75rem] p-5 sm:p-6 shadow-sm relative text-left min-h-[6rem] flex flex-col justify-center"
+                    className="flex-1 bg-white dark:bg-[#242424] border-2 border-slate-200 dark:border-slate-700/80 rounded-[1.75rem] p-5 sm:p-6 shadow-sm relative text-left min-h-[6rem] flex flex-col justify-center"
                   >
                     {/* Speech bubble tail pointing LEFT to Chikoo */}
-                    <div className="absolute -left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 bg-white dark:bg-[#2a2927] border-b-2 border-l-2 border-slate-200 dark:border-slate-700/80 transform rotate-45" />
+                    <div className="absolute -left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 bg-white dark:bg-[#242424] border-b-2 border-l-2 border-slate-200 dark:border-slate-700/80 transform rotate-45" />
 
                     <div className="flex items-center justify-between gap-3 relative z-10">
                       <h2 className="text-lg sm:text-xl md:text-2xl font-black text-slate-900 dark:text-white leading-snug tracking-tight text-left flex-1">
@@ -2474,7 +2474,7 @@ export default function LessonSession({
                         className={`shrink-0 p-2.5 rounded-2xl transition-all duration-150 flex items-center justify-center cursor-pointer shadow-xs active:scale-90 border ${
                           screenAudio.isPlaying
                             ? 'bg-amber-400 text-slate-950 border-amber-500 ring-2 ring-amber-300 animate-pulse'
-                            : 'bg-slate-100 dark:bg-[#3a3936] hover:bg-slate-200 dark:hover:bg-[#2e3e5c] text-slate-700 dark:text-slate-200 border-slate-200/80 dark:border-slate-700/60'
+                            : 'bg-slate-100 dark:bg-[#303030] hover:bg-slate-200 dark:hover:bg-[#2e3e5c] text-slate-700 dark:text-slate-200 border-slate-200/80 dark:border-slate-700/60'
                         }`}
                         title={screenAudio.isPlaying ? "Pause Question Audio" : "Listen to Question"}
                       >
@@ -2535,9 +2535,9 @@ export default function LessonSession({
       {/* Footer / Feedback Bottom Sheet */}
       <div className={`p-4 sm:p-6 border-t-2 transition-all duration-300 shadow-lg ${
         isReadingChallenge(currentChallenge)
-          ? 'bg-white dark:bg-[#2a2927] border-slate-100 dark:border-slate-800'
+          ? 'bg-white dark:bg-[#242424] border-slate-100 dark:border-slate-800'
           : !isChecked 
-            ? 'bg-white dark:bg-[#2a2927] border-slate-100 dark:border-slate-800' 
+            ? 'bg-white dark:bg-[#242424] border-slate-100 dark:border-slate-800' 
             : isCorrect 
               ? 'bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50 dark:from-emerald-950/70 dark:via-teal-950/60 dark:to-emerald-950/70 border-emerald-200 dark:border-emerald-800/80' 
               : 'bg-gradient-to-r from-amber-50 via-rose-50 to-orange-50 dark:from-rose-950/70 dark:via-orange-950/60 dark:to-rose-950/70 border-rose-200 dark:border-rose-800/80'
@@ -2604,7 +2604,7 @@ export default function LessonSession({
                 className={`hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer shadow-sm ${
                   isCorrect 
                     ? 'bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 hover:bg-emerald-200 border border-emerald-300 dark:border-emerald-700' 
-                    : 'bg-white dark:bg-[#3a3936] text-slate-800 dark:text-white hover:bg-slate-50 dark:hover:bg-[#2e3e5c] border-2 border-slate-200 dark:border-slate-700'
+                    : 'bg-white dark:bg-[#303030] text-slate-800 dark:text-white hover:bg-slate-50 dark:hover:bg-[#2e3e5c] border-2 border-slate-200 dark:border-slate-700'
                 }`}
               >
                 <span>💡 Explain</span>
@@ -2648,7 +2648,7 @@ export default function LessonSession({
                   setShowExplanation(true);
                   soundManager.play('click');
                 }}
-                className="btn-3d flex-1 py-4 text-base sm:text-lg font-black uppercase tracking-wider bg-white dark:bg-[#3a3936] text-slate-800 dark:text-white border-2 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-[#2e3e5c] shadow-[0_6px_0_#E2E8F0] dark:shadow-[0_6px_0_#0f1422] active:translate-y-1 active:shadow-[0_2px_0_#E2E8F0] dark:active:shadow-[0_2px_0_#0f1422] cursor-pointer rounded-2xl flex items-center justify-center gap-2"
+                className="btn-3d flex-1 py-4 text-base sm:text-lg font-black uppercase tracking-wider bg-white dark:bg-[#303030] text-slate-800 dark:text-white border-2 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-[#2e3e5c] shadow-[0_6px_0_#E2E8F0] dark:shadow-[0_6px_0_#0f1422] active:translate-y-1 active:shadow-[0_2px_0_#E2E8F0] dark:active:shadow-[0_2px_0_#0f1422] cursor-pointer rounded-2xl flex items-center justify-center gap-2"
               >
                 <span>💡 ASK CHIKOO WHY</span>
               </button>

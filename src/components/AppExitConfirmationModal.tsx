@@ -40,7 +40,7 @@ export const AppExitConfirmationModal: React.FC<AppExitConfirmationModalProps> =
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.92, y: 16 }}
           transition={{ type: 'spring', damping: 25, stiffness: 320 }}
-          className="relative w-full max-w-sm rounded-3xl bg-white dark:bg-[#2a2927] border border-orange-200/60 dark:border-slate-700/80 p-6 shadow-2xl shadow-orange-950/20 text-center overflow-hidden"
+          className="relative w-full max-w-sm rounded-3xl bg-white dark:bg-[#242424] border border-orange-200/60 dark:border-slate-700/80 p-6 shadow-2xl shadow-orange-950/20 text-center overflow-hidden"
         >
           {/* Ambient Glow */}
           <div className="absolute -top-16 -left-16 w-36 h-36 bg-orange-400/15 rounded-full blur-2xl pointer-events-none" />

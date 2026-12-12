@@ -129,7 +129,7 @@ export const DesktopLeftSidebar = memo(function DesktopLeftSidebar({
       className={`flex flex-col h-full select-none transition-colors duration-300 z-30 ${
         isRewardsView 
           ? 'bg-black text-white border-r border-white/[0.08]' 
-          : 'bg-white dark:bg-[#1f1e1d] text-slate-800 dark:text-slate-100 border-r border-slate-200/90 dark:border-slate-800'
+          : 'bg-white dark:bg-[#191919] text-slate-800 dark:text-slate-100 border-r border-slate-200/90 dark:border-slate-800'
       } ${className}`}
     >
       {/* 1. TOP BRANDING / LOGO HEADER */}
@@ -319,7 +319,7 @@ export const DesktopLeftSidebar = memo(function DesktopLeftSidebar({
         isRewardsView ? 'border-white/10 bg-[#070815]' : 'border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/40'
       }`}>
         <div className={`flex items-center justify-between gap-2.5 p-2 rounded-2xl border shadow-xs transition-colors ${
-          isRewardsView ? 'bg-[#03040a] border-white/10 text-white' : 'bg-white dark:bg-[#2a2927] border-slate-200/70 dark:border-slate-800 text-slate-800 dark:text-white'
+          isRewardsView ? 'bg-[#03040a] border-white/10 text-white' : 'bg-white dark:bg-[#242424] border-slate-200/70 dark:border-slate-800 text-slate-800 dark:text-white'
         }`}>
           <button
             onClick={() => handleNavClick('profile')}

@@ -10,7 +10,7 @@ function CorrectRevealBadge({ className = 'top-2 right-2' }: CorrectRevealBadgeP
   return (
     <span
       aria-label="Correct answer"
-      className={`opt-fx-badge-in absolute z-10 w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-md ring-2 ring-white dark:ring-[#2a2927] ${className}`}
+      className={`opt-fx-badge-in absolute z-10 w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-md ring-2 ring-white dark:ring-[#242424] ${className}`}
     >
       <Check className="w-4 h-4" strokeWidth={3.5} />
     </span>

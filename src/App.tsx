@@ -3263,7 +3263,7 @@ function AppContent() {
             exit={{ opacity: 0, y: -10, transition: { duration: 0.12, ease: "easeIn" } }}
             transition={{ duration: 0.18, ease: "easeOut" }}
             style={{ willChange: 'transform, opacity', transform: 'translateZ(0)' }}
-            className={`h-full flex flex-col ${isDarkMode ? 'bg-[#1f1e1d]' : 'bg-slate-50/20'}`}
+            className={`h-full flex flex-col ${isDarkMode ? 'bg-[#191919]' : 'bg-slate-50/20'}`}
           >
             {/* Matches QuestsView's 7rem header/nav clearance, plus device safe areas. */}
             <div className="flex-1 overflow-y-auto scrollbar-hide px-6 pt-[calc(7rem+env(safe-area-inset-top,0px))] pb-[calc(7rem+env(safe-area-inset-bottom,0px))]">
@@ -3815,7 +3815,7 @@ function AppContent() {
               : view === 'home'
                 ? 'bg-transparent border-slate-200/50 dark:border-slate-800'
                 : isDarkMode
-                  ? 'bg-[#1f1e1d] border-slate-800 sm:border-slate-800 text-slate-100'
+                  ? 'bg-[#191919] border-slate-800 sm:border-slate-800 text-slate-100'
                   : 'bg-white ambient-ai-gradient sm:border-slate-200/50'
           }`}>
             {/* 1. DESKTOP LEFT SIDEBAR (ALWAYS OPEN ON DESKTOP) */}

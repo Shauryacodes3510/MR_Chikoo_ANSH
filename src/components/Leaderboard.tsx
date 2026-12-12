@@ -166,7 +166,7 @@ function Leaderboard({ leaderboardData, resetsAt }: LeaderboardProps) {
   }, [targetResetMs]);
 
   return (
-    <div className="fixed inset-0 bg-[#6755E4] dark:bg-[#1f1e1d] overflow-y-auto pb-10 font-sans transition-colors duration-200">
+    <div className="fixed inset-0 bg-[#6755E4] dark:bg-[#191919] overflow-y-auto pb-10 font-sans transition-colors duration-200">
       {/* Decorative background curves */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <svg className="absolute top-0 left-0 w-full h-full" viewBox="0 0 375 812" fill="none" preserveAspectRatio="none">
@@ -216,7 +216,7 @@ function Leaderboard({ leaderboardData, resetsAt }: LeaderboardProps) {
       {topThree.length > 0 && (
         <div className="relative z-10 grid grid-cols-3 items-end gap-2 pt-8 pb-3 px-1 max-w-sm mx-auto w-full" id="leaderboard_podium">
           {/* Real Reset Countdown Timer Pill */}
-          <div className="absolute top-2 right-4 bg-[#49399F] dark:bg-[#3a3936] text-white text-xs px-2.5 py-1 rounded-full flex items-center gap-1.5 z-20 border border-white/10 dark:border-slate-700 shadow-sm font-semibold">
+          <div className="absolute top-2 right-4 bg-[#49399F] dark:bg-[#303030] text-white text-xs px-2.5 py-1 rounded-full flex items-center gap-1.5 z-20 border border-white/10 dark:border-slate-700 shadow-sm font-semibold">
             <span className="text-amber-300">◷</span>
             <span>Resets in {timeRemaining}</span>
           </div>
@@ -298,7 +298,7 @@ function Leaderboard({ leaderboardData, resetsAt }: LeaderboardProps) {
       )}
 
       {/* White/Dark Navy Leaderboard Container */}
-      <div className="relative z-10 bg-white dark:bg-[#2a2927] rounded-t-3xl p-5 sm:p-6 min-h-[300px] -mt-10 border-t border-transparent dark:border-[rgba(226,232,240,0.14)] shadow-2xl transition-colors duration-200">
+      <div className="relative z-10 bg-white dark:bg-[#242424] rounded-t-3xl p-5 sm:p-6 min-h-[300px] -mt-10 border-t border-transparent dark:border-[rgba(226,232,240,0.14)] shadow-2xl transition-colors duration-200">
         <div className="flex items-center justify-between mb-3.5">
           <h3 className="text-sm font-bold text-slate-800 dark:text-white">Student Standings</h3>
           <span className="text-xs font-semibold text-slate-400 dark:text-slate-400">Total {sortedData.length} Players</span>
@@ -390,7 +390,7 @@ function Leaderboard({ leaderboardData, resetsAt }: LeaderboardProps) {
         {/* Players List (Rank 4+) */}
         {leaderboardList.map((player) => (
           <div key={player.id} className="flex items-center gap-4 py-3 border-b border-slate-50 dark:border-slate-800/60 transition-colors">
-            <div className="w-8 h-8 rounded-full bg-slate-100 dark:bg-[#3a3936] flex items-center justify-center text-xs font-bold text-slate-500 dark:text-slate-300">
+            <div className="w-8 h-8 rounded-full bg-slate-100 dark:bg-[#303030] flex items-center justify-center text-xs font-bold text-slate-500 dark:text-slate-300">
               {player.rank}
             </div>
             <img src={`https://api.dicebear.com/7.x/pixel-art/svg?seed=${player.name}`} alt={player.name} className="w-10 h-10 rounded-full" />

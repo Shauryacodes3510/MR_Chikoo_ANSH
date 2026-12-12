@@ -160,7 +160,7 @@ export const AnimationsPlayground: React.FC<AnimationsPlaygroundProps> = ({
   };
 
   return (
-    <div className="min-h-screen w-full bg-gradient-to-b from-[#FFFDF5] via-amber-50/40 to-sky-50/50 dark:from-[#1f1e1d] dark:via-[#1f1e1d] dark:to-[#1f1e1d] text-slate-900 dark:text-slate-100 pb-20">
+    <div className="min-h-screen w-full bg-gradient-to-b from-[#FFFDF5] via-amber-50/40 to-sky-50/50 dark:from-[#191919] dark:via-[#191919] dark:to-[#191919] text-slate-900 dark:text-slate-100 pb-20">
       {/* Live Top HUD Bar */}
       <TopStatusBar
         streak={streak}

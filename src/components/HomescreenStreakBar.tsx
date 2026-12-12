@@ -315,7 +315,7 @@ const HomescreenStreakBar = memo(function HomescreenStreakBar({
     >
       {/* Main Glassmorphic Streak & 7-Day Calendar Bar Container */}
       <div
-        className="relative rounded-[20px] px-3 sm:px-4 py-2.5 bg-white/92 dark:bg-[#2a2927]/95 backdrop-blur-xl border border-white/80 dark:border-slate-700/70 shadow-[0_10px_28px_rgba(15,23,42,0.12),_inset_0_1px_1px_rgba(255,255,255,0.9)] dark:shadow-[0_10px_28px_rgba(0,0,0,0.45)] overflow-visible"
+        className="relative rounded-[20px] px-3 sm:px-4 py-2.5 bg-white/92 dark:bg-[#242424]/95 backdrop-blur-xl border border-white/80 dark:border-slate-700/70 shadow-[0_10px_28px_rgba(15,23,42,0.12),_inset_0_1px_1px_rgba(255,255,255,0.9)] dark:shadow-[0_10px_28px_rgba(0,0,0,0.45)] overflow-visible"
       >
         {/* Subtle Warm Flame Ambient Gradient on Left Edge */}
         <div className="absolute top-0 left-0 bottom-0 w-28 bg-gradient-to-r from-orange-500/12 via-amber-500/5 to-transparent rounded-l-[20px] pointer-events-none" />
@@ -443,7 +443,7 @@ const HomescreenStreakBar = memo(function HomescreenStreakBar({
 
                       {/* Verified Mini Checkmark Badge on Active Days */}
                       {dayItem.isActive && (
-                        <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 text-white flex items-center justify-center ring-1 ring-white dark:ring-[#2a2927] shadow-2xs">
+                        <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 text-white flex items-center justify-center ring-1 ring-white dark:ring-[#242424] shadow-2xs">
                           <Check size={7} className="stroke-[3.5]" />
                         </span>
                       )}

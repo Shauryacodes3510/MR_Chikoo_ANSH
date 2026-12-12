@@ -333,7 +333,7 @@ export const DesktopRightPanel = memo(function DesktopRightPanel({
   return (
     <aside
       aria-label="Rewards and Quests Sidebar"
-      className={`flex flex-col h-full bg-white dark:bg-[#1f1e1d] select-none border-l border-slate-200/90 dark:border-slate-800 text-slate-800 dark:text-slate-100 z-20 overflow-y-auto scrollbar-hide ${className}`}
+      className={`flex flex-col h-full bg-white dark:bg-[#191919] select-none border-l border-slate-200/90 dark:border-slate-800 text-slate-800 dark:text-slate-100 z-20 overflow-y-auto scrollbar-hide ${className}`}
     >
       <div className="p-4.5 space-y-5">
         {/* 1. TOP PLAYER HUD & STATUS PILLS */}
@@ -424,7 +424,7 @@ export const DesktopRightPanel = memo(function DesktopRightPanel({
 
         {/* CHEST + QUESTS ORDER: unclaimed -> big chest first. Claimed -> quests first, chest shrinks to a strip. */}
         {!isClaimed && (
-        <div className="relative rounded-3xl p-4.5 bg-gradient-to-br from-amber-50 via-amber-50/50 to-orange-50/30 dark:from-[#3a3936] dark:via-[#3a3936] dark:to-[#2a2927] border-2 border-amber-200/70 dark:border-amber-500/30 shadow-sm overflow-hidden text-center">
+        <div className="relative rounded-3xl p-4.5 bg-gradient-to-br from-amber-50 via-amber-50/50 to-orange-50/30 dark:from-[#303030] dark:via-[#303030] dark:to-[#242424] border-2 border-amber-200/70 dark:border-amber-500/30 shadow-sm overflow-hidden text-center">
           {/* Subtle background glow */}
           <div className="absolute top-0 right-0 w-32 h-32 bg-amber-400/10 rounded-full blur-2xl pointer-events-none" />
 
@@ -519,7 +519,7 @@ export const DesktopRightPanel = memo(function DesktopRightPanel({
                       className={`p-3 rounded-2xl border flex flex-col gap-2 transition-colors duration-200 ${
                         ready
                           ? 'bg-amber-50/70 dark:bg-amber-950/20 border-amber-300/70 dark:border-amber-600/40 shadow-xs'
-                          : 'bg-slate-50 dark:bg-[#2a2927] border-slate-200/70 dark:border-slate-800 hover:bg-slate-100/50 dark:hover:bg-[#1c273e]'
+                          : 'bg-slate-50 dark:bg-[#242424] border-slate-200/70 dark:border-slate-800 hover:bg-slate-100/50 dark:hover:bg-[#1c273e]'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -595,7 +595,7 @@ export const DesktopRightPanel = memo(function DesktopRightPanel({
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
-                  className="p-4 rounded-2xl bg-gradient-to-br from-emerald-50 via-teal-50/50 to-emerald-50/30 dark:from-emerald-950/30 dark:via-[#3a3936] dark:to-[#2a2927] border-2 border-emerald-300/60 dark:border-emerald-600/40 text-center space-y-1.5 shadow-xs"
+                  className="p-4 rounded-2xl bg-gradient-to-br from-emerald-50 via-teal-50/50 to-emerald-50/30 dark:from-emerald-950/30 dark:via-[#303030] dark:to-[#242424] border-2 border-emerald-300/60 dark:border-emerald-600/40 text-center space-y-1.5 shadow-xs"
                 >
                   <div className="w-9 h-9 mx-auto rounded-full bg-emerald-100 dark:bg-emerald-900/60 flex items-center justify-center text-emerald-600 dark:text-emerald-300">
                     <CheckCircle2 size={20} />
@@ -613,7 +613,7 @@ export const DesktopRightPanel = memo(function DesktopRightPanel({
         </div>
 
         {isClaimed && (
-        <div className="flex items-center gap-3 rounded-2xl p-2.5 bg-amber-50/70 dark:bg-[#3a3936] border border-amber-200/80 dark:border-amber-500/30">
+        <div className="flex items-center gap-3 rounded-2xl p-2.5 bg-amber-50/70 dark:bg-[#303030] border border-amber-200/80 dark:border-amber-500/30">
           <ChestIcon className="w-10 h-10 shrink-0" isCurrent={false} isOpen={true} />
           <div className="min-w-0 flex-1 text-left">
             <h3 className="font-display font-black text-xs text-slate-800 dark:text-slate-100 leading-tight truncate">
@@ -686,7 +686,7 @@ export const DesktopRightPanel = memo(function DesktopRightPanel({
               </button>
             </div>
 
-            <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#2a2927] border border-slate-200/70 dark:border-slate-800 space-y-1.5">
+            <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#242424] border border-slate-200/70 dark:border-slate-800 space-y-1.5">
               {leaderboardData.slice(0, 3).map((player, idx) => {
                 const playerXp = Number(player.weekly_xp !== undefined ? player.weekly_xp : (player.xp ?? 0));
                 const rankNumber = player.rank || idx + 1;
@@ -759,7 +759,7 @@ export const DesktopRightPanel = memo(function DesktopRightPanel({
                   soundManager.play('click');
                   setView('rewards_store');
                 }}
-                className="group p-3 rounded-2xl bg-slate-50 dark:bg-[#2a2927] hover:bg-purple-50/50 dark:hover:bg-[#1f2b45] border border-slate-200/70 dark:border-slate-800 hover:border-purple-200 dark:hover:border-purple-500/40 transition-all cursor-pointer flex items-center justify-between gap-3"
+                className="group p-3 rounded-2xl bg-slate-50 dark:bg-[#242424] hover:bg-purple-50/50 dark:hover:bg-[#1f2b45] border border-slate-200/70 dark:border-slate-800 hover:border-purple-200 dark:hover:border-purple-500/40 transition-all cursor-pointer flex items-center justify-between gap-3"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5 mb-0.5">

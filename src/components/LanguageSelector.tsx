@@ -79,7 +79,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = memo(({
           onClick={() => setIsOpen(prev => !prev)}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className="h-10 sm:h-11 px-2.5 sm:px-3 rounded-full border border-slate-100 dark:border-slate-700/60 bg-white/80 dark:bg-[#2a2927]/90 backdrop-blur-xl shadow-[0_8px_32px_0_rgba(31,38,135,0.06)] hover:bg-white/95 dark:hover:bg-[#3a3936] hover:shadow-[0_12px_36px_rgba(79,70,229,0.12)] hover:border-slate-200 active:scale-95 transition-all duration-150 flex items-center gap-1.5 focus:outline-none cursor-pointer select-none"
+          className="h-10 sm:h-11 px-2.5 sm:px-3 rounded-full border border-slate-100 dark:border-slate-700/60 bg-white/80 dark:bg-[#242424]/90 backdrop-blur-xl shadow-[0_8px_32px_0_rgba(31,38,135,0.06)] hover:bg-white/95 dark:hover:bg-[#303030] hover:shadow-[0_12px_36px_rgba(79,70,229,0.12)] hover:border-slate-200 active:scale-95 transition-all duration-150 flex items-center gap-1.5 focus:outline-none cursor-pointer select-none"
           title={`Language: ${currentLanguageInfo.name} (${currentLanguageInfo.nativeName})`}
           aria-label="Select language"
           aria-expanded={isOpen}
@@ -131,7 +131,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = memo(({
           onClick={() => setIsOpen(prev => !prev)}
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
-          className="px-3 py-2 rounded-xl bg-white dark:bg-[#2a2927] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#3a3936] text-xs font-bold flex items-center gap-2 shadow-xs transition-all cursor-pointer select-none"
+          className="px-3 py-2 rounded-xl bg-white dark:bg-[#242424] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#303030] text-xs font-bold flex items-center gap-2 shadow-xs transition-all cursor-pointer select-none"
           aria-expanded={isOpen}
         >
           <Globe className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
@@ -155,10 +155,10 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = memo(({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: -4 }}
               transition={{ duration: 0.15, ease: 'easeOut' }}
-              className="absolute right-0 top-full mt-2 w-48 sm:w-52 bg-white/95 dark:bg-[#2a2927]/98 backdrop-blur-xl rounded-2xl shadow-[0_12px_36px_rgba(0,0,0,0.12)] dark:shadow-[0_16px_36px_rgba(0,0,0,0.55)] border border-slate-200/90 dark:border-[rgba(226,232,240,0.14)] z-[9999] overflow-hidden flex flex-col select-none"
+              className="absolute right-0 top-full mt-2 w-48 sm:w-52 bg-white/95 dark:bg-[#242424]/98 backdrop-blur-xl rounded-2xl shadow-[0_12px_36px_rgba(0,0,0,0.12)] dark:shadow-[0_16px_36px_rgba(0,0,0,0.55)] border border-slate-200/90 dark:border-[rgba(226,232,240,0.14)] z-[9999] overflow-hidden flex flex-col select-none"
             >
               {/* Dropdown Header */}
-              <div className="px-3.5 py-2.5 border-b border-slate-100 dark:border-white/10 bg-slate-50/60 dark:bg-[#3a3936]/60">
+              <div className="px-3.5 py-2.5 border-b border-slate-100 dark:border-white/10 bg-slate-50/60 dark:bg-[#303030]/60">
                 <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-300 font-sans">
                   Language
                 </span>
@@ -177,7 +177,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = memo(({
                       className={`w-full px-3 py-2 rounded-xl text-left flex items-center justify-between text-xs sm:text-sm transition-all cursor-pointer ${
                         isSelected
                           ? 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-bold'
-                          : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-[#3a3936] font-medium'
+                          : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-[#303030] font-medium'
                       }`}
                     >
                       <span className="truncate flex items-center gap-1.5">

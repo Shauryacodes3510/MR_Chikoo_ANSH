@@ -1659,7 +1659,7 @@ function ChikooHomescreen({
         <div className="relative min-h-full w-full pb-28 pt-[120px] sm:pt-[175px] isolate">
           {/* DYNAMIC BIOME BACKGROUND SYSTEM */}
           {/* Independent solid world backdrop layer: ensures 100% identical artwork in both light & dark themes */}
-          <div className="absolute inset-0 bg-white dark:bg-[#1f1e1d] pointer-events-none -z-10" />
+          <div className="absolute inset-0 bg-white dark:bg-[#191919] pointer-events-none -z-10" />
           <div 
             ref={bgContainerRef}
             className="absolute inset-0 pointer-events-none z-0 overflow-hidden"
@@ -1698,7 +1698,7 @@ function ChikooHomescreen({
                 const requiredChallenges = getRequiredWorld1DailyChallenges(DAILY_CHALLENGES, world1ModuleIds);
                 
                 return (
-                  <div className="w-[calc(100%-32px)] sm:w-full max-w-xl mx-auto my-6 p-6 sm:p-8 bg-white/95 dark:bg-[#2a2927]/95 backdrop-blur-xl rounded-[2.5rem] border-2 border-slate-200/90 dark:border-[rgba(226,232,240,0.14)] text-center shadow-2xl relative z-30 space-y-6 sm:space-y-8 select-none">
+                  <div className="w-[calc(100%-32px)] sm:w-full max-w-xl mx-auto my-6 p-6 sm:p-8 bg-white/95 dark:bg-[#242424]/95 backdrop-blur-xl rounded-[2.5rem] border-2 border-slate-200/90 dark:border-[rgba(226,232,240,0.14)] text-center shadow-2xl relative z-30 space-y-6 sm:space-y-8 select-none">
                     
                     {/* Glowing Locked Mascot Header */}
                     <div className="relative">
@@ -1734,8 +1734,8 @@ function ChikooHomescreen({
                               isCompleted 
                                 ? 'bg-emerald-50/50 dark:bg-emerald-950/30 border-emerald-250 dark:border-emerald-800/60 shadow-xs' 
                                 : isSelectedToPlay
-                                ? 'bg-slate-50 dark:bg-[#3a3936] border-amber-400 shadow-md ring-4 ring-amber-100/50 dark:ring-amber-950/40'
-                                : 'bg-white dark:bg-[#3a3936] hover:bg-slate-50/50 dark:hover:bg-[#2e3e5c] border-slate-200/90 dark:border-slate-700/60 shadow-3xs'
+                                ? 'bg-slate-50 dark:bg-[#303030] border-amber-400 shadow-md ring-4 ring-amber-100/50 dark:ring-amber-950/40'
+                                : 'bg-white dark:bg-[#303030] hover:bg-slate-50/50 dark:hover:bg-[#2e3e5c] border-slate-200/90 dark:border-slate-700/60 shadow-3xs'
                             }`}
                           >
                             <div className="flex items-center justify-between gap-3">
@@ -1743,7 +1743,7 @@ function ChikooHomescreen({
                                 <div className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 text-sm font-extrabold border-2 transition-all ${
                                   isCompleted 
                                     ? 'bg-emerald-500 border-emerald-400 text-white shadow-sm' 
-                                    : 'bg-slate-100 dark:bg-[#2a2927] text-slate-500 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                                    : 'bg-slate-100 dark:bg-[#242424] text-slate-500 dark:text-slate-300 border-slate-200 dark:border-slate-700'
                                 }`}>
                                   {isCompleted ? <Check className="w-5 h-5 stroke-[3.5]" /> : <span>{idx + 1}</span>}
                                 </div>
@@ -1788,7 +1788,7 @@ function ChikooHomescreen({
                                 className="mt-5 pt-5 border-t border-dashed border-slate-200 dark:border-slate-700 space-y-4"
                               >
                                 {/* Challenge Question */}
-                                <div className="bg-slate-100/80 dark:bg-[#2a2927]/80 rounded-2xl p-4 border border-slate-200/50 dark:border-slate-700/50">
+                                <div className="bg-slate-100/80 dark:bg-[#242424]/80 rounded-2xl p-4 border border-slate-200/50 dark:border-slate-700/50">
                                   <span className="text-[9px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-400 font-mono">Question</span>
                                   <p className="text-xs sm:text-sm font-extrabold text-slate-700 dark:text-slate-200 leading-relaxed mt-1">
                                     {dc.question}
@@ -1801,7 +1801,7 @@ function ChikooHomescreen({
                                     const isSel = playSelectedOption === option;
                                     const isCorrectOpt = option === dc.correctAnswer;
                                     
-                                    let btnStyle = "border-slate-200 dark:border-slate-700 bg-white dark:bg-[#2a2927] hover:bg-slate-50/50 dark:hover:bg-[#3a3936] text-slate-700 dark:text-slate-200";
+                                    let btnStyle = "border-slate-200 dark:border-slate-700 bg-white dark:bg-[#242424] hover:bg-slate-50/50 dark:hover:bg-[#303030] text-slate-700 dark:text-slate-200";
                                     if (playSelectedOption !== null) {
                                       if (isCorrectOpt) {
                                         btnStyle = "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-450 dark:border-emerald-500 text-emerald-950 dark:text-emerald-200 font-black shadow-[0_4px_0_#10b981]";
@@ -1869,7 +1869,7 @@ function ChikooHomescreen({
                                       setPlayIsCorrect(null);
                                       setPlayShowExplanation(false);
                                     }}
-                                    className="flex-1 py-3 border-2 border-slate-200 dark:border-slate-700 hover:border-slate-350 dark:hover:border-slate-600 text-slate-600 dark:text-slate-300 font-display font-black text-xs rounded-xl uppercase tracking-wider transition-all cursor-pointer text-center bg-white dark:bg-[#2a2927]"
+                                    className="flex-1 py-3 border-2 border-slate-200 dark:border-slate-700 hover:border-slate-350 dark:hover:border-slate-600 text-slate-600 dark:text-slate-300 font-display font-black text-xs rounded-xl uppercase tracking-wider transition-all cursor-pointer text-center bg-white dark:bg-[#242424]"
                                   >
                                     {t('common.close', 'Close')}
                                   </button>

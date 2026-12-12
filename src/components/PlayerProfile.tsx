@@ -569,7 +569,7 @@ export default function PlayerProfile({
           />
 
           {/* Active Honor Title Equip Card */}
-          <div className="bg-white dark:bg-[#2a2927] border border-[#E8ECF3] dark:border-slate-800/80 rounded-2xl p-3.5 shadow-sm flex items-center justify-between">
+          <div className="bg-white dark:bg-[#242424] border border-[#E8ECF3] dark:border-slate-800/80 rounded-2xl p-3.5 shadow-sm flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-xl bg-purple-50 dark:bg-purple-950/40 flex items-center justify-center text-[#8B35E8] dark:text-purple-400 shrink-0">
                 <Award size={16} />
@@ -647,7 +647,7 @@ export default function PlayerProfile({
       <ProfileCenteredModal
         open={showAvatarPicker}
         onClose={() => setShowAvatarPicker(false)}
-        cardClassName="w-full max-w-sm bg-white dark:bg-[#2a2927] rounded-3xl p-4 shadow-xl border border-slate-200 dark:border-slate-800 text-left"
+        cardClassName="w-full max-w-sm bg-white dark:bg-[#242424] rounded-3xl p-4 shadow-xl border border-slate-200 dark:border-slate-800 text-left"
       >
         <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <h3 className="text-base font-black text-[#172033] dark:text-white">Choose Avatar</h3>
@@ -791,7 +791,7 @@ export default function PlayerProfile({
       <ProfileCenteredModal
         open={showTitlePicker}
         onClose={() => setShowTitlePicker(false)}
-        cardClassName="w-full max-w-sm bg-white dark:bg-[#2a2927] rounded-3xl p-4 shadow-xl border border-slate-200 dark:border-slate-800 text-left"
+        cardClassName="w-full max-w-sm bg-white dark:bg-[#242424] rounded-3xl p-4 shadow-xl border border-slate-200 dark:border-slate-800 text-left"
       >
         <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <h3 className="text-base font-black text-[#172033] dark:text-white">Equip Title</h3>
@@ -884,7 +884,7 @@ export default function PlayerProfile({
         open={!!selectedBadge}
         onClose={() => setSelectedBadge(null)}
         closeOnBackdrop
-        cardClassName="w-full max-w-sm bg-white dark:bg-[#2a2927] rounded-3xl p-5 shadow-xl border border-slate-200 dark:border-slate-800 text-center space-y-4"
+        cardClassName="w-full max-w-sm bg-white dark:bg-[#242424] rounded-3xl p-5 shadow-xl border border-slate-200 dark:border-slate-800 text-center space-y-4"
       >
         {selectedBadge && (() => {
           const isEarned = earnedBadges.includes(selectedBadge.id);
@@ -1358,7 +1358,7 @@ export default function PlayerProfile({
               setShowSettingsModal(false);
               setShowSignOutConfirm(true);
             }}
-            className="w-full min-h-[52px] py-3 px-4 bg-white dark:bg-[#2a2927] border border-rose-200 dark:border-rose-900/60 text-rose-600 dark:text-rose-400 font-black text-sm rounded-2xl flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] transition"
+            className="w-full min-h-[52px] py-3 px-4 bg-white dark:bg-[#242424] border border-rose-200 dark:border-rose-900/60 text-rose-600 dark:text-rose-400 font-black text-sm rounded-2xl flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] transition"
           >
             <LogOut size={16} />
             <span>Sign Out</span>

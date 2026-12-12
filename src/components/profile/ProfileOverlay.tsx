@@ -142,11 +142,11 @@ export function ProfileFullScreenSheet({
           animate={reduced ? { opacity: 1 } : { y: 0 }}
           exit={reduced ? { opacity: 0 } : { y: '100%' }}
           transition={reduced ? { duration: 0.15 } : { type: 'spring', damping: 32, stiffness: 320, mass: 0.9 }}
-          className={`${inFrame ? 'absolute' : 'fixed'} inset-0 z-[600] flex flex-col bg-[#F2F2F7] dark:bg-[#1f1e1d] text-[#172033] dark:text-white text-left`}
+          className={`${inFrame ? 'absolute' : 'fixed'} inset-0 z-[600] flex flex-col bg-[#F2F2F7] dark:bg-[#191919] text-[#172033] dark:text-white text-left`}
         >
           {/* Sticky top bar */}
           <div
-            className="sticky top-0 z-10 shrink-0 bg-[#F2F2F7]/90 dark:bg-[#1f1e1d]/90 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800/70"
+            className="sticky top-0 z-10 shrink-0 bg-[#F2F2F7]/90 dark:bg-[#191919]/90 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800/70"
             style={{ paddingTop: 'env(safe-area-inset-top)' }}
           >
             <div className="relative flex items-center h-14 px-1">
@@ -188,7 +188,7 @@ export function SettingsSection({ label, children }: { label: ReactNode; childre
       <h4 className="px-3 pb-1.5 text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
         {label}
       </h4>
-      <div className="rounded-2xl bg-white dark:bg-[#2a2927] border border-slate-200/70 dark:border-slate-800 overflow-hidden divide-y divide-slate-100 dark:divide-slate-800">
+      <div className="rounded-2xl bg-white dark:bg-[#242424] border border-slate-200/70 dark:border-slate-800 overflow-hidden divide-y divide-slate-100 dark:divide-slate-800">
         {children}
       </div>
     </section>

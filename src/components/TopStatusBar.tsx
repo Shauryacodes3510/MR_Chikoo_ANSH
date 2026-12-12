@@ -266,7 +266,7 @@ function ResourceHUDItem({
               initial={{ opacity: 0, y: -6, scale: 0.7 }}
               animate={{ opacity: [0, 1, 1, 0], y: [-6, 6, 10, 16], scale: [0.7, 1.15, 1, 1] }}
               transition={{ duration: 1.4, times: [0, 0.2, 0.7, 1], ease: 'easeOut' }}
-              className={`whitespace-nowrap text-[13px] font-black px-2 py-0.5 rounded-full bg-white/95 dark:bg-[#2a2927] shadow-md ${colorClass}`}
+              className={`whitespace-nowrap text-[13px] font-black px-2 py-0.5 rounded-full bg-white/95 dark:bg-[#242424] shadow-md ${colorClass}`}
             >
               +{delta.amount}
             </motion.span>
@@ -379,7 +379,7 @@ function TopStatusBar({
       <div className="flex items-center max-w-lg w-full justify-center pointer-events-auto relative" ref={dropdownRef}>
         
         {/* Floating Glass Resources HUD Container */}
-        <div className="w-full h-11 px-3 rounded-[22px] bg-white/75 dark:bg-[#2a2927]/95 backdrop-blur-xl border border-white/60 dark:border-[rgba(226,232,240,0.14)] shadow-[0_8px_32px_0_rgba(31,38,135,0.06)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)] flex items-center justify-between gap-0.5 relative">
+        <div className="w-full h-11 px-3 rounded-[22px] bg-white/75 dark:bg-[#242424]/95 backdrop-blur-xl border border-white/60 dark:border-[rgba(226,232,240,0.14)] shadow-[0_8px_32px_0_rgba(31,38,135,0.06)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)] flex items-center justify-between gap-0.5 relative">
           
           {/* 1. World Flag / Globe (AI - Blue) - Toggleable dropdown */}
           <motion.div 
@@ -535,7 +535,7 @@ function TopStatusBar({
               initial={{ opacity: 0, y: -10, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.95 }}
-              className="absolute top-[50px] left-0 right-0 mx-auto w-[94%] bg-white/95 dark:bg-[#2a2927]/98 backdrop-blur-xl border border-slate-200/80 dark:border-[rgba(226,232,240,0.14)] rounded-2xl shadow-[0_16px_36px_rgba(0,0,0,0.15)] dark:shadow-[0_16px_36px_rgba(0,0,0,0.55)] p-3.5 flex flex-col gap-1.5 z-[210] pointer-events-auto"
+              className="absolute top-[50px] left-0 right-0 mx-auto w-[94%] bg-white/95 dark:bg-[#242424]/98 backdrop-blur-xl border border-slate-200/80 dark:border-[rgba(226,232,240,0.14)] rounded-2xl shadow-[0_16px_36px_rgba(0,0,0,0.15)] dark:shadow-[0_16px_36px_rgba(0,0,0,0.55)] p-3.5 flex flex-col gap-1.5 z-[210] pointer-events-auto"
             >
               {worlds && worlds.length > 0 && (
               <>
@@ -565,8 +565,8 @@ function TopStatusBar({
                         isSelected
                           ? 'bg-gradient-to-r from-blue-500 to-indigo-600 border-indigo-600 text-white font-extrabold shadow-sm'
                           : isUnlocked
-                          ? 'bg-slate-50 dark:bg-[#3a3936] hover:bg-slate-100 dark:hover:bg-[#2e3e5c] border-slate-100 dark:border-slate-700/60 text-slate-800 dark:text-slate-100'
-                          : 'bg-slate-50/50 dark:bg-[#2a2927]/60 border-slate-100/50 dark:border-slate-800/40 text-slate-400 dark:text-slate-500 cursor-not-allowed opacity-60'
+                          ? 'bg-slate-50 dark:bg-[#303030] hover:bg-slate-100 dark:hover:bg-[#2e3e5c] border-slate-100 dark:border-slate-700/60 text-slate-800 dark:text-slate-100'
+                          : 'bg-slate-50/50 dark:bg-[#242424]/60 border-slate-100/50 dark:border-slate-800/40 text-slate-400 dark:text-slate-500 cursor-not-allowed opacity-60'
                       }`}
                     >
                       <div className="flex items-center gap-2 min-w-0">
