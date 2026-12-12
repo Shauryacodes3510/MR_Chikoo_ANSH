@@ -165,7 +165,7 @@ export default function ProfileHeroCard({
     <section
       id="profile-hero-card"
       aria-label="AI Explorer ID Card"
-      className="bg-white dark:bg-[#13192b] text-[#172033] dark:text-slate-100 rounded-2xl p-3.5 pt-4 shadow-sm border border-[#E8ECF3] dark:border-slate-800 relative overflow-hidden font-display"
+      className="bg-white dark:bg-[#2a2927] text-[#172033] dark:text-slate-100 rounded-2xl p-3.5 pt-4 shadow-sm border border-[#E8ECF3] dark:border-slate-800 relative overflow-hidden font-display"
     >
       {/* Subtle league-colored top accent bar */}
       <div
@@ -290,13 +290,13 @@ export default function ProfileHeroCard({
           {/* Edit dot */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-slate-900 dark:bg-slate-200 border-2 border-white dark:border-[#13192b] text-white dark:text-slate-900 flex items-center justify-center shadow-xs"
+            className="pointer-events-none absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-slate-900 dark:bg-slate-200 border-2 border-white dark:border-[#2a2927] text-white dark:text-slate-900 flex items-center justify-center shadow-xs"
           >
             <Edit3 size={10} />
           </span>
 
           {/* Overlapping bottom LVL pill */}
-          <span className="pointer-events-none absolute -bottom-1 left-1/2 -translate-x-1/2 bg-amber-400 text-slate-950 font-black text-[11px] leading-none px-2 py-0.5 rounded-full border-2 border-white dark:border-[#13192b] shadow-xs whitespace-nowrap">
+          <span className="pointer-events-none absolute -bottom-1 left-1/2 -translate-x-1/2 bg-amber-400 text-slate-950 font-black text-[11px] leading-none px-2 py-0.5 rounded-full border-2 border-white dark:border-[#2a2927] shadow-xs whitespace-nowrap">
             LV {levelInfo.level}
           </span>
         </div>

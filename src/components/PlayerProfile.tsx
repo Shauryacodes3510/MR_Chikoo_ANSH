@@ -4,7 +4,8 @@ import {
   Settings2, X, Lock, Sparkles, Moon, Sun,
   Globe, Music, Bell, Shield, Clock, HelpCircle,
   LogOut, Building2, ChevronRight, Award,
-  Smartphone, Star, Camera, Trash2, Volume2
+  Smartphone, Star, Camera, Trash2, Volume2,
+  ChevronLeft, UserRound
 } from 'lucide-react';
 import { soundManager } from '../lib/sounds';
 import { AVATARS, ALL_BADGES } from '../constants';
@@ -34,6 +35,15 @@ import ProfileBadgesSection from './profile/ProfileBadgesSection';
 import { ProfileShareModal } from './profile/ProfileShareModal';
 import SchoolTestEntryCard from './schooltest/SchoolTestEntryCard';
 import ProfileIdentityCard from '../features/hierarchy/ProfileIdentityCard';
+import {
+  ProfileCenteredModal,
+  ProfileFullScreenSheet,
+  SettingsSection,
+  SettingsIcon,
+} from './profile/ProfileOverlay';
+
+/** Shared layout for a single iOS-style settings row. */
+const SETTINGS_ROW = 'flex items-center gap-3 px-3 min-h-[52px] py-2';
 
 interface PlayerProfileProps {
   username: string;
@@ -559,7 +569,7 @@ export default function PlayerProfile({
           />
 
           {/* Active Honor Title Equip Card */}
-          <div className="bg-white dark:bg-[#13192b] border border-[#E8ECF3] dark:border-slate-800/80 rounded-2xl p-3.5 shadow-sm flex items-center justify-between">
+          <div className="bg-white dark:bg-[#2a2927] border border-[#E8ECF3] dark:border-slate-800/80 rounded-2xl p-3.5 shadow-sm flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-xl bg-purple-50 dark:bg-purple-950/40 flex items-center justify-center text-[#8B35E8] dark:text-purple-400 shrink-0">
                 <Award size={16} />
@@ -634,723 +644,727 @@ export default function PlayerProfile({
       )}
 
       {/* AVATAR PICKER MODAL */}
-      <AnimatePresence>
-        {showAvatarPicker && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-sm max-h-[85vh] overflow-y-auto bg-white dark:bg-[#13192b] rounded-3xl p-4 shadow-xl border border-slate-200 dark:border-slate-800 text-left"
-            >
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-                <h3 className="text-base font-black text-[#172033] dark:text-white">Choose Avatar</h3>
-                <button 
-                  onClick={() => setShowAvatarPicker(false)}
-                  className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-full cursor-pointer"
-                >
-                  <X size={18} />
-                </button>
-              </div>
-
-              <input
-                ref={photoInputRef}
-                type="file"
-                accept="image/*"
-                className="hidden"
-                onChange={handlePhotoSelected}
-              />
-              <div className="flex gap-2 pt-3.5">
-                <button
-                  disabled={photoBusy}
-                  onClick={() => photoInputRef.current?.click()}
-                  className="flex-1 py-2 px-3 bg-[#8B35E8] text-white text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 disabled:opacity-60"
-                >
-                  <Camera size={14} />
-                  <span>{photoBusy ? 'Please wait...' : 'Upload photo'}</span>
-                </button>
-                {showPhoto && (
-                  <button
-                    disabled={photoBusy}
-                    onClick={handleRemovePhoto}
-                    className="py-2 px-3 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 disabled:opacity-60"
-                  >
-                    <Trash2 size={14} />
-                    <span>Remove</span>
-                  </button>
-                )}
-              </div>
-              {photoError && (
-                <p className="mt-2 text-[11px] font-bold text-rose-500" role="alert">{photoError}</p>
-              )}
-              <p className="mt-2 text-[11px] text-[#718096] dark:text-slate-400">
-                Your photo is only used on your profile and certificate.
-              </p>
-
-              {/* Avatar Frames (Cookie Shop) */}
-              <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800">
-                <p className="text-xs font-black text-slate-800 dark:text-slate-200">
-                  Avatar Frames (Cookie Shop)
-                </p>
-                <div className="grid grid-cols-2 gap-2 pt-2">
-                  {SHOP_AVATAR_FRAMES.map((frame) => {
-                    const isOwned = Boolean(frame.free) || ownedCosmetics.includes(frame.id);
-                    const isEquipped = equippedFrameId === frame.id;
-
-                    return (
-                      <button
-                        key={`picker-frame-${frame.id}`}
-                        type="button"
-                        onClick={() => {
-                          if (isOwned) {
-                            soundManager.play('cheer');
-                            setEquippedFrameId(sessionUser, frame.id);
-                            setEquippedFrameIdState(frame.id);
-                          } else {
-                            soundManager.play('click');
-                            setShowAvatarPicker(false);
-                            _setView('rewards_store');
-                          }
-                        }}
-                        className={`flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition-all cursor-pointer active:scale-95 ${
-                          isEquipped
-                            ? 'bg-purple-50 dark:bg-purple-950/50 border-[#8B35E8] text-[#8B35E8] dark:text-purple-200'
-                            : isOwned
-                              ? 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
-                              : 'bg-amber-50/50 dark:bg-amber-950/20 border-amber-200/80 dark:border-amber-800/50 text-slate-700 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-950/40'
-                        }`}
-                      >
-                        <span
-                          className="w-8 h-8 rounded-full flex items-center justify-center text-sm shrink-0 shadow-xs border border-white/60"
-                          style={{
-                            background: `linear-gradient(135deg, ${frame.previewColors[0]}, ${frame.previewColors[1]})`,
-                          }}
-                        >
-                          {frame.emoji}
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <span className="text-xs font-bold block truncate">
-                            {frame.name}
-                          </span>
-                          <span
-                            className={`text-[11px] font-bold block ${
-                              isEquipped
-                                ? 'text-emerald-600 dark:text-emerald-400'
-                                : isOwned
-                                  ? 'text-[#718096] dark:text-slate-400'
-                                  : 'text-amber-700 dark:text-amber-300'
-                            }`}
-                          >
-                            {isEquipped ? 'Equipped ✓' : isOwned ? 'Equip' : `${frame.cost} 🍪`}
-                          </span>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <p className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300">
-                {showPhoto ? 'Characters (shown when you have no photo)' : 'Or pick a character'}
-              </p>
-              <div className="grid grid-cols-5 gap-2.5 pt-2">
-                {AVATARS.map((av) => {
-                  const isCurrent = av.id === selectedAvatarId;
-                  const AvIcon = av.icon;
-
-                  return (
-                    <button
-                      key={`picker-avatar-${av.id}`}
-                      onClick={() => {
-                        soundManager.play('cheer');
-                        setSelectedAvatarId(av.id);
-                        saveProfileUpdates({ avatar_id: av.id });
-                        setShowAvatarPicker(false);
-                      }}
-                      className={`flex flex-col items-center p-2 rounded-xl transition-all cursor-pointer active:scale-95 ${
-                        isCurrent 
-                          ? 'bg-purple-100 dark:bg-purple-950/60 text-[#8B35E8] dark:text-purple-300 ring-2 ring-[#8B35E8]' 
-                          : 'bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 hover:bg-slate-100'
-                      }`}
-                    >
-                      <AvIcon size={24} />
-                      <span className="text-[11px] font-bold mt-1 truncate max-w-full">{av.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
-
-      {/* TITLE PICKER MODAL */}
-      <AnimatePresence>
-        {showTitlePicker && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-sm max-h-[85vh] overflow-y-auto bg-white dark:bg-[#13192b] rounded-3xl p-4 shadow-xl border border-slate-200 dark:border-slate-800 text-left"
-            >
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-                <h3 className="text-base font-black text-[#172033] dark:text-white">Equip Title</h3>
-                <button 
-                  onClick={() => setShowTitlePicker(false)}
-                  className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-full cursor-pointer"
-                >
-                  <X size={18} />
-                </button>
-              </div>
-
-              <div className="space-y-1.5 pt-3">
-                {AVAILABLE_TITLES.map((tItem) => {
-                  const isCurrent = spaceTitle === tItem.name || (!spaceTitle && tItem.id === 'cadet');
-
-                  return (
-                    <button
-                      key={`title-${tItem.id}`}
-                      disabled={!tItem.unlocked}
-                      onClick={() => handleSelectTitle(tItem.name)}
-                      className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left text-xs transition-colors ${
-                        isCurrent 
-                          ? 'bg-purple-50 dark:bg-purple-950/50 text-[#8B35E8] dark:text-purple-300 font-bold' 
-                          : tItem.unlocked 
-                            ? 'hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 cursor-pointer' 
-                            : 'opacity-40 text-slate-400 dark:text-slate-600 cursor-not-allowed'
-                      }`}
-                    >
-                      <span>{tItem.emoji} {tItem.name}</span>
-                      <span className="text-[11px] text-[#718096] dark:text-slate-400">
-                        {isCurrent ? '✓ Equipped' : !tItem.unlocked ? `🔒 ${tItem.requirement}` : 'Equip'}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Cookie Shop Titles */}
-              <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800">
-                <p className="text-xs font-black text-slate-800 dark:text-slate-200 mb-2">
-                  Cookie Shop Titles
-                </p>
-                <div className="space-y-1.5">
-                  {SHOP_HONOR_TITLES.map((tItem) => {
-                    const isOwned = ownedCosmetics.includes(tItem.id);
-                    const isCurrent = spaceTitle === tItem.name;
-
-                    return (
-                      <button
-                        key={`shop-title-${tItem.id}`}
-                        type="button"
-                        onClick={() => {
-                          if (isOwned) {
-                            handleSelectTitle(tItem.name);
-                          } else {
-                            soundManager.play('click');
-                            setShowTitlePicker(false);
-                            _setView('rewards_store');
-                          }
-                        }}
-                        className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left text-xs transition-colors cursor-pointer ${
-                          isCurrent
-                            ? 'bg-purple-50 dark:bg-purple-950/50 text-[#8B35E8] dark:text-purple-300 font-bold'
-                            : isOwned
-                              ? 'hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
-                              : 'bg-amber-50/50 dark:bg-amber-950/20 hover:bg-amber-50 dark:hover:bg-amber-950/40 text-slate-700 dark:text-slate-300 border border-amber-200/60 dark:border-amber-800/40'
-                        }`}
-                      >
-                        <span>{tItem.emoji} {tItem.name}</span>
-                        <span
-                          className={`text-[11px] font-bold ${
-                            isCurrent
-                              ? 'text-[#8B35E8] dark:text-purple-300'
-                              : isOwned
-                                ? 'text-[#718096] dark:text-slate-400'
-                                : 'text-amber-700 dark:text-amber-300'
-                          }`}
-                        >
-                          {isCurrent ? '✓ Equipped' : isOwned ? 'Equip' : `🍪 ${tItem.cost}`}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
-
-      {/* BADGE INSPECTION / UNLOCK MODAL */}
-      <AnimatePresence>
-        {selectedBadge && (
-          <div 
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs"
-            onClick={() => setSelectedBadge(null)}
+      <ProfileCenteredModal
+        open={showAvatarPicker}
+        onClose={() => setShowAvatarPicker(false)}
+        cardClassName="w-full max-w-sm bg-white dark:bg-[#2a2927] rounded-3xl p-4 shadow-xl border border-slate-200 dark:border-slate-800 text-left"
+      >
+        <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+          <h3 className="text-base font-black text-[#172033] dark:text-white">Choose Avatar</h3>
+          <button 
+            onClick={() => setShowAvatarPicker(false)}
+            className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-full cursor-pointer"
           >
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              onClick={e => e.stopPropagation()}
-              className="w-full max-w-sm bg-white dark:bg-[#13192b] rounded-3xl p-5 shadow-xl border border-slate-200 dark:border-slate-800 text-center space-y-4"
+            <X size={18} />
+          </button>
+        </div>
+
+        <input
+          ref={photoInputRef}
+          type="file"
+          accept="image/*"
+          className="hidden"
+          onChange={handlePhotoSelected}
+        />
+        <div className="flex gap-2 pt-3.5">
+          <button
+            disabled={photoBusy}
+            onClick={() => photoInputRef.current?.click()}
+            className="flex-1 py-2 px-3 bg-[#8B35E8] text-white text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 disabled:opacity-60"
+          >
+            <Camera size={14} />
+            <span>{photoBusy ? 'Please wait...' : 'Upload photo'}</span>
+          </button>
+          {showPhoto && (
+            <button
+              disabled={photoBusy}
+              onClick={handleRemovePhoto}
+              className="py-2 px-3 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 disabled:opacity-60"
             >
-              {(() => {
-                const isEarned = earnedBadges.includes(selectedBadge.id);
-                const BIcon = selectedBadge.icon;
-
-                return (
-                  <>
-                    <div className="flex justify-end">
-                      <button 
-                        onClick={() => setSelectedBadge(null)}
-                        className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-full cursor-pointer"
-                      >
-                        <X size={18} />
-                      </button>
-                    </div>
-
-                    <div className="flex flex-col items-center">
-                      <div className={`w-20 h-20 rounded-3xl flex items-center justify-center mb-3 ${
-                        isEarned 
-                          ? 'bg-purple-100 dark:bg-purple-950/60 text-[#8B35E8] border border-purple-200' 
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-400 border border-slate-200 dark:border-slate-700'
-                      }`}>
-                        {isEarned ? <BIcon size={36} /> : <Lock size={32} />}
-                      </div>
-
-                      <span className={`text-[11px] font-black tracking-wider uppercase px-2.5 py-0.5 rounded-full ${
-                        isEarned 
-                          ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200' 
-                          : 'bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 border border-amber-200'
-                      }`}>
-                        {isEarned ? '✓ Unlocked Milestone' : '🔒 Locked Goal'}
-                      </span>
-
-                      <h3 className="text-lg font-black text-[#172033] dark:text-white mt-2">
-                        {selectedBadge.name}
-                      </h3>
-                      <p className="text-xs text-[#718096] dark:text-slate-400 mt-1">
-                        {selectedBadge.requirement}
-                      </p>
-                    </div>
-
-                    <div className="pt-2">
-                      {!isEarned ? (
-                        <div className="w-full py-2.5 px-4 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-xs rounded-xl text-center border border-slate-200 dark:border-slate-700">
-                          🔒 {selectedBadge.requirement}
-                        </div>
-                      ) : (
-                        <button
-                          onClick={() => setSelectedBadge(null)}
-                          className="w-full py-2.5 px-4 bg-slate-100 dark:bg-slate-800 text-[#172033] dark:text-white font-bold text-xs rounded-xl cursor-pointer active:scale-95 transition-colors"
-                        >
-                          Close
-                        </button>
-                      )}
-                    </div>
-                  </>
-                );
-              })()}
-            </motion.div>
-          </div>
+              <Trash2 size={14} />
+              <span>Remove</span>
+            </button>
+          )}
+        </div>
+        {photoError && (
+          <p className="mt-2 text-[11px] font-bold text-rose-500" role="alert">{photoError}</p>
         )}
-      </AnimatePresence>
+        <p className="mt-2 text-[11px] text-[#718096] dark:text-slate-400">
+          Your photo is only used on your profile and certificate.
+        </p>
 
-      {/* SETTINGS MODAL */}
-      <AnimatePresence>
-        {showSettingsModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-            <motion.div 
-              id="profile-settings"
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="profile-settings-title"
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-sm bg-white dark:bg-[#13192b] text-[#172033] dark:text-white rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden text-left"
-            >
-              {/* Header */}
-              <div className="flex items-center justify-between p-4 border-b border-slate-100 dark:border-slate-800">
-                <h3 id="profile-settings-title" className="text-base font-black text-[#172033] dark:text-white">{t('settings.title', 'Settings')}</h3>
-                <button 
-                  onClick={() => setShowSettingsModal(false)}
-                  className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-full cursor-pointer"
+        {/* Avatar Frames (Cookie Shop) */}
+        <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <p className="text-xs font-black text-slate-800 dark:text-slate-200">
+            Avatar Frames (Cookie Shop)
+          </p>
+          <div className="grid grid-cols-2 gap-2 pt-2">
+            {SHOP_AVATAR_FRAMES.map((frame) => {
+              const isOwned = Boolean(frame.free) || ownedCosmetics.includes(frame.id);
+              const isEquipped = equippedFrameId === frame.id;
+
+              return (
+                <button
+                  key={`picker-frame-${frame.id}`}
+                  type="button"
+                  onClick={() => {
+                    if (isOwned) {
+                      soundManager.play('cheer');
+                      setEquippedFrameId(sessionUser, frame.id);
+                      setEquippedFrameIdState(frame.id);
+                    } else {
+                      soundManager.play('click');
+                      setShowAvatarPicker(false);
+                      _setView('rewards_store');
+                    }
+                  }}
+                  className={`flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition-all cursor-pointer active:scale-95 ${
+                    isEquipped
+                      ? 'bg-purple-50 dark:bg-purple-950/50 border-[#8B35E8] text-[#8B35E8] dark:text-purple-200'
+                      : isOwned
+                        ? 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+                        : 'bg-amber-50/50 dark:bg-amber-950/20 border-amber-200/80 dark:border-amber-800/50 text-slate-700 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-950/40'
+                  }`}
                 >
-                  <X size={18} />
-                </button>
-              </div>
-
-              {/* Body */}
-              <div className="p-4 max-h-[75vh] overflow-y-auto space-y-3 divide-y divide-slate-100 dark:divide-slate-800">
-                
-                {/* Account info */}
-                <div className="flex items-center justify-between pt-1">
-                  <div className="min-w-0">
-                    <span className="text-xs font-bold text-slate-800 dark:text-slate-200 block">{t('settings.account', 'Account')}</span>
-                    <span className="text-[11px] text-[#718096] dark:text-slate-400 block truncate max-w-[190px]">{sessionUser}</span>
-                  </div>
-                  <button 
-                    onClick={handleCopyEmail}
-                    className="px-2.5 py-1 text-[11px] font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 rounded-lg shrink-0 cursor-pointer active:scale-95"
+                  <span
+                    className="w-8 h-8 rounded-full flex items-center justify-center text-sm shrink-0 shadow-xs border border-white/60"
+                    style={{
+                      background: `linear-gradient(135deg, ${frame.previewColors[0]}, ${frame.previewColors[1]})`,
+                    }}
                   >
-                    {showCopied ? 'Copied!' : 'Copy'}
-                  </button>
-                </div>
-
-                {/* Theme Selection: Light, Dark, System */}
-                <div className="pt-3 flex flex-col gap-2">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      {themePreference === 'dark' ? (
-                        <Moon size={15} className="text-purple-400" />
-                      ) : themePreference === 'light' ? (
-                        <Sun size={15} className="text-amber-500" />
-                      ) : (
-                        <Smartphone size={15} className="text-blue-500" />
-                      )}
-                      <span className="text-xs font-bold text-slate-800 dark:text-slate-200">{t('settings.theme', 'Theme')}</span>
-                    </div>
-                    <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                      {themePreference === 'system' ? 'System Default' : `${themePreference} Mode`}
+                    {frame.emoji}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <span className="text-xs font-bold block truncate">
+                      {frame.name}
+                    </span>
+                    <span
+                      className={`text-[11px] font-bold block ${
+                        isEquipped
+                          ? 'text-emerald-600 dark:text-emerald-400'
+                          : isOwned
+                            ? 'text-[#718096] dark:text-slate-400'
+                            : 'text-amber-700 dark:text-amber-300'
+                      }`}
+                    >
+                      {isEquipped ? 'Equipped ✓' : isOwned ? 'Equip' : `${frame.cost} 🍪`}
                     </span>
                   </div>
-
-                  <div className="grid grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
-                    <button
-                      type="button"
-                      onClick={() => selectTheme('light')}
-                      className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                        themePreference === 'light'
-                          ? 'bg-white dark:bg-slate-700 text-amber-600 dark:text-amber-400 shadow-xs'
-                          : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
-                      }`}
-                    >
-                      <Sun size={13} />
-                      <span>Light</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => selectTheme('dark')}
-                      className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                        themePreference === 'dark'
-                          ? 'bg-white dark:bg-slate-700 text-purple-600 dark:text-purple-400 shadow-xs'
-                          : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
-                      }`}
-                    >
-                      <Moon size={13} />
-                      <span>Dark</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => selectTheme('system')}
-                      className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                        themePreference === 'system'
-                          ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-xs'
-                          : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
-                      }`}
-                    >
-                      <Smartphone size={13} />
-                      <span>System</span>
-                    </button>
-                  </div>
-                </div>
-
-                {/* App Language — switches the whole app UI */}
-                <div className="pt-3 flex flex-col gap-2" id="profile-settings-app-language">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <Globe size={15} className="text-[#8B35E8]" />
-                      <span className="text-xs font-bold text-slate-800 dark:text-slate-200">{t('settings.app_language', 'App Language')}</span>
-                    </div>
-                  </div>
-                  <span className="text-[11px] text-[#718096] dark:text-slate-400 -mt-1">
-                    {t('settings.app_language_hint', 'Changes all menus and text in the app')}
-                  </span>
-                  <div
-                    role="radiogroup"
-                    aria-label={t('settings.app_language', 'App Language')}
-                    className="grid gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200/60 dark:border-slate-700/60"
-                    style={{ gridTemplateColumns: `repeat(${languages.length}, minmax(0, 1fr))` }}
-                  >
-                    {languages.map((lang) => {
-                      const active = language === lang.code;
-                      return (
-                        <button
-                          key={lang.code}
-                          type="button"
-                          role="radio"
-                          aria-checked={active}
-                          data-no-translate="true"
-                          title={lang.name}
-                          onClick={() => {
-                            if (active) return;
-                            soundManager.play('click');
-                            setLanguage(lang.code);
-                          }}
-                          className={`flex items-center justify-center py-1.5 px-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                            active
-                              ? 'bg-white dark:bg-slate-700 text-[#8B35E8] dark:text-purple-300 shadow-xs'
-                              : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
-                          }`}
-                        >
-                          <span data-no-translate="true">{lang.nativeName}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Narration Language — lesson audio only */}
-                <div className="pt-3 flex flex-col gap-2" id="profile-settings-narration-language">
-                  <div className="flex items-center gap-2">
-                    <Volume2 size={15} className="text-blue-500" />
-                    <span className="text-xs font-bold text-slate-800 dark:text-slate-200">{t('settings.narration_language', 'Narration Language')}</span>
-                  </div>
-                  <span className="text-[11px] text-[#718096] dark:text-slate-400 -mt-1">
-                    {t('settings.narration_language_hint', 'Language of the lesson voice (audio)')}
-                  </span>
-                  <div
-                    role="radiogroup"
-                    aria-label={t('settings.narration_language', 'Narration Language')}
-                    className="grid grid-cols-4 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200/60 dark:border-slate-700/60"
-                  >
-                    {([
-                      { code: 'same' as NarrationPreference, label: t('settings.same_as_app', 'Same as app'), native: false },
-                      ...NARRATION_LANGUAGES.map((l) => ({ code: l.code as NarrationPreference, label: l.nativeName, native: true })),
-                    ]).map((opt) => {
-                      const active = narrationPreference === opt.code;
-                      return (
-                        <button
-                          key={opt.code}
-                          type="button"
-                          role="radio"
-                          aria-checked={active}
-                          {...(opt.native ? { 'data-no-translate': 'true' } : {})}
-                          onClick={() => {
-                            if (active) return;
-                            soundManager.play('click');
-                            setNarrationPreference(opt.code);
-                          }}
-                          className={`flex items-center justify-center py-1.5 px-1 rounded-lg text-[11px] leading-tight text-center font-bold transition-all cursor-pointer ${
-                            active
-                              ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-xs'
-                              : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
-                          }`}
-                        >
-                          <span {...(opt.native ? { 'data-no-translate': 'true' } : {})}>{opt.label}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Lesson Music */}
-                <div className="pt-3 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Music size={15} className="text-emerald-500" />
-                    <span className="text-xs font-bold text-slate-800 dark:text-slate-200">{t('settings.music', 'Music')}</span>
-                  </div>
-                  <button 
-                    onClick={() => {
-                      const nextState = !isMusicEnabled;
-                      soundManager.setMusicEnabled(nextState);
-                    }}
-                    className={`w-10 h-5.5 rounded-full transition-colors relative cursor-pointer ${
-                      isMusicEnabled ? 'bg-[#8B35E8]' : 'bg-slate-200 dark:bg-slate-700'
-                    }`}
-                  >
-                    <div className={`w-4 h-4 rounded-full bg-white absolute top-0.75 shadow-xs transition-transform ${
-                      isMusicEnabled ? 'translate-x-5' : 'translate-x-1'
-                    }`} />
-                  </button>
-                </div>
-
-                {/* Study Reminders */}
-                <div className="pt-3 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Bell size={15} className="text-sky-500" />
-                    <span className="text-xs font-bold text-slate-800 dark:text-slate-200">Reminders</span>
-                  </div>
-                  <button 
-                    onClick={() => {
-                      setNotificationsEnabled(!notificationsEnabled);
-                      soundManager.play('click');
-                    }}
-                    className={`w-10 h-5.5 rounded-full transition-colors relative cursor-pointer ${
-                      notificationsEnabled ? 'bg-[#8B35E8]' : 'bg-slate-200 dark:bg-slate-700'
-                    }`}
-                  >
-                    <div className={`w-4 h-4 rounded-full bg-white absolute top-0.75 shadow-xs transition-transform ${
-                      notificationsEnabled ? 'translate-x-5' : 'translate-x-1'
-                    }`} />
-                  </button>
-                </div>
-
-                {/* Private Profile */}
-                <div className="pt-3 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Shield size={15} className="text-indigo-500" />
-                    <span className="text-xs font-bold text-slate-800 dark:text-slate-200">Private Profile</span>
-                  </div>
-                  <button 
-                    onClick={() => {
-                      setPrivacyEnabled(!privacyEnabled);
-                      soundManager.play('click');
-                    }}
-                    className={`w-10 h-5.5 rounded-full transition-colors relative cursor-pointer ${
-                      privacyEnabled ? 'bg-[#8B35E8]' : 'bg-slate-200 dark:bg-slate-700'
-                    }`}
-                  >
-                    <div className={`w-4 h-4 rounded-full bg-white absolute top-0.75 shadow-xs transition-transform ${
-                      privacyEnabled ? 'translate-x-5' : 'translate-x-1'
-                    }`} />
-                  </button>
-                </div>
-
-                {/* Clear Cache */}
-                <div className="pt-3 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Clock size={15} className="text-amber-500" />
-                    <span className="text-xs font-bold text-slate-800 dark:text-slate-200">Reset Cache</span>
-                  </div>
-                  <button 
-                    onClick={handleClearCache}
-                    className="px-2.5 py-1 text-[11px] font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 rounded-lg cursor-pointer active:scale-95"
-                  >
-                    {showCacheCleared ? 'Cleared!' : 'Reset'}
-                  </button>
-                </div>
-
-                {/* School Admin */}
-                {isSchoolAccount && schoolInfo && onOpenSchoolAdmin && (
-                  <div className="pt-3 flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <Building2 size={15} className="text-emerald-500" />
-                      <span className="text-xs font-bold text-slate-800 dark:text-slate-200">School Admin</span>
-                    </div>
-                    <button 
-                      onClick={() => {
-                        soundManager.play('complete');
-                        setShowSettingsModal(false);
-                        onOpenSchoolAdmin();
-                      }}
-                      className="px-2.5 py-1 bg-emerald-600 text-white text-[11px] font-bold rounded-lg cursor-pointer"
-                    >
-                      Launch
-                    </button>
-                  </div>
-                )}
-
-                {/* Legal & Account Privacy Links */}
-                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
-                  <a
-                    href="https://play.google.com/store/apps/details?id=com.learn.chikoo"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-300 hover:text-amber-500 py-0.5"
-                  >
-                    <div className="flex items-center gap-2">
-                      <Star size={15} className="text-amber-500 fill-amber-500/20" />
-                      <span>Rate Chikoo on Play Store</span>
-                    </div>
-                    <ChevronRight size={13} className="text-slate-400" />
-                  </a>
-
-                  <a
-                    href="/privacy-policy"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-300 hover:text-sky-500"
-                  >
-                    <div className="flex items-center gap-2">
-                      <Shield size={15} className="text-sky-500" />
-                      <span>Privacy Policy</span>
-                    </div>
-                    <ChevronRight size={13} className="text-slate-400" />
-                  </a>
-
-                  <a
-                    href="/delete-account"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between text-xs font-bold text-red-500 hover:text-red-600"
-                  >
-                    <div className="flex items-center gap-2">
-                      <LogOut size={15} className="text-red-500" />
-                      <span>Delete Account & Data</span>
-                    </div>
-                    <ChevronRight size={13} className="text-slate-400" />
-                  </a>
-                </div>
-
-                {/* FAQ */}
-                <div className="pt-3">
-                  <div 
-                    onClick={() => {
-                      soundManager.play('click');
-                      setActiveFAQ(activeFAQ === 1 ? null : 1);
-                    }}
-                    className="flex items-center justify-between cursor-pointer"
-                  >
-                    <div className="flex items-center gap-2">
-                      <HelpCircle size={15} className="text-slate-400" />
-                      <span className="text-xs font-bold text-slate-700 dark:text-slate-300">FAQ</span>
-                    </div>
-                    <ChevronRight size={13} className={`text-slate-400 transition-transform ${activeFAQ === 1 ? 'rotate-90' : ''}`} />
-                  </div>
-                  <AnimatePresence>
-                    {activeFAQ === 1 && (
-                      <motion.div 
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="overflow-hidden text-[11px] text-slate-600 dark:text-slate-400 space-y-1.5 pt-2"
-                      >
-                        <p><strong>Q: How do I earn Cookies?</strong><br />A: Complete lessons and quizzes to collect cookies.</p>
-                        <p><strong>Q: What does Level signify?</strong><br />A: Every 300 Cookies levels up your character.</p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-
-                {/* Sign Out & Admin */}
-                <div className="pt-3 space-y-2">
-                  {isDbAdmin && (
-                    <button 
-                      onClick={() => {
-                        soundManager.play('complete');
-                        setShowSettingsModal(false);
-                        setIsAdminActive(true);
-                      }}
-                      className="w-full py-2 px-3 bg-purple-50 dark:bg-purple-950/40 text-[#8B35E8] dark:text-purple-300 font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 cursor-pointer"
-                    >
-                      <Settings2 size={13} />
-                      <span>Creator Database Controls</span>
-                    </button>
-                  )}
-
-                  <button 
-                    onClick={() => {
-                      soundManager.play('click');
-                      setShowSettingsModal(false);
-                      setShowSignOutConfirm(true);
-                    }}
-                    className="w-full py-2 px-3 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 cursor-pointer"
-                  >
-                    <LogOut size={13} />
-                    <span>Sign Out</span>
-                  </button>
-                </div>
-
-              </div>
-            </motion.div>
+                </button>
+              );
+            })}
           </div>
+        </div>
+
+        <p className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300">
+          {showPhoto ? 'Characters (shown when you have no photo)' : 'Or pick a character'}
+        </p>
+        <div className="grid grid-cols-5 gap-2.5 pt-2">
+          {AVATARS.map((av) => {
+            const isCurrent = av.id === selectedAvatarId;
+            const AvIcon = av.icon;
+
+            return (
+              <button
+                key={`picker-avatar-${av.id}`}
+                onClick={() => {
+                  soundManager.play('cheer');
+                  setSelectedAvatarId(av.id);
+                  saveProfileUpdates({ avatar_id: av.id });
+                  setShowAvatarPicker(false);
+                }}
+                className={`flex flex-col items-center p-2 rounded-xl transition-all cursor-pointer active:scale-95 ${
+                  isCurrent 
+                    ? 'bg-purple-100 dark:bg-purple-950/60 text-[#8B35E8] dark:text-purple-300 ring-2 ring-[#8B35E8]' 
+                    : 'bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 hover:bg-slate-100'
+                }`}
+              >
+                <AvIcon size={24} />
+                <span className="text-[11px] font-bold mt-1 truncate max-w-full">{av.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </ProfileCenteredModal>
+
+      {/* TITLE PICKER MODAL */}
+      <ProfileCenteredModal
+        open={showTitlePicker}
+        onClose={() => setShowTitlePicker(false)}
+        cardClassName="w-full max-w-sm bg-white dark:bg-[#2a2927] rounded-3xl p-4 shadow-xl border border-slate-200 dark:border-slate-800 text-left"
+      >
+        <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+          <h3 className="text-base font-black text-[#172033] dark:text-white">Equip Title</h3>
+          <button 
+            onClick={() => setShowTitlePicker(false)}
+            className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-full cursor-pointer"
+          >
+            <X size={18} />
+          </button>
+        </div>
+
+        <div className="space-y-1.5 pt-3">
+          {AVAILABLE_TITLES.map((tItem) => {
+            const isCurrent = spaceTitle === tItem.name || (!spaceTitle && tItem.id === 'cadet');
+
+            return (
+              <button
+                key={`title-${tItem.id}`}
+                disabled={!tItem.unlocked}
+                onClick={() => handleSelectTitle(tItem.name)}
+                className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left text-xs transition-colors ${
+                  isCurrent 
+                    ? 'bg-purple-50 dark:bg-purple-950/50 text-[#8B35E8] dark:text-purple-300 font-bold' 
+                    : tItem.unlocked 
+                      ? 'hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 cursor-pointer' 
+                      : 'opacity-40 text-slate-400 dark:text-slate-600 cursor-not-allowed'
+                }`}
+              >
+                <span>{tItem.emoji} {tItem.name}</span>
+                <span className="text-[11px] text-[#718096] dark:text-slate-400">
+                  {isCurrent ? '✓ Equipped' : !tItem.unlocked ? `🔒 ${tItem.requirement}` : 'Equip'}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Cookie Shop Titles */}
+        <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <p className="text-xs font-black text-slate-800 dark:text-slate-200 mb-2">
+            Cookie Shop Titles
+          </p>
+          <div className="space-y-1.5">
+            {SHOP_HONOR_TITLES.map((tItem) => {
+              const isOwned = ownedCosmetics.includes(tItem.id);
+              const isCurrent = spaceTitle === tItem.name;
+
+              return (
+                <button
+                  key={`shop-title-${tItem.id}`}
+                  type="button"
+                  onClick={() => {
+                    if (isOwned) {
+                      handleSelectTitle(tItem.name);
+                    } else {
+                      soundManager.play('click');
+                      setShowTitlePicker(false);
+                      _setView('rewards_store');
+                    }
+                  }}
+                  className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left text-xs transition-colors cursor-pointer ${
+                    isCurrent
+                      ? 'bg-purple-50 dark:bg-purple-950/50 text-[#8B35E8] dark:text-purple-300 font-bold'
+                      : isOwned
+                        ? 'hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
+                        : 'bg-amber-50/50 dark:bg-amber-950/20 hover:bg-amber-50 dark:hover:bg-amber-950/40 text-slate-700 dark:text-slate-300 border border-amber-200/60 dark:border-amber-800/40'
+                  }`}
+                >
+                  <span>{tItem.emoji} {tItem.name}</span>
+                  <span
+                    className={`text-[11px] font-bold ${
+                      isCurrent
+                        ? 'text-[#8B35E8] dark:text-purple-300'
+                        : isOwned
+                          ? 'text-[#718096] dark:text-slate-400'
+                          : 'text-amber-700 dark:text-amber-300'
+                    }`}
+                  >
+                    {isCurrent ? '✓ Equipped' : isOwned ? 'Equip' : `🍪 ${tItem.cost}`}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </ProfileCenteredModal>
+
+      {/* BADGE INSPECTION / UNLOCK MODAL */}
+      <ProfileCenteredModal
+        open={!!selectedBadge}
+        onClose={() => setSelectedBadge(null)}
+        closeOnBackdrop
+        cardClassName="w-full max-w-sm bg-white dark:bg-[#2a2927] rounded-3xl p-5 shadow-xl border border-slate-200 dark:border-slate-800 text-center space-y-4"
+      >
+        {selectedBadge && (() => {
+          const isEarned = earnedBadges.includes(selectedBadge.id);
+          const BIcon = selectedBadge.icon;
+
+          return (
+            <>
+              <div className="flex justify-end">
+                <button 
+                  onClick={() => setSelectedBadge(null)}
+                  className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-full cursor-pointer"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              <div className="flex flex-col items-center">
+                <div className={`w-20 h-20 rounded-3xl flex items-center justify-center mb-3 ${
+                  isEarned 
+                    ? 'bg-purple-100 dark:bg-purple-950/60 text-[#8B35E8] border border-purple-200' 
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-400 border border-slate-200 dark:border-slate-700'
+                }`}>
+                  {isEarned ? <BIcon size={36} /> : <Lock size={32} />}
+                </div>
+
+                <span className={`text-[11px] font-black tracking-wider uppercase px-2.5 py-0.5 rounded-full ${
+                  isEarned 
+                    ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200' 
+                    : 'bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 border border-amber-200'
+                }`}>
+                  {isEarned ? '✓ Unlocked Milestone' : '🔒 Locked Goal'}
+                </span>
+
+                <h3 className="text-lg font-black text-[#172033] dark:text-white mt-2">
+                  {selectedBadge.name}
+                </h3>
+                <p className="text-xs text-[#718096] dark:text-slate-400 mt-1">
+                  {selectedBadge.requirement}
+                </p>
+              </div>
+
+              <div className="pt-2">
+                {!isEarned ? (
+                  <div className="w-full py-2.5 px-4 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-xs rounded-xl text-center border border-slate-200 dark:border-slate-700">
+                    🔒 {selectedBadge.requirement}
+                  </div>
+                ) : (
+                  <button
+                    onClick={() => setSelectedBadge(null)}
+                    className="w-full py-2.5 px-4 bg-slate-100 dark:bg-slate-800 text-[#172033] dark:text-white font-bold text-xs rounded-xl cursor-pointer active:scale-95 transition-colors"
+                  >
+                    Close
+                  </button>
+                )}
+              </div>
+            </>
+          );
+        })()}
+      </ProfileCenteredModal>
+
+      {/* SETTINGS — full-screen sheet (portaled above status bar / bottom nav) */}
+      <ProfileFullScreenSheet
+        open={showSettingsModal}
+        onClose={() => setShowSettingsModal(false)}
+        id="profile-settings"
+        titleId="profile-settings-title"
+        title={t('settings.title', 'Settings')}
+        backIcon={<ChevronLeft size={24} />}
+      >
+        {/* ACCOUNT */}
+        <SettingsSection label={t('settings.account', 'Account')}>
+          {/* Account info */}
+          <div className={SETTINGS_ROW}>
+            <SettingsIcon className="bg-purple-100 dark:bg-purple-950/60 text-[#8B35E8] dark:text-purple-300">
+              <UserRound size={16} />
+            </SettingsIcon>
+            <div className="min-w-0 flex-1">
+              <span className="text-sm font-bold text-slate-800 dark:text-slate-200 block">{t('settings.account', 'Account')}</span>
+              <span className="text-[11px] text-[#718096] dark:text-slate-400 block truncate">{sessionUser}</span>
+            </div>
+            <button
+              onClick={handleCopyEmail}
+              className="px-3 py-1.5 text-[11px] font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 rounded-lg shrink-0 cursor-pointer active:scale-95"
+            >
+              {showCopied ? 'Copied!' : 'Copy'}
+            </button>
+          </div>
+
+          {/* School Admin */}
+          {isSchoolAccount && schoolInfo && onOpenSchoolAdmin && (
+            <div className={SETTINGS_ROW}>
+              <SettingsIcon className="bg-emerald-100 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400">
+                <Building2 size={16} />
+              </SettingsIcon>
+              <span className="flex-1 text-sm font-bold text-slate-800 dark:text-slate-200">School Admin</span>
+              <button
+                onClick={() => {
+                  soundManager.play('complete');
+                  setShowSettingsModal(false);
+                  onOpenSchoolAdmin();
+                }}
+                className="px-3 py-1.5 bg-emerald-600 text-white text-[11px] font-bold rounded-lg cursor-pointer active:scale-95"
+              >
+                Launch
+              </button>
+            </div>
+          )}
+
+          {/* Private Profile */}
+          <div className={SETTINGS_ROW}>
+            <SettingsIcon className="bg-indigo-100 dark:bg-indigo-950/50 text-indigo-500 dark:text-indigo-300">
+              <Shield size={16} />
+            </SettingsIcon>
+            <span className="flex-1 text-sm font-bold text-slate-800 dark:text-slate-200">Private Profile</span>
+            <button
+              role="switch"
+              aria-checked={privacyEnabled}
+              aria-label="Private Profile"
+              onClick={() => {
+                setPrivacyEnabled(!privacyEnabled);
+                soundManager.play('click');
+              }}
+              className={`w-11 h-6 shrink-0 rounded-full transition-colors relative cursor-pointer ${
+                privacyEnabled ? 'bg-[#8B35E8]' : 'bg-slate-200 dark:bg-slate-700'
+              }`}
+            >
+              <div className={`w-5 h-5 rounded-full bg-white absolute top-0.5 shadow-xs transition-transform ${
+                privacyEnabled ? 'translate-x-5.5' : 'translate-x-0.5'
+              }`} />
+            </button>
+          </div>
+        </SettingsSection>
+
+        {/* APPEARANCE */}
+        <SettingsSection label="Appearance">
+          {/* Theme Selection: Light, Dark, System */}
+          <div className="px-3 py-3 flex flex-col gap-2.5">
+            <div className="flex items-center gap-3">
+              <SettingsIcon className="bg-slate-100 dark:bg-slate-800">
+                {themePreference === 'dark' ? (
+                  <Moon size={16} className="text-purple-400" />
+                ) : themePreference === 'light' ? (
+                  <Sun size={16} className="text-amber-500" />
+                ) : (
+                  <Smartphone size={16} className="text-blue-500" />
+                )}
+              </SettingsIcon>
+              <span className="flex-1 text-sm font-bold text-slate-800 dark:text-slate-200">{t('settings.theme', 'Theme')}</span>
+              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                {themePreference === 'system' ? 'System Default' : `${themePreference} Mode`}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
+              <button
+                type="button"
+                onClick={() => selectTheme('light')}
+                className={`flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  themePreference === 'light'
+                    ? 'bg-white dark:bg-slate-700 text-amber-600 dark:text-amber-400 shadow-xs'
+                    : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                }`}
+              >
+                <Sun size={13} />
+                <span>Light</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => selectTheme('dark')}
+                className={`flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  themePreference === 'dark'
+                    ? 'bg-white dark:bg-slate-700 text-purple-600 dark:text-purple-400 shadow-xs'
+                    : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                }`}
+              >
+                <Moon size={13} />
+                <span>Dark</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => selectTheme('system')}
+                className={`flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  themePreference === 'system'
+                    ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-xs'
+                    : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                }`}
+              >
+                <Smartphone size={13} />
+                <span>System</span>
+              </button>
+            </div>
+          </div>
+        </SettingsSection>
+
+        {/* LANGUAGE */}
+        <SettingsSection label="Language">
+          {/* App Language — switches the whole app UI */}
+          <div className="px-3 py-3 flex flex-col gap-2" id="profile-settings-app-language">
+            <div className="flex items-center gap-3">
+              <SettingsIcon className="bg-purple-100 dark:bg-purple-950/60 text-[#8B35E8] dark:text-purple-300">
+                <Globe size={16} />
+              </SettingsIcon>
+              <div className="min-w-0 flex-1">
+                <span className="text-sm font-bold text-slate-800 dark:text-slate-200 block">{t('settings.app_language', 'App Language')}</span>
+                <span className="text-[11px] text-[#718096] dark:text-slate-400 block">
+                  {t('settings.app_language_hint', 'Changes all menus and text in the app')}
+                </span>
+              </div>
+            </div>
+            <div
+              role="radiogroup"
+              aria-label={t('settings.app_language', 'App Language')}
+              className="grid gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200/60 dark:border-slate-700/60"
+              style={{ gridTemplateColumns: `repeat(${languages.length}, minmax(0, 1fr))` }}
+            >
+              {languages.map((lang) => {
+                const active = language === lang.code;
+                return (
+                  <button
+                    key={lang.code}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    data-no-translate="true"
+                    title={lang.name}
+                    onClick={() => {
+                      if (active) return;
+                      soundManager.play('click');
+                      setLanguage(lang.code);
+                    }}
+                    className={`flex items-center justify-center py-2 px-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                      active
+                        ? 'bg-white dark:bg-slate-700 text-[#8B35E8] dark:text-purple-300 shadow-xs'
+                        : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                    }`}
+                  >
+                    <span data-no-translate="true">{lang.nativeName}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Narration Language — lesson audio only */}
+          <div className="px-3 py-3 flex flex-col gap-2" id="profile-settings-narration-language">
+            <div className="flex items-center gap-3">
+              <SettingsIcon className="bg-blue-100 dark:bg-blue-950/50 text-blue-500 dark:text-blue-300">
+                <Volume2 size={16} />
+              </SettingsIcon>
+              <div className="min-w-0 flex-1">
+                <span className="text-sm font-bold text-slate-800 dark:text-slate-200 block">{t('settings.narration_language', 'Narration Language')}</span>
+                <span className="text-[11px] text-[#718096] dark:text-slate-400 block">
+                  {t('settings.narration_language_hint', 'Language of the lesson voice (audio)')}
+                </span>
+              </div>
+            </div>
+            <div
+              role="radiogroup"
+              aria-label={t('settings.narration_language', 'Narration Language')}
+              className="grid grid-cols-4 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200/60 dark:border-slate-700/60"
+            >
+              {([
+                { code: 'same' as NarrationPreference, label: t('settings.same_as_app', 'Same as app'), native: false },
+                ...NARRATION_LANGUAGES.map((l) => ({ code: l.code as NarrationPreference, label: l.nativeName, native: true })),
+              ]).map((opt) => {
+                const active = narrationPreference === opt.code;
+                return (
+                  <button
+                    key={opt.code}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    {...(opt.native ? { 'data-no-translate': 'true' } : {})}
+                    onClick={() => {
+                      if (active) return;
+                      soundManager.play('click');
+                      setNarrationPreference(opt.code);
+                    }}
+                    className={`flex items-center justify-center py-2 px-1 rounded-lg text-[11px] leading-tight text-center font-bold transition-all cursor-pointer ${
+                      active
+                        ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-xs'
+                        : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                    }`}
+                  >
+                    <span {...(opt.native ? { 'data-no-translate': 'true' } : {})}>{opt.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </SettingsSection>
+
+        {/* SOUND & NOTIFICATIONS */}
+        <SettingsSection label="Sound & Notifications">
+          {/* Lesson Music */}
+          <div className={SETTINGS_ROW}>
+            <SettingsIcon className="bg-emerald-100 dark:bg-emerald-950/50 text-emerald-500 dark:text-emerald-400">
+              <Music size={16} />
+            </SettingsIcon>
+            <span className="flex-1 text-sm font-bold text-slate-800 dark:text-slate-200">{t('settings.music', 'Music')}</span>
+            <button
+              role="switch"
+              aria-checked={isMusicEnabled}
+              aria-label={t('settings.music', 'Music')}
+              onClick={() => {
+                const nextState = !isMusicEnabled;
+                soundManager.setMusicEnabled(nextState);
+              }}
+              className={`w-11 h-6 shrink-0 rounded-full transition-colors relative cursor-pointer ${
+                isMusicEnabled ? 'bg-[#8B35E8]' : 'bg-slate-200 dark:bg-slate-700'
+              }`}
+            >
+              <div className={`w-5 h-5 rounded-full bg-white absolute top-0.5 shadow-xs transition-transform ${
+                isMusicEnabled ? 'translate-x-5.5' : 'translate-x-0.5'
+              }`} />
+            </button>
+          </div>
+
+          {/* Study Reminders */}
+          <div className={SETTINGS_ROW}>
+            <SettingsIcon className="bg-sky-100 dark:bg-sky-950/50 text-sky-500 dark:text-sky-300">
+              <Bell size={16} />
+            </SettingsIcon>
+            <span className="flex-1 text-sm font-bold text-slate-800 dark:text-slate-200">Reminders</span>
+            <button
+              role="switch"
+              aria-checked={notificationsEnabled}
+              aria-label="Reminders"
+              onClick={() => {
+                setNotificationsEnabled(!notificationsEnabled);
+                soundManager.play('click');
+              }}
+              className={`w-11 h-6 shrink-0 rounded-full transition-colors relative cursor-pointer ${
+                notificationsEnabled ? 'bg-[#8B35E8]' : 'bg-slate-200 dark:bg-slate-700'
+              }`}
+            >
+              <div className={`w-5 h-5 rounded-full bg-white absolute top-0.5 shadow-xs transition-transform ${
+                notificationsEnabled ? 'translate-x-5.5' : 'translate-x-0.5'
+              }`} />
+            </button>
+          </div>
+        </SettingsSection>
+
+        {/* STORAGE */}
+        <SettingsSection label="Storage">
+          {/* Clear Cache */}
+          <div className={SETTINGS_ROW}>
+            <SettingsIcon className="bg-amber-100 dark:bg-amber-950/50 text-amber-500 dark:text-amber-300">
+              <Clock size={16} />
+            </SettingsIcon>
+            <span className="flex-1 text-sm font-bold text-slate-800 dark:text-slate-200">Reset Cache</span>
+            <button
+              onClick={handleClearCache}
+              className="px-3 py-1.5 text-[11px] font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 rounded-lg cursor-pointer active:scale-95"
+            >
+              {showCacheCleared ? 'Cleared!' : 'Reset'}
+            </button>
+          </div>
+        </SettingsSection>
+
+        {/* HELP & SUPPORT */}
+        <SettingsSection label="Help & Support">
+          {/* FAQ */}
+          <div>
+            <div
+              role="button"
+              tabIndex={0}
+              aria-expanded={activeFAQ === 1}
+              onClick={() => {
+                soundManager.play('click');
+                setActiveFAQ(activeFAQ === 1 ? null : 1);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  soundManager.play('click');
+                  setActiveFAQ(activeFAQ === 1 ? null : 1);
+                }
+              }}
+              className={`${SETTINGS_ROW} cursor-pointer active:bg-slate-50 dark:active:bg-slate-800/60`}
+            >
+              <SettingsIcon className="bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300">
+                <HelpCircle size={16} />
+              </SettingsIcon>
+              <span className="flex-1 text-sm font-bold text-slate-800 dark:text-slate-200">FAQ</span>
+              <ChevronRight size={16} className={`text-slate-400 transition-transform ${activeFAQ === 1 ? 'rotate-90' : ''}`} />
+            </div>
+            <AnimatePresence>
+              {activeFAQ === 1 && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  className="overflow-hidden text-[11px] text-slate-600 dark:text-slate-400 space-y-1.5 px-4 pb-3"
+                >
+                  <p><strong>Q: How do I earn Cookies?</strong><br />A: Complete lessons and quizzes to collect cookies.</p>
+                  <p><strong>Q: What does Level signify?</strong><br />A: Every 300 Cookies levels up your character.</p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          <a
+            href="https://play.google.com/store/apps/details?id=com.learn.chikoo"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${SETTINGS_ROW} active:bg-slate-50 dark:active:bg-slate-800/60`}
+          >
+            <SettingsIcon className="bg-amber-100 dark:bg-amber-950/50">
+              <Star size={16} className="text-amber-500 fill-amber-500/20" />
+            </SettingsIcon>
+            <span className="flex-1 text-sm font-bold text-slate-800 dark:text-slate-200">Rate Chikoo on Play Store</span>
+            <ChevronRight size={16} className="text-slate-400" />
+          </a>
+        </SettingsSection>
+
+        {/* PRIVACY & LEGAL */}
+        <SettingsSection label="Privacy & Legal">
+          <a
+            href="/privacy-policy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${SETTINGS_ROW} active:bg-slate-50 dark:active:bg-slate-800/60`}
+          >
+            <SettingsIcon className="bg-sky-100 dark:bg-sky-950/50 text-sky-500 dark:text-sky-300">
+              <Shield size={16} />
+            </SettingsIcon>
+            <span className="flex-1 text-sm font-bold text-slate-800 dark:text-slate-200">Privacy Policy</span>
+            <ChevronRight size={16} className="text-slate-400" />
+          </a>
+
+          <a
+            href="/delete-account"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${SETTINGS_ROW} active:bg-slate-50 dark:active:bg-slate-800/60`}
+          >
+            <SettingsIcon className="bg-red-100 dark:bg-red-950/50 text-red-500">
+              <Trash2 size={16} />
+            </SettingsIcon>
+            <span className="flex-1 text-sm font-bold text-red-500">Delete Account & Data</span>
+            <ChevronRight size={16} className="text-slate-400" />
+          </a>
+        </SettingsSection>
+
+        {/* ADMIN */}
+        {isDbAdmin && (
+          <SettingsSection label="Admin">
+            <button
+              onClick={() => {
+                soundManager.play('complete');
+                setShowSettingsModal(false);
+                setIsAdminActive(true);
+              }}
+              className={`${SETTINGS_ROW} w-full text-left cursor-pointer active:bg-slate-50 dark:active:bg-slate-800/60`}
+            >
+              <SettingsIcon className="bg-purple-100 dark:bg-purple-950/60 text-[#8B35E8] dark:text-purple-300">
+                <Settings2 size={16} />
+              </SettingsIcon>
+              <span className="flex-1 text-sm font-bold text-[#8B35E8] dark:text-purple-300">Creator Database Controls</span>
+              <ChevronRight size={16} className="text-slate-400" />
+            </button>
+          </SettingsSection>
         )}
-      </AnimatePresence>
+
+        {/* SIGN OUT */}
+        <div className="px-4 pt-6">
+          <button
+            onClick={() => {
+              soundManager.play('click');
+              setShowSettingsModal(false);
+              setShowSignOutConfirm(true);
+            }}
+            className="w-full min-h-[52px] py-3 px-4 bg-white dark:bg-[#2a2927] border border-rose-200 dark:border-rose-900/60 text-rose-600 dark:text-rose-400 font-black text-sm rounded-2xl flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] transition"
+          >
+            <LogOut size={16} />
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </ProfileFullScreenSheet>
 
       {/* SHARE STORY CARD MODAL */}
       <ProfileShareModal

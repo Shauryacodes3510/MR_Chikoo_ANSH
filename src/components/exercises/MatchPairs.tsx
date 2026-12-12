@@ -2,6 +2,9 @@ import { useState, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { Check, X } from 'lucide-react';
 import { soundManager } from '../../lib/sounds';
+import { haptic } from '../../lib/haptics';
+import OptionBurst from './fx/OptionBurst';
+import { OPT_PRESS } from './fx/optionFx';
 
 interface Pair {
   left?: string;
@@ -31,6 +34,8 @@ export default function MatchPairs({ pairs, isChecked, onSelect }: MatchPairsPro
   const [failedLeft, setFailedLeft] = useState<string[]>([]);
   const [failedRight, setFailedRight] = useState<string[]>([]);
   const [shuffledRight, setShuffledRight] = useState<string[]>([]);
+  // Most recent correct pair — gets the particle burst.
+  const [justMatched, setJustMatched] = useState<{ left: string; right: string } | null>(null);
 
   // 1. Normalize pairs safely regardless of property naming or leading/trailing whitespace
   const normalizedPairs = useMemo(() => {
@@ -68,6 +73,7 @@ export default function MatchPairs({ pairs, isChecked, onSelect }: MatchPairsPro
     setRightSelected(null);
     setFailedLeft([]);
     setFailedRight([]);
+    setJustMatched(null);
   }, [normalizedPairs]);
 
   const handleLeftClick = (val: string) => {
@@ -121,6 +127,8 @@ export default function MatchPairs({ pairs, isChecked, onSelect }: MatchPairsPro
 
     if (isMatch) {
       soundManager.play('correct');
+      haptic('correct');
+      setJustMatched({ left: leftVal, right: rightVal });
       const newMatched = [...matchedLeft, leftVal];
       setMatchedLeft(newMatched);
       setLeftSelected(null);
@@ -130,6 +138,7 @@ export default function MatchPairs({ pairs, isChecked, onSelect }: MatchPairsPro
       onSelect(isComplete);
     } else {
       soundManager.play('incorrect');
+      haptic('wrong');
       setFailedLeft([leftVal]);
       setFailedRight([rightVal]);
       setLeftSelected(null);
@@ -168,7 +177,7 @@ export default function MatchPairs({ pairs, isChecked, onSelect }: MatchPairsPro
 
               let visualStyle = 'bg-white border-2 border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-orange-400 hover:text-slate-950 shadow-[0_6px_0_#f1f5f9]';
               if (isMatched) {
-                visualStyle = 'bg-emerald-50 border-2.5 border-emerald-400 text-emerald-900 shadow-[0_6px_0_#a7f3d0] ring-4 ring-emerald-100 opacity-90';
+                visualStyle = 'bg-emerald-50 border-2.5 border-emerald-400 text-emerald-900 shadow-[0_6px_0_#a7f3d0] ring-4 ring-emerald-100 opacity-90 opt-fx-pop';
               } else if (isFailed) {
                 visualStyle = 'bg-rose-50 border-2.5 border-rose-400 text-rose-900 shadow-[0_6px_0_#fecdd3] ring-4 ring-rose-100 animate-shake';
               } else if (isSelected) {
@@ -179,11 +188,12 @@ export default function MatchPairs({ pairs, isChecked, onSelect }: MatchPairsPro
                 <motion.button
                   key={`pair-left-${idx}-${pair.left}`}
                   whileHover={!isChecked && !isMatched ? { scale: 1.02, y: -2 } : {}}
-                  whileTap={!isChecked && !isMatched ? { scale: 0.98, y: 1 } : {}}
+                  whileTap={!isChecked && !isMatched ? { scale: 0.98 } : {}}
                   onClick={() => handleLeftClick(pair.left)}
                   disabled={isChecked || isMatched}
-                  className={`w-full p-4 sm:p-5 rounded-[2rem] font-display font-black text-xs sm:text-sm transition-all relative flex items-center justify-center gap-2 cursor-pointer min-h-[84px] text-center ${visualStyle}`}
+                  className={`w-full p-4 sm:p-5 rounded-[2rem] font-display font-black text-xs sm:text-sm transition-all relative flex items-center justify-center gap-2 cursor-pointer min-h-[84px] text-center ${OPT_PRESS} ${visualStyle}`}
                 >
+                  {isMatched && justMatched?.left === pair.left && <OptionBurst count={6} distance={44} />}
                   <span className="leading-snug font-bold tracking-wide text-slate-800">{pair.left}</span>
                   {isMatched && <Check size={18} className="text-emerald-600 absolute right-3 sm:right-4 shrink-0" strokeWidth={3.5} />}
                   {isFailed && <X size={18} className="text-rose-600 absolute right-3 sm:right-4 shrink-0" strokeWidth={3.5} />}
@@ -204,7 +214,7 @@ export default function MatchPairs({ pairs, isChecked, onSelect }: MatchPairsPro
 
               let visualStyle = 'bg-white border-2 border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-orange-400 hover:text-slate-950 shadow-[0_6px_0_#f1f5f9]';
               if (isMatched) {
-                visualStyle = 'bg-emerald-50 border-2.5 border-emerald-400 text-emerald-900 shadow-[0_6px_0_#a7f3d0] ring-4 ring-emerald-100 opacity-90';
+                visualStyle = 'bg-emerald-50 border-2.5 border-emerald-400 text-emerald-900 shadow-[0_6px_0_#a7f3d0] ring-4 ring-emerald-100 opacity-90 opt-fx-pop';
               } else if (isFailed) {
                 visualStyle = 'bg-rose-50 border-2.5 border-rose-400 text-rose-900 shadow-[0_6px_0_#fecdd3] ring-4 ring-rose-100 animate-shake';
               } else if (isSelected) {
@@ -215,11 +225,12 @@ export default function MatchPairs({ pairs, isChecked, onSelect }: MatchPairsPro
                 <motion.button
                   key={`pair-right-${idx}-${val}`}
                   whileHover={!isChecked && !isMatched ? { scale: 1.02, y: -2 } : {}}
-                  whileTap={!isChecked && !isMatched ? { scale: 0.98, y: 1 } : {}}
+                  whileTap={!isChecked && !isMatched ? { scale: 0.98 } : {}}
                   onClick={() => handleRightClick(val)}
                   disabled={isChecked || isMatched}
-                  className={`w-full p-4 sm:p-5 rounded-[2rem] font-display font-black text-xs sm:text-sm transition-all relative flex items-center justify-center gap-2 cursor-pointer min-h-[84px] text-center ${visualStyle}`}
+                  className={`w-full p-4 sm:p-5 rounded-[2rem] font-display font-black text-xs sm:text-sm transition-all relative flex items-center justify-center gap-2 cursor-pointer min-h-[84px] text-center ${OPT_PRESS} ${visualStyle}`}
                 >
+                  {isMatched && justMatched?.right === val && <OptionBurst count={6} distance={44} />}
                   <span className="leading-snug font-bold tracking-wide text-slate-800">{val}</span>
                   {isMatched && <Check size={18} className="text-emerald-600 absolute right-3 sm:right-4 shrink-0" strokeWidth={3.5} />}
                   {isFailed && <X size={18} className="text-rose-600 absolute right-3 sm:right-4 shrink-0" strokeWidth={3.5} />}

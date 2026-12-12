@@ -79,7 +79,7 @@ export function AiReportButton({ surface, aiText, userPrompt, lessonId }: AiRepo
   };
 
   return (
-    <div className="mt-1 w-full max-w-[80%] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0e1424] p-2 space-y-1.5">
+    <div className="mt-1 w-full max-w-[80%] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1f1e1d] p-2 space-y-1.5">
       <p className="text-[10px] font-black text-slate-700 dark:text-slate-200">What's wrong with this answer?</p>
       <div className="flex flex-wrap gap-1">
         {REASONS.map((r) => (
@@ -104,7 +104,7 @@ export function AiReportButton({ surface, aiText, userPrompt, lessonId }: AiRepo
         value={details}
         onChange={(e) => setDetails(e.target.value)}
         placeholder="Tell us more (optional)"
-        className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#243149] p-1.5 text-[10px] font-semibold text-slate-900 dark:text-white outline-none"
+        className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#3a3936] p-1.5 text-[10px] font-semibold text-slate-900 dark:text-white outline-none"
       />
       {error && <p className="text-[10px] font-bold text-rose-500">{error}</p>}
       <div className="flex justify-end gap-1.5">

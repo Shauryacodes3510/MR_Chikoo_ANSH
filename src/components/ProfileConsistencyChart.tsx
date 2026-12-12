@@ -47,7 +47,7 @@ export default function ProfileConsistencyChart({
   return (
     <div
       id="profile-consistency-chart-container"
-      className="bg-white dark:bg-[#13192b] border border-[#E8ECF3] dark:border-slate-800 rounded-2xl p-3.5 shadow-xs space-y-3 relative overflow-hidden font-display"
+      className="bg-white dark:bg-[#2a2927] border border-[#E8ECF3] dark:border-slate-800 rounded-2xl p-3.5 shadow-xs space-y-3 relative overflow-hidden font-display"
     >
       {/* Top Row: Flame + Streak Count + Best + Today Status Pill */}
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -90,9 +90,9 @@ export default function ProfileConsistencyChart({
             ? 'bg-slate-50 dark:bg-slate-900/60 text-slate-300 dark:text-slate-600 cursor-default'
             : INTENSITY_CLASSES[day.intensity];
           const ringClass = day.isToday
-            ? 'ring-2 ring-amber-400 ring-offset-1 dark:ring-offset-[#13192b]'
+            ? 'ring-2 ring-amber-400 ring-offset-1 dark:ring-offset-[#2a2927]'
             : isSelected
-              ? 'ring-2 ring-slate-400 dark:ring-slate-500 ring-offset-1 dark:ring-offset-[#13192b]'
+              ? 'ring-2 ring-slate-400 dark:ring-slate-500 ring-offset-1 dark:ring-offset-[#2a2927]'
               : '';
 
           const labelSummary = day.isFuture

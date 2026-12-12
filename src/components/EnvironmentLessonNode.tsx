@@ -408,7 +408,7 @@ const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
               ? 'bg-emerald-600'
               : state === 'active'
                 ? 'bg-sky-700'
-                : 'bg-slate-300/80 dark:bg-[#151c2e]'
+                : 'bg-slate-300/80 dark:bg-[#2a2927]'
           }`} />
           <button
             onClick={onClick ? handlePress : undefined}
@@ -417,7 +417,7 @@ const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
                 ? 'border-emerald-300 bg-gradient-to-b from-emerald-400 to-teal-500 text-white shadow-[0_4px_12px_rgba(16,185,129,0.3),inset_0_2px_4px_rgba(255,255,255,0.6)]' 
                 : state === 'active'
                   ? 'border-white bg-gradient-to-b from-sky-400 via-sky-500 to-blue-600 text-white shadow-[0_8px_24px_rgba(14,165,233,0.35),inset_0_2px_6px_rgba(255,255,255,0.65)]'
-                  : 'border-slate-200 dark:border-slate-700/60 bg-gradient-to-b from-slate-100 to-slate-200/95 dark:from-[#243149] dark:to-[#172033] text-slate-400 dark:text-slate-300 shadow-[inset_0_2px_4px_rgba(0,0,0,0.06)] dark:shadow-[inset_0_2px_4px_rgba(0,0,0,0.4)]'
+                  : 'border-slate-200 dark:border-slate-700/60 bg-gradient-to-b from-slate-100 to-slate-200/95 dark:from-[#3a3936] dark:to-[#2a2927] text-slate-400 dark:text-slate-300 shadow-[inset_0_2px_4px_rgba(0,0,0,0.06)] dark:shadow-[inset_0_2px_4px_rgba(0,0,0,0.4)]'
             }`}
           >
             {/* Ice Shimmer effect for Active only */}

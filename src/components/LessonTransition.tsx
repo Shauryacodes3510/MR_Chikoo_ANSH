@@ -5,6 +5,7 @@ import { Lesson } from '../lib/curriculumTypes';
 import { preloadLessonAssets } from '../lib/lessonPreloader';
 import { fetchLessonContentById } from '../lib/curriculumLoader';
 import { soundManager } from '../lib/sounds';
+import { haptic } from '../lib/haptics';
 import { CHIKOO_CLOUD_MASCOT_URL } from './CloudTransition';
 import { AI_CURRICULUM } from '../lib/content';
 import { getLessonConcept } from '../data/unitQuickNotes';
@@ -238,8 +239,8 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
       setProgress(100);
 
       // 3. Finalize: warp launch sequence.
-      //    dwell (so the title is readable) -> 'launch' (rocket dives, flash covers)
-      //    -> onReady (lesson mounts underneath) + 'reveal' (flash fades) -> onFinished.
+      //    dwell (so the level card is readable) -> 'launch' (Chikoo hops, pop + haptic)
+      //    -> onReady (lesson mounts underneath) + 'reveal' (circular wipe) -> onFinished.
       loadCompleteRef.current = true;
       const reduced = reducedRef.current;
       const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
@@ -253,6 +254,7 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
         if (!reduced) {
           try { soundManager.play('pop'); } catch (_) {}
         }
+        try { haptic('tap'); } catch (_) {}
         setWarpPhase('launch');
 
         addTimer(() => {

@@ -1,5 +1,8 @@
 import { motion } from 'framer-motion';
 import { Sparkles, Check, Heart, HelpCircle, MessagesSquare } from 'lucide-react';
+import OptionBurst from './fx/OptionBurst';
+import CorrectRevealBadge from './fx/CorrectRevealBadge';
+import { OPT_CORRECT_FX, OPT_PRESS, OPT_REVEAL_FX, useDelayedFlag } from './fx/optionFx';
 
 interface BetterOption {
   title: string;
@@ -29,6 +32,8 @@ export default function WhichOutputBetter({
   isCorrect
 }: WhichOutputBetterProps) {
   const { prompt, optionA, optionB, betterOption, insight } = whichOutputBetter;
+  // After a wrong pick, let the shake land before revealing the better output.
+  const revealReady = useDelayedFlag(isChecked && !isCorrect);
 
   return (
     <div className="flex flex-col space-y-6 w-full">
@@ -48,21 +53,25 @@ export default function WhichOutputBetter({
           disabled={isChecked}
           onClick={() => onSelect('A')}
           whileHover={!isChecked ? { y: -2, scale: 1.01 } : {}}
-          whileTap={!isChecked ? { y: 1, scale: 0.99 } : {}}
-          className={`p-5 rounded-2xl border-2 text-left flex flex-col justify-between transition-all relative overflow-hidden h-full cursor-pointer ${
+          whileTap={!isChecked ? { scale: 0.98 } : {}}
+          className={`p-5 rounded-2xl border-2 text-left flex flex-col justify-between transition-all relative overflow-hidden h-full cursor-pointer ${OPT_PRESS} ${
             selectedOption === 'A'
               ? isChecked
                 ? isCorrect
-                  ? 'bg-green-50 border-green-500 text-green-800 shadow-[0_4px_0_#10b981]'
-                  : 'bg-rose-50 border-rose-500 text-rose-800 shadow-[0_4px_0_#f43f5e]'
+                  ? `bg-green-50 border-green-500 text-green-800 shadow-[0_4px_0_#10b981] ${OPT_CORRECT_FX}`
+                  : 'bg-rose-50 border-rose-500 text-rose-800 shadow-[0_4px_0_#f43f5e] animate-shake'
                 : 'bg-indigo-50 border-indigo-400 text-indigo-700 shadow-[0_4px_0_#6366f1]'
               : isChecked && betterOption === 'A'
-                ? 'bg-green-10 border-green-400 text-green-700 shadow-[0_4px_0_#10b981] opacity-95'
+                ? revealReady
+                  ? `bg-green-10 border-green-400 text-green-700 shadow-[0_4px_0_#10b981] opacity-95 ${OPT_REVEAL_FX}`
+                  : 'bg-white border-slate-200 text-slate-700 shadow-[0_4px_0_#e2e8f0]'
                 : isChecked
                   ? 'opacity-40 bg-slate-50 border-slate-200 text-slate-400 shadow-none'
                   : 'bg-white border-slate-200 text-slate-700 hover:border-aibo-blue-300 shadow-[0_4px_0_#e2e8f0]'
           }`}
         >
+          {isChecked && isCorrect && selectedOption === 'A' && <OptionBurst />}
+          {revealReady && betterOption === 'A' && selectedOption !== 'A' && <CorrectRevealBadge />}
           <div className="space-y-3.5 w-full">
             <div className="flex items-center justify-between">
               <span className="text-[10px] uppercase font-black tracking-wider bg-indigo-150 text-indigo-800 px-2.5 py-1 rounded-md">
@@ -94,21 +103,25 @@ export default function WhichOutputBetter({
           disabled={isChecked}
           onClick={() => onSelect('B')}
           whileHover={!isChecked ? { y: -2, scale: 1.01 } : {}}
-          whileTap={!isChecked ? { y: 1, scale: 0.99 } : {}}
-          className={`p-5 rounded-2xl border-2 text-left flex flex-col justify-between transition-all relative overflow-hidden h-full cursor-pointer ${
+          whileTap={!isChecked ? { scale: 0.98 } : {}}
+          className={`p-5 rounded-2xl border-2 text-left flex flex-col justify-between transition-all relative overflow-hidden h-full cursor-pointer ${OPT_PRESS} ${
             selectedOption === 'B'
               ? isChecked
                 ? isCorrect
-                  ? 'bg-green-50 border-green-500 text-green-800 shadow-[0_4px_0_#10b981]'
-                  : 'bg-rose-50 border-rose-500 text-rose-800 shadow-[0_4px_0_#f43f5e]'
+                  ? `bg-green-50 border-green-500 text-green-800 shadow-[0_4px_0_#10b981] ${OPT_CORRECT_FX}`
+                  : 'bg-rose-50 border-rose-500 text-rose-800 shadow-[0_4px_0_#f43f5e] animate-shake'
                 : 'bg-indigo-50 border-indigo-400 text-indigo-700 shadow-[0_4px_0_#6366f1]'
               : isChecked && betterOption === 'B'
-                ? 'bg-green-10 border-green-400 text-green-700 shadow-[0_4px_0_#10b981] opacity-95'
+                ? revealReady
+                  ? `bg-green-10 border-green-400 text-green-700 shadow-[0_4px_0_#10b981] opacity-95 ${OPT_REVEAL_FX}`
+                  : 'bg-white border-slate-200 text-slate-700 shadow-[0_4px_0_#e2e8f0]'
                 : isChecked
                   ? 'opacity-40 bg-slate-50 border-slate-200 text-slate-400 shadow-none'
                   : 'bg-white border-slate-200 text-slate-700 hover:border-aibo-blue-300 shadow-[0_4px_0_#e2e8f0]'
           }`}
         >
+          {isChecked && isCorrect && selectedOption === 'B' && <OptionBurst />}
+          {revealReady && betterOption === 'B' && selectedOption !== 'B' && <CorrectRevealBadge />}
           <div className="space-y-3.5 w-full">
             <div className="flex items-center justify-between">
               <span className="text-[10px] uppercase font-black tracking-wider bg-purple-150 text-purple-800 px-2.5 py-1 rounded-md">

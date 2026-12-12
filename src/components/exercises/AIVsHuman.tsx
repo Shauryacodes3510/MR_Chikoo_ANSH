@@ -1,5 +1,8 @@
 import { motion } from 'framer-motion';
 import { Sparkles, User, Brain, AlertCircle, Check } from 'lucide-react';
+import OptionBurst from './fx/OptionBurst';
+import CorrectRevealBadge from './fx/CorrectRevealBadge';
+import { OPT_CORRECT_FX, OPT_PRESS, OPT_REVEAL_FX, useDelayedFlag } from './fx/optionFx';
 
 interface AIOutput {
   id: string;
@@ -26,6 +29,8 @@ export default function AIVsHuman({
   isChecked,
   isCorrect
 }: AIVsHumanProps) {
+  // After a wrong pick, let the shake land before revealing the AI-made card.
+  const revealReady = useDelayedFlag(isChecked && !isCorrect);
   return (
     <div className="flex flex-col space-y-6 w-full">
       <div className="text-center">
@@ -39,16 +44,18 @@ export default function AIVsHuman({
           const isSelected = selectedOption === item.id;
           const isActuallyAI = item.isAI;
 
-          let cardClass = 'bg-white border-slate-200 text-slate-700 hover:border-aibo-blue-200';
+          let cardClass = 'bg-white border-slate-200 text-slate-700 hover:border-aibo-blue-200 shadow-[0_4px_0_#e2e8f0]';
           if (isSelected) {
             cardClass = isChecked
               ? isCorrect
-                ? 'bg-green-50 border-green-500 text-green-700 shadow-[0_6px_0_#22c55e]'
-                : 'bg-red-50 border-red-500 text-red-700 shadow-[0_6px_0_#ef4444]'
+                ? `bg-green-50 border-green-500 text-green-700 shadow-[0_6px_0_#22c55e] ${OPT_CORRECT_FX}`
+                : 'bg-red-50 border-red-500 text-red-700 shadow-[0_6px_0_#ef4444] animate-shake'
               : 'bg-aibo-blue-5 border-aibo-blue-400 text-aibo-blue-700 shadow-[0_6px_0_#3b82f6]';
           } else if (isChecked) {
-            if (isActuallyAI) {
-              cardClass = 'bg-green-10 border-green-400 text-green-700 opacity-90';
+            if (isActuallyAI && revealReady) {
+              cardClass = `bg-green-10 border-green-400 text-green-700 opacity-90 ${OPT_REVEAL_FX}`;
+            } else if (isActuallyAI) {
+              cardClass = 'bg-white border-slate-200 text-slate-700';
             } else {
               cardClass = 'opacity-45 bg-slate-50 border-slate-200 text-slate-400';
             }
@@ -60,8 +67,8 @@ export default function AIVsHuman({
               disabled={isChecked}
               onClick={() => onSelect(item.id)}
               whileHover={!isChecked ? { y: -3 } : {}}
-              whileTap={!isChecked ? { scale: 0.98 } : {}}
-              className={`p-6 rounded-3xl border-2 text-left flex flex-col space-y-4 transition-all duration-300 relative overflow-hidden min-h-[160px] ${cardClass}`}
+              whileTap={!isChecked ? { scale: 0.985 } : {}}
+              className={`p-6 rounded-3xl border-2 text-left flex flex-col space-y-4 transition-all duration-300 relative overflow-hidden min-h-[160px] ${OPT_PRESS} ${cardClass}`}
             >
               {/* Header inside card */}
               <div className="flex items-center justify-between w-full">
@@ -102,6 +109,9 @@ export default function AIVsHuman({
               {item.emojis && (
                 <div className="text-xl flex gap-1 pt-1 opacity-80">{item.emojis}</div>
               )}
+
+              {isChecked && isSelected && isCorrect && <OptionBurst />}
+              {isChecked && isActuallyAI && !isSelected && revealReady && <CorrectRevealBadge className="bottom-2 right-2" />}
 
               {/* Selected overlay */}
               {isSelected && !isChecked && (

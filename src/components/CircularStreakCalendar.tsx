@@ -100,7 +100,7 @@ export default function CircularStreakCalendar({
 
   return (
     <div 
-      className="w-full my-3 bg-white dark:bg-[#172033] border border-slate-200/90 dark:border-slate-800/90 rounded-3xl p-3.5 sm:p-4 shadow-xs transition-colors duration-200 text-left relative overflow-hidden"
+      className="w-full my-3 bg-white dark:bg-[#2a2927] border border-slate-200/90 dark:border-slate-800/90 rounded-3xl p-3.5 sm:p-4 shadow-xs transition-colors duration-200 text-left relative overflow-hidden"
       id="profile-streak-calendar"
       data-testid="profile-stats-row"
     >
@@ -144,7 +144,7 @@ export default function CircularStreakCalendar({
         <div className="flex items-center gap-1.5 self-start sm:self-auto shrink-0">
           {/* Trophy (Top 3 finishes) */}
           <div 
-            className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-100/90 dark:bg-[#243149] border border-slate-200/80 dark:border-slate-700/60 text-slate-700 dark:text-slate-200"
+            className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-100/90 dark:bg-[#3a3936] border border-slate-200/80 dark:border-slate-700/60 text-slate-700 dark:text-slate-200"
             title="Top 3 finishes in League"
           >
             <Trophy size={13} className="text-amber-500 fill-amber-500 shrink-0" />
@@ -154,7 +154,7 @@ export default function CircularStreakCalendar({
 
           {/* Cookies count */}
           <div 
-            className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-100/90 dark:bg-[#243149] border border-slate-200/80 dark:border-slate-700/60 text-slate-700 dark:text-slate-200"
+            className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-100/90 dark:bg-[#3a3936] border border-slate-200/80 dark:border-slate-700/60 text-slate-700 dark:text-slate-200"
             title="Cosmic Cookies collected"
           >
             <img src="/cookies.webp" alt="Cookies" className="w-3.5 h-3.5 object-contain shrink-0" />
@@ -211,8 +211,8 @@ export default function CircularStreakCalendar({
                     dayItem.isActive
                       ? 'bg-gradient-to-tr from-amber-500 via-orange-500 to-amber-400 text-white shadow-xs ring-2 ring-orange-300 dark:ring-orange-500/50 shadow-orange-500/20'
                       : dayItem.isToday
-                        ? 'bg-white dark:bg-[#243149] text-orange-500 border-2 border-dashed border-orange-400 dark:border-orange-500 ring-2 ring-orange-400/20'
-                        : 'bg-slate-100 dark:bg-[#243149]/60 text-slate-400 dark:text-slate-500 border border-slate-200/80 dark:border-slate-700/60'
+                        ? 'bg-white dark:bg-[#3a3936] text-orange-500 border-2 border-dashed border-orange-400 dark:border-orange-500 ring-2 ring-orange-400/20'
+                        : 'bg-slate-100 dark:bg-[#3a3936]/60 text-slate-400 dark:text-slate-500 border border-slate-200/80 dark:border-slate-700/60'
                   } ${isSelected ? 'ring-3 ring-purple-500 dark:ring-purple-400 scale-105' : ''}`}
                 >
                   {dayItem.isActive ? (
@@ -239,7 +239,7 @@ export default function CircularStreakCalendar({
 
                   {/* Tiny checkmark badge if active */}
                   {dayItem.isActive && (
-                    <div className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 text-white flex items-center justify-center border border-white dark:border-[#172033] shadow-2xs">
+                    <div className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 text-white flex items-center justify-center border border-white dark:border-[#2a2927] shadow-2xs">
                       <Check size={8} className="stroke-[3]" />
                     </div>
                   )}
@@ -270,7 +270,7 @@ export default function CircularStreakCalendar({
             exit={{ opacity: 0, y: 4, height: 0 }}
             className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-200"
           >
-            <div className="bg-slate-50 dark:bg-[#243149] p-2.5 rounded-2xl border border-slate-200/80 dark:border-slate-700/60 flex items-center justify-between">
+            <div className="bg-slate-50 dark:bg-[#3a3936] p-2.5 rounded-2xl border border-slate-200/80 dark:border-slate-700/60 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <div className={`p-1.5 rounded-xl ${
                   selectedDay.isActive 

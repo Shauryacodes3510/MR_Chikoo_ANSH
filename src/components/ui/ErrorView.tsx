@@ -127,7 +127,7 @@ export const ErrorView: React.FC<ErrorViewProps> = ({
 
   if (isFullScreen) {
     return (
-      <div className="fixed inset-0 min-h-screen w-full flex items-center justify-center bg-[#F8FAFC] dark:bg-[#0b0f19] text-slate-800 dark:text-slate-100 overflow-y-auto p-4 z-[999999]">
+      <div className="fixed inset-0 min-h-screen w-full flex items-center justify-center bg-[#F8FAFC] dark:bg-[#1f1e1d] text-slate-800 dark:text-slate-100 overflow-y-auto p-4 z-[999999]">
         {/* Subtle background mesh grid */}
         <div 
           className="absolute inset-0 pointer-events-none opacity-40 dark:opacity-20"

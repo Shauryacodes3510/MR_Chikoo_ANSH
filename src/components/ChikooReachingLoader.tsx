@@ -19,7 +19,7 @@ export const LessonSkeletonLoader: React.FC<{ text?: string; fullScreen?: boolea
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.22 }}
-      className={`w-full flex flex-col justify-between p-4 sm:p-6 bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100 select-none overflow-hidden ${
+      className={`w-full flex flex-col justify-between p-4 sm:p-6 bg-slate-50 dark:bg-[#1f1e1d] text-slate-900 dark:text-slate-100 select-none overflow-hidden ${
         fullScreen ? 'fixed inset-0 z-[999990] w-full h-[100dvh]' : 'w-full h-full min-h-[420px]'
       } ${className}`}
     >
@@ -40,7 +40,7 @@ export const LessonSkeletonLoader: React.FC<{ text?: string; fullScreen?: boolea
       {/* 2. Main Question Card & Mascot Skeleton */}
       <div className="w-full max-w-2xl mx-auto flex-1 flex flex-col justify-center gap-5 my-2">
         {/* Mascot Banner Card Placeholder */}
-        <div className="w-full bg-white dark:bg-[#111827] rounded-3xl p-5 border-2 border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-4 relative overflow-hidden">
+        <div className="w-full bg-white dark:bg-[#262624] rounded-3xl p-5 border-2 border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-4 relative overflow-hidden">
           <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-200 dark:bg-slate-800 shrink-0 animate-pulse flex items-center justify-center">
             <img
               src="https://myimgs.org/storage/images/43214/ezgifcom-gif-to-svg-converter1.gif"
@@ -57,7 +57,7 @@ export const LessonSkeletonLoader: React.FC<{ text?: string; fullScreen?: boolea
         </div>
 
         {/* Question Text Box Skeleton */}
-        <div className="w-full bg-white/70 dark:bg-[#111827]/70 rounded-2xl p-4 sm:p-5 border border-slate-200/60 dark:border-slate-800/60 space-y-3">
+        <div className="w-full bg-white/70 dark:bg-[#262624]/70 rounded-2xl p-4 sm:p-5 border border-slate-200/60 dark:border-slate-800/60 space-y-3">
           <div className="h-4 w-1/3 bg-amber-200/60 dark:bg-amber-900/40 rounded-md animate-pulse" />
           <div className="h-6 w-full bg-slate-200 dark:bg-slate-800 rounded-lg animate-pulse" />
           <div className="h-6 w-4/5 bg-slate-200 dark:bg-slate-800 rounded-lg animate-pulse" />
@@ -71,7 +71,7 @@ export const LessonSkeletonLoader: React.FC<{ text?: string; fullScreen?: boolea
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.28, delay: idx * 0.08, ease: 'easeOut' }}
-              className="w-full h-14 sm:h-16 bg-white dark:bg-[#111827] rounded-2xl p-4 border-2 border-slate-200/80 dark:border-slate-800 flex items-center gap-3 animate-pulse shadow-xs"
+              className="w-full h-14 sm:h-16 bg-white dark:bg-[#262624] rounded-2xl p-4 border-2 border-slate-200/80 dark:border-slate-800 flex items-center gap-3 animate-pulse shadow-xs"
             >
               <div className="w-7 h-7 rounded-xl bg-slate-200 dark:bg-slate-800 shrink-0" />
               <div className={`h-4 bg-slate-200 dark:bg-slate-800 rounded-md ${idx === 1 ? 'w-3/4' : idx === 2 ? 'w-4/5' : 'w-2/3'}`} />
@@ -106,7 +106,7 @@ export const ChikooReachingLoader: React.FC<ChikooReachingLoaderProps> = ({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.25 }}
-      className={`flex flex-col items-center justify-center p-6 bg-white dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 select-none ${
+      className={`flex flex-col items-center justify-center p-6 bg-white dark:bg-[#1f1e1d] text-slate-900 dark:text-slate-100 select-none ${
         fullScreen ? 'fixed inset-0 z-[999999] w-full h-[100dvh]' : 'w-full h-full min-h-[350px]'
       } ${className}`}
     >

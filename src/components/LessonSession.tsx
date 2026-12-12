@@ -1,5 +1,9 @@
 import { useState, useEffect, useMemo, memo, useCallback, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion, useAnimationControls, type Variants } from 'framer-motion';
+import { haptic } from '../lib/haptics';
+import ProgressSparks from './lesson-fx/ProgressSparks';
+import XpFlyLayer, { type XpFlyToken } from './lesson-fx/XpFlyLayer';
+import ComboEdgeGlow, { type ComboMilestone } from './lesson-fx/ComboEdgeGlow';
 import { X, CheckCircle2, AlertCircle, Star, Trophy, Zap, Flame, Music, Volume2, Loader2, ChevronLeft, ChevronRight, Lightbulb, RotateCcw, Play, Clapperboard, CircleHelp, Cookie, Sparkles } from 'lucide-react';
 import { QuitLessonConfirmationModal } from './QuitLessonConfirmationModal';
 import { 
@@ -17,7 +21,7 @@ import { preloadNextChallengeAssets, preloadChallengeAssets } from '../lib/lesso
 import { CloudTransition } from './CloudTransition';
 import chikooSneak from '@/Aibo_sneak.webp';
 import EnergyIndicator from './ui/EnergyIndicator';
-import ComboFlameBadge from './ui/ComboFlameBadge';
+import ComboFlameBadge, { COMBO_MILESTONES } from './ui/ComboFlameBadge';
 import ChestIcon from './ui/ChestIcon';
 import SpotTheAI from './exercises/SpotTheAI';
 import AnalogyCard from './exercises/AnalogyCard';
@@ -294,6 +298,97 @@ export default function LessonSession({
   const [attempts, setAttempts] = useState<{ [index: number]: number }>({});
   const [sessionStreak, setSessionStreak] = useState(0);
   const [maxSessionStreak, setMaxSessionStreak] = useState(0);
+
+  // ---- Lesson micro-animation FX (progress shine/sparks, XP fly, combo glow) ----
+  const reduceMotion = useReducedMotion();
+  const progressBarRef = useRef<HTMLDivElement>(null);
+  const xpChipRef = useRef<HTMLSpanElement>(null);
+  const feedbackPanelRef = useRef<HTMLDivElement>(null);
+  const progressBarControls = useAnimationControls();
+  const prevProgressRef = useRef(0);
+  const [shineKey, setShineKey] = useState(0);
+  const [sparkBurst, setSparkBurst] = useState({ key: 0, big: false });
+  const [xpFlyKey, setXpFlyKey] = useState(0);
+  const [xpTokens, setXpTokens] = useState<XpFlyToken[]>([]);
+  const [comboMilestone, setComboMilestone] = useState<ComboMilestone | null>(null);
+
+  useEffect(() => {
+    const prev = prevProgressRef.current;
+    prevProgressRef.current = progress;
+    if (progress <= prev) return;
+    if (!reduceMotion) setShineKey((k) => k + 1);
+    if (reduceMotion) return;
+    if (prev < 100 && progress >= 100) setSparkBurst((b) => ({ key: b.key + 1, big: true }));
+    else if (prev < 50 && progress >= 50) setSparkBurst((b) => ({ key: b.key + 1, big: false }));
+  }, [progress, reduceMotion]);
+
+  const pulseProgressBar = useCallback(() => {
+    progressBarControls.start({ scale: [1, 1.05, 1], transition: { duration: 0.3, ease: 'easeOut' } });
+  }, [progressBarControls]);
+
+  // Fly a "+N XP" token from the feedback panel to the progress bar's leading edge.
+  useEffect(() => {
+    if (!xpFlyKey || lastXpGain <= 0) return;
+    const amount = lastXpGain;
+    const t = setTimeout(() => {
+      const bar = progressBarRef.current?.getBoundingClientRect();
+      const src = (xpChipRef.current ?? feedbackPanelRef.current)?.getBoundingClientRect();
+      if (!bar || !src || reduceMotion) {
+        pulseProgressBar();
+        return;
+      }
+      const pct = Math.min(Math.max(prevProgressRef.current, 4), 100) / 100;
+      setXpTokens((list) => [
+        ...list,
+        {
+          id: xpFlyKey,
+          amount,
+          from: { x: src.left + src.width / 2, y: src.top + src.height / 2 },
+          to: { x: bar.left + bar.width * pct, y: bar.top + bar.height / 2 },
+        },
+      ]);
+    }, 260);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [xpFlyKey]);
+
+  const handleXpArrive = useCallback((id: number) => {
+    setXpTokens((list) => list.filter((tk) => tk.id !== id));
+    pulseProgressBar();
+  }, [pulseProgressBar]);
+
+  useEffect(() => {
+    if (!comboMilestone) return;
+    const t = setTimeout(() => setComboMilestone(null), 1250);
+    return () => clearTimeout(t);
+  }, [comboMilestone]);
+
+  const cardVariants = useMemo<Variants>(() => reduceMotion
+    ? {
+        initial: { opacity: 0 },
+        animate: { opacity: 1, transition: { duration: 0.18 } },
+        exit: { opacity: 0, transition: { duration: 0.12 } },
+      }
+    : {
+        initial: { x: 60, scale: 1, opacity: 0 },
+        animate: {
+          x: 0, scale: 1, opacity: 1,
+          transition: {
+            x: { type: 'spring', stiffness: 320, damping: 30 },
+            opacity: { duration: 0.16 },
+            staggerChildren: 0.04,
+            delayChildren: 0.02,
+          },
+        },
+        exit: { x: -60, scale: 0.96, opacity: 0, transition: { duration: 0.14, ease: 'easeIn' } },
+      }, [reduceMotion]);
+
+  const cardItemVariants = useMemo<Variants>(() => reduceMotion
+    ? { initial: { opacity: 1 }, animate: { opacity: 1 } }
+    : {
+        initial: { opacity: 0, y: 10 },
+        animate: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 380, damping: 30 } },
+      }, [reduceMotion]);
   const [showExplanation, setShowExplanation] = useState(false);
   const [showRapidFireWarning, setShowRapidFireWarning] = useState(false);
   const [hasStartedRapidFire, setHasStartedRapidFire] = useState(false);
@@ -515,8 +610,10 @@ export default function LessonSession({
       
       if (didPass) {
         soundManager.play('complete');
+        haptic('complete');
       } else {
         soundManager.play('incorrect');
+        haptic('wrong');
       }
 
       const configuredReward = Number(lesson.xpReward || (lesson as any).xp_reward || 100);
@@ -711,6 +808,7 @@ export default function LessonSession({
     } else {
       setIsSessionFinished(true);
       soundManager.play('complete');
+      haptic('complete');
       enterFullscreen();
     }
   }, [isChecked, isTransitioning, currentIndex, adaptiveChallenges, correctCount, onComplete, xpEarned, maxSessionStreak, highestReachedIndex, switchToIndex]);
@@ -752,6 +850,7 @@ export default function LessonSession({
     // Out of hearts check: if hearts/energy are depleted on an interactive question, block & prompt refill
     if (!skipHeartCheck && energy <= 0 && !isReadingChallenge(currentChallenge)) {
       soundManager.play('incorrect');
+      haptic('wrong');
       onRefillEnergy?.();
       return;
     }
@@ -1053,6 +1152,13 @@ export default function LessonSession({
       }
       
       soundManager.play('correct');
+      if (COMBO_MILESTONES.includes(nextStreak)) {
+        haptic('combo');
+        setComboMilestone({ level: nextStreak, key: Date.now() });
+      } else {
+        haptic('correct');
+      }
+      if (xpReward > 0) setXpFlyKey((k) => k + 1);
       
       // Feedback overlay disappears after 3 seconds
       feedbackTimerRef.current = setTimeout(() => {
@@ -1064,6 +1170,7 @@ export default function LessonSession({
       setSessionStreak(0);
       setFeedback('incorrect');
       soundManager.play('incorrect');
+      haptic('wrong');
     }
   }, [isChecked, currentChallenge, selectedOption, sessionStreak, onStreakRestore, onQuestionAnswered, attempts, currentIndex, energy, onRefillEnergy, skipHeartCheck]);
 
@@ -2101,7 +2208,7 @@ export default function LessonSession({
   return (
     <div 
       onPointerDownCapture={() => soundManager.resumeLessonMusic()}
-      className="absolute inset-0 z-[400] bg-white dark:bg-[#0b0f19] flex flex-col text-slate-800 dark:text-slate-100"
+      className="absolute inset-0 z-[400] bg-white dark:bg-[#1f1e1d] flex flex-col text-slate-800 dark:text-slate-100"
     >
       <CloudTransition
         isActive={isTransitioning}
@@ -2165,7 +2272,7 @@ export default function LessonSession({
       />
 
       {/* Top Bar with Playful Candy Gradient Progress Bar */}
-      <div className="px-4 py-3 sm:px-6 sm:py-4 flex items-center justify-between gap-2 sm:gap-4 border-b border-slate-100 dark:border-slate-800 bg-white/90 dark:bg-[#172033]/95 backdrop-blur-md sticky top-0 z-50">
+      <div className="px-4 py-3 sm:px-6 sm:py-4 flex items-center justify-between gap-2 sm:gap-4 border-b border-slate-100 dark:border-slate-800 bg-white/90 dark:bg-[#2a2927]/95 backdrop-blur-md sticky top-0 z-50">
         <button 
           onClick={handleRequestClose} 
           className="p-2.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-2xl transition-all cursor-pointer text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 active:scale-95"
@@ -2186,17 +2293,32 @@ export default function LessonSession({
 
         {/* Playful Animated Progress Bar + Screen Segments */}
         <div className="flex-1 flex flex-col gap-1.5 relative py-1">
-          <div className="h-3.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden shadow-inner border border-slate-200/60 dark:border-slate-700 relative">
-            <motion.div 
-              initial={{ width: 0 }}
-              animate={{ width: `${Math.max(progress, 4)}%` }}
-              transition={{ type: "spring", stiffness: 120, damping: 18 }}
-              className="h-full bg-gradient-to-r from-sky-400 via-chikoo-blue-500 to-indigo-500 rounded-full relative"
-            >
-              {/* Gloss highlight */}
-              <div className="absolute inset-0 bg-white/25 rounded-full h-1/2" />
-            </motion.div>
-          </div>
+          <motion.div ref={progressBarRef} animate={progressBarControls} className="relative will-change-transform">
+            <div className="h-3.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden shadow-inner border border-slate-200/60 dark:border-slate-700 relative">
+              <motion.div 
+                initial={{ width: 0 }}
+                animate={{ width: `${Math.max(progress, 4)}%` }}
+                transition={{ type: "spring", stiffness: 120, damping: 18 }}
+                className="h-full bg-gradient-to-r from-sky-400 via-chikoo-blue-500 to-indigo-500 rounded-full relative overflow-hidden"
+              >
+                {/* Gloss highlight */}
+                <div className="absolute inset-0 bg-white/25 rounded-full h-1/2" />
+                {/* Shine sweep each time progress increases */}
+                {shineKey > 0 && (
+                  <motion.div
+                    key={shineKey}
+                    aria-hidden
+                    initial={{ x: '-120%' }}
+                    animate={{ x: '520%' }}
+                    transition={{ duration: 0.7, ease: 'easeInOut', delay: 0.15 }}
+                    className="absolute inset-y-0 left-0 w-1/5 bg-gradient-to-r from-transparent via-white/70 to-transparent pointer-events-none will-change-transform"
+                  />
+                )}
+              </motion.div>
+            </div>
+            {/* Spark burst at the leading edge when crossing 50% / hitting 100% */}
+            <ProgressSparks burstKey={sparkBurst.key} big={sparkBurst.big} leftPct={Math.max(progress, 4)} />
+          </motion.div>
 
           {/* Segment Dots for quick jump / review */}
           {adaptiveChallenges.length > 1 && (
@@ -2252,7 +2374,7 @@ export default function LessonSession({
             className={`p-2 rounded-2xl transition-all cursor-pointer ${
               isMusicEnabled 
                 ? 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 shadow-sm border border-indigo-200/50 dark:border-indigo-800/50' 
-                : 'bg-slate-100 dark:bg-[#243149] text-slate-400 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-[#2e3e5c]'
+                : 'bg-slate-100 dark:bg-[#3a3936] text-slate-400 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-[#2e3e5c]'
             }`}
             title={isMusicEnabled ? 'Storyline Music On' : 'Storyline Music Off'}
           >
@@ -2287,15 +2409,15 @@ export default function LessonSession({
           {currentChallenge ? (
             <motion.div
               key={currentChallenge.id}
-              initial={{ x: 20, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              exit={{ x: -20, opacity: 0 }}
-              transition={{ duration: 0.2, ease: "easeOut" }}
+              variants={cardVariants}
+              initial="initial"
+              animate="animate"
+              exit="exit"
               className="space-y-6 sm:space-y-8 will-change-transform pb-8"
             >
               {/* Only show default question header if NOT on a reading / storytelling content screen */}
               {!isReadingChallenge(currentChallenge) && (
-                <div className="w-full max-w-xl mx-auto flex flex-row items-center justify-start gap-3 sm:gap-4 mb-5 select-none text-left">
+                <motion.div variants={cardItemVariants} className="w-full max-w-xl mx-auto flex flex-row items-center justify-start gap-3 sm:gap-4 mb-5 select-none text-left">
                   {/* Left Side Playful Chikoo Mascot (Mini Transparent Mascot) */}
                   <motion.div 
                     initial={{ scale: 0.8, x: -12, opacity: 0 }}
@@ -2328,10 +2450,10 @@ export default function LessonSession({
                     initial={{ opacity: 0, x: 12, scale: 0.95 }}
                     animate={{ opacity: 1, x: 0, scale: 1 }}
                     transition={{ duration: 0.22, ease: "easeOut" }}
-                    className="flex-1 bg-white dark:bg-[#172033] border-2 border-slate-200 dark:border-slate-700/80 rounded-[1.75rem] p-5 sm:p-6 shadow-sm relative text-left min-h-[6rem] flex flex-col justify-center"
+                    className="flex-1 bg-white dark:bg-[#2a2927] border-2 border-slate-200 dark:border-slate-700/80 rounded-[1.75rem] p-5 sm:p-6 shadow-sm relative text-left min-h-[6rem] flex flex-col justify-center"
                   >
                     {/* Speech bubble tail pointing LEFT to Chikoo */}
-                    <div className="absolute -left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 bg-white dark:bg-[#172033] border-b-2 border-l-2 border-slate-200 dark:border-slate-700/80 transform rotate-45" />
+                    <div className="absolute -left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 bg-white dark:bg-[#2a2927] border-b-2 border-l-2 border-slate-200 dark:border-slate-700/80 transform rotate-45" />
 
                     <div className="flex items-center justify-between gap-3 relative z-10">
                       <h2 className="text-lg sm:text-xl md:text-2xl font-black text-slate-900 dark:text-white leading-snug tracking-tight text-left flex-1">
@@ -2352,7 +2474,7 @@ export default function LessonSession({
                         className={`shrink-0 p-2.5 rounded-2xl transition-all duration-150 flex items-center justify-center cursor-pointer shadow-xs active:scale-90 border ${
                           screenAudio.isPlaying
                             ? 'bg-amber-400 text-slate-950 border-amber-500 ring-2 ring-amber-300 animate-pulse'
-                            : 'bg-slate-100 dark:bg-[#243149] hover:bg-slate-200 dark:hover:bg-[#2e3e5c] text-slate-700 dark:text-slate-200 border-slate-200/80 dark:border-slate-700/60'
+                            : 'bg-slate-100 dark:bg-[#3a3936] hover:bg-slate-200 dark:hover:bg-[#2e3e5c] text-slate-700 dark:text-slate-200 border-slate-200/80 dark:border-slate-700/60'
                         }`}
                         title={screenAudio.isPlaying ? "Pause Question Audio" : "Listen to Question"}
                       >
@@ -2382,10 +2504,11 @@ export default function LessonSession({
                       </button>
                     </div>
                   </motion.div>
-                </div>
+                </motion.div>
               )}
 
               {/* Reveal answer exercises only after question typing is complete */}
+              <motion.div variants={cardItemVariants}>
               <AnimatePresence mode="wait">
                 {isQuestionTypingComplete && (
                   <motion.div
@@ -2399,6 +2522,7 @@ export default function LessonSession({
                   </motion.div>
                 )}
               </AnimatePresence>
+              </motion.div>
             </motion.div>
           ) : (
             <div className="flex items-center justify-center h-full">
@@ -2411,9 +2535,9 @@ export default function LessonSession({
       {/* Footer / Feedback Bottom Sheet */}
       <div className={`p-4 sm:p-6 border-t-2 transition-all duration-300 shadow-lg ${
         isReadingChallenge(currentChallenge)
-          ? 'bg-white dark:bg-[#172033] border-slate-100 dark:border-slate-800'
+          ? 'bg-white dark:bg-[#2a2927] border-slate-100 dark:border-slate-800'
           : !isChecked 
-            ? 'bg-white dark:bg-[#172033] border-slate-100 dark:border-slate-800' 
+            ? 'bg-white dark:bg-[#2a2927] border-slate-100 dark:border-slate-800' 
             : isCorrect 
               ? 'bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50 dark:from-emerald-950/70 dark:via-teal-950/60 dark:to-emerald-950/70 border-emerald-200 dark:border-emerald-800/80' 
               : 'bg-gradient-to-r from-amber-50 via-rose-50 to-orange-50 dark:from-rose-950/70 dark:via-orange-950/60 dark:to-rose-950/70 border-rose-200 dark:border-rose-800/80'
@@ -2421,6 +2545,7 @@ export default function LessonSession({
         <div className="max-w-2xl mx-auto flex flex-col gap-4">
           {isChecked && currentChallenge && !isReadingChallenge(currentChallenge) && (
             <motion.div 
+              ref={feedbackPanelRef}
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ type: 'spring', stiffness: 260, damping: 24 }}
@@ -2455,6 +2580,7 @@ export default function LessonSession({
                     <div className="mt-1.5 flex items-center gap-1.5">
                       {lastXpGain > 0 && (
                         <motion.span
+                          ref={xpChipRef}
                           initial={{ opacity: 0, y: 6, scale: 0.85 }}
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           transition={{ delay: 0.15, type: 'spring', stiffness: 300, damping: 20 }}
@@ -2478,7 +2604,7 @@ export default function LessonSession({
                 className={`hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer shadow-sm ${
                   isCorrect 
                     ? 'bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 hover:bg-emerald-200 border border-emerald-300 dark:border-emerald-700' 
-                    : 'bg-white dark:bg-[#243149] text-slate-800 dark:text-white hover:bg-slate-50 dark:hover:bg-[#2e3e5c] border-2 border-slate-200 dark:border-slate-700'
+                    : 'bg-white dark:bg-[#3a3936] text-slate-800 dark:text-white hover:bg-slate-50 dark:hover:bg-[#2e3e5c] border-2 border-slate-200 dark:border-slate-700'
                 }`}
               >
                 <span>💡 Explain</span>
@@ -2486,6 +2612,13 @@ export default function LessonSession({
             </motion.div>
           )}
 
+          <motion.div
+            key={`footer-${currentChallenge?.id ?? currentIndex}`}
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={reduceMotion ? { duration: 0.15 } : { delay: 0.22, type: 'spring', stiffness: 380, damping: 30 }}
+            className="w-full"
+          >
           {currentIndex < highestReachedIndex ? (
             <div className="flex flex-col sm:flex-row gap-3 w-full">
               <button
@@ -2494,7 +2627,7 @@ export default function LessonSession({
                   setShowExplanation(true);
                   soundManager.play('click');
                 }}
-                className="btn-3d flex-1 py-4 text-base sm:text-lg font-black uppercase tracking-wider bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border-2 border-amber-300 dark:border-amber-700/60 hover:bg-amber-100 shadow-[0_4px_0_#d97706] active:translate-y-1 active:shadow-none cursor-pointer rounded-2xl flex items-center justify-center gap-2"
+                className="btn-3d flex-1 py-4 text-base sm:text-lg font-black uppercase tracking-wider bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border-2 border-amber-300 dark:border-amber-700/60 hover:bg-amber-100 shadow-[0_6px_0_#d97706] active:translate-y-1 active:shadow-[0_2px_0_#d97706] cursor-pointer rounded-2xl flex items-center justify-center gap-2"
               >
                 <Lightbulb className="w-5 h-5 text-amber-600 dark:text-amber-400" />
                 <span>💡 EXPLORE EXPLANATION</span>
@@ -2502,8 +2635,8 @@ export default function LessonSession({
               <button
                 type="button"
                 disabled={isTransitioning}
-                onClick={() => handleGoToNext()}
-                className="btn-3d flex-1 py-4 text-base sm:text-lg font-black uppercase tracking-wider btn-3d-blue cursor-pointer disabled:opacity-50 disabled:pointer-events-none rounded-2xl shadow-[0_6px_0_#1899d6] text-white flex items-center justify-center gap-2"
+                onClick={() => { haptic('tap'); handleGoToNext(); }}
+                className="btn-3d flex-1 py-4 text-base sm:text-lg font-black uppercase tracking-wider btn-3d-blue cursor-pointer disabled:opacity-50 disabled:pointer-events-none rounded-2xl shadow-[0_6px_0_#1899d6] active:translate-y-1 active:shadow-[0_2px_0_#1899d6] text-white flex items-center justify-center gap-2"
               >
                 <span>{currentIndex + 1 === highestReachedIndex ? 'RESUME LEVEL 🚀' : 'NEXT SCREEN ➔'}</span>
               </button>
@@ -2515,14 +2648,14 @@ export default function LessonSession({
                   setShowExplanation(true);
                   soundManager.play('click');
                 }}
-                className="btn-3d flex-1 py-4 text-base sm:text-lg font-black uppercase tracking-wider bg-white dark:bg-[#243149] text-slate-800 dark:text-white border-2 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-[#2e3e5c] shadow-[0_4px_0_#E2E8F0] dark:shadow-[0_4px_0_#0f1422] active:translate-y-1 active:shadow-none cursor-pointer rounded-2xl flex items-center justify-center gap-2"
+                className="btn-3d flex-1 py-4 text-base sm:text-lg font-black uppercase tracking-wider bg-white dark:bg-[#3a3936] text-slate-800 dark:text-white border-2 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-[#2e3e5c] shadow-[0_6px_0_#E2E8F0] dark:shadow-[0_6px_0_#0f1422] active:translate-y-1 active:shadow-[0_2px_0_#E2E8F0] dark:active:shadow-[0_2px_0_#0f1422] cursor-pointer rounded-2xl flex items-center justify-center gap-2"
               >
                 <span>💡 ASK CHIKOO WHY</span>
               </button>
               <button
                 disabled={isTransitioning}
-                onClick={() => handleContinue()}
-                className="btn-3d flex-1 py-4 text-base sm:text-lg font-black uppercase tracking-wider btn-3d-red cursor-pointer disabled:opacity-50 disabled:pointer-events-none rounded-2xl shadow-[0_6px_0_#c2410c] text-white"
+                onClick={() => { haptic('tap'); handleContinue(); }}
+                className="btn-3d flex-1 py-4 text-base sm:text-lg font-black uppercase tracking-wider btn-3d-red cursor-pointer disabled:opacity-50 disabled:pointer-events-none rounded-2xl shadow-[0_6px_0_#c2410c] active:translate-y-1 active:shadow-[0_2px_0_#c2410c] text-white"
               >
                 <span>CONTINUE</span>
               </button>
@@ -2538,8 +2671,8 @@ export default function LessonSession({
               </button>
               <button
                 disabled={isTransitioning}
-                onClick={() => handleContinue(true)}
-                className="btn-3d flex-1 py-4 text-xl uppercase tracking-wider btn-3d-blue cursor-pointer disabled:opacity-50 disabled:pointer-events-none rounded-2xl shadow-[0_6px_0_#1899d6] text-white"
+                onClick={() => { haptic('tap'); handleContinue(true); }}
+                className="btn-3d flex-1 py-4 text-xl uppercase tracking-wider btn-3d-blue cursor-pointer disabled:opacity-50 disabled:pointer-events-none rounded-2xl shadow-[0_6px_0_#1899d6] active:translate-y-1 active:shadow-[0_2px_0_#1899d6] text-white"
               >
                 <span>CONTINUE</span>
               </button>
@@ -2558,24 +2691,29 @@ export default function LessonSession({
                 </button>
               )}
               <button
-                onClick={isChecked ? () => handleContinue() : () => handleCheck()}
+                onClick={() => { haptic('tap'); if (isChecked) handleContinue(); else handleCheck(); }}
                 disabled={isTransitioning || !isQuestionTypingComplete || (selectedOption === null && !['spot_the_ai', 'rapid_fire'].includes(currentChallenge?.type))}
                 className={`btn-3d flex-1 py-4.5 text-xl font-display font-black uppercase tracking-wider cursor-pointer rounded-2xl transition-all disabled:opacity-50 disabled:pointer-events-none ${
                   (selectedOption === null && !['spot_the_ai', 'rapid_fire'].includes(currentChallenge?.type)) || !isQuestionTypingComplete
-                    ? 'bg-slate-200 text-slate-400 shadow-[0_5px_0_#CBD5E1]' 
+                    ? 'bg-slate-200 dark:bg-slate-700 text-slate-400 shadow-[0_6px_0_#CBD5E1] dark:shadow-[0_6px_0_#1f1e1c]' 
                     : isChecked 
                       ? isCorrect 
-                        ? 'btn-3d-green shadow-[0_8px_0_#059669] text-white' 
-                        : 'btn-3d-red shadow-[0_8px_0_#c2410c] text-white'
-                      : 'btn-3d-blue shadow-[0_8px_0_#1899d6] text-white'
+                        ? 'btn-3d-green shadow-[0_6px_0_#059669] active:translate-y-1 active:shadow-[0_2px_0_#059669] text-white' 
+                        : 'btn-3d-red shadow-[0_6px_0_#c2410c] active:translate-y-1 active:shadow-[0_2px_0_#c2410c] text-white'
+                      : 'btn-3d-blue shadow-[0_6px_0_#1899d6] active:translate-y-1 active:shadow-[0_2px_0_#1899d6] text-white'
                 }`}
               >
                 {isChecked ? 'CONTINUE ➔' : 'CHECK ANSWER'}
               </button>
             </div>
           )}
+          </motion.div>
         </div>
       </div>
+
+      {/* Lesson FX layers: flying XP tokens + combo edge glow */}
+      <XpFlyLayer tokens={xpTokens} onArrive={handleXpArrive} />
+      <ComboEdgeGlow milestone={comboMilestone} />
 
       {/* Confirmation Modal when quitting/leaving a lesson */}
       <QuitLessonConfirmationModal

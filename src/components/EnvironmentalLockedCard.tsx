@@ -35,7 +35,7 @@ function EnvironmentalLockedCard({
       <div
         onClick={handleClick}
         style={{ ...style, willChange: 'transform', transform: 'translateZ(0)' }}
-        className={`select-none rounded-2xl py-2.5 px-3.5 bg-white/80 dark:bg-[#172033]/85 backdrop-blur-xs border border-emerald-500/25 shadow-xs cursor-pointer relative overflow-hidden transition-transform duration-150 ease-out hover:scale-[1.02] active:scale-[0.98] ${className}`}
+        className={`select-none rounded-2xl py-2.5 px-3.5 bg-white/80 dark:bg-[#2a2927]/85 backdrop-blur-xs border border-emerald-500/25 shadow-xs cursor-pointer relative overflow-hidden transition-transform duration-150 ease-out hover:scale-[1.02] active:scale-[0.98] ${className}`}
       >
         {/* Soft green ambient tint */}
         <div className="absolute inset-0 bg-gradient-to-tr from-emerald-100/15 via-emerald-50/5 to-white/10 pointer-events-none" />
@@ -71,7 +71,7 @@ function EnvironmentalLockedCard({
       <div
         onClick={handleClick}
         style={{ ...style, willChange: 'transform', transform: 'translateZ(0)' }}
-        className={`select-none rounded-2xl py-2.5 px-3.5 bg-white/80 dark:bg-[#172033]/85 backdrop-blur-xs border border-sky-300/30 shadow-xs cursor-pointer relative overflow-hidden transition-transform duration-150 ease-out hover:scale-[1.02] active:scale-[0.98] ${className}`}
+        className={`select-none rounded-2xl py-2.5 px-3.5 bg-white/80 dark:bg-[#2a2927]/85 backdrop-blur-xs border border-sky-300/30 shadow-xs cursor-pointer relative overflow-hidden transition-transform duration-150 ease-out hover:scale-[1.02] active:scale-[0.98] ${className}`}
       >
         {/* Soft icy blue tint background */}
         <div className="absolute inset-0 bg-gradient-to-tr from-sky-50/20 via-white/10 to-teal-50/15 pointer-events-none" />
@@ -101,7 +101,7 @@ function EnvironmentalLockedCard({
     <div
       onClick={handleClick}
       style={{ ...style, willChange: 'transform', transform: 'translateZ(0)' }}
-      className={`select-none rounded-2xl py-2.5 px-3.5 bg-white/70 dark:bg-[#172033]/80 backdrop-blur-xs border border-slate-200/60 dark:border-slate-700/60 shadow-xs cursor-pointer relative overflow-hidden transition-transform duration-150 ease-out hover:scale-[1.02] active:scale-[0.98] ${className}`}
+      className={`select-none rounded-2xl py-2.5 px-3.5 bg-white/70 dark:bg-[#2a2927]/80 backdrop-blur-xs border border-slate-200/60 dark:border-slate-700/60 shadow-xs cursor-pointer relative overflow-hidden transition-transform duration-150 ease-out hover:scale-[1.02] active:scale-[0.98] ${className}`}
     >
       <div className="relative z-10 flex flex-col">
         <p className="text-[11px] font-medium text-slate-700/60 dark:text-slate-300/60 flex items-center justify-start sm:justify-center gap-1 leading-none">

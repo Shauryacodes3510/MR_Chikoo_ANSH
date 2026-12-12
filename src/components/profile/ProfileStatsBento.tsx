@@ -116,7 +116,7 @@ export const ProfileStatsBento: React.FC<ProfileStatsBentoProps> = ({
         className={
           isSundayInIST
             ? 'rounded-2xl border border-amber-300 dark:border-amber-600/60 bg-amber-50/90 dark:bg-amber-950/35 p-3.5 shadow-xs'
-            : 'rounded-2xl border border-[#E8ECF3] dark:border-slate-800 bg-white dark:bg-[#13192b] p-3.5 shadow-xs'
+            : 'rounded-2xl border border-[#E8ECF3] dark:border-slate-800 bg-white dark:bg-[#2a2927] p-3.5 shadow-xs'
         }
         id="weekly-recap-card"
       >
@@ -161,7 +161,7 @@ export const ProfileStatsBento: React.FC<ProfileStatsBentoProps> = ({
 
       {/* 2. Next Goal Card */}
       <div
-        className="bg-white dark:bg-[#13192b] border border-[#E8ECF3] dark:border-slate-800 rounded-2xl p-3.5 shadow-xs space-y-3"
+        className="bg-white dark:bg-[#2a2927] border border-[#E8ECF3] dark:border-slate-800 rounded-2xl p-3.5 shadow-xs space-y-3"
         id="next-goal-card"
       >
         {/* Target 1: Level Up */}
@@ -232,7 +232,7 @@ export const ProfileStatsBento: React.FC<ProfileStatsBentoProps> = ({
       {/* 3. Clean 2x4 Stats Grid */}
       <div className="grid grid-cols-2 gap-2.5" id="stats-bento-grid">
         {/* 1. Cookies */}
-        <div className="rounded-2xl border border-[#E8ECF3] dark:border-slate-800 bg-white dark:bg-[#13192b] p-3 shadow-xs flex items-center gap-3">
+        <div className="rounded-2xl border border-[#E8ECF3] dark:border-slate-800 bg-white dark:bg-[#2a2927] p-3 shadow-xs flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/50 flex items-center justify-center shrink-0">
             <img src="/cookies.webp" alt="Cookies" className="w-5 h-5 object-contain" />
           </div>
@@ -247,7 +247,7 @@ export const ProfileStatsBento: React.FC<ProfileStatsBentoProps> = ({
         </div>
 
         {/* 2. Total XP */}
-        <div className="rounded-2xl border border-[#E8ECF3] dark:border-slate-800 bg-white dark:bg-[#13192b] p-3 shadow-xs flex items-center gap-3">
+        <div className="rounded-2xl border border-[#E8ECF3] dark:border-slate-800 bg-white dark:bg-[#2a2927] p-3 shadow-xs flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl bg-violet-50 dark:bg-violet-950/50 text-violet-600 dark:text-violet-300 flex items-center justify-center shrink-0">
             <Zap size={17} />
           </div>
@@ -262,7 +262,7 @@ export const ProfileStatsBento: React.FC<ProfileStatsBentoProps> = ({
         </div>
 
         {/* 3. Weekly XP & Rank */}
-        <div className="rounded-2xl border border-[#E8ECF3] dark:border-slate-800 bg-white dark:bg-[#13192b] p-3 shadow-xs flex items-center gap-3">
+        <div className="rounded-2xl border border-[#E8ECF3] dark:border-slate-800 bg-white dark:bg-[#2a2927] p-3 shadow-xs flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-300 flex items-center justify-center shrink-0">
             <TrendingUp size={17} />
           </div>
@@ -277,7 +277,7 @@ export const ProfileStatsBento: React.FC<ProfileStatsBentoProps> = ({
         </div>
 
         {/* 4. Lessons */}
-        <div className="rounded-2xl border border-[#E8ECF3] dark:border-slate-800 bg-white dark:bg-[#13192b] p-3 shadow-xs flex items-center gap-3">
+        <div className="rounded-2xl border border-[#E8ECF3] dark:border-slate-800 bg-white dark:bg-[#2a2927] p-3 shadow-xs flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-300 flex items-center justify-center shrink-0">
             <BookOpen size={17} />
           </div>
@@ -297,7 +297,7 @@ export const ProfileStatsBento: React.FC<ProfileStatsBentoProps> = ({
         </div>
 
         {/* 5. Accuracy */}
-        <div className="rounded-2xl border border-[#E8ECF3] dark:border-slate-800 bg-white dark:bg-[#13192b] p-3 shadow-xs flex items-center gap-3">
+        <div className="rounded-2xl border border-[#E8ECF3] dark:border-slate-800 bg-white dark:bg-[#2a2927] p-3 shadow-xs flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-300 flex items-center justify-center shrink-0">
             <Target size={17} />
           </div>
@@ -312,7 +312,7 @@ export const ProfileStatsBento: React.FC<ProfileStatsBentoProps> = ({
         </div>
 
         {/* 6. Best Streak */}
-        <div className="rounded-2xl border border-[#E8ECF3] dark:border-slate-800 bg-white dark:bg-[#13192b] p-3 shadow-xs flex items-center gap-3">
+        <div className="rounded-2xl border border-[#E8ECF3] dark:border-slate-800 bg-white dark:bg-[#2a2927] p-3 shadow-xs flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl bg-orange-50 dark:bg-orange-950/50 text-orange-500 dark:text-orange-300 flex items-center justify-center shrink-0">
             <Flame size={17} />
           </div>
@@ -327,7 +327,7 @@ export const ProfileStatsBento: React.FC<ProfileStatsBentoProps> = ({
         </div>
 
         {/* 7. Chests Opened */}
-        <div className="rounded-2xl border border-[#E8ECF3] dark:border-slate-800 bg-white dark:bg-[#13192b] p-3 shadow-xs flex items-center gap-3">
+        <div className="rounded-2xl border border-[#E8ECF3] dark:border-slate-800 bg-white dark:bg-[#2a2927] p-3 shadow-xs flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl bg-cyan-50 dark:bg-cyan-950/50 flex items-center justify-center shrink-0">
             <img src="/chest1.webp" alt="Chests Opened" className="w-5 h-5 object-contain" />
           </div>
@@ -342,7 +342,7 @@ export const ProfileStatsBento: React.FC<ProfileStatsBentoProps> = ({
         </div>
 
         {/* 8. Trophies */}
-        <div className="rounded-2xl border border-[#E8ECF3] dark:border-slate-800 bg-white dark:bg-[#13192b] p-3 shadow-xs flex items-center gap-3">
+        <div className="rounded-2xl border border-[#E8ECF3] dark:border-slate-800 bg-white dark:bg-[#2a2927] p-3 shadow-xs flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl bg-yellow-50 dark:bg-yellow-950/50 text-yellow-600 dark:text-yellow-300 flex items-center justify-center shrink-0">
             <Trophy size={17} />
           </div>

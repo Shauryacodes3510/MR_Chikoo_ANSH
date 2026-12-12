@@ -106,7 +106,7 @@ export function ProfileCertificateCard({
     return (
       <div
         aria-busy="true"
-        className="rounded-3xl p-4 border-2 border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-[#13192b]/70 animate-pulse"
+        className="rounded-3xl p-4 border-2 border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-[#2a2927]/70 animate-pulse"
       >
         <div className="h-4 w-36 rounded-full bg-slate-200 dark:bg-slate-700 mb-3" />
         <div className="h-5 w-52 rounded-lg bg-slate-200 dark:bg-slate-700 mb-2" />
@@ -132,7 +132,7 @@ export function ProfileCertificateCard({
     return (
       <section
         aria-label="My AI Skills Certificate"
-        className="relative bg-gradient-to-br from-emerald-50 via-white to-amber-50 dark:from-emerald-950/40 dark:via-[#13192b] dark:to-amber-950/30 border-2 border-emerald-400/70 rounded-3xl p-4 shadow-sm"
+        className="relative bg-gradient-to-br from-emerald-50 via-white to-amber-50 dark:from-emerald-950/40 dark:via-[#2a2927] dark:to-amber-950/30 border-2 border-emerald-400/70 rounded-3xl p-4 shadow-sm"
       >
         <div className="flex items-center justify-between gap-2 mb-3">
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/60 border border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-200 text-[11px] font-bold font-display">

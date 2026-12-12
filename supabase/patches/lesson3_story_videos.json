@@ -1,0 +1,39 @@
+{
+  "lessonId": "les_806170",
+  "screens": {
+    "scr_1790636806368_jdlgt": {
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806170/story_1.mp4",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806170/story_1.jpg",
+      "language": "hinglish"
+    },
+    "scr_1790636806373_rresd": {
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806170/concept_1.mp4",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806170/concept_1.jpg",
+      "language": "hinglish"
+    },
+    "scr_1790636806375_9hnfg": {
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806170/story_2.mp4",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806170/story_2.jpg",
+      "language": "hinglish"
+    },
+    "scr_1790636806378_wjpc5": {
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806170/concept_2.mp4",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806170/concept_2.jpg",
+      "language": "hinglish"
+    },
+    "scr_1790636806380_dz2fy": {
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806170/story_3.mp4",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806170/story_3.jpg",
+      "language": "hinglish"
+    },
+    "scr_1790636806382_xyzdj": {
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806170/concept_3.mp4",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806170/concept_3.jpg",
+      "language": "hinglish"
+    }
+  },
+  "hideWhenStoryVideo": [
+    "scr_1790636806369_na0u2",
+    "scr_1790636806370_vgeag"
+  ]
+}

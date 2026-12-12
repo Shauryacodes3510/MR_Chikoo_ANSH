@@ -42,7 +42,7 @@ export const QuitLessonConfirmationModal: React.FC<QuitLessonConfirmationModalPr
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.9, y: 20 }}
           transition={{ type: 'spring', damping: 25, stiffness: 320 }}
-          className="relative w-full max-w-sm rounded-[28px] bg-white dark:bg-[#151c2e] border-2 border-orange-200/80 dark:border-slate-700/80 p-6 shadow-2xl text-center overflow-hidden"
+          className="relative w-full max-w-sm rounded-[28px] bg-white dark:bg-[#2a2927] border-2 border-orange-200/80 dark:border-slate-700/80 p-6 shadow-2xl text-center overflow-hidden"
         >
           {/* Ambient Warm Gradient Spots */}
           <div className="absolute -top-16 -left-16 w-36 h-36 bg-amber-400/20 rounded-full blur-2xl pointer-events-none" />
