@@ -105,7 +105,7 @@ export default function ProfileBadgesSection({
                 className={`chikoo-badge-shine relative rounded-2xl p-3 flex flex-col justify-between cursor-pointer transition-all duration-200 active:scale-[0.98] ${
                   isPinned
                     ? 'bg-amber-50/40 dark:bg-amber-950/20 border-2 border-amber-400/90 dark:border-amber-500/70 shadow-xs'
-                    : 'bg-white dark:bg-[#13192b] border border-emerald-200 dark:border-emerald-800/60 shadow-xs hover:border-emerald-300'
+                    : 'bg-white dark:bg-[#242424] border border-emerald-200 dark:border-emerald-800/60 shadow-xs hover:border-emerald-300'
                 }`}
               >
                 {/* Top corner pin toggle */}
@@ -175,7 +175,7 @@ export default function ProfileBadgesSection({
                   handleInspect(badge);
                 }
               }}
-              className="relative rounded-2xl p-3 flex flex-col justify-between bg-white dark:bg-[#13192b] border border-[#E8ECF3] dark:border-slate-800 cursor-pointer transition-all duration-200 hover:border-slate-300 dark:hover:border-slate-700 active:scale-[0.98]"
+              className="relative rounded-2xl p-3 flex flex-col justify-between bg-white dark:bg-[#242424] border border-[#E8ECF3] dark:border-slate-800 cursor-pointer transition-all duration-200 hover:border-slate-300 dark:hover:border-slate-700 active:scale-[0.98]"
             >
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-display font-semibold bg-slate-100 dark:bg-slate-800 text-[#718096] dark:text-slate-400 self-end mb-1">
                 <Lock size={11} />

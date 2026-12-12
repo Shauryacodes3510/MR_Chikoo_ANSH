@@ -40,7 +40,7 @@ export const AnimationsPlayground: React.FC<AnimationsPlaygroundProps> = ({
   onBackToApp,
   onOpenAITest,
 }) => {
-  const { triggerCookieCollect } = useCookieCollect();
+  const { triggerCookieCollect, triggerXpCollect } = useCookieCollect();
 
   // Live HUD state
   const [cookies, setCookies] = useState(120);
@@ -84,6 +84,15 @@ export const AnimationsPlayground: React.FC<AnimationsPlaygroundProps> = ({
       amount,
       fromElement: e.currentTarget,
       onImpact: (added) => setCookies((c) => c + added),
+    });
+  };
+
+  const handleFlyXp = (e: React.MouseEvent<HTMLButtonElement>, amount: number) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    triggerXpCollect({
+      amount,
+      fromPoint: { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 },
+      onImpact: (added) => setXp((x) => x + added),
     });
   };
 
@@ -151,7 +160,7 @@ export const AnimationsPlayground: React.FC<AnimationsPlaygroundProps> = ({
   };
 
   return (
-    <div className="min-h-screen w-full bg-gradient-to-b from-[#FFFDF5] via-amber-50/40 to-sky-50/50 dark:from-[#0b1120] dark:via-[#0f172a] dark:to-[#0b1120] text-slate-900 dark:text-slate-100 pb-20">
+    <div className="min-h-screen w-full bg-gradient-to-b from-[#FFFDF5] via-amber-50/40 to-sky-50/50 dark:from-[#191919] dark:via-[#191919] dark:to-[#191919] text-slate-900 dark:text-slate-100 pb-20">
       {/* Live Top HUD Bar */}
       <TopStatusBar
         streak={streak}
@@ -225,6 +234,13 @@ export const AnimationsPlayground: React.FC<AnimationsPlaygroundProps> = ({
                 className="chikoo-press px-4 py-2.5 rounded-2xl bg-gradient-to-b from-amber-400 to-amber-500 text-slate-950 font-black text-xs sm:text-sm shadow-[0_4px_0_#b45309] cursor-pointer"
               >
                 Collect +25 Cookies (Fly to HUD)
+              </button>
+              <button
+                type="button"
+                onClick={(e) => handleFlyXp(e, 20)}
+                className="chikoo-press px-4 py-2.5 rounded-2xl bg-gradient-to-b from-indigo-500 to-violet-600 text-white font-black text-xs sm:text-sm shadow-[0_4px_0_#4338ca] cursor-pointer"
+              >
+                Fly +20 XP
               </button>
               <button
                 type="button"

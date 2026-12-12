@@ -1,6 +1,9 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
+import { haptic } from '../../lib/haptics';
+import OptionBurst from './fx/OptionBurst';
+import { OPT_PRESS } from './fx/optionFx';
 
 interface ToolMatchItem {
   tool: string;
@@ -24,6 +27,8 @@ export default function ToolMatch({ toolMatch, isChecked, onSelect }: ToolMatchP
   const [failedLeft, setFailedLeft] = useState<string[]>([]);
   const [failedRight, setFailedRight] = useState<string[]>([]);
   const [shuffledUseCases, setShuffledUseCases] = useState<string[]>([]);
+  // Most recent correct pair — gets the particle burst.
+  const [justMatched, setJustMatched] = useState<string | null>(null);
 
   useEffect(() => {
     // Shuffling the useCases
@@ -50,6 +55,8 @@ export default function ToolMatch({ toolMatch, isChecked, onSelect }: ToolMatchP
   const checkMatch = (toolName: string, useCaseText: string) => {
     const pair = pairs.find(p => p.tool === toolName);
     if (pair && pair.useCase === useCaseText) {
+      haptic('correct');
+      setJustMatched(toolName);
       const newMatched = [...matched, toolName];
       setMatched(newMatched);
       setLeftSelected(null);
@@ -58,6 +65,7 @@ export default function ToolMatch({ toolMatch, isChecked, onSelect }: ToolMatchP
         onSelect(true);
       }
     } else {
+      haptic('wrong');
       // Mark as failed - reset selection but add a small vibration/vibe-shake or failed flags
       setFailedLeft(prev => [...prev, toolName]);
       setFailedRight(prev => [...prev, useCaseText]);
@@ -94,7 +102,7 @@ export default function ToolMatch({ toolMatch, isChecked, onSelect }: ToolMatchP
 
             let cardClass = 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50 shadow-[0_4px_0_#cbd5e1]';
             if (isMatched) {
-              cardClass = 'bg-green-50 border-emerald-500 text-emerald-800 shadow-[0_4px_0_#10b981] opacity-75';
+              cardClass = 'bg-green-50 border-emerald-500 text-emerald-800 shadow-[0_4px_0_#10b981] opacity-75 opt-fx-pop';
             } else if (isFailed) {
               cardClass = 'bg-rose-50 border-rose-500 text-rose-800 animate-shake';
             } else if (isSelected) {
@@ -107,8 +115,9 @@ export default function ToolMatch({ toolMatch, isChecked, onSelect }: ToolMatchP
                 onClick={() => handleLeftClick(pair.tool)}
                 whileHover={!isMatched && !isFailed ? { scale: 1.02 } : {}}
                 whileTap={!isMatched && !isFailed ? { scale: 0.98 } : {}}
-                className={`w-full p-4 rounded-xl font-display font-black text-xs text-left border-2 flex items-center gap-3 transition-all cursor-pointer ${cardClass}`}
+                className={`w-full p-4 rounded-xl font-display font-black text-xs text-left border-2 flex items-center gap-3 transition-all cursor-pointer relative ${OPT_PRESS} ${cardClass}`}
               >
+                {isMatched && justMatched === pair.tool && <OptionBurst count={6} distance={40} />}
                 <span className="text-xl bg-slate-50 p-1 rounded-md border border-slate-100 shrink-0">
                   {pair.toolEmoji}
                 </span>
@@ -130,7 +139,7 @@ export default function ToolMatch({ toolMatch, isChecked, onSelect }: ToolMatchP
 
             let cardClass = 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50 shadow-[0_4px_0_#cbd5e1]';
             if (isMatched) {
-              cardClass = 'bg-green-50 border-emerald-500 text-emerald-800 shadow-[0_4px_0_#10b981] opacity-75';
+              cardClass = 'bg-green-50 border-emerald-500 text-emerald-800 shadow-[0_4px_0_#10b981] opacity-75 opt-fx-pop';
             } else if (isFailed) {
               cardClass = 'bg-rose-50 border-rose-500 text-rose-850 animate-shake';
             } else if (isSelected) {
@@ -143,8 +152,11 @@ export default function ToolMatch({ toolMatch, isChecked, onSelect }: ToolMatchP
                 onClick={() => handleRightClick(useCase)}
                 whileHover={!isMatched && !isFailed ? { scale: 1.02 } : {}}
                 whileTap={!isMatched && !isFailed ? { scale: 0.98 } : {}}
-                className={`w-full p-4 rounded-xl font-display font-black text-xs text-left border-2 min-h-[58px] transition-all cursor-pointer flex items-center leading-tight ${cardClass}`}
+                className={`w-full p-4 rounded-xl font-display font-black text-xs text-left border-2 min-h-[58px] transition-all cursor-pointer flex items-center leading-tight relative ${OPT_PRESS} ${cardClass}`}
               >
+                {isMatched && justMatched !== null && pairs.find(p => p.tool === justMatched)?.useCase === useCase && (
+                  <OptionBurst count={6} distance={40} />
+                )}
                 {useCase}
               </motion.button>
             );

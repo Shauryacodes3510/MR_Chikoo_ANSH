@@ -10,8 +10,11 @@ import cookiesIcon from '@/cookies.webp';
 import {
   COOKIE_COLLECTED_EVENT,
   COOKIE_TICK_EVENT,
-  getHeldCookieTotal,
-  useHeldCookieTotal,
+  XP_COLLECTED_EVENT,
+  XP_TICK_EVENT,
+  CollectKind,
+  getHeldTotal,
+  useHeldTotal,
 } from './ui/CookieCollectOverlay';
 import { useCountUp } from '../hooks/useCountUp';
 
@@ -59,7 +62,8 @@ function ResourceHUDItem({
   colorClass,
   sparkleColor = "text-amber-400",
   isStreakItem = false,
-  isCookieItem = false
+  isCookieItem = false,
+  collectKind: collectKindProp
 }: {
   id?: string;
   dataHudTarget?: string;
@@ -70,43 +74,47 @@ function ResourceHUDItem({
   sparkleColor?: string;
   isStreakItem?: boolean;
   isCookieItem?: boolean;
+  /** Counter fed by the fly-to-HUD overlay ('cookies' or weekly 'xp'); isCookieItem implies 'cookies'. */
+  collectKind?: CollectKind;
 }) {
-  // Cookies counter: while cookies are still flying (or queued to fly) into the HUD,
+  const collectKind: CollectKind | undefined = isCookieItem ? 'cookies' : collectKindProp;
+  // Cookies / weekly XP: while sprites are still flying (or queued to fly) into the HUD,
   // keep showing the old balance and only tick up once they land.
-  const heldCookies = useHeldCookieTotal();
+  const isCollectItem = collectKind !== undefined;
+  const heldAmount = useHeldTotal(collectKind ?? 'cookies');
   const shownCookieRef = useRef<number>(
-    isCookieItem ? Math.max(0, value - getHeldCookieTotal()) : value
+    collectKind ? Math.max(0, value - getHeldTotal(collectKind)) : value
   );
   // Streak / XP / hearts: start from the last value shown, then count up to the new one.
   const memoKey = id || label;
   const [shownValue, setShownValue] = useState<number>(() => {
-    if (isCookieItem) return value;
+    if (isCollectItem) return value;
     const last = lastShownHudValues.get(memoKey);
     return typeof last === 'number' ? last : value;
   });
   useEffect(() => {
-    if (isCookieItem || shownValue === value) return;
+    if (isCollectItem || shownValue === value) return;
     const t = setTimeout(() => setShownValue(value), RETURN_COUNT_DELAY_MS);
     return () => clearTimeout(t);
-  }, [value, shownValue, isCookieItem]);
+  }, [value, shownValue, isCollectItem]);
   useEffect(() => {
-    if (!isCookieItem) lastShownHudValues.set(memoKey, shownValue);
-  }, [memoKey, shownValue, isCookieItem]);
+    if (!isCollectItem) lastShownHudValues.set(memoKey, shownValue);
+  }, [memoKey, shownValue, isCollectItem]);
 
-  let effectiveValue = isCookieItem ? value : shownValue;
-  if (isCookieItem) {
-    effectiveValue = heldCookies <= 0
+  let effectiveValue = isCollectItem ? value : shownValue;
+  if (isCollectItem) {
+    effectiveValue = heldAmount <= 0
       ? value
       // never above the real balance (spending shows immediately), never below what is
       // already on screen, and never more than `held` cookies behind the real balance
-      : Math.min(value, Math.max(shownCookieRef.current, value - heldCookies));
+      : Math.min(value, Math.max(shownCookieRef.current, value - heldAmount));
     shownCookieRef.current = effectiveValue;
   }
   const animatedValue = useCountUp(
     effectiveValue,
-    isCookieItem ? 750 : 450,
+    isCollectItem ? 750 : 450,
     // The cookie counter must not count up from 0 when the HUD remounts (e.g. after a lesson)
-    { animateOnMount: !isCookieItem }
+    { animateOnMount: !isCollectItem }
   );
   const [bounce, setBounce] = useState(false);
   const [isFlameGrowing, setIsFlameGrowing] = useState(false);
@@ -154,7 +162,9 @@ function ResourceHUDItem({
         window.removeEventListener('CHIKOO_STREAK_INCREASED', handleLessonComplete);
       };
     }
-    if (isCookieItem) {
+    if (collectKind) {
+      const tickEvent = collectKind === 'xp' ? XP_TICK_EVENT : COOKIE_TICK_EVENT;
+      const collectedEvent = collectKind === 'xp' ? XP_COLLECTED_EVENT : COOKIE_COLLECTED_EVENT;
       const handleCookieTick = () => {
         setBounce(true);
         setIsCookieGlowing(true);
@@ -167,7 +177,7 @@ function ResourceHUDItem({
           const rad = (angle * Math.PI) / 180;
           const dist = 20 + Math.random() * 10;
           return {
-            id: `cookie-spark-${Date.now()}-${i}-${Math.random().toString(36).substring(2, 7)}`,
+            id: `${collectKind}-spark-${Date.now()}-${i}-${Math.random().toString(36).substring(2, 7)}`,
             x: Math.cos(rad) * dist,
             y: Math.sin(rad) * dist,
             scale: 0.65 + Math.random() * 0.45,
@@ -177,14 +187,14 @@ function ResourceHUDItem({
         setTimeout(() => setParticles([]), 750);
         setTimeout(() => setIsCookieGlowing(false), 900);
       };
-      window.addEventListener(COOKIE_TICK_EVENT, handleCookieTick);
-      window.addEventListener(COOKIE_COLLECTED_EVENT, handleCookieCollected);
+      window.addEventListener(tickEvent, handleCookieTick);
+      window.addEventListener(collectedEvent, handleCookieCollected);
       return () => {
-        window.removeEventListener(COOKIE_TICK_EVENT, handleCookieTick);
-        window.removeEventListener(COOKIE_COLLECTED_EVENT, handleCookieCollected);
+        window.removeEventListener(tickEvent, handleCookieTick);
+        window.removeEventListener(collectedEvent, handleCookieCollected);
       };
     }
-  }, [isStreakItem, isCookieItem, triggerFlameGrowth]);
+  }, [isStreakItem, collectKind, triggerFlameGrowth]);
 
   useEffect(() => {
     if (isInitialMount.current) {
@@ -196,7 +206,7 @@ function ResourceHUDItem({
     const prevValue = prevValueRef.current;
     prevValueRef.current = effectiveValue;
 
-    if (effectiveValue > prevValue && !isCookieItem) {
+    if (effectiveValue > prevValue && !isCollectItem) {
       const id = Date.now();
       setDelta({ id, amount: effectiveValue - prevValue });
       setTimeout(() => setDelta((d) => (d && d.id === id ? null : d)), 1300);
@@ -223,7 +233,7 @@ function ResourceHUDItem({
         setTimeout(() => setParticles([]), 700);
       }
     }
-  }, [effectiveValue, isStreakItem, isCookieItem, label, triggerFlameGrowth]);
+  }, [effectiveValue, isStreakItem, isCollectItem, label, triggerFlameGrowth]);
 
   return (
     <motion.div
@@ -239,8 +249,10 @@ function ResourceHUDItem({
       transition={{ duration: 0.5, ease: "easeInOut" }}
       onAnimationComplete={() => setBounce(false)}
       className={`relative flex items-center gap-1 cursor-pointer select-none py-1 px-1 rounded-xl transition-all ${
-        isCookieItem && isCookieGlowing
-          ? 'bg-amber-100/90 dark:bg-amber-900/40 ring-2 ring-amber-400/80 shadow-[0_0_16px_rgba(245,158,11,0.45)]'
+        isCollectItem && isCookieGlowing
+          ? collectKind === 'xp'
+            ? 'bg-indigo-100/90 dark:bg-indigo-900/40 ring-2 ring-indigo-400/80 shadow-[0_0_16px_rgba(99,102,241,0.45)]'
+            : 'bg-amber-100/90 dark:bg-amber-900/40 ring-2 ring-amber-400/80 shadow-[0_0_16px_rgba(245,158,11,0.45)]'
           : ''
       }`}
       title={label}
@@ -254,7 +266,7 @@ function ResourceHUDItem({
               initial={{ opacity: 0, y: -6, scale: 0.7 }}
               animate={{ opacity: [0, 1, 1, 0], y: [-6, 6, 10, 16], scale: [0.7, 1.15, 1, 1] }}
               transition={{ duration: 1.4, times: [0, 0.2, 0.7, 1], ease: 'easeOut' }}
-              className={`whitespace-nowrap text-[13px] font-black px-2 py-0.5 rounded-full bg-white/95 dark:bg-[#172033] shadow-md ${colorClass}`}
+              className={`whitespace-nowrap text-[13px] font-black px-2 py-0.5 rounded-full bg-white/95 dark:bg-[#242424] shadow-md ${colorClass}`}
             >
               +{delta.amount}
             </motion.span>
@@ -367,7 +379,7 @@ function TopStatusBar({
       <div className="flex items-center max-w-lg w-full justify-center pointer-events-auto relative" ref={dropdownRef}>
         
         {/* Floating Glass Resources HUD Container */}
-        <div className="w-full h-11 px-3 rounded-[22px] bg-white/75 dark:bg-[#172033]/95 backdrop-blur-xl border border-white/60 dark:border-[rgba(226,232,240,0.14)] shadow-[0_8px_32px_0_rgba(31,38,135,0.06)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)] flex items-center justify-between gap-0.5 relative">
+        <div className="w-full h-11 px-3 rounded-[22px] bg-white/75 dark:bg-[#242424]/95 backdrop-blur-xl border border-white/60 dark:border-[rgba(226,232,240,0.14)] shadow-[0_8px_32px_0_rgba(31,38,135,0.06)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)] flex items-center justify-between gap-0.5 relative">
           
           {/* 1. World Flag / Globe (AI - Blue) - Toggleable dropdown */}
           <motion.div 
@@ -478,6 +490,8 @@ function TopStatusBar({
           <div>
             <ResourceHUDItem 
               id="tour-weekly-xp"
+              dataHudTarget="xp"
+              collectKind="xp"
               icon={
                 <Zap size={16} className="fill-indigo-500 text-indigo-500" />
               }
@@ -521,7 +535,7 @@ function TopStatusBar({
               initial={{ opacity: 0, y: -10, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.95 }}
-              className="absolute top-[50px] left-0 right-0 mx-auto w-[94%] bg-white/95 dark:bg-[#172033]/98 backdrop-blur-xl border border-slate-200/80 dark:border-[rgba(226,232,240,0.14)] rounded-2xl shadow-[0_16px_36px_rgba(0,0,0,0.15)] dark:shadow-[0_16px_36px_rgba(0,0,0,0.55)] p-3.5 flex flex-col gap-1.5 z-[210] pointer-events-auto"
+              className="absolute top-[50px] left-0 right-0 mx-auto w-[94%] bg-white/95 dark:bg-[#242424]/98 backdrop-blur-xl border border-slate-200/80 dark:border-[rgba(226,232,240,0.14)] rounded-2xl shadow-[0_16px_36px_rgba(0,0,0,0.15)] dark:shadow-[0_16px_36px_rgba(0,0,0,0.55)] p-3.5 flex flex-col gap-1.5 z-[210] pointer-events-auto"
             >
               {worlds && worlds.length > 0 && (
               <>
@@ -551,8 +565,8 @@ function TopStatusBar({
                         isSelected
                           ? 'bg-gradient-to-r from-blue-500 to-indigo-600 border-indigo-600 text-white font-extrabold shadow-sm'
                           : isUnlocked
-                          ? 'bg-slate-50 dark:bg-[#243149] hover:bg-slate-100 dark:hover:bg-[#2e3e5c] border-slate-100 dark:border-slate-700/60 text-slate-800 dark:text-slate-100'
-                          : 'bg-slate-50/50 dark:bg-[#172033]/60 border-slate-100/50 dark:border-slate-800/40 text-slate-400 dark:text-slate-500 cursor-not-allowed opacity-60'
+                          ? 'bg-slate-50 dark:bg-[#303030] hover:bg-slate-100 dark:hover:bg-[#2e3e5c] border-slate-100 dark:border-slate-700/60 text-slate-800 dark:text-slate-100'
+                          : 'bg-slate-50/50 dark:bg-[#242424]/60 border-slate-100/50 dark:border-slate-800/40 text-slate-400 dark:text-slate-500 cursor-not-allowed opacity-60'
                       }`}
                     >
                       <div className="flex items-center gap-2 min-w-0">

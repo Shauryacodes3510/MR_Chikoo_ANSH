@@ -325,7 +325,7 @@
   background: #ffffff !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  border-bottom: 1px solid rgba(226, 232, 240, 0.8) !important;
+  border-bottom: 1px solid rgba(239, 239, 239, 0.8) !important;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03) !important;
 }
 
@@ -342,7 +342,7 @@
   background: rgba(248, 250, 252, 0.92) !important;
   backdrop-filter: blur(6px) !important;
   -webkit-backdrop-filter: blur(6px) !important;
-  border: 1px solid rgba(226, 232, 240, 0.8) !important;
+  border: 1px solid rgba(239, 239, 239, 0.8) !important;
   box-shadow: 0 1.5px 4px rgba(15, 23, 42, 0.02) !important;
 }
 
@@ -531,27 +531,54 @@
    ========================================================================== */
 html.dark {
   color-scheme: dark;
-  --surface-deep-navy: #172033;
-  --surface-elevated: #243149;
-  --surface-muted-border: rgba(226, 232, 240, 0.14);
+  --surface-deep-navy: #242424;
+  --surface-elevated: #303030;
+  --surface-muted-border: rgba(239, 239, 239, 0.14);
+
+  /* Warm neutral greys in dark mode (instead of Tailwind's blue-tinted slate/gray).
+     Tailwind v4 utilities read these variables, so every dark:bg-slate-900,
+     dark:border-slate-700, dark:text-slate-300 … picks them up. Light mode is untouched. */
+  --color-slate-50: #ffffff;
+  --color-slate-100: #f8f8f8;
+  --color-slate-200: #f2f2f2;
+  --color-slate-300: #e5e5e5;
+  --color-slate-400: #c4c4c4;
+  --color-slate-500: #9b9b9b;
+  --color-slate-600: #5a5a5a;
+  --color-slate-700: #3b3b3b;
+  --color-slate-800: #2b2b2b;
+  --color-slate-900: #212121;
+  --color-slate-950: #141414;
+
+  --color-gray-50: #ffffff;
+  --color-gray-100: #f8f8f8;
+  --color-gray-200: #f2f2f2;
+  --color-gray-300: #e5e5e5;
+  --color-gray-400: #c4c4c4;
+  --color-gray-500: #9b9b9b;
+  --color-gray-600: #5a5a5a;
+  --color-gray-700: #3b3b3b;
+  --color-gray-800: #2b2b2b;
+  --color-gray-900: #212121;
+  --color-gray-950: #141414;
 }
 
 html.dark body {
-  background-color: #0b0f19;
-  color: #f1f5f9;
+  background-color: #191919;
+  color: #ffffff;
 }
 
 html.dark #root {
-  background-color: #0b0f19;
+  background-color: #191919;
 }
 
 /* Dark mode overrides for high visibility profile and views */
 html.dark .bg-slate-50\/20 {
-  background-color: rgba(15, 23, 42, 0.4) !important;
+  background-color: rgba(25, 25, 25, 0.4) !important;
 }
 
 html.dark #profile-view {
-  background-color: #0b0f19 !important;
+  background-color: #191919 !important;
 }
 
 /* Theme transitions: only apply during explicit theme toggle class */
@@ -563,49 +590,49 @@ html.theme-transition header {
 }
 
 html.dark .glass-panel {
-  background: rgba(23, 32, 51, 0.92) !important;
-  border-color: rgba(226, 232, 240, 0.14) !important;
+  background: rgba(36, 36, 36, 0.92) !important;
+  border-color: rgba(239, 239, 239, 0.14) !important;
   box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.35) !important;
   transform: translateZ(0);
 }
 
 html.dark .glass-panel-hover:hover {
-  background: rgba(36, 49, 73, 0.98) !important;
-  border-color: rgba(226, 232, 240, 0.22) !important;
+  background: rgba(48, 48, 48, 0.98) !important;
+  border-color: rgba(239, 239, 239, 0.22) !important;
   box-shadow: 0 10px 25px 0 rgba(0, 0, 0, 0.45) !important;
 }
 
 html.dark .glass-header {
-  background: #172033 !important;
-  border-bottom: 1px solid rgba(226, 232, 240, 0.14) !important;
+  background: #242424 !important;
+  border-bottom: 1px solid rgba(239, 239, 239, 0.14) !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
 }
 
 html.dark .glass-dock {
-  background: rgba(23, 32, 51, 0.9) !important;
-  border-top: 1px solid rgba(226, 232, 240, 0.14) !important;
+  background: rgba(36, 36, 36, 0.9) !important;
+  border-top: 1px solid rgba(239, 239, 239, 0.14) !important;
   box-shadow: 0 -1px 12px rgba(0, 0, 0, 0.25) !important;
   transform: translateZ(0);
 }
 
 html.dark .glass-badge {
-  background: rgba(36, 49, 73, 0.92) !important;
-  border: 1px solid rgba(226, 232, 240, 0.14) !important;
-  color: #f1f5f9 !important;
+  background: rgba(48, 48, 48, 0.92) !important;
+  border: 1px solid rgba(239, 239, 239, 0.14) !important;
+  color: #ffffff !important;
 }
 
 /* Custom dark scrollbar */
 html.dark ::-webkit-scrollbar-track {
-  background: #0b0f19;
+  background: #191919;
 }
 
 html.dark ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #303030;
   border-radius: 9999px;
 }
 
 html.dark ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #454545;
 }
 
 /* --- Gamified Landing & Skills Test Styles --- */
@@ -946,5 +973,106 @@ html.dark ::-webkit-scrollbar-thumb:hover {
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Option-level answer feedback (exercises/fx)
+   Transform/opacity animations only.
+   ========================================================================== */
+@keyframes optFxPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+.opt-fx-pop {
+  animation: optFxPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes optFxGlow {
+  0% { opacity: 0; }
+  30% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+.opt-fx-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 3px rgb(16 185 129 / 0.55), inset 0 0 18px rgb(52 211 153 / 0.35), 0 0 18px 2px rgb(16 185 129 / 0.35);
+  opacity: 0;
+  animation: optFxGlow 0.9s ease-out forwards;
+}
+
+@keyframes optFxReveal {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+.opt-fx-reveal {
+  animation: optFxReveal 0.9s ease-in-out 3;
+}
+
+@keyframes optFxBadgeIn {
+  0% { transform: scale(0) rotate(-25deg); opacity: 0; }
+  60% { transform: scale(1.15) rotate(0deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.opt-fx-badge-in {
+  animation: optFxBadgeIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.opt-fx-burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  margin: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+@keyframes optFxParticle {
+  0% { transform: translate(0, 0) scale(0.4); opacity: 1; }
+  65% { opacity: 1; }
+  100% { transform: translate(var(--tx, 0), var(--ty, 0)) scale(0.7); opacity: 0; }
+}
+.opt-fx-particle {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: optFxParticle 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+.opt-fx-particle-green { background-color: #34d399; }
+.opt-fx-particle-yellow { background-color: #fcd34d; }
+
+.opt-fx-press:not(:disabled):active {
+  translate: 0 3px;
+  box-shadow: 0 2px 0 rgb(148 163 184 / 0.45);
+}
+.dark .opt-fx-press:not(:disabled):active {
+  box-shadow: 0 2px 0 rgb(0 0 0 / 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opt-fx-pop,
+  .opt-fx-reveal,
+  .opt-fx-badge-in {
+    animation: none !important;
+  }
+  .opt-fx-glow::after {
+    animation: none !important;
+    opacity: 0.6;
+  }
+  .opt-fx-burst {
+    display: none;
+  }
+  .opt-fx-press:not(:disabled):active {
+    translate: none;
   }
 }

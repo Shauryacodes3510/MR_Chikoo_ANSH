@@ -1,7 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { soundManager } from '../../lib/sounds';
+import { haptic } from '../../lib/haptics';
 
 /**
  * LessonWarpLoader: the full-screen lesson loader (clean, Duolingo-style).
@@ -11,21 +12,24 @@ import { soundManager } from '../../lib/sounds';
  * LessonTransition.tsx, which drives `progress` and `phase`.
  *
  * phase:
- *  - 'loading' : Chikoo bounces, the thick progress bar fills, tips rotate
- *  - 'launch'  : Chikoo does a happy hop
- *  - 'reveal'  : the screen fades out, uncovering the lesson underneath
+ *  - 'loading' : Chikoo bounces, a "level card" (kicker + title) flips in,
+ *                the thick progress bar fills, tips rotate
+ *  - 'launch'  : Chikoo squashes (anticipation) and hops, the card pulses
+ *  - 'reveal'  : the loader shrinks away as a circle centred on Chikoo,
+ *                uncovering the lesson underneath (plain fade under
+ *                prefers-reduced-motion or when clip-path isn't supported)
  *
- * Only transform/opacity animations, so it stays smooth on low-end phones.
+ * Only transform/opacity/clip-path animations, so it stays smooth on low-end phones.
  */
 
 export type WarpPhase = 'loading' | 'launch' | 'reveal';
 
-/** Minimum time the loader stays up so the title can actually be read. */
-export const WARP_MIN_DWELL_MS = 350;
-/** Rocket dives in + flash covers the screen. onReady fires at the end of this. */
-export const WARP_LAUNCH_MS = 160;
-/** Flash fades away to uncover the lesson. onFinished fires at the end of this. */
-export const WARP_REVEAL_MS = 220;
+/** Minimum time the loader stays up so the level card can actually be read. */
+export const WARP_MIN_DWELL_MS = 800;
+/** Chikoo's anticipation squash + hop. onReady fires at the end of this. */
+export const WARP_LAUNCH_MS = 180;
+/** Circular wipe (or fade) uncovering the lesson. onFinished fires at the end of this. */
+export const WARP_REVEAL_MS = 350;
 
 export const CHIKOO_PILOT_URL = '/heading_aibo.webp';
 
@@ -66,10 +70,35 @@ const rnd = (i: number, salt: number) => {
 };
 
 const STREAK_COUNT = 30;
-// Hoisted so the keyframes don't restart when phase goes launch -> reveal.
-const ROCKET_DIVE = { opacity: [1, 1, 0], scale: [1, 1.15, 0.08], y: [0, 8, -24] };
-const RING_COUNT = 6;
-const SHARD_COUNT = 12;
+// Launch hop: quick squash (anticipation) -> stretch up -> land.
+const LAUNCH_HOP = {
+  y: [0, 5, -44, 0],
+  scaleY: [1, 0.84, 1.1, 1],
+  scaleX: [1, 1.12, 0.94, 1],
+};
+const LAUNCH_HOP_TIMES = [0, 0.28, 0.68, 1];
+const AT_REST = { y: 0, scaleX: 1, scaleY: 1, rotate: 0 };
+
+/** True when the browser can render (and thus animate) a circle() clip-path. */
+const supportsClipCircle = (() => {
+  try {
+    return (
+      typeof CSS !== 'undefined' &&
+      typeof CSS.supports === 'function' &&
+      (CSS.supports('clip-path', 'circle(10px at 10px 10px)') ||
+        CSS.supports('-webkit-clip-path', 'circle(10px at 10px 10px)'))
+    );
+  } catch {
+    return false;
+  }
+})();
+
+interface WipeGeometry {
+  x: number;
+  y: number;
+  /** Radius that just covers the farthest corner of the loader. */
+  r: number;
+}
 
 const statusFor = (pct: number) => {
   if (pct < 40) return 'Fuelling the rocket';
@@ -119,20 +148,58 @@ export const LessonWarpLoader: React.FC<LessonWarpLoaderProps> = ({
 
   const leaving = phase === 'reveal';
   const hopping = phase === 'launch';
+  const useWipe = !reduced && supportsClipCircle;
+
+  // Measure where Chikoo sits so the circular wipe closes in on him.
+  const rootRef = useRef<HTMLDivElement>(null);
+  const mascotRef = useRef<HTMLDivElement>(null);
+  const [wipe, setWipe] = useState<WipeGeometry | null>(null);
+  useLayoutEffect(() => {
+    // Measure once at launch (or at reveal if launch was skipped) so the
+    // wipe's keyframes stay stable and never restart mid-animation.
+    if (!useWipe || phase === 'loading' || (phase === 'reveal' && wipe)) return;
+    const root = rootRef.current;
+    const mascot = mascotRef.current;
+    if (!root || !mascot) return;
+    const rb = root.getBoundingClientRect();
+    const mb = mascot.getBoundingClientRect();
+    const x = mb.left + mb.width / 2 - rb.left;
+    const y = mb.top + mb.height / 2 - rb.top;
+    const r = Math.ceil(
+      Math.max(Math.hypot(x, y), Math.hypot(rb.width - x, y), Math.hypot(x, rb.height - y), Math.hypot(rb.width - x, rb.height - y)) + 8
+    );
+    setWipe({ x, y, r });
+  }, [phase, useWipe]);
+
+  const rootAnimate = leaving
+    ? useWipe
+      ? {
+          opacity: 1,
+          clipPath: wipe
+            ? [`circle(${wipe.r}px at ${wipe.x}px ${wipe.y}px)`, `circle(0px at ${wipe.x}px ${wipe.y}px)`]
+            : ['circle(150% at 50% 40%)', 'circle(0% at 50% 40%)'],
+        }
+      : { opacity: 0 }
+    : { opacity: 1 };
+  const rootTransition = leaving
+    ? { duration: WARP_REVEAL_MS / 1000, ease: useWipe ? ([0.55, 0, 0.9, 0.4] as const) : ('easeOut' as const) }
+    : { duration: 0.18, ease: 'easeOut' as const };
 
   return (
     <motion.div
+      ref={rootRef}
       initial={{ opacity: 0 }}
-      animate={{ opacity: leaving ? 0 : 1 }}
-      transition={{ duration: leaving ? WARP_REVEAL_MS / 1000 : 0.18, ease: 'easeOut' }}
-      className={`absolute inset-0 flex flex-col items-center bg-white dark:bg-[#0b0f19] text-slate-800 dark:text-white select-none ${className}`}
+      animate={rootAnimate}
+      transition={rootTransition}
+      className={`absolute inset-0 flex flex-col items-center bg-white dark:bg-[#191919] text-slate-800 dark:text-white select-none ${className}`}
+      style={leaving && useWipe ? { willChange: 'clip-path' } : undefined}
       role="status"
       aria-live="polite"
       aria-label={`Loading ${title}, ${pct} percent`}
     >
       <div className="flex-1 w-full max-w-[400px] flex flex-col items-center justify-center px-8">
         {/* Bouncing Chikoo + squashing shadow */}
-        <div className="relative w-36 h-40 flex items-end justify-center">
+        <div ref={mascotRef} className="relative w-36 h-40 flex items-end justify-center">
           <motion.img
             src={CHIKOO_PILOT_URL}
             alt=""
@@ -142,7 +209,11 @@ export const LessonWarpLoader: React.FC<LessonWarpLoaderProps> = ({
               error
                 ? { y: 0, rotate: [0, -6, 6, 0] }
                 : hopping
-                ? { y: [0, -46, 0], scale: [1, 1.08, 1] }
+                ? reduced
+                  ? AT_REST
+                  : LAUNCH_HOP
+                : leaving
+                ? AT_REST
                 : reduced
                 ? { y: 0 }
                 : { y: [0, -26, 0], scaleY: [1, 1.04, 0.94, 1], scaleX: [1, 0.97, 1.05, 1] }
@@ -151,23 +222,60 @@ export const LessonWarpLoader: React.FC<LessonWarpLoaderProps> = ({
               error
                 ? { duration: 0.6, repeat: Infinity, repeatDelay: 1.2 }
                 : hopping
-                ? { duration: WARP_LAUNCH_MS / 1000, ease: 'easeOut' }
+                ? { duration: WARP_LAUNCH_MS / 1000, times: LAUNCH_HOP_TIMES, ease: 'easeOut' }
+                : leaving
+                ? { duration: 0.12 }
                 : { duration: 0.75, repeat: Infinity, ease: 'easeInOut' }
             }
             style={{ transformOrigin: '50% 100%' }}
           />
           <motion.div
             className="absolute bottom-0 w-20 h-3 rounded-[50%] bg-slate-900/10 dark:bg-black/40"
-            animate={reduced || error ? { scaleX: 1 } : { scaleX: [1, 0.6, 1], opacity: [0.9, 0.5, 0.9] }}
-            transition={{ duration: 0.75, repeat: Infinity, ease: 'easeInOut' }}
+            animate={
+              reduced || error || leaving
+                ? { scaleX: 1, opacity: 0.9 }
+                : hopping
+                ? { scaleX: [1, 1.15, 0.55, 1], opacity: [0.9, 1, 0.45, 0.9] }
+                : { scaleX: [1, 0.6, 1], opacity: [0.9, 0.5, 0.9] }
+            }
+            transition={
+              hopping
+                ? { duration: WARP_LAUNCH_MS / 1000, times: LAUNCH_HOP_TIMES, ease: 'easeOut' }
+                : { duration: 0.75, repeat: reduced || error || leaving ? 0 : Infinity, ease: 'easeInOut' }
+            }
           />
         </div>
 
-        {/* Kicker + title */}
-        {kicker && (
-          <p className="mt-6 text-[11px] font-black uppercase tracking-[0.16em] text-slate-400 dark:text-slate-500">{kicker}</p>
-        )}
-        <h1 className="mt-1.5 text-center font-display font-black text-[22px] leading-tight tracking-tight line-clamp-2">{title}</h1>
+        {/* Level card: kicker + title, dealt in like a new card */}
+        <div className="mt-5 w-full" style={{ perspective: 900 }}>
+          <motion.div
+            initial={reduced ? { opacity: 0 } : { opacity: 0, rotateX: -80, y: -28, scale: 0.9 }}
+            animate={
+              hopping && !reduced
+                ? { opacity: 1, rotateX: 0, y: 0, scale: [1, 1.05, 1] }
+                : { opacity: 1, rotateX: 0, y: 0, scale: 1 }
+            }
+            transition={
+              reduced
+                ? { duration: 0.2 }
+                : hopping
+                ? { duration: WARP_LAUNCH_MS / 1000, ease: 'easeOut' }
+                : { type: 'spring', stiffness: 260, damping: 18, mass: 0.8, delay: 0.12, opacity: { duration: 0.15, delay: 0.12 } }
+            }
+            style={{ transformOrigin: '50% 0%', borderColor: theme.core }}
+            className="relative w-full rounded-3xl border-2 border-b-[5px] bg-white dark:bg-[#2a2928] px-5 pt-4 pb-4 text-center"
+          >
+            {kicker && (
+              <span
+                className="inline-block px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-[0.14em] text-white"
+                style={{ background: `linear-gradient(90deg, ${theme.core}, ${theme.mid})` }}
+              >
+                {kicker}
+              </span>
+            )}
+            <h1 className={`${kicker ? 'mt-2' : ''} font-display font-black text-[21px] leading-tight tracking-tight line-clamp-2`}>{title}</h1>
+          </motion.div>
+        </div>
 
         {error ? (
           <div className="mt-7 w-full text-center">
@@ -195,7 +303,7 @@ export const LessonWarpLoader: React.FC<LessonWarpLoaderProps> = ({
           </div>
         ) : (
           /* Thick progress bar */
-          <div className="mt-7 w-full h-4 rounded-full bg-slate-100 dark:bg-white/10 overflow-hidden">
+          <div className="mt-6 w-full h-4 rounded-full bg-slate-100 dark:bg-white/10 overflow-hidden">
             <motion.div
               className="relative h-full rounded-full"
               style={{ background: `linear-gradient(90deg, ${theme.core}, ${theme.mid})` }}
@@ -264,6 +372,7 @@ const DemoRun: React.FC<{ mode: DemoMode; onDone: () => void; fullScreen?: boole
               soundManager.play('pop');
             } catch (_) {}
           }
+          haptic('tap');
           setPhase('launch');
           add(() => {
             setRevealed(true);

@@ -154,7 +154,7 @@ export default function CelebrationCenter() {
   };
 
   return (
-    <div className="bg-white/80 dark:bg-[#172033]/90 backdrop-blur-md rounded-3xl border border-slate-200/50 dark:border-slate-800 p-5.5 space-y-6 shadow-sm transition-colors">
+    <div className="bg-white/80 dark:bg-[#242424]/90 backdrop-blur-md rounded-3xl border border-slate-200/50 dark:border-slate-800 p-5.5 space-y-6 shadow-sm transition-colors">
       {/* Celebration Header Block */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-100 dark:border-slate-800 pb-4 gap-4">
         <div>

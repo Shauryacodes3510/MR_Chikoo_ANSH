@@ -1,5 +1,7 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
+import OptionBurst from './fx/OptionBurst';
+import CorrectRevealBadge from './fx/CorrectRevealBadge';
+import { OPT_CORRECT_FX, OPT_REVEAL_FX, useDelayedFlag } from './fx/optionFx';
 
 interface Option {
   id: string;
@@ -28,6 +30,10 @@ export default function ScenarioQuest({
   selectedOption,
   isChecked
 }: ScenarioQuestProps) {
+  const pickedBest = isChecked && !!selectedOption?.is_best;
+  // After a wrong pick, let the shake land before revealing the best choice.
+  const revealReady = useDelayedFlag(isChecked && !!selectedOption && !selectedOption.is_best);
+
   return (
     <div className="space-y-8">
       <div className="bg-white border-2 border-gray-100 rounded-3xl p-6 shadow-sm">
@@ -46,6 +52,7 @@ export default function ScenarioQuest({
       <div className="grid grid-cols-1 gap-4">
         {options.map((option, idx) => {
           const isThisSelected = selectedOption?.id === option.id;
+          const showBest = isChecked && option.is_best && (isThisSelected || revealReady);
 
           return (
             <motion.button
@@ -55,19 +62,19 @@ export default function ScenarioQuest({
               whileTap={!isChecked ? { scale: 0.98 } : {}}
               animate={
                 isChecked 
-                  ? option.is_best 
-                    ? { scale: [1, 1.02, 1] } 
-                    : isThisSelected && !option.is_best 
-                      ? { x: [-4, 4, -4, 4, 0] } 
-                      : {}
+                  ? isThisSelected && !option.is_best 
+                    ? { x: [-4, 4, -4, 4, 0] } 
+                    : {}
                   : {}
               }
               transition={{ duration: 0.4, x: { type: "tween", duration: 0.4 } }}
-              className={`card-3d text-left p-6 transition-opacity duration-300 ${
+              className={`card-3d relative overflow-hidden text-left p-6 transition-opacity duration-300 ${
                 isThisSelected ? 'card-3d-selected' : ''
-              } ${isChecked ? (option.is_best ? 'border-duo-green bg-green-50 shadow-[0_4px_0_#58A700]' : isThisSelected ? 'border-aibo-red-500 bg-red-50 shadow-[0_4px_0_#8C1A1A] opacity-50' : 'opacity-30') : ''}`}
+              } ${isChecked ? (showBest ? `border-duo-green bg-green-50 shadow-[0_4px_0_#58A700] ${isThisSelected ? OPT_CORRECT_FX : OPT_REVEAL_FX}` : option.is_best ? '' : isThisSelected ? 'border-aibo-red-500 bg-red-50 shadow-[0_4px_0_#8C1A1A] opacity-50' : 'opacity-30') : ''}`}
             >
               <p className="font-display font-bold text-lg">{option.text}</p>
+              {pickedBest && isThisSelected && <OptionBurst />}
+              {showBest && !isThisSelected && <CorrectRevealBadge />}
               {isChecked && isThisSelected && (
                 <motion.p 
                   initial={{ height: 0, opacity: 0 }}

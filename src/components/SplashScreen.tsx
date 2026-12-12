@@ -62,7 +62,7 @@ export const SplashScreen = memo(function SplashScreen({
   return (
     <motion.div
       id="splash-screen-container"
-      className="fixed inset-0 w-full h-[100dvh] select-none z-[999999] overflow-hidden m-0 p-0 bg-white dark:bg-[#0b0f19]"
+      className="fixed inset-0 w-full h-[100dvh] select-none z-[999999] overflow-hidden m-0 p-0 bg-white dark:bg-[#191919]"
       initial={{ opacity: 1 }}
       animate={{ opacity: isExiting ? 0 : 1 }}
       transition={{ duration: 0.35, ease: "easeInOut" }}

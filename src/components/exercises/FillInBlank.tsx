@@ -1,5 +1,8 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
+import { Check } from 'lucide-react';
+import OptionBurst from './fx/OptionBurst';
+import { OPT_REVEAL_FX, useDelayedFlag } from './fx/optionFx';
 
 interface FillInBlankProps {
   sentence?: string;
@@ -21,6 +24,8 @@ export default function FillInBlank({
   isCorrect
 }: FillInBlankProps) {
   const safeSentence = typeof sentence === 'string' ? sentence : '';
+  // After a wrong pick, let the shake land before revealing the right word.
+  const revealReady = useDelayedFlag(isChecked && !isCorrect);
 
   // Split by [BLANK] or any sequence of underscores (e.g. "_______" or "___")
   const parts = useMemo(() => {
@@ -75,8 +80,10 @@ export default function FillInBlank({
               : 'bg-white border-2 border-slate-200 text-slate-700 hover:text-slate-950 hover:border-purple-300 hover:bg-slate-50 shadow-[0_6px_0_#f1f5f9] active:translate-y-1 active:shadow-[0_2px_0_#f1f5f9]';
 
             if (isChecked) {
-              if (isThisCorrect) {
-                stateClasses = 'bg-emerald-50 border-2.5 border-emerald-400 text-emerald-900 shadow-[0_6px_0_#a7f3d0] ring-4 ring-emerald-100';
+              if (isThisCorrect && (isCorrect || revealReady)) {
+                stateClasses = `bg-emerald-50 border-2.5 border-emerald-400 text-emerald-900 shadow-[0_6px_0_#a7f3d0] ring-4 ring-emerald-100 ${isCorrect ? 'opt-fx-glow' : OPT_REVEAL_FX}`;
+              } else if (isThisCorrect) {
+                stateClasses = 'bg-white border-2 border-slate-200 text-slate-700 shadow-[0_6px_0_#f1f5f9]';
               } else if (isThisSelected && !isCorrect) {
                 stateClasses = 'bg-rose-50 border-2.5 border-rose-400 text-rose-900 shadow-[0_6px_0_#fecdd3] ring-4 ring-rose-100 opacity-85';
               } else {
@@ -93,7 +100,7 @@ export default function FillInBlank({
                 whileTap={!isChecked ? { y: 2, scale: 0.96 } : {}}
                 animate={
                   isChecked 
-                    ? isThisCorrect 
+                    ? isThisCorrect && isCorrect
                       ? { scale: [1, 1.05, 1], y: [0, -3, 0] } 
                       : isThisSelected && !isCorrect 
                         ? { x: [-5, 5, -5, 5, 0] } 
@@ -101,9 +108,15 @@ export default function FillInBlank({
                     : {}
                 }
                 transition={{ duration: 0.4, x: { type: "tween", duration: 0.4 } }}
-                className={`px-8 py-4 sm:px-10 sm:py-5 rounded-full font-display font-black text-base sm:text-lg transition-all cursor-pointer border-2 ${stateClasses}`}
+                className={`relative inline-flex items-center gap-2 px-8 py-4 sm:px-10 sm:py-5 rounded-full font-display font-black text-base sm:text-lg transition-all cursor-pointer border-2 ${stateClasses}`}
               >
+                {isChecked && isThisSelected && isThisCorrect && isCorrect && <OptionBurst count={7} distance={48} />}
                 {option}
+                {isChecked && isThisCorrect && !isCorrect && revealReady && (
+                  <span aria-label="Correct answer" className="opt-fx-badge-in w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <Check className="w-4 h-4" strokeWidth={3.5} />
+                  </span>
+                )}
               </motion.button>
             );
           })}

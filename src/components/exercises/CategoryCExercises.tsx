@@ -6,6 +6,9 @@ import {
   HelpCircle, Volume2, Image as ImageIcon, 
   Trash2, MapPin
 } from 'lucide-react';
+import OptionBurst from './fx/OptionBurst';
+import CorrectRevealBadge from './fx/CorrectRevealBadge';
+import { OPT_CORRECT_FX, OPT_PRESS, OPT_REVEAL_FX, useDelayedFlag } from './fx/optionFx';
 
 // ==========================================
 // C7 — Sequence Builder
@@ -163,6 +166,8 @@ export function C8TapCorrectObject({
   selectedOption,
   items 
 }: C8TapCorrectObjectProps) {
+  // After a wrong pick, let the shake land before revealing the right object.
+  const revealReady = useDelayedFlag(isChecked && !isCorrect);
 
   // Helper to extract image URL for option at index idx
   const getOptionImage = (option: string, idx: number): string | null => {
@@ -210,9 +215,11 @@ export function C8TapCorrectObject({
               iconBoxClass = "bg-amber-500 border-amber-400 text-white";
             }
             if (isChecked) {
-              if (isAnswerCorrect) {
-                cardClass = "bg-emerald-50 border-2 border-emerald-400 text-emerald-900 shadow-[0_5px_0_#a7f3d0] ring-4 ring-emerald-100";
+              if (isAnswerCorrect && (isSelected || revealReady)) {
+                cardClass = `bg-emerald-50 border-2 border-emerald-400 text-emerald-900 shadow-[0_5px_0_#a7f3d0] ring-4 ring-emerald-100 ${isSelected ? OPT_CORRECT_FX : OPT_REVEAL_FX}`;
                 iconBoxClass = "bg-emerald-500 border-emerald-400 text-white";
+              } else if (isAnswerCorrect) {
+                cardClass = "bg-white border-2 border-slate-200 text-slate-700 shadow-[0_5px_0_#f1f5f9]";
               } else if (isSelected) {
                 cardClass = "bg-rose-50 border-2 border-rose-400 text-rose-900 shadow-[0_5px_0_#fecdd3] ring-4 ring-rose-100 opacity-80 animate-shake";
                 iconBoxClass = "bg-rose-500 border-rose-400 text-white";
@@ -235,9 +242,11 @@ export function C8TapCorrectObject({
                   soundManager.play('click');
                 }}
                 whileHover={!isChecked ? { scale: 1.025, y: -2 } : {}}
-                whileTap={!isChecked ? { scale: 0.975, y: 1 } : {}}
-                className={`flex flex-col items-center justify-between p-3.5 min-h-[150px] sm:min-h-[170px] rounded-[1.8rem] border transition-all cursor-pointer relative overflow-hidden ${cardClass}`}
+                whileTap={!isChecked ? { scale: 0.98 } : {}}
+                className={`flex flex-col items-center justify-between p-3.5 min-h-[150px] sm:min-h-[170px] rounded-[1.8rem] border transition-all cursor-pointer relative overflow-hidden ${OPT_PRESS} ${cardClass}`}
               >
+                {isChecked && isSelected && isAnswerCorrect && <OptionBurst />}
+                {isChecked && isAnswerCorrect && !isSelected && revealReady && <CorrectRevealBadge />}
                 {imgUrl ? (
                   <div className="w-full h-24 sm:h-28 rounded-2xl overflow-hidden bg-slate-50 flex items-center justify-center p-1.5 border border-slate-100 shadow-inner group-hover:scale-105 transition-transform mb-2">
                     <img 
@@ -1234,6 +1243,8 @@ export function C18AudioQuiz({
   onSelect, 
   selectedOption 
 }: C18AudioQuizProps) {
+  // After a wrong pick, let the shake land before revealing the right answer.
+  const revealReady = useDelayedFlag(isChecked && !isCorrect);
   const [isPlaying, setIsPlaying] = useState(false);
   const audioTimerRef = useRef<any>(null);
   const audioElementRef = useRef<HTMLAudioElement | null>(null);
@@ -1355,8 +1366,10 @@ export function C18AudioQuiz({
             }
 
             if (isChecked) {
-              if (isCorrectOption) {
-                optionStyle = "bg-emerald-50 border-2 border-emerald-400 text-emerald-900 shadow-[0_5px_0_#a7f3d0] ring-4 ring-emerald-100 font-bold";
+              if (isCorrectOption && (isSelected || revealReady)) {
+                optionStyle = `bg-emerald-50 border-2 border-emerald-400 text-emerald-900 shadow-[0_5px_0_#a7f3d0] ring-4 ring-emerald-100 font-bold ${isSelected ? OPT_CORRECT_FX : OPT_REVEAL_FX}`;
+              } else if (isCorrectOption) {
+                optionStyle = "bg-white border-2 border-slate-200 text-slate-700 shadow-[0_5px_0_#f1f5f9]";
               } else if (isSelected) {
                 optionStyle = "bg-rose-50 border-2 border-rose-400 text-rose-900 shadow-[0_5px_0_#fecdd3] ring-4 ring-rose-100 font-bold animate-shake";
               } else {
@@ -1374,11 +1387,16 @@ export function C18AudioQuiz({
                   soundManager.play('click');
                 }}
                 whileHover={!isChecked ? { scale: 1.015, y: -1 } : {}}
-                whileTap={!isChecked ? { scale: 0.985, y: 1 } : {}}
-                className={`w-full text-left p-4.5 rounded-[1.8rem] border transition-all cursor-pointer font-bold text-xs sm:text-sm uppercase tracking-wide flex items-center justify-between ${optionStyle}`}
+                whileTap={!isChecked ? { scale: 0.985 } : {}}
+                className={`w-full text-left p-4.5 rounded-[1.8rem] border transition-all cursor-pointer font-bold text-xs sm:text-sm uppercase tracking-wide flex items-center justify-between relative overflow-hidden ${OPT_PRESS} ${optionStyle}`}
               >
+                {isChecked && isSelected && isCorrectOption && <OptionBurst />}
                 <span>{opt}</span>
-                {isChecked && isCorrectOption && <Check className="w-4 h-4 text-emerald-600 stroke-[3.5px]" />}
+                {isChecked && isCorrectOption && (isSelected || revealReady) && (
+                  <span className="opt-fx-badge-in w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <Check className="w-4 h-4 stroke-[3.5px]" />
+                  </span>
+                )}
               </motion.button>
             );
           })}

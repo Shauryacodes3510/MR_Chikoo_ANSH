@@ -1,5 +1,8 @@
 import { motion } from 'framer-motion';
 import { Eye, Check, BrainCircuit } from 'lucide-react';
+import OptionBurst from './fx/OptionBurst';
+import CorrectRevealBadge from './fx/CorrectRevealBadge';
+import { OPT_CORRECT_FX, OPT_PRESS, OPT_REVEAL_FX, useDelayedFlag } from './fx/optionFx';
 
 interface PredictionChoice {
   id: string;
@@ -29,6 +32,8 @@ export default function AIPrediction({
   isCorrect
 }: AIPredictionProps) {
   const { promptUsed, targetScenario, choices, correctAnswer } = aiPrediction;
+  // After a wrong pick, let the shake land before revealing the right prediction.
+  const revealReady = useDelayedFlag(isChecked && !isCorrect);
 
   return (
     <div className="flex flex-col space-y-6 w-full">
@@ -72,11 +77,13 @@ export default function AIPrediction({
           if (isSelected) {
             cardClass = isChecked
               ? isCorrect
-                ? 'bg-green-50 border-green-500 text-green-805 shadow-[0_4px_0_#10b981]'
-                : 'bg-rose-50 border-rose-500 text-rose-800 shadow-[0_4px_0_#f43f5e]'
+                ? `bg-green-50 border-green-500 text-green-805 shadow-[0_4px_0_#10b981] ${OPT_CORRECT_FX}`
+                : 'bg-rose-50 border-rose-500 text-rose-800 shadow-[0_4px_0_#f43f5e] animate-shake'
               : 'bg-indigo-50 border-indigo-400 text-indigo-700 shadow-[0_4px_0_#6366f1]';
+          } else if (shouldHighlightCorrect && revealReady) {
+            cardClass = `bg-[#e8fbf0] border-emerald-500 text-emerald-800 shadow-[0_4px_0_#10b981] opacity-95 ${OPT_REVEAL_FX}`;
           } else if (shouldHighlightCorrect) {
-            cardClass = 'bg-[#e8fbf0] border-emerald-500 text-emerald-800 shadow-[0_4px_0_#10b981] opacity-95';
+            cardClass = 'bg-white border-slate-200 text-slate-700 shadow-[0_4px_0_#e2e8f0]';
           } else if (isChecked) {
             cardClass = 'opacity-40 bg-slate-50 border-slate-200 text-slate-400 shadow-none';
           }
@@ -87,8 +94,8 @@ export default function AIPrediction({
               disabled={isChecked}
               onClick={() => onSelect(choice)}
               whileHover={!isChecked ? { y: -1, scale: 1.005 } : {}}
-              whileTap={!isChecked ? { y: 1, scale: 0.995 } : {}}
-              className={`p-4 rounded-xl border-2 text-left flex flex-col space-y-2.5 transition-all relative overflow-hidden w-full cursor-pointer ${cardClass}`}
+              whileTap={!isChecked ? { scale: 0.99 } : {}}
+              className={`p-4 rounded-xl border-2 text-left flex flex-col space-y-2.5 transition-all relative overflow-hidden w-full cursor-pointer ${OPT_PRESS} ${cardClass}`}
             >
               <div className="flex items-center gap-3">
                 <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border text-xs font-black ${
@@ -101,7 +108,10 @@ export default function AIPrediction({
                 </div>
               </div>
 
-              {isChecked && (choice.isCorrect || isSelected) && (
+              {isChecked && isSelected && isCorrect && <OptionBurst />}
+              {shouldHighlightCorrect && revealReady && !isSelected && <CorrectRevealBadge />}
+
+              {isChecked && (isSelected || (choice.isCorrect && (isCorrect || revealReady))) && (
                 <div className={`text-[11px] font-semibold leading-normal p-3 rounded-lg ${
                   choice.isCorrect ? 'bg-green-100/50 text-green-800' : 'bg-rose-100/50 text-rose-800'
                 }`}>

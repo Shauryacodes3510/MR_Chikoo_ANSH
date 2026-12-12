@@ -250,13 +250,13 @@ export default function LessonStudyHub({
       animate={{ y: 0 }}
       exit={{ y: '100%' }}
       transition={{ type: 'spring', damping: 26, stiffness: 190 }}
-      className="absolute inset-x-0 bottom-0 top-0 bg-[#ddffe2] dark:bg-[#0b0f19] flex flex-col z-[350] max-w-[430px] mx-auto overflow-hidden text-slate-800 dark:text-slate-100 transition-colors"
+      className="absolute inset-x-0 bottom-0 top-0 bg-[#ddffe2] dark:bg-[#191919] flex flex-col z-[350] max-w-[430px] mx-auto overflow-hidden text-slate-800 dark:text-slate-100 transition-colors"
     >
       {/* Scrollable Container */}
-      <div className="flex-1 flex flex-col h-full bg-[#f4fff6] dark:bg-[#0e1424] relative transition-colors">
+      <div className="flex-1 flex flex-col h-full bg-[#f4fff6] dark:bg-[#191919] relative transition-colors">
         
         {/* Navigation Header */}
-        <header className="px-5 py-3.5 bg-white dark:bg-[#172033] border-b border-[#bef5ca] dark:border-slate-800 shadow-xs flex items-center justify-between shrink-0 transition-colors">
+        <header className="px-5 py-3.5 bg-white dark:bg-[#242424] border-b border-[#bef5ca] dark:border-slate-800 shadow-xs flex items-center justify-between shrink-0 transition-colors">
           <div className="flex items-center gap-2">
             <span className="text-xl">🐶</span>
             <div className="min-w-0">
@@ -274,14 +274,14 @@ export default function LessonStudyHub({
               soundManager.play('click');
               onClose();
             }}
-            className="w-8 h-8 rounded-full bg-slate-100 dark:bg-[#243149] hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-gray-500 dark:text-slate-300 transition-colors cursor-pointer border border-transparent dark:border-slate-700"
+            className="w-8 h-8 rounded-full bg-slate-100 dark:bg-[#303030] hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-gray-500 dark:text-slate-300 transition-colors cursor-pointer border border-transparent dark:border-slate-700"
           >
             <X size={15} />
           </button>
         </header>
 
         {/* GAMIFIED STEPPER TIMELINE */}
-        <div className="bg-white dark:bg-[#172033] px-4 py-2 border-b border-emerald-50 dark:border-slate-800 shadow-xs flex items-center justify-between shrink-0 gap-1 select-none transition-colors">
+        <div className="bg-white dark:bg-[#242424] px-4 py-2 border-b border-emerald-50 dark:border-slate-800 shadow-xs flex items-center justify-between shrink-0 gap-1 select-none transition-colors">
           {STEPPER_ICONS.map((step, idx) => {
             const isCompleted = idx < activeStep;
             const isActive = idx === activeStep;
@@ -349,9 +349,9 @@ export default function LessonStudyHub({
                   </span>
                 </div>
 
-                <div className="bg-white dark:bg-[#172033] p-5 rounded-3xl border-2 border-emerald-100 dark:border-slate-700 shadow-xs relative max-w-[320px] transition-colors">
+                <div className="bg-white dark:bg-[#242424] p-5 rounded-3xl border-2 border-emerald-100 dark:border-slate-700 shadow-xs relative max-w-[320px] transition-colors">
                   {/* Speech bubble arrow */}
-                  <div className="absolute top-[-8px] left-1/2 -translate-x-1/2 w-4 h-4 bg-white dark:bg-[#172033] rotate-45 border-l-2 border-t-2 border-emerald-100/50 dark:border-slate-700" />
+                  <div className="absolute top-[-8px] left-1/2 -translate-x-1/2 w-4 h-4 bg-white dark:bg-[#242424] rotate-45 border-l-2 border-t-2 border-emerald-100/50 dark:border-slate-700" />
                   
                   <p className="text-sm sm:text-base font-black text-emerald-800 dark:text-emerald-300 leading-snug">
                     "Woof! Let's conquer our smart gadget quest together, human learner! Want to discover the hidden magic behind your screens?"
@@ -359,7 +359,7 @@ export default function LessonStudyHub({
                 </div>
 
                 {/* Catchy intro badge */}
-                <div className="bg-white dark:bg-[#172033] px-5 py-4 rounded-[2rem] border border-gray-150 dark:border-slate-700 shadow-sm w-full space-y-1.5 transition-colors">
+                <div className="bg-white dark:bg-[#242424] px-5 py-4 rounded-[2rem] border border-gray-150 dark:border-slate-700 shadow-sm w-full space-y-1.5 transition-colors">
                   <span className="text-[9px] font-black tracking-wider text-rose-500 uppercase flex items-center justify-center gap-1">
                     <img src="/streak.webp" alt="Streak" className="w-3.5 h-3.5 object-contain animate-pulse" />
                     Quest Mission Unlocked!
@@ -392,7 +392,7 @@ export default function LessonStudyHub({
                 className="space-y-4 my-auto flex flex-col justify-center"
               >
                 {/* High Contrast Visual Card (Image First) */}
-                <div className="bg-white dark:bg-[#172033] p-3 rounded-[2rem] border border-gray-150 dark:border-slate-700 shadow-sm space-y-3 relative overflow-hidden group transition-colors">
+                <div className="bg-white dark:bg-[#242424] p-3 rounded-[2rem] border border-gray-150 dark:border-slate-700 shadow-sm space-y-3 relative overflow-hidden group transition-colors">
                   <div className="relative rounded-2xl overflow-hidden aspect-[4/3] bg-orange-50/50 dark:bg-slate-900 border border-orange-100 dark:border-slate-700 flex items-center justify-center">
                     {chapter?.imageMetadata?.illustrationUrl ? (
                       <img 
@@ -429,7 +429,7 @@ export default function LessonStudyHub({
                 <div className="flex gap-2">
                   <button
                     onClick={handlePrevStep}
-                    className="w-16 bg-white dark:bg-[#243149] border-2 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 text-xs font-black rounded-xl transition-all cursor-pointer"
+                    className="w-16 bg-white dark:bg-[#303030] border-2 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 text-xs font-black rounded-xl transition-all cursor-pointer"
                   >
                     Back
                   </button>
@@ -453,7 +453,7 @@ export default function LessonStudyHub({
                 exit={{ opacity: 0, y: -50 }}
                 className="space-y-4 my-auto flex flex-col justify-center"
               >
-                <div className="bg-[#effef1] dark:bg-[#172033] p-4 rounded-3xl border-2 border-[#bef5ca] dark:border-slate-700 shadow-xs space-y-3 transition-colors">
+                <div className="bg-[#effef1] dark:bg-[#242424] p-4 rounded-3xl border-2 border-[#bef5ca] dark:border-slate-700 shadow-xs space-y-3 transition-colors">
                   <div className="flex items-center justify-between text-[10px] font-extrabold text-[#006b1b] dark:text-emerald-400">
                     <span className="uppercase tracking-wider">🎮 Mission: Explore Perspectives</span>
                     <span className="bg-emerald-200 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 px-2 py-0.5 rounded text-[8px] font-black border border-emerald-300/40 dark:border-emerald-700/50">PLAYGROUND</span>
@@ -481,7 +481,7 @@ export default function LessonStudyHub({
                           className={`text-left p-2.5 rounded-xl border text-[11px] font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                             isActive
                               ? 'bg-[#86faac] dark:bg-emerald-800/80 text-[#004d19] dark:text-emerald-100 border-[#006b1b] dark:border-emerald-500 shadow-sm transform scale-[0.98]'
-                              : 'bg-white dark:bg-[#243149] text-gray-500 dark:text-slate-300 hover:text-gray-800 dark:hover:text-white border-gray-150 dark:border-slate-700'
+                              : 'bg-white dark:bg-[#303030] text-gray-500 dark:text-slate-300 hover:text-gray-800 dark:hover:text-white border-gray-150 dark:border-slate-700'
                           }`}
                         >
                           <span className="text-sm shrink-0">{item.icon}</span>
@@ -492,7 +492,7 @@ export default function LessonStudyHub({
                   </div>
 
                   {/* Prompt dynamic description */}
-                  <div className="bg-white/70 dark:bg-[#0e1424] p-3 rounded-2xl border border-emerald-100 dark:border-slate-700 text-[10px] font-extrabold text-[#004e12] dark:text-emerald-300 leading-relaxed italic transition-colors">
+                  <div className="bg-white/70 dark:bg-[#191919] p-3 rounded-2xl border border-emerald-100 dark:border-slate-700 text-[10px] font-extrabold text-[#004e12] dark:text-emerald-300 leading-relaxed italic transition-colors">
                     {chapter?.imageMetadata?.prompts ? (
                       activePromptMode === 'illustration' ? chapter.imageMetadata.prompts.illustration :
                       activePromptMode === 'educational' ? chapter.imageMetadata.prompts.educational :
@@ -505,7 +505,7 @@ export default function LessonStudyHub({
                 </div>
 
                 {/* Validation point */}
-                <div className="bg-white dark:bg-[#172033] p-3 rounded-2xl border border-gray-100 dark:border-slate-700 flex items-center justify-between gap-2 transition-colors">
+                <div className="bg-white dark:bg-[#242424] p-3 rounded-2xl border border-gray-100 dark:border-slate-700 flex items-center justify-between gap-2 transition-colors">
                   <div className="flex items-center gap-2">
                     <span className="text-lg">⭐</span>
                     <div>
@@ -544,7 +544,7 @@ export default function LessonStudyHub({
                 <div className="flex gap-2">
                   <button
                     onClick={handlePrevStep}
-                    className="w-16 bg-white dark:bg-[#243149] border-2 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 text-xs font-black rounded-xl transition-all cursor-pointer"
+                    className="w-16 bg-white dark:bg-[#303030] border-2 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 text-xs font-black rounded-xl transition-all cursor-pointer"
                   >
                     Back
                   </button>
@@ -569,7 +569,7 @@ export default function LessonStudyHub({
                 className="space-y-4 my-auto flex flex-col justify-center"
               >
                 {chapter?.mcqs && chapter.mcqs.length > 0 ? (
-                  <div className="bg-[#f0fbff] dark:bg-[#172033] p-4.5 rounded-[2rem] border-2 border-[#bcecf2] dark:border-slate-700 shadow-xs space-y-4 transition-colors">
+                  <div className="bg-[#f0fbff] dark:bg-[#242424] p-4.5 rounded-[2rem] border-2 border-[#bcecf2] dark:border-slate-700 shadow-xs space-y-4 transition-colors">
                     <div className="flex items-center justify-between">
                       <h4 className="text-[10px] font-black uppercase text-[#016470] dark:text-sky-300 tracking-wider flex items-center gap-1.5">
                         🎯 Challenge Checkpoint
@@ -586,7 +586,7 @@ export default function LessonStudyHub({
                         const isSelected = selectedOption === opt;
                         const isCorrectAnswer = opt === chapter.mcqs[0].correctAnswer;
                         
-                        let cardStyle = "bg-white dark:bg-[#243149] text-slate-700 dark:text-slate-200 border-gray-150 dark:border-slate-700 hover:bg-sky-50/50 dark:hover:bg-[#2e3e5c]";
+                        let cardStyle = "bg-white dark:bg-[#303030] text-slate-700 dark:text-slate-200 border-gray-150 dark:border-slate-700 hover:bg-sky-50/50 dark:hover:bg-[#2e3e5c]";
                         if (isSelected) {
                           if (isCorrectSelection) {
                             cardStyle = "bg-[#d5ffdc] dark:bg-emerald-950/70 text-[#004e12] dark:text-emerald-200 border-[#006b1b] dark:border-emerald-500 shadow-[0_2px_0_#004e12]";
@@ -660,7 +660,7 @@ export default function LessonStudyHub({
                     </AnimatePresence>
                   </div>
                 ) : (
-                  <div className="text-center p-6 bg-white dark:bg-[#172033] rounded-3xl border border-gray-150 dark:border-slate-700">
+                  <div className="text-center p-6 bg-white dark:bg-[#242424] rounded-3xl border border-gray-150 dark:border-slate-700">
                     <p className="text-xs font-black text-slate-500 dark:text-slate-400">Retrieving Quest parameters...</p>
                   </div>
                 )}
@@ -668,7 +668,7 @@ export default function LessonStudyHub({
                 <div className="flex gap-2">
                   <button
                     onClick={handlePrevStep}
-                    className="w-16 bg-white dark:bg-[#243149] border-2 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 text-xs font-black rounded-xl transition-all cursor-pointer"
+                    className="w-16 bg-white dark:bg-[#303030] border-2 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 text-xs font-black rounded-xl transition-all cursor-pointer"
                   >
                     Back
                   </button>
@@ -758,7 +758,7 @@ export default function LessonStudyHub({
                 </div>
 
                 {/* Animated XP progress circle or bar display */}
-                <div className="bg-white dark:bg-[#172033] p-4.5 rounded-3xl border border-gray-150 dark:border-slate-700 w-full space-y-2 transition-colors">
+                <div className="bg-white dark:bg-[#242424] p-4.5 rounded-3xl border border-gray-150 dark:border-slate-700 w-full space-y-2 transition-colors">
                   <div className="flex items-center justify-between font-black text-xs">
                     <span className="text-slate-400 uppercase tracking-tight">Today's Token Reward</span>
                     <span className="text-[#ff007c] flex items-center gap-1">{isChestOpened ? <><span className="shrink-0 font-black">+30 Cookies Claimed!</span><img src="/cookies.webp" alt="Cookies" className="w-3.5 h-3.5 object-contain inline shrink-0" /></> : 'Chest Unopened'}</span>
@@ -776,7 +776,7 @@ export default function LessonStudyHub({
                 <div className="flex gap-2 w-full">
                   <button
                     onClick={handlePrevStep}
-                    className="w-16 bg-white dark:bg-[#243149] border-2 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 text-xs font-black rounded-xl transition-all cursor-pointer"
+                    className="w-16 bg-white dark:bg-[#303030] border-2 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 text-xs font-black rounded-xl transition-all cursor-pointer"
                   >
                     Back
                   </button>
@@ -822,7 +822,7 @@ export default function LessonStudyHub({
                 </div>
 
                 {/* Simplified Key Takeaway Analogies */}
-                <div className="bg-white dark:bg-[#172033] p-4 rounded-3xl border border-gray-150 dark:border-slate-700 space-y-2 transition-colors">
+                <div className="bg-white dark:bg-[#242424] p-4 rounded-3xl border border-gray-150 dark:border-slate-700 space-y-2 transition-colors">
                   <h4 className="text-[10px] font-black uppercase tracking-wider text-[#006b1b] dark:text-emerald-400 flex items-center gap-1">
                     <span>💡 Relatable Cheat Sheet Takeaway</span>
                   </h4>
@@ -845,7 +845,7 @@ export default function LessonStudyHub({
                       soundManager.play('click');
                       setShowTutorChat(prev => !prev);
                     }}
-                    className="w-full flex items-center justify-between p-3.5 bg-white dark:bg-[#172033] rounded-xl border border-indigo-100 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-[#243149] transition-colors cursor-pointer"
+                    className="w-full flex items-center justify-between p-3.5 bg-white dark:bg-[#242424] rounded-xl border border-indigo-100 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-[#303030] transition-colors cursor-pointer"
                   >
                     <div className="flex items-center gap-2">
                       <span className="text-lg">💬</span>
@@ -869,7 +869,7 @@ export default function LessonStudyHub({
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: '240px' }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="flex flex-col bg-white dark:bg-[#172033] rounded-b-xl border-t border-indigo-100 dark:border-slate-700 overflow-hidden"
+                        className="flex flex-col bg-white dark:bg-[#242424] rounded-b-xl border-t border-indigo-100 dark:border-slate-700 overflow-hidden"
                       >
                         <div className="flex-1 overflow-y-auto p-3 space-y-2 text-[10px] scrollbar-hide">
                           {messages.map((m, i) => (
@@ -891,14 +891,14 @@ export default function LessonStudyHub({
                           )}
                           <div ref={chatEndRef} />
                         </div>
-                        <div className="p-2 bg-slate-50 dark:bg-[#0e1424] border-t border-slate-200 dark:border-slate-700 flex gap-1 shrink-0">
+                        <div className="p-2 bg-slate-50 dark:bg-[#191919] border-t border-slate-200 dark:border-slate-700 flex gap-1 shrink-0">
                           <input
                             type="text"
                             placeholder="Explain the machine prediction style..."
                             value={userInput}
                             onChange={(e) => setUserInput(e.target.value)}
                             onKeyDown={(e) => { if (e.key === 'Enter') handleSendTutorQuery(); }}
-                            className="flex-1 bg-white dark:bg-[#243149] border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-lg p-2 text-xs font-semibold outline-none focus:border-indigo-500"
+                            className="flex-1 bg-white dark:bg-[#303030] border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-lg p-2 text-xs font-semibold outline-none focus:border-indigo-500"
                           />
                           <button
                             onClick={handleSendTutorQuery}
@@ -919,7 +919,7 @@ export default function LessonStudyHub({
                       soundManager.play('click');
                       onClose();
                     }}
-                    className="bg-white dark:bg-[#243149] border-b-4 border-slate-300 dark:border-slate-800 hover:scale-[0.98] border-2 border-slate-200 dark:border-slate-700 p-4 text-xs font-black text-slate-500 dark:text-slate-300 rounded-2xl flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                    className="bg-white dark:bg-[#303030] border-b-4 border-slate-300 dark:border-slate-800 hover:scale-[0.98] border-2 border-slate-200 dark:border-slate-700 p-4 text-xs font-black text-slate-500 dark:text-slate-300 rounded-2xl flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                   >
                     🏠 Home Map
                   </button>

@@ -2,6 +2,9 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Timer, Zap, CheckCircle2, AlertCircle } from 'lucide-react';
 import { soundManager } from '../../lib/sounds';
+import { haptic } from '../../lib/haptics';
+import OptionBurst from './fx/OptionBurst';
+import { OPT_CORRECT_FX, OPT_PRESS, OPT_REVEAL_FX, useDelayedFlag } from './fx/optionFx';
 
 interface RapidFireProps {
   questions: any[];
@@ -22,6 +25,8 @@ export default function RapidFire({ questions, onComplete, isChecked }: RapidFir
   const [showSummary, setShowSummary] = useState(false);
   
   const timerRef = useRef<NodeJS.Timeout | null>(null);
+  // After a wrong tap, let the shake land before revealing the right answer.
+  const revealReady = useDelayedFlag(feedback === 'incorrect');
 
   useEffect(() => {
     if (showSummary) return;
@@ -58,9 +63,11 @@ export default function RapidFire({ questions, onComplete, isChecked }: RapidFir
         return next;
       });
       soundManager.play('correct');
+      haptic('correct');
     } else {
       setCombo(0);
       soundManager.play('incorrect');
+      haptic('wrong');
     }
 
     // Auto-advance after a flash-popup (pauses timer while showing)
@@ -276,6 +283,7 @@ export default function RapidFire({ questions, onComplete, isChecked }: RapidFir
                 const correctStr = String(currentQ?.correctAnswer || '');
                 const isMatchCorrect = optStr.trim().toLowerCase() === correctStr.trim().toLowerCase();
                 const isLastUserAnswer = opt === results[results.length - 1]?.userAnswer;
+                const showAsCorrect = !!feedback && isMatchCorrect && (feedback === 'correct' || revealReady);
 
                 return (
                   <motion.button
@@ -284,9 +292,11 @@ export default function RapidFire({ questions, onComplete, isChecked }: RapidFir
                     whileTap={!feedback ? { scale: 0.98 } : {}}
                     disabled={!!feedback}
                     onClick={() => handleAnswer(opt)}
-                    className={`group relative p-6 text-left font-display font-black text-xl rounded-3xl border-b-[6px] transition-all duration-200 flex items-center justify-between ${
-                      feedback && isMatchCorrect
-                        ? 'bg-emerald-500 text-white border-emerald-700 shadow-none translate-y-1'
+                    className={`group relative p-6 text-left font-display font-black text-xl rounded-3xl border-b-[6px] transition-all duration-200 flex items-center justify-between ${OPT_PRESS} ${
+                      showAsCorrect
+                        ? `bg-emerald-500 text-white border-emerald-700 shadow-none translate-y-1 ${feedback === 'correct' ? OPT_CORRECT_FX : OPT_REVEAL_FX}`
+                        : feedback && isMatchCorrect
+                          ? 'bg-white border-slate-200 text-slate-700 shadow-none'
                         : feedback && !isMatchCorrect && feedback === 'incorrect' && isLastUserAnswer
                           ? 'bg-rose-100 text-rose-500 border-rose-300 shadow-none translate-y-1'
                           : feedback
@@ -294,15 +304,16 @@ export default function RapidFire({ questions, onComplete, isChecked }: RapidFir
                             : 'bg-white border-slate-200 hover:border-chikoo-blue-300 text-slate-700 shadow-[0_4px_0_#e2e8f0] hover:shadow-[0_4px_0_#93C5FD]'
                     }`}
                   >
+                    {feedback === 'correct' && isMatchCorrect && isLastUserAnswer && <OptionBurst />}
                     <span>{optStr}</span>
                     <div className={`w-8 h-8 rounded-full border-2 flex items-center justify-center transition-colors ${
-                      feedback && isMatchCorrect
+                      showAsCorrect
                         ? 'bg-white text-emerald-500 border-white'
                         : feedback && feedback === 'incorrect' && isLastUserAnswer
                           ? 'bg-white text-rose-500 border-white'
                           : 'border-slate-200 group-hover:border-chikoo-blue-300'
                     }`}>
-                      {feedback && isMatchCorrect ? <CheckCircle2 size={18} strokeWidth={4} /> : 
+                      {showAsCorrect ? <CheckCircle2 size={18} strokeWidth={4} className="opt-fx-badge-in" /> : 
                        feedback && feedback === 'incorrect' && isLastUserAnswer ? <AlertCircle size={18} strokeWidth={4} /> : null}
                     </div>
                   </motion.button>

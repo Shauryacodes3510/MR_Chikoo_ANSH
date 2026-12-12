@@ -64,6 +64,7 @@ import { generateSpinReference, rpcSyncEnergy, rpcAdjustEnergy } from './lib/sup
 import SeoPageRouter from './components/seo/SeoPageRouter';
 import { schoolService, School } from './lib/schoolService';
 import { useLearningPathsAndPacksQuery } from './hooks/useLearningPathsAndPacksQuery';
+import { useNetworkStatus } from './hooks/useNetworkStatus';
 import { getBattlePoolsAsync, getChallengePacksAsync, getPuzzlePacksAsync, getRankFromTrophies, getChallengePacks, getPuzzlePacks, ChallengePack, PuzzlePack, DEFAULT_CHALLENGE_PACKS, ensureUuid, mapChallengePackToLesson } from './lib/practiceStoreNew';
 import { getChapter, fetchProductionCurriculum, fetchLessonContentById, USE_LIGHT_CURRICULUM } from './lib/curriculumLoader';
 import { getFifteenPremiumChallenges } from './lib/premiumChallengesGenerator';
@@ -183,6 +184,30 @@ function loadCertResume(): { result: UserTestResult; identity: { name: string; p
   }
 }
 
+
+/** Delay between the cookie flight and the weekly XP bolts when both are awarded together. */
+const XP_FLIGHT_DELAY_MS = 250;
+
+function splitFlightOrigin(
+  origin?: HTMLElement | { x: number; y: number } | null
+): { fromElement?: HTMLElement; fromPoint?: { x: number; y: number } } {
+  if (origin && typeof (origin as HTMLElement).getBoundingClientRect === 'function') {
+    return { fromElement: origin as HTMLElement };
+  }
+  if (origin && typeof (origin as { x?: unknown }).x === 'number') {
+    return { fromPoint: origin as { x: number; y: number } };
+  }
+  return {};
+}
+
+/** The lesson completion screen's reward cards: cookies card, and the XP card right after it. */
+function getLessonRewardOrigins(): { cookies: HTMLElement | null; xp: HTMLElement | null } {
+  if (typeof document === 'undefined') return { cookies: null, xp: null };
+  const cookies = document.querySelector('[data-cookie-source="lesson-complete"]') as HTMLElement | null;
+  const xp = (cookies?.nextElementSibling as HTMLElement | null) ?? cookies;
+  return { cookies, xp };
+}
+
 export default function App() {
   return (
     <AuthProvider>
@@ -214,6 +239,7 @@ function AppContentWrapper() {
 function AppContent() {
   const { activeCelebration, triggerCelebration, addSocialActivity } = useCelebration();
   const { sessionUser, authUserId, setSessionUser, isRestoringSession, logout } = useAuth();
+  const { isOffline, isSlowConnection, justReconnected } = useNetworkStatus();
 
   // Patch 1: copy Google name + photo into profiles (only fills empty fields, never overwrites edits)
   useEffect(() => {
@@ -633,23 +659,30 @@ function AppContent() {
   // Reward animations: cookies fly into the HUD counter. Every call holds the HUD counter on
   // its old value until the cookies land (see CookieCollectOverlay). `queueUntilVisible` makes
   // the flight wait while a lesson / celebration / modal hides the HUD.
-  const { triggerCookieCollect } = useCookieCollect();
+  const { triggerCookieCollect, triggerXpCollect } = useCookieCollect();
   const flyCookiesToHud = useCallback((
     amount: number,
     origin?: HTMLElement | { x: number; y: number } | null
   ) => {
     if (!Number.isFinite(amount) || amount <= 0) return;
-    let fromElement: HTMLElement | undefined;
-    let fromPoint: { x: number; y: number } | undefined;
-    if (origin && typeof (origin as HTMLElement).getBoundingClientRect === 'function') {
-      fromElement = origin as HTMLElement;
-    } else if (origin && typeof (origin as any).x === 'number') {
-      fromPoint = origin as { x: number; y: number };
-    }
-    triggerCookieCollect({ amount, fromElement, fromPoint, queueUntilVisible: true });
+    triggerCookieCollect({ amount, ...splitFlightOrigin(origin), queueUntilVisible: true });
   }, [triggerCookieCollect]);
-  // Cookies granted by a lesson's auto-save; they fly into the HUD when the kid taps Continue.
-  const pendingLessonCookiesRef = useRef<{ attemptKey: string; amount: number } | null>(null);
+  // Weekly XP: lightning bolts fly into the HUD XP counter (held until they land), starting a
+  // moment after the cookies so both flights are visible.
+  const flyXpToHud = useCallback((
+    amount: number,
+    origin?: HTMLElement | { x: number; y: number } | null
+  ) => {
+    if (!Number.isFinite(amount) || amount <= 0) return;
+    triggerXpCollect({
+      amount,
+      ...splitFlightOrigin(origin),
+      queueUntilVisible: true,
+      delayMs: XP_FLIGHT_DELAY_MS,
+    });
+  }, [triggerXpCollect]);
+  // Cookies / weekly XP granted by a lesson's auto-save; they fly into the HUD when the kid taps Continue.
+  const pendingLessonCookiesRef = useRef<{ attemptKey: string; amount: number; xpAmount: number } | null>(null);
 
   // Daily streak celebration: queued when the streak goes up after a lesson, played once the
   // kid is back on the home screen (after the lesson completion flow).
@@ -2119,6 +2152,9 @@ function AppContent() {
           } else {
             setXp(prev => prev + xpEarned);
           }
+          const practiceWeeklyXpGain = typeof (res as any).weekly_xp === 'number'
+            ? Number((res as any).weekly_xp) - weeklyXpRef.current
+            : xpEarned;
           if (typeof (res as any).weekly_xp === 'number') {
             setWeeklyXp((res as any).weekly_xp);
           } else {
@@ -2128,12 +2164,13 @@ function AppContent() {
             setGems(res.newBalance);
             flyCookiesToHud(res.amount);
           }
+          flyXpToHud(practiceWeeklyXpGain);
         }
       }).catch(err => {
         console.warn('[handleChallengeComplete] Error awarding practice XP:', err);
       });
     }
-  }, [saveProfileUpdates, sessionUser, flyCookiesToHud]);
+  }, [saveProfileUpdates, sessionUser, flyCookiesToHud, flyXpToHud]);
 
   const handleAdventureComplete = useCallback((type: 'challenge' | 'treasure' | 'guardian', passed: boolean, xpEarned: number, gemsEarned: number, packId?: string) => {
     if (adventureLauncher) {
@@ -2204,8 +2241,10 @@ function AppContent() {
                 setXp(prev => prev + actualXpEarned);
               }
               if (typeof (res as any).weekly_xp === 'number') {
+                flyXpToHud(Number((res as any).weekly_xp) - weeklyXpRef.current);
                 setWeeklyXp((res as any).weekly_xp);
               } else {
+                flyXpToHud(actualXpEarned);
                 setWeeklyXp(prev => prev + actualXpEarned);
               }
             }
@@ -2229,7 +2268,7 @@ function AppContent() {
     // Reset states and return home
     setAdventureLauncher(null);
     setView('home');
-  }, [adventureLauncher, completedLessons, saveProfileUpdates, triggerCelebration, sessionUser, flyCookiesToHud]);
+  }, [adventureLauncher, completedLessons, saveProfileUpdates, triggerCelebration, sessionUser, flyCookiesToHud, flyXpToHud]);
 
   const handleAdventureCancel = useCallback(() => {
     setAdventureLauncher(null);
@@ -2637,12 +2676,9 @@ function AppContent() {
       const pendingCookies = pendingLessonCookiesRef.current;
       pendingLessonCookiesRef.current = null;
       if (pendingCookies && pendingCookies.attemptKey === attemptKey) {
-        flyCookiesToHud(
-          pendingCookies.amount,
-          typeof document !== 'undefined'
-            ? document.querySelector('[data-cookie-source="lesson-complete"]') as HTMLElement | null
-            : null
-        );
+        const origins = getLessonRewardOrigins();
+        flyCookiesToHud(pendingCookies.amount, origins.cookies);
+        flyXpToHud(pendingCookies.xpAmount, origins.xp);
       }
       setActiveLesson(null);
       setLoadingLesson(null);
@@ -2805,17 +2841,16 @@ function AppContent() {
         setGems(prev => prev + 15);
       }
       const lessonCookiesEarned = isReplay ? 15 : totalEarnedXp;
+      const lessonWeeklyXpEarned = isReplay ? 15 : configuredBaseReward;
       if (persistOnly) {
-        // Still on the completion screen: fly them when the kid taps Continue
-        pendingLessonCookiesRef.current = { attemptKey, amount: lessonCookiesEarned };
+        // Still on the completion screen: fly them when the kid taps Continue. The HUD is
+        // unmounted during the lesson and the hold is placed on Continue, before it comes back.
+        pendingLessonCookiesRef.current = { attemptKey, amount: lessonCookiesEarned, xpAmount: lessonWeeklyXpEarned };
       } else {
         pendingLessonCookiesRef.current = null;
-        flyCookiesToHud(
-          lessonCookiesEarned,
-          typeof document !== 'undefined'
-            ? document.querySelector('[data-cookie-source="lesson-complete"]') as HTMLElement | null
-            : null
-        );
+        const origins = getLessonRewardOrigins();
+        flyCookiesToHud(lessonCookiesEarned, origins.cookies);
+        flyXpToHud(lessonWeeklyXpEarned, origins.xp);
       }
       const streakBeforeLesson = streakRef.current;
 
@@ -2883,6 +2918,7 @@ function AppContent() {
               setXp((res as any).xp);
             }
             if (typeof (res as any).weekly_xp === 'number') {
+              flyXpToHud(Number((res as any).weekly_xp) - weeklyXpRef.current);
               setWeeklyXp((res as any).weekly_xp);
             }
           }
@@ -3042,7 +3078,7 @@ function AppContent() {
         isCompletingLessonRef.current = null;
       }, 500);
     }
-  }, [activeLesson, lessonAttempt, completedLessons, adventureModules, adventureLauncher, sessionUser, accuracy, streak, earnedBadges, totalChestsClaimed, bookmarkedLessons, xp, triggerCelebration, preloadNextLesson, handleChallengeComplete, saveProfileUpdates, flyCookiesToHud]);
+  }, [activeLesson, lessonAttempt, completedLessons, adventureModules, adventureLauncher, sessionUser, accuracy, streak, earnedBadges, totalChestsClaimed, bookmarkedLessons, xp, triggerCelebration, preloadNextLesson, handleChallengeComplete, saveProfileUpdates, flyCookiesToHud, flyXpToHud]);
 
   const handleDailyChallengeComplete = useCallback(async (challenge: DailyChallenge) => {
     const claimId = `daily_challenge_${challenge.id}`;
@@ -3066,8 +3102,10 @@ function AppContent() {
         setXp(prev => prev + challenge.xpReward);
       }
       if (typeof (res as any).weekly_xp === 'number') {
+        flyXpToHud(Number((res as any).weekly_xp) - weeklyXpRef.current);
         setWeeklyXp((res as any).weekly_xp);
       } else {
+        flyXpToHud(challenge.xpReward);
         setWeeklyXp(prev => prev + challenge.xpReward);
       }
       setLastXpEarned(challenge.xpReward);
@@ -3093,14 +3131,14 @@ function AppContent() {
         completed_daily_challenges: nextDailyCompletions
       });
     }
-  }, [completedDailyChallenges, sessionUser, saveProfileUpdates, triggerCelebration, flyCookiesToHud]);
+  }, [completedDailyChallenges, sessionUser, saveProfileUpdates, triggerCelebration, flyCookiesToHud, flyXpToHud]);
 
   const renderView = () => {
     switch (view) {
       case 'home':
         if (adventureModules.length === 0 && (bootError || !curriculumLoaded)) {
           return (
-            <div className="flex flex-col items-center justify-start h-full overflow-y-auto py-8 px-4">
+            <div key="home-loading-view" className="flex flex-col items-center justify-start h-full overflow-y-auto py-8 px-4">
               {bootError && (
                 <div className="mb-6 max-w-md w-full rounded-2xl border border-rose-200 dark:border-rose-800/60 bg-rose-50 dark:bg-rose-950/30 p-4 text-center space-y-3">
                   <p className="text-sm font-semibold text-rose-700 dark:text-rose-300">{bootError}</p>
@@ -3125,7 +3163,7 @@ function AppContent() {
             key="home-view"
             initial={false}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
+            exit={{ opacity: 0, y: -10, transition: { duration: 0.12, ease: "easeIn" } }}
             transition={{ duration: 0.18, ease: "easeOut" }}
             style={{ willChange: 'transform, opacity', transform: 'translateZ(0)' }}
             className="flex flex-col h-full bg-transparent"
@@ -3166,7 +3204,7 @@ function AppContent() {
             key="arena-view"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
+            exit={{ opacity: 0, y: -10, transition: { duration: 0.12, ease: "easeIn" } }}
             transition={{ duration: 0.18, ease: "easeOut" }}
             style={{ willChange: 'transform, opacity', transform: 'translateZ(0)' }}
             className="flex-1 flex flex-col h-full bg-transparent overflow-hidden"
@@ -3182,7 +3220,7 @@ function AppContent() {
             key="leaderboard-view"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
+            exit={{ opacity: 0, y: -10, transition: { duration: 0.12, ease: "easeIn" } }}
             transition={{ duration: 0.18, ease: "easeOut" }}
             style={{ willChange: 'transform, opacity', transform: 'translateZ(0)' }}
             className="h-full"
@@ -3201,7 +3239,7 @@ function AppContent() {
             key="quests-view"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
+            exit={{ opacity: 0, y: -10, transition: { duration: 0.12, ease: "easeIn" } }}
             transition={{ duration: 0.18, ease: "easeOut" }}
             style={{ willChange: 'transform, opacity', transform: 'translateZ(0)' }}
             className="h-full"
@@ -3222,12 +3260,13 @@ function AppContent() {
             key="profile-view"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
+            exit={{ opacity: 0, y: -10, transition: { duration: 0.12, ease: "easeIn" } }}
             transition={{ duration: 0.18, ease: "easeOut" }}
             style={{ willChange: 'transform, opacity', transform: 'translateZ(0)' }}
-            className={`h-full flex flex-col ${isDarkMode ? 'bg-[#0b0f19]' : 'bg-slate-50/20'}`}
+            className={`h-full flex flex-col ${isDarkMode ? 'bg-[#191919]' : 'bg-slate-50/20'}`}
           >
-            <div className="flex-1 overflow-y-auto scrollbar-hide pt-28 px-6 pb-28">
+            {/* Matches QuestsView's 7rem header/nav clearance, plus device safe areas. */}
+            <div className="flex-1 overflow-y-auto scrollbar-hide px-6 pt-[calc(7rem+env(safe-area-inset-top,0px))] pb-[calc(7rem+env(safe-area-inset-bottom,0px))]">
               <PlayerProfile
                 username={username}
                 setUsername={setUsername}
@@ -3286,7 +3325,7 @@ function AppContent() {
             key="rewards-store-view"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
+            exit={{ opacity: 0, y: -10, transition: { duration: 0.12, ease: "easeIn" } }}
             transition={{ duration: 0.18, ease: "easeOut" }}
             style={{ willChange: 'transform, opacity', transform: 'translateZ(0)' }}
             className="flex flex-col h-full bg-transparent overflow-hidden"
@@ -3314,7 +3353,7 @@ function AppContent() {
           </motion.div>
         );
       default:
-        return <div className="pt-24 text-center text-gray-400 font-display font-bold">Coming Soon!</div>;
+        return <div key="coming-soon-view" className="pt-24 text-center text-gray-400 font-display font-bold">Coming Soon!</div>;
     }
   };
 
@@ -3770,13 +3809,13 @@ function AppContent() {
               </Suspense>
             )}
           </AnimatePresence>
-          <div className={`relative w-full max-w-[430px] h-[100dvh] sm:h-[844px] lg:max-w-none lg:w-screen lg:h-screen lg:my-0 lg:rounded-none lg:border-0 overflow-hidden flex flex-col lg:flex-row mx-auto sm:shadow-sm sm:rounded-3xl sm:my-4 border-0 sm:border transition-colors duration-300 ${
+          <div id="app-frame" className={`relative w-full max-w-[430px] h-[100dvh] sm:h-[844px] lg:max-w-none lg:w-screen lg:h-screen lg:my-0 lg:rounded-none lg:border-0 overflow-hidden flex flex-col lg:flex-row mx-auto sm:shadow-sm sm:rounded-3xl sm:my-4 border-0 sm:border transition-colors duration-300 ${
             (view as string) === 'rewards_store' || (view as string) === 'rewards'
               ? 'bg-black border-slate-900 sm:border-slate-800'
               : view === 'home'
                 ? 'bg-transparent border-slate-200/50 dark:border-slate-800'
                 : isDarkMode
-                  ? 'bg-[#0b0f19] border-slate-800 sm:border-slate-800 text-slate-100'
+                  ? 'bg-[#191919] border-slate-800 sm:border-slate-800 text-slate-100'
                   : 'bg-white ambient-ai-gradient sm:border-slate-200/50'
           }`}>
             {/* 1. DESKTOP LEFT SIDEBAR (ALWAYS OPEN ON DESKTOP) */}
@@ -3911,16 +3950,20 @@ function AppContent() {
               selectedWorldId={selectedWorldId}
               userWorldProgress={userWorldProgress}
               onSelectWorld={setSelectedWorldId}
+              isOffline={isOffline}
+              isSlowConnection={isSlowConnection}
+              justReconnected={justReconnected}
             />
           );
         })()}
 
         <main className="flex-1 overflow-hidden relative z-10">
-          <AnimatePresence mode="wait">
-            <Suspense fallback={<ChikooReachingLoader fullScreen={false} />}>
+          {/* AnimatePresence's direct child must be the keyed view so exit animations run on tab switch. */}
+          <Suspense fallback={<ChikooReachingLoader fullScreen={false} />}>
+            <AnimatePresence mode="wait">
               {renderView()}
-            </Suspense>
-          </AnimatePresence>
+            </AnimatePresence>
+          </Suspense>
         </main>
 
         {/* Lesson Session Overlay */}

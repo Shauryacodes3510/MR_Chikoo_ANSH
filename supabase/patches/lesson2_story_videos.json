@@ -1,0 +1,40 @@
+{
+  "lessonId": "les_806169",
+  "screens": {
+    "scr_1790636806268_4mh1p": {
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806169/story_1.mp4",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806169/story_1.jpg",
+      "language": "hinglish"
+    },
+    "scr_1790636806270_eqc1s": {
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806169/concept_1.mp4",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806169/concept_1.jpg",
+      "language": "hinglish"
+    },
+    "scr_1790636806274_xn5jw": {
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806169/concept_2.mp4",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806169/concept_2.jpg",
+      "language": "hinglish"
+    },
+    "scr_1790636806276_j1sf3": {
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806169/story_2.mp4",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806169/story_2.jpg",
+      "language": "hinglish"
+    },
+    "scr_1790636806279_zl3l3": {
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806169/concept_3.mp4",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806169/concept_3.jpg",
+      "language": "hinglish"
+    },
+    "scr_1790636806283_0rs9y": {
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806169/story_3.mp4",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806169/story_3.jpg",
+      "language": "hinglish"
+    }
+  },
+  "hideWhenStoryVideo": [
+    "scr_1790636806269_oy1k5",
+    "scr_1790636806271_fk56a",
+    "scr_1790636806280_90aqs"
+  ]
+}
