@@ -1,3 +1,7 @@
+-- NOTE (2026-12-11): this file is OUT OF DATE and does not match the live database.
+-- The source of truth is supabase/migrations/ (e.g. there are no users / school_teachers / school_students
+-- tables live). Hierarchy (organizations, memberships, invitations): see docs/HIERARCHY_ROLES_PLAN.md.
+
 -- ============================================================================
 -- AIBO - AI LEARNING JOURNEY DATABASE SCHEMA
 -- Compatible with PostgreSQL / Supabase

@@ -66,13 +66,16 @@ export const LessonSkeletonLoader: React.FC<{ text?: string; fullScreen?: boolea
         {/* Option Cards Skeleton */}
         <div className="w-full space-y-3">
           {[1, 2, 3].map((idx) => (
-            <div
+            <motion.div
               key={idx}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.28, delay: idx * 0.08, ease: 'easeOut' }}
               className="w-full h-14 sm:h-16 bg-white dark:bg-[#111827] rounded-2xl p-4 border-2 border-slate-200/80 dark:border-slate-800 flex items-center gap-3 animate-pulse shadow-xs"
             >
               <div className="w-7 h-7 rounded-xl bg-slate-200 dark:bg-slate-800 shrink-0" />
               <div className={`h-4 bg-slate-200 dark:bg-slate-800 rounded-md ${idx === 1 ? 'w-3/4' : idx === 2 ? 'w-4/5' : 'w-2/3'}`} />
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

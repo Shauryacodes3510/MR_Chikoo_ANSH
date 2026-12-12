@@ -2,6 +2,7 @@ import express, { type Request } from "express";
 import { registerPaymentRoutes } from "./server_payments";
 import { registerGooglePlayRoutes } from "./server_google_play";
 import { registerAccountRoutes } from "./server_account";
+import { registerInvitationRoutes } from "./server_invitations";
 import crypto from "crypto";
 import path from "path";
 import fs from "fs";
@@ -429,6 +430,9 @@ async function startServer() {
 
   // Account deletion + deletion requests + AI reports (see server_account.ts)
   registerAccountRoutes(app, getSupabaseServer, getNormalizedIpHash);
+
+  // Hierarchy invitations: create (+ email via Resend) and revoke (see server_invitations.ts)
+  registerInvitationRoutes(app);
 
   // Admin route protection middleware
   app.use("/api/admin", async (req, res, next) => {

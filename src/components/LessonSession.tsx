@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, memo, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, CheckCircle2, AlertCircle, Star, Trophy, Zap, Flame, Music, Volume2, Loader2, ChevronLeft, ChevronRight, Lightbulb, RotateCcw } from 'lucide-react';
+import { X, CheckCircle2, AlertCircle, Star, Trophy, Zap, Flame, Music, Volume2, Loader2, ChevronLeft, ChevronRight, Lightbulb, RotateCcw, Play, Clapperboard, CircleHelp, Cookie, Sparkles } from 'lucide-react';
 import { QuitLessonConfirmationModal } from './QuitLessonConfirmationModal';
 import { 
   Lesson, 
@@ -17,6 +17,7 @@ import { preloadNextChallengeAssets, preloadChallengeAssets } from '../lib/lesso
 import { CloudTransition } from './CloudTransition';
 import chikooSneak from '@/Aibo_sneak.webp';
 import EnergyIndicator from './ui/EnergyIndicator';
+import ComboFlameBadge from './ui/ComboFlameBadge';
 import ChestIcon from './ui/ChestIcon';
 import SpotTheAI from './exercises/SpotTheAI';
 import AnalogyCard from './exercises/AnalogyCard';
@@ -73,6 +74,9 @@ import StudentStory from './exercises/StudentStory';
 import InteractiveReveal from './exercises/InteractiveReveal';
 import WhyShouldICare from './exercises/WhyShouldICare';
 import VisualLessonScreen from './exercises/VisualLessonScreen';
+import LessonVideoScreen from './exercises/LessonVideoScreen';
+import { getLessonConcept } from '../data/unitQuickNotes';
+import { pickStoryVideo, getStoryVideo, getVideoContinueLabel, getVideoScreenText, dropScreensCoveredByVideo } from '../lib/lessonVideo';
 import {
   C7SequenceBuilder,
   C8TapCorrectObject,
@@ -108,6 +112,8 @@ interface LessonSessionProps {
   onRefillEnergy?: () => void;
   skipHeartCheck?: boolean; // free replay / practice / recharge: never block on hearts
   isReplay?: boolean; // whether this level is being replayed/revised
+  /** Kid finished this lesson in an earlier session (story videos: Continue + seeking unlocked). Defaults to isReplay. */
+  isLessonCompletedBefore?: boolean;
   energy?: number;
   nextEnergyIn?: number | null;
   onRetryLesson?: () => void;
@@ -207,6 +213,7 @@ export default function LessonSession({
   onRefillEnergy,
   skipHeartCheck = false,
   isReplay = false,
+  isLessonCompletedBefore,
   energy = 25,
   nextEnergyIn = null,
   onRetryLesson
@@ -214,7 +221,10 @@ export default function LessonSession({
   // Generate challenges once when the session starts to prevent re-shuffling on every render
   const [adaptiveChallenges] = useState(() => {
     console.log(`[LessonSession] Initializing session for Lesson ID="${lesson?.id}", Title="${lesson?.title}", BaseChallengesCount=${lesson?.challenges?.length || 0}`);
-    const raw = generateAdaptiveSession(lesson, performance);
+    const raw = dropScreensCoveredByVideo(
+      generateAdaptiveSession(lesson, performance),
+      typeof navigator === 'undefined' || navigator.onLine !== false
+    );
     const filtered = raw.filter(c => c && c.type !== 'achievement_discovery');
     const safeList = filtered.length > 0 
       ? filtered 
@@ -262,8 +272,23 @@ export default function LessonSession({
   const [isCorrect, setIsCorrect] = useState(false);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [positiveFeedback, setPositiveFeedback] = useState('Well Done!');
+  /** XP earned by the last correct answer, shown as a small "+N XP" pill in the feedback bar. */
+  const [lastXpGain, setLastXpGain] = useState(0);
   const [progress, setProgress] = useState(0);
   const [isStarted, setIsStarted] = useState(false);
+  // Start screen + video sheet: which AI idea this lesson teaches, and a sneak-peek clip.
+  const lessonConcept = useMemo(() => getLessonConcept(lesson), [lesson.id, lesson.title]);
+  const previewVideo = useMemo(() => {
+    for (const c of adaptiveChallenges) {
+      const v = getStoryVideo(c);
+      if (v) return v;
+    }
+    return null;
+  }, [adaptiveChallenges]);
+  const questionCount = useMemo(
+    () => adaptiveChallenges.filter((c: any) => !isReadingChallenge(c)).length,
+    [adaptiveChallenges]
+  );
   const [xpEarned, setXpEarned] = useState(0);
   const [correctCount, setCorrectCount] = useState(0);
   const [attempts, setAttempts] = useState<{ [index: number]: number }>({});
@@ -334,12 +359,39 @@ export default function LessonSession({
   // Direct Screen-Text Voice Narration hook (speaks exact displayed text directly without any LLM rewriting)
   const isCurrentScreenStory = isStoryScreen(currentChallenge);
 
+  // Story video (Hinglish only for now): replaces the image + narration screen.
+  // Any load error / no network marks the screen failed and the image screen comes back.
+  const [failedVideoScreenIds, setFailedVideoScreenIds] = useState<Set<string>>(() => new Set());
+  const [isOnline, setIsOnline] = useState(() => (typeof navigator === 'undefined' ? true : navigator.onLine !== false));
+  useEffect(() => {
+    const on = () => setIsOnline(true);
+    const off = () => setIsOnline(false);
+    window.addEventListener('online', on);
+    window.addEventListener('offline', off);
+    return () => { window.removeEventListener('online', on); window.removeEventListener('offline', off); };
+  }, []);
+  const currentStoryVideo = isCurrentScreenStory
+    ? pickStoryVideo(currentChallenge, {
+        narrationLanguage,
+        isOnline,
+        hasFailed: !!currentChallenge?.id && failedVideoScreenIds.has(currentChallenge.id),
+      })
+    : null;
+  // "Completed before" is fixed when the session opens: finishing the lesson now (auto-save
+  // adds it to completedLessons) must not change it mid-session.
+  const [completedBeforeSession] = useState(() => Boolean(isLessonCompletedBefore ?? isReplay));
+  const handleStoryVideoFail = useCallback((screenId: string, reason: string) => {
+    console.warn('[LessonSession] story video fallback to image:', screenId, reason);
+    setFailedVideoScreenIds(prev => new Set(prev).add(screenId));
+  }, []);
+
   const screenAudio = useScreenAudio({
     lessonId: lesson.id,
     screenId: currentChallenge?.id,
     challenge: currentChallenge,
     language: narrationLanguage,
-    autoPlay: isCurrentScreenStory
+    // The voice is already in the video, so don't also play the narration.
+    autoPlay: isCurrentScreenStory && !currentStoryVideo
   });
 
   // Typewriter logic for questions
@@ -989,6 +1041,7 @@ export default function LessonSession({
       const xpReward = attemptCount === 1 ? 5 : 2;
       
       setXpEarned(prev => prev + xpReward);
+      setLastXpGain(xpReward);
       setCorrectCount(prev => prev + 1);
       const nextStreak = sessionStreak + 1;
       setSessionStreak(nextStreak);
@@ -1757,53 +1810,135 @@ export default function LessonSession({
   }
 
   if (!isStarted) {
+    const startLesson = () => {
+      setIsStarted(true);
+      soundManager.play('click');
+    };
+    const posterUrl = previewVideo?.posterUrl;
     return (
-      <div className="absolute inset-0 z-[400] bg-white dark:bg-[#0b0f19] text-gray-800 dark:text-white flex flex-col p-6 items-center justify-center text-center select-none">
-        <button 
-          onClick={onClose}
-          className="absolute top-6 left-6 p-2 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-full transition-colors cursor-pointer"
-        >
-          <X className="w-6 h-6 text-gray-400 dark:text-slate-400" />
-        </button>
+      <div className="absolute inset-0 z-[400] flex flex-col overflow-hidden select-none text-white bg-[radial-gradient(120%_70%_at_50%_0%,#4c1d95_0%,#2e1065_45%,#140a2e_100%)]">
+        {/* Blurred backdrop from the first video's poster */}
+        {posterUrl && (
+          <img src={posterUrl} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-30 pointer-events-none" />
+        )}
 
-        <div className="w-full max-w-sm space-y-8 flex flex-col items-center">
-          <div className="w-32 h-32 bg-chikoo-blue-50 dark:bg-[#172033] rounded-[2.5rem] flex items-center justify-center shadow-xl border-4 border-white dark:border-slate-800 mb-4">
-             {lesson.isChest ? (
-               <ChestIcon isLocked={false} isCurrent={true} isOpen={false} className="w-20 h-20" />
-             ) : (
-               <Star size={64} className="text-chikoo-blue-500 fill-chikoo-blue-500" />
-             )}
-          </div>
-
-          <div className="space-y-3">
-            <h2 className="text-3xl font-display font-black text-gray-800 dark:text-white leading-tight">
-              {lesson.title}
-            </h2>
-            <p className="text-gray-500 dark:text-slate-300 font-bold text-lg px-4">
-              {lesson.description}
-            </p>
-          </div>
-
-          <div className="flex flex-row items-center justify-center gap-4 w-full px-4">
-            <div className="bg-slate-50 dark:bg-[#172033] p-4 rounded-3xl border-2 border-slate-100 dark:border-slate-800 flex-1">
-              <p className="text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest mb-1 text-center">Difficulty</p>
-              <p className="text-lg font-display font-black text-slate-700 dark:text-slate-200 text-center">{lesson.difficulty}</p>
-            </div>
-            <div className="bg-slate-50 dark:bg-[#172033] p-4 rounded-3xl border-2 border-slate-100 dark:border-slate-800 flex-1">
-              <p className="text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest mb-1 text-center">Reward</p>
-              <p className="text-lg font-display font-black text-amber-500 text-center">+{lesson.xpReward} Cookies</p>
-            </div>
-          </div>
-
+        <div className="relative z-10 flex items-center px-4 pt-[max(env(safe-area-inset-top),0.9rem)]">
           <button
-            onClick={() => {
-              setIsStarted(true);
-              soundManager.play('click');
-            }}
-            className="btn-3d btn-3d-blue w-full py-5 text-2xl uppercase tracking-wider shadow-[0_8px_0_#1899d6] hover:translate-y-1 active:translate-y-2 active:shadow-none transition-all flex items-center justify-center"
+            onClick={onClose}
+            aria-label="Close lesson"
+            className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 flex items-center justify-center active:scale-90 transition-transform cursor-pointer"
           >
-            Start
+            <X className="w-5 h-5" />
           </button>
+          <div className="flex-1" />
+          {lessonConcept && (
+            <span className="px-3 h-8 inline-flex items-center rounded-full bg-white/10 border border-white/10 text-[11px] font-display font-black tracking-wide">
+              Unit {lessonConcept.unitNumber} · Lesson {lessonConcept.lessonNumber}
+            </span>
+          )}
+        </div>
+
+        <div className="relative z-10 flex-1 min-h-0 flex flex-col px-5 pt-4 pb-[max(env(safe-area-inset-bottom),1.25rem)] max-w-md w-full mx-auto">
+          {/* Sneak peek: the lesson's first video, muted and looping */}
+          <motion.button
+            type="button"
+            onClick={startLesson}
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ type: 'spring', stiffness: 160, damping: 18 }}
+            aria-label="Start lesson"
+            className="relative flex-1 min-h-[180px] rounded-[28px] overflow-hidden bg-black/50 ring-1 ring-white/15 shadow-[0_18px_40px_rgba(10,0,40,0.55)] cursor-pointer"
+          >
+            {previewVideo ? (
+              <video
+                src={previewVideo.url}
+                poster={posterUrl}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+            ) : lesson.isChest ? (
+              <div className="absolute inset-0 flex items-center justify-center">
+                <ChestIcon isLocked={false} isCurrent={true} isOpen={false} className="w-28 h-28" />
+              </div>
+            ) : (
+              <div className="absolute inset-0 flex items-center justify-center">
+                <Star size={88} className="text-amber-300 fill-amber-300 drop-shadow-[0_6px_20px_rgba(251,191,36,0.5)]" />
+              </div>
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/30 pointer-events-none" />
+            {previewVideo && (
+              <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-[10px] font-black uppercase tracking-[0.14em]">
+                <Clapperboard className="w-3 h-3" /> Sneak peek
+              </span>
+            )}
+            <motion.span
+              animate={{ scale: [1, 1.08, 1] }}
+              transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute inset-0 m-auto w-16 h-16 rounded-full bg-white/95 text-violet-700 flex items-center justify-center shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
+            >
+              <Play className="w-7 h-7 ml-1 fill-current" />
+            </motion.span>
+            <div className="absolute inset-x-0 bottom-0 p-4 text-left">
+              <h2 className="font-display font-black text-[26px] leading-[1.08] tracking-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]">
+                {lesson.title}
+              </h2>
+              {lesson.description && (
+                <p className="mt-1 text-[13px] font-semibold text-white/80 leading-snug line-clamp-2">{lesson.description}</p>
+              )}
+            </div>
+          </motion.button>
+
+          {/* What you'll learn */}
+          {lessonConcept && (
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.12, duration: 0.3 }}
+              className="mt-4 rounded-[22px] bg-white text-slate-900 px-4 py-3.5 shadow-[0_10px_30px_rgba(10,0,40,0.35)]"
+            >
+              <p className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-[0.14em] text-violet-600">
+                <Sparkles className="w-3 h-3" /> You'll learn
+              </p>
+              <p className="mt-1 font-display font-black text-[20px] leading-tight text-violet-700">{lessonConcept.term}</p>
+              <p className="mt-0.5 text-[14px] font-bold text-slate-600 leading-snug">{lessonConcept.line}</p>
+            </motion.div>
+          )}
+
+          {/* What's inside */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.3 }}
+            className="mt-3 flex items-center justify-center gap-2 text-[12px] font-black"
+          >
+            {previewVideo && (
+              <span className="inline-flex items-center gap-1 px-3 h-8 rounded-full bg-white/10 border border-white/10">
+                <Clapperboard className="w-3.5 h-3.5 text-fuchsia-300" /> Story
+              </span>
+            )}
+            {questionCount > 0 && (
+              <span className="inline-flex items-center gap-1 px-3 h-8 rounded-full bg-white/10 border border-white/10">
+                <CircleHelp className="w-3.5 h-3.5 text-sky-300" /> {questionCount} questions
+              </span>
+            )}
+            <span className="inline-flex items-center gap-1 px-3 h-8 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200">
+              <Cookie className="w-3.5 h-3.5" /> +{lesson.xpReward}
+            </span>
+          </motion.div>
+
+          <motion.button
+            onClick={startLesson}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.28, duration: 0.3 }}
+            className="mt-4 w-full h-14 rounded-2xl bg-gradient-to-r from-violet-500 to-indigo-500 text-white font-display font-black text-lg uppercase tracking-wider shadow-[0_6px_0_#5b21b6] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <Play className="w-5 h-5 fill-current" /> {previewVideo ? 'Watch & start' : 'Start'}
+          </motion.button>
         </div>
       </div>
     );
@@ -1812,6 +1947,53 @@ export default function LessonSession({
   // Direct, optimized rendering of Story Scene layouts (Content Screen / Visual Lesson Screen)
   // This completely bypasses standard parent elements (Header, Question layout, empty Content areas, Check Footers)
   // to avoid white flashes, component rebuilds, flickering, and broken immersion.
+  if (currentChallenge && isStoryScreen(currentChallenge) && currentStoryVideo) {
+    const nextChallenge = adaptiveChallenges[currentIndex + 1];
+    const nextVideo = getStoryVideo(nextChallenge);
+    const screenId = currentChallenge.id;
+    return (
+      <div className="absolute inset-0 z-[400] bg-[#140a2e] flex flex-col overflow-hidden">
+        <CloudTransition
+          isActive={isTransitioning}
+          onCovered={handleCloudCovered}
+          onFinished={handleCloudFinished}
+        />
+
+        <LessonVideoScreen
+          key={`video-${lesson.id}-${currentIndex}-${screenId}`}
+          video={currentStoryVideo}
+          text={getVideoScreenText(currentChallenge, currentStoryVideo, language)}
+          nextVideoUrl={nextVideo?.url || null}
+          continueLabel={getVideoContinueLabel(currentStoryVideo, language)}
+          alreadyWatched={currentIndex < highestReachedIndex}
+          isLessonCompletedBefore={completedBeforeSession}
+          concept={lessonConcept}
+          nextIsQuestion={!!nextChallenge && !isReadingChallenge(nextChallenge)}
+          progress={progress}
+          currentIndex={currentIndex}
+          totalScreens={adaptiveChallenges.length}
+          energy={energy}
+          nextEnergyIn={nextEnergyIn}
+          language={narrationLanguage}
+          onLanguageChange={handleNarrationLanguageChange}
+          onPrevious={handleGoToPrevious}
+          canGoPrevious={canGoPrevious}
+          onContinue={() => handleContinue(true)}
+          onClose={handleRequestClose}
+          onFail={(reason) => handleStoryVideoFail(screenId, reason)}
+        />
+
+        <QuitLessonConfirmationModal
+          isOpen={showQuitConfirm}
+          currentQuestionIndex={currentIndex}
+          totalQuestions={adaptiveChallenges.length}
+          onResume={() => setShowQuitConfirm(false)}
+          onQuit={handleConfirmQuit}
+        />
+      </div>
+    );
+  }
+
   if (currentChallenge && isStoryScreen(currentChallenge)) {
     const ch = currentChallenge as any;
     const rawContentData = ch.contentScreen || ch.visualLessonScreen || {};
@@ -2084,6 +2266,7 @@ export default function LessonSession({
             )}
           </button>
           
+
           <span className="text-xs font-display font-black text-slate-500 px-2.5 py-1 bg-slate-100 rounded-xl min-w-[3.5rem] text-center">
             {currentIndex + 1} / {adaptiveChallenges.length}
           </span>
@@ -2099,7 +2282,7 @@ export default function LessonSession({
       </div>
 
       {/* Content */}
-      <div className={`flex-1 overflow-y-auto scrollbar-hide px-4 py-6 max-w-2xl mx-auto w-full transition-transform duration-100 ${feedback === 'incorrect' ? 'animate-shake' : ''}`}>
+      <div className="flex-1 overflow-y-auto scrollbar-hide px-4 py-6 max-w-2xl mx-auto w-full">
         <AnimatePresence mode="wait">
           {currentChallenge ? (
             <motion.div
@@ -2238,12 +2421,17 @@ export default function LessonSession({
         <div className="max-w-2xl mx-auto flex flex-col gap-4">
           {isChecked && currentChallenge && !isReadingChallenge(currentChallenge) && (
             <motion.div 
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
+              transition={{ type: 'spring', stiffness: 260, damping: 24 }}
               className="flex items-center justify-between gap-4"
             >
               <div className="flex items-center gap-3.5">
-                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shadow-sm shrink-0 ${
+                <motion.div
+                  initial={{ scale: 0.6, rotate: 0 }}
+                  animate={isCorrect ? { scale: [0.6, 1.12, 1] } : { scale: [0.6, 1, 1], rotate: [0, 0, -8, 8, -4, 0] }}
+                  transition={{ duration: isCorrect ? 0.45 : 0.6, ease: 'easeOut' }}
+                  className={`w-12 h-12 rounded-2xl flex items-center justify-center shadow-sm shrink-0 ${
                   isCorrect ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'
                 }`}>
                   {isCorrect ? (
@@ -2251,7 +2439,7 @@ export default function LessonSession({
                   ) : (
                     <AlertCircle className="w-7 h-7 stroke-[2.5]" />
                   )}
-                </div>
+                </motion.div>
                 <div>
                   <h4 className={`font-display font-black text-xl leading-tight ${isCorrect ? 'text-emerald-800 dark:text-emerald-300' : 'text-rose-800 dark:text-rose-300'}`}>
                     {isCorrect ? (
@@ -2263,6 +2451,21 @@ export default function LessonSession({
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-bold mt-0.5">
                     {isCorrect ? "You're mastering this concept!" : "Mistakes are just learning in disguise!"}
                   </p>
+                  {isCorrect && (lastXpGain > 0 || sessionStreak >= 2) && (
+                    <div className="mt-1.5 flex items-center gap-1.5">
+                      {lastXpGain > 0 && (
+                        <motion.span
+                          initial={{ opacity: 0, y: 6, scale: 0.85 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          transition={{ delay: 0.15, type: 'spring', stiffness: 300, damping: 20 }}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/80 dark:bg-emerald-900/50 border border-emerald-200 dark:border-emerald-700 text-[11px] font-black text-emerald-700 dark:text-emerald-300"
+                        >
+                          <Zap className="w-3 h-3 fill-current" /> +{lastXpGain} XP
+                        </motion.span>
+                      )}
+                      <ComboFlameBadge streak={sessionStreak} />
+                    </div>
+                  )}
                 </div>
               </div>
 

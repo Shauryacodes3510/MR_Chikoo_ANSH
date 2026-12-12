@@ -777,8 +777,8 @@ export const MainLessonCompletionScreen: React.FC<MainLessonCompletionScreenProp
                 </span>
               </div>
 
-              {/* 2. Earned Cookies Card */}
-              <div className="bg-white/90 dark:bg-[#182035]/95 backdrop-blur-sm border border-[#EADBCA] dark:border-slate-700/60 rounded-2xl py-2.5 px-3 flex flex-col items-center justify-center text-center shadow-[0_4px_12px_rgba(200,160,100,0.08)] dark:shadow-none min-h-[66px]">
+              {/* 2. Earned Cookies Card (origin of the cookies that fly into the HUD on Continue) */}
+              <div data-cookie-source="lesson-complete" className="bg-white/90 dark:bg-[#182035]/95 backdrop-blur-sm border border-[#EADBCA] dark:border-slate-700/60 rounded-2xl py-2.5 px-3 flex flex-col items-center justify-center text-center shadow-[0_4px_12px_rgba(200,160,100,0.08)] dark:shadow-none min-h-[66px]">
                 <div className="flex items-center gap-1.5">
                   <img 
                     src={cookiesIcon} 

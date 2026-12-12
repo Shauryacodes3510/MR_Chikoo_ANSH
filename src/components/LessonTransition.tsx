@@ -1,13 +1,62 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useReducedMotion } from 'framer-motion';
 import { Lesson } from '../lib/curriculumTypes';
 import { preloadLessonAssets } from '../lib/lessonPreloader';
 import { fetchLessonContentById } from '../lib/curriculumLoader';
 import { soundManager } from '../lib/sounds';
 import { CHIKOO_CLOUD_MASCOT_URL } from './CloudTransition';
+import { AI_CURRICULUM } from '../lib/content';
+import { getLessonConcept } from '../data/unitQuickNotes';
+import {
+  LessonWarpLoader,
+  WarpPhase,
+  WARP_TIPS,
+  WARP_MIN_DWELL_MS,
+  WARP_LAUNCH_MS,
+  WARP_REVEAL_MS,
+} from './ui/LessonWarpLoader';
 
 export const CHIKOO_LESSON_MASCOT_URL = CHIKOO_CLOUD_MASCOT_URL;
+
+const isSpecialNode = (l: Partial<Lesson>) =>
+  !!(l.isChest || l.isChallenge || l.isBonus || l.isPuzzle || l.isCheckpoint);
+
+/** Works out "Unit N · Lesson M" (best effort) from the loaded curriculum. */
+const getLessonKicker = (lesson?: Lesson | null): { kicker: string | null; unitNumber: number | null } => {
+  if (!lesson) return { kicker: null, unitNumber: null };
+  // Exact numbers for lessons that have unit notes (AI_CURRICULUM's order can include extra modules).
+  if (!isSpecialNode(lesson)) {
+    const concept = getLessonConcept(lesson);
+    if (concept) return { kicker: `Unit ${concept.unitNumber} · Lesson ${concept.lessonNumber}`, unitNumber: concept.unitNumber };
+  }
+  try {
+    const id = String(lesson.id || '');
+    const moduleId = lesson.moduleId || lesson.module_id;
+    let unitIdx = AI_CURRICULUM.findIndex(
+      (m) => (moduleId && m.id === moduleId) || (m.lessons || []).some((l) => l.id === id)
+    );
+    if (unitIdx < 0 && id.startsWith('guardian_')) {
+      unitIdx = AI_CURRICULUM.findIndex((m) => id.includes(m.id));
+    }
+    const unitNumber = unitIdx >= 0 ? unitIdx + 1 : null;
+    const unitPart = unitNumber ? `Unit ${unitNumber}` : null;
+
+    let kind: string | null = null;
+    if (id.startsWith('guardian_')) kind = 'Boss Battle';
+    else if (lesson.isPuzzle) kind = 'Puzzle';
+    else if (lesson.isChallenge || lesson.isBonus) kind = 'Challenge';
+    else if (unitIdx >= 0) {
+      const real = (AI_CURRICULUM[unitIdx].lessons || []).filter((l) => !isSpecialNode(l));
+      const pos = real.findIndex((l) => l.id === id);
+      if (pos >= 0) kind = `Lesson ${pos + 1}`;
+    }
+    const kicker = [unitPart, kind].filter(Boolean).join(' · ') || 'Next Mission';
+    return { kicker, unitNumber };
+  } catch {
+    return { kicker: 'Next Mission', unitNumber: null };
+  }
+};
 
 interface LessonTransitionProps {
   lessonId: string;
@@ -29,6 +78,13 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
   maxTimeoutMs = 10000
 }) => {
   const [phase, setPhase] = useState<CloudPhase>('entering');
+  const [warpPhase, setWarpPhase] = useState<WarpPhase>('loading');
+  const prefersReducedMotion = !!useReducedMotion();
+  const reducedRef = useRef(prefersReducedMotion);
+  reducedRef.current = prefersReducedMotion;
+  const mountedAtRef = useRef(typeof performance !== 'undefined' ? performance.now() : Date.now());
+  const loadCompleteRef = useRef(false);
+  const kickerInfo = React.useMemo(() => getLessonKicker(initialLesson), [initialLesson]);
   const [mounted, setMounted] = useState(false);
   const [progress, setProgress] = useState(0);
   const [displayProgress, setDisplayProgress] = useState(0);
@@ -109,7 +165,9 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
     let isMounted = true;
     hasTriggeredReady.current = false;
     hasTriggeredFinish.current = false;
+    loadCompleteRef.current = false;
     clearAllTimers();
+    setWarpPhase('loading');
     setError(null);
     setProgress(10);
 
@@ -179,28 +237,50 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
       if (!isMounted) return;
       setProgress(100);
 
-      // 3. Finalize
-      console.log(`[LessonTransition][${requestUuid}] ✅ Lesson "${fullLesson.title}" (ID="${fullLesson.id}") fully ready! Invoking onReady callback.`);
-      if (!hasTriggeredReady.current) {
-        hasTriggeredReady.current = true;
-        onReadyRef.current?.(fullLesson);
-      }
+      // 3. Finalize: warp launch sequence.
+      //    dwell (so the title is readable) -> 'launch' (rocket dives, flash covers)
+      //    -> onReady (lesson mounts underneath) + 'reveal' (flash fades) -> onFinished.
+      loadCompleteRef.current = true;
+      const reduced = reducedRef.current;
+      const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+      const dwellMs = reduced ? 0 : Math.max(0, WARP_MIN_DWELL_MS - (now - mountedAtRef.current));
+      const launchMs = reduced ? 0 : WARP_LAUNCH_MS;
+      const revealMs = reduced ? 260 : WARP_REVEAL_MS;
+      const readyLesson = fullLesson;
 
       addTimer(() => {
         if (!isMounted) return;
-        if (!hasTriggeredFinish.current) {
-          hasTriggeredFinish.current = true;
-          onFinishedRef.current?.();
-          setPhase('idle');
+        if (!reduced) {
+          try { soundManager.play('pop'); } catch (_) {}
         }
-      }, 400);
+        setWarpPhase('launch');
+
+        addTimer(() => {
+          if (!isMounted) return;
+          console.log(`[LessonTransition][${requestUuid}] ✅ Lesson "${readyLesson.title}" (ID="${readyLesson.id}") fully ready! Invoking onReady callback.`);
+          if (!hasTriggeredReady.current) {
+            hasTriggeredReady.current = true;
+            onReadyRef.current?.(readyLesson);
+          }
+          setWarpPhase('reveal');
+
+          addTimer(() => {
+            if (!isMounted) return;
+            if (!hasTriggeredFinish.current) {
+              hasTriggeredFinish.current = true;
+              onFinishedRef.current?.();
+              setPhase('idle');
+            }
+          }, revealMs);
+        }, launchMs);
+      }, dwellMs);
     };
 
     runLoader();
 
     // Failsafe timer: show Retry UI instead of opening a fake lesson
     const failsafeTimer = setTimeout(() => {
-      if (isMounted && !hasTriggeredReady.current) {
+      if (isMounted && !hasTriggeredReady.current && !loadCompleteRef.current) {
         console.warn(`[LessonLoader] Failsafe timeout triggered for ${lessonId}`);
         setError('Lesson is taking longer than expected to load. Please retry.');
       }
@@ -217,98 +297,27 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
     return null;
   }
 
-  const isCoveredOrEntering = phase === 'entering' || phase === 'covered';
-  const isFullyCovered = phase === 'covered';
-
   const overlayContent = (
-    <div 
-      id="lesson-entrance-cloud-portal"
-      className="fixed inset-0 z-[99999] overflow-hidden select-none pointer-events-auto flex items-center justify-center m-0 p-0"
+    <div
+      id="lesson-entrance-warp-portal"
+      className="fixed inset-0 z-[99999] overflow-hidden select-none pointer-events-auto m-0 p-0"
       style={{
         width: '100vw',
         height: '100dvh',
         touchAction: 'none'
       }}
-      aria-hidden="true"
     >
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{
-          opacity: isFullyCovered ? 1 : phase === 'entering' ? 0.95 : 0
-        }}
-        transition={{ duration: 0.20, ease: "easeInOut" }}
-        className="absolute inset-0 w-full h-full pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse at 50% 50%, #ffffff 0%, #f0f9ff 60%, #e0f2fe 100%)' }}
+      <LessonWarpLoader
+        title={initialLesson?.title || 'Your next adventure'}
+        kicker={kickerInfo.kicker}
+        unitNumber={kickerInfo.unitNumber}
+        progress={displayProgress}
+        phase={error ? 'loading' : warpPhase}
+        tips={WARP_TIPS}
+        error={error}
+        onRetry={() => setRetryCount(c => c + 1)}
+        onCancel={onCancel ? () => onCancelRef.current?.() : undefined}
       />
-
-      <AnimatePresence>
-        {isCoveredOrEntering && (
-          <motion.div
-            key="cloud-mascot-center"
-            initial={{ opacity: 0, scale: 0.5, y: 30 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: -20 }}
-            transition={{ duration: 0.35 }}
-            className="absolute z-40 flex flex-col items-center justify-center pointer-events-none"
-          >
-            <div className="relative flex items-center justify-center">
-              <img
-                src={CHIKOO_CLOUD_MASCOT_URL}
-                alt="Chikoo Space Explorer"
-                referrerPolicy="no-referrer"
-                draggable={false}
-                className="w-28 h-28 sm:w-36 sm:h-36 object-contain drop-shadow-[0_10px_25px_rgba(0,0,0,0.15)] select-none pointer-events-none"
-              />
-            </div>
-
-            {error ? (
-              <div className="mt-4 flex flex-col items-center gap-3 w-64 sm:w-72 pointer-events-auto text-center">
-                <p className="text-xs sm:text-sm font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
-                  {error}
-                </p>
-                <div className="flex items-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => setRetryCount(c => c + 1)}
-                    className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm shadow-sm transition-colors"
-                  >
-                    Retry
-                  </button>
-                  {onCancel && (
-                    <button
-                      type="button"
-                      onClick={() => onCancelRef.current?.()}
-                      className="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm transition-colors"
-                    >
-                      Cancel
-                    </button>
-                  )}
-                </div>
-              </div>
-            ) : (
-              <div className="mt-3 flex flex-col items-center justify-center w-48 sm:w-56">
-                <div className="flex items-center justify-between w-full px-1 mb-1.5 text-[11px] sm:text-xs font-black text-slate-700 select-none">
-                  <span className="truncate">{getStatusText(displayProgress)}</span>
-                  <span className="font-mono font-extrabold text-amber-600 bg-amber-100/90 px-1.5 py-0.5 rounded-md border border-amber-300/80 shadow-2xs ml-1.5 shrink-0">
-                    {Math.round(displayProgress)}%
-                  </span>
-                </div>
-                <div className="w-full h-3 bg-white/95 rounded-full p-0.5 border-2 border-amber-300 shadow-inner overflow-hidden relative">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-amber-400 via-yellow-400 to-emerald-500 relative overflow-hidden"
-                    style={{ 
-                      width: '100%',
-                      transform: `scaleX(${displayProgress / 100})`,
-                      transformOrigin: 'left',
-                      willChange: 'transform'
-                    }}
-                  />
-                </div>
-              </div>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 

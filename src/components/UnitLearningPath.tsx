@@ -7,8 +7,10 @@ import ChestIcon from './ui/ChestIcon';
 import FrozenLockedNode from './FrozenLockedNode';
 import EnvironmentalLockedCard from './EnvironmentalLockedCard';
 import EnvironmentLessonNode from './EnvironmentLessonNode';
-import { Bookmark, Lock, Check, Sparkles, Trophy, ArrowLeft, ChevronRight, ChevronDown, ChevronUp, Play } from 'lucide-react';
+import { NotebookPen, Bookmark, Lock, Check, Sparkles, Trophy, ArrowLeft, ChevronRight, ChevronDown, ChevronUp, Play } from 'lucide-react';
 import { getBiomeImage, getUnitChikooImage } from '../lib/biomeImages';
+import { findUnitNotes } from '../data/unitNotes';
+import UnitNotesSheet from './UnitNotesSheet';
 
 const bgImage = 'https://i.postimg.cc/brjPWjG3/bg1.webp';
 const introBg = '/intro_bg.webp';
@@ -67,13 +69,14 @@ function UnitLearningPath({
   completedLessons,
   bookmarkedLessons,
   currentLessonId,
-  streak = 12,
-  gems = 450,
+  // streak / gems are no longer shown in the unit header; kept in props so callers don't break.
   modules
 }: UnitLearningPathProps) {
   const [shakeNodeIndex, setShakeNodeIndex] = useState<number | null>(null);
   const [isDossierCollapsed, setIsDossierCollapsed] = useState(false);
   const [puzzlePacks, setPuzzlePacks] = useState<PuzzlePack[]>([]);
+  const [isNotesOpen, setIsNotesOpen] = useState(false);
+  const unitNotes = useMemo(() => findUnitNotes(module), [module]);
   const mascotRotation = 0;
 
   useEffect(() => {
@@ -125,11 +128,20 @@ function UnitLearningPath({
     return modules.findIndex(m => m.id === module.id);
   }, [modules, module]);
   const mIndex = mIdx !== -1 ? mIdx : 0;
+  const unitNumber = unitNotes?.unitNumber ?? mIndex + 1;
+  const unitTitle = (module.title || '').replace(/^\s*(unit|module|chapter)\s*\d+\s*[:.\-–—·]?\s*/i, '');
+  const totalLessons = module.lessons.length;
+  const doneLessons = useMemo(
+    () => module.lessons.filter(l => completedLessons.includes(l.id)).length,
+    [module.lessons, completedLessons]
+  );
+  const progressPct = totalLessons > 0 ? Math.round((doneLessons / totalLessons) * 100) : 0;
+  const totalCookies = useMemo(() => module.lessons.reduce((total, les) => total + (les.xpReward || 0), 0), [module.lessons]);
 
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 640;
   
-  const START_OFFSET = 90;
-  const VERTICAL_GAP = isMobile ? 73 : 93;
+  const START_OFFSET = 72;
+  const VERTICAL_GAP = isMobile ? 70 : 88;
 
   const sortedLessons = useMemo(() => {
     return [...(module.lessons || [])].sort((a, b) => {
@@ -151,7 +163,7 @@ function UnitLearningPath({
       yCoords.push(currentY);
     }
     
-    const height = numLessons > 0 ? yCoords[numLessons - 1] + 130 : 160;
+    const height = numLessons > 0 ? yCoords[numLessons - 1] + 110 : 140;
     return { lessonYCoords: yCoords, containerHeight: height };
   }, [sortedLessons, isMobile, VERTICAL_GAP]);
 
@@ -216,121 +228,114 @@ function UnitLearningPath({
             />
           </div>
 
-      {/* Floating High-End Glass Header Panel */}
-      <div className="w-full max-w-3xl mx-auto px-4 pt-6 relative z-50">
-        <header id="unit-header" className="bg-[#FCFCFC] border-t border-white shadow-[0_6px_18px_rgba(0,0,0,0.06)] border-b border-slate-200/40 rounded-[20px] px-4 py-3 flex justify-between items-center">
-          <div className="flex items-center gap-3">
-            <button 
-              id="unit-back-btn"
-              onClick={() => {
-                soundManager.play('click');
-                onClose();
-              }}
-              className="w-10 h-10 rounded-full bg-white hover:bg-slate-100 flex items-center justify-center text-slate-800 shadow-sm border border-slate-200 active:scale-95 transition-all cursor-pointer shrink-0"
-            >
-              <ArrowLeft size={18} className="stroke-[2.5px]" />
-            </button>
-            <img 
-              src={getUnitChikooImage(mIndex, module)}
-              alt={`Unit ${mIndex + 1} Chikoo Mascot`}
-              onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/heading_aibo.webp'; }}
-              className="h-10 w-auto object-contain pointer-events-none shrink-0 drop-shadow-2xs"
-            />
-            <div className="flex flex-col items-start select-none min-w-0 pr-1">
-              <span className="text-[8px] font-black uppercase tracking-widest text-[#0ea5e9]">
-                {module.difficulty} Chapter
+      {/* Compact unit header */}
+      <div className="w-full max-w-3xl mx-auto px-3 pt-3 sm:pt-5 relative z-50">
+        <header id="unit-header" className="bg-[#FCFCFC] border-t border-white shadow-[0_6px_18px_rgba(0,0,0,0.06)] border-b border-slate-200/40 rounded-[18px] pl-2 pr-2.5 py-2 flex items-center gap-2">
+          <button 
+            id="unit-back-btn"
+            onClick={() => {
+              soundManager.play('click');
+              onClose();
+            }}
+            aria-label="Back"
+            className="w-9 h-9 rounded-full bg-white hover:bg-slate-100 flex items-center justify-center text-slate-800 shadow-sm border border-slate-200 active:scale-95 transition-all cursor-pointer shrink-0"
+          >
+            <ArrowLeft size={17} className="stroke-[2.5px]" />
+          </button>
+          <img 
+            src={getUnitChikooImage(mIndex, module)}
+            alt={`Unit ${unitNumber} Chikoo Mascot`}
+            onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/heading_aibo.webp'; }}
+            className="h-8 w-8 object-contain pointer-events-none shrink-0 drop-shadow-2xs"
+          />
+          <div className="flex-1 min-w-0 select-none">
+            <h1 className="font-display text-slate-800 text-[14px] sm:text-[15px] font-black tracking-tight leading-tight truncate">
+              <span className="text-sky-600">Unit {unitNumber}</span>
+              <span className="text-slate-300 mx-1">·</span>
+              {unitTitle || module.title}
+            </h1>
+            <div className="flex items-center gap-1.5 mt-1">
+              <div
+                className="h-1.5 flex-1 max-w-[140px] rounded-full bg-slate-200/80 overflow-hidden"
+                role="progressbar"
+                aria-valuemin={0}
+                aria-valuemax={totalLessons}
+                aria-valuenow={doneLessons}
+                aria-label="Lessons completed"
+              >
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-sky-400 to-violet-500 transition-[width] duration-500"
+                  style={{ width: `${progressPct}%` }}
+                />
+              </div>
+              <span className="text-[10px] font-black text-slate-500 whitespace-nowrap leading-none">
+                {doneLessons}/{totalLessons} lessons
               </span>
-              <h1 className="font-display text-slate-800 text-sm font-black tracking-tight leading-none mt-0.5 max-w-[220px] truncate">
-                {module.title}
-              </h1>
             </div>
           </div>
 
-          <div className="text-slate-800 font-extrabold bg-slate-50 border border-slate-100/60 px-3 py-1.5 rounded-xl text-xs flex items-center gap-1.5 shadow-xs font-display">
-            <span className="flex items-center gap-1">
-              <img src="/streak.webp" alt="Streak" className="w-4 h-4 object-contain inline-block" />
-              <span>{streak}</span>
-            </span> 
-            <span className="text-slate-200 mx-0.5">|</span> 
-            <span>⚡ {gems}</span>
-          </div>
+          {unitNotes && (
+            <button
+              id="unit-notes-btn"
+              onClick={() => {
+                soundManager.play('click');
+                setIsNotesOpen(true);
+              }}
+              aria-label={`Open Unit ${unitNumber} notes`}
+              className="shrink-0 inline-flex items-center gap-1 h-9 px-3 rounded-full bg-gradient-to-b from-violet-500 to-violet-600 text-white font-display font-black text-[12px] shadow-[0_3px_0_#5b21b6] active:translate-y-[2px] active:shadow-none transition-all cursor-pointer"
+            >
+              <NotebookPen size={15} strokeWidth={2.5} />
+              Notes
+            </button>
+          )}
         </header>
       </div>
 
-      <div className="max-w-3xl mx-auto px-4 mt-5 space-y-6 sm:space-y-8 relative z-10">
+      <div className="max-w-3xl mx-auto px-3 mt-3 space-y-3 sm:space-y-5 relative z-10">
         
-        {/* Unit Dossier Info Banner - Storybook guidebook page aesthetic */}
-        <section id="unit-dossier" className="relative overflow-hidden rounded-[24px] bg-[#FCFCFC] border-t border-white p-4 sm:p-5 shadow-[0_6px_18px_rgba(0,0,0,0.08)] border-b border-slate-200/40 space-y-3 sm:space-y-4">
-          <div 
+        {/* Unit stats strip (compact, collapsible) */}
+        <section id="unit-dossier" className="relative overflow-hidden rounded-[18px] bg-[#FCFCFC]/95 border-t border-white px-3 py-2 shadow-[0_4px_12px_rgba(0,0,0,0.06)] border-b border-slate-200/40">
+          <button
+            type="button"
             onClick={() => {
               soundManager.play('click');
               setIsDossierCollapsed(!isDossierCollapsed);
             }}
-            className="relative z-10 flex items-start justify-between gap-4 cursor-pointer select-none group"
+            aria-expanded={!isDossierCollapsed}
+            className="w-full flex items-center gap-2 cursor-pointer select-none text-left"
           >
-            <div className="space-y-1 flex-1 min-w-0">
-              <div className="flex items-center gap-1.5">
-                <span className="inline-flex items-center justify-center w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse" />
-                <span className="text-[9px] font-black uppercase tracking-widest text-[#0369a1]">CHAPTER STATS</span>
-                <span className="text-[9px] text-slate-400 font-bold group-hover:text-slate-600 transition-colors ml-1">
-                  ({isDossierCollapsed ? 'click to expand' : 'click to collapse'})
-                </span>
-              </div>
-              <h2 className="text-xl sm:text-2xl font-black tracking-tight text-slate-800 leading-none flex items-center gap-2 font-display">
-                {module.id === 'm1' || module.title.includes('Noticer') ? (
-                  <>Level 1: <span className="shimmer-text-ai font-extrabold pr-1">The Noticer</span></>
-                ) : module.title} 🎓
-                {isDossierCollapsed ? <ChevronDown size={18} className="text-slate-400 inline" /> : <ChevronUp size={18} className="text-slate-400 inline" />}
-              </h2>
-            </div>
-          </div>
+            <span className="inline-flex items-center gap-1 rounded-full bg-sky-50 border border-sky-100 px-2 py-0.5 text-[10.5px] font-black text-sky-700 whitespace-nowrap">
+              📚 {totalLessons} lessons
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-100 px-2 py-0.5 text-[10.5px] font-black text-amber-700 whitespace-nowrap font-display">
+              ⭐ {totalCookies} cookies
+            </span>
+            <span className="flex-1" />
+            {isDossierCollapsed ? <ChevronDown size={16} className="text-slate-400 shrink-0" /> : <ChevronUp size={16} className="text-slate-400 shrink-0" />}
+          </button>
           
           <AnimatePresence initial={false}>
             {!isDossierCollapsed && (
               <motion.div
-                initial={{ height: 0, opacity: 0, marginTop: 0 }}
-                animate={{ height: 'auto', opacity: 1, marginTop: 12 }}
-                exit={{ height: 0, opacity: 0, marginTop: 0 }}
-                transition={{ duration: 0.25, ease: 'easeInOut' }}
-                className="overflow-hidden space-y-3 sm:space-y-4"
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.22, ease: 'easeInOut' }}
+                className="overflow-hidden"
               >
-                <div className="relative z-10">
-                  <p className="text-slate-500 font-medium text-xs leading-normal">
-                    Finish lessons and learn new topics to complete this chapter!
-                  </p>
-                </div>
-                
-                <div className="grid grid-cols-2 gap-4 relative z-10">
-                  <div className="bg-white border-t border-slate-100 p-4 rounded-[16px] flex flex-col gap-0.5 shadow-[0_2px_8px_rgba(0,0,0,0.04)] border-b border-slate-200/20 hover:shadow-[0_4px_12px_rgba(0,0,0,0.06)] transition-all duration-300">
-                    <div className="flex justify-between items-center">
-                      <span className="text-[9px] font-black text-slate-400 uppercase tracking-wider">Lessons</span>
-                      <span className="text-xs">📚</span>
-                    </div>
-                    <span className="text-base font-black text-slate-800 leading-none">
-                      {module.lessons.length} Lessons
-                    </span>
-                    <p className="text-[8px] text-slate-400 font-bold uppercase tracking-wide mt-0.5">Fun lessons</p>
-                  </div>
-                  
-                  <div className="bg-white border-t border-slate-100 p-4 rounded-[16px] flex flex-col gap-0.5 shadow-[0_2px_8px_rgba(0,0,0,0.04)] border-b border-slate-200/20 hover:shadow-[0_4px_12px_rgba(0,0,0,0.06)] transition-all duration-300">
-                    <div className="flex justify-between items-center">
-                      <span className="text-[9px] font-black text-slate-400 uppercase tracking-wider">Total Value</span>
-                      <span className="text-xs">⭐</span>
-                    </div>
-                    <span className="text-base font-black text-slate-800 leading-none font-display">
-                      {module.lessons.reduce((total, les) => total + les.xpReward, 0)} Cookies
-                    </span>
-                    <p className="text-[8px] text-slate-400 font-bold uppercase tracking-wide mt-0.5">Bonus Points</p>
-                  </div>
-                </div>
+                <p className="text-slate-500 font-medium text-[11.5px] leading-snug pt-1.5 pb-0.5">
+                  {unitNotes
+                    ? <>{unitNotes.tagline} Finish the lessons, then tap <b className="text-violet-600">Notes</b> to revise.</>
+                    : 'Finish lessons and learn new topics to complete this unit!'}
+                </p>
               </motion.div>
             )}
           </AnimatePresence>
         </section>
 
         {/* Course Journey Map - Extracted fully to be full width mobile-style with no nested bounding box card */}
-        <section id="unit-journey-landscape" className="pb-8 overflow-visible relative">
-          <div className="text-center py-2 relative z-10">
+        <section id="unit-journey-landscape" className="pb-4 overflow-visible relative">
+          <div className="text-center pt-1 pb-0 relative z-10">
             <h3 className="text-slate-400/90 font-display font-black text-[9.5px] uppercase tracking-widest leading-none">
               ✦ YOUR JOURNEY CHART ✦
             </h3>
@@ -393,7 +398,7 @@ function UnitLearningPath({
                       {isCurrentLesson && !isLessonCompleted && (
                         <>
                            {/* Target Marker floating up top if it's the current lesson and not completed */}
-                          <div className="absolute -top-12 left-1/2 -translate-x-1/2 bg-white border-2 border-slate-200 px-3 py-1 rounded-xl shadow-md whitespace-nowrap animate-bounce z-40 text-slate-800">
+                          <div className="absolute -top-10 left-1/2 -translate-x-1/2 bg-white border-2 border-slate-200 px-2.5 py-0.5 rounded-xl shadow-md whitespace-nowrap animate-bounce z-40 text-slate-800">
                             <span className="font-display font-black text-blue-600 uppercase text-[9px] tracking-wider">Start</span>
                             <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-white border-r border-b border-slate-200 rotate-45" />
                           </div>
@@ -439,17 +444,17 @@ function UnitLearningPath({
                 style={{
                   position: 'absolute',
                   left: '160px',
-                  top: `${lessonYCoords[module.lessons.length - 1] + 110}px`,
+                  top: `${lessonYCoords[module.lessons.length - 1] + 88}px`,
                   transform: 'translate(-50%, -50%)',
                   zIndex: 25
                 }}
                 className="flex flex-col items-center"
               >
-                <div className="w-18 h-18 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center border-4 border-white shadow-xl animate-bounce" style={{ animationDuration: '3s' }}>
-                  <span className="material-symbols-outlined text-white text-3.5xl font-black">flag</span>
+                <div className="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center border-[3px] border-white shadow-lg animate-bounce" style={{ animationDuration: '3s' }}>
+                  <span className="material-symbols-outlined text-white text-2xl font-black">flag</span>
                 </div>
-                <div className="mt-3 text-center bg-gradient-to-r from-indigo-500 to-purple-600 px-4 py-2 rounded-2xl border border-indigo-400 shadow-md whitespace-nowrap">
-                  <p className="font-display text-white font-black text-[10px] uppercase tracking-widest">Chapter Complete!</p>
+                <div className="mt-1.5 text-center bg-gradient-to-r from-indigo-500 to-purple-600 px-3 py-1 rounded-xl border border-indigo-400 shadow-md whitespace-nowrap">
+                  <p className="font-display text-white font-black text-[9px] uppercase tracking-widest">Unit Complete!</p>
                 </div>
               </div>
 
@@ -461,8 +466,8 @@ function UnitLearningPath({
         {(() => {
           if (!activeModuleNextLesson) {
             return (
-              <section className="flex items-end gap-3 py-4 max-w-xl mx-auto">
-                <div className="w-24 h-24 flex-shrink-0 animate-float">
+              <section className="flex items-end gap-2 py-2 max-w-xl mx-auto">
+                <div className="w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 animate-float">
                   <img 
                     alt="Chikoo Mascot" 
                     className="w-full h-full object-contain drop-shadow-md" 
@@ -470,12 +475,12 @@ function UnitLearningPath({
                     style={{ transform: `rotate(${mascotRotation}deg)` }}
                   />
                 </div>
-                <div className="relative bg-white p-4 rounded-2xl rounded-bl-none shadow-sm border border-emerald-100 flex-grow mb-4">
+                <div className="relative bg-white px-3.5 py-3 rounded-2xl rounded-bl-none shadow-sm border border-emerald-100 flex-grow mb-3 min-w-0">
                   <p className="font-body-md text-slate-800 font-extrabold text-sm">
-                    You finished this chapter! 🎉
+                    You finished this unit! 🎉
                   </p>
                   <p className="text-xs text-[#3b6447] mt-1 leading-snug font-medium">
-                    Awesome job, friend! You completed every lesson here. Tap the back arrow top to pick another chapter!
+                    Awesome job, friend! You completed every lesson here.{unitNotes ? ' Tap Notes at the top to revise.' : ' Tap the back arrow to pick another unit!'}
                   </p>
                   <div className="absolute -left-2 bottom-0 w-4 h-4 bg-white border-l border-b border-emerald-100 transform rotate-45 -mb-2"></div>
                 </div>
@@ -484,8 +489,8 @@ function UnitLearningPath({
           }
 
           return (
-            <section className="flex items-end gap-3 py-4 max-w-xl mx-auto">
-              <div className="w-24 h-24 flex-shrink-0 animate-float">
+            <section className="flex items-end gap-2 py-2 max-w-xl mx-auto">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 animate-float">
                 <img 
                   alt="Chikoo Mascot" 
                   className="w-full h-full object-contain drop-shadow-lg" 
@@ -499,12 +504,12 @@ function UnitLearningPath({
                   soundManager.play('click');
                   onLessonSelect(activeModuleNextLesson.id);
                 }}
-                className="relative bg-white cursor-pointer hover:bg-slate-50 p-4 rounded-2xl rounded-bl-none shadow-md border border-emerald-100 flex-grow mb-4 transition-all hover:scale-101 active:scale-99"
+                className="relative bg-white cursor-pointer hover:bg-slate-50 px-3.5 py-3 rounded-2xl rounded-bl-none shadow-md border border-emerald-100 flex-grow mb-3 min-w-0 transition-all hover:scale-101 active:scale-99"
               >
                 <p className="font-body-md text-slate-800 font-black text-sm leading-tight flex items-center gap-1.5">
                   Next Lesson: {activeModuleNextLesson.title.replace(/^(Module|Lesson)\s+\d+(\.\d+)*:\s*/i, '')} ⚡
                 </p>
-                <p className="text-xs text-slate-500 mt-1 leading-normal font-medium">
+                <p className="text-[11.5px] text-slate-500 mt-1 leading-snug font-medium line-clamp-2">
                   {activeModuleNextLesson.description} — Earn +{activeModuleNextLesson.xpReward} Cookies!
                 </p>
                 <div className="absolute -left-2 bottom-0 w-4 h-4 bg-white border-l border-b border-emerald-200 transform rotate-45 -mb-2"></div>
@@ -516,6 +521,15 @@ function UnitLearningPath({
       </div>
       </div>
       </div>
+
+      {unitNotes && (
+        <UnitNotesSheet
+          notes={unitNotes}
+          open={isNotesOpen}
+          onClose={() => setIsNotesOpen(false)}
+          heroImage={getUnitChikooImage(mIndex, module)}
+        />
+      )}
     </motion.div>
   );
 }

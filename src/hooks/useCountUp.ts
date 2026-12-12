@@ -11,12 +11,17 @@ function prefersReducedMotion(): boolean {
  * Smoothly animates a numeric value from 0 (or its previous value) to `target`
  * using `requestAnimationFrame` with cubic ease-out, respecting reduced motion.
  */
-export function useCountUp(target: number, durationMs = 650): number {
+export function useCountUp(
+  target: number,
+  durationMs = 650,
+  options?: { animateOnMount?: boolean }
+): number {
+  const animateOnMount = options?.animateOnMount !== false;
   const safeTarget = Number.isFinite(target) ? target : 0;
   const safeDuration = Number.isFinite(durationMs) && durationMs > 0 ? durationMs : 0;
 
   const [displayValue, setDisplayValue] = useState<number>(() =>
-    prefersReducedMotion() || safeDuration === 0 ? safeTarget : 0
+    prefersReducedMotion() || safeDuration === 0 || !animateOnMount ? safeTarget : 0
   );
   const currentValueRef = useRef<number>(displayValue);
 

@@ -62,7 +62,7 @@ var init_dataCache = __esm({
 });
 
 // src/lib/supabase.ts
-import { createClient } from "@supabase/supabase-js";
+import { createClient as createClient2 } from "@supabase/supabase-js";
 var resolveEnv, supabaseUrl, supabaseAnonKey, isSupabaseConfigured, supabase;
 var init_supabase = __esm({
   "src/lib/supabase.ts"() {
@@ -86,7 +86,7 @@ var init_supabase = __esm({
     supabaseUrl = (resolveEnv("VITE_SUPABASE_URL") || resolveEnv("SUPABASE_URL") || typeof process !== "undefined" && (process.env?.VITE_SUPABASE_URL || process.env?.SUPABASE_URL) || "").trim();
     supabaseAnonKey = (resolveEnv("VITE_SUPABASE_ANON_KEY") || resolveEnv("SUPABASE_ANON_KEY") || typeof process !== "undefined" && (process.env?.VITE_SUPABASE_ANON_KEY || process.env?.SUPABASE_ANON_KEY) || "").trim();
     isSupabaseConfigured = !!(supabaseUrl && supabaseAnonKey && supabaseUrl !== "https://your-project.supabase.co" && supabaseAnonKey !== "your-anon-key" && !supabaseUrl.includes("your-project") && !supabaseAnonKey.includes("your-anon-key"));
-    supabase = isSupabaseConfigured ? createClient(supabaseUrl, supabaseAnonKey) : null;
+    supabase = isSupabaseConfigured ? createClient2(supabaseUrl, supabaseAnonKey) : null;
     console.log("[Supabase Client] Config status:", {
       isSupabaseConfigured,
       hasUrl: !!supabaseUrl,
@@ -689,13 +689,377 @@ function registerAccountRoutes(app, getSupabaseServer, getIpHash) {
   });
 }
 
+// server_invitations.ts
+import { createClient } from "@supabase/supabase-js";
+
+// src/lib/aiRateLimit.ts
+var RATE_LIMIT_LUA_SCRIPT = `
+      local current = redis.call('INCR', KEYS[1])
+      if current == 1 then
+          redis.call('EXPIRE', KEYS[1], ARGV[1])
+      end
+      return current
+    `;
+function createAiRateLimiter(options) {
+  const windowSeconds = options.windowSeconds ?? 60;
+  const windowMs = windowSeconds * 1e3;
+  const redisTimeoutMs = options.redisTimeoutMs ?? 2e3;
+  const now = options.now ?? Date.now;
+  const memoryStore = /* @__PURE__ */ new Map();
+  let nextSweepAt = 0;
+  let loggedRedisMissing = false;
+  function sweepExpired(at) {
+    if (at < nextSweepAt) return;
+    for (const [key, entry] of memoryStore) {
+      if (entry.resetAt <= at) memoryStore.delete(key);
+    }
+    nextSweepAt = at + windowMs;
+  }
+  function checkInMemory(key, maxRequests) {
+    const at = now();
+    sweepExpired(at);
+    let entry = memoryStore.get(key);
+    if (!entry || entry.resetAt <= at) {
+      entry = { count: 0, resetAt: at + windowMs };
+      memoryStore.set(key, entry);
+    }
+    entry.count += 1;
+    return { allowed: entry.count <= maxRequests, source: "memory", count: entry.count };
+  }
+  async function check(identifier, maxRequests) {
+    const key = `ratelimit:ai:${identifier}`;
+    const redis2 = options.getRedis();
+    if (!redis2) {
+      if (!loggedRedisMissing) {
+        loggedRedisMissing = true;
+        options.onRedisError?.("redis_rate_limit_unavailable", new Error("Redis client is null; using in-memory AI rate limit"));
+      }
+      return checkInMemory(key, maxRequests);
+    }
+    let timer;
+    try {
+      const result = await Promise.race([
+        redis2.eval(RATE_LIMIT_LUA_SCRIPT, 1, key, windowSeconds),
+        new Promise((_, reject2) => {
+          timer = setTimeout(() => reject2(new Error("Redis operation timeout")), redisTimeoutMs);
+        })
+      ]);
+      const currentCount = Number(result) || 1;
+      return { allowed: currentCount <= maxRequests, source: "redis", count: currentCount };
+    } catch (err) {
+      options.onRedisError?.("redis_rate_limit_error", err);
+      return checkInMemory(key, maxRequests);
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+  return { check, memoryStore };
+}
+
+// src/features/invite/inviteText.ts
+var DEFAULT_APP_BASE_URL = "https://learn.mrchikoo.com";
+function buildInviteLink(baseUrl, token) {
+  const base = (baseUrl || "").trim().replace(/\/+$/, "") || DEFAULT_APP_BASE_URL;
+  return `${base}/invite/${encodeURIComponent(token)}`;
+}
+var ROLE_LABELS = {
+  org_admin: "Organization Admin",
+  school_admin: "Principal",
+  teacher: "Teacher",
+  student: "Student"
+};
+function roleLabel(role) {
+  return role && ROLE_LABELS[role] || "Member";
+}
+function roleWithArticle(role) {
+  const label = roleLabel(role);
+  return `${/^[aeiou]/i.test(label) ? "an" : "a"} ${label}`;
+}
+var INVITE_ERROR_MESSAGES = {
+  not_authenticated: "Please sign in first.",
+  profile_missing: "Your account is still being set up. Please finish signing up, then open the invite again.",
+  invalid_role: "That role is not valid.",
+  class_not_found: "That class could not be found.",
+  school_not_found: "That school could not be found.",
+  invalid_scope_for_role: "Pick the right organization, school or class for this role.",
+  not_allowed: "You do not have permission to do that.",
+  email_required_for_admin_invites: "Principal and organization admin invites need an email address.",
+  invalid_email: "That email address does not look right.",
+  invitation_not_found: "This invite link is not valid.",
+  invitation_revoked: "This invite was cancelled. Ask for a new one.",
+  invitation_already_used: "This invite has already been used.",
+  invitation_expired: "This invite has expired. Ask for a new one.",
+  email_mismatch: "This invite was sent to a different email address. Sign in with that account.",
+  scope_inactive: "This school or class is no longer active.",
+  invalid_class_code: "That class code is not right. Check it with your teacher.",
+  parent_consent_required: "Please tick the box to confirm your parent or guardian agrees.",
+  too_many_attempts: "Too many wrong codes. Please wait 15 minutes and try again.",
+  rate_limited: "Too many invites in a short time. Please wait a few minutes and try again.",
+  invalid_request: "Some details are missing or not valid.",
+  server_not_configured: "Invites are not available right now. Please try again later.",
+  network_error: "Could not reach the server. Check your internet and try again.",
+  unknown_error: "Something went wrong. Please try again."
+};
+function friendlyInviteError(code) {
+  return code && INVITE_ERROR_MESSAGES[code] || INVITE_ERROR_MESSAGES.unknown_error;
+}
+function extractInviteErrorCode(err) {
+  const e = err || {};
+  const msg = typeof e.message === "string" ? e.message.trim() : "";
+  if (/^[a-z][a-z0-9_]{2,60}$/.test(msg)) return msg;
+  for (const code of Object.keys(INVITE_ERROR_MESSAGES)) {
+    if (msg.includes(code)) return code;
+  }
+  if (typeof e.code === "string" && /^[a-z][a-z0-9_]{2,60}$/.test(e.code)) return e.code;
+  if (/failed to fetch|network/i.test(msg)) return "network_error";
+  return "unknown_error";
+}
+function httpStatusForInviteError(code, pgCode) {
+  if (code === "not_authenticated") return 401;
+  if (code === "not_allowed" || code === "email_mismatch" || pgCode === "42501") return 403;
+  if (code === "unknown_error") return 500;
+  return 400;
+}
+function invitePlaceName(p) {
+  if (!p) return "";
+  const where = p.school_name || p.organization_name || "";
+  if (p.class_name) return where ? `${p.class_name}, ${where}` : String(p.class_name);
+  return where;
+}
+
+// server_invitations.ts
+var INVITE_RATE_LIMIT = { max: 30, windowSeconds: 10 * 60 };
+var DEFAULT_FROM_EMAIL = "Mr Chikoo <invites@mrchikoo.com>";
+var ROLES = /* @__PURE__ */ new Set(["org_admin", "school_admin", "teacher", "student"]);
+var UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+function bearerToken(req) {
+  const header = req.headers.authorization;
+  if (!header || !header.startsWith("Bearer ")) return null;
+  const token = header.replace(/^Bearer\s+/i, "").trim();
+  return token || null;
+}
+function createUserSupabaseClient(jwt) {
+  const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
+  const anonKey = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY;
+  if (!url || !anonKey || url.includes("your-project")) return null;
+  return createClient(url, anonKey, {
+    auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
+    global: { headers: { Authorization: `Bearer ${jwt}` } }
+  });
+}
+function parseCreateInvitationBody(body) {
+  const b = body && typeof body === "object" ? body : {};
+  const role = typeof b.role === "string" ? b.role.trim() : "";
+  if (!ROLES.has(role)) return { error: "invalid_role" };
+  const id = (v) => {
+    if (v === void 0 || v === null || v === "") return null;
+    return typeof v === "string" && UUID_RE.test(v.trim()) ? v.trim() : false;
+  };
+  const organizationId = id(b.organizationId);
+  const schoolId = id(b.schoolId);
+  const classId = id(b.classId);
+  if (organizationId === false || schoolId === false || classId === false) return { error: "invalid_request" };
+  let email = null;
+  if (b.email !== void 0 && b.email !== null && String(b.email).trim() !== "") {
+    if (typeof b.email !== "string") return { error: "invalid_email" };
+    email = b.email.trim().toLowerCase();
+    if (email.length > 254 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { error: "invalid_email" };
+  }
+  const int = (v, min, max) => {
+    if (v === void 0 || v === null || v === "") return null;
+    const n = Number(v);
+    if (!Number.isFinite(n) || !Number.isInteger(n) || n < min || n > max) return false;
+    return n;
+  };
+  const maxUses = int(b.maxUses, 1, 5e3);
+  const expiresInDays = int(b.expiresInDays, 1, 90);
+  if (maxUses === false || expiresInDays === false) return { error: "invalid_request" };
+  let note = null;
+  if (typeof b.note === "string" && b.note.trim()) note = b.note.trim().slice(0, 500);
+  return { role, organizationId, schoolId, classId, email, maxUses, expiresInDays, note };
+}
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+function buildInviteEmail(input) {
+  const role = roleLabel(input.role);
+  const place = input.placeName || "Mr Chikoo";
+  const subject = `${input.inviterName} invited you to join ${place} on Mr Chikoo`;
+  let expires = "";
+  try {
+    expires = new Date(input.expiresAt).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+  } catch (_) {
+  }
+  const text = [
+    `${input.inviterName} invited you to join ${place} as ${roleWithArticle(input.role)} on Mr Chikoo.`,
+    "",
+    `Accept the invite: ${input.link}`,
+    "",
+    "Sign in with this email address (Google sign-in works) to accept.",
+    expires ? `This invite expires on ${expires}.` : "",
+    "",
+    "If you were not expecting this, you can ignore this email."
+  ].filter((l, i, a) => l !== "" || a[i - 1] !== "").join("\n");
+  const e = escapeHtml;
+  const html = `<!DOCTYPE html>
+<html><body style="margin:0;padding:0;background:#FFFDF5;font-family:Nunito,Arial,Helvetica,sans-serif;color:#172033;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFFDF5;padding:24px 12px;">
+<tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#ffffff;border:1px solid #F1E7C9;border-radius:20px;overflow:hidden;">
+<tr><td style="background:#FBBF24;padding:18px 24px;font-size:20px;font-weight:900;color:#172033;">Mr Chikoo</td></tr>
+<tr><td style="padding:24px;">
+<p style="margin:0 0 8px;font-size:14px;color:#64748B;">You're invited</p>
+<h1 style="margin:0 0 12px;font-size:22px;line-height:1.3;font-weight:900;">${e(input.inviterName)} invited you to join ${e(place)}</h1>
+<p style="margin:0 0 20px;font-size:15px;line-height:1.5;">Your role: <strong>${e(role)}</strong></p>
+<a href="${e(input.link)}" style="display:inline-block;background:#172033;color:#ffffff;text-decoration:none;font-weight:800;font-size:15px;padding:14px 28px;border-radius:16px;">Accept invite</a>
+<p style="margin:20px 0 0;font-size:13px;line-height:1.5;color:#64748B;">Sign in with this email address (Google sign-in works) to accept.${expires ? ` This invite expires on ${e(expires)}.` : ""}</p>
+<p style="margin:12px 0 0;font-size:12px;line-height:1.5;color:#94A3B8;word-break:break-all;">Or open this link: <a href="${e(input.link)}" style="color:#B45309;">${e(input.link)}</a></p>
+</td></tr>
+<tr><td style="padding:14px 24px;border-top:1px solid #F1E7C9;font-size:12px;color:#94A3B8;">If you were not expecting this, you can ignore this email.</td></tr>
+</table>
+</td></tr></table>
+</body></html>`;
+  return { subject, html, text };
+}
+async function sendInviteEmail(to, mail) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return false;
+  const from = process.env.INVITE_FROM_EMAIL || DEFAULT_FROM_EMAIL;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 1e4);
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from, to: [to], subject: mail.subject, html: mail.html, text: mail.text }),
+      signal: controller.signal
+    });
+    if (!res.ok) {
+      const detail = await res.text().catch(() => "");
+      console.error(`[Invitations] Resend returned ${res.status}: ${detail.slice(0, 300)}`);
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.error("[Invitations] Email send failed:", err?.message || err);
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+function sendRpcError(res, err) {
+  const code = extractInviteErrorCode(err);
+  const status = httpStatusForInviteError(code, err?.code);
+  if (status >= 500) console.error("[Invitations] RPC error:", err?.code, err?.message);
+  return res.status(status).json({ success: false, code, error: friendlyInviteError(code) });
+}
+function registerInvitationRoutes(app) {
+  const limiter = createAiRateLimiter({ getRedis: () => null, windowSeconds: INVITE_RATE_LIMIT.windowSeconds });
+  async function authenticate(req, res) {
+    const jwt = bearerToken(req);
+    if (!jwt) {
+      res.status(401).json({ success: false, code: "not_authenticated", error: friendlyInviteError("not_authenticated") });
+      return null;
+    }
+    const client = createUserSupabaseClient(jwt);
+    if (!client) {
+      res.status(503).json({ success: false, code: "server_not_configured", error: friendlyInviteError("server_not_configured") });
+      return null;
+    }
+    try {
+      const { data, error } = await client.auth.getUser(jwt);
+      if (error || !data?.user?.id) throw error || new Error("no user");
+      return { client, user: data.user };
+    } catch (_) {
+      res.status(401).json({ success: false, code: "not_authenticated", error: "Your session has expired. Please sign in again." });
+      return null;
+    }
+  }
+  app.post("/api/invitations", async (req, res) => {
+    res.setHeader("Content-Type", "application/json");
+    res.setHeader("Cache-Control", "no-store");
+    const parsed = parseCreateInvitationBody(req.body);
+    if ("error" in parsed) {
+      return res.status(400).json({ success: false, code: parsed.error, error: friendlyInviteError(parsed.error) });
+    }
+    const auth = await authenticate(req, res);
+    if (!auth) return;
+    const { client, user } = auth;
+    const { allowed } = await limiter.check(`invite:user:${user.id}`, INVITE_RATE_LIMIT.max);
+    if (!allowed) {
+      return res.status(429).json({ success: false, code: "rate_limited", error: friendlyInviteError("rate_limited") });
+    }
+    try {
+      const { data, error } = await client.rpc("create_invitation", {
+        p_role: parsed.role,
+        p_organization_id: parsed.organizationId,
+        p_school_id: parsed.schoolId,
+        p_class_id: parsed.classId,
+        p_email: parsed.email,
+        p_max_uses: parsed.maxUses,
+        p_expires_in_days: parsed.expiresInDays,
+        p_note: parsed.note
+      });
+      if (error) return sendRpcError(res, error);
+      const row = Array.isArray(data) ? data[0] : data;
+      if (!row?.token || !row?.invitation_id) {
+        console.error("[Invitations] create_invitation returned no row");
+        return res.status(500).json({ success: false, code: "unknown_error", error: friendlyInviteError("unknown_error") });
+      }
+      const link = buildInviteLink(process.env.APP_BASE_URL, row.token);
+      const expiresAt = new Date(row.expires_at).toISOString();
+      let emailSent = false;
+      if (parsed.email && process.env.RESEND_API_KEY) {
+        try {
+          const { data: preview } = await client.rpc("get_invitation_preview", { p_token: row.token });
+          let inviterName = "";
+          const { data: profile } = await client.from("profiles").select("display_name, username").eq("id", user.id).maybeSingle();
+          const meta = user.user_metadata || {};
+          inviterName = String(profile?.display_name || meta.full_name || meta.name || profile?.username || "").trim() || String(user.email || "").trim() || "Your school";
+          const mail = buildInviteEmail({
+            inviterName: inviterName.slice(0, 80),
+            role: parsed.role,
+            placeName: invitePlaceName(preview),
+            link,
+            expiresAt
+          });
+          emailSent = await sendInviteEmail(parsed.email, mail);
+        } catch (err) {
+          console.error("[Invitations] Could not prepare invite email:", err?.message || err);
+          emailSent = false;
+        }
+      }
+      return res.json({ success: true, invitationId: row.invitation_id, link, expiresAt, emailSent });
+    } catch (err) {
+      return sendRpcError(res, err);
+    }
+  });
+  app.post("/api/invitations/:id/revoke", async (req, res) => {
+    res.setHeader("Content-Type", "application/json");
+    res.setHeader("Cache-Control", "no-store");
+    const id = String(req.params.id || "").trim();
+    if (!UUID_RE.test(id)) {
+      return res.status(400).json({ success: false, code: "invitation_not_found", error: friendlyInviteError("invitation_not_found") });
+    }
+    const auth = await authenticate(req, res);
+    if (!auth) return;
+    try {
+      const { error } = await auth.client.rpc("revoke_invitation", { p_invitation_id: id });
+      if (error) return sendRpcError(res, error);
+      return res.json({ success: true });
+    } catch (err) {
+      return sendRpcError(res, err);
+    }
+  });
+}
+
 // server.app.ts
 import crypto5 from "crypto";
 import path2 from "path";
 import fs2 from "fs";
 import { GoogleGenAI as GoogleGenAI4, Type } from "@google/genai";
 import dotenv from "dotenv";
-import { createClient as createClient2 } from "@supabase/supabase-js";
+import { createClient as createClient3 } from "@supabase/supabase-js";
 
 // src/lib/serverAnalytics.ts
 var serverEvents = [];
@@ -7465,27 +7829,27 @@ function resolveSeoForPath(pathStr, dynamicModules, baseUrl = CHIKOO_PLATFORM_SE
 }
 function injectSeoIntoHtml(htmlTemplate, seo) {
   let updated = htmlTemplate;
-  updated = updated.replace(/<title>.*?<\/title>/i, `<title>${escapeHtml(seo.title)}</title>`);
+  updated = updated.replace(/<title>.*?<\/title>/i, `<title>${escapeHtml2(seo.title)}</title>`);
   const robotsMeta = seo.noindex ? `<meta name="robots" content="noindex, nofollow" />` : `<meta name="robots" content="index, follow" />`;
   const metaBlock = `
     ${robotsMeta}
-    <meta name="description" content="${escapeHtml(seo.description)}" />
-    <meta name="keywords" content="${escapeHtml(seo.keywords.join(", "))}" />
+    <meta name="description" content="${escapeHtml2(seo.description)}" />
+    <meta name="keywords" content="${escapeHtml2(seo.keywords.join(", "))}" />
     <link rel="canonical" href="${seo.canonicalUrl}" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="${seo.ogType}" />
     <meta property="og:url" content="${seo.canonicalUrl}" />
-    <meta property="og:title" content="${escapeHtml(seo.title)}" />
-    <meta property="og:description" content="${escapeHtml(seo.description)}" />
+    <meta property="og:title" content="${escapeHtml2(seo.title)}" />
+    <meta property="og:description" content="${escapeHtml2(seo.description)}" />
     <meta property="og:image" content="${seo.ogImage}" />
     <meta property="og:site_name" content="Chikoo" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="${seo.canonicalUrl}" />
-    <meta name="twitter:title" content="${escapeHtml(seo.title)}" />
-    <meta name="twitter:description" content="${escapeHtml(seo.description)}" />
+    <meta name="twitter:title" content="${escapeHtml2(seo.title)}" />
+    <meta name="twitter:description" content="${escapeHtml2(seo.description)}" />
     <meta name="twitter:image" content="${seo.ogImage}" />
 
     <!-- Schema.org JSON-LD -->
@@ -7505,7 +7869,7 @@ ${updated}`;
   }
   return updated;
 }
-function escapeHtml(str) {
+function escapeHtml2(str) {
   return (str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#39;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
@@ -7606,72 +7970,6 @@ var DAILY_BONUS_QUEST = {
 
 // server.app.ts
 init_errorUtils();
-
-// src/lib/aiRateLimit.ts
-var RATE_LIMIT_LUA_SCRIPT = `
-      local current = redis.call('INCR', KEYS[1])
-      if current == 1 then
-          redis.call('EXPIRE', KEYS[1], ARGV[1])
-      end
-      return current
-    `;
-function createAiRateLimiter(options) {
-  const windowSeconds = options.windowSeconds ?? 60;
-  const windowMs = windowSeconds * 1e3;
-  const redisTimeoutMs = options.redisTimeoutMs ?? 2e3;
-  const now = options.now ?? Date.now;
-  const memoryStore = /* @__PURE__ */ new Map();
-  let nextSweepAt = 0;
-  let loggedRedisMissing = false;
-  function sweepExpired(at) {
-    if (at < nextSweepAt) return;
-    for (const [key, entry] of memoryStore) {
-      if (entry.resetAt <= at) memoryStore.delete(key);
-    }
-    nextSweepAt = at + windowMs;
-  }
-  function checkInMemory(key, maxRequests) {
-    const at = now();
-    sweepExpired(at);
-    let entry = memoryStore.get(key);
-    if (!entry || entry.resetAt <= at) {
-      entry = { count: 0, resetAt: at + windowMs };
-      memoryStore.set(key, entry);
-    }
-    entry.count += 1;
-    return { allowed: entry.count <= maxRequests, source: "memory", count: entry.count };
-  }
-  async function check(identifier, maxRequests) {
-    const key = `ratelimit:ai:${identifier}`;
-    const redis2 = options.getRedis();
-    if (!redis2) {
-      if (!loggedRedisMissing) {
-        loggedRedisMissing = true;
-        options.onRedisError?.("redis_rate_limit_unavailable", new Error("Redis client is null; using in-memory AI rate limit"));
-      }
-      return checkInMemory(key, maxRequests);
-    }
-    let timer;
-    try {
-      const result = await Promise.race([
-        redis2.eval(RATE_LIMIT_LUA_SCRIPT, 1, key, windowSeconds),
-        new Promise((_, reject2) => {
-          timer = setTimeout(() => reject2(new Error("Redis operation timeout")), redisTimeoutMs);
-        })
-      ]);
-      const currentCount = Number(result) || 1;
-      return { allowed: currentCount <= maxRequests, source: "redis", count: currentCount };
-    } catch (err) {
-      options.onRedisError?.("redis_rate_limit_error", err);
-      return checkInMemory(key, maxRequests);
-    } finally {
-      if (timer) clearTimeout(timer);
-    }
-  }
-  return { check, memoryStore };
-}
-
-// server.app.ts
 var APP_INDEXABLE_PATH = "/signup";
 var MAIN_PUBLIC_HOST = "mrchikoo.com";
 var APP_ROBOTS_TXT = "User-agent: *\nAllow: /\n";
@@ -7840,7 +8138,7 @@ async function startServer() {
       return null;
     }
     try {
-      supabaseServerClient = createClient2(url, serviceKey, {
+      supabaseServerClient = createClient3(url, serviceKey, {
         auth: {
           autoRefreshToken: false,
           persistSession: false
@@ -7949,6 +8247,7 @@ async function startServer() {
     res.json({ status: "ok", timestamp: (/* @__PURE__ */ new Date()).toISOString() });
   });
   registerAccountRoutes(app, getSupabaseServer, getNormalizedIpHash);
+  registerInvitationRoutes(app);
   app.use("/api/admin", async (req, res, next) => {
     if (!await isAdmin(req)) {
       return res.status(403).json({ success: false, error: "Unauthorized: Admin access required" });

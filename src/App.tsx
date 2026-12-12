@@ -55,6 +55,9 @@ const AITestView = lazy(() => import('./components/AITestView'));
 const TeamOnlyRoute = lazy(() => import('./components/schooltest/TeamOnlyRoute'));
 const SchoolTestPage = lazy(() => import('./components/schooltest/SchoolTestPage'));
 const CertificatePaywallScreen = lazy(() => import('./components/certificate/CertificatePaywallScreen'));
+const InvitePage = lazy(() => import('./features/invite/InvitePage'));
+const StaffDashboardPage = lazy(() => import('./features/hierarchy/StaffDashboardPage'));
+import { inviteTokenFromPath, readPendingInviteToken } from './features/invite/pendingInvite';
 import { DesktopLeftSidebar } from './components/desktop/DesktopLeftSidebar';
 import { DesktopRightPanel } from './components/desktop/DesktopRightPanel';
 import { generateSpinReference, rpcSyncEnergy, rpcAdjustEnergy } from './lib/supabaseRewards';
@@ -70,6 +73,8 @@ import { trackQuizResult } from './lib/questionService';
 import { trackEvent, startSession, endSession, sendHeartbeat, syncUserProfileToServer } from './lib/intelligence';
 import { assertUniqueKeys } from './lib/errorUtils';
 import { CelebrationProvider, useCelebration } from './components/CelebrationProvider';
+import { CookieCollectProvider, useCookieCollect } from './components/ui/CookieCollectOverlay';
+const AnimationsPlayground = lazy(() => import('./components/AnimationsPlayground'));
 import { AuthProvider, useAuth } from './components/AuthProvider';
 import { isLearnHostWeb, goToMainSite, isMainHostWeb, goToLearnApp } from './lib/mainSite';
 import { hasStoredAuthSession } from './lib/authStorage';
@@ -127,6 +132,7 @@ import ranksIcon from '@/leaderboard_icon.webp';
 import rewardsIcon from '@/chest1.webp';
 import avatarIcon from '@/avatar.webp';
 import { getActiveLessonIdx } from './lib/lessonProgress';
+import { isAutoRevisionNodeId, loadAutoRevisionLesson, parseAutoRevisionNodeId, TREASURE_CHEST_BONUS_COOKIES } from './lib/autoRevisionNodes';
 
 const REGEN_TIME_PER_UNIT = 60 * 60 * 1000; // 1 hour per energy unit
 const ENERGY_GAIN_REWARD = 5;
@@ -186,9 +192,11 @@ export default function App() {
             <LessonProvider>
               <SessionProvider>
                 <TranslationProvider>
-                  <div className="w-full min-h-[100dvh] h-full">
-                    <AppContentWrapper />
-                  </div>
+                  <CookieCollectProvider>
+                    <div className="w-full min-h-[100dvh] h-full">
+                      <AppContentWrapper />
+                    </div>
+                  </CookieCollectProvider>
                 </TranslationProvider>
               </SessionProvider>
             </LessonProvider>
@@ -219,6 +227,15 @@ function AppContent() {
 
   const isDesktop = useViewport();
   const { currentPath, navigateTo } = useNavigation();
+
+  // Invite links (/invite/:token): after Google OAuth (which returns to the site root) or an email
+  // sign-in detour, send the user back to the invite they were accepting (token kept in sessionStorage).
+  useEffect(() => {
+    if (isRestoringSession || !authUserId) return;
+    if (inviteTokenFromPath(currentPath)) return;
+    const pendingInviteToken = readPendingInviteToken();
+    if (pendingInviteToken) navigateTo(`/invite/${encodeURIComponent(pendingInviteToken)}`);
+  }, [authUserId, isRestoringSession, currentPath, navigateTo]);
 
   // Patch 2: quiz result waiting for the user to confirm name + photo for the certificate
   const [certResult, setCertResult] = useState<UserTestResult | null>(() => loadCertResume()?.result ?? null);
@@ -287,7 +304,9 @@ function AppContent() {
       
       if (isPortalRouteRequested) {
         if (isSchoolAccount && schoolInfo && schoolInfo.status === 'active') {
-          setIsSchoolAdminActive(true);
+          // Old school portal links now open the new dashboard.
+          window.history.replaceState(null, '', '/dashboard');
+          window.dispatchEvent(new PopStateEvent('popstate'));
         } else {
           setIsSchoolAdminActive(false);
           if (hash.includes('school')) {
@@ -609,6 +628,36 @@ function AppContent() {
     };
     window.addEventListener('chikooTestStreakAnimation', handleTestStreakEvent);
     return () => window.removeEventListener('chikooTestStreakAnimation', handleTestStreakEvent);
+  }, []);
+
+  // Reward animations: cookies fly into the HUD counter. Every call holds the HUD counter on
+  // its old value until the cookies land (see CookieCollectOverlay). `queueUntilVisible` makes
+  // the flight wait while a lesson / celebration / modal hides the HUD.
+  const { triggerCookieCollect } = useCookieCollect();
+  const flyCookiesToHud = useCallback((
+    amount: number,
+    origin?: HTMLElement | { x: number; y: number } | null
+  ) => {
+    if (!Number.isFinite(amount) || amount <= 0) return;
+    let fromElement: HTMLElement | undefined;
+    let fromPoint: { x: number; y: number } | undefined;
+    if (origin && typeof (origin as HTMLElement).getBoundingClientRect === 'function') {
+      fromElement = origin as HTMLElement;
+    } else if (origin && typeof (origin as any).x === 'number') {
+      fromPoint = origin as { x: number; y: number };
+    }
+    triggerCookieCollect({ amount, fromElement, fromPoint, queueUntilVisible: true });
+  }, [triggerCookieCollect]);
+  // Cookies granted by a lesson's auto-save; they fly into the HUD when the kid taps Continue.
+  const pendingLessonCookiesRef = useRef<{ attemptKey: string; amount: number } | null>(null);
+
+  // Daily streak celebration: queued when the streak goes up after a lesson, played once the
+  // kid is back on the home screen (after the lesson completion flow).
+  const [pendingStreakCelebration, setPendingStreakCelebration] = useState<{ streak: number; celebrate: boolean } | null>(null);
+  const growHudFlameAfterStreakModalRef = useRef(false);
+  const dispatchHudFlameGrowth = useCallback(() => {
+    if (typeof window === 'undefined') return;
+    window.dispatchEvent(new CustomEvent('CHIKOO_STREAK_INCREASED'));
   }, []);
   const [dataLoaded, setDataLoaded] = useState(false);
   const [isProfileReady, setIsProfileReady] = useState(false);
@@ -1242,22 +1291,25 @@ function AppContent() {
           const storedTitle = localStorage.getItem(`CHIKOO_USER_TITLE_${profile.email.toLowerCase()}`);
           if (storedTitle) setSpaceTitle(storedTitle);
 
-          // Check and trigger Daily Streak Animation once per newly earned daily streak / return on a new day
+          // Daily Streak Animation on load: only when the streak went up since we last celebrated it
+          // and it hasn't been shown today (e.g. a lesson finished on another device). The normal
+          // trigger is the first completed lesson of the day (see handleLessonComplete).
           if (profile.streak && profile.streak > 0) {
             const todayStr = new Date().toLocaleDateString('en-CA');
             const storageKey = `CHIKOO_STREAK_ANIMATION_RECORD_${cleanEmail}`;
             try {
               const raw = localStorage.getItem(storageKey);
               const record = raw ? JSON.parse(raw) : null;
-              if (!record || record.date !== todayStr || record.streak < profile.streak) {
+              if (!record) {
+                // First visit on this device: remember the current streak without celebrating it
+                localStorage.setItem(storageKey, JSON.stringify({ date: '', streak: profile.streak }));
+              } else if (record.date !== todayStr && typeof record.streak === 'number' && record.streak < profile.streak) {
                 setTimeout(() => {
                   setShowDailyStreakAnimation(true);
                 }, 1600);
               }
             } catch (e) {
-              setTimeout(() => {
-                setShowDailyStreakAnimation(true);
-              }, 1600);
+              // ignore storage errors
             }
           }
 
@@ -1442,6 +1494,10 @@ function AppContent() {
   }, [activeLesson, sessionUser]);
 
   const gemsRef = useRef(gems);
+  const streakRef = useRef(streak);
+  useEffect(() => {
+    streakRef.current = streak;
+  }, [streak]);
   const usernameRef = useRef(username);
   const weeklyXpRef = useRef(weeklyXp);
   useEffect(() => {
@@ -1883,6 +1939,7 @@ function AppContent() {
       });
       if (claimRes.granted) {
         if (claimRes.newBalance !== undefined) setGems(claimRes.newBalance);
+        flyCookiesToHud(100);
         if (typeof (claimRes as any).xp === 'number') setXp((claimRes as any).xp);
         if (typeof (claimRes as any).weekly_xp === 'number') setWeeklyXp((claimRes as any).weekly_xp);
       }
@@ -1956,8 +2013,10 @@ function AppContent() {
   }, []);
 
   const handleGemsChange = useCallback((v: number) => {
+    const gained = typeof v === 'number' ? v - gemsRef.current : 0;
     setGems(v);
-  }, []);
+    if (gained > 0) flyCookiesToHud(gained);
+  }, [flyCookiesToHud]);
 
   const handleXpChange = useCallback((v: number) => {
     setXp(v);
@@ -1973,7 +2032,11 @@ function AppContent() {
     progressService.updateProfileLocally({
       gems: nextGems
     });
-  }, [gems]);
+    // Fly from the button that was tapped (quest "Claim" button etc.) when we can tell
+    const active = typeof document !== 'undefined' ? document.activeElement as HTMLElement | null : null;
+    const origin = active && active !== document.body && active.tagName === 'BUTTON' ? active : null;
+    flyCookiesToHud(amount > 0 ? amount : nextGems - gemsRef.current, origin);
+  }, [gems, flyCookiesToHud]);
 
   const handleClaimDailyChest = useCallback(async () => {
     try {
@@ -1981,6 +2044,7 @@ function AppContent() {
       const res = await rewardService.claimDailyChest(50);
       if (res.granted) {
         setGems(res.newBalance);
+        flyCookiesToHud(50);
         setLastChestClaimedAt(new Date().toISOString());
         soundManager.play('complete');
         triggerCelebration('reward_box_opened', {
@@ -1994,7 +2058,7 @@ function AppContent() {
     } catch (err) {
       console.error("Error claiming treasure chest:", err);
     }
-  }, [triggerCelebration]);
+  }, [triggerCelebration, flyCookiesToHud]);
 
   const handleStartAssessment = useCallback((lesson: any) => {
     openLessonWithPreload(lesson);
@@ -2062,13 +2126,14 @@ function AppContent() {
           }
           if (res.newBalance !== undefined && res.amount > 0) {
             setGems(res.newBalance);
+            flyCookiesToHud(res.amount);
           }
         }
       }).catch(err => {
         console.warn('[handleChallengeComplete] Error awarding practice XP:', err);
       });
     }
-  }, [saveProfileUpdates, sessionUser]);
+  }, [saveProfileUpdates, sessionUser, flyCookiesToHud]);
 
   const handleAdventureComplete = useCallback((type: 'challenge' | 'treasure' | 'guardian', passed: boolean, xpEarned: number, gemsEarned: number, packId?: string) => {
     if (adventureLauncher) {
@@ -2129,6 +2194,9 @@ function AppContent() {
             if (res.newBalance !== undefined) {
               setGems(res.newBalance);
             }
+            if (actualGemsEarned > 0) {
+              flyCookiesToHud(actualGemsEarned);
+            }
             if (actualXpEarned > 0) {
               if (typeof (res as any).xp === 'number') {
                 setXp((res as any).xp);
@@ -2161,13 +2229,14 @@ function AppContent() {
     // Reset states and return home
     setAdventureLauncher(null);
     setView('home');
-  }, [adventureLauncher, completedLessons, saveProfileUpdates, triggerCelebration, sessionUser]);
+  }, [adventureLauncher, completedLessons, saveProfileUpdates, triggerCelebration, sessionUser, flyCookiesToHud]);
 
   const handleAdventureCancel = useCallback(() => {
     setAdventureLauncher(null);
     setView('home');
   }, []);
 
+  const autoRevisionLoadingRef = useRef<string | null>(null);
   const handleLessonSelect = useCallback((lessonId: string) => {
     const rawTargetId = (lessonId || '').trim();
     const cleanTargetId = rawTargetId.toLowerCase();
@@ -2189,6 +2258,32 @@ function AppContent() {
     if (energy <= 0 && !isCompletedLesson) {
       console.warn(`[handleLessonSelect] Energy exhausted (0). Opening energy refill dialog.`);
       setShowEnergyRefillModal(true);
+      return;
+    }
+
+    // Automatic revision stops (Challenge Pack / Treasure Chest): build a synthetic lesson from
+    // the covered lessons' question screens and play it through the normal lesson session.
+    if (isAutoRevisionNodeId(rawTargetId)) {
+      if (autoRevisionLoadingRef.current) return;
+      autoRevisionLoadingRef.current = rawTargetId;
+      loadAutoRevisionLesson(
+        adventureModules,
+        rawTargetId,
+        (id) => fetchLessonContentById(id),
+        // Same questions until it's done; a replay gets a fresh mix.
+        { salt: isCompletedLesson ? String(Date.now()) : undefined }
+      ).then((autoLesson) => {
+        if (autoLesson) {
+          openLessonWithPreload(autoLesson);
+        } else {
+          console.warn(`[handleLessonSelect] No question screens found for auto node "${rawTargetId}"`);
+          soundManager.play('pop');
+        }
+      }).catch((err) => {
+        console.warn(`[handleLessonSelect] Could not build auto node "${rawTargetId}":`, err);
+      }).finally(() => {
+        autoRevisionLoadingRef.current = null;
+      });
       return;
     }
 
@@ -2267,6 +2362,7 @@ function AppContent() {
             if (res.newBalance !== undefined) {
               setGems(res.newBalance);
             }
+            flyCookiesToHud(gemsEarned);
             if (typeof (res as any).xp === 'number') {
               setXp((res as any).xp);
             } else {
@@ -2340,7 +2436,7 @@ function AppContent() {
       xpReward: 50,
       challenges: []
     });
-  }, [energy, adventureModules, completedLessons, openLessonWithPreload, challengePacks, sessionUser, saveProfileUpdates, triggerCelebration]);
+  }, [energy, adventureModules, completedLessons, openLessonWithPreload, challengePacks, sessionUser, saveProfileUpdates, triggerCelebration, flyCookiesToHud]);
 
   const handleRestoreEnergy = useCallback((amount: number, streakCount: number) => {
     // 5 in a row gives 1 full heart (5 energy units out of 25)
@@ -2372,6 +2468,8 @@ function AppContent() {
             if (res.newBalance !== undefined) {
               setGems(res.newBalance);
             }
+            // HUD is hidden during the lesson: this queues and flies on return home
+            flyCookiesToHud(5);
             if (typeof (res as any).xp === 'number') {
               setXp((res as any).xp);
             } else {
@@ -2395,7 +2493,7 @@ function AppContent() {
     });
     
     setTimeout(() => setChargingAnimation(null), 3000);
-  }, [sessionUser, saveProfileUpdates]);
+  }, [sessionUser, saveProfileUpdates, flyCookiesToHud]);
 
   const handleQuestionAnswered = useCallback((isCorrect: boolean) => {
     if (sessionUser) {
@@ -2463,6 +2561,59 @@ function AppContent() {
     }
   };
 
+  // Play the queued daily streak celebration once the lesson flow is over and the home screen is
+  // showing (after the reward cookies had time to fly into the HUD). If it was already shown
+  // today, just grow the HUD flame.
+  useEffect(() => {
+    if (!pendingStreakCelebration) return;
+    if (activeLesson || activeCelebration || showDailyStreakAnimation) return;
+    const pending = pendingStreakCelebration;
+    const timer = window.setTimeout(() => {
+      setPendingStreakCelebration(null);
+      if (pending.celebrate) {
+        growHudFlameAfterStreakModalRef.current = true;
+        setShowDailyStreakAnimation(true);
+      } else {
+        dispatchHudFlameGrowth();
+      }
+    }, 2100);
+    return () => window.clearTimeout(timer);
+  }, [pendingStreakCelebration, activeLesson, activeCelebration, showDailyStreakAnimation, dispatchHudFlameGrowth]);
+
+  // Auto Treasure Chest: once its bonus round is cleared and the kid is back home, grant the
+  // chest's bonus cookies (idempotent claim id) and play the tap-to-open chest celebration.
+  const [pendingAutoTreasureChest, setPendingAutoTreasureChest] = useState<string | null>(null);
+  useEffect(() => {
+    if (!pendingAutoTreasureChest) return;
+    if (activeLesson || activeCelebration || showDailyStreakAnimation) return;
+    const nodeId = pendingAutoTreasureChest;
+    const timer = window.setTimeout(() => {
+      setPendingAutoTreasureChest(null);
+      rewardService.grantReward({
+        claimId: `chest_${nodeId}`,
+        amount: TREASURE_CHEST_BONUS_COOKIES,
+        xpReward: 0,
+        rewardType: 'treasure_chest',
+        metadata: { nodeId, source: 'auto_revision' }
+      }).then(res => {
+        if (!res.granted) return;
+        if (res.newBalance !== undefined) setGems(res.newBalance);
+        flyCookiesToHud(TREASURE_CHEST_BONUS_COOKIES);
+        const nextChests = (totalChestsClaimed || 0) + 1;
+        setTotalChestsClaimed(nextChests);
+        saveProfileUpdates({ total_chests_claimed: nextChests });
+        triggerCelebration('reward_box_opened', {
+          title: 'Treasure Chest Opened!',
+          description: 'You cleared the bonus round! Tap the chest 3 times to crack it open.',
+          rewardText: `+${TREASURE_CHEST_BONUS_COOKIES} Cookies 🍪`
+        });
+      }).catch(err => {
+        console.warn('[AutoTreasureChest] Reward sync notice:', err);
+      });
+    }, 900);
+    return () => window.clearTimeout(timer);
+  }, [pendingAutoTreasureChest, activeLesson, activeCelebration, showDailyStreakAnimation, totalChestsClaimed, flyCookiesToHud, saveProfileUpdates, triggerCelebration]);
+
   const handleLessonComplete = useCallback((
     earnedXp: number,
     sessionAccuracy: number,
@@ -2481,6 +2632,18 @@ function AppContent() {
     // If Continue is clicked after auto-save already persisted this attempt, close cleanly right away
     if (!persistOnly && autoSavedLessonAttemptRef.current === attemptKey) {
       autoSavedLessonAttemptRef.current = null;
+      // Cookies were granted by the auto-save: fly them from the completion screen's cookie
+      // card into the HUD (queued until the home HUD is visible again).
+      const pendingCookies = pendingLessonCookiesRef.current;
+      pendingLessonCookiesRef.current = null;
+      if (pendingCookies && pendingCookies.attemptKey === attemptKey) {
+        flyCookiesToHud(
+          pendingCookies.amount,
+          typeof document !== 'undefined'
+            ? document.querySelector('[data-cookie-source="lesson-complete"]') as HTMLElement | null
+            : null
+        );
+      }
       setActiveLesson(null);
       setLoadingLesson(null);
       setLessonAttempt(0);
@@ -2518,15 +2681,18 @@ function AppContent() {
         autoSavedLessonAttemptRef.current = attemptKey;
       }
 
+      // Auto revision stops (challenge_auto_* / treasure_auto_*) are built from lesson screens,
+      // not CMS packs: no practice_ mirror ids and no extra pack XP for them.
+      const isAutoRevisionNode = isAutoRevisionNodeId(lessonId);
       const rawPackId = lessonId.startsWith('practice_') 
         ? lessonId.replace('practice_', '') 
-        : lessonId.startsWith('challenge_') 
+        : lessonId.startsWith('challenge_') && !isAutoRevisionNode
         ? lessonId 
         : null;
 
       // Find any matched challenge pack from CMS
       const chalPacks = (challengePacks && challengePacks.length > 0) ? challengePacks : getChallengePacks();
-      const matchedPack = (chalPacks || []).find(p => {
+      const matchedPack = isAutoRevisionNode ? undefined : (chalPacks || []).find(p => {
         if (!p || !p.id) return false;
         const pIdStr = String(p.id);
         return pIdStr === lessonId || 
@@ -2549,6 +2715,11 @@ function AppContent() {
         ])
       ];
       setCompletedLessons(newCompleted); // Update local state immediately for fast response
+
+      // Treasure round cleared for the first time: open the chest on the home screen.
+      if (isAutoRevisionNode && !isReplay && parseAutoRevisionNodeId(lessonId)?.type === 'treasure') {
+        setPendingAutoTreasureChest(lessonId);
+      }
 
       if (rawPackId || matchedPack) {
         handleChallengeComplete(matchedPack?.id || rawPackId!, earnedXp || 50);
@@ -2633,6 +2804,20 @@ function AppContent() {
         setWeeklyXp(prev => prev + 15);
         setGems(prev => prev + 15);
       }
+      const lessonCookiesEarned = isReplay ? 15 : totalEarnedXp;
+      if (persistOnly) {
+        // Still on the completion screen: fly them when the kid taps Continue
+        pendingLessonCookiesRef.current = { attemptKey, amount: lessonCookiesEarned };
+      } else {
+        pendingLessonCookiesRef.current = null;
+        flyCookiesToHud(
+          lessonCookiesEarned,
+          typeof document !== 'undefined'
+            ? document.querySelector('[data-cookie-source="lesson-complete"]') as HTMLElement | null
+            : null
+        );
+      }
+      const streakBeforeLesson = streakRef.current;
 
       // Save progression synchronously through ProgressService (RPC idempotent)
       progressService.recordLessonCompletion(lessonId, totalEarnedXp).then((updatedProfile) => {
@@ -2653,23 +2838,28 @@ function AppContent() {
             setBestAnswerStreak(updatedProfile.best_streak);
           }
 
-          // Trigger daily streak celebration if streak became active or incremented
+          // Daily streak went up (first completed lesson of the day): queue the streak
+          // celebration. It plays after the lesson completion flow, back on the home screen
+          // (see the pendingStreakCelebration effect), at most once per day.
           if (typeof updatedProfile.streak === 'number' && updatedProfile.streak > 0) {
+            const newStreak = updatedProfile.streak;
             const cleanEmail = (sessionUser || '').toLowerCase().trim();
             const todayStr = new Date().toLocaleDateString('en-CA');
             const storageKey = `CHIKOO_STREAK_ANIMATION_RECORD_${cleanEmail}`;
+            let record: { date?: string; streak?: number } | null = null;
             try {
               const raw = localStorage.getItem(storageKey);
-              const record = raw ? JSON.parse(raw) : null;
-              if (!record || record.date !== todayStr || record.streak < updatedProfile.streak) {
-                setTimeout(() => {
-                  setShowDailyStreakAnimation(true);
-                }, 1200);
-              }
+              record = raw ? JSON.parse(raw) : null;
             } catch (_) {
-              setTimeout(() => {
-                setShowDailyStreakAnimation(true);
-              }, 1200);
+              record = null;
+            }
+            const shownToday = !!record && record.date === todayStr;
+            const increased = newStreak > (streakBeforeLesson || 0);
+            // Streak restarted at 1 after a break: still the first streak day of today
+            const restarted = newStreak === 1 && streakBeforeLesson !== 1 && !shownToday;
+            if (increased || restarted) {
+              const celebrate = !shownToday || (typeof record?.streak === 'number' && record.streak < newStreak);
+              setPendingStreakCelebration({ streak: newStreak, celebrate });
             }
           }
         }
@@ -2798,6 +2988,7 @@ function AppContent() {
               if (claimRes.newBalance !== undefined) {
                 setGems(claimRes.newBalance);
               }
+              flyCookiesToHud(100);
               if (typeof (claimRes as any).xp === 'number') {
                 setXp((claimRes as any).xp);
               } else {
@@ -2827,6 +3018,7 @@ function AppContent() {
         }).then(res => {
           if (res.granted) {
             setGems(res.newBalance);
+            flyCookiesToHud(50);
             triggerCelebration('challenge_complete', {
               title: `🔥 ${nextStreak}-Day Streak Milestone!`,
               description: `Outstanding dedication Cadet! You've successfully completed lessons ${nextStreak} days in a row!`,
@@ -2850,7 +3042,7 @@ function AppContent() {
         isCompletingLessonRef.current = null;
       }, 500);
     }
-  }, [activeLesson, lessonAttempt, completedLessons, adventureModules, adventureLauncher, sessionUser, accuracy, streak, earnedBadges, totalChestsClaimed, bookmarkedLessons, xp, triggerCelebration, preloadNextLesson, handleChallengeComplete, saveProfileUpdates]);
+  }, [activeLesson, lessonAttempt, completedLessons, adventureModules, adventureLauncher, sessionUser, accuracy, streak, earnedBadges, totalChestsClaimed, bookmarkedLessons, xp, triggerCelebration, preloadNextLesson, handleChallengeComplete, saveProfileUpdates, flyCookiesToHud]);
 
   const handleDailyChallengeComplete = useCallback(async (challenge: DailyChallenge) => {
     const claimId = `daily_challenge_${challenge.id}`;
@@ -2882,6 +3074,7 @@ function AppContent() {
       if (res.newBalance !== undefined) {
         setGems(res.newBalance);
       }
+      flyCookiesToHud(challenge.xpReward);
       triggerCelebration('challenge_complete', {
         title: '🎉 Challenge Complete!',
         description: `You solved the Daily Challenge: ${challenge.title}!`,
@@ -2900,7 +3093,7 @@ function AppContent() {
         completed_daily_challenges: nextDailyCompletions
       });
     }
-  }, [completedDailyChallenges, sessionUser, saveProfileUpdates, triggerCelebration]);
+  }, [completedDailyChallenges, sessionUser, saveProfileUpdates, triggerCelebration, flyCookiesToHud]);
 
   const renderView = () => {
     switch (view) {
@@ -3068,7 +3261,7 @@ function AppContent() {
                 handleLessonSelect={handleLessonSelect}
                 isSchoolAccount={isSchoolAccount}
                 schoolInfo={isSchoolAccount ? schoolInfo : null}
-                onOpenSchoolAdmin={isSchoolAccount && schoolInfo ? () => setIsSchoolAdminActive(true) : undefined}
+                onOpenSchoolAdmin={isSchoolAccount && schoolInfo ? () => navigateTo('/dashboard') : undefined}
                 userRank={userRank}
                 weeklyXp={weeklyXp}
                 trophies={trophies}
@@ -3299,6 +3492,34 @@ function AppContent() {
     );
   }
 
+  // Invite link from an email or a school/class share: preview, sign in, accept (see features/invite).
+  const inviteToken = inviteTokenFromPath(currentPath);
+  if (inviteToken) {
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<ChikooReachingLoader fullScreen={true} />}>
+          <InvitePage
+            key={inviteToken}
+            token={inviteToken}
+            onGoToApp={() => navigateTo('/app')}
+            onSignInWithEmail={() => navigateTo('/login')}
+          />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
+  // Org admin / principal / teacher dashboard (pyramid hierarchy). RLS decides what each person sees.
+  if (cleanPath === '/dashboard') {
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<ChikooReachingLoader fullScreen={true} />}>
+          <StaffDashboardPage onBack={() => navigateTo('/app')} />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
   // Team-only school test. Anyone who is not profiles.is_team_member sees a 404 (URL unchanged).
   if (cleanPath === '/school-test') {
     return (
@@ -3310,6 +3531,19 @@ function AppContent() {
           >
             <SchoolTestPage onExit={() => navigateTo('/app')} />
           </TeamOnlyRoute>
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
+  if (cleanPath === '/test' && !showAITest && new URLSearchParams(window.location.search).get('mode') !== 'ai') {
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<ChikooReachingLoader fullScreen={true} />}>
+          <AnimationsPlayground
+            onBackToApp={() => navigateTo('/app')}
+            onOpenAITest={() => setShowAITest(true)}
+          />
         </Suspense>
       </ErrorBoundary>
     );
@@ -3556,7 +3790,7 @@ function AppContent() {
               onAdminClick={() => setIsAdminActive(true)}
               isSchoolAccount={isSchoolAccount}
               schoolInfo={schoolInfo}
-              onOpenSchoolAdmin={() => setIsSchoolAdminActive(true)}
+              onOpenSchoolAdmin={() => navigateTo('/dashboard')}
               onSignOutClick={() => setShowSignOutConfirm(true)}
               hasUnclaimedDailyChallenge={DAILY_CHALLENGES.some(dc => !completedLessons.includes(dc.id))}
               hasUnclaimedDailyChest={!isSameISTDay(lastChestClaimedAt)}
@@ -3817,6 +4051,7 @@ function AppContent() {
                       lid.startsWith('practice') ||
                       completedLessons.some(id => String(id).toLowerCase() === lid.toLowerCase());
                   })()}
+                  isLessonCompletedBefore={completedLessons.some(id => String(id).toLowerCase() === String(activeLesson?.id || '').toLowerCase())}
                   onRefillEnergy={() => setShowEnergyRefillModal(true)}
                   energy={energy}
                   nextEnergyIn={nextEnergyIn}
@@ -4153,6 +4388,8 @@ function AppContent() {
                     const claimRes = await rewardService.claimWheelSpin(spinRef, amount);
                     if (claimRes.granted) {
                       setGems(claimRes.newBalance);
+                      // Queued behind the "Lucky Wheel!" celebration; flies once the HUD is back
+                      flyCookiesToHud(amount);
                       soundManager.play('complete');
                       // Use a non-chest trigger: 'reward_box_opened' renders the tap-to-open chest UI,
                       // which is wrong for a wheel win (cookies are already granted).
@@ -4270,6 +4507,11 @@ function AppContent() {
               }));
             } catch (e) {}
             setShowDailyStreakAnimation(false);
+            // Streak went up: let the HUD flame grow once the modal has faded out
+            if (growHudFlameAfterStreakModalRef.current) {
+              growHudFlameAfterStreakModalRef.current = false;
+              window.setTimeout(dispatchHudFlameGrowth, 450);
+            }
           }}
         />
       )}

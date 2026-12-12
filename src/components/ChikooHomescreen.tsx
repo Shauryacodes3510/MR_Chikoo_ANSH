@@ -8,8 +8,10 @@ import Chest3D from './ui/Chest3D';
 import FrozenLockedNode from './FrozenLockedNode';
 import EnvironmentalLockedCard from './EnvironmentalLockedCard';
 import ExternalEnvironmentLessonNode from './EnvironmentLessonNode';
+import AutoRevisionPathNode from './AutoRevisionPathNode';
+import { buildAutoPathNodes, getAutoNodeState } from '../lib/autoRevisionNodes';
 import { DAILY_CHALLENGES, getRequiredWorld1DailyChallenges } from '../lib/dailyChallenges';
-import { Bookmark, Lock, Check, X, Star, Zap, Award, Sparkles, Trophy, ChevronRight, HelpCircle, Play, ArrowLeft, ArrowRight, ChevronDown, ChevronUp, Flame, User, Plus } from 'lucide-react';
+import { NotebookPen, Bookmark, Lock, Check, X, Star, Zap, Award, Sparkles, Trophy, ChevronRight, HelpCircle, Play, ArrowLeft, ArrowRight, ChevronDown, ChevronUp, Flame, User, Plus } from 'lucide-react';
 import { AVATARS } from '../constants';
 import ConfettiEffect from './ConfettiEffect';
 import SpaceQuestsList from './SpaceQuestsList';
@@ -23,6 +25,8 @@ import { preloadLessonAssets } from '../lib/lessonPreloader';
 import { getActiveLessonIdx } from '../lib/lessonProgress';
 import TopStatusBar from './TopStatusBar';
 import UnitLearningPath from './UnitLearningPath';
+import UnitNotesSheet from './UnitNotesSheet';
+import { findUnitNotes } from '../data/unitNotes';
 import { AnimatedFireFlame } from './HomescreenStreakBar';
 
 const getDecoration = (mIdx: number, lIdx: number) => {
@@ -722,29 +726,35 @@ const HomeWindingSection = memo(function HomeWindingSection({
   shakeNodeIndex,
   setShakeNodeIndex
 }: HomeWindingSectionProps) {
-  const sortedLessons = useMemo(() => {
-    return [...(module.lessons || [])].sort((a, b) => {
-      if (a.order_index !== undefined && b.order_index !== undefined && a.order_index !== b.order_index) {
-        return a.order_index - b.order_index;
-      }
-      return (a.id || '').localeCompare(b.id || '', undefined, { numeric: true });
-    });
-  }, [module.lessons]);
+  // Lessons interleaved with the automatic Challenge Pack / Treasure Chest stops (same lesson
+  // order as before; units with admin-configured adventure nodes get their lessons only).
+  const pathItems = useMemo(() => buildAutoPathNodes(module), [module]);
+  const completedSet = useMemo(() => new Set(completedLessons), [completedLessons]);
 
-  const numLessons = sortedLessons.length;
+  const numLessons = pathItems.length; // path slots (lessons + revision nodes)
   const START_OFFSET = moduleIdx === 0 ? 55 : 45;
   const VERTICAL_GAP = isMobile ? 73 : 93;
+  // A revision node carries a small label under it, so give the next slot a little more room.
+  const AFTER_REVISION_EXTRA = 26;
 
   const lessonYCoords = useMemo(() => {
     const coords: number[] = [];
     let currentY = START_OFFSET;
     coords.push(currentY);
     for (let i = 1; i < numLessons; i++) {
-      currentY += VERTICAL_GAP;
+      const prev = pathItems[i - 1];
+      const cur = pathItems[i];
+      let gap = VERTICAL_GAP;
+      if (prev?.kind !== 'lesson') {
+        gap += AFTER_REVISION_EXTRA;
+        // Leave room for the "START NOW" bubble when the lesson below a revision node is the current one.
+        if (cur?.kind === 'lesson' && startIdx + cur.lessonIdx === resolvedActiveIdx) gap += 18;
+      }
+      currentY += gap;
       coords.push(currentY);
     }
     return coords;
-  }, [numLessons, START_OFFSET, VERTICAL_GAP]);
+  }, [numLessons, pathItems, START_OFFSET, VERTICAL_GAP, startIdx, resolvedActiveIdx]);
 
   const pathD = useMemo(() => {
     if (numLessons === 0) return "";
@@ -798,17 +808,48 @@ const HomeWindingSection = memo(function HomeWindingSection({
       )}
 
       {/* Lesson Nodes & Label Cards perfectly aligned to coordinates */}
-      {sortedLessons.map((lesson, lessonIdx) => {
+      {pathItems.map((item, slotIdx) => {
+        // Smooth flowing S-curve so the eye naturally follows progression
+        const angle = (slotIdx * Math.PI) / 2;
+        const x = 150 + 55 * Math.sin(angle);
+        const y = lessonYCoords[slotIdx];
+
+        if (item.kind !== 'lesson') {
+          // The "START NOW" bubble of the lesson right below would cover this node's label.
+          const nextItem = pathItems[slotIdx + 1];
+          const nextIsActiveLesson = nextItem?.kind === 'lesson'
+            && startIdx + nextItem.lessonIdx === resolvedActiveIdx
+            && !completedSet.has(nextItem.lesson.id);
+          return (
+            <div
+              key={`auto-${item.id}`}
+              style={{
+                position: 'absolute',
+                left: `${x}px`,
+                top: `${y}px`,
+                transform: 'translate(-50%, -50%)',
+                zIndex: 30,
+              }}
+            >
+              <AutoRevisionPathNode
+                type={item.kind}
+                nodeId={item.id}
+                state={getAutoNodeState(item, completedSet)}
+                lessonsCovered={item.coveredLessonIds.length}
+                onOpen={onLessonSelect}
+                showLabel={!nextIsActiveLesson}
+              />
+            </div>
+          );
+        }
+
+        const lesson = item.lesson;
+        const lessonIdx = item.lessonIdx;
         const globalIdx = startIdx + lessonIdx;
         const isLessonCompleted = completedLessons.includes(lesson.id);
         const isActiveLesson = globalIdx === resolvedActiveIdx;
         // Never re-lock a lesson the user already finished (e.g. after a module reorder or a new lesson is inserted before it)
         const isLocked = globalIdx > resolvedActiveIdx && !isLessonCompleted;
-
-        // Smooth flowing S-curve so the eye naturally follows progression
-        const angle = (lessonIdx * Math.PI) / 2;
-        const x = 150 + 55 * Math.sin(angle);
-        const y = lessonYCoords[lessonIdx];
 
         const matchedPack = lesson.isChest ? puzzlePacks.find(p => p.linked_unit_id === module.id || p.linkedUnitId === module.id) : null;
         const customChestUrl = matchedPack?.chest_image_url || matchedPack?.chestImageUrl || matchedPack?.chest_icon_url || matchedPack?.chestIconUrl;
@@ -1089,6 +1130,11 @@ function ChikooHomescreen({
   }, [currentActiveModuleIdx]);
   const [isDossierCollapsed, setIsDossierCollapsed] = useState(false);
   const [visibleModuleIdx, setVisibleModuleIdx] = useState<number>(0);
+  const [isHomeNotesOpen, setIsHomeNotesOpen] = useState(false);
+  const visibleUnitNotes = useMemo(
+    () => findUnitNotes(selectedWorldModules[visibleModuleIdx]),
+    [selectedWorldModules, visibleModuleIdx]
+  );
 
   useEffect(() => {
     setVisibleModuleIdx(currentActiveModuleIdx);
@@ -1228,11 +1274,12 @@ function ChikooHomescreen({
   const blendedColorRef = useRef<string>('rgba(224, 242, 254, 0.4)');
 
   const computeInitialLayouts = useCallback((mods: Module[]) => {
-    let accTop = isMobile ? 236 : 248;
+    let accTop = isMobile ? 196 : 248;
     const verticalGap = isMobile ? 73 : 93;
     return mods.map((m, mIdx) => {
       const startOffset = mIdx === 0 ? 55 : 45;
-      const numLessons = m.lessons?.length || 0;
+      // Path slots = lessons + auto revision nodes (re-measured from the DOM right after mount)
+      const numLessons = buildAutoPathNodes(m).length;
       const windingH = numLessons > 0 ? (startOffset + (numLessons - 1) * verticalGap + 55) : 70;
       const separatorH = 0;
       const totalH = separatorH + windingH + 8;
@@ -1521,7 +1568,7 @@ function ChikooHomescreen({
         {/* Greeting Card - Stable persistent card with smooth color transition */}
         <div
           id="tour-welcome"
-          className="w-[calc(100%-32px)] sm:w-[calc(100%-40px)] max-w-lg rounded-[22px] px-5 py-3.5 flex items-center justify-between select-none overflow-visible min-h-[90px] sm:min-h-[100px] mt-[58px] mx-auto relative group transition-all duration-300 pointer-events-auto"
+          className="w-[calc(100%-20px)] max-w-lg rounded-[18px] px-3.5 py-2 flex items-center justify-between select-none overflow-visible min-h-[60px] mt-[52px] mx-auto relative group transition-all duration-300 pointer-events-auto"
           style={{ 
             background: visibleModuleIdx === 3
               ? 'linear-gradient(135deg, rgba(251, 207, 232, 0.96), rgba(244, 114, 182, 0.88))'
@@ -1543,40 +1590,60 @@ function ChikooHomescreen({
           }}
         >
           {/* Glass Gloss Sheen Overlay */}
-          <div className="absolute inset-0 rounded-[22px] bg-gradient-to-b from-white/15 via-transparent to-black/15 pointer-events-none" />
+          <div className="absolute inset-0 rounded-[18px] bg-gradient-to-b from-white/15 via-transparent to-black/15 pointer-events-none" />
           {/* Left Column: Chikoo Character sticker */}
           <img 
             src={getUnitChikooImage(visibleModuleIdx, selectedWorldModules[visibleModuleIdx])}
             alt={`Unit ${visibleModuleIdx + 1} Character`}
             onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/heading_aibo.webp'; }}
-            className="h-22 sm:h-28 w-auto object-contain pointer-events-none flex-shrink-0 mr-3.5 -my-3 drop-shadow-sm transition-transform duration-300"
+            className="h-14 w-auto object-contain pointer-events-none flex-shrink-0 mr-2.5 -my-2 drop-shadow-sm transition-transform duration-300"
             referrerPolicy="no-referrer"
           />
 
           {/* Right Column: Unit + Lesson Information, Lesson Title */}
-          <div className="flex flex-col text-left pr-10 flex-1 min-w-0 justify-center">
+          <div className="flex flex-col text-left pr-1 flex-1 min-w-0 justify-center">
             {/* 1. Unit + Lesson Information */}
-            <div className="flex items-center gap-x-2 leading-none mb-1">
-              <span className={`text-[10px] sm:text-[11px] font-black tracking-wider uppercase transition-colors duration-200 ${visibleModuleIdx === 3 ? 'text-pink-950/90' : (visibleModuleIdx === 1 || visibleModuleIdx === 4) ? 'text-amber-900/90' : 'text-emerald-100'}`}>
+            <div className="flex items-center gap-x-2 leading-none mb-0.5">
+              <span className={`text-[10px] font-black tracking-wider uppercase transition-colors duration-200 ${visibleModuleIdx === 3 ? 'text-pink-950/90' : (visibleModuleIdx === 1 || visibleModuleIdx === 4) ? 'text-amber-900/90' : 'text-emerald-100'}`}>
                 {t('home.unit', 'Unit')} {visibleModuleIdx + 1} • {t('home.lesson', 'Lesson')} {Math.min(scrolledNumLessons, scrolledCompletedInModule + 1)} {t('home.of', 'of')} {scrolledNumLessons}
               </span>
             </div>
 
             {/* 2. Lesson Title */}
-            <h1 className={`text-[15px] sm:text-[17px] font-black leading-tight truncate drop-shadow-2xs transition-colors duration-200 ${visibleModuleIdx === 3 ? 'text-pink-950' : (visibleModuleIdx === 1 || visibleModuleIdx === 4) ? 'text-amber-950' : 'text-white'}`} title={unitCardsMetadata[visibleModuleIdx]?.title || "Exploring AI Horizons"}>
+            <h1 className={`text-[15px] font-black leading-tight truncate drop-shadow-2xs transition-colors duration-200 ${visibleModuleIdx === 3 ? 'text-pink-950' : (visibleModuleIdx === 1 || visibleModuleIdx === 4) ? 'text-amber-950' : 'text-white'}`} title={unitCardsMetadata[visibleModuleIdx]?.title || "Exploring AI Horizons"}>
               {unitCardsMetadata[visibleModuleIdx]?.title || "Exploring AI Horizons"}
             </h1>
           </div>
 
-          {/* 4. Top-Right Floating Streak Indicator (Animated fire flame with flicker glow) */}
-          <div className="absolute top-3 right-3.5 flex items-center gap-1 text-[13px] sm:text-[14px] font-black select-none pointer-events-none">
-            <AnimatedFireFlame isActive={(streak || 0) > 0} size="sm" />
-            <span className={`font-black tracking-tight leading-none drop-shadow-2xs transition-colors duration-200 ${visibleModuleIdx === 3 ? 'text-pink-950' : (visibleModuleIdx === 1 || visibleModuleIdx === 4) ? 'text-amber-950' : 'text-white'}`}>
-              {streak || 0}
-            </span>
-          </div>
+          {/* 3. Unit Notes button (revision notes for the unit on screen) */}
+          {visibleUnitNotes && (
+            <button
+              type="button"
+              id="tour-unit-notes"
+              onClick={(e) => {
+                e.stopPropagation();
+                soundManager.play('click');
+                setIsHomeNotesOpen(true);
+              }}
+              aria-label={t('home.unit_notes', 'Unit notes')}
+              title={t('home.unit_notes', 'Unit notes')}
+              className="relative z-10 shrink-0 ml-2 flex flex-col items-center justify-center gap-0.5 w-12 h-12 rounded-2xl bg-white/90 hover:bg-white text-slate-800 shadow-[0_3px_0_rgba(0,0,0,0.15)] active:translate-y-[2px] active:shadow-none transition-all cursor-pointer"
+            >
+              <NotebookPen size={20} strokeWidth={2.4} className="text-violet-600" />
+              <span className="text-[8.5px] font-black uppercase tracking-wider leading-none text-violet-600">{t('home.notes', 'Notes')}</span>
+            </button>
+          )}
         </div>
       </div>
+
+      {visibleUnitNotes && (
+        <UnitNotesSheet
+          notes={visibleUnitNotes}
+          open={isHomeNotesOpen}
+          onClose={() => setIsHomeNotesOpen(false)}
+          heroImage={getUnitChikooImage(visibleModuleIdx, selectedWorldModules[visibleModuleIdx])}
+        />
+      )}
 
       <div 
         ref={scrollContainerRef}
@@ -1589,7 +1656,7 @@ function ChikooHomescreen({
           scrollBehavior: 'smooth'
         }}
       >
-        <div className="relative min-h-full w-full pb-28 pt-[160px] sm:pt-[175px] isolate">
+        <div className="relative min-h-full w-full pb-28 pt-[120px] sm:pt-[175px] isolate">
           {/* DYNAMIC BIOME BACKGROUND SYSTEM */}
           {/* Independent solid world backdrop layer: ensures 100% identical artwork in both light & dark themes */}
           <div className="absolute inset-0 bg-white dark:bg-[#0b0f19] pointer-events-none -z-10" />
@@ -1603,7 +1670,7 @@ function ChikooHomescreen({
           >
             {/* Seamless, per-unit positioned biome backgrounds */}
             {selectedWorldModules.map((mod, idx) => {
-              const layout = unitLayouts[idx] || { index: idx, top: idx === 0 ? 0 : (isMobile ? 236 : 248) + 600 * idx, height: 600 };
+              const layout = unitLayouts[idx] || { index: idx, top: idx === 0 ? 0 : (isMobile ? 196 : 248) + 600 * idx, height: 600 };
               const customImg = (mod as any)?.metadata?.background_image || (mod as any)?.background_image || (mod as any)?.bg_image || getModuleBiomeImage(mod, idx);
               return (
                 <LazyBiomeBackground
