@@ -133,6 +133,10 @@ import ranksIcon from '@/leaderboard_icon.webp';
 import rewardsIcon from '@/chest1.webp';
 import avatarIcon from '@/avatar.webp';
 import { getActiveLessonIdx } from './lib/lessonProgress';
+import { captureDuelInviteFromUrl, hasPendingDuelCode } from './features/arena/lib/duelInvite';
+
+// Keep a friend's ?battle=CODE invite through the login screens.
+captureDuelInviteFromUrl();
 import { isAutoRevisionNodeId, loadAutoRevisionLesson, parseAutoRevisionNodeId, TREASURE_CHEST_BONUS_COOKIES } from './lib/autoRevisionNodes';
 
 const REGEN_TIME_PER_UNIT = 60 * 60 * 1000; // 1 hour per energy unit
@@ -541,6 +545,12 @@ function AppContent() {
   }, []);
 
   const { view, setView } = useNavigationContext();
+
+  // A friend's battle invite link (?battle=CODE, captured at load): open the arena once signed in.
+  useEffect(() => {
+    if (isRestoringSession || !sessionUser) return;
+    if (hasPendingDuelCode()) setView('arena');
+  }, [isRestoringSession, sessionUser, setView]);
 
   // Arriving from learn.mrchikoo.com's profile ("get certificate") as /app?open=certificate:
   // open the profile, where the "Unlock Verified Certificate · ₹9" button is.
@@ -3210,7 +3220,7 @@ function AppContent() {
             className="flex-1 flex flex-col h-full bg-transparent overflow-hidden"
           >
             <Suspense fallback={<ChikooReachingLoader />}>
-              <ArenaPage onBack={() => setView('home')} />
+              <ArenaPage onBack={() => setView('home')} playerName={username} />
             </Suspense>
           </motion.div>
         );

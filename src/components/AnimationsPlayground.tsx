@@ -24,6 +24,8 @@ import { LessonLaunchpadStage } from './ui/LessonLaunchpadStage';
 import { LessonWarpLoaderDemo } from './ui/LessonWarpLoader';
 import { soundManager } from '../lib/sounds';
 
+const ArenaPage = React.lazy(() => import('../features/arena/pages/ArenaPage'));
+
 const DEMO_TIPS = [
   'Tip: Answer 3+ in a row for a Streak Combo! 🔥',
   'Fun Fact: AI learns patterns just like you practice lessons!',
@@ -41,6 +43,11 @@ export const AnimationsPlayground: React.FC<AnimationsPlaygroundProps> = ({
   onOpenAITest,
 }) => {
   const { triggerCookieCollect, triggerXpCollect } = useCookieCollect();
+
+  // Battle Arena preview (friend duel by invite link). Opens straight away for ?battle=CODE links.
+  const [showArena, setShowArena] = useState(() => new URLSearchParams(window.location.search).has('battle') || (() => {
+    try { return !!sessionStorage.getItem('chikoo_pending_duel_code'); } catch { return false; }
+  })());
 
   // Live HUD state
   const [cookies, setCookies] = useState(120);
@@ -159,6 +166,18 @@ export const AnimationsPlayground: React.FC<AnimationsPlaygroundProps> = ({
     window.setTimeout(() => setAnswerState('idle'), 700);
   };
 
+  if (showArena) {
+    return (
+      <div className="fixed inset-0 z-50 bg-slate-950 flex justify-center">
+        <div className="w-full max-w-[430px] h-full flex flex-col overflow-y-auto">
+          <React.Suspense fallback={null}>
+            <ArenaPage onBack={() => setShowArena(false)} playerName="Tester" />
+          </React.Suspense>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen w-full bg-gradient-to-b from-[#FFFDF5] via-amber-50/40 to-sky-50/50 dark:from-[#191919] dark:via-[#191919] dark:to-[#191919] text-slate-900 dark:text-slate-100 pb-20">
       {/* Live Top HUD Bar */}
@@ -210,6 +229,20 @@ export const AnimationsPlayground: React.FC<AnimationsPlaygroundProps> = ({
 
         {/* Grid of Animation Packs */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {/* PACK 0: BATTLE ARENA / FRIEND DUEL */}
+          <section className="bg-white/95 dark:bg-slate-900/90 border border-amber-200/80 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-3">
+            <h2 className="font-black text-base">Battle Arena · Friend Duel</h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Open the arena, tap "Dost ko challenge karo", then open the link in another tab or phone.
+            </p>
+            <button
+              type="button"
+              onClick={() => setShowArena(true)}
+              className="chikoo-press px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 text-sm font-black cursor-pointer"
+            >
+              Open Battle Arena
+            </button>
+          </section>
           {/* PACK 1: COOKIE COLLECTION */}
           <section className="bg-white/95 dark:bg-slate-900/90 border border-amber-200/80 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-4">
             <div className="flex items-center justify-between">
