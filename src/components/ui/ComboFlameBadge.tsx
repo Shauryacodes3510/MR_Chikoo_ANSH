@@ -65,7 +65,7 @@ export const ComboFlameBadge: React.FC<ComboFlameBadgeProps> = ({
                 }}
                 transition={{
                   duration: 0.9 + i * 0.15,
-                  repeat: Infinity,
+                  repeat: 2,
                   delay: i * 0.2,
                   ease: 'easeOut',
                 }}
@@ -83,7 +83,7 @@ export const ComboFlameBadge: React.FC<ComboFlameBadgeProps> = ({
               ? { rotate: [0, -10, 10, -5, 0], scale: [1, 1.18, 1] }
               : { scale: [1, 1.12, 1] }
           }
-          transition={{ duration: 0.75, repeat: isGodlike ? Infinity : 0, repeatDelay: 0.4 }}
+          transition={{ duration: 0.75, repeat: isGodlike ? 1 : 0, repeatDelay: 0.4 }}
           className="inline-flex items-center justify-center"
         >
           {isGodlike ? (

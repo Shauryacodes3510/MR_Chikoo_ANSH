@@ -272,6 +272,8 @@ export default function LessonSession({
   const [isCorrect, setIsCorrect] = useState(false);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [positiveFeedback, setPositiveFeedback] = useState('Well Done!');
+  /** XP earned by the last correct answer, shown as a small "+N XP" pill in the feedback bar. */
+  const [lastXpGain, setLastXpGain] = useState(0);
   const [progress, setProgress] = useState(0);
   const [isStarted, setIsStarted] = useState(false);
   // Start screen + video sheet: which AI idea this lesson teaches, and a sneak-peek clip.
@@ -1039,6 +1041,7 @@ export default function LessonSession({
       const xpReward = attemptCount === 1 ? 5 : 2;
       
       setXpEarned(prev => prev + xpReward);
+      setLastXpGain(xpReward);
       setCorrectCount(prev => prev + 1);
       const nextStreak = sessionStreak + 1;
       setSessionStreak(nextStreak);
@@ -2263,7 +2266,6 @@ export default function LessonSession({
             )}
           </button>
           
-          <ComboFlameBadge streak={sessionStreak} className="hidden xs:inline-flex" />
 
           <span className="text-xs font-display font-black text-slate-500 px-2.5 py-1 bg-slate-100 rounded-xl min-w-[3.5rem] text-center">
             {currentIndex + 1} / {adaptiveChallenges.length}
@@ -2280,7 +2282,7 @@ export default function LessonSession({
       </div>
 
       {/* Content */}
-      <div className={`flex-1 overflow-y-auto scrollbar-hide px-4 py-6 max-w-2xl mx-auto w-full transition-transform duration-100 ${feedback === 'incorrect' ? 'animate-shake' : ''}`}>
+      <div className="flex-1 overflow-y-auto scrollbar-hide px-4 py-6 max-w-2xl mx-auto w-full">
         <AnimatePresence mode="wait">
           {currentChallenge ? (
             <motion.div
@@ -2419,12 +2421,17 @@ export default function LessonSession({
         <div className="max-w-2xl mx-auto flex flex-col gap-4">
           {isChecked && currentChallenge && !isReadingChallenge(currentChallenge) && (
             <motion.div 
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
+              transition={{ type: 'spring', stiffness: 260, damping: 24 }}
               className="flex items-center justify-between gap-4"
             >
               <div className="flex items-center gap-3.5">
-                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shadow-sm shrink-0 ${
+                <motion.div
+                  initial={{ scale: 0.6, rotate: 0 }}
+                  animate={isCorrect ? { scale: [0.6, 1.12, 1] } : { scale: [0.6, 1, 1], rotate: [0, 0, -8, 8, -4, 0] }}
+                  transition={{ duration: isCorrect ? 0.45 : 0.6, ease: 'easeOut' }}
+                  className={`w-12 h-12 rounded-2xl flex items-center justify-center shadow-sm shrink-0 ${
                   isCorrect ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'
                 }`}>
                   {isCorrect ? (
@@ -2432,7 +2439,7 @@ export default function LessonSession({
                   ) : (
                     <AlertCircle className="w-7 h-7 stroke-[2.5]" />
                   )}
-                </div>
+                </motion.div>
                 <div>
                   <h4 className={`font-display font-black text-xl leading-tight ${isCorrect ? 'text-emerald-800 dark:text-emerald-300' : 'text-rose-800 dark:text-rose-300'}`}>
                     {isCorrect ? (
@@ -2444,6 +2451,21 @@ export default function LessonSession({
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-bold mt-0.5">
                     {isCorrect ? "You're mastering this concept!" : "Mistakes are just learning in disguise!"}
                   </p>
+                  {isCorrect && (lastXpGain > 0 || sessionStreak >= 2) && (
+                    <div className="mt-1.5 flex items-center gap-1.5">
+                      {lastXpGain > 0 && (
+                        <motion.span
+                          initial={{ opacity: 0, y: 6, scale: 0.85 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          transition={{ delay: 0.15, type: 'spring', stiffness: 300, damping: 20 }}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/80 dark:bg-emerald-900/50 border border-emerald-200 dark:border-emerald-700 text-[11px] font-black text-emerald-700 dark:text-emerald-300"
+                        >
+                          <Zap className="w-3 h-3 fill-current" /> +{lastXpGain} XP
+                        </motion.span>
+                      )}
+                      <ComboFlameBadge streak={sessionStreak} />
+                    </div>
+                  )}
                 </div>
               </div>
 
