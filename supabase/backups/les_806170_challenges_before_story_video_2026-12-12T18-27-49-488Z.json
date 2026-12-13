@@ -1,0 +1,708 @@
+{
+  "id": "les_806170",
+  "title": "Jadoo Needs to See",
+  "challenges": [
+    {
+      "id": "scr_1790636806368_jdlgt",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "I find Minkuu. Now there are three of us. Jadoo still says she needs information about the jungle.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "LESSON 3",
+        "quote": "\"Three sets of eyes will help.\"",
+        "heading": "Jadoo Needs to See",
+        "mediaUrl": "https://i.postimg.cc/FznhY6Ng/10f1510e-9922-4ea4-a096-3a2b584d66e6.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Chikoo's Story",
+        "contentBody": "I find Minkuu. Now there are three of us. Jadoo still says she needs information about the jungle.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "We need useful information."
+      },
+      "visualLessonScreen": {
+        "badge": "LESSON 3",
+        "quote": "\"Three sets of eyes will help.\"",
+        "heading": "Jadoo Needs to See",
+        "mediaUrl": "https://i.postimg.cc/FznhY6Ng/10f1510e-9922-4ea4-a096-3a2b584d66e6.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Chikoo's Story",
+        "contentBody": "I find Minkuu. Now there are three of us. Jadoo still says she needs information about the jungle.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "We need useful information."
+      }
+    },
+    {
+      "id": "scr_1790636806369_na0u2",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "The path, river, footprints, sounds, and distances all tell us something. For an AI system, information like this is called data.",
+        "marathi": {
+          "text": "रस्ता, नदी, पावलांचे ठसे, आवाज आणि अंतर—हे सर्व आपल्याला काही ना काही सांगतात. AI साठी अशा माहितीला डेटा म्हणतात.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806369_na0u2/mr.mp3",
+          "audioDuration": 0
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806369_na0u2/hinglish.mp3",
+        "hinglish": {
+          "text": "The path, river, footprints, sounds, and distances all tell us something. For an AI system, information like this is called data.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806369_na0u2/hinglish.mp3",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "STORY → CONCEPT",
+        "quote": "\"Tell me what you notice.\"",
+        "heading": "What We See Becomes Information",
+        "mediaUrl": "https://i.postimg.cc/6qTXxhnf/959c6d1a-910f-47ab-b851-c6675fe843d0.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "contentBody": "The path, river, footprints, sounds, and distances all tell us something. For an AI system, information like this is called data.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "Now we can collect data."
+      },
+      "visualLessonScreen": {
+        "badge": "STORY → CONCEPT",
+        "quote": "\"Tell me what you notice.\"",
+        "heading": "What We See Becomes Information",
+        "mediaUrl": "https://i.postimg.cc/6qTXxhnf/959c6d1a-910f-47ab-b851-c6675fe843d0.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "contentBody": "The path, river, footprints, sounds, and distances all tell us something. For an AI system, information like this is called data.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "Now we can collect data."
+      },
+      "explanation_marathi": "रस्ता, नदी, पावलांचे ठसे, आवाज आणि अंतर—हे सर्व आपल्याला काही ना काही सांगतात. AI साठी अशा माहितीला डेटा म्हणतात.",
+      "explanation_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806369_na0u2/hinglish.mp3",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806369_na0u2/mr.mp3"
+    },
+    {
+      "id": "scr_1790636806370_vgeag",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Data is information an AI system can use. It can be text, images, sound, numbers, video, or sensor readings.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "NEW CONCEPT",
+        "heading": "What Is Data?",
+        "mediaUrl": "https://i.postimg.cc/25TMjZz0/excited-fuego.gif",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "subheading": "New AI Idea",
+        "contentBody": "Data is information an AI system can use. It can be text, images, sound, numbers, video, or sensor readings.",
+        "bottomMessage": "Data = information"
+      },
+      "visualLessonScreen": {
+        "badge": "NEW CONCEPT",
+        "heading": "What Is Data?",
+        "mediaUrl": "https://i.postimg.cc/25TMjZz0/excited-fuego.gif",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "subheading": "New AI Idea",
+        "contentBody": "Data is information an AI system can use. It can be text, images, sound, numbers, video, or sensor readings.",
+        "bottomMessage": "Data = information"
+      }
+    },
+    {
+      "id": "scr_1790636806371_q61at",
+      "type": "c2_fill_in_blank",
+      "options": [
+        "data",
+        "battery",
+        "screen",
+        "signal"
+      ],
+      "xpValue": 10,
+      "question": "Pictures, sounds, and text can all be types of [BLANK].",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Arey bhai... pictures aur sounds ko battery bol diya? Battery mein photo ghusane ki koshish karoge toh phone toh blast hi hoga na! 😭 Computer ke liye har ek cheez 'data' hoti hai, chahe wo tumhari favourite meme image ho, gaana ho ya chat ka text. Sab data ke hi roop hain. Jaise kitchen mein aloo, paneer aur gobhi sab ultimately 'sabzi' hi hain, waise hi computer ke liye audio, video aur text sab 'data' hain! Ab chalo, agla question sahi karke thoda apna dimaag wala data udhar bhi kharch karo! 😂",
+        "english": {
+          "text": "To a computer, everything is data: pictures, songs, or chat text. Like aloo, paneer and gobhi are all just sabzi, audio, video and text are all data.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806371_q61at/explanation_en.mp3",
+          "audioDuration": 13.12
+        },
+        "marathi": {
+          "text": "कॉम्प्युटरसाठी सगळे काही data असते, मग ते चित्र असो, गाणे असो किंवा चॅटमधला मजकूर. जसे बटाटा, पनीर आणि फ्लॉवर हे सगळे भाजीच, तसेच audio, video आणि text हे सगळे data आहे.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806371_q61at/explanation_mr.mp3",
+          "audioDuration": 15
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/audio/pre_recorded_1792838792754_1msual.wav",
+        "audioDuration": 32.12
+      },
+      "continueText": "Continue",
+      "correctAnswer": "data",
+      "mascotMessage": "Nice! 🎯",
+      "explanation_concept": "Computer ke liye har ek cheez 'data' hoti hai, chahe wo tumhari favourite meme image ho, gaana ho ya chat ka text. Sab data ke hi roop hain.",
+      "explanation_example": "Jaise kitchen mein aloo, paneer aur gobhi sab ultimately 'sabzi' hi hain, waise hi computer ke liye audio, video aur text sab 'data' hain!",
+      "explanation_marathi": "कॉम्प्युटरसाठी सगळे काही data असते, मग ते चित्र असो, गाणे असो किंवा चॅटमधला मजकूर. जसे बटाटा, पनीर आणि फ्लॉवर हे सगळे भाजीच, तसेच audio, video आणि text हे सगळे data आहे.",
+      "explanation_confused": "Arey bhai... pictures aur sounds ko battery bol diya? Battery mein photo ghusane ki koshish karoge toh phone toh blast hi hoga na! 😭",
+      "explanation_takeaway": "Ab chalo, agla question sahi karke thoda apna dimaag wala data udhar bhi kharch karo! 😂",
+      "explanation_speech_script": "Arey bhai... pictures aur sounds ko battery bol diya? Battery mein photo ghusane ki koshish karoge toh phone toh blast hi hoga na! 😭 Computer ke liye har ek cheez 'data' hoti hai, chahe wo tumhari favourite meme image ho, gaana ho ya chat ka text. Sab data ke hi roop hain. Jaise kitchen mein aloo, paneer aur gobhi sab ultimately 'sabzi' hi hain, waise hi computer ke liye audio, video aur text sab 'data' hain! Ab chalo, agla question sahi karke thoda apna dimaag wala data udhar bhi kharch karo! 😂",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806371_q61at/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "कॉम्प्युटरसाठी सगळे काही data असते, मग ते चित्र असो, गाणे असो किंवा चॅटमधला मजकूर. जसे बटाटा, पनीर आणि फ्लॉवर हे सगळे भाजीच, तसेच audio, video आणि text हे सगळे data आहे.",
+      "explanation_marathi_audio_duration": 15
+    },
+    {
+      "id": "scr_1790636806372_fs0hi",
+      "type": "c1_multiple_choice",
+      "options": [
+        "Information an AI system can use",
+        "A prediction",
+        "A magic word",
+        "A rule"
+      ],
+      "xpValue": 10,
+      "question": "What is data?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Arey bhai... data ko magic word ya prediction samajh liya? Harry Potter ka spell nahi hai jo 'abracadabra' bolte hi AI chalne lagega! 😭 Data simple terms mein wo raw facts aur information hai jo hum AI system ko feed karte hain taaki wo kuch kaam ka seekh sake. Jaise kitchen mein bina aate aur paani ke roti nahi ban sakti, waise hi bina data ke AI bilkul dabba hai. Agli baar data ko magic bolne se pehle thoda dimaag ka internet pack recharge kar lena! 😂",
+        "english": {
+          "text": "Data is not a magic word. It is the raw facts and information we give an AI system so it can learn to do something useful. Just like roti needs flour and water, AI needs data.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806372_fs0hi/explanation_en.mp3",
+          "audioDuration": 13.64
+        },
+        "marathi": {
+          "text": "Data हा काही जादूचा शब्द नाही. AI system ला काहीतरी उपयोगी शिकता यावे म्हणून आपण जी माहिती देतो तो data. जशी चपाती करायला पीठ आणि पाणी लागते, तसे AI ला data लागतो.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806372_fs0hi/explanation_mr.mp3",
+          "audioDuration": 12.48
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/audio/pre_recorded_1791233271159_z5qnm6.wav",
+        "audioDuration": 29.24
+      },
+      "continueText": "Continue",
+      "correctAnswer": "Information an AI system can use",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "Data simple terms mein wo raw facts aur information hai jo hum AI system ko feed karte hain taaki wo kuch seekh sake.",
+      "explanation_example": "Jaise kitchen mein bina aate aur paani ke roti nahi ban sakti, waise hi bina data ke AI dimaag nahi chala sakta.",
+      "explanation_marathi": "Data हा काही जादूचा शब्द नाही. AI system ला काहीतरी उपयोगी शिकता यावे म्हणून आपण जी माहिती देतो तो data. जशी चपाती करायला पीठ आणि पाणी लागते, तसे AI ला data लागतो.",
+      "explanation_confused": "Arey bhai... data ko magic word ya prediction samajh liya? Harry Potter ka spell nahi hai jo 'abracadabra' bolte hi AI chalne lagega! 😭",
+      "explanation_takeaway": "Agli baar data ko magic bolne se pehle thoda dimaag ka internet pack recharge kar lena! 😂",
+      "explanation_speech_script": "bhaiii kya yaar tumhi naa data ko magic word ya prediction samajh liya? Harry Potter ka spell nahi hai jo 'abracadabra' bolte hi AI chalne lagega! 😭 Data simple terms mein wo raw facts aur information hai jo hum AI system ko feed karte hain taaki wo kuch kaam ka seekh sake. Jaise kitchen mein bina aate aur paani ke roti nahi ban sakti, waise hi bina data ke AI bilkul dabba hai. Agli baar data ko magic bolne se pehle thoda dimaag ka internet pack recharge kar lena! 😂",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806372_fs0hi/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "Data हा काही जादूचा शब्द नाही. AI system ला काहीतरी उपयोगी शिकता यावे म्हणून आपण जी माहिती देतो तो data. जशी चपाती करायला पीठ आणि पाणी लागते, तसे AI ला data लागतो.",
+      "explanation_marathi_audio_duration": 12.48
+    },
+    {
+      "id": "scr_1790636806373_rresd",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Speak into Otter.ai and watch your voice become written text. Your speech became data a computer can process.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "TOOL TO TRY",
+        "heading": "Otter.ai",
+        "mediaUrl": "https://i.postimg.cc/dQ7sXqB6/images.jpg",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "subheading": "Turn speech into data",
+        "contentBody": "Speak into Otter.ai and watch your voice become written text. Your speech became data a computer can process.",
+        "bottomMessage": "Voice → text data"
+      },
+      "visualLessonScreen": {
+        "badge": "TOOL TO TRY",
+        "heading": "Otter.ai",
+        "mediaUrl": "https://i.postimg.cc/dQ7sXqB6/images.jpg",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "subheading": "Turn speech into data",
+        "contentBody": "Speak into Otter.ai and watch your voice become written text. Your speech became data a computer can process.",
+        "bottomMessage": "Voice → text data"
+      }
+    },
+    {
+      "id": "scr_1790636806374_maz84",
+      "type": "c9_true_false",
+      "xpValue": 10,
+      "question": "Data can be text, sound, images, numbers, and more.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Bhai, data ko sirf boring numbers samajh ke chhod diya? WhatsApp pe bheje gaye memes aur voice notes kya kachra hain? 😭 Data ka matlab sirf numbers nahi hota. Jo bhi raw information hum computer ko dete hain—chahe wo text ho, audio ho, ya images—sab computer ke liye data hi hai! Jaise tumhari plate mein dal, chawal, paneer sab alag-alag hone ke baad bhi 'khana' hi kehlate hain, waise hi ye sab data hain. Ab agle question mein data ka definition mat badal dena, chalo focus karo! 😎",
+        "english": {
+          "text": "Data is not only boring numbers. Anything raw we give a computer, like text, audio or images, is data. Like dal, rice and paneer are different but all called food, these are all data.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806374_maz84/explanation_en.mp3",
+          "audioDuration": 13.56
+        },
+        "marathi": {
+          "text": "Data म्हणजे फक्त कंटाळवाण्या संख्या नाहीत. आपण कॉम्प्युटरला जी कच्ची माहिती देतो, मग तो मजकूर असो, आवाज असो किंवा चित्रे, ते सगळे data आहे. जसे डाळ, भात आणि पनीर वेगळे असले तरी सगळे जेवणच, तसे हे सगळे data आहे.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806374_maz84/explanation_mr.mp3",
+          "audioDuration": 16.52
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/audio/pre_recorded_1792838838491_lo5eqv.wav",
+        "audioDuration": 29.76
+      },
+      "continueText": "Continue",
+      "correctAnswer": "true",
+      "explanation_concept": "Data ka matlab sirf numbers nahi hota. Jo bhi raw information hum computer ko dete hain—chahe wo text ho, audio ho, ya images—sab computer ke liye data hi hai!",
+      "explanation_example": "Jaise tumhari plate mein dal, chawal, paneer sab alag-alag hone ke baad bhi 'khana' hi kehlate hain, waise hi ye sab data hain.",
+      "explanation_marathi": "Data म्हणजे फक्त कंटाळवाण्या संख्या नाहीत. आपण कॉम्प्युटरला जी कच्ची माहिती देतो, मग तो मजकूर असो, आवाज असो किंवा चित्रे, ते सगळे data आहे. जसे डाळ, भात आणि पनीर वेगळे असले तरी सगळे जेवणच, तसे हे सगळे data आहे.",
+      "explanation_confused": "Bhai, data ko sirf boring numbers samajh ke chhod diya? WhatsApp pe bheje gaye memes aur voice notes kya kachra hain? 😭",
+      "explanation_takeaway": "Ab agle question mein data ka definition mat badal dena, chalo focus karo! 😎",
+      "explanation_speech_script": "Bhai, data ko sirf boring numbers samajh ke chhod diya? WhatsApp pe bheje gaye memes aur voice notes kya kachra hain? 😭 Data ka matlab sirf numbers nahi hota. Jo bhi raw information hum computer ko dete hain—chahe wo text ho, audio ho, ya images—sab computer ke liye data hi hai! Jaise tumhari plate mein dal, chawal, paneer sab alag-alag hone ke baad bhi 'khana' hi kehlate hain, waise hi ye sab data hain. Ab agle question mein data ka definition mat badal dena, chalo focus karo! 😎",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806374_maz84/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "Data म्हणजे फक्त कंटाळवाण्या संख्या नाहीत. आपण कॉम्प्युटरला जी कच्ची माहिती देतो, मग तो मजकूर असो, आवाज असो किंवा चित्रे, ते सगळे data आहे. जसे डाळ, भात आणि पनीर वेगळे असले तरी सगळे जेवणच, तसे हे सगळे data आहे.",
+      "explanation_marathi_audio_duration": 16.52
+    },
+    {
+      "id": "scr_1790636806375_9hnfg",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "I show Jadoo the path, rocks, footprints, and river. She stores useful details so she can work with them.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "COLLECTING DATA",
+        "quote": "\"Keep looking. Every useful clue matters.\"",
+        "heading": "Jadoo Scans the Jungle",
+        "mediaUrl": "https://i.postimg.cc/KvP2S4gj/24d20140-8bfe-4bec-8bac-da4197a749bb.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "contentBody": "I show Jadoo the path, rocks, footprints, and river. She stores useful details so she can work with them.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "The jungle is becoming clearer."
+      },
+      "visualLessonScreen": {
+        "badge": "COLLECTING DATA",
+        "quote": "\"Keep looking. Every useful clue matters.\"",
+        "heading": "Jadoo Scans the Jungle",
+        "mediaUrl": "https://i.postimg.cc/KvP2S4gj/24d20140-8bfe-4bec-8bac-da4197a749bb.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "contentBody": "I show Jadoo the path, rocks, footprints, and river. She stores useful details so she can work with them.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "The jungle is becoming clearer."
+      }
+    },
+    {
+      "id": "scr_1790636806376_muxzx",
+      "type": "c4_concept_matcher",
+      "pairs": [
+        {
+          "left": "Image",
+          "right": "Photo of the jungle"
+        },
+        {
+          "left": "Audio",
+          "right": "Sound of the river"
+        },
+        {
+          "left": "Number",
+          "right": "Distance to the river"
+        },
+        {
+          "left": "Text",
+          "right": "A note on the ground"
+        }
+      ],
+      "xpValue": 15,
+      "question": "Match the data type to an example.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "A photo is image data, the river's sound is audio data, the distance is a number, and a note on the ground is text. All four are kinds of data Jadoo can use.",
+        "english": {
+          "text": "A photo is image data, the river's sound is audio data, the distance is a number, and a note on the ground is text. All four are kinds of data Jadoo can use.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806376_muxzx/explanation_en.mp3",
+          "audioDuration": 9.62
+        },
+        "marathi": {
+          "text": "फोटो हा image data आहे, नदीचा आवाज audio data आहे, अंतर ही संख्या आहे आणि जमिनीवरची चिठ्ठी text आहे. हे चारही Jadoo ला उपयोगी पडणारे data आहेत.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806376_muxzx/explanation_mr.mp3",
+          "audioDuration": 12.52
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806376_muxzx/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Photo image data hai, nadi ki awaaz audio data hai, doori ek number hai, aur zameen par padha note text hai. Ye chaaron Jadoo ke kaam aane wala data hain.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806376_muxzx/explanation_hinglish.mp3",
+          "audioDuration": 10.88
+        },
+        "audioDuration": 10.88
+      },
+      "continueText": "Continue",
+      "audioNarrations": {
+        "mr": {
+          "url": "",
+          "hash": "-xzt0rp",
+          "text": "डेटा प्रकाराची उदाहरणाशी जोडी लावा.",
+          "status": "failed",
+          "voiceId": "Aoede",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "updatedAt": "2026-10-05T22:20:32.054Z",
+          "errorMessage": "{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_requests_per_model_per_day, limit: 100, model: gemini-3.1-flash-tts\\nPlease retry in 1h39m27.949802167s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://ai.google.dev/gemini-api/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"quotaMetric\":\"generativelanguage.googleapis.com/generate_requests_per_model_per_day\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel\",\"quotaDimensions\":{\"model\":\"gemini-3.1-flash-tts\",\"location\":\"global\"},\"quotaValue\":\"100\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"5967s\"}]}}"
+        },
+        "marathi": {
+          "url": "",
+          "hash": "-xzt0rp",
+          "text": "डेटा प्रकाराची उदाहरणाशी जोडी लावा.",
+          "status": "failed",
+          "voiceId": "Aoede",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "updatedAt": "2026-10-05T22:20:32.054Z",
+          "errorMessage": "{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_requests_per_model_per_day, limit: 100, model: gemini-3.1-flash-tts\\nPlease retry in 1h39m27.949802167s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://ai.google.dev/gemini-api/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"quotaMetric\":\"generativelanguage.googleapis.com/generate_requests_per_model_per_day\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel\",\"quotaDimensions\":{\"model\":\"gemini-3.1-flash-tts\",\"location\":\"global\"},\"quotaValue\":\"100\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"5967s\"}]}}"
+        }
+      },
+      "explanation_concept": "A photo is image data, the river's sound is audio data, the distance is a number, and a note on the ground is text. All four are kinds of data Jadoo can use.",
+      "explanation_marathi": "फोटो हा image data आहे, नदीचा आवाज audio data आहे, अंतर ही संख्या आहे आणि जमिनीवरची चिठ्ठी text आहे. हे चारही Jadoo ला उपयोगी पडणारे data आहेत.",
+      "explanation_confused": "Think about what this lesson just taught.",
+      "explanation_speech_script": "Photo image data hai, nadi ki awaaz audio data hai, doori ek number hai, aur zameen par padha note text hai. Ye chaaron Jadoo ke kaam aane wala data hain.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806376_muxzx/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "फोटो हा image data आहे, नदीचा आवाज audio data आहे, अंतर ही संख्या आहे आणि जमिनीवरची चिठ्ठी text आहे. हे चारही Jadoo ला उपयोगी पडणारे data आहेत.",
+      "explanation_marathi_audio_duration": 12.52
+    },
+    {
+      "id": "scr_1790636806377_mnlnd",
+      "type": "c16_eliminate_wrong",
+      "options": [
+        {
+          "id": "opt_w1fix_13_10_1",
+          "text": "Photos of the jungle",
+          "isCorrect": true
+        },
+        {
+          "id": "opt_1790837662425",
+          "text": "Sounds from the jungle",
+          "isCorrect": true
+        },
+        {
+          "id": "opt_w1fix_13_10_3",
+          "text": "Footprints on the ground",
+          "isCorrect": true
+        },
+        {
+          "id": "opt_w1fix_13_10_4",
+          "text": "Chikoo's favourite colour",
+          "isCorrect": false
+        }
+      ],
+      "xpValue": 10,
+      "question": "Cross out the option that is NOT useful data for understanding the jungle.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Photos, sounds and footprints all tell Jadoo something about the jungle. Chikoo's favourite colour tells her nothing about where we are, so it is not useful data for this task.",
+        "english": {
+          "text": "Photos, sounds and footprints all tell Jadoo something about the jungle. Chikoo's favourite colour tells her nothing about where we are, so it is not useful data for this task.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806377_mnlnd/explanation_en.mp3",
+          "audioDuration": 11.16
+        },
+        "marathi": {
+          "text": "जंगलाचे फोटो, आवाज आणि पावलांचे ठसे, हे सगळे Jadoo ला जंगलाबद्दल काहीतरी सांगतात. Chikoo चा आवडता रंग आपण कुठे आहोत हे सांगत नाही, म्हणून तो उपयोगी data नाही.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806377_mnlnd/explanation_mr.mp3",
+          "audioDuration": 13.13
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806377_mnlnd/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Jungle ki photos, awaazein aur pairon ke nishaan, sab Jadoo ko jungle ke baare mein kuch batate hain. Chikoo ka favourite colour use nahi batata ki hum kahan hain, isliye wo useful data nahi hai.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806377_mnlnd/explanation_hinglish.mp3",
+          "audioDuration": 11.88
+        },
+        "audioDuration": 11.88
+      },
+      "continueText": "Continue",
+      "mascotMessage": "Nice! 🎯",
+      "explanation_concept": "Photos, sounds and footprints all tell Jadoo something about the jungle. Chikoo's favourite colour tells her nothing about where we are, so it is not useful data for this task.",
+      "explanation_marathi": "जंगलाचे फोटो, आवाज आणि पावलांचे ठसे, हे सगळे Jadoo ला जंगलाबद्दल काहीतरी सांगतात. Chikoo चा आवडता रंग आपण कुठे आहोत हे सांगत नाही, म्हणून तो उपयोगी data नाही.",
+      "explanation_confused": "Think about what this lesson just taught.",
+      "explanation_speech_script": "Jungle ki photos, awaazein aur pairon ke nishaan, sab Jadoo ko jungle ke baare mein kuch batate hain. Chikoo ka favourite colour use nahi batata ki hum kahan hain, isliye wo useful data nahi hai.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806377_mnlnd/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "जंगलाचे फोटो, आवाज आणि पावलांचे ठसे, हे सगळे Jadoo ला जंगलाबद्दल काहीतरी सांगतात. Chikoo चा आवडता रंग आपण कुठे आहोत हे सांगत नाही, म्हणून तो उपयोगी data नाही.",
+      "explanation_marathi_audio_duration": 13.13
+    },
+    {
+      "id": "scr_1790636806378_wjpc5",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Good data should be relevant and useful for the task. More random data does not automatically make AI better.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "DIRECT TEACHING",
+        "heading": "Useful Data Beats Random Data",
+        "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZTcyNmg4OTB6d2Q5M2wwZWJqcnV4OThoNjdyeWJjazh3Z3dkbGxtZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/iy3g0hJvoFntPlqBt3/giphy.gif",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "subheading": "Why data quality matters",
+        "contentBody": "Good data should be relevant and useful for the task. More random data does not automatically make AI better.",
+        "bottomMessage": "Relevant data → clearer result"
+      },
+      "visualLessonScreen": {
+        "badge": "DIRECT TEACHING",
+        "heading": "Useful Data Beats Random Data",
+        "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZTcyNmg4OTB6d2Q5M2wwZWJqcnV4OThoNjdyeWJjazh3Z3dkbGxtZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/iy3g0hJvoFntPlqBt3/giphy.gif",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "subheading": "Why data quality matters",
+        "contentBody": "Good data should be relevant and useful for the task. More random data does not automatically make AI better.",
+        "bottomMessage": "Relevant data → clearer result"
+      }
+    },
+    {
+      "id": "scr_1790636806379_2aype",
+      "type": "c1_multiple_choice",
+      "options": [
+        "It gives the system relevant information",
+        "It makes the AI always correct",
+        "It lets the AI skip the task",
+        "It fills the memory with more files"
+      ],
+      "xpValue": 10,
+      "question": "Why does useful data help AI?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Relevant information helps the AI work on the actual task.",
+        "english": {
+          "text": "Relevant information helps the AI work on the actual task.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806379_2aype/explanation_en.mp3",
+          "audioDuration": 3.78
+        },
+        "marathi": {
+          "text": "संबंधित माहिती AI ला खऱ्या कामावर लक्ष केंद्रित करायला मदत करते.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806379_2aype/explanation_mr.mp3",
+          "audioDuration": 4.51
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806379_2aype/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Relevant information AI ko asli task par kaam karne mein help karti hai.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806379_2aype/explanation_hinglish.mp3",
+          "audioDuration": 4.71
+        },
+        "audioDuration": 4.71
+      },
+      "continueText": "Continue",
+      "correctAnswer": "It gives the system relevant information",
+      "mascotMessage": "Exactly! 🎉",
+      "audioNarrations": {
+        "en": {
+          "url": "",
+          "hash": "12t837",
+          "text": "Why does useful data help AI?",
+          "status": "failed",
+          "voiceId": "Aoede",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "updatedAt": "2026-10-05T22:21:13.816Z",
+          "errorMessage": "{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_requests_per_model_per_day, limit: 100, model: gemini-3.1-flash-tts\\nPlease retry in 1h38m46.189691735s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://ai.google.dev/gemini-api/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"quotaMetric\":\"generativelanguage.googleapis.com/generate_requests_per_model_per_day\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-3.1-flash-tts\"},\"quotaValue\":\"100\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"5926s\"}]}}"
+        },
+        "english": {
+          "url": "",
+          "hash": "12t837",
+          "text": "Why does useful data help AI?",
+          "status": "failed",
+          "voiceId": "Aoede",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "updatedAt": "2026-10-05T22:21:13.816Z",
+          "errorMessage": "{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_requests_per_model_per_day, limit: 100, model: gemini-3.1-flash-tts\\nPlease retry in 1h38m46.189691735s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://ai.google.dev/gemini-api/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"quotaMetric\":\"generativelanguage.googleapis.com/generate_requests_per_model_per_day\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-3.1-flash-tts\"},\"quotaValue\":\"100\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"5926s\"}]}}"
+        }
+      },
+      "explanation_concept": "Relevant information helps the AI work on the actual task.",
+      "explanation_example": "Collect data that helps answer the problem.",
+      "explanation_marathi": "संबंधित माहिती AI ला खऱ्या कामावर लक्ष केंद्रित करायला मदत करते.",
+      "explanation_confused": "Connect the choice to the concept just taught.",
+      "explanation_takeaway": "",
+      "explanation_speech_script": "Relevant information AI ko asli task par kaam karne mein help karti hai.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806379_2aype/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "संबंधित माहिती AI ला खऱ्या कामावर लक्ष केंद्रित करायला मदत करते.",
+      "explanation_marathi_audio_duration": 4.51
+    },
+    {
+      "id": "scr_1790636806380_dz2fy",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Jadoo combines our clues and shows me a tiny blue mark. I did not enter it.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "MYSTERY",
+        "quote": "\"I didn’t see this before.\"",
+        "heading": "Jadoo collects all the data",
+        "mediaUrl": "https://i.postimg.cc/0NJnFKzq/e5a0a987-c0dc-4d70-965a-b63d2e8c93ab.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "A hidden signal",
+        "contentBody": "Jadoo combines our clues and shows me a tiny blue mark. I did not enter it.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Where did it come from?"
+      },
+      "visualLessonScreen": {
+        "badge": "MYSTERY",
+        "quote": "\"I didn’t see this before.\"",
+        "heading": "Jadoo collects all the data",
+        "mediaUrl": "https://i.postimg.cc/0NJnFKzq/e5a0a987-c0dc-4d70-965a-b63d2e8c93ab.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "A hidden signal",
+        "contentBody": "Jadoo combines our clues and shows me a tiny blue mark. I did not enter it.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Where did it come from?"
+      }
+    },
+    {
+      "id": "scr_1790636806381_disjw",
+      "type": "c9_true_false",
+      "xpValue": 10,
+      "question": "Adding lots of random data always makes an AI system better.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "False. Data must be relevant to the task. Random extra data, like Chikoo's favourite colour, does not help Jadoo find the way and can even confuse her.",
+        "english": {
+          "text": "False. Data must be relevant to the task. Random extra data, like Chikoo's favourite colour, does not help Jadoo find the way and can even confuse her.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806381_disjw/explanation_en.mp3",
+          "audioDuration": 10.92
+        },
+        "marathi": {
+          "text": "हे चुकीचे आहे. Data कामाशी संबंधित असायला हवा. Random जास्तीचा data, जसे Chikoo चा आवडता रंग, Jadoo ला रस्ता शोधायला मदत करत नाही आणि तिला गोंधळातही टाकू शकतो.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806381_disjw/explanation_mr.mp3",
+          "audioDuration": 11.6
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806381_disjw/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Ye galat hai. Data task se related hona chahiye. Random extra data, jaise Chikoo ka favourite colour, Jadoo ko rasta dhoondhne mein help nahi karta aur use confuse bhi kar sakta hai.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806381_disjw/explanation_hinglish.mp3",
+          "audioDuration": 12.14
+        },
+        "audioDuration": 12.14
+      },
+      "continueText": "Continue",
+      "correctAnswer": "false",
+      "mascotMessage": "Nice! 🎯",
+      "explanation_concept": "False. Data must be relevant to the task. Random extra data, like Chikoo's favourite colour, does not help Jadoo find the way and can even confuse her.",
+      "explanation_example": "Useful data beats random data.",
+      "explanation_marathi": "हे चुकीचे आहे. Data कामाशी संबंधित असायला हवा. Random जास्तीचा data, जसे Chikoo चा आवडता रंग, Jadoo ला रस्ता शोधायला मदत करत नाही आणि तिला गोंधळातही टाकू शकतो.",
+      "explanation_confused": "Think about what this lesson just taught.",
+      "explanation_speech_script": "Ye galat hai. Data task se related hona chahiye. Random extra data, jaise Chikoo ka favourite colour, Jadoo ko rasta dhoondhne mein help nahi karta aur use confuse bhi kar sakta hai.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806381_disjw/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "हे चुकीचे आहे. Data कामाशी संबंधित असायला हवा. Random जास्तीचा data, जसे Chikoo चा आवडता रंग, Jadoo ला रस्ता शोधायला मदत करत नाही आणि तिला गोंधळातही टाकू शकतो.",
+      "explanation_marathi_audio_duration": 11.6
+    },
+    {
+      "id": "scr_1790636806382_xyzdj",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "An AI system needs information before it can make a useful plan or decision.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "NEXT STEP",
+        "heading": "Data First, Then Action",
+        "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbXR3dG5raHAwcWNtNXhvNGFwenF1eWUzN2ZyZGYzZmx1emU3djY4dyZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/c39H5FpVnwTsgFVK2e/giphy.gif",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "subheading": "How It Works",
+        "contentBody": "An AI system needs information before it can make a useful plan or decision.",
+        "bottomMessage": "Data → understand → act"
+      },
+      "visualLessonScreen": {
+        "badge": "NEXT STEP",
+        "heading": "Data First, Then Action",
+        "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbXR3dG5raHAwcWNtNXhvNGFwenF1eWUzN2ZyZGYzZmx1emU3djY4dyZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/c39H5FpVnwTsgFVK2e/giphy.gif",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "subheading": "How It Works",
+        "contentBody": "An AI system needs information before it can make a useful plan or decision.",
+        "bottomMessage": "Data → understand → act"
+      }
+    },
+    {
+      "id": "scr_1790636806383_146fg",
+      "type": "c1_multiple_choice",
+      "options": [
+        "Wait for someone to find us",
+        "Collect more random data",
+        "Guess randomly",
+        "Make a step-by-step plan"
+      ],
+      "xpValue": 10,
+      "question": "Now that Jadoo has useful data, what should she do next?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Arey yaar! Itni mehnat se data mila aur tumne bola guess maaro? Yeh toh wahi baat hui ki haath mein pizza aaya aur tumne dustbin mein daal diya! 😭 Data milne ke baad sabse pehle step-by-step plan banana hota hai taaki pata chale ki us information ka sahi use kaise karna hai. Jaise Goa trip par jaane se pehle hum packing aur hotel booking karte hain, direct highway par thodi khade ho jaate hain! Ab jaldi-baazi wala overconfidence side mein rakho aur agle question par sahi nishana lagao! 😉",
+        "english": {
+          "text": "After getting data, the first thing to do is make a step-by-step plan, so you know how to use the information properly. Like you pack and book a hotel before a Goa trip.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806383_146fg/explanation_en.mp3",
+          "audioDuration": 8.75
+        },
+        "marathi": {
+          "text": "data मिळाल्यावर आधी step-by-step plan बनवावा लागतो, म्हणजे त्या माहितीचा योग्य वापर कसा करायचा ते कळते. जसे गोव्याला जाण्याआधी आपण packing आणि hotel booking करतो.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806383_146fg/explanation_mr.mp3",
+          "audioDuration": 10.82
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/audio/pre_recorded_1791234414934_zm2vc9.wav",
+        "audioDuration": 30.32
+      },
+      "continueText": "Continue",
+      "correctAnswer": "Make a step-by-step plan",
+      "mascotMessage": "Exactly! 🎉",
+      "audioNarrations": {
+        "mr": {
+          "url": "",
+          "hash": "-homx41",
+          "text": "आता जादूकडे उपयुक्त डेटा आहे, तर तिने पुढे काय करावे?",
+          "status": "failed",
+          "voiceId": "Aoede",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "updatedAt": "2026-10-05T22:21:19.684Z",
+          "errorMessage": "{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_requests_per_model_per_day, limit: 100, model: gemini-3.1-flash-tts\\nPlease retry in 1h38m40.320718615s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://ai.google.dev/gemini-api/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"quotaMetric\":\"generativelanguage.googleapis.com/generate_requests_per_model_per_day\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-3.1-flash-tts\"},\"quotaValue\":\"100\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"5920s\"}]}}"
+        },
+        "marathi": {
+          "url": "",
+          "hash": "-homx41",
+          "text": "आता जादूकडे उपयुक्त डेटा आहे, तर तिने पुढे काय करावे?",
+          "status": "failed",
+          "voiceId": "Aoede",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "updatedAt": "2026-10-05T22:21:19.684Z",
+          "errorMessage": "{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_requests_per_model_per_day, limit: 100, model: gemini-3.1-flash-tts\\nPlease retry in 1h38m40.320718615s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://ai.google.dev/gemini-api/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"quotaMetric\":\"generativelanguage.googleapis.com/generate_requests_per_model_per_day\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-3.1-flash-tts\"},\"quotaValue\":\"100\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"5920s\"}]}}"
+        }
+      },
+      "explanation_concept": "Data milne ke baad sabse pehle step-by-step plan banana hota hai taaki pata chale ki us information ka sahi use kaise karna hai.",
+      "explanation_example": "Jaise Goa trip par jaane se pehle hum packing aur hotel booking karte hain, direct highway par thodi khade ho jaate hain!",
+      "explanation_marathi": "data मिळाल्यावर आधी step-by-step plan बनवावा लागतो, म्हणजे त्या माहितीचा योग्य वापर कसा करायचा ते कळते. जसे गोव्याला जाण्याआधी आपण packing आणि hotel booking करतो.",
+      "explanation_confused": "Arey yaar! Itni mehnat se data mila aur tumne bola guess maaro? Yeh toh wahi baat hui ki haath mein pizza aaya aur tumne dustbin mein daal diya! 😭",
+      "explanation_takeaway": "Ab jaldi-baazi wala overconfidence side mein rakho aur agle question par sahi nishana lagao! 😉",
+      "explanation_speech_script": "Arey yaar! Itni mehnat se data mila aur tumne bola guess maaro? Yeh toh wahi baat hui ki haath mein pizza aaya aur tumne dustbin mein daal diya! 😭 Data milne ke baad sabse pehle step-by-step plan banana hota hai taaki pata chale ki us information ka sahi use kaise karna hai. Jaise Goa trip par jaane se pehle hum packing aur hotel booking karte hain, direct highway par thodi khade ho jaate hain! Ab jaldi-baazi wala overconfidence side mein rakho aur agle question par sahi nishana lagao! 😉",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806170/scr_1790636806383_146fg/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "data मिळाल्यावर आधी step-by-step plan बनवावा लागतो, म्हणजे त्या माहितीचा योग्य वापर कसा करायचा ते कळते. जसे गोव्याला जाण्याआधी आपण packing आणि hotel booking करतो.",
+      "explanation_marathi_audio_duration": 10.82
+    }
+  ]
+}

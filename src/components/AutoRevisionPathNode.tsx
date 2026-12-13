@@ -308,7 +308,7 @@ const AutoRevisionPathNode = memo(function AutoRevisionPathNode({
 
   const label = isChest ? 'Treasure Chest' : 'Challenge Pack';
   const hint = isChest
-    ? 'Finish the 4 lessons and the pack above to unlock!'
+    ? 'Finish the lessons and the pack above to unlock!'
     : `Finish the ${lessonsCovered} lessons above to unlock!`;
 
   return (

@@ -2325,8 +2325,8 @@ function AppContent() {
         adventureModules,
         rawTargetId,
         (id) => fetchLessonContentById(id),
-        // Same questions until it's done; a replay gets a fresh mix.
-        { salt: isCompletedLesson ? String(Date.now()) : undefined }
+        // A fresh random mix of questions (and option order) every time it's opened.
+        { salt: String(Date.now()) }
       ).then((autoLesson) => {
         if (autoLesson) {
           openLessonWithPreload(autoLesson);

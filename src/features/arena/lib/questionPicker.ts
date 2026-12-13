@@ -14,7 +14,7 @@
 import type { ArenaQuestion } from '../types/arena.types';
 
 const RECENT_PREFIX = 'chikoo_arena_recent_q_';
-const RECENT_MAX = 40;
+const RECENT_MAX = 150;
 
 function randInt(maxExclusive: number): number {
   try {

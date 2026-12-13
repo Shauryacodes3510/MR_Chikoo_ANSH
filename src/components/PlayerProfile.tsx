@@ -242,6 +242,7 @@ export default function PlayerProfile({
 
   // Settings toggles
   const [isMusicEnabled, setIsMusicEnabled] = useState(() => soundManager.isMusicEnabled());
+  const [isAutoReadOn, setIsAutoReadOn] = useState(() => soundManager.isAutoReadPreferred());
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
   const [privacyEnabled, setPrivacyEnabled] = useState(false);
   const [showCopied, setShowCopied] = useState(false);
@@ -251,6 +252,7 @@ export default function PlayerProfile({
   useEffect(() => {
     const unsubscribe = soundManager.subscribe(() => {
       setIsMusicEnabled(soundManager.isMusicEnabled());
+      setIsAutoReadOn(soundManager.isAutoReadPreferred());
     });
     return unsubscribe;
   }, []);
@@ -439,7 +441,20 @@ export default function PlayerProfile({
           username={username}
           onSaveName={(newName) => {
             setUsername(newName);
-            saveProfileUpdates({ username: newName });
+            // One name everywhere: profile, certificate name and this device's caches, so an
+            // older copy (nickname cache / certificate identity) can't bring the old name back.
+            saveProfileUpdates({ username: newName, display_name: newName });
+            try {
+              const key = (sessionUser || "").toLowerCase().trim();
+              if (key) {
+                localStorage.setItem(`CHIKOO_USER_NICKNAME_${key}`, newName);
+                const rawIdentity = localStorage.getItem(`chikoo_cert_identity_${key}`);
+                if (rawIdentity) {
+                  const identity = JSON.parse(rawIdentity);
+                  localStorage.setItem(`chikoo_cert_identity_${key}`, JSON.stringify({ ...identity, name: newName }));
+                }
+              }
+            } catch (_) {}
           }}
           spaceTitle={spaceTitle}
           spaceMotto={localMotto}
@@ -1199,6 +1214,35 @@ export default function PlayerProfile({
             >
               <div className={`w-5 h-5 rounded-full bg-white absolute top-0.5 shadow-xs transition-transform ${
                 isMusicEnabled ? 'translate-x-5.5' : 'translate-x-0.5'
+              }`} />
+            </button>
+          </div>
+
+          {/* Auto-read: Chikoo speaks each lesson screen / question by himself */}
+          <div className={SETTINGS_ROW} id="profile-settings-auto-read">
+            <SettingsIcon className="bg-amber-100 dark:bg-amber-950/50 text-amber-500 dark:text-amber-300">
+              <Volume2 size={16} />
+            </SettingsIcon>
+            <div className="min-w-0 flex-1">
+              <span className="text-sm font-bold text-slate-800 dark:text-slate-200 block">{t('settings.auto_read', 'Auto-read questions')}</span>
+              <span className="text-[11px] text-[#718096] dark:text-slate-400 block">
+                {t('settings.auto_read_hint', 'Chikoo reads each screen aloud by himself')}
+              </span>
+            </div>
+            <button
+              role="switch"
+              aria-checked={isAutoReadOn}
+              aria-label={t('settings.auto_read', 'Auto-read questions')}
+              onClick={() => {
+                soundManager.setAutoReadEnabled(!isAutoReadOn);
+                soundManager.play('click');
+              }}
+              className={`w-11 h-6 shrink-0 rounded-full transition-colors relative cursor-pointer ${
+                isAutoReadOn ? 'bg-[#8B35E8]' : 'bg-slate-200 dark:bg-slate-700'
+              }`}
+            >
+              <div className={`w-5 h-5 rounded-full bg-white absolute top-0.5 shadow-xs transition-transform ${
+                isAutoReadOn ? 'translate-x-5.5' : 'translate-x-0.5'
               }`} />
             </button>
           </div>

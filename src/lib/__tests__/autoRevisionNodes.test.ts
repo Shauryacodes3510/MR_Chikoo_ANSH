@@ -71,14 +71,14 @@ describe('ids', () => {
 });
 
 describe('buildAutoPathNodes', () => {
-  it('puts a challenge pack after lessons 2/4/6/8 and a chest after 4/8 (pack first)', () => {
+  it('puts a challenge pack after lessons 2/6 and a chest (no pack) after 4/8', () => {
     const items = buildAutoPathNodes(unit(8));
     const labels = items.map(it => (it.kind === 'lesson' ? it.lesson.id : it.id));
     expect(labels).toEqual([
       'les_1', 'les_2', 'challenge_auto_mod_1_1',
-      'les_3', 'les_4', 'challenge_auto_mod_1_2', 'treasure_auto_mod_1_1',
+      'les_3', 'les_4', 'treasure_auto_mod_1_1',
       'les_5', 'les_6', 'challenge_auto_mod_1_3',
-      'les_7', 'les_8', 'challenge_auto_mod_1_4', 'treasure_auto_mod_1_2',
+      'les_7', 'les_8', 'treasure_auto_mod_1_2',
     ]);
     const lessonIdxs = items.filter(it => it.kind === 'lesson').map(it => (it as any).lessonIdx);
     expect(lessonIdxs).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
@@ -86,17 +86,17 @@ describe('buildAutoPathNodes', () => {
 
   it('records covered and required ids', () => {
     const items = buildAutoPathNodes(unit(8)).filter(it => it.kind !== 'lesson') as AutoRevisionPathItem[];
-    const pack2 = items.find(i => i.id === 'challenge_auto_mod_1_2')!;
-    expect(pack2.coveredLessonIds).toEqual(['les_3', 'les_4']);
-    expect(pack2.requiredIds).toEqual(['les_3', 'les_4']);
+    const pack3 = items.find(i => i.id === 'challenge_auto_mod_1_3')!;
+    expect(pack3.coveredLessonIds).toEqual(['les_5', 'les_6']);
+    expect(pack3.requiredIds).toEqual(['les_5', 'les_6']);
     const chest2 = items.find(i => i.id === 'treasure_auto_mod_1_2')!;
-    expect(chest2.coveredLessonIds).toEqual(['les_5', 'les_6', 'les_7', 'les_8']);
-    expect(chest2.requiredIds).toEqual(['les_5', 'les_6', 'les_7', 'les_8', 'challenge_auto_mod_1_4']);
+    expect(chest2.coveredLessonIds).toEqual(['les_1', 'les_2', 'les_3', 'les_4', 'les_5', 'les_6', 'les_7', 'les_8']);
+    expect(chest2.requiredIds).toEqual(['les_5', 'les_6', 'les_7', 'les_8', 'challenge_auto_mod_1_3']);
   });
 
   it('only adds nodes after full groups', () => {
     const kinds = buildAutoPathNodes(unit(5)).map(i => i.kind);
-    expect(kinds).toEqual(['lesson', 'lesson', 'challenge', 'lesson', 'lesson', 'challenge', 'treasure', 'lesson']);
+    expect(kinds).toEqual(['lesson', 'lesson', 'challenge', 'lesson', 'lesson', 'treasure', 'lesson']);
     expect(buildAutoPathNodes(unit(1)).map(i => i.kind)).toEqual(['lesson']);
     expect(buildAutoPathNodes(unit(0))).toEqual([]);
   });
@@ -131,8 +131,8 @@ describe('getAutoNodeState', () => {
   it('chest also needs the pack before it', () => {
     const all4 = ['les_1', 'les_2', 'les_3', 'les_4'];
     expect(getAutoNodeState(chest, all4)).toBe('locked');
-    expect(getAutoNodeState(chest, [...all4, 'challenge_auto_mod_1_2'])).toBe('unlocked');
-    expect(getAutoNodeState(chest, [...all4, 'challenge_auto_mod_1_2', chest.id])).toBe('done');
+    expect(getAutoNodeState(chest, [...all4, 'challenge_auto_mod_1_1'])).toBe('unlocked');
+    expect(getAutoNodeState(chest, [...all4, 'challenge_auto_mod_1_1', chest.id])).toBe('done');
   });
 });
 
@@ -252,7 +252,7 @@ describe('buildAutoRevisionLesson / loadAutoRevisionLesson', () => {
     const node = findAutoRevisionNode([m], 'treasure_auto_mod_1_1')!.node;
     const les = buildAutoRevisionLesson(node, [1, 2, 3, 4].map(i => lesson(i)));
     expect(les.difficulty).toBe('Hard');
-    expect(les.challenges).toHaveLength(5);
+    expect(les.challenges).toHaveLength(8);
     expect(les.isChallenge).toBe(true);
   });
 
@@ -260,9 +260,9 @@ describe('buildAutoRevisionLesson / loadAutoRevisionLesson', () => {
     const m = unit(4);
     m.lessons = m.lessons.map(l => ({ ...l, challenges: [], isLight: true }));
     const fetcher = vi.fn(async (id: string) => lesson(parseInt(id.split('_')[1], 10)));
-    const les = await loadAutoRevisionLesson([m], 'challenge_auto_mod_1_2', fetcher);
-    expect(fetcher.mock.calls.map(c => c[0]).sort()).toEqual(['les_3', 'les_4']);
-    expect(les!.challenges.every(q => /__l[34]_/.test(q.id))).toBe(true);
+    const les = await loadAutoRevisionLesson([m], 'challenge_auto_mod_1_1', fetcher);
+    expect(fetcher.mock.calls.map(c => c[0]).sort()).toEqual(['les_1', 'les_2']);
+    expect(les!.challenges.every(q => /__l[12]_/.test(q.id))).toBe(true);
   });
 
   it('returns null for unknown ids or no questions', async () => {
@@ -290,10 +290,10 @@ describe('real World 1 Unit 1 content', () => {
     const raw = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../../world1-fix/unit1.json'), 'utf8'));
     const m: Module = { id: 'unit_1', title: 'Unit 1', difficulty: 'Easy', sort_order: 1, lessons: raw.lessons };
     const nodes = buildAutoPathNodes(m).filter(i => i.kind !== 'lesson') as AutoRevisionPathItem[];
-    expect(nodes.map(n => n.kind)).toEqual(['challenge', 'challenge', 'treasure', 'challenge', 'challenge', 'treasure']);
+    expect(nodes.map(n => n.kind)).toEqual(['challenge', 'treasure', 'challenge', 'treasure']);
     for (const node of nodes) {
       const les = await loadAutoRevisionLesson([m], node.id, async () => null);
-      expect(les!.challenges).toHaveLength(5);
+      expect(les!.challenges).toHaveLength(node.kind === 'treasure' ? 8 : 5);
       expect(les!.challenges.every(isPackQuestion)).toBe(true);
       for (const q of les!.challenges) {
         if (q.type === 'c1_multiple_choice' && typeof q.correctAnswer === 'string' && Array.isArray(q.options) && q.options.length && typeof q.options[0] === 'string') {

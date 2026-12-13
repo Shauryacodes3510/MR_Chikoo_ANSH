@@ -1,0 +1,669 @@
+{
+  "id": "les_806174",
+  "title": "Strange Footprints",
+  "challenges": [
+    {
+      "id": "scr_1790636806668_07mi9",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Some are wide, some tiny, and some repeat again and again. Can you help me spot what repeats?",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "quote": "\"Something about these tracks repeats.\"",
+        "heading": "I looked at the footprints",
+        "mediaUrl": "https://i.postimg.cc/DyWj7JNW/97795ce8-1298-4c5b-b964-62624134d8e1.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "contentBody": "Some are wide, some tiny, and some repeat again and again. Can you help me spot what repeats?",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Look closely."
+      },
+      "visualLessonScreen": {
+        "quote": "\"Something about these tracks repeats.\"",
+        "heading": "I looked at the footprints",
+        "mediaUrl": "https://i.postimg.cc/DyWj7JNW/97795ce8-1298-4c5b-b964-62624134d8e1.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "contentBody": "Some are wide, some tiny, and some repeat again and again. Can you help me spot what repeats?",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Look closely."
+      }
+    },
+    {
+      "id": "scr_1790636806669_wlgqj",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Jadoo compares the footprints and notices repeated shapes. AI can also compare data and find patterns that matter.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "COMPARISON",
+        "quote": "\"The same shape appears again.\"",
+        "heading": "What Repeats?",
+        "mediaUrl": "https://i.postimg.cc/50zxLN7P/05c3b56a-0444-490d-8bf4-e54032474288.png",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "contentBody": "Jadoo compares the footprints and notices repeated shapes. AI can also compare data and find patterns that matter.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "That repeated structure is a clue."
+      },
+      "visualLessonScreen": {
+        "badge": "COMPARISON",
+        "quote": "\"The same shape appears again.\"",
+        "heading": "What Repeats?",
+        "mediaUrl": "https://i.postimg.cc/50zxLN7P/05c3b56a-0444-490d-8bf4-e54032474288.png",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "contentBody": "Jadoo compares the footprints and notices repeated shapes. AI can also compare data and find patterns that matter.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "That repeated structure is a clue."
+      }
+    },
+    {
+      "id": "scr_1790636806670_fgutk",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Pattern recognition means finding useful repeated features or relationships in data.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "NEW CONCEPT",
+        "heading": "What Is Pattern Recognition?",
+        "mediaUrl": "https://i.postimg.cc/8zxBwZkR/13deaa00-b23c-4c36-953e-066783a6068e.webp",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "contentBody": "Pattern recognition means finding useful repeated features or relationships in data.",
+        "bottomMessage": "Data → patterns → recognition"
+      },
+      "visualLessonScreen": {
+        "badge": "NEW CONCEPT",
+        "heading": "What Is Pattern Recognition?",
+        "mediaUrl": "https://i.postimg.cc/8zxBwZkR/13deaa00-b23c-4c36-953e-066783a6068e.webp",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "contentBody": "Pattern recognition means finding useful repeated features or relationships in data.",
+        "bottomMessage": "Data → patterns → recognition"
+      }
+    },
+    {
+      "id": "scr_1790636806671_c9mrp",
+      "type": "c1_multiple_choice",
+      "options": [
+        "Ignores repeated information",
+        "Makes random guesses",
+        "Memorizes every example perfectly",
+        "Finds useful connections"
+      ],
+      "xpValue": 10,
+      "question": "What does a model do when it recognises patterns in information?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Pattern recognition means finding useful repeated features or connections in information. It does not ignore repeats, guess randomly, or need to memorise every example perfectly.",
+        "english": {
+          "text": "Pattern recognition means finding useful repeated features or connections in information. It does not ignore repeats, guess randomly, or need to memorise every example perfectly.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806671_c9mrp/explanation_en.mp3",
+          "audioDuration": 12.44
+        },
+        "marathi": {
+          "text": "Pattern recognition म्हणजे माहितीमध्ये पुन्हा पुन्हा येणारी उपयोगी वैशिष्ट्ये किंवा संबंध शोधणे. तो पुनरावृत्ती टाळत नाही, अंदाजाने काही करत नाही आणि प्रत्येक उदाहरण अगदी पाठ करण्याची गरज नसते.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806671_c9mrp/explanation_mr.mp3",
+          "audioDuration": 13.16
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806671_c9mrp/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Pattern recognition ka matlab hai information mein repeat hone wali useful features ya connections dhoondhna. Wo repeats ko ignore nahi karta, random guess nahi karta, aur har example ko perfectly yaad rakhna zaroori nahi.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806671_c9mrp/explanation_hinglish.mp3",
+          "audioDuration": 13.44
+        },
+        "audioDuration": 13.44
+      },
+      "continueText": "Continue",
+      "correctAnswer": "Finds useful connections",
+      "mascotMessage": "Nice! 🎯",
+      "explanation_concept": "Pattern recognition means finding useful repeated features or connections in information. It does not ignore repeats, guess randomly, or need to memorise every example perfectly.",
+      "explanation_marathi": "Pattern recognition म्हणजे माहितीमध्ये पुन्हा पुन्हा येणारी उपयोगी वैशिष्ट्ये किंवा संबंध शोधणे. तो पुनरावृत्ती टाळत नाही, अंदाजाने काही करत नाही आणि प्रत्येक उदाहरण अगदी पाठ करण्याची गरज नसते.",
+      "explanation_confused": "Think about what this lesson just taught.",
+      "explanation_speech_script": "Pattern recognition ka matlab hai information mein repeat hone wali useful features ya connections dhoondhna. Wo repeats ko ignore nahi karta, random guess nahi karta, aur har example ko perfectly yaad rakhna zaroori nahi.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806671_c9mrp/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "Pattern recognition म्हणजे माहितीमध्ये पुन्हा पुन्हा येणारी उपयोगी वैशिष्ट्ये किंवा संबंध शोधणे. तो पुनरावृत्ती टाळत नाही, अंदाजाने काही करत नाही आणि प्रत्येक उदाहरण अगदी पाठ करण्याची गरज नसते.",
+      "explanation_marathi_audio_duration": 13.16
+    },
+    {
+      "id": "scr_1790636806672_jpf4p",
+      "type": "c1_multiple_choice",
+      "options": [
+        "By looking up \"cat\" in a dictionary",
+        "By remembering one cat picture exactly",
+        "By guessing from the picture’s file size",
+        "By using patterns learned from many cat examples"
+      ],
+      "xpValue": 10,
+      "question": "How can AI recognise a cat in a new picture?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "The model uses patterns learned during training.",
+        "english": {
+          "text": "The model uses patterns learned during training.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806672_jpf4p/explanation_en.mp3",
+          "audioDuration": 3.48
+        },
+        "marathi": {
+          "text": "Model training दरम्यान शिकलेले patterns वापरतो, जे त्याने खूप मांजरांच्या उदाहरणांमधून शिकलेले असतात.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806672_jpf4p/explanation_mr.mp3",
+          "audioDuration": 6.55
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806672_jpf4p/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Model training ke dauraan seekhe hue patterns use karta hai, jo usne bahut saari billi ki examples se seekhe.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806672_jpf4p/explanation_hinglish.mp3",
+          "audioDuration": 5.75
+        },
+        "audioDuration": 5.75
+      },
+      "continueText": "Continue",
+      "correctAnswer": "By using patterns learned from many cat examples",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "The model uses patterns learned during training.",
+      "explanation_example": "Patterns help AI handle new examples.",
+      "explanation_marathi": "Model training दरम्यान शिकलेले patterns वापरतो, जे त्याने खूप मांजरांच्या उदाहरणांमधून शिकलेले असतात.",
+      "explanation_confused": "Connect the choice to the concept just taught.",
+      "explanation_takeaway": "",
+      "explanation_speech_script": "Model training ke dauraan seekhe hue patterns use karta hai, jo usne bahut saari billi ki examples se seekhe.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806672_jpf4p/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "Model training दरम्यान शिकलेले patterns वापरतो, जे त्याने खूप मांजरांच्या उदाहरणांमधून शिकलेले असतात.",
+      "explanation_marathi_audio_duration": 6.55
+    },
+    {
+      "id": "scr_1790636806673_iw24r",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Point Lens at an object or plant. It uses visual clues and patterns to suggest what it may be.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "TOOL TO TRY",
+        "heading": "Google Lens",
+        "mediaUrl": "https://i.postimg.cc/mrqqYYKP/How-to-Use-Google-Lens-in-Google-Bard-Using-Images-in-Google-Bard.jpg",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "subheading": "Spot AI recognition",
+        "contentBody": "Point Lens at an object or plant. It uses visual clues and patterns to suggest what it may be.",
+        "bottomMessage": "Try a plant or object."
+      },
+      "visualLessonScreen": {
+        "badge": "TOOL TO TRY",
+        "heading": "Google Lens",
+        "mediaUrl": "https://i.postimg.cc/mrqqYYKP/How-to-Use-Google-Lens-in-Google-Bard-Using-Images-in-Google-Bard.jpg",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "subheading": "Spot AI recognition",
+        "contentBody": "Point Lens at an object or plant. It uses visual clues and patterns to suggest what it may be.",
+        "bottomMessage": "Try a plant or object."
+      }
+    },
+    {
+      "id": "scr_1790636806675_ca561",
+      "type": "c9_true_false",
+      "options": [
+        "True",
+        "False"
+      ],
+      "xpValue": 10,
+      "question": "Repeated useful details can help AI find patterns.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Repeated structure can support recognition and prediction.",
+        "english": {
+          "text": "Repeated structure can support recognition and prediction.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806675_ca561/explanation_en.mp3",
+          "audioDuration": 3.59
+        },
+        "marathi": {
+          "text": "पुन्हा पुन्हा येणाऱ्या रचनेत माहिती असते, आणि ती ओळखण्यात आणि अंदाज लावण्यात मदत करते.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806675_ca561/explanation_mr.mp3",
+          "audioDuration": 6.09
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806675_ca561/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Repeat hone wali structure mein information hoti hai, aur wo recognition aur prediction mein help karti hai.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806675_ca561/explanation_hinglish.mp3",
+          "audioDuration": 5.36
+        },
+        "audioDuration": 5.36
+      },
+      "continueText": "Continue",
+      "correctAnswer": "true",
+      "explanation_concept": "Repeated structure can support recognition and prediction.",
+      "explanation_example": "Similar footprint shapes can point to the same animal.",
+      "explanation_marathi": "पुन्हा पुन्हा येणाऱ्या रचनेत माहिती असते, आणि ती ओळखण्यात आणि अंदाज लावण्यात मदत करते.",
+      "explanation_confused": "Look at the exact meaning of the statement.",
+      "explanation_takeaway": "Repeated structure can carry information.",
+      "explanation_speech_script": "Repeat hone wali structure mein information hoti hai, aur wo recognition aur prediction mein help karti hai.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806675_ca561/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "पुन्हा पुन्हा येणाऱ्या रचनेत माहिती असते, आणि ती ओळखण्यात आणि अंदाज लावण्यात मदत करते.",
+      "explanation_marathi_audio_duration": 6.09
+    },
+    {
+      "id": "scr_1790636806676_anw0c",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "I see tiny marks near the footprints. Now I can see a clear pattern.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "LOOK CLOSER",
+        "quote": "\"There’s a pattern inside the mess.\"",
+        "heading": "Tiny Claw Marks",
+        "mediaUrl": "https://i.postimg.cc/nzhNnxM9/e73850b7-1aa0-41c6-bb05-f0ae0f22aa6c.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "contentBody": "I see tiny marks near the footprints. Now I can see a clear pattern.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "One detail explains another."
+      },
+      "visualLessonScreen": {
+        "badge": "LOOK CLOSER",
+        "quote": "\"There’s a pattern inside the mess.\"",
+        "heading": "Tiny Claw Marks",
+        "mediaUrl": "https://i.postimg.cc/nzhNnxM9/e73850b7-1aa0-41c6-bb05-f0ae0f22aa6c.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "contentBody": "I see tiny marks near the footprints. Now I can see a clear pattern.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "One detail explains another."
+      }
+    },
+    {
+      "id": "scr_1790636806677_moffh",
+      "type": "c16_eliminate_wrong",
+      "options": [
+        {
+          "id": "opt_1790841654724",
+          "text": "Footprint size",
+          "isCorrect": true
+        },
+        {
+          "id": "opt_1790841661323",
+          "text": "Footprint shape",
+          "isCorrect": true
+        },
+        {
+          "id": "opt_1790841675023",
+          "text": "Distance between footprints",
+          "isCorrect": true
+        },
+        {
+          "id": "opt_w1fix_16_9_4",
+          "text": "Colour of Chikoo's backpack",
+          "isCorrect": false
+        }
+      ],
+      "xpValue": 10,
+      "question": "Cross out the detail that is NOT useful for recognising a repeated footprint pattern.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Size, shape and the distance between steps all describe the footprints, so they help find the pattern. The colour of Chikoo's backpack has nothing to do with the tracks.",
+        "english": {
+          "text": "Size, shape and the distance between steps all describe the footprints, so they help find the pattern. The colour of Chikoo's backpack has nothing to do with the tracks.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806677_moffh/explanation_en.mp3",
+          "audioDuration": 10.8
+        },
+        "marathi": {
+          "text": "ठशांचा आकार, त्यांची रचना आणि दोन ठशांमधील अंतर, हे सगळे ठशांचे वर्णन करतात, म्हणून pattern शोधायला मदत करतात. Chikoo च्या बॅगेचा रंग ठशांशी संबंधित नाही.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806677_moffh/explanation_mr.mp3",
+          "audioDuration": 12.8
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806677_moffh/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Footprints ka size, shape aur do footprints ke beech ki doori, ye sab tracks ko describe karte hain, isliye pattern dhoondhne mein help karte hain. Chikoo ke backpack ka colour tracks se related nahi hai.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806677_moffh/explanation_hinglish.mp3",
+          "audioDuration": 13.16
+        },
+        "audioDuration": 13.16
+      },
+      "continueText": "Continue",
+      "mascotMessage": "Nice! 🎯",
+      "explanation_concept": "Size, shape and the distance between steps all describe the footprints, so they help find the pattern. The colour of Chikoo's backpack has nothing to do with the tracks.",
+      "explanation_marathi": "ठशांचा आकार, त्यांची रचना आणि दोन ठशांमधील अंतर, हे सगळे ठशांचे वर्णन करतात, म्हणून pattern शोधायला मदत करतात. Chikoo च्या बॅगेचा रंग ठशांशी संबंधित नाही.",
+      "explanation_confused": "Think about what this lesson just taught.",
+      "explanation_speech_script": "Footprints ka size, shape aur do footprints ke beech ki doori, ye sab tracks ko describe karte hain, isliye pattern dhoondhne mein help karte hain. Chikoo ke backpack ka colour tracks se related nahi hai.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806677_moffh/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "ठशांचा आकार, त्यांची रचना आणि दोन ठशांमधील अंतर, हे सगळे ठशांचे वर्णन करतात, म्हणून pattern शोधायला मदत करतात. Chikoo च्या बॅगेचा रंग ठशांशी संबंधित नाही.",
+      "explanation_marathi_audio_duration": 12.8
+    },
+    {
+      "id": "scr_1790636806678_9rwl8",
+      "type": "c4_concept_matcher",
+      "pairs": [
+        {
+          "left": "Feature",
+          "right": "A useful detail in data"
+        },
+        {
+          "left": "Pattern",
+          "right": "A repeated relationship or structure"
+        },
+        {
+          "left": "Recognition",
+          "right": "Using patterns to identify something"
+        }
+      ],
+      "xpValue": 15,
+      "question": "Match the pattern idea to its role.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Pattern recognition uses useful features to recognise a new case.",
+        "english": {
+          "text": "Pattern recognition uses useful features to recognise a new case.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806678_9rwl8/explanation_en.mp3",
+          "audioDuration": 4.3
+        },
+        "marathi": {
+          "text": "Pattern recognition उपयोगी features वापरून नवीन गोष्ट ओळखतो.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806678_9rwl8/explanation_mr.mp3",
+          "audioDuration": 4.4
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806678_9rwl8/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Pattern recognition useful features ko use karke naye case ko pehchanta hai.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806678_9rwl8/explanation_hinglish.mp3",
+          "audioDuration": 5.08
+        },
+        "audioDuration": 5.08
+      },
+      "continueText": "Continue",
+      "explanation_concept": "Pattern recognition uses useful features to recognise a new case.",
+      "explanation_example": "Use the story to connect each term to its meaning.",
+      "explanation_marathi": "Pattern recognition उपयोगी features वापरून नवीन गोष्ट ओळखतो.",
+      "explanation_confused": "Match the meaning, not just the word that sounds familiar.",
+      "explanation_takeaway": "Pattern recognition uses useful features to recognise a new case.",
+      "explanation_speech_script": "Pattern recognition useful features ko use karke naye case ko pehchanta hai.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806678_9rwl8/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "Pattern recognition उपयोगी features वापरून नवीन गोष्ट ओळखतो.",
+      "explanation_marathi_audio_duration": 4.4
+    },
+    {
+      "id": "scr_1790636806679_4p1u6",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "AI can compare examples, notice useful features, and use repeated relationships to recognise a new case.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "REMEMBER",
+        "heading": "AI Compares Examples",
+        "mediaUrl": "https://i.postimg.cc/ZqtdkY7b/3638822d-84ce-4add-9beb-19f383bc5f55.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "contentBody": "AI can compare examples, notice useful features, and use repeated relationships to recognise a new case.",
+        "bottomMessage": "Examples → features → pattern"
+      },
+      "visualLessonScreen": {
+        "badge": "REMEMBER",
+        "heading": "AI Compares Examples",
+        "mediaUrl": "https://i.postimg.cc/ZqtdkY7b/3638822d-84ce-4add-9beb-19f383bc5f55.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "contentBody": "AI can compare examples, notice useful features, and use repeated relationships to recognise a new case.",
+        "bottomMessage": "Examples → features → pattern"
+      }
+    },
+    {
+      "id": "scr_1790636806680_9rwwy",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Jadoo says the footprints look like they came from a small animal.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "MYSTERY CLUE",
+        "quote": "\"So the tracks were telling us something.\"",
+        "heading": "A squirrel runs across the path",
+        "mediaUrl": "https://i.postimg.cc/XJnxbkH8/ba3c56b0-43fa-4e57-bd9e-1e9b1590fd74.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "contentBody": "Jadoo says the footprints look like they came from a small animal.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "But there is another pattern."
+      },
+      "visualLessonScreen": {
+        "badge": "MYSTERY CLUE",
+        "quote": "\"So the tracks were telling us something.\"",
+        "heading": "A squirrel runs across the path",
+        "mediaUrl": "https://i.postimg.cc/XJnxbkH8/ba3c56b0-43fa-4e57-bd9e-1e9b1590fd74.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "contentBody": "Jadoo says the footprints look like they came from a small animal.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "But there is another pattern."
+      }
+    },
+    {
+      "id": "scr_1790636806681_b33pt",
+      "type": "c1_multiple_choice",
+      "options": [
+        "It recognises patterns in the owner’s face",
+        "It guesses who usually holds the phone",
+        "It reads the name typed on the lock screen",
+        "It checks how tightly the phone is held"
+      ],
+      "xpValue": 10,
+      "question": "How does AI help a phone recognise its owner?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Face unlock learned the patterns of the owner’s face (eyes, nose, face shape) and looks for them in the camera picture. Guessing or reading a name would not prove who is holding the phone.",
+        "english": {
+          "text": "Face unlock learned the patterns of the owner’s face (eyes, nose, face shape) and looks for them in the camera picture. Guessing or reading a name would not prove who is holding the phone.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806681_b33pt/explanation_en.mp3",
+          "audioDuration": 12.88
+        },
+        "marathi": {
+          "text": "Face unlock ने मालकाच्या चेहऱ्याचे patterns शिकलेले असतात, जसे डोळे, नाक आणि चेहऱ्याचा आकार, आणि तो कॅमेरा चित्रात ते शोधतो. अंदाज लावून किंवा नाव वाचून फोन कोण धरतोय हे कळत नाही.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806681_b33pt/explanation_mr.mp3",
+          "audioDuration": 12.84
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806681_b33pt/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Face unlock ne owner ke chehre ke patterns seekhe hain, jaise aankhein, naak aur chehre ka shape, aur camera picture mein unhe dhoondhta hai. Guess karne ya naam padhne se ye pata nahi chalta ki phone kaun pakad raha hai.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806681_b33pt/explanation_hinglish.mp3",
+          "audioDuration": 12.4
+        },
+        "audioDuration": 12.4
+      },
+      "continueText": "Continue",
+      "correctAnswer": "It recognises patterns in the owner’s face",
+      "mascotMessage": "Nice! 🎯",
+      "explanation_concept": "Face unlock learned the patterns of the owner’s face (eyes, nose, face shape) and looks for them in the camera picture. Guessing or reading a name would not prove who is holding the phone.",
+      "explanation_marathi": "Face unlock ने मालकाच्या चेहऱ्याचे patterns शिकलेले असतात, जसे डोळे, नाक आणि चेहऱ्याचा आकार, आणि तो कॅमेरा चित्रात ते शोधतो. अंदाज लावून किंवा नाव वाचून फोन कोण धरतोय हे कळत नाही.",
+      "explanation_confused": "Think about what this lesson just taught.",
+      "explanation_speech_script": "Face unlock ne owner ke chehre ke patterns seekhe hain, jaise aankhein, naak aur chehre ka shape, aur camera picture mein unhe dhoondhta hai. Guess karne ya naam padhne se ye pata nahi chalta ki phone kaun pakad raha hai.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806681_b33pt/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "Face unlock ने मालकाच्या चेहऱ्याचे patterns शिकलेले असतात, जसे डोळे, नाक आणि चेहऱ्याचा आकार, आणि तो कॅमेरा चित्रात ते शोधतो. अंदाज लावून किंवा नाव वाचून फोन कोण धरतोय हे कळत नाही.",
+      "explanation_marathi_audio_duration": 12.84
+    },
+    {
+      "id": "scr_1790636806682_t539t",
+      "type": "c1_multiple_choice",
+      "options": [
+        "Recognise or predict using repeated features",
+        "Forget the examples it saw",
+        "Guarantee every answer is right",
+        "Store photos without using them"
+      ],
+      "xpValue": 10,
+      "question": "What can pattern recognition help AI do?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Patterns can support recognition and prediction.",
+        "english": {
+          "text": "Patterns can support recognition and prediction.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806682_t539t/explanation_en.mp3",
+          "audioDuration": 2.97
+        },
+        "marathi": {
+          "text": "Patterns ओळखण्यात आणि अंदाज लावण्यात मदत करतात, कारण ते पुन्हा येणारी वैशिष्ट्ये वापरतात.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806682_t539t/explanation_mr.mp3",
+          "audioDuration": 4.52
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806682_t539t/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Patterns recognition aur prediction dono mein help karte hain, kyunki wo repeat hone wali features use karte hain.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806682_t539t/explanation_hinglish.mp3",
+          "audioDuration": 6.89
+        },
+        "audioDuration": 6.89
+      },
+      "continueText": "Continue",
+      "correctAnswer": "Recognise or predict using repeated features",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "Patterns can support recognition and prediction.",
+      "explanation_example": "Pattern recognition turns repeated details into useful clues.",
+      "explanation_marathi": "Patterns ओळखण्यात आणि अंदाज लावण्यात मदत करतात, कारण ते पुन्हा येणारी वैशिष्ट्ये वापरतात.",
+      "explanation_confused": "Connect the choice to the concept just taught.",
+      "explanation_takeaway": "",
+      "explanation_speech_script": "Patterns recognition aur prediction dono mein help karte hain, kyunki wo repeat hone wali features use karte hain.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806682_t539t/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "Patterns ओळखण्यात आणि अंदाज लावण्यात मदत करतात, कारण ते पुन्हा येणारी वैशिष्ट्ये वापरतात.",
+      "explanation_marathi_audio_duration": 4.52
+    },
+    {
+      "id": "scr_1790636806683_u8aso",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "These marks are not animal footprints. They look like the marks on the strange rock I found near the road. They point toward the river.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "quote": "\"These marks were made by someone.\"",
+        "heading": "Jadoo finds a second pattern",
+        "mediaUrl": "https://i.postimg.cc/X7X3wTKJ/447c20d2-265a-4cc8-9e46-d75ff62f0e6b.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "contentBody": "These marks are not animal footprints. They look like the marks on the strange rock I found near the road. They point toward the river.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "Who left them?"
+      },
+      "visualLessonScreen": {
+        "quote": "\"These marks were made by someone.\"",
+        "heading": "Jadoo finds a second pattern",
+        "mediaUrl": "https://i.postimg.cc/X7X3wTKJ/447c20d2-265a-4cc8-9e46-d75ff62f0e6b.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "contentBody": "These marks are not animal footprints. They look like the marks on the strange rock I found near the road. They point toward the river.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "Who left them?"
+      }
+    },
+    {
+      "id": "scr_1790636806684_selun",
+      "type": "c1_multiple_choice",
+      "options": [
+        "Patterns in the sound of the song",
+        "The colour of the bird’s feathers",
+        "How loud your phone volume is",
+        "A random bird name from a list"
+      ],
+      "xpValue": 10,
+      "question": "An app names a bird just from a recording of its song. What is the AI looking for?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "The app only gets sound as input, so it compares patterns in the song (pitch, rhythm, repeats) with songs it learned from. It cannot see feathers, and volume alone does not say which bird it is.",
+        "english": {
+          "text": "The app only gets sound as input, so it compares patterns in the song (pitch, rhythm, repeats) with songs it learned from. It cannot see feathers, and volume alone does not say which bird it is.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806684_selun/explanation_en.mp3",
+          "audioDuration": 11.99
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806684_selun/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "App ko sirf sound milta hai, isliye wo gaane ke patterns, jaise pitch, rhythm aur repeats, ko un gaanon se compare karti hai jo usne seekhe hain. Wo feathers dekh nahi sakti, aur sirf volume se chidiya ka pata nahi chalta.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806174/scr_1790636806684_selun/explanation_hinglish.mp3",
+          "audioDuration": 11.92
+        },
+        "audioDuration": 11.92
+      },
+      "continueText": "Continue",
+      "correctAnswer": "Patterns in the sound of the song",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "The app only gets sound as input, so it compares patterns in the song (pitch, rhythm, repeats) with songs it learned from. It cannot see feathers, and volume alone does not say which bird it is.",
+      "explanation_example": "AI can find patterns in many kinds of data, not only pictures.",
+      "explanation_confused": "Think about what this lesson just taught.",
+      "explanation_speech_script": "App ko sirf sound milta hai, isliye wo gaane ke patterns, jaise pitch, rhythm aur repeats, ko un gaanon se compare karti hai jo usne seekhe hain. Wo feathers dekh nahi sakti, aur sirf volume se chidiya ka pata nahi chalta."
+    },
+    {
+      "id": "chal_170630",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Jadoo follows the second pattern. The marks lead toward the river. Someone came this way before us, so we follow them.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "STORY CONTINUES",
+        "quote": "\"These marks lead somewhere.\"",
+        "heading": "The Marks Point to the River",
+        "mediaUrl": "https://i.postimg.cc/pVYKSQXF/Chat-GPT-Image-Oct-1-2026-01-42-39-PM.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "contentBody": "Jadoo follows the second pattern. The marks lead toward the river. Someone came this way before us, so we follow them.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Next stop: the river."
+      },
+      "visualLessonScreen": {
+        "badge": "STORY CONTINUES",
+        "quote": "\"These marks lead somewhere.\"",
+        "heading": "The Marks Point to the River",
+        "mediaUrl": "https://i.postimg.cc/pVYKSQXF/Chat-GPT-Image-Oct-1-2026-01-42-39-PM.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "contentBody": "Jadoo follows the second pattern. The marks lead toward the river. Someone came this way before us, so we follow them.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Next stop: the river."
+      }
+    }
+  ]
+}

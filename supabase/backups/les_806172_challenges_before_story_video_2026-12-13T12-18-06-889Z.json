@@ -1,0 +1,730 @@
+{
+  "id": "les_806172",
+  "title": "A Blocked Path",
+  "challenges": [
+    {
+      "id": "scr_1790636806568_i86ax",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "I reach the path Jadoo chose. A fallen tree blocks it. The plan did not know about this new obstacle.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "LESSON 5",
+        "quote": "\"The path is blocked!\"",
+        "heading": "A Blocked Path",
+        "mediaUrl": "https://i.postimg.cc/SRy8X8ZV/a65e2a0f-f717-46a7-8f97-270d5a9f2d49.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Chikoo's Story",
+        "contentBody": "I reach the path Jadoo chose. A fallen tree blocks it. The plan did not know about this new obstacle.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Something new just happened."
+      },
+      "visualLessonScreen": {
+        "badge": "LESSON 5",
+        "quote": "\"The path is blocked!\"",
+        "heading": "A Blocked Path",
+        "mediaUrl": "https://i.postimg.cc/SRy8X8ZV/a65e2a0f-f717-46a7-8f97-270d5a9f2d49.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Chikoo's Story",
+        "contentBody": "I reach the path Jadoo chose. A fallen tree blocks it. The plan did not know about this new obstacle.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Something new just happened."
+      }
+    },
+    {
+      "id": "scr_1790636806569_e5ai5",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Jadoo shows me many examples of paths, obstacles, and safe routes. She explains that models learn patterns from examples during training.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "STORY → CONCEPT",
+        "quote": "\"I learned from many examples.\"",
+        "heading": "How Did Jadoo Learn to Handle Examples?",
+        "mediaUrl": "https://i.postimg.cc/d34WDJ9y/049e192e-0748-4280-ba6d-7a4563624e57.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "contentBody": "Jadoo shows me many examples of paths, obstacles, and safe routes. She explains that models learn patterns from examples during training.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "This is called training."
+      },
+      "visualLessonScreen": {
+        "badge": "STORY → CONCEPT",
+        "quote": "\"I learned from many examples.\"",
+        "heading": "How Did Jadoo Learn to Handle Examples?",
+        "mediaUrl": "https://i.postimg.cc/d34WDJ9y/049e192e-0748-4280-ba6d-7a4563624e57.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "contentBody": "Jadoo shows me many examples of paths, obstacles, and safe routes. She explains that models learn patterns from examples during training.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "This is called training."
+      }
+    },
+    {
+      "id": "scr_1790636806570_yk2yb",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Training is the process of using examples so an AI model can learn patterns for a task.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "NEW CONCEPT",
+        "heading": "What Is Training?",
+        "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbGxtaDEwbnNocnlyam9obG5kYnFlZzJibnVhZmozb3Q3cXR6ZTFqdSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/NlHuBEZ1X4LhqYYt39/giphy.gif",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "subheading": "New AI Idea",
+        "contentBody": "Training is the process of using examples so an AI model can learn patterns for a task.",
+        "bottomMessage": "Examples → learning → model"
+      },
+      "audioNarrations": {
+        "en": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806570_yk2yb/en.mp3",
+          "hash": "-kk2dxo",
+          "text": "Training means using examples so an AI model can learn patterns to complete a task.",
+          "status": "ready",
+          "voiceId": "Puck",
+          "ttsModel": "gemini-3.8-flash-tts",
+          "updatedAt": "2026-10-29T18:48:13.226Z",
+          "errorMessage": null
+        },
+        "hi": {
+          "id": "13c842d8-1667-40ab-81b2-c66253fcf30b",
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806570_yk2yb/hinglish.mp3",
+          "hash": "-hobl4t",
+          "text": "Training kya hota hai? Training ek aisa process hai jisme AI model examples dekhkar patterns seekhta hai, taaki woh apna kaam kar sake.",
+          "status": "ready",
+          "voiceId": "Aoede",
+          "language": "hinglish",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "lesson_id": "les_806172",
+          "screen_id": "scr_1790636806570_yk2yb",
+          "updatedAt": "2026-10-07T21:40:33.926526+00:00",
+          "errorMessage": null
+        },
+        "mr": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806570_yk2yb/mr.mp3",
+          "hash": "-h5jtcz",
+          "text": "ट्रेनिंग म्हणजे उदाहरणांचा वापर करणे, जेणेकरून AI मॉडेल एखाद्या कामासाठीचे पॅटर्न शिकू शकेल.",
+          "status": "ready",
+          "voiceId": "Puck",
+          "ttsModel": "gemini-3.8-flash-tts",
+          "updatedAt": "2026-10-29T18:48:22.504Z",
+          "errorMessage": null
+        },
+        "english": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806570_yk2yb/en.mp3",
+          "hash": "-kk2dxo",
+          "text": "Training means using examples so an AI model can learn patterns to complete a task.",
+          "status": "ready",
+          "voiceId": "Puck",
+          "ttsModel": "gemini-3.8-flash-tts",
+          "updatedAt": "2026-10-29T18:48:13.226Z",
+          "errorMessage": null
+        },
+        "marathi": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806570_yk2yb/mr.mp3",
+          "hash": "-h5jtcz",
+          "text": "ट्रेनिंग म्हणजे उदाहरणांचा वापर करणे, जेणेकरून AI मॉडेल एखाद्या कामासाठीचे पॅटर्न शिकू शकेल.",
+          "status": "ready",
+          "voiceId": "Puck",
+          "ttsModel": "gemini-3.8-flash-tts",
+          "updatedAt": "2026-10-29T18:48:22.504Z",
+          "errorMessage": null
+        },
+        "hinglish": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806570_yk2yb/hinglish.mp3",
+          "hash": "6bph9j",
+          "text": "Training ka matlab hai examples ka use karna, taaki AI model kisi task ke patterns seekh sake.",
+          "status": "ready",
+          "voiceId": "Puck",
+          "ttsModel": "gemini-3.8-flash-tts",
+          "updatedAt": "2026-10-29T18:48:17.555Z",
+          "errorMessage": null
+        }
+      },
+      "visualLessonScreen": {
+        "badge": "NEW CONCEPT",
+        "heading": "What Is Training?",
+        "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbGxtaDEwbnNocnlyam9obG5kYnFlZzJibnVhZmozb3Q3cXR6ZTFqdSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/NlHuBEZ1X4LhqYYt39/giphy.gif",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "subheading": "New AI Idea",
+        "contentBody": "Training is the process of using examples so an AI model can learn patterns for a task.",
+        "bottomMessage": "Examples → learning → model"
+      }
+    },
+    {
+      "id": "scr_1790636806571_4erwy",
+      "type": "c2_fill_in_blank",
+      "options": [
+        "patterns",
+        "exact answers only",
+        "computer hardware",
+        "random guesses"
+      ],
+      "xpValue": 10,
+      "question": "During AI training, a model learns [BLANK] from examples.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Training uses examples so a model can learn useful patterns.",
+        "english": {
+          "text": "Training uses examples so a model can learn useful patterns.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806571_4erwy/explanation_en.mp3",
+          "audioDuration": 3.63
+        },
+        "marathi": {
+          "text": "Training मध्ये उदाहरणे दिली जातात, म्हणजे model ला उपयोगी patterns शिकता येतात.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806571_4erwy/explanation_mr.mp3",
+          "audioDuration": 5.02
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806571_4erwy/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Training mein examples diye jaate hain taaki model useful patterns seekh sake.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806571_4erwy/explanation_hinglish.mp3",
+          "audioDuration": 4.15
+        },
+        "audioDuration": 4.15
+      },
+      "continueText": "Continue",
+      "correctAnswer": "patterns",
+      "mascotMessage": "Nice! 🎯",
+      "explanation_concept": "Training uses examples so a model can learn useful patterns.",
+      "explanation_marathi": "Training मध्ये उदाहरणे दिली जातात, म्हणजे model ला उपयोगी patterns शिकता येतात.",
+      "explanation_confused": "Think about the concept you just learned.",
+      "explanation_speech_script": "Training mein examples diye jaate hain taaki model useful patterns seekh sake.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806571_4erwy/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "Training मध्ये उदाहरणे दिली जातात, म्हणजे model ला उपयोगी patterns शिकता येतात.",
+      "explanation_marathi_audio_duration": 5.02
+    },
+    {
+      "id": "scr_1790636806572_boxi5",
+      "type": "c1_multiple_choice",
+      "options": [
+        "A model learns patterns from examples",
+        "A model memorises one fixed answer",
+        "A model gets a faster processor",
+        "A person types in every answer"
+      ],
+      "xpValue": 10,
+      "question": "What happens during AI training?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Training gives the model examples to learn from.",
+        "english": {
+          "text": "Training gives the model examples to learn from.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806572_boxi5/explanation_en.mp3",
+          "audioDuration": 2.94
+        },
+        "marathi": {
+          "text": "Training model ला शिकण्यासाठी उदाहरणे देते आणि model त्यातून patterns शिकतो.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806572_boxi5/explanation_mr.mp3",
+          "audioDuration": 4.61
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806572_boxi5/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Training model ko seekhne ke liye examples deta hai, aur model un se patterns seekhta hai.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806572_boxi5/explanation_hinglish.mp3",
+          "audioDuration": 4.87
+        },
+        "audioDuration": 4.87
+      },
+      "continueText": "Continue",
+      "correctAnswer": "A model learns patterns from examples",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "Training gives the model examples to learn from.",
+      "explanation_example": "Training builds learned patterns.",
+      "explanation_marathi": "Training model ला शिकण्यासाठी उदाहरणे देते आणि model त्यातून patterns शिकतो.",
+      "explanation_confused": "Connect the choice to the concept just taught.",
+      "explanation_takeaway": "",
+      "explanation_speech_script": "Training model ko seekhne ke liye examples deta hai, aur model un se patterns seekhta hai.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806572_boxi5/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "Training model ला शिकण्यासाठी उदाहरणे देते आणि model त्यातून patterns शिकतो.",
+      "explanation_marathi_audio_duration": 4.61
+    },
+    {
+      "id": "scr_1790636806573_kw38e",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Draw simple objects and see an AI recognise them. Your drawings are examples it can learn from.",
+        "marathi": {
+          "text": "साध्या वस्तूंची चित्रे काढा आणि AI त्यांना कसं ओळखतं ते पाहा! तुमची हीच चित्रे AI साठी शिकण्याची उदाहरणे ठरतात.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806573_kw38e/mr.mp3",
+          "audioDuration": 0
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806573_kw38e/hinglish.mp3",
+        "hinglish": {
+          "text": "Draw simple objects and see an AI recognise them. Your drawings are examples it can learn from.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806573_kw38e/hinglish.mp3",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "TOOL TO TRY",
+        "heading": "Let's Train AI",
+        "mediaUrl": "https://ease-educators.com/wp-content/uploads/2024/08/maxresdefault1.jpg",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "subheading": "Watch an AI learn patterns",
+        "contentBody": "Quick, Draw! is a free Google game where you draw simple objects and an AI tries to recognise them. Your drawings are examples it can learn from.",
+        "bottomMessage": "Try several drawings."
+      },
+      "visualLessonScreen": {
+        "badge": "TOOL TO TRY",
+        "heading": "Let's Train AI",
+        "mediaUrl": "https://ease-educators.com/wp-content/uploads/2024/08/maxresdefault1.jpg",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "subheading": "Watch an AI learn patterns",
+        "contentBody": "Quick, Draw! is a free Google game where you draw simple objects and an AI tries to recognise them. Your drawings are examples it can learn from.",
+        "bottomMessage": "Try several drawings."
+      },
+      "explanation_marathi": "साध्या वस्तूंची चित्रे काढा आणि AI त्यांना कसं ओळखतं ते पाहा! तुमची हीच चित्रे AI साठी शिकण्याची उदाहरणे ठरतात.",
+      "explanation_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806573_kw38e/hinglish.mp3",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806573_kw38e/mr.mp3"
+    },
+    {
+      "id": "scr_1790636806574_40m59",
+      "type": "c9_true_false",
+      "options": [
+        "True",
+        "False"
+      ],
+      "xpValue": 10,
+      "question": "Training means using examples so a model can learn patterns.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Examples are central to training.",
+        "english": {
+          "text": "Examples are central to training.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806574_40m59/explanation_en.mp3",
+          "audioDuration": 2.17
+        },
+        "marathi": {
+          "text": "Training म्हणजे उदाहरणांमधून शिकणे. उदाहरणे हा training चा सर्वात महत्त्वाचा भाग आहे.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806574_40m59/explanation_mr.mp3",
+          "audioDuration": 5.32
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806574_40m59/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Training matlab examples se seekhna. Examples training ka sabse zaroori hissa hain.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806574_40m59/explanation_hinglish.mp3",
+          "audioDuration": 5.3
+        },
+        "audioDuration": 5.3
+      },
+      "continueText": "Continue",
+      "correctAnswer": "true",
+      "explanation_concept": "Examples are central to training.",
+      "explanation_example": "A model can learn from many example pictures of cats.",
+      "explanation_marathi": "Training म्हणजे उदाहरणांमधून शिकणे. उदाहरणे हा training चा सर्वात महत्त्वाचा भाग आहे.",
+      "explanation_confused": "Look at the exact meaning of the statement.",
+      "explanation_takeaway": "Training = learning from examples.",
+      "explanation_speech_script": "Training matlab examples se seekhna. Examples training ka sabse zaroori hissa hain.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806574_40m59/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "Training म्हणजे उदाहरणांमधून शिकणे. उदाहरणे हा training चा सर्वात महत्त्वाचा भाग आहे.",
+      "explanation_marathi_audio_duration": 5.32
+    },
+    {
+      "id": "scr_1790636806575_adjo9",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Show many examples → the model finds patterns → the trained model can use those patterns on new input.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "HOW TRAINING WORKS",
+        "heading": "Examples Build a Model",
+        "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOTY4a2t5NWxyOTVnNTZlZTA0anllYXZubm1tcnE2bHdhZXpranJkbyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/0IAPszdB8MMjPxNhFL/giphy.gif",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "contentBody": "Show many examples → the model finds patterns → the trained model can use those patterns on new input.",
+        "bottomMessage": "Examples → patterns → trained model"
+      },
+      "visualLessonScreen": {
+        "badge": "HOW TRAINING WORKS",
+        "heading": "Examples Build a Model",
+        "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOTY4a2t5NWxyOTVnNTZlZTA0anllYXZubm1tcnE2bHdhZXpranJkbyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/0IAPszdB8MMjPxNhFL/giphy.gif",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "contentBody": "Show many examples → the model finds patterns → the trained model can use those patterns on new input.",
+        "bottomMessage": "Examples → patterns → trained model"
+      }
+    },
+    {
+      "id": "scr_1790636806576_riits",
+      "type": "c16_eliminate_wrong",
+      "options": [
+        {
+          "id": "opt_1792705795143",
+          "text": "Learning from mistakes",
+          "isCorrect": true
+        },
+        {
+          "id": "opt_1792705831017",
+          "text": "Finding patterns in examples",
+          "isCorrect": true
+        },
+        {
+          "id": "opt_1792705831865",
+          "text": "Comparing examples",
+          "isCorrect": true
+        },
+        {
+          "id": "opt_w1fix_15_9_4",
+          "text": "Guessing without looking at examples",
+          "isCorrect": false
+        }
+      ],
+      "xpValue": 10,
+      "question": "Cross out the action that is NOT part of learning from examples.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Learning from examples means comparing them, finding patterns and fixing mistakes. Guessing without looking at the examples learns nothing, so it does not belong.",
+        "english": {
+          "text": "Learning from examples means comparing them, finding patterns and fixing mistakes. Guessing without looking at the examples learns nothing, so it does not belong.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806576_riits/explanation_en.mp3",
+          "audioDuration": 9.24
+        },
+        "marathi": {
+          "text": "उदाहरणांमधून शिकणे म्हणजे त्यांची तुलना करणे, patterns शोधणे आणि चुका सुधारणे. उदाहरणे न पाहता अंदाज लावल्याने काहीच शिकता येत नाही, म्हणून तो इथे बसत नाही.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806576_riits/explanation_mr.mp3",
+          "audioDuration": 11.08
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806576_riits/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Examples se seekhne ka matlab hai unhe compare karna, patterns dhoondhna aur galtiyan sudharna. Examples dekhe bina guess karne se kuch nahi seekha jaata, isliye wo yahan fit nahi hota.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806576_riits/explanation_hinglish.mp3",
+          "audioDuration": 10.74
+        },
+        "audioDuration": 10.74
+      },
+      "continueText": "Continue",
+      "mascotMessage": "Nice! 🎯",
+      "explanation_concept": "Learning from examples means comparing them, finding patterns and fixing mistakes. Guessing without looking at the examples learns nothing, so it does not belong.",
+      "explanation_marathi": "उदाहरणांमधून शिकणे म्हणजे त्यांची तुलना करणे, patterns शोधणे आणि चुका सुधारणे. उदाहरणे न पाहता अंदाज लावल्याने काहीच शिकता येत नाही, म्हणून तो इथे बसत नाही.",
+      "explanation_confused": "Think about what this lesson just taught.",
+      "explanation_speech_script": "Examples se seekhne ka matlab hai unhe compare karna, patterns dhoondhna aur galtiyan sudharna. Examples dekhe bina guess karne se kuch nahi seekha jaata, isliye wo yahan fit nahi hota.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806576_riits/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "उदाहरणांमधून शिकणे म्हणजे त्यांची तुलना करणे, patterns शोधणे आणि चुका सुधारणे. उदाहरणे न पाहता अंदाज लावल्याने काहीच शिकता येत नाही, म्हणून तो इथे बसत नाही.",
+      "explanation_marathi_audio_duration": 11.08
+    },
+    {
+      "id": "scr_1790636806577_vdd35",
+      "type": "c4_concept_matcher",
+      "pairs": [
+        {
+          "left": "Example",
+          "right": "A case shown during learning"
+        },
+        {
+          "left": "Pattern",
+          "right": "A useful relationship in examples"
+        },
+        {
+          "left": "Model",
+          "right": "The trained system that uses patterns"
+        }
+      ],
+      "xpValue": 15,
+      "question": "Match each training term.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Training connects examples, patterns, and a model.",
+        "english": {
+          "text": "Training connects examples, patterns, and a model.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806577_vdd35/explanation_en.mp3",
+          "audioDuration": 4.04
+        },
+        "marathi": {
+          "text": "Training मध्ये examples, patterns आणि model हे तिन्ही जोडलेले असतात. उदाहरणांमधून patterns मिळतात आणि model ते patterns वापरतो.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806577_vdd35/explanation_mr.mp3",
+          "audioDuration": 9.08
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806577_vdd35/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Training mein examples, patterns aur model teeno jude hote hain. Examples se patterns milte hain, aur model un patterns ko use karta hai.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806577_vdd35/explanation_hinglish.mp3",
+          "audioDuration": 9.36
+        },
+        "audioDuration": 9.36
+      },
+      "continueText": "Continue",
+      "explanation_concept": "Training connects examples, patterns, and a model.",
+      "explanation_example": "Use the story to connect each term to its meaning.",
+      "explanation_marathi": "Training मध्ये examples, patterns आणि model हे तिन्ही जोडलेले असतात. उदाहरणांमधून patterns मिळतात आणि model ते patterns वापरतो.",
+      "explanation_confused": "Match the meaning, not just the word that sounds familiar.",
+      "explanation_takeaway": "Training connects examples, patterns, and a model.",
+      "explanation_speech_script": "Training mein examples, patterns aur model teeno jude hote hain. Examples se patterns milte hain, aur model un patterns ko use karta hai.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806577_vdd35/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "Training मध्ये examples, patterns आणि model हे तिन्ही जोडलेले असतात. उदाहरणांमधून patterns मिळतात आणि model ते patterns वापरतो.",
+      "explanation_marathi_audio_duration": 9.08
+    },
+    {
+      "id": "scr_1790636806578_rj221",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Jadoo sees the obstacle and searches for a new route. The blocked path gives the team something new to learn from.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "TRY AGAIN",
+        "quote": "\"Let’s use what we just found.\"",
+        "heading": "Jadoo Rechecks the Route",
+        "mediaUrl": "https://i.postimg.cc/L8tpDb2n/9acf37a3-34cd-46a2-9564-db42c25327ad.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "contentBody": "Jadoo sees the obstacle and searches for a new route. The blocked path gives the team something new to learn from.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "New information changes the next move."
+      },
+      "visualLessonScreen": {
+        "badge": "TRY AGAIN",
+        "quote": "\"Let’s use what we just found.\"",
+        "heading": "Jadoo Rechecks the Route",
+        "mediaUrl": "https://i.postimg.cc/L8tpDb2n/9acf37a3-34cd-46a2-9564-db42c25327ad.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "contentBody": "Jadoo sees the obstacle and searches for a new route. The blocked path gives the team something new to learn from.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "New information changes the next move."
+      }
+    },
+    {
+      "id": "scr_1790636806579_qs6k0",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Training helps a model learn patterns. It does not guarantee every future prediction will be correct.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "IMPORTANT",
+        "heading": "Training Is Not a Guarantee",
+        "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMm5iZDQ0ZWR4OW1yZzJ1bGVtYjBkYzNweXRtM2l4N2F2a291dDZrYSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/ANbD1CCdA3iI8/giphy.gif",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "subheading": "Good to Know",
+        "contentBody": "Training helps a model learn patterns. It does not guarantee every future prediction will be correct.",
+        "bottomMessage": "Learn patterns ≠ perfect answers"
+      },
+      "visualLessonScreen": {
+        "badge": "IMPORTANT",
+        "heading": "Training Is Not a Guarantee",
+        "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMm5iZDQ0ZWR4OW1yZzJ1bGVtYjBkYzNweXRtM2l4N2F2a291dDZrYSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/ANbD1CCdA3iI8/giphy.gif",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "subheading": "Good to Know",
+        "contentBody": "Training helps a model learn patterns. It does not guarantee every future prediction will be correct.",
+        "bottomMessage": "Learn patterns ≠ perfect answers"
+      }
+    },
+    {
+      "id": "scr_1790636806580_0idty",
+      "type": "c2_fill_in_blank",
+      "options": [
+        "patterns",
+        "random guesses",
+        "fixed answers",
+        "unrelated facts"
+      ],
+      "xpValue": 10,
+      "question": "More useful examples can help a model learn better [BLANK].",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Useful examples can help a model learn patterns that transfer to new inputs.",
+        "english": {
+          "text": "Useful examples can help a model learn patterns that transfer to new inputs.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806580_0idty/explanation_en.mp3",
+          "audioDuration": 5.16
+        },
+        "marathi": {
+          "text": "उपयोगी उदाहरणे model ला असे patterns शिकायला मदत करतात जे नवीन input वरही चालतात.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806580_0idty/explanation_mr.mp3",
+          "audioDuration": 6.52
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806580_0idty/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Useful examples model ko aise patterns seekhne mein help karte hain jo naye inputs par bhi kaam karte hain.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806580_0idty/explanation_hinglish.mp3",
+          "audioDuration": 6.64
+        },
+        "audioDuration": 6.64
+      },
+      "continueText": "Continue",
+      "correctAnswer": "patterns",
+      "mascotMessage": "Nice! 🎯",
+      "explanation_concept": "Useful examples can help a model learn patterns that transfer to new inputs.",
+      "explanation_marathi": "उपयोगी उदाहरणे model ला असे patterns शिकायला मदत करतात जे नवीन input वरही चालतात.",
+      "explanation_confused": "Think about the concept you just learned.",
+      "explanation_speech_script": "Useful examples model ko aise patterns seekhne mein help karte hain jo naye inputs par bhi kaam karte hain.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806580_0idty/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "उपयोगी उदाहरणे model ला असे patterns शिकायला मदत करतात जे नवीन input वरही चालतात.",
+      "explanation_marathi_audio_duration": 6.52
+    },
+    {
+      "id": "scr_1790636806581_xmoff",
+      "type": "c1_multiple_choice",
+      "options": [
+        "It helps the model learn useful patterns",
+        "It guarantees every answer",
+        "It lets the model skip examples",
+        "It makes mistakes impossible"
+      ],
+      "xpValue": 10,
+      "question": "Why can training help an AI system?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Training provides examples that guide learning.",
+        "english": {
+          "text": "Training provides examples that guide learning.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806581_xmoff/explanation_en.mp3",
+          "audioDuration": 2.57
+        },
+        "marathi": {
+          "text": "Training मध्ये दिलेली उदाहरणे model ला शिकण्यासाठी दिशा देतात, आणि तो उपयोगी patterns शिकतो.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806581_xmoff/explanation_mr.mp3",
+          "audioDuration": 5.97
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806581_xmoff/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Training mein diye gaye examples model ko seekhne mein guide karte hain, aur wo useful patterns seekh leta hai.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806581_xmoff/explanation_hinglish.mp3",
+          "audioDuration": 6.05
+        },
+        "audioDuration": 6.05
+      },
+      "continueText": "Continue",
+      "correctAnswer": "It helps the model learn useful patterns",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "Training provides examples that guide learning.",
+      "explanation_example": "Training helps; it does not create certainty.",
+      "explanation_marathi": "Training मध्ये दिलेली उदाहरणे model ला शिकण्यासाठी दिशा देतात, आणि तो उपयोगी patterns शिकतो.",
+      "explanation_confused": "Connect the choice to the concept just taught.",
+      "explanation_takeaway": "",
+      "explanation_speech_script": "Training mein diye gaye examples model ko seekhne mein guide karte hain, aur wo useful patterns seekh leta hai.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806581_xmoff/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "Training मध्ये दिलेली उदाहरणे model ला शिकण्यासाठी दिशा देतात, आणि तो उपयोगी patterns शिकतो.",
+      "explanation_marathi_audio_duration": 5.97
+    },
+    {
+      "id": "scr_1790636806582_gaeuq",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "In the mud, I find footprints. They repeat in a strange pattern.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "CLIFFHANGER",
+        "quote": "\"These tracks repeat.\"",
+        "heading": "I walked around the tree",
+        "mediaUrl": "https://i.postimg.cc/7Y73Bgc7/036f674f-43a1-41ed-b0b2-67eb4feb65b3.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "A new clue",
+        "contentBody": "In the mud, I find footprints. They repeat in a strange pattern.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Jadoo zooms in."
+      },
+      "visualLessonScreen": {
+        "badge": "CLIFFHANGER",
+        "quote": "\"These tracks repeat.\"",
+        "heading": "I walked around the tree",
+        "mediaUrl": "https://i.postimg.cc/7Y73Bgc7/036f674f-43a1-41ed-b0b2-67eb4feb65b3.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "A new clue",
+        "contentBody": "In the mud, I find footprints. They repeat in a strange pattern.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Jadoo zooms in."
+      }
+    },
+    {
+      "id": "scr_1790636806583_sgt31",
+      "type": "c1_multiple_choice",
+      "options": [
+        "The fallen tree again",
+        "The sky for rain clouds",
+        "The footprint pattern",
+        "The old route on Jadoo’s map"
+      ],
+      "xpValue": 10,
+      "question": "What should we inspect next?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "The footprints repeat in a strange pattern, and repeated details can hold useful information. The tree and the old route are already known, and the sky says nothing about the tracks.",
+        "english": {
+          "text": "The footprints repeat in a strange pattern, and repeated details can hold useful information. The tree and the old route are already known, and the sky says nothing about the tracks.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806583_sgt31/explanation_en.mp3",
+          "audioDuration": 11.92
+        },
+        "marathi": {
+          "text": "पावलांचे ठसे एका विचित्र pattern मध्ये पुन्हा पुन्हा येत आहेत, आणि पुन्हा येणाऱ्या गोष्टींमध्ये उपयोगी माहिती असू शकते. पडलेले झाड आणि जुना रस्ता आधीच माहीत आहेत, आणि आकाशावरून ठशांबद्दल काही कळत नाही.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806583_sgt31/explanation_mr.mp3",
+          "audioDuration": 14.76
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806583_sgt31/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Pairon ke nishaan ek ajeeb pattern mein repeat ho rahe hain, aur repeat hone wali details mein useful information ho sakti hai. Girta hua ped aur purana route pehle se pata hain, aur aasman se nishaanon ke baare mein kuch nahi pata chalta.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806583_sgt31/explanation_hinglish.mp3",
+          "audioDuration": 13.6
+        },
+        "audioDuration": 13.6
+      },
+      "continueText": "Continue",
+      "correctAnswer": "The footprint pattern",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "The footprints repeat in a strange pattern, and repeated details can hold useful information. The tree and the old route are already known, and the sky says nothing about the tracks.",
+      "explanation_example": "Next we learn how AI spots patterns.",
+      "explanation_marathi": "पावलांचे ठसे एका विचित्र pattern मध्ये पुन्हा पुन्हा येत आहेत, आणि पुन्हा येणाऱ्या गोष्टींमध्ये उपयोगी माहिती असू शकते. पडलेले झाड आणि जुना रस्ता आधीच माहीत आहेत, आणि आकाशावरून ठशांबद्दल काही कळत नाही.",
+      "explanation_confused": "Think about what this lesson just taught.",
+      "explanation_speech_script": "Pairon ke nishaan ek ajeeb pattern mein repeat ho rahe hain, aur repeat hone wali details mein useful information ho sakti hai. Girta hua ped aur purana route pehle se pata hain, aur aasman se nishaanon ke baare mein kuch nahi pata chalta.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806172/scr_1790636806583_sgt31/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "पावलांचे ठसे एका विचित्र pattern मध्ये पुन्हा पुन्हा येत आहेत, आणि पुन्हा येणाऱ्या गोष्टींमध्ये उपयोगी माहिती असू शकते. पडलेले झाड आणि जुना रस्ता आधीच माहीत आहेत, आणि आकाशावरून ठशांबद्दल काही कळत नाही.",
+      "explanation_marathi_audio_duration": 14.76
+    }
+  ]
+}

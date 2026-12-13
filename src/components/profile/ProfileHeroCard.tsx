@@ -348,7 +348,7 @@ export default function ProfileHeroCard({
             </div>
           ) : (
             <div className="flex items-center gap-1.5 min-w-0">
-              <h2 className="text-base font-black text-[#172033] dark:text-white truncate tracking-tight leading-snug">
+              <h2 className="text-base font-black text-[#172033] dark:text-white line-clamp-2 break-words tracking-tight leading-snug">
                 {username}
               </h2>
               <button

@@ -78,8 +78,10 @@ export async function recordUserDailyActivity(deltas: {
       p_cookies_delta: deltas.cookiesDelta ?? 0,
       p_xp_delta: deltas.xpDelta ?? 0,
       p_time_spent_delta: deltas.timeSpentDelta ?? 0,
+      // The RPC takes the user from auth.uid(); it has no p_user_id parameter. Sending one made
+      // PostgREST reject every call, and the fallback below never wrote battles, so the arena
+      // quests could not progress.
       p_activity_date: deltas.activityDate || getISTDateString(),
-      p_user_id: targetUserId
     };
 
     console.log('[UserDailyActivity] Calling record_user_daily_activity RPC', payload);
@@ -105,6 +107,8 @@ export async function recordUserDailyActivity(deltas: {
 async function fallbackUpsertDailyActivity(userId: string, deltas: {
   lessonsDelta?: number;
   challengesDelta?: number;
+  battlesPlayedDelta?: number;
+  battlesWonDelta?: number;
   cookiesDelta?: number;
   xpDelta?: number;
   activityDate?: string;
@@ -125,6 +129,8 @@ async function fallbackUpsertDailyActivity(userId: string, deltas: {
     const newChallenges = (existing?.challenges_completed || 0) + (deltas.challengesDelta || 0);
     const newCookies = (existing?.cookies_earned || 0) + (deltas.cookiesDelta || 0);
     const newXp = (existing?.xp_earned || 0) + (deltas.xpDelta || 0);
+    const newBattles = (existing?.battles_played || 0) + (deltas.battlesPlayedDelta || 0);
+    const newWins = (existing?.battles_won || 0) + (deltas.battlesWonDelta || 0);
 
     const { data, error } = await supabase
       .from('user_daily_activity')
@@ -135,6 +141,8 @@ async function fallbackUpsertDailyActivity(userId: string, deltas: {
         challenges_completed: Math.max(0, newChallenges),
         cookies_earned: Math.max(0, newCookies),
         xp_earned: Math.max(0, newXp),
+        battles_played: Math.max(0, newBattles),
+        battles_won: Math.max(0, newWins),
         streak_counted: true,
         updated_at: new Date().toISOString()
       }, { onConflict: 'user_id,activity_date' })
@@ -270,4 +278,33 @@ export function buildCircularCalendarFromActivityRecords(
       source: rec ? 'realtime_db' : 'none'
     };
   });
+}
+
+/**
+ * Quest claim keys this account already claimed on ANY device (last 8 days), straight from the
+ * server's reward_claims table, so a quest claimed on the phone shows as claimed on the laptop.
+ */
+export async function fetchServerQuestClaimKeys(userId?: string | null): Promise<string[]> {
+  if (!isSupabaseConfigured || !supabase) return [];
+  try {
+    let uid = userId && isValidUuid(userId) ? userId : null;
+    if (!uid) {
+      const { data: { session } } = await supabase.auth.getSession();
+      uid = session?.user?.id ?? null;
+    }
+    if (!uid) return [];
+    const since = new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString();
+    const { data, error } = await supabase
+      .from('reward_claims')
+      .select('claim_key')
+      .eq('user_id', uid)
+      .like('claim_key', 'quest_%')
+      .gte('created_at', since);
+    if (error || !Array.isArray(data)) return [];
+    const keys = data.map((r: any) => String(r.claim_key || '')).filter(Boolean);
+    // The UI checks both "quest_<key>" and the bare "<key>".
+    return Array.from(new Set([...keys, ...keys.map(k => k.replace(/^quest_/, ''))]));
+  } catch {
+    return [];
+  }
 }

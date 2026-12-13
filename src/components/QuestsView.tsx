@@ -9,7 +9,7 @@ import CookieWheel from './CookieWheel';
 import { rewardService, generateSpinReference } from '../lib/rewardService';
 import { progressService } from '../lib/progressService';
 import {
-  fetchUserDailyActivityRecords,
+  fetchUserDailyActivityRecords, fetchServerQuestClaimKeys,
   recordUserDailyActivity,
   subscribeToUserDailyActivity,
   UserDailyActivityRecord
@@ -104,8 +104,12 @@ function QuestsView({
         setClaimedKeys(prev => Array.from(new Set([...prev, ...fromStorage, ...fromProfile])));
       } catch (_) {}
     }
-    const data = await fetchUserDailyActivityRecords(prof?.id, 8);
+    const [data, serverClaims] = await Promise.all([
+      fetchUserDailyActivityRecords(prof?.id, 8),
+      fetchServerQuestClaimKeys(prof?.id),
+    ]);
     setRows(data);
+    if (serverClaims.length) setClaimedKeys(prev => Array.from(new Set([...prev, ...serverClaims])));
   }, []);
 
   // Refetch on mount, whenever the IST day changes, on rewards, and on realtime activity updates.
@@ -114,10 +118,16 @@ function QuestsView({
   useEffect(() => {
     const onReward = () => { loadRows(); };
     window.addEventListener('chikooRewardGranted', onReward);
+    // Coming back to this tab: pick up quests claimed on another device meanwhile.
+    const onVisible = () => { if (document.visibilityState === 'visible') loadRows(); };
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('focus', onReward);
     const userId = progressService.getProfile()?.id;
     const unsub = userId ? subscribeToUserDailyActivity(userId, () => { loadRows(); }) : null;
     return () => {
       window.removeEventListener('chikooRewardGranted', onReward);
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('focus', onReward);
       unsub?.();
     };
   }, [loadRows]);

@@ -1,0 +1,39 @@
+{
+  "lessonId": "les_806175",
+  "screens": {
+    "scr_1790636806769_diigg": {
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806175/story_1.mp4",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806175/story_1.jpg",
+      "language": "hinglish"
+    },
+    "scr_1790636806774_260hs": {
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806175/concept_1.mp4",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806175/concept_1.jpg",
+      "language": "hinglish"
+    },
+    "scr_1790636806776_ccwe7": {
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806175/story_2.mp4",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806175/story_2.jpg",
+      "language": "hinglish"
+    },
+    "scr_1790636806779_josqf": {
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806175/concept_2.mp4",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806175/concept_2.jpg",
+      "language": "hinglish"
+    },
+    "scr_1790636806781_4lmg9": {
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806175/story_3.mp4",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806175/story_3.jpg",
+      "language": "hinglish"
+    },
+    "scr_1790636806784_pu1og": {
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806175/story_4.mp4",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806175/story_4.jpg",
+      "language": "hinglish"
+    }
+  },
+  "hideWhenStoryVideo": [
+    "scr_1790636806770_qw3hb",
+    "scr_1790636806771_t2i7r"
+  ]
+}

@@ -35,6 +35,15 @@ class SoundManager {
   private audioCache: { [key: string]: HTMLAudioElement } = {};
   private listeners: Set<() => void> = new Set();
   private userInteractionBound: boolean = false;
+  /** Chikoo reads each lesson screen / question aloud automatically (default ON, persisted). */
+  private autoReadEnabled: boolean = (() => {
+    try {
+      const saved = localStorage.getItem('chikoo_auto_read');
+      return saved !== null ? saved === 'true' : true;
+    } catch {
+      return true;
+    }
+  })();
 
   constructor() {
     // Audio assets are lazy-loaded on demand when entering lessons or activating biomes to minimize initial load time & bandwidth.
@@ -315,6 +324,24 @@ class SoundManager {
 
   isMusicEnabled(): boolean {
     return this.enabled && this.musicEnabled;
+  }
+
+  setAutoReadEnabled(enabled: boolean) {
+    this.autoReadEnabled = enabled;
+    try {
+      localStorage.setItem('chikoo_auto_read', String(enabled));
+    } catch {}
+    this.notifyListeners();
+  }
+
+  /** Raw "Auto-read questions" preference (ignores the master sound switch). */
+  isAutoReadPreferred(): boolean {
+    return this.autoReadEnabled;
+  }
+
+  /** True when Chikoo may start narration by himself: sound on and auto-read on. */
+  isAutoReadEnabled(): boolean {
+    return this.enabled && this.autoReadEnabled;
   }
 
   /**

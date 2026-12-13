@@ -1,0 +1,573 @@
+{
+  "id": "les_806175",
+  "title": "Two Paths at the River",
+  "challenges": [
+    {
+      "id": "scr_1790636806769_diigg",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "I reach the river. One path has a bridge. The other leads into deep water. Which should we take?",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "LESSON 7",
+        "quote": "\"Which path should we take?\"",
+        "heading": "Two Paths at the River",
+        "mediaUrl": "https://i.postimg.cc/FHDBDR9r/a84d5906-44cc-420b-bf54-fd945532a5a2.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Chikoo's Story",
+        "contentBody": "I reach the river. One path has a bridge. The other leads into deep water. Which should we take?",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "We need a clear decision."
+      },
+      "visualLessonScreen": {
+        "badge": "LESSON 7",
+        "quote": "\"Which path should we take?\"",
+        "heading": "Two Paths at the River",
+        "mediaUrl": "https://i.postimg.cc/FHDBDR9r/a84d5906-44cc-420b-bf54-fd945532a5a2.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Chikoo's Story",
+        "contentBody": "I reach the river. One path has a bridge. The other leads into deep water. Which should we take?",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "We need a clear decision."
+      }
+    },
+    {
+      "id": "scr_1790636806770_qw3hb",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Jadoo checks the water. She wants a simple way to know what to do next.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "quote": "\"If this is true, then do that.\"",
+        "heading": "A Rule Can Turn a Clue Into an Action",
+        "mediaUrl": "https://i.postimg.cc/nLX02GR4/7be71267-4369-4a55-9a1d-43bd330d6fc9.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "contentBody": "Jadoo checks the water. She wants a simple way to know what to do next.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "The clue becomes an action."
+      },
+      "visualLessonScreen": {
+        "quote": "\"If this is true, then do that.\"",
+        "heading": "A Rule Can Turn a Clue Into an Action",
+        "mediaUrl": "https://i.postimg.cc/nLX02GR4/7be71267-4369-4a55-9a1d-43bd330d6fc9.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "contentBody": "Jadoo checks the water. She wants a simple way to know what to do next.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "The clue becomes an action."
+      }
+    },
+    {
+      "id": "scr_1790636806771_t2i7r",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "An if–then rule says: if a condition is true, then take a specific action.",
+        "marathi": {
+          "text": "इफ–देन नियम अगदी सोपा आहे: जर एखादी अट खरी असेल, तर एक ठरावीक कृती करा.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806175/scr_1790636806771_t2i7r/mr.mp3",
+          "audioDuration": 0
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806175/scr_1790636806771_t2i7r/hinglish.mp3",
+        "hinglish": {
+          "text": "An if–then rule says: if a condition is true, then take a specific action.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806175/scr_1790636806771_t2i7r/hinglish.mp3",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "NEW CONCEPT",
+        "heading": "What Is an If–Then Rule?",
+        "mediaUrl": "https://i.postimg.cc/59z7CgTp/c1a8df2d-181b-4118-ae24-8ec2e4aba9f6.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "contentBody": "An if–then rule says: if a condition is true, then take a specific action.",
+        "bottomMessage": "IF condition → THEN action"
+      },
+      "visualLessonScreen": {
+        "badge": "NEW CONCEPT",
+        "heading": "What Is an If–Then Rule?",
+        "mediaUrl": "https://i.postimg.cc/59z7CgTp/c1a8df2d-181b-4118-ae24-8ec2e4aba9f6.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "contentBody": "An if–then rule says: if a condition is true, then take a specific action.",
+        "bottomMessage": "IF condition → THEN action"
+      },
+      "explanation_marathi": "इफ–देन नियम अगदी सोपा आहे: जर एखादी अट खरी असेल, तर एक ठरावीक कृती करा.",
+      "explanation_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806175/scr_1790636806771_t2i7r/hinglish.mp3",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806175/scr_1790636806771_t2i7r/mr.mp3"
+    },
+    {
+      "id": "scr_1790636806772_7vhvm",
+      "type": "c2_fill_in_blank",
+      "options": [
+        "condition",
+        "pattern",
+        "result",
+        "guess"
+      ],
+      "xpValue": 10,
+      "question": "An if–then rule connects a [BLANK] to an action.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "An if–then rule says what to do when a condition is true.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "condition",
+      "mascotMessage": "Nice! 🎯",
+      "explanation_concept": "An if–then rule says what to do when a condition is true.",
+      "explanation_example": "",
+      "explanation_confused": "Think about the concept you just learned.",
+      "explanation_takeaway": "",
+      "explanation_speech_script": "An if–then rule says what to do when a condition is true."
+    },
+    {
+      "id": "scr_1790636806773_ml5y1",
+      "type": "c1_multiple_choice",
+      "options": [
+        "A list of examples used for training",
+        "A pattern found in many pictures",
+        "A guess about what might happen",
+        "If a condition is true, take a certain action"
+      ],
+      "xpValue": 10,
+      "question": "What is an if–then rule?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "The rule connects a condition to an action.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "If a condition is true, take a certain action",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "The rule connects a condition to an action.",
+      "explanation_example": "IF this → THEN that.",
+      "explanation_confused": "Connect the choice to the concept just taught.",
+      "explanation_takeaway": "",
+      "explanation_speech_script": ""
+    },
+    {
+      "id": "scr_1790636806774_260hs",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "IFTTT is a simple way to make things happen automatically.\n\nIF this happens → THEN do that",
+        "marathi": {
+          "text": "",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioUrl": "",
+        "hinglish": {
+          "text": "IFTTT is a simple way to make things happen automatically.\n\nIF this happens → THEN do that",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "TOOL TO TRY",
+        "heading": "What is IFTTT?",
+        "mediaUrl": "https://i.postimg.cc/5tCBY8VT/download.webp",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "subheading": "Use rules in daily life",
+        "contentBody": "IFTTT is a simple way to make things happen automatically.\n\nIF this happens → THEN do that",
+        "bottomMessage": "Rules can automate tasks."
+      },
+      "visualLessonScreen": {
+        "badge": "TOOL TO TRY",
+        "heading": "What is IFTTT?",
+        "mediaUrl": "https://i.postimg.cc/5tCBY8VT/download.webp",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "subheading": "Use rules in daily life",
+        "contentBody": "IFTTT is a simple way to make things happen automatically.\n\nIF this happens → THEN do that",
+        "bottomMessage": "Rules can automate tasks."
+      }
+    },
+    {
+      "id": "scr_1790636806775_8eux5",
+      "type": "c9_true_false",
+      "options": [
+        "True",
+        "False"
+      ],
+      "xpValue": 10,
+      "question": "“If the water is deep, then use the bridge” is an if–then rule.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "It has a condition and an action.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "true",
+      "explanation_concept": "It has a condition and an action.",
+      "explanation_example": "Condition: water is deep. Action: use the bridge.",
+      "explanation_confused": "Look at the exact meaning of the statement.",
+      "explanation_takeaway": "Rules connect conditions to actions.",
+      "explanation_speech_script": "Rules connect conditions to actions."
+    },
+    {
+      "id": "scr_1790636806776_ccwe7",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "I check the river. The water is deep. Jadoo says the condition is true.",
+        "marathi": {
+          "text": "",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioUrl": "",
+        "hinglish": {
+          "text": "I check the river. The water is deep. Jadoo says the condition is true.",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "CHECK THE WATER",
+        "quote": "\"Condition checked.\"",
+        "heading": "The Condition",
+        "mediaUrl": "https://i.postimg.cc/442nkvBt/9a6229ef-f716-43b2-8986-dd4d7e284cd0.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Chikoo's Story",
+        "contentBody": "I check the river. The water is deep. Jadoo says the condition is true.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "Now the action is clear."
+      },
+      "visualLessonScreen": {
+        "badge": "CHECK THE WATER",
+        "quote": "\"Condition checked.\"",
+        "heading": "The Condition",
+        "mediaUrl": "https://i.postimg.cc/442nkvBt/9a6229ef-f716-43b2-8986-dd4d7e284cd0.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Chikoo's Story",
+        "contentBody": "I check the river. The water is deep. Jadoo says the condition is true.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "Now the action is clear."
+      }
+    },
+    {
+      "id": "scr_1790636806777_j7a4q",
+      "type": "c4_concept_matcher",
+      "pairs": [
+        {
+          "left": "Water is deep",
+          "right": "Use the bridge"
+        },
+        {
+          "left": "Path is blocked",
+          "right": "Find another route"
+        },
+        {
+          "left": "It is dark",
+          "right": "Turn on a light"
+        }
+      ],
+      "xpValue": 15,
+      "question": "Match each condition to its action.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "A useful rule links a relevant condition to a sensible action.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "explanation_concept": "A useful rule links a relevant condition to a sensible action.",
+      "explanation_example": "Use the story to connect each term to its meaning.",
+      "explanation_confused": "Match the meaning, not just the word that sounds familiar.",
+      "explanation_takeaway": "A useful rule links a relevant condition to a sensible action.",
+      "explanation_speech_script": "A useful rule links a relevant condition to a sensible action."
+    },
+    {
+      "id": "scr_1790636806778_ses9a",
+      "type": "c1_multiple_choice",
+      "options": [
+        "A rule that gives an action based on a condition",
+        "A rule that finds patterns in data",
+        "A rule that stores data for later use",
+        "A rule that repeats an action many times"
+      ],
+      "xpValue": 10,
+      "question": "Which is an if–then rule?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "An if–then rule has both a condition and an action.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "A rule that gives an action based on a condition",
+      "mascotMessage": "Nice! 🎯",
+      "explanation_concept": "An if–then rule has both a condition and an action.",
+      "explanation_confused": "Think about the concept you just learned.",
+      "explanation_speech_script": "An if–then rule has both a condition and an action."
+    },
+    {
+      "id": "scr_1790636806779_josqf",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "The condition asks, “Is this true?” The action answers, “What happens next?”",
+        "marathi": {
+          "text": "",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioUrl": "",
+        "hinglish": {
+          "text": "The condition asks, “Is this true?” The action answers, “What happens next?”",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "DIRECT TEACHING",
+        "heading": "Rule = Condition + Action",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "subheading": "How It Works",
+        "contentBody": "The condition asks, “Is this true?” The action answers, “What happens next?”",
+        "bottomMessage": "IF = condition | THEN = action"
+      },
+      "visualLessonScreen": {
+        "badge": "DIRECT TEACHING",
+        "heading": "Rule = Condition + Action",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "subheading": "How It Works",
+        "contentBody": "The condition asks, “Is this true?” The action answers, “What happens next?”",
+        "bottomMessage": "IF = condition | THEN = action"
+      }
+    },
+    {
+      "id": "scr_1790636806780_grksn",
+      "type": "c1_multiple_choice",
+      "options": [
+        "It gave a clear action after checking the condition",
+        "It found a pattern in the footprints",
+        "It guaranteed nothing could go wrong",
+        "It let us skip checking the water"
+      ],
+      "xpValue": 10,
+      "question": "Why did the rule help the team?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "The rule made the next step clear after checking the situation.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "It gave a clear action after checking the condition",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "The rule made the next step clear after checking the situation.",
+      "explanation_example": "Rules help systems act consistently.",
+      "explanation_confused": "Connect the choice to the concept just taught.",
+      "explanation_takeaway": "",
+      "explanation_speech_script": ""
+    },
+    {
+      "id": "scr_1790636806781_4lmg9",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "I take the bridge with Minkuu. We cross safely. Then Jadoo suddenly stops.",
+        "marathi": {
+          "text": "",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioUrl": "",
+        "hinglish": {
+          "text": "I take the bridge with Minkuu. We cross safely. Then Jadoo suddenly stops.",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "CROSSING",
+        "quote": "\"Wait. I found another signal.\"",
+        "heading": "We Cross Safely",
+        "mediaUrl": "https://i.postimg.cc/C1q03D1n/1a8eef98-fb94-41e9-aa65-ac0828e88ca9.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Story continues",
+        "contentBody": "I take the bridge with Minkuu. We cross safely. Then Jadoo suddenly stops.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "The blue light is back."
+      },
+      "visualLessonScreen": {
+        "badge": "CROSSING",
+        "quote": "\"Wait. I found another signal.\"",
+        "heading": "We Cross Safely",
+        "mediaUrl": "https://i.postimg.cc/C1q03D1n/1a8eef98-fb94-41e9-aa65-ac0828e88ca9.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Story continues",
+        "contentBody": "I take the bridge with Minkuu. We cross safely. Then Jadoo suddenly stops.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "The blue light is back."
+      }
+    },
+    {
+      "id": "scr_1790636806782_puhv8",
+      "type": "c2_fill_in_blank",
+      "options": [
+        "cross",
+        "avoid",
+        "ignore",
+        "skip"
+      ],
+      "xpValue": 10,
+      "question": "Build the rule: If the water is deep, then [BLANK] the bridge.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "The condition is deep water, so the safe action is to cross the river using the bridge. Avoiding or skipping the bridge would leave only the deep water.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "cross",
+      "mascotMessage": "Nice! 🎯",
+      "explanation_concept": "The condition is deep water, so the safe action is to cross the river using the bridge. Avoiding or skipping the bridge would leave only the deep water.",
+      "explanation_confused": "Think about what this lesson just taught.",
+      "explanation_speech_script": "The condition is deep water, so the safe action is to cross the river using the bridge. Avoiding or skipping the bridge would leave only the deep water."
+    },
+    {
+      "id": "scr_1790636806783_wbzh8",
+      "type": "c9_true_false",
+      "options": [
+        "True",
+        "False"
+      ],
+      "xpValue": 10,
+      "question": "If–then rules are only used by AI, never in daily life.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "People use if–then logic all the time.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "false",
+      "explanation_concept": "People use if–then logic all the time.",
+      "explanation_example": "If it rains, take an umbrella is an everyday rule.",
+      "explanation_confused": "Look at the exact meaning of the statement.",
+      "explanation_takeaway": "Rules exist in everyday life too.",
+      "explanation_speech_script": "Rules exist in everyday life too."
+    },
+    {
+      "id": "scr_1790636806784_pu1og",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "A faint blue light blinks three times in the trees. Then it disappears.",
+        "marathi": {
+          "text": "",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioUrl": "",
+        "hinglish": {
+          "text": "A faint blue light blinks three times in the trees. Then it disappears.",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "MYSTERY",
+        "quote": "\"Did you see that? I don’t know where that came from.\"",
+        "heading": "The Blue Signal",
+        "mediaUrl": "https://i.postimg.cc/MTkNjL6n/5b7cffb2-5a90-4689-9288-35b4a12ebee1.webp",
+        "mediaType": "image",
+        "sceneType": "story",
+        "contentBody": "A faint blue light blinks three times in the trees. Then it disappears.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "Who is sending it?"
+      },
+      "visualLessonScreen": {
+        "badge": "MYSTERY",
+        "quote": "\"Did you see that? I don’t know where that came from.\"",
+        "heading": "The Blue Signal",
+        "mediaUrl": "https://i.postimg.cc/MTkNjL6n/5b7cffb2-5a90-4689-9288-35b4a12ebee1.webp",
+        "mediaType": "image",
+        "sceneType": "story",
+        "contentBody": "A faint blue light blinks three times in the trees. Then it disappears.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "Who is sending it?"
+      }
+    },
+    {
+      "id": "scr_1790636806785_u5c6v",
+      "type": "c1_multiple_choice",
+      "options": [
+        "If water is deep, then use the bridge",
+        "If water is deep, then jump in",
+        "If a path is blocked, ignore it",
+        "If it is dark, run randomly"
+      ],
+      "xpValue": 10,
+      "question": "Which rule is a useful safety rule?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "The condition and action are directly connected.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "If water is deep, then use the bridge",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "The condition and action are directly connected.",
+      "explanation_example": "Good rules connect relevant conditions to useful actions.",
+      "explanation_confused": "Connect the choice to the concept just taught.",
+      "explanation_takeaway": "",
+      "explanation_speech_script": ""
+    }
+  ]
+}

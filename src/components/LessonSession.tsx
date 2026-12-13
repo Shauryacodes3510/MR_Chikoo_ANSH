@@ -97,7 +97,7 @@ import {
 import { generateAdaptiveSession, UserPerformance } from '../lib/sessionGenerator';
 import { soundManager, enterFullscreen, exitFullscreen, isStorylineLesson } from '../lib/sounds';
 import ChikooExplanationOverlay from './ChikooExplanationOverlay';
-import { useScreenAudio } from '../hooks/useScreenAudio';
+import { useScreenAudio, prefetchScreenAudio } from '../hooks/useScreenAudio';
 
 // Memoize exercise components to prevent re-renders when parent state (progress, etc) changes
 const MemoizedDragAndDrop = memo(DragAndDrop);
@@ -480,14 +480,41 @@ export default function LessonSession({
     setFailedVideoScreenIds(prev => new Set(prev).add(screenId));
   }, []);
 
+  // Chikoo reads every screen / question aloud by himself (in the narration language) ~400ms after
+  // it appears. Narration is held back — and any playing narration stopped — while the screen isn't
+  // "live": start screen, cloud transition, answer checked, explanation / quit / rapid-fire overlay,
+  // lesson finished. Video screens carry their own voice, so never narrate over them.
+  const isNarrationSuspended =
+    !isStarted ||
+    isTransitioning ||
+    isSessionFinished ||
+    showExplanation ||
+    showQuitConfirm ||
+    showRapidFireWarning ||
+    !!currentStoryVideo ||
+    (isChecked && !isReadingChallenge(currentChallenge));
+
   const screenAudio = useScreenAudio({
     lessonId: lesson.id,
     screenId: currentChallenge?.id,
     challenge: currentChallenge,
     language: narrationLanguage,
-    // The voice is already in the video, so don't also play the narration.
-    autoPlay: isCurrentScreenStory && !currentStoryVideo
+    autoPlay: !currentStoryVideo,
+    suspended: isNarrationSuspended,
+    autoPlayDelayMs: 400
   });
+
+  // Warm the next screen's narration (resolve URL + buffer audio) so auto-read starts without lag.
+  useEffect(() => {
+    const next = adaptiveChallenges[currentIndex + 1];
+    if (!next?.id || getStoryVideo(next)) return;
+    prefetchScreenAudio({
+      lessonId: lesson.id,
+      screenId: next.id,
+      language: narrationLanguage,
+      narrations: (next as any).audioNarrations
+    });
+  }, [currentIndex, adaptiveChallenges, lesson.id, narrationLanguage]);
 
   // Typewriter logic for questions
   const [displayedQuestion, setDisplayedQuestion] = useState("");
@@ -2425,15 +2452,19 @@ export default function LessonSession({
                       scale: feedback === 'correct' ? [1, 1.15, 1] : feedback === 'incorrect' ? [1, 0.92, 1] : 1, 
                       x: feedback === 'incorrect' ? [0, -6, 6, -4, 4, 0] : 0, 
                       opacity: 1, 
-                      y: [0, -6, 0] 
+                      y: screenAudio.isPlaying ? [0, -4, 0] : [0, -6, 0],
+                      rotate: screenAudio.isPlaying ? [0, -2, 2, 0] : 0
                     }}
                     transition={{ 
                       scale: feedback
                         ? { duration: 0.4, ease: "easeInOut" }
                         : { type: "spring", stiffness: 360, damping: 18 },
                       x: { duration: 0.4, ease: "easeInOut" },
-                      y: { duration: 3, repeat: Infinity, ease: "easeInOut" }
+                      // Quicker "talking" bob while Chikoo is reading the question aloud
+                      y: { duration: screenAudio.isPlaying ? 0.5 : 3, repeat: Infinity, ease: "easeInOut" },
+                      rotate: screenAudio.isPlaying ? { duration: 0.9, repeat: Infinity, ease: "easeInOut" } : { duration: 0.2 }
                     }}
+                    data-speaking={screenAudio.isPlaying ? 'true' : undefined}
                     className="w-32 h-32 sm:w-40 sm:h-40 shrink-0 relative flex items-center justify-center filter drop-shadow-md"
                   >
                     <img 

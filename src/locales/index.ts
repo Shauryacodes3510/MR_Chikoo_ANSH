@@ -84,6 +84,8 @@ export const en: TranslationDictionary = {
   'settings.theme': 'Theme',
   'settings.account': 'Account',
   'settings.music': 'Music',
+  'settings.auto_read': 'Auto-read questions',
+  'settings.auto_read_hint': 'Chikoo reads each screen aloud by himself',
 
   // Battle Arena
   'arena.duel.accept': "Accept",
@@ -103,6 +105,7 @@ export const en: TranslationDictionary = {
   'arena.duel.error_title': "Couldn't connect",
   'arena.duel.error_unavailable': "Multiplayer is not available right now.",
   'arena.duel.first_to': "FIRST TO {n} POINTS",
+  'arena.duel.round_n': "Round {n}",
   'arena.duel.friend': "Friend",
   'arena.duel.friend_first': "{name} got it first!",
   'arena.duel.friend_left_short': "Your friend left, so a rematch isn’t possible.",
@@ -253,6 +256,8 @@ export const hi: TranslationDictionary = {
   'settings.theme': 'थीम',
   'settings.account': 'खाता',
   'settings.music': 'संगीत',
+  'settings.auto_read': 'सवाल अपने-आप पढ़ें',
+  'settings.auto_read_hint': 'चिकू हर स्क्रीन खुद पढ़कर सुनाएगा',
 };
 
 export const mr: TranslationDictionary = {
@@ -336,6 +341,8 @@ export const mr: TranslationDictionary = {
   'settings.theme': 'थीम',
   'settings.account': 'खाते',
   'settings.music': 'संगीत',
+  'settings.auto_read': 'प्रश्न आपोआप वाचा',
+  'settings.auto_read_hint': 'चिकू प्रत्येक स्क्रीन स्वतः वाचून दाखवेल',
 };
 
 export const gu: TranslationDictionary = {

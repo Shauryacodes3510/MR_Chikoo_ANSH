@@ -11,6 +11,7 @@
 
 import { progressService } from '../../../lib/progressService';
 import { rpcCompleteChallenge } from '../../../lib/supabaseRewards';
+import { recordUserDailyActivity } from '../../../lib/userDailyActivityService';
 import { getBattleStats, saveBattleStats } from '../../../lib/practiceStoreNew';
 
 export type DuelOutcome = 'win' | 'loss' | 'draw';
@@ -21,13 +22,16 @@ export interface DuelReward {
   trophies: number;
 }
 
-/** XP is decided by the server for arena_ claims (20, first 3 a day); cookies are ours. */
-// Sized well below a lesson (100 cookies) and the treasure chest (200): a friend battle is a
-// quick bonus, and the server caps arena_ claims at 30 a day anyway.
+/**
+ * Winner 100 cookies + 80 weekly XP, draw 75 + 40, loser 50 + 25. The server caps what it pays:
+ * cookies via reward_catalog 'arena_' (max 200, 30 claims a day); weekly XP for arena_duel_ keys
+ * via weekly_xp_for_claim (migration 20261213_arena_duel_xp: client value up to 100, first 10
+ * duels a day). The result screen shows what the server actually paid.
+ */
 export const DUEL_REWARDS: Record<DuelOutcome, DuelReward> = {
-  win: { cookies: 30, xp: 20, trophies: 20 },
-  draw: { cookies: 15, xp: 20, trophies: 5 },
-  loss: { cookies: 5, xp: 20, trophies: 0 },
+  win: { cookies: 100, xp: 80, trophies: 20 },
+  draw: { cookies: 75, xp: 40, trophies: 5 },
+  loss: { cookies: 50, xp: 25, trophies: 0 },
 };
 
 const LEDGER_KEY = 'chikoo_duel_rewarded_matches';
@@ -112,7 +116,9 @@ async function payOnce(matchId: string, outcome: DuelOutcome): Promise<DuelRewar
         window.dispatchEvent(new CustomEvent('chikooProfileUpdated', { detail: profile }));
       }
     } else {
-      // Participation reward: the core reward RPC only (no "battle won" stat).
+      // Participation reward: the core reward RPC only (no "battle won" stat), but the battle
+      // still counts as played for the arena quests.
+      void recordUserDailyActivity({ battlesPlayedDelta: 1, cookiesDelta: reward.cookies });
       const res = await rpcCompleteChallenge(challengeId, reward.cookies, reward.xp);
       if (res && !res.granted) {
         paid.cookies = 0;

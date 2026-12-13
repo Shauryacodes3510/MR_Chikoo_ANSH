@@ -1,0 +1,733 @@
+{
+  "id": "les_806169",
+  "title": "Jadoo Wakes Up",
+  "challenges": [
+    {
+      "id": "scr_1790636806268_4mh1p",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "I open the box. A glowing watch lights up. Then it speaks.",
+        "marathi": {
+          "text": "पेटी उघडताच, एक चमकणारं घड्याळ उजळून निघतं. आणि मग, ते बोलायला लागतं!",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806268_4mh1p/mr.mp3",
+          "audioDuration": 0
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806268_4mh1p/hinglish.mp3",
+        "hinglish": {
+          "text": "I open the box. A glowing watch lights up. Then it speaks.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806268_4mh1p/hinglish.mp3",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "LESSON 2",
+        "quote": "\"Please tell me you’re friendly.\"",
+        "heading": "Chikoo opens the box",
+        "mediaUrl": "https://i.postimg.cc/85VwLktZ/85b3a8d3-24c0-4680-914d-b5cfbf5d0680.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "contentBody": "I open the box. A glowing watch lights up. Then it speaks.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Something is alive inside."
+      },
+      "visualLessonScreen": {
+        "badge": "LESSON 2",
+        "quote": "\"Please tell me you’re friendly.\"",
+        "heading": "Chikoo opens the box",
+        "mediaUrl": "https://i.postimg.cc/85VwLktZ/85b3a8d3-24c0-4680-914d-b5cfbf5d0680.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "contentBody": "I open the box. A glowing watch lights up. Then it speaks.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Something is alive inside."
+      },
+      "explanation_marathi": "पेटी उघडताच, एक चमकणारं घड्याळ उजळून निघतं. आणि मग, ते बोलायला लागतं!",
+      "explanation_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806268_4mh1p/hinglish.mp3",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806268_4mh1p/mr.mp3"
+    },
+    {
+      "id": "scr_1790636806269_oy1k5",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "The watch introduces herself as Jadoo. She is an AI system built to understand information and help with tasks.",
+        "marathi": {
+          "text": "ती घड्याळ स्वतःची ओळख 'जादू' म्हणून करून देते. ती माहिती समजून घेण्यासाठी आणि कामांमध्ये मदत करण्यासाठी तयार केलेली एक AI सिस्टीम आहे.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806269_oy1k5/mr.mp3",
+          "audioDuration": 0
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806269_oy1k5/hinglish.mp3",
+        "hinglish": {
+          "text": "The watch introduces herself as Jadoo. She is an AI system built to understand information and help with tasks.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806269_oy1k5/hinglish.mp3",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "MEET JADOO",
+        "quote": "\"Hello. My name is Jadoo.\"",
+        "heading": "The watch introduces herself as Jadoo",
+        "mediaUrl": "https://i.postimg.cc/FFTgHxXt/163bda1b-143e-44cd-8cc0-760c9f63c86a.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Story Time",
+        "contentBody": "She is an AI system built to understand information and help with tasks.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "AI has entered the adventure."
+      },
+      "visualLessonScreen": {
+        "badge": "MEET JADOO",
+        "quote": "\"Hello. My name is Jadoo.\"",
+        "heading": "The watch introduces herself as Jadoo",
+        "mediaUrl": "https://i.postimg.cc/FFTgHxXt/163bda1b-143e-44cd-8cc0-760c9f63c86a.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Story Time",
+        "contentBody": "She is an AI system built to understand information and help with tasks.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "AI has entered the adventure."
+      },
+      "explanation_marathi": "ती घड्याळ स्वतःची ओळख 'जादू' म्हणून करून देते. ती माहिती समजून घेण्यासाठी आणि कामांमध्ये मदत करण्यासाठी तयार केलेली एक AI सिस्टीम आहे.",
+      "explanation_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806269_oy1k5/hinglish.mp3",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806269_oy1k5/mr.mp3"
+    },
+    {
+      "id": "scr_1790636806270_eqc1s",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Jadoo is a system, but the part that learned patterns from examples is called an AI model.",
+        "marathi": {
+          "text": "जादू ही एक संपूर्ण यंत्रणा आहे, स्वतः बुद्धिमत्ता नाही. ज्या भागाने उदाहरणांवरून पॅटर्न शिकून घेतले, त्याला AI मॉडेल म्हणतात.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806270_eqc1s/mr.mp3",
+          "audioDuration": 0
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806270_eqc1s/hinglish.mp3",
+        "hinglish": {
+          "text": "Jadoo is a system, but the part that learned patterns from examples is called an AI model.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806270_eqc1s/hinglish.mp3",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "BRIDGE",
+        "heading": "Jadoo is a System",
+        "mediaUrl": "https://i.postimg.cc/3xdGH85b/OIP.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Story Time",
+        "contentBody": "Her AI model learns from examples and uses that learning to give answers or do tasks."
+      },
+      "visualLessonScreen": {
+        "badge": "BRIDGE",
+        "heading": "Jadoo is a System",
+        "mediaUrl": "https://i.postimg.cc/3xdGH85b/OIP.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Story Time",
+        "contentBody": "Her AI model learns from examples and uses that learning to give answers or do tasks."
+      },
+      "explanation_marathi": "जादू ही एक संपूर्ण यंत्रणा आहे, स्वतः बुद्धिमत्ता नाही. ज्या भागाने उदाहरणांवरून पॅटर्न शिकून घेतले, त्याला AI मॉडेल म्हणतात.",
+      "explanation_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806270_eqc1s/hinglish.mp3",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806270_eqc1s/mr.mp3"
+    },
+    {
+      "id": "scr_1790636806271_fk56a",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "An AI model is a trained system that has learned patterns from examples and can use them on new input.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "NEW CONCEPT",
+        "heading": "What Is an AI Model?",
+        "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcDJtaW9iOG9ubzJvaWRiNXZ4dTJ3NGN4ZmFtMGwyZWNqcWZ5eHBlOCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/777Aby0ZetYE8/giphy.gif",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "subheading": "New AI Idea",
+        "contentBody": "An AI model is a trained system that has learned patterns from examples and can use them on new input.",
+        "bottomMessage": "Input → model → output"
+      },
+      "visualLessonScreen": {
+        "badge": "NEW CONCEPT",
+        "heading": "What Is an AI Model?",
+        "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcDJtaW9iOG9ubzJvaWRiNXZ4dTJ3NGN4ZmFtMGwyZWNqcWZ5eHBlOCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/777Aby0ZetYE8/giphy.gif",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "subheading": "New AI Idea",
+        "contentBody": "An AI model is a trained system that has learned patterns from examples and can use them on new input.",
+        "bottomMessage": "Input → model → output"
+      }
+    },
+    {
+      "id": "scr_1790636806272_1ogc6",
+      "type": "c2_fill_in_blank",
+      "options": [
+        "data",
+        "answer",
+        "model",
+        "intelligence"
+      ],
+      "xpValue": 10,
+      "question": "An AI [BLANK] learns patterns from examples.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Arey yaar... AI bina 'model' ke kaise seekhega? Tumne toh AI ko bina dimaag ka dabba bana diya! 😭 AI model ek smart computer program hota hai jo bohot saare data ko dekh kar patterns pehchanna seekhta hai. Jaise tum 100 memes dekh kar samajh jaate ho ki kaunsa trend chal raha hai, wahi 'dimaag' AI ka model hota hai. Ab jaldi se agla question sahi karo aur apna confidence waapas lao! 😉",
+        "english": {
+          "text": "AI needs a model to learn! A model is a smart computer program that looks at lots of data and learns patterns. It is like how you watch many memes and understand which trend is going on.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806272_1ogc6/explanation_en.mp3",
+          "audioDuration": 12.32
+        },
+        "marathi": {
+          "text": "AI ला शिकण्यासाठी model लागतो! Model हा एक स्मार्ट कॉम्प्युटर प्रोग्राम आहे जो खूप data पाहून patterns शिकतो. जसे तुम्ही खूप memes पाहून कोणता trend चालू आहे ते ओळखता.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806272_1ogc6/explanation_mr.mp3",
+          "audioDuration": 12.04
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/audio/pre_recorded_1791232388230_epqtat.wav",
+        "audioDuration": 23.84
+      },
+      "continueText": "Continue",
+      "correctAnswer": "model",
+      "mascotMessage": "Nice! 🎯",
+      "explanation_concept": "AI model ek smart computer program hota hai jo bohot saare data ko dekh kar patterns pehchanna seekhta hai.",
+      "explanation_example": "Jaise tum 100 memes dekh kar samajh jaate ho ki kaunsa trend chal raha hai, wahi 'dimaag' AI ka model hota hai.",
+      "explanation_marathi": "AI ला शिकण्यासाठी model लागतो! Model हा एक स्मार्ट कॉम्प्युटर प्रोग्राम आहे जो खूप data पाहून patterns शिकतो. जसे तुम्ही खूप memes पाहून कोणता trend चालू आहे ते ओळखता.",
+      "explanation_confused": "Arey yaar... AI bina 'model' ke kaise seekhega? Tumne toh AI ko bina dimaag ka dabba bana diya! 😭",
+      "explanation_takeaway": "Ab jaldi se agla question sahi karo aur apna confidence waapas lao! 😉",
+      "explanation_speech_script": "Arey yaar... AI bina 'model' ke kaise seekhega? Tumne toh AI ko bina dimaag ka dabba bana diya! 😭 AI model ek smart computer program hota hai jo bohot saare data ko dekh kar patterns pehchanna seekhta hai. Jaise tum 100 memes dekh kar samajh jaate ho ki kaunsa trend chal raha hai, wahi 'dimaag' AI ka model hota hai. Ab jaldi se agla question sahi karo aur apna confidence waapas lao! 😉",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806272_1ogc6/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "AI ला शिकण्यासाठी model लागतो! Model हा एक स्मार्ट कॉम्प्युटर प्रोग्राम आहे जो खूप data पाहून patterns शिकतो. जसे तुम्ही खूप memes पाहून कोणता trend चालू आहे ते ओळखता.",
+      "explanation_marathi_audio_duration": 12.04
+    },
+    {
+      "id": "scr_1790636806273_1gtym",
+      "type": "c1_multiple_choice",
+      "options": [
+        "A screen with buttons",
+        "A trained system that learned patterns",
+        "A battery",
+        "A random folder"
+      ],
+      "xpValue": 10,
+      "question": "What is an AI model?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Arey bhai, AI model ko random folder ya battery samajh liya? AI be like: 'Itni padhai karke bhi mujhe recycle bin bana diya!' 😭 AI model actually ek trained system hota hai jo data dekh kar patterns seekhta hai aur predictions karta hai. Jaise tum baar-baar momos khakar pehchan jaate ho ki kaunsa outlet best hai, waise hi AI hazaaron examples se pattern seekhta hai. Agli baar AI ko folder mat bolna, nahi toh Alexa gusse mein tumhare dabba gaane bajayegi! 😂",
+        "english": {
+          "text": "An AI model is a trained system that looks at data and learns patterns, then makes predictions. Like you learn which momo shop is best by trying many times, AI learns patterns from thousands of examples.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806273_1gtym/explanation_en.mp3",
+          "audioDuration": 13.4
+        },
+        "marathi": {
+          "text": "अरे भावा! AI model ला तू काय random folder किंवा mobile ची battery समजलास की काय? AI बिचारं स्वतःच म्हणेल, \"एवढा डेटा चाटून, एवढा अभ्यास करून पण मला शेवटी recycle bin बनवून टाकलं रे तुम्ही!\" 😭 AI म्हणजे काय तुझा साधा storage folder नाहीये Bro, तो तर एका भल्यामोठ्या brain असलेल्या super-smart App सारखा आहे, जो सतत शिकत असतो. असा भलताच option निवडशील तर AI ची vibe तर खराबीच होणार ना! काही हरकत नाही, concept clear कर आणि पुन्हा Try कर! Next time नक्की Correct उत्तर देशील तू! अरे Bro, तुला काय वाटलं AI म्हणजे तुझ्या फोनमधला काही जादूचा चिराग आहे की काय? Wrong उत्तर आहे तुझं! सोप्या भाषेत सांगायचं तर, AI Model म्हणजे एक मस्त trained सिस्टीम असते. ती खूप सारा Data बघून त्यातून patterns शिकते आणि मग न चुकता Predictions (अंदाज) करते. जसं तू Instagram किंवा YouTube वर सतत Memes बघतोस, अन् App तुला तसलेच अजून Memes दाखवायला लागतं... अगदी तसंच! आहे ना simple? Tension नको घेऊ, पुढच्या वेळी तू नक्की Correct उत्तर देशील! Arey bro, divasbhar tech momos dhabapun tula lagech samajhta na ki kutlyaa stall cha taste best ahe? Agdi tech kaam aapla AI karto! AI kaahi magic nahi karat; to pan hajaaron examples aani data baghun pattern shikto. Mhanje smart honyasathi tuch nahi, tar AI pan trial-and-error karunch shikto. So tension nako gheu, try karat raha, ek din tu pan pro hoshil! अरे भावा! AI ला साधा Folder म्हणतोयस? कसला Wrong Vibe आहे हा! 😂 Folder म्हणजे आपलं साधं कपाट, जिथे आपण फक्त Files साठवून ठेवतो. पण AI म्हणजे एकदम सुपर-स्मार्ट Brain! तो Data स्टडी करतो आणि स्वतःचं डोके चालवतो. पुढच्या वेळी AI ला folder बोललास ना, तर Alexa चिडून तुझी भारी गाणी सोडून एकदम डब्बा गाणी वाजवेल! त्यामुळे Concept clear ठेव आणि Cool बन, समजलं?",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/uploads/mr/pre_recorded_marathi_1792843328386_qhfjb5.wav",
+          "audioDuration": 30.08
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/audio/pre_recorded_1791232536844_fzp8ld.wav",
+        "hinglish": {
+          "text": "Arey bhai, AI model ko random folder ya battery samajh liya? AI be like: 'Itni padhai karke bhi mujhe recycle bin bana diya!' 😭 AI model actually ek trained system hota hai jo data dekh kar patterns seekhta hai aur predictions karta hai. Jaise tum baar-baar momos khakar pehchan jaate ho ki kaunsa outlet best hai, waise hi AI hazaaron examples se pattern seekhta hai. Agli baar AI ko folder mat bolna, nahi toh Alexa gusse mein tumhare dabba gaane bajayegi! 😂",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/audio/pre_recorded_1791232536844_fzp8ld.wav",
+          "audioDuration": 29
+        },
+        "audioDuration": 29
+      },
+      "continueText": "Continue",
+      "correctAnswer": "A trained system that learned patterns",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "AI model actually ek trained system hota hai jo data dekh kar patterns seekhta hai aur predictions karta hai.",
+      "explanation_example": "Jaise tum baar-baar momos khakar pehchan jaate ho ki kaunsa outlet best hai, waise hi AI hazaaron examples se pattern seekhta hai.",
+      "explanation_marathi": "अरे भावा! AI model ला तू काय random folder किंवा mobile ची battery समजलास की काय? AI बिचारं स्वतःच म्हणेल, \"एवढा डेटा चाटून, एवढा अभ्यास करून पण मला शेवटी recycle bin बनवून टाकलं रे तुम्ही!\" 😭 AI म्हणजे काय तुझा साधा storage folder नाहीये Bro, तो तर एका भल्यामोठ्या brain असलेल्या super-smart App सारखा आहे, जो सतत शिकत असतो. असा भलताच option निवडशील तर AI ची vibe तर खराबीच होणार ना! काही हरकत नाही, concept clear कर आणि पुन्हा Try कर! Next time नक्की Correct उत्तर देशील तू! अरे Bro, तुला काय वाटलं AI म्हणजे तुझ्या फोनमधला काही जादूचा चिराग आहे की काय? Wrong उत्तर आहे तुझं! सोप्या भाषेत सांगायचं तर, AI Model म्हणजे एक मस्त trained सिस्टीम असते. ती खूप सारा Data बघून त्यातून patterns शिकते आणि मग न चुकता Predictions (अंदाज) करते. जसं तू Instagram किंवा YouTube वर सतत Memes बघतोस, अन् App तुला तसलेच अजून Memes दाखवायला लागतं... अगदी तसंच! आहे ना simple? Tension नको घेऊ, पुढच्या वेळी तू नक्की Correct उत्तर देशील! Arey bro, divasbhar tech momos dhabapun tula lagech samajhta na ki kutlyaa stall cha taste best ahe? Agdi tech kaam aapla AI karto! AI kaahi magic nahi karat; to pan hajaaron examples aani data baghun pattern shikto. Mhanje smart honyasathi tuch nahi, tar AI pan trial-and-error karunch shikto. So tension nako gheu, try karat raha, ek din tu pan pro hoshil! अरे भावा! AI ला साधा Folder म्हणतोयस? कसला Wrong Vibe आहे हा! 😂 Folder म्हणजे आपलं साधं कपाट, जिथे आपण फक्त Files साठवून ठेवतो. पण AI म्हणजे एकदम सुपर-स्मार्ट Brain! तो Data स्टडी करतो आणि स्वतःचं डोके चालवतो. पुढच्या वेळी AI ला folder बोललास ना, तर Alexa चिडून तुझी भारी गाणी सोडून एकदम डब्बा गाणी वाजवेल! त्यामुळे Concept clear ठेव आणि Cool बन, समजलं?",
+      "explanation_confused": "Arey bhai, AI model ko random folder ya battery samajh liya? AI be like: 'Itni padhai karke bhi mujhe recycle bin bana diya!' 😭",
+      "explanation_takeaway": "Agli baar AI ko folder mat bolna, nahi toh Alexa gusse mein tumhare dabba gaane bajayegi! 😂",
+      "explanation_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/audio/pre_recorded_1791232536844_fzp8ld.wav",
+      "explanation_speech_script": "Arey bhai, AI model ko random folder ya battery samajh liya? AI be like: 'Itni padhai karke bhi mujhe recycle bin bana diya!' 😭 AI model actually ek trained system hota hai jo data dekh kar patterns seekhta hai aur predictions karta hai. Jaise tum baar-baar momos khakar pehchan jaate ho ki kaunsa outlet best hai, waise hi AI hazaaron examples se pattern seekhta hai. Agli baar AI ko folder mat bolna, nahi toh Alexa gusse mein tumhare dabba gaane bajayegi! 😂",
+      "explanation_audio_duration": 29,
+      "explanation_marathi_concept": "अरे Bro, तुला काय वाटलं AI म्हणजे तुझ्या फोनमधला काही जादूचा चिराग आहे की काय? Wrong उत्तर आहे तुझं! \n\nसोप्या भाषेत सांगायचं तर, AI Model म्हणजे एक मस्त trained सिस्टीम असते. ती खूप सारा Data बघून त्यातून patterns शिकते आणि मग न चुकता Predictions (अंदाज) करते. \n\nजसं तू Instagram किंवा YouTube वर सतत Memes बघतोस, अन् App तुला तसलेच अजून Memes दाखवायला लागतं... अगदी तसंच! \n\nआहे ना simple? Tension नको घेऊ, पुढच्या वेळी तू नक्की Correct उत्तर देशील!",
+      "explanation_marathi_example": "Arey bro, divasbhar tech momos dhabapun tula lagech samajhta na ki kutlyaa stall cha taste best ahe? Agdi tech kaam aapla AI karto! AI kaahi magic nahi karat; to pan hajaaron examples aani data baghun pattern shikto. Mhanje smart honyasathi tuch nahi, tar AI pan trial-and-error karunch shikto. So tension nako gheu, try karat raha, ek din tu pan pro hoshil!",
+      "explanation_marathi_confused": "अरे भावा! AI model ला तू काय random folder किंवा mobile ची battery समजलास की काय? AI बिचारं स्वतःच म्हणेल, \"एवढा डेटा चाटून, एवढा अभ्यास करून पण मला शेवटी recycle bin बनवून टाकलं रे तुम्ही!\" 😭\n\nAI म्हणजे काय तुझा साधा storage folder नाहीये Bro, तो तर एका भल्यामोठ्या brain असलेल्या super-smart App सारखा आहे, जो सतत शिकत असतो. असा भलताच option निवडशील तर AI ची vibe तर खराबीच होणार ना!\n\nकाही हरकत नाही, concept clear कर आणि पुन्हा Try कर! Next time नक्की Correct उत्तर देशील तू!",
+      "explanation_marathi_takeaway": "अरे भावा! AI ला साधा Folder म्हणतोयस? कसला Wrong Vibe आहे हा! 😂 Folder म्हणजे आपलं साधं कपाट, जिथे आपण फक्त Files साठवून ठेवतो. पण AI म्हणजे एकदम सुपर-स्मार्ट Brain! तो Data स्टडी करतो आणि स्वतःचं डोके चालवतो. पुढच्या वेळी AI ला folder बोललास ना, तर Alexa चिडून तुझी भारी गाणी सोडून एकदम डब्बा गाणी वाजवेल! त्यामुळे Concept clear ठेव आणि Cool बन, समजलं?",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/uploads/mr/pre_recorded_marathi_1792843328386_qhfjb5.wav",
+      "explanation_marathi_speech_script": "अरे भावा, AI model ला काहीपण folder किंवा battery समजलास की काय? AI बिचारं म्हणत असेल, 'एवढा अभ्यास करून शेवटी मला recycle bin बनवलं!' 😭 AI model म्हणजे ॲक्चुअली एक trained system असतं, जे Data बघून patterns शिकतं आणि predictions करतं. जसं तू वेगवेगळे मोमोज खाऊन लगेच ओळखतोस ना की कुठला स्टॉल बेस्ट आहे, तसंच AI हजारो examples बघून pattern शिकतं. पुढच्या वेळी AI ला folder म्हणू नकोस, नाहीतर Alexa रागाने भलतीच गाणी वाजवेल! 😂",
+      "explanation_marathi_audio_duration": 30.08
+    },
+    {
+      "id": "scr_1790636806274_xn5jw",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Show it examples of two objects. Train the model, then test it with a new example.",
+        "marathi": {
+          "text": "टीचेबल मशीनला दोन वस्तूंची उदाहरणं दाखवा. मॉडेलला ट्रेन करा, आणि मग एका नवीन उदाहरणाने त्याची चाचणी घ्या.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806274_xn5jw/mr.mp3",
+          "audioDuration": 0
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806274_xn5jw/hinglish.mp3",
+        "hinglish": {
+          "text": "Show it examples of two objects. Train the model, then test it with a new example.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806274_xn5jw/hinglish.mp3",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "TOOL TO TRY",
+        "heading": "AI Can Learn!",
+        "mediaUrl": "https://i.postimg.cc/VvP6YpsQ/1722919248906.jpg",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "Meet Teachable Machine",
+        "contentBody": "Teachable Machine is a tool by Google that uses AI. You can teach it to recognise objects by showing it examples.",
+        "bottomMessage": "You can see a model learn."
+      },
+      "visualLessonScreen": {
+        "badge": "TOOL TO TRY",
+        "heading": "AI Can Learn!",
+        "mediaUrl": "https://i.postimg.cc/VvP6YpsQ/1722919248906.jpg",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "Meet Teachable Machine",
+        "contentBody": "Teachable Machine is a tool by Google that uses AI. You can teach it to recognise objects by showing it examples.",
+        "bottomMessage": "You can see a model learn."
+      },
+      "explanation_marathi": "टीचेबल मशीनला दोन वस्तूंची उदाहरणं दाखवा. मॉडेलला ट्रेन करा, आणि मग एका नवीन उदाहरणाने त्याची चाचणी घ्या.",
+      "explanation_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806274_xn5jw/hinglish.mp3",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806274_xn5jw/mr.mp3"
+    },
+    {
+      "id": "scr_1790636806275_2pi1r",
+      "type": "c9_true_false",
+      "xpValue": 10,
+      "question": "A trained AI model can use learned patterns on new input.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Bhai, AI model ko tumne rata-toota student samajh liya kya jo naya question dekhke blank ho jayega? 😭😂 AI ka pura point hi yahi hai! Wo training data se patterns seekhta hai taaki naye, unseen inputs par apna dimaag chala sake. Jaise ek baar driving seekhne ke baad tum kisi bhi nayi sadak par gaadi chala sakte ho, waise hi trained AI kaam karta hai. Chalo, ab overthinking band karo aur next question par chakka maaro! 😉",
+        "english": {
+          "text": "That is the whole point of AI! It learns patterns from training data so it can handle new, unseen inputs. Like once you learn driving, you can drive on any new road.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806275_2pi1r/explanation_en.mp3",
+          "audioDuration": 11.36
+        },
+        "marathi": {
+          "text": "अरे भावा, AI मॉडेलला काय तू आपल्या वर्गातल्या रट्टामार पोरासारखं समजलास का, जो नवीन प्रश्न बघताच लगेच ब्लँक होतो? 😭😂 AI म्हणजे काय फक्त उत्तरं घोकणारा स्टुडंट नाहीये Bro! तो डेटामागची मूळ कन्सेप्ट आणि पॅटर्न समजून घेतो. जसं तू एकदा क्रिकेटमध्ये शॉट मारायला शिकलास, की कुठल्याही नवीन बॉलरच्या बॉलवर सिक्स मारू शकतोस... तसंच AI नवीन प्रश्नांना टॅकल करतं. त्यामुळे टेन्शन नको घेऊ, मस्त ट्राय करत राहा! अरे भावा, तू काय AI कडून रट्टा मारायची अपेक्षा करत होतास का? Wrong चाललायस! AI चा अख्खा point च हा आहे, तो जुन्या training data मधून patterns शिकतो, जेणेकरून समोर कोणताही नवीन, unseen input आला ना, तरी तो स्वतःचा brain चालवून तो solve करू शकेल. अगदी आपण exam मध्ये concept समजून पेपर देतो तसंच! त्यामुळे AI वर चिडू नकोस, Chill कर आणि पुन्हा Try कर! काय भावा, AI चं काम समजताना भलताच लॉजिक लावलास हं! पूर्ण Wrong दिशा पकडलीस यार. चल, तुला एकदम सोपा फंडा सांगतो. एकदा तू ड्रायव्हिंग शिकलास, की मग समोर कोणताही नवीन रस्ता असो—हायवे असो वा गल्लीबोळ, तू बिंधास्त गाडी चालवतोस ना? trained AI पण अगदी तसाच काम करतो! एकदा डेटावरून बेसिक गोष्टी शिकला, की त्याला कुठलाही नवीन टास्क द्या, तो भारी हँडल करतो. आहे ना सिंपल? आता Vibe मॅच झाली ना bro? Next time एकदम correct उत्तर देशील, chill मार! अरे भावा! एका छोट्या प्रश्नासाठी एवढा विचार? डोक्याचा पार CPU तापवलास की तू! एवढ्या सोप्या लॉजिकला जास्त ओव्हरथिंक केलं, की करेक्ट आन्सर पण रॉन्ग वाटायला लागतं. जसं मोबाईलमध्ये एकाच वेळी १०-१२ Apps उघडले की फोन हँग होतो, तसाच तुझा मेंदू हँग झालाय. असो, आता जास्त लोड नको घेऊ. चल, ओव्हरथिंकिंग बंद कर आणि पुढच्या Question वर डायरेक्ट सिक्सर मार! 😉",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/uploads/mr/pre_recorded_marathi_1792843587478_si6p7q.wav",
+          "audioDuration": 30
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/audio/pre_recorded_1791232597406_7l6b6h.wav",
+        "hinglish": {
+          "text": "Bhai, AI model ko tumne rata-toota student samajh liya kya jo naya question dekhke blank ho jayega? 😭😂 AI ka pura point hi yahi hai! Wo training data se patterns seekhta hai taaki naye, unseen inputs par apna dimaag chala sake. Jaise ek baar driving seekhne ke baad tum kisi bhi nayi sadak par gaadi chala sakte ho, waise hi trained AI kaam karta hai. Chalo, ab overthinking band karo aur next question par chakka maaro! 😉",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/audio/pre_recorded_1791232597406_7l6b6h.wav",
+          "audioDuration": 26.88
+        },
+        "audioDuration": 26.88
+      },
+      "continueText": "Continue",
+      "correctAnswer": "true",
+      "explanation_concept": "AI ka pura point hi yahi hai! Wo training data se patterns seekhta hai taaki naye, unseen inputs par apna dimaag chala sake.",
+      "explanation_example": "Jaise driving seekhne ke baad tum kisi bhi nayi sadak par gaadi chala sakte ho, waise hi trained AI kaam karta hai.",
+      "explanation_marathi": "अरे भावा, AI मॉडेलला काय तू आपल्या वर्गातल्या रट्टामार पोरासारखं समजलास का, जो नवीन प्रश्न बघताच लगेच ब्लँक होतो? 😭😂 AI म्हणजे काय फक्त उत्तरं घोकणारा स्टुडंट नाहीये Bro! तो डेटामागची मूळ कन्सेप्ट आणि पॅटर्न समजून घेतो. जसं तू एकदा क्रिकेटमध्ये शॉट मारायला शिकलास, की कुठल्याही नवीन बॉलरच्या बॉलवर सिक्स मारू शकतोस... तसंच AI नवीन प्रश्नांना टॅकल करतं. त्यामुळे टेन्शन नको घेऊ, मस्त ट्राय करत राहा! अरे भावा, तू काय AI कडून रट्टा मारायची अपेक्षा करत होतास का? Wrong चाललायस! AI चा अख्खा point च हा आहे, तो जुन्या training data मधून patterns शिकतो, जेणेकरून समोर कोणताही नवीन, unseen input आला ना, तरी तो स्वतःचा brain चालवून तो solve करू शकेल. अगदी आपण exam मध्ये concept समजून पेपर देतो तसंच! त्यामुळे AI वर चिडू नकोस, Chill कर आणि पुन्हा Try कर! काय भावा, AI चं काम समजताना भलताच लॉजिक लावलास हं! पूर्ण Wrong दिशा पकडलीस यार. चल, तुला एकदम सोपा फंडा सांगतो. एकदा तू ड्रायव्हिंग शिकलास, की मग समोर कोणताही नवीन रस्ता असो—हायवे असो वा गल्लीबोळ, तू बिंधास्त गाडी चालवतोस ना? trained AI पण अगदी तसाच काम करतो! एकदा डेटावरून बेसिक गोष्टी शिकला, की त्याला कुठलाही नवीन टास्क द्या, तो भारी हँडल करतो. आहे ना सिंपल? आता Vibe मॅच झाली ना bro? Next time एकदम correct उत्तर देशील, chill मार! अरे भावा! एका छोट्या प्रश्नासाठी एवढा विचार? डोक्याचा पार CPU तापवलास की तू! एवढ्या सोप्या लॉजिकला जास्त ओव्हरथिंक केलं, की करेक्ट आन्सर पण रॉन्ग वाटायला लागतं. जसं मोबाईलमध्ये एकाच वेळी १०-१२ Apps उघडले की फोन हँग होतो, तसाच तुझा मेंदू हँग झालाय. असो, आता जास्त लोड नको घेऊ. चल, ओव्हरथिंकिंग बंद कर आणि पुढच्या Question वर डायरेक्ट सिक्सर मार! 😉",
+      "explanation_confused": "Bhai, AI model ko tumne rata-toota student samajh liya kya jo naya question dekhke blank ho jayega? 😭😂",
+      "explanation_takeaway": "Chalo, ab overthinking band karo aur next question par chakka maaro! 😉",
+      "explanation_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/audio/pre_recorded_1791232597406_7l6b6h.wav",
+      "explanation_speech_script": "Bhai, AI model ko tumne rata-toota student samajh liya kya jo naya question dekhke blank ho jayega? 😭😂 AI ka pura point hi yahi hai! Wo training data se patterns seekhta hai taaki naye, unseen inputs par apna dimaag chala sake. Jaise ek baar driving seekhne ke baad tum kisi bhi nayi sadak par gaadi chala sakte ho, waise hi trained AI kaam karta hai. Chalo, ab overthinking band karo aur next question par chakka maaro! 😉",
+      "explanation_audio_duration": 26.88,
+      "explanation_marathi_concept": "अरे भावा, तू काय AI कडून रट्टा मारायची अपेक्षा करत होतास का? Wrong चाललायस! AI चा अख्खा point च हा आहे, तो जुन्या training data मधून patterns शिकतो, जेणेकरून समोर कोणताही नवीन, unseen input आला ना, तरी तो स्वतःचा brain चालवून तो solve करू शकेल. अगदी आपण exam मध्ये concept समजून पेपर देतो तसंच! त्यामुळे AI वर चिडू नकोस, Chill कर आणि पुन्हा Try कर!",
+      "explanation_marathi_example": "काय भावा, AI चं काम समजताना भलताच लॉजिक लावलास हं! पूर्ण Wrong दिशा पकडलीस यार. चल, तुला एकदम सोपा फंडा सांगतो. एकदा तू ड्रायव्हिंग शिकलास, की मग समोर कोणताही नवीन रस्ता असो—हायवे असो वा गल्लीबोळ, तू बिंधास्त गाडी चालवतोस ना? trained AI पण अगदी तसाच काम करतो! एकदा डेटावरून बेसिक गोष्टी शिकला, की त्याला कुठलाही नवीन टास्क द्या, तो भारी हँडल करतो. आहे ना सिंपल? आता Vibe मॅच झाली ना bro? Next time एकदम correct उत्तर देशील, chill मार!",
+      "explanation_marathi_confused": "अरे भावा, AI मॉडेलला काय तू आपल्या वर्गातल्या रट्टामार पोरासारखं समजलास का, जो नवीन प्रश्न बघताच लगेच ब्लँक होतो? 😭😂 AI म्हणजे काय फक्त उत्तरं घोकणारा स्टुडंट नाहीये Bro! तो डेटामागची मूळ कन्सेप्ट आणि पॅटर्न समजून घेतो. जसं तू एकदा क्रिकेटमध्ये शॉट मारायला शिकलास, की कुठल्याही नवीन बॉलरच्या बॉलवर सिक्स मारू शकतोस... तसंच AI नवीन प्रश्नांना टॅकल करतं. त्यामुळे टेन्शन नको घेऊ, मस्त ट्राय करत राहा!",
+      "explanation_marathi_takeaway": "अरे भावा! एका छोट्या प्रश्नासाठी एवढा विचार? डोक्याचा पार CPU तापवलास की तू! एवढ्या सोप्या लॉजिकला जास्त ओव्हरथिंक केलं, की करेक्ट आन्सर पण रॉन्ग वाटायला लागतं. जसं मोबाईलमध्ये एकाच वेळी १०-१२ Apps उघडले की फोन हँग होतो, तसाच तुझा मेंदू हँग झालाय. असो, आता जास्त लोड नको घेऊ. चल, ओव्हरथिंकिंग बंद कर आणि पुढच्या Question वर डायरेक्ट सिक्सर मार! 😉",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/uploads/mr/pre_recorded_marathi_1792843587478_si6p7q.wav",
+      "explanation_marathi_speech_script": "भावा, AI मॉडेलला तू काय तो पाठांतर करणारा रट्टू पोपट समजलास का, जो नवीन question बघून पार blank होईल? 😭😂 अरे AI चा पूर्ण point च हा आहे! तो training data मधून patterns शिकतो, जेणेकरून नवीन unseen inputs वर पण स्वतःचं दिमाग चालवू शकेल. जसं एकदा driving शिकल्यावर तू कोणत्याही नवीन रस्त्यावर गाडी चालवू शकतोस, तसंच trained AI काम करतं. चला, आता overthinking बंद कर आणि पुढच्या question वर डायरेक्ट सिक्सर मार! 😉",
+      "explanation_marathi_audio_duration": 30
+    },
+    {
+      "id": "scr_1790636806276_j1sf3",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "She uses patterns learned from earlier examples to work with new information.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "HOW AI HELPS",
+        "quote": "\"I learned from many examples.\"",
+        "heading": "Jadoo does not remember one fixed answer",
+        "mediaUrl": "https://i.postimg.cc/50BJm01N/e0aed8c3-a862-42eb-8183-ebb5003f5626.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Story Time",
+        "contentBody": "She uses patterns learned from earlier examples to work with new information.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "That is what my model does."
+      },
+      "visualLessonScreen": {
+        "badge": "HOW AI HELPS",
+        "quote": "\"I learned from many examples.\"",
+        "heading": "Jadoo does not remember one fixed answer",
+        "mediaUrl": "https://i.postimg.cc/50BJm01N/e0aed8c3-a862-42eb-8183-ebb5003f5626.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Story Time",
+        "contentBody": "She uses patterns learned from earlier examples to work with new information.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "That is what my model does."
+      }
+    },
+    {
+      "id": "scr_1790636806277_7e7hb",
+      "type": "c1_multiple_choice",
+      "options": [
+        "Forgets what it learned",
+        "Starts learning everything from zero",
+        "Uses what it learned from examples",
+        "Stops working when it sees something new"
+      ],
+      "xpValue": 10,
+      "question": "What does a trained AI model do with new information?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "A trained model keeps the patterns it learned from examples and uses them on the new information. It does not forget, start again from zero, or stop just because something is new.",
+        "english": {
+          "text": "A trained model keeps the patterns it learned from examples and uses them on the new information. It does not forget, start again from zero, or stop just because something is new.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806277_7e7hb/explanation_en.mp3",
+          "audioDuration": 11.52
+        },
+        "marathi": {
+          "text": "प्रशिक्षित model उदाहरणांमधून शिकलेले patterns लक्षात ठेवतो आणि नवीन माहितीवर वापरतो. तो विसरत नाही, शून्यापासून सुरू करत नाही आणि काही नवीन दिसले म्हणून थांबतही नाही.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806277_7e7hb/explanation_mr.mp3",
+          "audioDuration": 12.48
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806277_7e7hb/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Trained model examples se seekhe hue patterns ko yaad rakhta hai aur naye information par use karta hai. Wo bhoolta nahi, zero se shuru nahi karta, aur kuch naya dekhkar rukta bhi nahi.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806277_7e7hb/explanation_hinglish.mp3",
+          "audioDuration": 11.08
+        },
+        "audioDuration": 11.08
+      },
+      "continueText": "Continue",
+      "correctAnswer": "Uses what it learned from examples",
+      "mascotMessage": "Nice! 🎯",
+      "explanation_concept": "A trained model keeps the patterns it learned from examples and uses them on the new information. It does not forget, start again from zero, or stop just because something is new.",
+      "explanation_example": "Like using what you studied to answer a new exam question.",
+      "explanation_marathi": "प्रशिक्षित model उदाहरणांमधून शिकलेले patterns लक्षात ठेवतो आणि नवीन माहितीवर वापरतो. तो विसरत नाही, शून्यापासून सुरू करत नाही आणि काही नवीन दिसले म्हणून थांबतही नाही.",
+      "explanation_confused": "Think about what this lesson just taught.",
+      "explanation_speech_script": "Trained model examples se seekhe hue patterns ko yaad rakhta hai aur naye information par use karta hai. Wo bhoolta nahi, zero se shuru nahi karta, aur kuch naya dekhkar rukta bhi nahi.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806277_7e7hb/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "प्रशिक्षित model उदाहरणांमधून शिकलेले patterns लक्षात ठेवतो आणि नवीन माहितीवर वापरतो. तो विसरत नाही, शून्यापासून सुरू करत नाही आणि काही नवीन दिसले म्हणून थांबतही नाही.",
+      "explanation_marathi_audio_duration": 12.48
+    },
+    {
+      "id": "scr_1790636806278_am31l",
+      "type": "c4_concept_matcher",
+      "pairs": [
+        {
+          "left": "Training examples",
+          "right": "Examples used to learn"
+        },
+        {
+          "left": "Model",
+          "right": "Uses learned patterns"
+        },
+        {
+          "left": "New input",
+          "right": "Fresh information for the model"
+        }
+      ],
+      "xpValue": 15,
+      "question": "Match the model idea to its role.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Training examples are what the model learns from. The model is the part that uses the learned patterns. New input is fresh information the model has not seen before.",
+        "english": {
+          "text": "Training examples are what the model learns from. The model is the part that uses the learned patterns. New input is fresh information the model has not seen before.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806278_am31l/explanation_en.mp3",
+          "audioDuration": 10.6
+        },
+        "marathi": {
+          "text": "Training examples म्हणजे ज्यातून model शिकतो. Model हा भाग शिकलेले patterns वापरतो. आणि new input म्हणजे model ने आधी न पाहिलेली नवीन माहिती.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806278_am31l/explanation_mr.mp3",
+          "audioDuration": 10.64
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806278_am31l/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Training examples wo hain jinse model seekhta hai. Model wo hissa hai jo seekhe hue patterns use karta hai. Aur new input wo fresh information hai jo model ne pehle nahi dekhi.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806278_am31l/explanation_hinglish.mp3",
+          "audioDuration": 9.67
+        },
+        "audioDuration": 9.67
+      },
+      "continueText": "Continue",
+      "explanation_concept": "Training examples are what the model learns from. The model is the part that uses the learned patterns. New input is fresh information the model has not seen before.",
+      "explanation_example": "Teachable Machine: your photos are training examples, the trained model guesses, and a new photo is new input.",
+      "explanation_marathi": "Training examples म्हणजे ज्यातून model शिकतो. Model हा भाग शिकलेले patterns वापरतो. आणि new input म्हणजे model ने आधी न पाहिलेली नवीन माहिती.",
+      "explanation_confused": "Think about what this lesson just taught.",
+      "explanation_speech_script": "Training examples wo hain jinse model seekhta hai. Model wo hissa hai jo seekhe hue patterns use karta hai. Aur new input wo fresh information hai jo model ne pehle nahi dekhi.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806278_am31l/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "Training examples म्हणजे ज्यातून model शिकतो. Model हा भाग शिकलेले patterns वापरतो. आणि new input म्हणजे model ने आधी न पाहिलेली नवीन माहिती.",
+      "explanation_marathi_audio_duration": 10.64
+    },
+    {
+      "id": "scr_1790636806279_zl3l3",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "I ask Jadoo to find my school group. She says, “I can help, but I need to know what is around you.”",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "TEAMWORK",
+        "quote": "\"Can you help me find my group?\"",
+        "heading": "I Ask for Help",
+        "mediaUrl": "https://i.postimg.cc/FK08MB6j/bd7cc2cb-5480-49bc-85d5-fcd5b4af8dcc.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "contentBody": "I ask Jadoo to find my school group. She says, “I can help, but I need to know what is around you.”",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Jadoo needs more information."
+      },
+      "visualLessonScreen": {
+        "badge": "TEAMWORK",
+        "quote": "\"Can you help me find my group?\"",
+        "heading": "I Ask for Help",
+        "mediaUrl": "https://i.postimg.cc/FK08MB6j/bd7cc2cb-5480-49bc-85d5-fcd5b4af8dcc.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "contentBody": "I ask Jadoo to find my school group. She says, “I can help, but I need to know what is around you.”",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Jadoo needs more information."
+      }
+    },
+    {
+      "id": "scr_1790636806280_90aqs",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "A model receives input, uses learned patterns, and produces an output such as a label, prediction, or recommendation.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "REMEMBER",
+        "heading": "A Model Makes a Result",
+        "mediaUrl": "https://i.postimg.cc/j26zKzTY/1a1dc48b-e8de-421e-896d-f8b8cb411018.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "contentBody": "A model receives input, uses learned patterns, and produces an output such as a label, prediction, or recommendation.",
+        "bottomMessage": "Input → Model → Output"
+      },
+      "visualLessonScreen": {
+        "badge": "REMEMBER",
+        "heading": "A Model Makes a Result",
+        "mediaUrl": "https://i.postimg.cc/j26zKzTY/1a1dc48b-e8de-421e-896d-f8b8cb411018.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "contentBody": "A model receives input, uses learned patterns, and produces an output such as a label, prediction, or recommendation.",
+        "bottomMessage": "Input → Model → Output"
+      }
+    },
+    {
+      "id": "scr_1790636806281_wtg7a",
+      "type": "c2_fill_in_blank",
+      "options": [
+        "output",
+        "input",
+        "examples",
+        "training"
+      ],
+      "xpValue": 10,
+      "question": "Complete the idea: New input → AI model → useful [BLANK].",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "A model takes input, uses its learned patterns, and produces an output, such as a label, prediction or recommendation. Input goes in; the useful thing that comes out is the output.",
+        "english": {
+          "text": "A model takes input, uses its learned patterns, and produces an output, such as a label, prediction or recommendation. Input goes in; the useful thing that comes out is the output.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806281_wtg7a/explanation_en.mp3",
+          "audioDuration": 13.64
+        },
+        "marathi": {
+          "text": "Model input घेतो, शिकलेले patterns वापरतो आणि output देतो, जसे label, अंदाज किंवा सूचना. आत जाते ते input आणि बाहेर येणारी उपयोगी गोष्ट म्हणजे output.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806281_wtg7a/explanation_mr.mp3",
+          "audioDuration": 12.92
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806281_wtg7a/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Model input leta hai, seekhe hue patterns use karta hai, aur output deta hai, jaise label, prediction ya recommendation. Input andar jaata hai, aur jo useful cheez bahar aati hai wo output hai.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806281_wtg7a/explanation_hinglish.mp3",
+          "audioDuration": 13.2
+        },
+        "audioDuration": 13.2
+      },
+      "continueText": "Continue",
+      "correctAnswer": "output",
+      "mascotMessage": "Nice! 🎯",
+      "explanation_concept": "A model takes input, uses its learned patterns, and produces an output, such as a label, prediction or recommendation. Input goes in; the useful thing that comes out is the output.",
+      "explanation_example": "Input → Model → Output",
+      "explanation_marathi": "Model input घेतो, शिकलेले patterns वापरतो आणि output देतो, जसे label, अंदाज किंवा सूचना. आत जाते ते input आणि बाहेर येणारी उपयोगी गोष्ट म्हणजे output.",
+      "explanation_confused": "Think about what this lesson just taught.",
+      "explanation_speech_script": "Model input leta hai, seekhe hue patterns use karta hai, aur output deta hai, jaise label, prediction ya recommendation. Input andar jaata hai, aur jo useful cheez bahar aati hai wo output hai.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806281_wtg7a/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "Model input घेतो, शिकलेले patterns वापरतो आणि output देतो, जसे label, अंदाज किंवा सूचना. आत जाते ते input आणि बाहेर येणारी उपयोगी गोष्ट म्हणजे output.",
+      "explanation_marathi_audio_duration": 12.92
+    },
+    {
+      "id": "scr_1790636806282_lfq3f",
+      "type": "c1_multiple_choice",
+      "options": [
+        "Make a useful prediction",
+        "Forget training",
+        "Turn off the camera",
+        "Randomly rename it"
+      ],
+      "xpValue": 10,
+      "question": "A model sees a new animal photo after training on many animal examples. What can it do?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Arey yaar... photo dekhte hi model camera band kar dega? Wo tumhare online class ka backbencher nahi hai jo test dekh kar camera off kar le! 😭😂 Bhai, AI ko training isiliye milti hai taaki naya photo dekh ke wo predict kar sake ki wo kya hai. Jaise bachpan mein bahut saare dogs dekhne ke baad, naya dog dekh ke tum use 'billi' toh nahi bolte na! Bas wahi dimaag AI ke paas bhi hai. Chalo, ab agla question dhyan se padhna aur please camera off mat kar dena! 😉",
+        "english": {
+          "text": "AI gets training so that when it sees a new photo, it can predict what it is. Like after seeing many dogs as a kid, you can recognise a new dog without calling it a cat.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806282_lfq3f/explanation_en.mp3",
+          "audioDuration": 11.64
+        },
+        "marathi": {
+          "text": "अरे भावा! AI काय तुझा जुना मोबाईल आहे का, जो नवीन फोटो बघून थेट बंदच पडेल? 🤦‍♂️ अरे यार, AI Model ला जेव्हा आपण भरपूर फोटो दाखवून मस्त ट्रेनिंग देतो, तेव्हा ते नवीन फोटो बघून तो प्राणी कोणता आहे याचं अगदी सही Prediction करू शकतं! जसं तू दिवसभर Instagram वर कुत्र्याचे रील्स बघितल्यावर गल्लीतल्या कुत्र्याला लगेच ओळखतोस, तसंच AI काम करतं! चल आता जास्त ओव्हरकॉन्फिडन्स नको दाखवू, पुढचा प्रश्न लगेच फोडूया! 😉",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/uploads/mr/pre_recorded_marathi_1792844252622_e15tjx.wav",
+          "audioDuration": 28.32
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806282_lfq3f/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Model ko training isliye milti hai taaki naya photo dekh kar wo predict kar sake ki wo kya hai. Jaise bahut saare dogs dekhne ke baad tum naye dog ko bhi pehchan lete ho.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806282_lfq3f/explanation_hinglish.mp3",
+          "audioDuration": 10.28
+        },
+        "audioDuration": 10.28
+      },
+      "continueText": "Continue",
+      "correctAnswer": "Make a useful prediction",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "Bhai, AI ko training isiliye milti hai taaki naya photo dekh ke wo predict kar sake ki wo kya hai. Uska kaam hi prediction banana hai.",
+      "explanation_example": "Jaise bachpan mein bahut saare dogs dekhne ke baad, naya dog dekh ke tum use 'billi' nahi bolte, bas wahi dimaag AI ke paas bhi hai!",
+      "explanation_marathi": "अरे भावा! AI काय तुझा जुना मोबाईल आहे का, जो नवीन फोटो बघून थेट बंदच पडेल? 🤦‍♂️ अरे यार, AI Model ला जेव्हा आपण भरपूर फोटो दाखवून मस्त ट्रेनिंग देतो, तेव्हा ते नवीन फोटो बघून तो प्राणी कोणता आहे याचं अगदी सही Prediction करू शकतं! जसं तू दिवसभर Instagram वर कुत्र्याचे रील्स बघितल्यावर गल्लीतल्या कुत्र्याला लगेच ओळखतोस, तसंच AI काम करतं! चल आता जास्त ओव्हरकॉन्फिडन्स नको दाखवू, पुढचा प्रश्न लगेच फोडूया! 😉",
+      "explanation_confused": "Arey yaar... photo dekhte hi model camera band kar dega? Wo tumhare online class ka backbencher nahi hai jo test dekh kar camera off kar le! 😭😂",
+      "explanation_takeaway": "Chalo, ab agla question dhyan se padhna aur please camera off mat kar dena! 😉",
+      "explanation_speech_script": "Model ko training isliye milti hai taaki naya photo dekh kar wo predict kar sake ki wo kya hai. Jaise bahut saare dogs dekhne ke baad tum naye dog ko bhi pehchan lete ho.",
+      "explanation_marathi_concept": "AI Model ला जेव्हा आपण भरपूर फोटो दाखवून मस्त ट्रेनिंग देतो, तेव्हा ते नवीन फोटो बघून तो प्राणी कोणता आहे याचं अगदी सही Prediction करू शकतं.",
+      "explanation_marathi_example": "जसं तू दिवसभर Instagram वर कुत्र्याचे रील्स बघितल्यावर गल्लीतल्या कुत्र्याला लगेच ओळखतोस, तसंच AI काम करतं! 🐶",
+      "explanation_marathi_confused": "अरे भावा! AI काय तुझा जुना मोबाईल आहे का, जो नवीन फोटो बघून थेट बंदच पडेल? 🤦‍♂️",
+      "explanation_marathi_takeaway": "चल आता जास्त ओव्हरकॉन्फिडन्स नको दाखवू, पुढचा प्रश्न लगेच फोडूया! 😉",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/uploads/mr/pre_recorded_marathi_1792844252622_e15tjx.wav",
+      "explanation_marathi_speech_script": "अरे भावा! AI काय तुझा जुना मोबाईल आहे का, जो नवीन फोटो बघून थेट बंदच पडेल? 🤦‍♂️ अरे यार, AI Model ला जेव्हा आपण भरपूर फोटो दाखवून मस्त ट्रेनिंग देतो, तेव्हा ते नवीन फोटो बघून तो प्राणी कोणता आहे याचं अगदी सही Prediction करू शकतं! जसं तू दिवसभर Instagram वर कुत्र्याचे रील्स बघितल्यावर गल्लीतल्या कुत्र्याला लगेच ओळखतोस, तसंच AI काम करतं! चल आता जास्त ओव्हरकॉन्फिडन्स नको दाखवू, पुढचा प्रश्न लगेच फोडूया! 😉",
+      "explanation_marathi_audio_duration": 28.32
+    },
+    {
+      "id": "scr_1790636806283_0rs9y",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "I hear a voice behind the trees. Jadoo lights up. I still cannot see who it is.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "CLIFFHANGER",
+        "quote": "\"Did you hear that?\"",
+        "heading": "Someone Is Nearby",
+        "mediaUrl": "https://i.postimg.cc/P57vg6Dz/d04ad1e4-ae7b-4df5-bd54-690c3f3c735c.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Mystery continues",
+        "contentBody": "I hear a voice behind the trees. Jadoo lights up. I still cannot see who it is.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Someone else may be out here."
+      },
+      "visualLessonScreen": {
+        "badge": "CLIFFHANGER",
+        "quote": "\"Did you hear that?\"",
+        "heading": "Someone Is Nearby",
+        "mediaUrl": "https://i.postimg.cc/P57vg6Dz/d04ad1e4-ae7b-4df5-bd54-690c3f3c735c.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Mystery continues",
+        "contentBody": "I hear a voice behind the trees. Jadoo lights up. I still cannot see who it is.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Someone else may be out here."
+      }
+    },
+    {
+      "id": "scr_1790636806284_lneti",
+      "type": "c1_multiple_choice",
+      "options": [
+        "More information about what is around us",
+        "Nothing, because AI already knows everything",
+        "Just a quick random guess",
+        "Only the time of day"
+      ],
+      "xpValue": 10,
+      "question": "I hear a voice but cannot see who it is. What does Jadoo need before she can help me find out?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Jadoo just told me she needs to know what is around us. AI does not know things by magic; it needs information (like a picture or a clear sound) before it can give a useful answer.",
+        "english": {
+          "text": "Jadoo just told me she needs to know what is around us. AI does not know things by magic; it needs information (like a picture or a clear sound) before it can give a useful answer.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806284_lneti/explanation_en.mp3",
+          "audioDuration": 11.72
+        },
+        "marathi": {
+          "text": "Jadoo ने आताच सांगितले की तिला आपल्या आजूबाजूला काय आहे ते जाणून घ्यायचे आहे. AI जादूने काही जाणत नाही; त्याला आधी माहिती लागते, जसे चित्र किंवा स्पष्ट आवाज, मगच तो उपयोगी उत्तर देऊ शकतो.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806284_lneti/explanation_mr.mp3",
+          "audioDuration": 13.2
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806284_lneti/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Jadoo ne abhi bataya ki use jaanna hai hamare aas-paas kya hai. AI jaadu se nahi jaanta; use pehle information chahiye, jaise ek picture ya saaf awaaz, tabhi wo kaam ka jawab de sakti hai.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806284_lneti/explanation_hinglish.mp3",
+          "audioDuration": 12.32
+        },
+        "audioDuration": 12.32
+      },
+      "continueText": "Continue",
+      "correctAnswer": "More information about what is around us",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "Jadoo just told me she needs to know what is around us. AI does not know things by magic; it needs information (like a picture or a clear sound) before it can give a useful answer.",
+      "explanation_example": "AI needs input before it can give an output.",
+      "explanation_marathi": "Jadoo ने आताच सांगितले की तिला आपल्या आजूबाजूला काय आहे ते जाणून घ्यायचे आहे. AI जादूने काही जाणत नाही; त्याला आधी माहिती लागते, जसे चित्र किंवा स्पष्ट आवाज, मगच तो उपयोगी उत्तर देऊ शकतो.",
+      "explanation_confused": "Think about what this lesson just taught.",
+      "explanation_speech_script": "Jadoo ne abhi bataya ki use jaanna hai hamare aas-paas kya hai. AI jaadu se nahi jaanta; use pehle information chahiye, jaise ek picture ya saaf awaaz, tabhi wo kaam ka jawab de sakti hai.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806169/scr_1790636806284_lneti/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "Jadoo ने आताच सांगितले की तिला आपल्या आजूबाजूला काय आहे ते जाणून घ्यायचे आहे. AI जादूने काही जाणत नाही; त्याला आधी माहिती लागते, जसे चित्र किंवा स्पष्ट आवाज, मगच तो उपयोगी उत्तर देऊ शकतो.",
+      "explanation_marathi_audio_duration": 13.2
+    }
+  ]
+}

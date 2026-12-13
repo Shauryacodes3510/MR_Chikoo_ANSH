@@ -1,0 +1,641 @@
+{
+  "id": "les_806176",
+  "title": "Almost There",
+  "challenges": [
+    {
+      "id": "scr_1790636806869_i1uut",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "I hear voices ahead. I want to run toward them, but Jadoo tells me to check the clues first.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "LESSON 8",
+        "quote": "\"That sounds like our group... I think.\"",
+        "heading": "Almost There",
+        "mediaUrl": "https://i.postimg.cc/jj6QZ36y/df46b239-e5f1-43f1-bcd9-5b6770a70aa8.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "Chikoo's Story",
+        "contentBody": "I hear voices ahead. I want to run toward them, but Jadoo tells me to check the clues first.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "We are close."
+      },
+      "audioNarrations": {
+        "en": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806176/scr_1790636806869_i1uut/en.mp3",
+          "hash": "9kltc1",
+          "text": "Chikoo hears voices up ahead and wants to rush toward them, but Jadoo reminds him to check the clues first.",
+          "status": "ready",
+          "voiceId": "Puck",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "updatedAt": "2026-10-29T18:56:03.475Z",
+          "errorMessage": null
+        },
+        "english": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806176/scr_1790636806869_i1uut/en.mp3",
+          "hash": "9kltc1",
+          "text": "Chikoo hears voices up ahead and wants to rush toward them, but Jadoo reminds him to check the clues first.",
+          "status": "ready",
+          "voiceId": "Puck",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "updatedAt": "2026-10-29T18:56:03.475Z",
+          "errorMessage": null
+        }
+      },
+      "visualLessonScreen": {
+        "badge": "LESSON 8",
+        "quote": "\"That sounds like our group... I think.\"",
+        "heading": "Almost There",
+        "mediaUrl": "https://i.postimg.cc/jj6QZ36y/df46b239-e5f1-43f1-bcd9-5b6770a70aa8.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "Chikoo's Story",
+        "contentBody": "I hear voices ahead. I want to run toward them, but Jadoo tells me to check the clues first.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "We are close."
+      }
+    },
+    {
+      "id": "scr_1790636806870_ofh6g",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "I used data to understand the jungle, algorithms to plan, training to learn patterns, pattern recognition to spot clues, and rules to choose actions.",
+        "marathi": {
+          "text": "",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioUrl": "",
+        "hinglish": {
+          "text": "I used data to understand the jungle, algorithms to plan, training to learn patterns, pattern recognition to spot clues, and rules to choose actions.",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "STORY → CONCEPT",
+        "quote": "\"We used everything we learned.\"",
+        "heading": "Small AI Ideas Can Work Together",
+        "mediaUrl": "https://i.postimg.cc/66DssyJc/4946664a-d488-403e-a689-7f4cad055bc1.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "Putting It Together",
+        "contentBody": "I used data to understand the jungle, algorithms to plan, training to learn patterns, pattern recognition to spot clues, and rules to choose actions.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "Now I see the full picture."
+      },
+      "visualLessonScreen": {
+        "badge": "STORY → CONCEPT",
+        "quote": "\"We used everything we learned.\"",
+        "heading": "Small AI Ideas Can Work Together",
+        "mediaUrl": "https://i.postimg.cc/66DssyJc/4946664a-d488-403e-a689-7f4cad055bc1.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "Putting It Together",
+        "contentBody": "I used data to understand the jungle, algorithms to plan, training to learn patterns, pattern recognition to spot clues, and rules to choose actions.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "Now I see the full picture."
+      }
+    },
+    {
+      "id": "scr_1790636806871_9tbd6",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "A simple AI workflow can look like: input → processing → result. Different AI systems add learning, feedback, tools, or human checks.",
+        "marathi": {
+          "text": "",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioUrl": "",
+        "hinglish": {
+          "text": "A simple AI workflow can look like: input → processing → result. Different AI systems add learning, feedback, tools, or human checks.",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "NEW CONCEPT",
+        "heading": "From Input to Action",
+        "mediaUrl": "https://i.postimg.cc/zBBbKxxN/0e815bfb-d474-425a-ae50-fa2f7fb7db42.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "New AI Idea",
+        "contentBody": "A simple AI workflow can look like: input → processing → result. Different AI systems add learning, feedback, tools, or human checks.",
+        "bottomMessage": "Input → process → result"
+      },
+      "visualLessonScreen": {
+        "badge": "NEW CONCEPT",
+        "heading": "From Input to Action",
+        "mediaUrl": "https://i.postimg.cc/zBBbKxxN/0e815bfb-d474-425a-ae50-fa2f7fb7db42.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "New AI Idea",
+        "contentBody": "A simple AI workflow can look like: input → processing → result. Different AI systems add learning, feedback, tools, or human checks.",
+        "bottomMessage": "Input → process → result"
+      }
+    },
+    {
+      "id": "scr_1790636806872_j6yye",
+      "type": "c2_fill_in_blank",
+      "options": [
+        "input",
+        "a guess",
+        "an output",
+        "a rule"
+      ],
+      "xpValue": 10,
+      "question": "A simple AI workflow can start with [BLANK] and end with a result.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Input is information given to a system so it can process it and produce a result.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "input",
+      "mascotMessage": "Nice! 🎯",
+      "explanation_concept": "Input is information given to a system so it can process it and produce a result.",
+      "explanation_example": "",
+      "explanation_confused": "Think about the concept you just learned.",
+      "explanation_takeaway": "",
+      "explanation_speech_script": "Input is information given to a system so it can process it and produce a result."
+    },
+    {
+      "id": "scr_1790636806873_l3rj1",
+      "type": "c1_multiple_choice",
+      "options": [
+        "Data about the jungle",
+        "A random guess",
+        "A finished answer",
+        "A faster processor"
+      ],
+      "xpValue": 10,
+      "question": "What did Jadoo need first before making useful decisions?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Data gives the system information to work with.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "Data about the jungle",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "Data gives the system information to work with.",
+      "explanation_example": "Useful information comes before useful decisions.",
+      "explanation_confused": "Connect the choice to the concept just taught.",
+      "explanation_takeaway": "",
+      "explanation_speech_script": ""
+    },
+    {
+      "id": "scr_1790636806874_1x7wh",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Create: IF a new form response arrives, THEN send a notification. This turns a condition into a real automated action.",
+        "marathi": {
+          "text": "झॅपियरच्या मदतीने तुम्ही एक नियम तयार करू शकता: जर नवीन फॉर्मचा प्रतिसाद आला, तर एक नोटिफिकेशन पाठवा. यामुळे एका साध्या अटीचे रूपांतर थेट स्वयंचलित क्रियेमध्ये होते!",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806176/scr_1790636806874_1x7wh/mr.mp3",
+          "audioDuration": 0
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806176/scr_1790636806874_1x7wh/hinglish.mp3",
+        "hinglish": {
+          "text": "Create: IF a new form response arrives, THEN send a notification. This turns a condition into a real automated action.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806176/scr_1790636806874_1x7wh/hinglish.mp3",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "TOOL TO TRY",
+        "heading": "Zapier",
+        "mediaUrl": "https://i.postimg.cc/nLSLJPgC/b10dc74e91279d8bcd07adf6e909d508.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "See rules become workflows",
+        "contentBody": "Create: IF a new form response arrives, THEN send a notification. This turns a condition into a real automated action.",
+        "bottomMessage": "IF → THEN → action"
+      },
+      "visualLessonScreen": {
+        "badge": "TOOL TO TRY",
+        "heading": "Zapier",
+        "mediaUrl": "https://i.postimg.cc/nLSLJPgC/b10dc74e91279d8bcd07adf6e909d508.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "See rules become workflows",
+        "contentBody": "Create: IF a new form response arrives, THEN send a notification. This turns a condition into a real automated action.",
+        "bottomMessage": "IF → THEN → action"
+      },
+      "explanation_marathi": "झॅपियरच्या मदतीने तुम्ही एक नियम तयार करू शकता: जर नवीन फॉर्मचा प्रतिसाद आला, तर एक नोटिफिकेशन पाठवा. यामुळे एका साध्या अटीचे रूपांतर थेट स्वयंचलित क्रियेमध्ये होते!",
+      "explanation_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806176/scr_1790636806874_1x7wh/hinglish.mp3",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806176/scr_1790636806874_1x7wh/mr.mp3"
+    },
+    {
+      "id": "scr_1790636806875_3m2tk",
+      "type": "c4_concept_matcher",
+      "pairs": [
+        {
+          "left": "Useful information",
+          "right": "Data"
+        },
+        {
+          "left": "Ordered steps",
+          "right": "Algorithm"
+        },
+        {
+          "left": "Learn from examples",
+          "right": "Training"
+        },
+        {
+          "left": "Repeated structure",
+          "right": "Pattern recognition"
+        },
+        {
+          "left": "Condition → action",
+          "right": "If–then rule"
+        }
+      ],
+      "xpValue": 15,
+      "question": "Match each description to its Unit 1 idea.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Data is useful information, an algorithm is a set of ordered steps, training is learning from examples, pattern recognition finds repeated structure, and an if–then rule turns a condition into an action.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "explanation_concept": "Data is useful information, an algorithm is a set of ordered steps, training is learning from examples, pattern recognition finds repeated structure, and an if–then rule turns a condition into an action.",
+      "explanation_confused": "Think about what this lesson just taught.",
+      "explanation_speech_script": "Data is useful information, an algorithm is a set of ordered steps, training is learning from examples, pattern recognition finds repeated structure, and an if–then rule turns a condition into an action."
+    },
+    {
+      "id": "scr_1790636806876_9jep2",
+      "type": "c16_eliminate_wrong",
+      "options": [
+        {
+          "id": "opt_w1fix_18_8_1",
+          "text": "Input",
+          "isCorrect": true
+        },
+        {
+          "id": "opt_w1fix_18_8_2",
+          "text": "Process",
+          "isCorrect": true
+        },
+        {
+          "id": "opt_w1fix_18_8_3",
+          "text": "Result",
+          "isCorrect": true
+        },
+        {
+          "id": "opt_w1fix_18_8_4",
+          "text": "Random guessing with no information",
+          "isCorrect": false
+        }
+      ],
+      "xpValue": 10,
+      "question": "Cross out the step that does NOT belong in the basic AI workflow.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "The basic AI workflow is input → process → result. Random guessing with no information skips the input and the processing, so it does not belong.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "mascotMessage": "Nice! 🎯",
+      "explanation_concept": "The basic AI workflow is input → process → result. Random guessing with no information skips the input and the processing, so it does not belong.",
+      "explanation_confused": "Think about what this lesson just taught.",
+      "explanation_speech_script": "The basic AI workflow is input → process → result. Random guessing with no information skips the input and the processing, so it does not belong."
+    },
+    {
+      "id": "scr_1790636806877_hx4yu",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "I move toward the voices with Minkuu. We keep checking clues instead of assuming we are already safe.",
+        "marathi": {
+          "text": "",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioUrl": "",
+        "hinglish": {
+          "text": "I move toward the voices with Minkuu. We keep checking clues instead of assuming we are already safe.",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "FOLLOW THE VOICES",
+        "quote": "\"Let’s keep going.\"",
+        "heading": "Toward the Group",
+        "mediaUrl": "https://i.postimg.cc/PxPbTfsg/7c4ebebd-70dd-4ee7-9f6c-cb6dbcf54bfb.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "Chikoo's Story",
+        "contentBody": "I move toward the voices with Minkuu. We keep checking clues instead of assuming we are already safe.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "The voices are closer."
+      },
+      "visualLessonScreen": {
+        "badge": "FOLLOW THE VOICES",
+        "quote": "\"Let’s keep going.\"",
+        "heading": "Toward the Group",
+        "mediaUrl": "https://i.postimg.cc/PxPbTfsg/7c4ebebd-70dd-4ee7-9f6c-cb6dbcf54bfb.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "Chikoo's Story",
+        "contentBody": "I move toward the voices with Minkuu. We keep checking clues instead of assuming we are already safe.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "The voices are closer."
+      }
+    },
+    {
+      "id": "scr_1790636806878_poivf",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "The trees become thinner. I can almost see the group — but a tiny blue light flashes beside the path.",
+        "marathi": {
+          "text": "",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioUrl": "",
+        "hinglish": {
+          "text": "The trees become thinner. I can almost see the group — but a tiny blue light flashes beside the path.",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "NEARLY HOME",
+        "quote": "\"What is that light?\"",
+        "heading": "The Trees Thin Out",
+        "mediaUrl": "https://i.postimg.cc/yYzRrydJ/4d791bbd-1317-4b25-aa36-4a9534b5090b.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "A new sight",
+        "contentBody": "The trees become thinner. I can almost see the group — but a tiny blue light flashes beside the path.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "The mystery is still alive."
+      },
+      "visualLessonScreen": {
+        "badge": "NEARLY HOME",
+        "quote": "\"What is that light?\"",
+        "heading": "The Trees Thin Out",
+        "mediaUrl": "https://i.postimg.cc/yYzRrydJ/4d791bbd-1317-4b25-aa36-4a9534b5090b.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "A new sight",
+        "contentBody": "The trees become thinner. I can almost see the group — but a tiny blue light flashes beside the path.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "The mystery is still alive."
+      }
+    },
+    {
+      "id": "scr_1790636806879_39els",
+      "type": "c1_multiple_choice",
+      "options": [
+        "Useful evidence can improve a decision",
+        "AI never needs evidence",
+        "Every guess is correct",
+        "Rules are always perfect"
+      ],
+      "xpValue": 10,
+      "question": "Why is checking information important before acting?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Checking helps avoid acting on a weak or wrong clue.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "Useful evidence can improve a decision",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "Checking helps avoid acting on a weak or wrong clue.",
+      "explanation_example": "Good decisions depend on useful information.",
+      "explanation_confused": "Connect the choice to the concept just taught.",
+      "explanation_takeaway": "",
+      "explanation_speech_script": ""
+    },
+    {
+      "id": "scr_1790636806880_gxz01",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "AI uses data. Algorithms organise steps. Training helps models learn patterns from examples. Pattern recognition finds useful repeated details. If–then rules connect conditions to actions.",
+        "marathi": {
+          "text": "",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioUrl": "",
+        "hinglish": {
+          "text": "AI uses data. Algorithms organise steps. Training helps models learn patterns from examples. Pattern recognition finds useful repeated details. If–then rules connect conditions to actions.",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "RECAP",
+        "heading": "Your AI Foundation",
+        "mediaUrl": "https://i.postimg.cc/XJLMS8Wc/a3b68054-1b63-42b5-8144-7a1f6a3a25f0.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Quick Recap",
+        "contentBody": "AI uses data. Algorithms organise steps. Training helps models learn patterns from examples. Pattern recognition finds useful repeated details. If–then rules connect conditions to actions.",
+        "bottomMessage": "AI foundations unlocked."
+      },
+      "visualLessonScreen": {
+        "badge": "RECAP",
+        "heading": "Your AI Foundation",
+        "mediaUrl": "https://i.postimg.cc/XJLMS8Wc/a3b68054-1b63-42b5-8144-7a1f6a3a25f0.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Quick Recap",
+        "contentBody": "AI uses data. Algorithms organise steps. Training helps models learn patterns from examples. Pattern recognition finds useful repeated details. If–then rules connect conditions to actions.",
+        "bottomMessage": "AI foundations unlocked."
+      }
+    },
+    {
+      "id": "scr_1790636806881_i6mk2",
+      "type": "c3_sentence_builder",
+      "xpValue": 10,
+      "question": "Build the sentence: what does a simple AI workflow do?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "A simple AI workflow takes input, processes it, and produces a result. That is the flow Jadoo used all through this unit.",
+        "marathi": {
+          "text": "",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioUrl": "",
+        "hinglish": {
+          "text": "A simple AI workflow takes input, processes it, and produces a result. That is the flow Jadoo used all through this unit.",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "chipsCorrect": [
+        "AI",
+        "turns",
+        "input",
+        "into",
+        "a",
+        "result"
+      ],
+      "continueText": "Continue",
+      "mascotMessage": "Nice! 🎯",
+      "targetSentence": "AI turns input into a result",
+      "chipsDistractor": [
+        "guess",
+        "ignores",
+        "random"
+      ],
+      "explanation_concept": "A simple AI workflow takes input, processes it, and produces a result. That is the flow Jadoo used all through this unit.",
+      "explanation_confused": "Think about what this lesson just taught.",
+      "explanation_speech_script": "A simple AI workflow takes input, processes it, and produces a result. That is the flow Jadoo used all through this unit."
+    },
+    {
+      "id": "scr_1790636806882_wy0ww",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "I stop. The blue light blinks three times. Jadoo looks toward the trees and says, “That signal is not from me.”",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "FINAL MYSTERY",
+        "quote": "\"Then who is sending it?\"",
+        "heading": "The Signal",
+        "mediaUrl": "https://i.postimg.cc/K81mPdbZ/fc6a03e8-e364-46de-9c22-c85349001a66.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Chikoo's Story",
+        "contentBody": "I stop. The blue light blinks three times. Jadoo looks toward the trees and says, “That signal is not from me.”",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "The next unit begins here."
+      },
+      "audioNarrations": {
+        "en": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806176/scr_1790636806882_wy0ww/en.mp3",
+          "hash": "itzqck",
+          "text": "Chikoo stops as a blue light blinks three times. Jadoo looks toward the trees and says, “That signal is not from me.”",
+          "status": "ready",
+          "voiceId": "Puck",
+          "ttsModel": "gemini-3.8-flash-tts",
+          "updatedAt": "2026-10-29T19:01:05.089Z",
+          "errorMessage": null
+        },
+        "english": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806176/scr_1790636806882_wy0ww/en.mp3",
+          "hash": "itzqck",
+          "text": "Chikoo stops as a blue light blinks three times. Jadoo looks toward the trees and says, “That signal is not from me.”",
+          "status": "ready",
+          "voiceId": "Puck",
+          "ttsModel": "gemini-3.8-flash-tts",
+          "updatedAt": "2026-10-29T19:01:05.089Z",
+          "errorMessage": null
+        }
+      },
+      "visualLessonScreen": {
+        "badge": "FINAL MYSTERY",
+        "quote": "\"Then who is sending it?\"",
+        "heading": "The Signal",
+        "mediaUrl": "https://i.postimg.cc/K81mPdbZ/fc6a03e8-e364-46de-9c22-c85349001a66.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Chikoo's Story",
+        "contentBody": "I stop. The blue light blinks three times. Jadoo looks toward the trees and says, “That signal is not from me.”",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "The next unit begins here."
+      }
+    },
+    {
+      "id": "scr_1790636806883_e96aq",
+      "type": "c9_true_false",
+      "options": [
+        "True",
+        "False"
+      ],
+      "xpValue": 10,
+      "question": "The ideas in this Unit can work together inside real AI systems.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "AI systems often combine data, models, algorithms, and decision logic.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "true",
+      "explanation_concept": "AI systems often combine data, models, algorithms, and decision logic.",
+      "explanation_example": "A real application can take input, process it, and produce a result.",
+      "explanation_confused": "Look at the exact meaning of the statement.",
+      "explanation_takeaway": "You now have the foundation for the next AI ideas.",
+      "explanation_speech_script": "You now have the foundation for the next AI ideas."
+    },
+    {
+      "id": "scr_1790636806884_903f1",
+      "type": "c1_multiple_choice",
+      "options": [
+        "Collect more clues about the signal",
+        "Assume it is our school group",
+        "Ignore it and run to the voices",
+        "Pick a random guess and move on"
+      ],
+      "xpValue": 10,
+      "question": "Jadoo says the blue signal is not from her. What should we do before deciding who sent it?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "All through this unit, Jadoo needed information before acting. We do not know enough about the signal yet, so the smart move is to collect more clues first. The adventure continues in the next unit.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "Collect more clues about the signal",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "All through this unit, Jadoo needed information before acting. We do not know enough about the signal yet, so the smart move is to collect more clues first. The adventure continues in the next unit.",
+      "explanation_example": "Data first, then decisions.",
+      "explanation_confused": "Think about what this lesson just taught.",
+      "explanation_speech_script": "All through this unit, Jadoo needed information before acting. We do not know enough about the signal yet, so the smart move is to collect more clues first. The adventure continues in the next unit."
+    }
+  ]
+}

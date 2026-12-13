@@ -6,7 +6,6 @@ import type { ArenaQuestion } from '../types/arena.types';
 import {
   DUEL_COUNTDOWN_SECONDS,
   DUEL_ROUND_SECONDS,
-  DUEL_TOTAL_ROUNDS,
   DUEL_WIN_AT,
   DuelRole,
   useFriendDuel,
@@ -516,6 +515,8 @@ export default function FriendDuel({ code, role, playerName, questionPool, onExi
   }
 
   const marks = results.map(r => (r === me.id ? 'me' : r ? 'opp' : 'none') as 'me' | 'opp' | 'none');
+  const PIP_WINDOW = 7;
+  const pipStart = Math.max(0, round - (PIP_WINDOW - 1));
 
   return (
     <Shell variant="match">
@@ -523,7 +524,13 @@ export default function FriendDuel({ code, role, playerName, questionPool, onExi
       {scoreboard}
 
       <div className="px-4 mt-3">
-        <ProgressPips current={round} total={DUEL_TOTAL_ROUNDS} marks={marks} />
+        {/* Rounds are open-ended (first to DUEL_WIN_AT), so show a sliding window of the last few. */}
+        <ProgressPips
+          current={round - pipStart}
+          total={PIP_WINDOW}
+          marks={marks.slice(pipStart)}
+          label={t('arena.duel.round_n', 'Round {n}', { n: round + 1 })}
+        />
       </div>
 
       {/* No exit animation: the next question must show the moment the round changes. */}

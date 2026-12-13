@@ -4,7 +4,8 @@
 //   * the FIRST correct answer takes the point and ends the round for both players at once;
 //   * a wrong answer locks that player out; the round then waits for the other player
 //     (correct -> they get the point, wrong -> nobody does) or for the clock to run out.
-// First to DUEL_WIN_AT points (or most points after DUEL_TOTAL_ROUNDS) wins.
+// First to DUEL_WIN_AT points wins; rounds keep coming until someone gets there (both wrong = no point).
+// DUEL_TOTAL_ROUNDS is only a safety cap on how many questions one match can use.
 //
 // The host (the one who made the link) is the referee. It picks the questions, collects both
 // players' answers and broadcasts the authoritative result of every round (including the full
@@ -29,8 +30,8 @@ import { supabase, isSupabaseConfigured } from '../../../lib/supabase';
 import type { ArenaQuestion } from '../types/arena.types';
 import { pickQuestions, rememberQuestions } from '../lib/questionPicker';
 
-export const DUEL_TOTAL_ROUNDS = 7;
-export const DUEL_WIN_AT = 4;
+export const DUEL_TOTAL_ROUNDS = 25;
+export const DUEL_WIN_AT = 5;
 export const DUEL_ROUND_SECONDS = 15;
 export const DUEL_COUNTDOWN_SECONDS = 3;
 const REVEAL_MS = 2000;
@@ -121,8 +122,9 @@ export function scoreOf(results: (string | null)[], playerId: string): number {
   return results.filter(r => r === playerId).length;
 }
 
-function matchOver(results: (string | null)[], ids: string[]): boolean {
-  if (results.length >= DUEL_TOTAL_ROUNDS) return true;
+function matchOver(results: (string | null)[], ids: string[], questionCount = DUEL_TOTAL_ROUNDS): boolean {
+  // Out of questions (safety cap): most points wins.
+  if (results.length >= Math.min(DUEL_TOTAL_ROUNDS, questionCount || DUEL_TOTAL_ROUNDS)) return true;
   return ids.some(id => scoreOf(results, id) >= DUEL_WIN_AT);
 }
 
@@ -251,7 +253,7 @@ export function useFriendDuel(opts: {
     later(() => {
       const s = stateRef.current;
       if (s.status !== 'reveal' || s.results.length !== results.length) return;
-      if (matchOver(results, ids)) setState(p => ({ ...p, status: 'finished' }));
+      if (matchOver(results, ids, s.questions.length)) setState(p => ({ ...p, status: 'finished' }));
       else beginRound(round + 1);
     }, REVEAL_MS);
   }

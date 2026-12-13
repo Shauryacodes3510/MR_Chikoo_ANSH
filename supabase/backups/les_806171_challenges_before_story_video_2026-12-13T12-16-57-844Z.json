@@ -1,0 +1,630 @@
+{
+  "id": "les_806171",
+  "title": "The First Plan",
+  "challenges": [
+    {
+      "id": "scr_1790636806468_pppuu",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "I give Jadoo the clues. She draws a route toward the river using small steps.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "LESSON 4",
+        "quote": "\"Now I can make a plan.\"",
+        "heading": "The First Plan",
+        "mediaUrl": "https://i.postimg.cc/d34WDJ9y/049e192e-0748-4280-ba6d-7a4563624e57.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Chikoo's Story",
+        "contentBody": "I give Jadoo the clues. She draws a route toward the river using small steps.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "A big task becomes smaller steps."
+      },
+      "visualLessonScreen": {
+        "badge": "LESSON 4",
+        "quote": "\"Now I can make a plan.\"",
+        "heading": "The First Plan",
+        "mediaUrl": "https://i.postimg.cc/d34WDJ9y/049e192e-0748-4280-ba6d-7a4563624e57.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Chikoo's Story",
+        "contentBody": "I give Jadoo the clues. She draws a route toward the river using small steps.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "A big task becomes smaller steps."
+      }
+    },
+    {
+      "id": "scr_1790636806469_agi3m",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "I know a recipe works because its steps have an order. Jadoo says a task can be solved the same way.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "STORY → CONCEPT",
+        "quote": "\"First this, then that.\"",
+        "heading": "A Plan Like a Recipe",
+        "mediaUrl": "https://i.postimg.cc/5yyCfJKf/8265474f-a7fb-4a2c-9040-943e9d7c6bc2.webp",
+        "mediaType": "image",
+        "sceneType": "comic",
+        "subheading": "Everyday Idea",
+        "contentBody": "I know a recipe works because its steps have an order. Jadoo says a task can be solved the same way.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "The order matters."
+      },
+      "visualLessonScreen": {
+        "badge": "STORY → CONCEPT",
+        "quote": "\"First this, then that.\"",
+        "heading": "A Plan Like a Recipe",
+        "mediaUrl": "https://i.postimg.cc/5yyCfJKf/8265474f-a7fb-4a2c-9040-943e9d7c6bc2.webp",
+        "mediaType": "image",
+        "sceneType": "comic",
+        "subheading": "Everyday Idea",
+        "contentBody": "I know a recipe works because its steps have an order. Jadoo says a task can be solved the same way.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "The order matters."
+      }
+    },
+    {
+      "id": "scr_1790636806470_2vmar",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "An algorithm is a clear set of steps, done in a useful order, to complete a task.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "NEW CONCEPT",
+        "heading": "What Is an Algorithm?",
+        "mediaUrl": "https://i.postimg.cc/vHR03S4M/987efd7d-2d2b-4040-9482-4b9102f981a5.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "New AI Idea",
+        "contentBody": "An algorithm is a clear set of steps, done in a useful order, to complete a task.",
+        "bottomMessage": "Steps → order → result"
+      },
+      "visualLessonScreen": {
+        "badge": "NEW CONCEPT",
+        "heading": "What Is an Algorithm?",
+        "mediaUrl": "https://i.postimg.cc/vHR03S4M/987efd7d-2d2b-4040-9482-4b9102f981a5.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "New AI Idea",
+        "contentBody": "An algorithm is a clear set of steps, done in a useful order, to complete a task.",
+        "bottomMessage": "Steps → order → result"
+      }
+    },
+    {
+      "id": "scr_1790636806471_7shol",
+      "type": "c2_fill_in_blank",
+      "options": [
+        "steps",
+        "guesses",
+        "pictures",
+        "answers"
+      ],
+      "xpValue": 10,
+      "question": "An algorithm is a clear set of [BLANK] done in a useful order.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "An algorithm is a clear, ordered set of steps for a task.",
+        "english": {
+          "text": "An algorithm is a clear, ordered set of steps for a task.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806471_7shol/explanation_en.mp3",
+          "audioDuration": 3.79
+        },
+        "marathi": {
+          "text": "Algorithm म्हणजे एखाद्या कामासाठी स्पष्ट आणि क्रमाने लावलेल्या steps चा संच.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806471_7shol/explanation_mr.mp3",
+          "audioDuration": 5.17
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806471_7shol/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Algorithm kisi task ke liye steps ka ek clear aur ordered set hota hai.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806471_7shol/explanation_hinglish.mp3",
+          "audioDuration": 4.11
+        },
+        "audioDuration": 4.11
+      },
+      "continueText": "Continue",
+      "correctAnswer": "steps",
+      "mascotMessage": "Nice! 🎯",
+      "explanation_concept": "An algorithm is a clear, ordered set of steps for a task.",
+      "explanation_marathi": "Algorithm म्हणजे एखाद्या कामासाठी स्पष्ट आणि क्रमाने लावलेल्या steps चा संच.",
+      "explanation_confused": "Think about the concept you just learned.",
+      "explanation_speech_script": "Algorithm kisi task ke liye steps ka ek clear aur ordered set hota hai.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806471_7shol/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "Algorithm म्हणजे एखाद्या कामासाठी स्पष्ट आणि क्रमाने लावलेल्या steps चा संच.",
+      "explanation_marathi_audio_duration": 5.17
+    },
+    {
+      "id": "scr_1790636806472_nkjyx",
+      "type": "c1_multiple_choice",
+      "options": [
+        "A list of steps to complete a task",
+        "A type of computer chip",
+        "A random guess that sometimes works",
+        "A collection of photos used as data"
+      ],
+      "xpValue": 10,
+      "question": "What is an algorithm?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Algorithms turn a task into an ordered process.",
+        "english": {
+          "text": "Algorithms turn a task into an ordered process.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806472_nkjyx/explanation_en.mp3",
+          "audioDuration": 3.25
+        },
+        "marathi": {
+          "text": "Algorithm एखाद्या कामाला क्रमवार प्रक्रियेत बदलतो, म्हणजे steps ची यादी.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806472_nkjyx/explanation_mr.mp3",
+          "audioDuration": 4.6
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806472_nkjyx/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Algorithm kisi task ko ek ordered process mein badal deta hai, yaani steps ki list.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806472_nkjyx/explanation_hinglish.mp3",
+          "audioDuration": 5.74
+        },
+        "audioDuration": 5.74
+      },
+      "continueText": "Continue",
+      "correctAnswer": "A list of steps to complete a task",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "Algorithms turn a task into an ordered process.",
+      "explanation_example": "Algorithm = ordered steps.",
+      "explanation_marathi": "Algorithm एखाद्या कामाला क्रमवार प्रक्रियेत बदलतो, म्हणजे steps ची यादी.",
+      "explanation_confused": "Connect the choice to the concept just taught.",
+      "explanation_takeaway": "",
+      "explanation_speech_script": "Algorithm kisi task ko ek ordered process mein badal deta hai, yaani steps ki list.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806472_nkjyx/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "Algorithm एखाद्या कामाला क्रमवार प्रक्रियेत बदलतो, म्हणजे steps ची यादी.",
+      "explanation_marathi_audio_duration": 4.6
+    },
+    {
+      "id": "scr_1790636806473_hd6to",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Scratch is a fun way to create with code by putting colorful blocks together.\n\nMove → Turn → Move → Stop\n\nThat step-by-step plan is an algorithm.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "TOOL TO TRY",
+        "heading": "Meet Scratch 👋",
+        "mediaUrl": "https://i.postimg.cc/JnZknKR8/bg-f8f8f8-flat-750x-075-f-pad-750x1000-f8f8f8.jpg",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "subheading": "See algorithms visually",
+        "contentBody": "Scratch is a fun way to create with code by putting colorful blocks together.\n\nMove → Turn → Move → Stop\n\nThat step-by-step plan is an algorithm.",
+        "bottomMessage": "Try making your own sequence."
+      },
+      "visualLessonScreen": {
+        "badge": "TOOL TO TRY",
+        "heading": "Meet Scratch 👋",
+        "mediaUrl": "https://i.postimg.cc/JnZknKR8/bg-f8f8f8-flat-750x-075-f-pad-750x1000-f8f8f8.jpg",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "subheading": "See algorithms visually",
+        "contentBody": "Scratch is a fun way to create with code by putting colorful blocks together.\n\nMove → Turn → Move → Stop\n\nThat step-by-step plan is an algorithm.",
+        "bottomMessage": "Try making your own sequence."
+      }
+    },
+    {
+      "id": "scr_1790636806474_wk0u0",
+      "type": "c9_true_false",
+      "options": [
+        "True",
+        "False"
+      ],
+      "xpValue": 10,
+      "question": "The order of steps can affect whether an algorithm works.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "A step may depend on an earlier step.",
+        "english": {
+          "text": "A step may depend on an earlier step.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806474_wk0u0/explanation_en.mp3",
+          "audioDuration": 2.71
+        },
+        "marathi": {
+          "text": "क्रम महत्त्वाचा असतो. एक step अनेकदा आधीच्या step वर अवलंबून असतो.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806474_wk0u0/explanation_mr.mp3",
+          "audioDuration": 4.4
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806474_wk0u0/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Sequence matter karta hai. Ek step aksar pehle wale step par depend karta hai.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806474_wk0u0/explanation_hinglish.mp3",
+          "audioDuration": 4.57
+        },
+        "audioDuration": 4.57
+      },
+      "continueText": "Continue",
+      "correctAnswer": "true",
+      "explanation_concept": "A step may depend on an earlier step.",
+      "explanation_example": "You cannot cross a bridge before reaching it.",
+      "explanation_marathi": "क्रम महत्त्वाचा असतो. एक step अनेकदा आधीच्या step वर अवलंबून असतो.",
+      "explanation_confused": "Look at the exact meaning of the statement.",
+      "explanation_takeaway": "Sequence matters.",
+      "explanation_speech_script": "Sequence matter karta hai. Ek step aksar pehle wale step par depend karta hai.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806474_wk0u0/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "क्रम महत्त्वाचा असतो. एक step अनेकदा आधीच्या step वर अवलंबून असतो.",
+      "explanation_marathi_audio_duration": 4.4
+    },
+    {
+      "id": "scr_1790636806475_bbr6l",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Jadoo marks: walk to the river → find the bridge → cross → continue.",
+        "marathi": {
+          "text": "जादू रस्ता आखते: नदीपर्यंत चालत जाणे, पूल शोधणे, तो ओलांडणे आणि पुढे निघणे.",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806475_bbr6l/hinglish.mp3",
+        "hinglish": {
+          "text": "Jadoo marks: walk to the river → find the bridge → cross → continue.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806475_bbr6l/hinglish.mp3",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "THE ROUTE",
+        "heading": "Jadoo Draws the Path",
+        "mediaUrl": "https://i.postimg.cc/28hrKJT2/4f0219e3-ab46-4ad7-972a-063f917bca87.png",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "contentBody": "Jadoo marks: walk to the river → find the bridge → cross → continue.",
+        "bottomMessage": "The plan is ready."
+      },
+      "visualLessonScreen": {
+        "badge": "THE ROUTE",
+        "heading": "Jadoo Draws the Path",
+        "mediaUrl": "https://i.postimg.cc/28hrKJT2/4f0219e3-ab46-4ad7-972a-063f917bca87.png",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "contentBody": "Jadoo marks: walk to the river → find the bridge → cross → continue.",
+        "bottomMessage": "The plan is ready."
+      },
+      "explanation_marathi": "जादू रस्ता आखते: नदीपर्यंत चालत जाणे, पूल शोधणे, तो ओलांडणे आणि पुढे निघणे.",
+      "explanation_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806475_bbr6l/hinglish.mp3"
+    },
+    {
+      "id": "scr_1790636806477_pk5zc",
+      "type": "c16_eliminate_wrong",
+      "options": [
+        {
+          "id": "opt_1792704022210",
+          "text": "Give clear instructions",
+          "isCorrect": true
+        },
+        {
+          "id": "opt_1792703981900",
+          "text": "Follow the steps in order",
+          "isCorrect": true
+        },
+        {
+          "id": "opt_w1fix_14_9_3",
+          "text": "Do the steps in any random order",
+          "isCorrect": false
+        },
+        {
+          "id": "opt_1792703947168",
+          "text": "Check the result",
+          "isCorrect": true
+        }
+      ],
+      "xpValue": 10,
+      "question": "Cross out the option that is NOT a useful algorithm step.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "A useful algorithm gives clear instructions, follows them in order and checks the result. Doing the steps in a random order can break the plan, so it does not belong.",
+        "english": {
+          "text": "A useful algorithm gives clear instructions, follows them in order and checks the result. Doing the steps in a random order can break the plan, so it does not belong.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806477_pk5zc/explanation_en.mp3",
+          "audioDuration": 10.76
+        },
+        "marathi": {
+          "text": "उपयोगी algorithm स्पष्ट सूचना देतो, steps क्रमाने करतो आणि निकाल तपासतो. steps कुठल्याही क्रमाने केल्या तर plan बिघडू शकतो, म्हणून तो इथे बसत नाही.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806477_pk5zc/explanation_mr.mp3",
+          "audioDuration": 10.37
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806477_pk5zc/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Ek useful algorithm clear instructions deta hai, steps order mein follow karta hai aur result check karta hai. Steps ko random order mein karne se plan toot sakta hai, isliye wo yahan fit nahi hota.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806477_pk5zc/explanation_hinglish.mp3",
+          "audioDuration": 10.23
+        },
+        "audioDuration": 10.23
+      },
+      "continueText": "Continue",
+      "mascotMessage": "Nice! 🎯",
+      "explanation_concept": "A useful algorithm gives clear instructions, follows them in order and checks the result. Doing the steps in a random order can break the plan, so it does not belong.",
+      "explanation_marathi": "उपयोगी algorithm स्पष्ट सूचना देतो, steps क्रमाने करतो आणि निकाल तपासतो. steps कुठल्याही क्रमाने केल्या तर plan बिघडू शकतो, म्हणून तो इथे बसत नाही.",
+      "explanation_confused": "Think about what this lesson just taught.",
+      "explanation_speech_script": "Ek useful algorithm clear instructions deta hai, steps order mein follow karta hai aur result check karta hai. Steps ko random order mein karne se plan toot sakta hai, isliye wo yahan fit nahi hota.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806477_pk5zc/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "उपयोगी algorithm स्पष्ट सूचना देतो, steps क्रमाने करतो आणि निकाल तपासतो. steps कुठल्याही क्रमाने केल्या तर plan बिघडू शकतो, म्हणून तो इथे बसत नाही.",
+      "explanation_marathi_audio_duration": 10.37
+    },
+    {
+      "id": "scr_1790636806478_t0zh2",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "A clear algorithm turns one big task into smaller actions that are easier to follow or automate.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "DIRECT TEACHING",
+        "heading": "Algorithms Break Big Tasks Apart",
+        "mediaUrl": "https://i.postimg.cc/VLLWGQYJ/136b3e76-4489-47ce-a4f8-f2e8e86cbbaa.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Why it matters",
+        "contentBody": "A clear algorithm turns one big task into smaller actions that are easier to follow or automate.",
+        "bottomMessage": "Big task → small steps"
+      },
+      "audioNarrations": {
+        "en": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806478_t0zh2/en.mp3",
+          "hash": "ilzhzp",
+          "text": "Algorithms break big tasks apart! A clear algorithm turns one big task into smaller steps that are easy to follow or automate.",
+          "status": "ready",
+          "voiceId": "Aoede",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "updatedAt": "2026-10-07T20:48:39.740Z",
+          "errorMessage": null
+        },
+        "mr": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806478_t0zh2/mr.mp3",
+          "hash": "unwu8d",
+          "text": "अल्गोरिदम्स मोठ्या कामांचे तुकडे करतात! एक स्पष्ट अल्गोरिदम मोठ्या कामाला छोट्या पायऱ्यांमध्ये विभागून देतो, ज्या फॉलो करणे किंवा ऑटोमेट करणे सोपे होते.",
+          "status": "ready",
+          "voiceId": "Aoede",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "updatedAt": "2026-10-07T20:48:54.443Z",
+          "errorMessage": null
+        },
+        "english": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806478_t0zh2/en.mp3",
+          "hash": "ilzhzp",
+          "text": "Algorithms break big tasks apart! A clear algorithm turns one big task into smaller steps that are easy to follow or automate.",
+          "status": "ready",
+          "voiceId": "Aoede",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "updatedAt": "2026-10-07T20:48:39.740Z",
+          "errorMessage": null
+        },
+        "marathi": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806478_t0zh2/mr.mp3",
+          "hash": "unwu8d",
+          "text": "अल्गोरिदम्स मोठ्या कामांचे तुकडे करतात! एक स्पष्ट अल्गोरिदम मोठ्या कामाला छोट्या पायऱ्यांमध्ये विभागून देतो, ज्या फॉलो करणे किंवा ऑटोमेट करणे सोपे होते.",
+          "status": "ready",
+          "voiceId": "Aoede",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "updatedAt": "2026-10-07T20:48:54.443Z",
+          "errorMessage": null
+        },
+        "hinglish": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806478_t0zh2/hinglish.mp3",
+          "hash": "yi9ij5",
+          "text": "Algorithms bade tasks ko divide karte hain. Ek clear algorithm bade task ko chhote steps mein badal deta hai, jinhe follow ya automate karna aasan ho jata hai.",
+          "status": "ready",
+          "voiceId": "Aoede",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "updatedAt": "2026-10-07T20:48:46.916Z",
+          "errorMessage": null
+        }
+      },
+      "visualLessonScreen": {
+        "badge": "DIRECT TEACHING",
+        "heading": "Algorithms Break Big Tasks Apart",
+        "mediaUrl": "https://i.postimg.cc/VLLWGQYJ/136b3e76-4489-47ce-a4f8-f2e8e86cbbaa.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Why it matters",
+        "contentBody": "A clear algorithm turns one big task into smaller actions that are easier to follow or automate.",
+        "bottomMessage": "Big task → small steps"
+      }
+    },
+    {
+      "id": "scr_1790636806479_h9jc2",
+      "type": "c1_multiple_choice",
+      "options": [
+        "It will always run faster",
+        "It will automatically fix itself",
+        "Nothing will change",
+        "It may produce the wrong result"
+      ],
+      "xpValue": 10,
+      "question": "What can happen if an algorithm uses the wrong order?",
+      "difficulty": "medium",
+      "explanation": {
+        "text": "Some steps depend on previous steps.",
+        "english": {
+          "text": "Some steps depend on previous steps.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806479_h9jc2/explanation_en.mp3",
+          "audioDuration": 2.73
+        },
+        "marathi": {
+          "text": "काही steps आधीच्या steps वर अवलंबून असतात, म्हणून चुकीच्या क्रमामुळे चुकीचा निकाल येऊ शकतो.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806479_h9jc2/explanation_mr.mp3",
+          "audioDuration": 5.53
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806479_h9jc2/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Kuch steps pichle steps par depend karte hain, isliye galat order se galat result aa sakta hai.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806479_h9jc2/explanation_hinglish.mp3",
+          "audioDuration": 4.63
+        },
+        "audioDuration": 4.63
+      },
+      "continueText": "Continue",
+      "correctAnswer": "It may produce the wrong result",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "Some steps depend on previous steps.",
+      "explanation_example": "Useful order makes an algorithm workable.",
+      "explanation_marathi": "काही steps आधीच्या steps वर अवलंबून असतात, म्हणून चुकीच्या क्रमामुळे चुकीचा निकाल येऊ शकतो.",
+      "explanation_confused": "Connect the choice to the concept just taught.",
+      "explanation_speech_script": "Kuch steps pichle steps par depend karte hain, isliye galat order se galat result aa sakta hai.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806479_h9jc2/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "काही steps आधीच्या steps वर अवलंबून असतात, म्हणून चुकीच्या क्रमामुळे चुकीचा निकाल येऊ शकतो.",
+      "explanation_marathi_audio_duration": 5.53
+    },
+    {
+      "id": "scr_1790636806480_qdf62",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "I follow Jadoo’s route with Minkuu. For a moment it works. Then something huge blocks the path.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "ON THE MOVE",
+        "quote": "\"Uh... Jadoo didn’t plan for that.\"",
+        "heading": "Something Blocks the Path",
+        "mediaUrl": "https://i.postimg.cc/0yNM1P3Y/7e1ae6b7-ea92-42cb-92f6-3ccaa9973655.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Chikoo's Story",
+        "contentBody": "I follow Jadoo’s route with Minkuu. For a moment it works. Then something huge blocks the path.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "The real world changed the plan."
+      },
+      "visualLessonScreen": {
+        "badge": "ON THE MOVE",
+        "quote": "\"Uh... Jadoo didn’t plan for that.\"",
+        "heading": "Something Blocks the Path",
+        "mediaUrl": "https://i.postimg.cc/0yNM1P3Y/7e1ae6b7-ea92-42cb-92f6-3ccaa9973655.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Chikoo's Story",
+        "contentBody": "I follow Jadoo’s route with Minkuu. For a moment it works. Then something huge blocks the path.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "The real world changed the plan."
+      }
+    },
+    {
+      "id": "scr_1790636806481_0o6hg",
+      "type": "c2_fill_in_blank",
+      "options": [
+        "information",
+        "schedules",
+        "steps",
+        "pixels"
+      ],
+      "xpValue": 10,
+      "question": "An algorithm can break a big task into smaller [BLANK].",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Algorithms make tasks easier to follow by breaking them into steps.",
+        "english": {
+          "text": "Algorithms make tasks easier to follow by breaking them into steps.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806481_0o6hg/explanation_en.mp3",
+          "audioDuration": 4.11
+        },
+        "marathi": {
+          "text": "Algorithm कामाचे steps मध्ये तुकडे करून ते करायला सोपे बनवतो.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806481_0o6hg/explanation_mr.mp3",
+          "audioDuration": 3.87
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806481_0o6hg/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Algorithm kaam ko steps mein todkar use follow karna aasaan bana deta hai.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806481_0o6hg/explanation_hinglish.mp3",
+          "audioDuration": 4.29
+        },
+        "audioDuration": 4.29
+      },
+      "continueText": "Continue",
+      "correctAnswer": "steps",
+      "mascotMessage": "Nice! 🎯",
+      "explanation_concept": "Algorithms make tasks easier to follow by breaking them into steps.",
+      "explanation_marathi": "Algorithm कामाचे steps मध्ये तुकडे करून ते करायला सोपे बनवतो.",
+      "explanation_confused": "Think about the concept you just learned.",
+      "explanation_speech_script": "Algorithm kaam ko steps mein todkar use follow karna aasaan bana deta hai.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806481_0o6hg/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "Algorithm कामाचे steps मध्ये तुकडे करून ते करायला सोपे बनवतो.",
+      "explanation_marathi_audio_duration": 3.87
+    },
+    {
+      "id": "scr_1790636806482_w01h0",
+      "type": "c1_multiple_choice",
+      "options": [
+        "Keep following the old plan",
+        "Use the new information to change the plan",
+        "Wait for the path to clear by itself",
+        "Choose a direction randomly"
+      ],
+      "xpValue": 10,
+      "question": "What should happen when a planned path is blocked?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Real places can change after a plan is made. A good system uses the new information (the path is blocked) to update the plan instead of ignoring it or guessing.",
+        "english": {
+          "text": "Real places can change after a plan is made. A good system uses the new information (the path is blocked) to update the plan instead of ignoring it or guessing.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806482_w01h0/explanation_en.mp3",
+          "audioDuration": 9.99
+        },
+        "marathi": {
+          "text": "खऱ्या जागा plan ठरल्यानंतर बदलू शकतात. चांगली system नवीन माहिती, म्हणजे रस्ता बंद आहे, वापरून plan बदलते; ती दुर्लक्ष करत नाही किंवा अंदाजही लावत नाही.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806482_w01h0/explanation_mr.mp3",
+          "audioDuration": 10.3
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806482_w01h0/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Asli jagah plan banne ke baad badal sakti hai. Ek achha system nayi information, yaani raasta band hai, use karke plan update karta hai, use ignore ya guess nahi karta.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806482_w01h0/explanation_hinglish.mp3",
+          "audioDuration": 9.72
+        },
+        "audioDuration": 9.72
+      },
+      "continueText": "Continue",
+      "correctAnswer": "Use the new information to change the plan",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "Real places can change after a plan is made. A good system uses the new information (the path is blocked) to update the plan instead of ignoring it or guessing.",
+      "explanation_example": "Google Maps finds a new route when a road is closed.",
+      "explanation_marathi": "खऱ्या जागा plan ठरल्यानंतर बदलू शकतात. चांगली system नवीन माहिती, म्हणजे रस्ता बंद आहे, वापरून plan बदलते; ती दुर्लक्ष करत नाही किंवा अंदाजही लावत नाही.",
+      "explanation_confused": "Think about what this lesson just taught.",
+      "explanation_speech_script": "Asli jagah plan banne ke baad badal sakti hai. Ek achha system nayi information, yaani raasta band hai, use karke plan update karta hai, use ignore ya guess nahi karta.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806171/scr_1790636806482_w01h0/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "खऱ्या जागा plan ठरल्यानंतर बदलू शकतात. चांगली system नवीन माहिती, म्हणजे रस्ता बंद आहे, वापरून plan बदलते; ती दुर्लक्ष करत नाही किंवा अंदाजही लावत नाही.",
+      "explanation_marathi_audio_duration": 10.3
+    }
+  ]
+}

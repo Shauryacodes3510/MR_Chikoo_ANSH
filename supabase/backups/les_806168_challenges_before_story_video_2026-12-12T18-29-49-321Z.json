@@ -1,0 +1,818 @@
+{
+  "id": "les_806168",
+  "title": "The Bus Ride",
+  "challenges": [
+    {
+      "id": "scr_1790636806168_aun6z",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "storyVideo": {
+        "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806168/story_1.mp4",
+        "language": "hinglish",
+        "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806168/story_1.jpg",
+        "continueText": {
+          "en": "Let's help Chikoo",
+          "hi": "चलो चीकू की मदद करें",
+          "mr": "चला, चीकूला मदत करूया"
+        }
+      },
+      "explanation": {
+        "text": "I’m Chikoo. I was on a school jungle trip. A storm came, the bus stopped, and now I can’t see my group. Can you help me?",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "LESSON 1",
+        "quote": "\"I’m lost. Can you help me?\"",
+        "heading": "I’m Lost. Can You Help Me?",
+        "mediaUrl": "https://i.postimg.cc/T1B6yfLs/Whats-App-Image-2026-10-06-at-1-05-36-PM.jpg",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Chikoo's Story",
+        "contentBody": "I’m Chikoo. I was on a school jungle trip. A storm came, the bus stopped, and now I can’t see my group. Can you help me?",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "I need a way to understand what is happening."
+      },
+      "audioNarrations": {
+        "en": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806168_aun6z/en.mp3?t=1791274804063",
+          "hash": "-a4d750",
+          "text": "Chikoo was on a school jungle trip when a storm stopped the bus. Now, Chikoo is lost and separated from the group. Can you help?",
+          "status": "ready",
+          "voiceId": "Aoede",
+          "ttsModel": "gemini-3.8-flash-tts",
+          "updatedAt": "2026-10-06T08:20:04.063Z",
+          "errorMessage": null
+        },
+        "mr": {
+          "id": "16ae0fd0-778e-4200-8402-16b71ed0e98a",
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806168_aun6z/mr.mp3",
+          "hash": "l9vq90",
+          "text": "चीकू शाळेच्या जंगल ट्रिपवर गेला होता, तेव्हा वादळामुळे बस थांबली. आता चीकू हरवलाय आणि आपल्या ग्रुपपासून वेगळा झालाय. तुम्ही त्याला मदत करू शकता का?",
+          "status": "ready",
+          "voiceId": "Aoede",
+          "language": "mr",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "lesson_id": "les_806168",
+          "screen_id": "scr_1790636806168_aun6z",
+          "updatedAt": "2026-10-04T20:30:44.849448+00:00",
+          "errorMessage": null
+        },
+        "english": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806168_aun6z/en.mp3?t=1791274804063",
+          "hash": "-a4d750",
+          "text": "Chikoo was on a school jungle trip when a storm stopped the bus. Now, Chikoo is lost and separated from the group. Can you help?",
+          "status": "ready",
+          "voiceId": "Aoede",
+          "ttsModel": "gemini-3.8-flash-tts",
+          "updatedAt": "2026-10-06T08:20:04.063Z",
+          "errorMessage": null
+        },
+        "marathi": {
+          "id": "16ae0fd0-778e-4200-8402-16b71ed0e98a",
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806168_aun6z/mr.mp3",
+          "hash": "l9vq90",
+          "text": "चीकू शाळेच्या जंगल ट्रिपवर गेला होता, तेव्हा वादळामुळे बस थांबली. आता चीकू हरवलाय आणि आपल्या ग्रुपपासून वेगळा झालाय. तुम्ही त्याला मदत करू शकता का?",
+          "status": "ready",
+          "voiceId": "Aoede",
+          "language": "mr",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "lesson_id": "les_806168",
+          "screen_id": "scr_1790636806168_aun6z",
+          "updatedAt": "2026-10-04T20:30:44.849448+00:00",
+          "errorMessage": null
+        },
+        "hinglish": {
+          "id": "7a2d0946-080a-491c-a40e-2ceb4b608da1",
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806168_aun6z/hinglish.mp3",
+          "hash": "-sqxrum",
+          "text": "Chikoo ek school jungle trip par tha jab achanak toofan ne bus rok di. Ab Chikoo kho gaya hai aur apne group se alag ho gaya hai. Kya aap uski madad kar sakte hain?",
+          "status": "ready",
+          "voiceId": "Aoede",
+          "language": "hinglish",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "lesson_id": "les_806168",
+          "screen_id": "scr_1790636806168_aun6z",
+          "updatedAt": "2026-10-04T20:30:37.384215+00:00",
+          "errorMessage": null
+        }
+      },
+      "visualLessonScreen": {
+        "badge": "LESSON 1",
+        "quote": "\"I’m lost. Can you help me?\"",
+        "heading": "I’m Lost. Can You Help Me?",
+        "mediaUrl": "https://i.postimg.cc/T1B6yfLs/Whats-App-Image-2026-10-06-at-1-05-36-PM.jpg",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Chikoo's Story",
+        "contentBody": "I’m Chikoo. I was on a school jungle trip. A storm came, the bus stopped, and now I can’t see my group. Can you help me?",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "I need a way to understand what is happening."
+      }
+    },
+    {
+      "id": "scr_1790636806169_x63tt",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "storyVideo": {
+        "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806168/story_2_v2.mp4",
+        "language": "hinglish",
+        "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806168/story_2_v2.jpg"
+      },
+      "explanation": {
+        "text": "I can look, listen, notice clues, and make a guess. AI helps computers work with information to do tasks like these.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "STORY → CONCEPT",
+        "quote": "\"I need clues, not random guesses.\"",
+        "heading": "I Need More Than a Guess",
+        "mediaUrl": "https://i.postimg.cc/3w9QXg0D/Whats-App-Image-2026-10-06-at-1-05-37-PM.jpg",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "Why AI matters",
+        "contentBody": "I can look, listen, notice clues, and make a guess. AI helps computers work with information to do tasks like these.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "That is our first AI idea."
+      },
+      "audioNarrations": {
+        "en": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806169_x63tt/en.mp3",
+          "hash": "-fr51wf",
+          "text": "I can look, listen, notice clues, and make a guess. AI helps computers work with information to do tasks like these.",
+          "status": "ready",
+          "voiceId": "Aoede",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "updatedAt": "2026-10-23T22:42:05.254Z",
+          "errorMessage": null
+        },
+        "english": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806169_x63tt/en.mp3",
+          "hash": "-fr51wf",
+          "text": "I can look, listen, notice clues, and make a guess. AI helps computers work with information to do tasks like these.",
+          "status": "ready",
+          "voiceId": "Aoede",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "updatedAt": "2026-10-23T22:42:05.254Z",
+          "errorMessage": null
+        }
+      },
+      "visualLessonScreen": {
+        "badge": "STORY → CONCEPT",
+        "quote": "\"I need clues, not random guesses.\"",
+        "heading": "I Need More Than a Guess",
+        "mediaUrl": "https://i.postimg.cc/3w9QXg0D/Whats-App-Image-2026-10-06-at-1-05-37-PM.jpg",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "Why AI matters",
+        "contentBody": "I can look, listen, notice clues, and make a guess. AI helps computers work with information to do tasks like these.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "That is our first AI idea."
+      }
+    },
+    {
+      "id": "scr_1790636806170_ipcvo",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Artificial Intelligence, or AI, is technology that lets computers learn from information and perform tasks such as recognising, predicting, deciding, or creating.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "NEW CONCEPT",
+        "heading": "What Is AI?",
+        "mediaUrl": "https://i.postimg.cc/BvC4mrkj/Whats-App-Image-2026-10-06-at-1-09-17-PM.jpg",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "subheading": "New AI Idea",
+        "contentBody": "Artificial Intelligence, or AI, is technology that lets computers learn from information and perform tasks such as recognising, predicting, deciding, or creating."
+      },
+      "hideWhenStoryVideo": true,
+      "visualLessonScreen": {
+        "badge": "NEW CONCEPT",
+        "heading": "What Is AI?",
+        "mediaUrl": "https://i.postimg.cc/BvC4mrkj/Whats-App-Image-2026-10-06-at-1-09-17-PM.jpg",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "subheading": "New AI Idea",
+        "contentBody": "Artificial Intelligence, or AI, is technology that lets computers learn from information and perform tasks such as recognising, predicting, deciding, or creating."
+      }
+    },
+    {
+      "id": "scr_1790636806171_px17w",
+      "type": "c2_fill_in_blank",
+      "options": [
+        "information",
+        "batteries",
+        "wires",
+        "screens"
+      ],
+      "xpValue": 10,
+      "question": "AI helps a computer work with [BLANK] to perform a task.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Arey bhai, bina information ke AI kya tumhare dimaag ke blank space pe chalega? 😭 AI koi jaadugar nahi hai! AI ko koi bhi task karne ke liye information yaani data ki zaroorat hoti hai. Bina information ke AI bilkul dabba hai. Jaise Google Maps ko tumhari location ki information chahiye rasta dikhane ke liye, waise hi AI ko data chahiye kaam karne ke liye. Agla question dhyan se solve karna, varna AI bhi bol dega 'Bhai rehne do'! 😂",
+        "english": {
+          "text": "AI is not magic! To do any task, AI needs information, which means data. Just like Google Maps needs your location to show the way, AI needs data to work.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806171_px17w/explanation_en.mp3",
+          "audioDuration": 12.4
+        },
+        "marathi": {
+          "text": "AI काही जादू नाही! कोणतेही काम करण्यासाठी AI ला माहिती म्हणजेच data लागतो. जसे Google Maps ला रस्ता दाखवण्यासाठी तुमचे location लागते, तसेच AI ला काम करण्यासाठी data लागतो.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806171_px17w/explanation_mr.mp3",
+          "audioDuration": 13.24
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/audio/pre_recorded_1792792979290_2xi10y.wav",
+        "audioDuration": 29.04
+      },
+      "continueText": "Continue",
+      "correctAnswer": "information",
+      "mascotMessage": "Nice! 🎯",
+      "explanation_concept": "AI ko koi bhi task karne ke liye information yaani data ki zaroorat hoti hai. Bina information ke AI bilkul dabba hai.",
+      "explanation_example": "Jaise Google Maps ko tumhari location ki information chahiye rasta dikhane ke liye, waise hi AI ko data chahiye kaam karne ke liye.",
+      "explanation_marathi": "AI काही जादू नाही! कोणतेही काम करण्यासाठी AI ला माहिती म्हणजेच data लागतो. जसे Google Maps ला रस्ता दाखवण्यासाठी तुमचे location लागते, तसेच AI ला काम करण्यासाठी data लागतो.",
+      "explanation_confused": "Arey bhai, bina information ke AI kya tumhare dimaag ke blank space pe chalega? 😭 AI koi jaadugar nahi hai!",
+      "explanation_takeaway": "Agla question dhyan se solve karna, varna AI bhi bol dega 'Bhai rehne do'! 😂",
+      "explanation_speech_script": "Arey bhai, bina information ke AI kya tumhare dimaag ke blank space pe chalega? 😭 AI koi jaadugar nahi hai! AI ko koi bhi task karne ke liye information yaani data ki zaroorat hoti hai. Bina information ke AI bilkul dabba hai. Jaise Google Maps ko tumhari location ki information chahiye rasta dikhane ke liye, waise hi AI ko data chahiye kaam karne ke liye. Agla question dhyan se solve karna, varna AI bhi bol dega 'Bhai rehne do'! 😂",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806171_px17w/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "AI काही जादू नाही! कोणतेही काम करण्यासाठी AI ला माहिती म्हणजेच data लागतो. जसे Google Maps ला रस्ता दाखवण्यासाठी तुमचे location लागते, तसेच AI ला काम करण्यासाठी data लागतो.",
+      "explanation_marathi_audio_duration": 13.24
+    },
+    {
+      "id": "scr_1790636806172_6281x",
+      "type": "c1_multiple_choice",
+      "options": [
+        "A torch that turns on when pressed",
+        "A phone that recognises your face",
+        "A calculator that adds two numbers",
+        "A fan with three speed settings"
+      ],
+      "xpValue": 10,
+      "question": "Which example uses AI?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Face unlock uses AI to recognise patterns in your face.",
+        "english": {
+          "text": "Face unlock uses AI to recognise patterns in your face.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806172_6281x/explanation_en.mp3",
+          "audioDuration": 4.56
+        },
+        "marathi": {
+          "text": "Face unlock AI वापरते, कारण ते तुमच्या चेहऱ्यातील patterns ओळखते. म्हणूनच तुमचा फोन तुम्हाला ओळखतो.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806172_6281x/explanation_mr.mp3",
+          "audioDuration": 7.36
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806172_6281x/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Face unlock AI use karta hai, kyunki wo tumhare chehre ke patterns pehchanta hai. Isliye tumhara phone tumhe pehchan leta hai.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806172_6281x/explanation_hinglish.mp3",
+          "audioDuration": 7.96
+        },
+        "audioDuration": 7.96
+      },
+      "continueText": "Continue",
+      "correctAnswer": "A phone that recognises your face",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "Face unlock uses AI to recognise patterns in your face.",
+      "explanation_example": "AI helps a computer perform a task using information.",
+      "explanation_marathi": "Face unlock AI वापरते, कारण ते तुमच्या चेहऱ्यातील patterns ओळखते. म्हणूनच तुमचा फोन तुम्हाला ओळखतो.",
+      "explanation_confused": "Connect the choice to the concept just taught.",
+      "explanation_speech_script": "Face unlock AI use karta hai, kyunki wo tumhare chehre ke patterns pehchanta hai. Isliye tumhara phone tumhe pehchan leta hai.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806172_6281x/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "Face unlock AI वापरते, कारण ते तुमच्या चेहऱ्यातील patterns ओळखते. म्हणूनच तुमचा फोन तुम्हाला ओळखतो.",
+      "explanation_marathi_audio_duration": 7.36
+    },
+    {
+      "id": "scr_1790636806173_o0son",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "storyVideo": {
+        "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806168/concept_2.mp4",
+        "language": "hinglish",
+        "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806168/concept_2.jpg"
+      },
+      "explanation": {
+        "text": "Point Google Lens at an object, plant, or text. It uses AI to recognise or read what the camera sees.",
+        "marathi": {
+          "text": "गुगल लेन्स कोणत्याही वस्तूवर, वनस्पतीवर ठेवा. कॅमेऱ्याला जे दिसतं, ते ओळखण्यासाठी किंवा वाचण्यासाठी हे AI चा वापर करतं.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806173_o0son/mr.mp3",
+          "audioDuration": 0
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806173_o0son/hinglish.mp3",
+        "hinglish": {
+          "text": "Point Google Lens at an object, plant, or text. It uses AI to recognise or read what the camera sees.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806173_o0son/hinglish.mp3",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "TOOL TO TRY",
+        "heading": "AI Tool",
+        "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbHp1b2p4dGx3bzdhaDFhbTh1bWp1MHpoa3V2MDd5cGV4bTk1M2FqYyZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/Kj5CDJJnGp1bI6OUrQ/giphy.gif",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "subheading": "AI you can use today",
+        "contentBody": "Google Lens is an AI tool by Google. It uses your camera to look at objects, plants and words, and helps you understand what they are.",
+        "bottomMessage": "Try it on something around you."
+      },
+      "visualLessonScreen": {
+        "badge": "TOOL TO TRY",
+        "heading": "AI Tool",
+        "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbHp1b2p4dGx3bzdhaDFhbTh1bWp1MHpoa3V2MDd5cGV4bTk1M2FqYyZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/Kj5CDJJnGp1bI6OUrQ/giphy.gif",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "subheading": "AI you can use today",
+        "contentBody": "Google Lens is an AI tool by Google. It uses your camera to look at objects, plants and words, and helps you understand what they are.",
+        "bottomMessage": "Try it on something around you."
+      },
+      "explanation_marathi": "गुगल लेन्स कोणत्याही वस्तूवर, वनस्पतीवर ठेवा. कॅमेऱ्याला जे दिसतं, ते ओळखण्यासाठी किंवा वाचण्यासाठी हे AI चा वापर करतं.",
+      "explanation_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806173_o0son/hinglish.mp3",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806173_o0son/mr.mp3"
+    },
+    {
+      "id": "scr_1790636806174_8jfym",
+      "type": "c16_eliminate_wrong",
+      "options": [
+        {
+          "id": "opt_w1fix_11_7_1",
+          "text": "Answer questions",
+          "isCorrect": true
+        },
+        {
+          "id": "opt_w1fix_11_7_2",
+          "text": "Switch on a torch",
+          "isCorrect": false
+        },
+        {
+          "id": "opt_w1fix_11_7_3",
+          "text": "Write a story",
+          "isCorrect": true
+        },
+        {
+          "id": "opt_w1fix_11_7_4",
+          "text": "Translate languages",
+          "isCorrect": true
+        }
+      ],
+      "xpValue": 10,
+      "question": "Cross out the activity that is NOT a common AI task.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Answering questions, writing a story and translating languages all need AI to work with information. A torch just turns on when you press it; it uses no information, so it is not an AI task.",
+        "english": {
+          "text": "Answering questions, writing a story and translating languages all need AI to work with information. A torch just turns on when you press it; it uses no information, so it is not an AI task.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806174_8jfym/explanation_en.mp3",
+          "audioDuration": 12.92
+        },
+        "marathi": {
+          "text": "प्रश्नांची उत्तरे देणे, गोष्ट लिहिणे आणि भाषा भाषांतर करणे, या सगळ्यात AI माहितीसोबत काम करतो. टॉर्च फक्त बटण दाबल्यावर सुरू होते, तिला माहितीची गरज नसते, म्हणून तो AI task नाही.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806174_8jfym/explanation_mr.mp3",
+          "audioDuration": 14.4
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806174_8jfym/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Sawaal ka jawab dena, kahani likhna aur languages translate karna, in sab mein AI information ke saath kaam karta hai. Torch bas button dabane se on hoti hai, usme information ki zaroorat nahi, isliye wo AI task nahi hai.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806174_8jfym/explanation_hinglish.mp3",
+          "audioDuration": 14.8
+        },
+        "audioDuration": 14.8
+      },
+      "continueText": "Continue",
+      "mascotMessage": "Nice! 🎯",
+      "explanation_concept": "Answering questions, writing a story and translating languages all need AI to work with information. A torch just turns on when you press it; it uses no information, so it is not an AI task.",
+      "explanation_example": "Google Translate and chatbots are AI. A torch or a basic alarm clock is not.",
+      "explanation_marathi": "प्रश्नांची उत्तरे देणे, गोष्ट लिहिणे आणि भाषा भाषांतर करणे, या सगळ्यात AI माहितीसोबत काम करतो. टॉर्च फक्त बटण दाबल्यावर सुरू होते, तिला माहितीची गरज नसते, म्हणून तो AI task नाही.",
+      "explanation_confused": "Think about what this lesson just taught.",
+      "explanation_speech_script": "Sawaal ka jawab dena, kahani likhna aur languages translate karna, in sab mein AI information ke saath kaam karta hai. Torch bas button dabane se on hoti hai, usme information ki zaroorat nahi, isliye wo AI task nahi hai.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806174_8jfym/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "प्रश्नांची उत्तरे देणे, गोष्ट लिहिणे आणि भाषा भाषांतर करणे, या सगळ्यात AI माहितीसोबत काम करतो. टॉर्च फक्त बटण दाबल्यावर सुरू होते, तिला माहितीची गरज नसते, म्हणून तो AI task नाही.",
+      "explanation_marathi_audio_duration": 14.4
+    },
+    {
+      "id": "scr_1790636806175_ai14r",
+      "type": "c9_true_false",
+      "options": [],
+      "xpValue": 10,
+      "imageUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&auto=format&fit=crop",
+      "question": "AI can recognise things from information such as pictures.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Bhai, ye answer dekh ke tumhare phone ka Face ID bhi rone laga hoga! AI ko 'False' bol ke uski sabse badi superpower hi chheen li tumne. 😭 AI bilkul hamari tarah kaam karta hai. Wo pictures ke patterns aur pixels ko analyze karke objects ko fatafat pehchan leta hai. Jaise Instagram par camera on karte hi filter tumhara chehra pehchan leta hai na? Wo AI ka hi dimaag hai, koi jadoo nahi! Agli baar dhyan se, nahi toh AI ne strike kar di toh bina filter ke jeena padega! 😂",
+        "english": {
+          "text": "This is True! AI can recognise things by studying patterns and pixels in pictures. Like when a filter on your camera finds your face, that is AI at work, not magic.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806175_ai14r/explanation_en.mp3",
+          "audioDuration": 12.2
+        },
+        "marathi": {
+          "text": "हे बरोबर आहे! AI चित्रांमधील patterns आणि pixels पाहून गोष्टी ओळखू शकतो. कॅमेरावरचा filter तुमचा चेहरा शोधतो, तेव्हा ते AI चे काम असते, जादू नाही.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806175_ai14r/explanation_mr.mp3",
+          "audioDuration": 11.48
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/audio/pre_recorded_1791230524761_3nybb2.wav",
+        "hinglish": {
+          "text": "Bhai, ye answer dekh ke tumhare phone ka Face ID bhi rone laga hoga! AI ko 'False' bol ke uski sabse badi superpower hi chheen li tumne. 😭 AI bilkul hamari tarah kaam karta hai. Wo pictures ke patterns aur pixels ko analyze karke objects ko fatafat pehchan leta hai. Jaise Instagram par camera on karte hi filter tumhara chehra pehchan leta hai na? Wo AI ka hi dimaag hai, koi jadoo nahi! Agli baar dhyan se, nahi toh AI ne strike kar di toh bina filter ke jeena padega! 😂",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/audio/pre_recorded_1791230524761_3nybb2.wav",
+          "audioDuration": 29.28
+        },
+        "audioDuration": 29.28
+      },
+      "continueText": "Continue",
+      "correctAnswer": "true",
+      "explanation_concept": "AI bilkul hamari tarah kaam karta hai. Wo pictures ke patterns aur pixels ko analyze karke objects ko fatafat pehchan leta hai.",
+      "explanation_example": "Jaise Instagram par camera on karte hi filter tumhara chehra pehchan leta hai na? Wo AI ka hi dimaag hai, koi jadoo nahi!",
+      "explanation_marathi": "हे बरोबर आहे! AI चित्रांमधील patterns आणि pixels पाहून गोष्टी ओळखू शकतो. कॅमेरावरचा filter तुमचा चेहरा शोधतो, तेव्हा ते AI चे काम असते, जादू नाही.",
+      "explanation_confused": "Bhai, ye answer dekh ke tumhare phone ka Face ID bhi rone laga hoga! AI ko 'False' bol ke uski sabse badi superpower hi chheen li tumne. 😭",
+      "explanation_takeaway": "Agli baar dhyan se, nahi toh AI ne strike kar di toh bina filter ke jeena padega! 😂",
+      "explanation_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/audio/pre_recorded_1791230524761_3nybb2.wav",
+      "explanation_speech_script": "Bhai, ye answer dekh ke tumhare phone ka Face ID bhi rone laga hoga! AI ko 'False' bol ke uski sabse badi superpower hi chheen li tumne. 😭 AI bilkul hamari tarah kaam karta hai. Wo pictures ke patterns aur pixels ko analyze karke objects ko fatafat pehchan leta hai. Jaise Instagram par camera on karte hi filter tumhara chehra pehchan leta hai na? Wo AI ka hi dimaag hai, koi jadoo nahi! Agli baar dhyan se, nahi toh AI ne strike kar di toh bina filter ke jeena padega! 😂",
+      "explanation_audio_duration": 29.28,
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806175_ai14r/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "हे बरोबर आहे! AI चित्रांमधील patterns आणि pixels पाहून गोष्टी ओळखू शकतो. कॅमेरावरचा filter तुमचा चेहरा शोधतो, तेव्हा ते AI चे काम असते, जादू नाही.",
+      "explanation_marathi_audio_duration": 11.48
+    },
+    {
+      "id": "scr_1790636806176_emhfp",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "I step away from the road and look back. The bus is gone. I have to figure out what changed.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "INTO THE JUNGLE",
+        "quote": "\"Where did everyone go?\"",
+        "heading": "The Bus Has Stopped",
+        "mediaUrl": "https://i.postimg.cc/nLSw7fNB/218689b9-c755-4506-adf0-0f0b857eebd3.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Story continues",
+        "contentBody": "I step away from the road and look back. The bus is gone. I have to figure out what changed.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "I need evidence."
+      },
+      "visualLessonScreen": {
+        "badge": "INTO THE JUNGLE",
+        "quote": "\"Where did everyone go?\"",
+        "heading": "The Bus Has Stopped",
+        "mediaUrl": "https://i.postimg.cc/nLSw7fNB/218689b9-c755-4506-adf0-0f0b857eebd3.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Story continues",
+        "contentBody": "I step away from the road and look back. The bus is gone. I have to figure out what changed.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "I need evidence."
+      }
+    },
+    {
+      "id": "scr_1790636806177_0dvat",
+      "type": "c1_multiple_choice",
+      "options": [
+        "Guess a path immediately",
+        "Collect useful information",
+        "Ignore the surroundings",
+        "Choose randomly"
+      ],
+      "xpValue": 10,
+      "question": "What should I do first if I want an AI system to help?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Arey bhai, bina details jaane seedha guess maar diya? AI hai, koi tantrik baba nahi jo tumhare dimaag ki baat khud hi jaan lega! 😭 AI ko help karne ke liye sabse pehle useful information collect karni padti hai. Bina data ke toh AI bhi dabba hai. Jaise Google Maps ko bina destination bataye chalane ki koshish karoge toh wo bhi bolega, 'Bhai, jaana kaha hai pehle ye toh bata do!' 🗺️ Ab jaldi se agli baar sahi information collect karo aur next question pe chakka maaro! 🚀",
+        "english": {
+          "text": "First, you need to collect useful information. AI cannot read your mind, and it cannot work without data. Just like Google Maps needs a destination before it can guide you.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806177_0dvat/explanation_en.mp3",
+          "audioDuration": 10.84
+        },
+        "marathi": {
+          "text": "AI ची मदत घ्यायची असेल, तर आधी उपयोगी माहिती गोळा करावी लागते. data शिवाय AI काम करू शकत नाही. जसे Google Maps ला जाण्याचे ठिकाण सांगावे लागते, तसेच.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806177_0dvat/explanation_mr.mp3",
+          "audioDuration": 11.16
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/audio/pre_recorded_1791232219422_k386s9.wav",
+        "audioDuration": 29.52
+      },
+      "continueText": "Continue",
+      "correctAnswer": "Collect useful information",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "AI ko help karne ke liye sabse pehle useful information collect karni padti hai. Bina data ke toh AI bhi dabba hai.",
+      "explanation_example": "Jaise Google Maps ko bina destination bataye chalane ki koshish karoge toh wo bhi bolega, 'Bhai, jaana kaha hai pehle ye toh bata do!' 🗺️",
+      "explanation_marathi": "AI ची मदत घ्यायची असेल, तर आधी उपयोगी माहिती गोळा करावी लागते. data शिवाय AI काम करू शकत नाही. जसे Google Maps ला जाण्याचे ठिकाण सांगावे लागते, तसेच.",
+      "explanation_confused": "Arey bhai, bina details jaane seedha guess maar diya? AI hai, koi tantrik baba nahi jo tumhare dimaag ki baat khud hi jaan lega! 😭",
+      "explanation_takeaway": "Ab jaldi se agli baar sahi information collect karo aur next question pe chakka maaro! 🚀",
+      "explanation_speech_script": "Arey bhai, bina details jaane seedha guess maar diya? AI hai, koi tantrik baba nahi jo tumhare dimaag ki baat khud hi jaan lega! 😭 AI ko help karne ke liye sabse pehle useful information collect karni padti hai. Bina data ke toh AI bhi dabba hai. Jaise Google Maps ko bina destination bataye chalane ki koshish karoge toh wo bhi bolega, 'Bhai, jaana kaha hai pehle ye toh bata do!' 🗺️ Ab jaldi se agli baar sahi information collect karo aur next question pe chakka maaro! 🚀",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806177_0dvat/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "AI ची मदत घ्यायची असेल, तर आधी उपयोगी माहिती गोळा करावी लागते. data शिवाय AI काम करू शकत नाही. जसे Google Maps ला जाण्याचे ठिकाण सांगावे लागते, तसेच.",
+      "explanation_marathi_audio_duration": 11.16
+    },
+    {
+      "id": "scr_1790636806178_325x2",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "storyVideo": {
+        "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806168/story_4.mp4",
+        "language": "hinglish",
+        "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806168/story_4.jpg"
+      },
+      "explanation": {
+        "text": "I find a rock with marks that look different from the others. Why does it stand out?",
+        "marathi": {
+          "text": "इथे एक विचित्र दगड आहे, ज्यावरच्या खुणा बाकीच्यांपेक्षा वेगळ्या दिसतात. हा दगड इतका वेगळा का ठरतो आहे?",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806178_325x2/mr.mp3",
+          "audioDuration": 0
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806178_325x2/hinglish.mp3",
+        "hinglish": {
+          "text": "I find a rock with marks that look different from the others. Why does it stand out?",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806178_325x2/hinglish.mp3",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "CLUE",
+        "quote": "\"Why is this one different?\"",
+        "heading": "Chikoo found something!",
+        "mediaUrl": "https://i.postimg.cc/vTs7xP8P/e7b3cbd8-d374-4a86-84b8-3a66ff7cdb25.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "First mystery",
+        "contentBody": "I find a rock with marks that look different from the others. Why does it stand out?",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "I should remember this clue."
+      },
+      "visualLessonScreen": {
+        "badge": "CLUE",
+        "quote": "\"Why is this one different?\"",
+        "heading": "Chikoo found something!",
+        "mediaUrl": "https://i.postimg.cc/vTs7xP8P/e7b3cbd8-d374-4a86-84b8-3a66ff7cdb25.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "First mystery",
+        "contentBody": "I find a rock with marks that look different from the others. Why does it stand out?",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "I should remember this clue."
+      },
+      "explanation_marathi": "इथे एक विचित्र दगड आहे, ज्यावरच्या खुणा बाकीच्यांपेक्षा वेगळ्या दिसतात. हा दगड इतका वेगळा का ठरतो आहे?",
+      "explanation_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806178_325x2/hinglish.mp3",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806178_325x2/mr.mp3"
+    },
+    {
+      "id": "scr_1790636806179_u15o2",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "storyVideo": {
+        "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806168/concept_3.mp4",
+        "language": "hinglish",
+        "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806168/concept_3.jpg"
+      },
+      "explanation": {
+        "text": "AI can use information to recognise something, predict what may happen, recommend an option, or choose an action.",
+        "marathi": {
+          "text": "AI माहितीचे रूपांतर थेट परिणामांमध्ये करतं! या माहितीचा वापर करून AI गोष्टी ओळखू शकतं, पुढे काय घडेल याचा अंदाज लावू शकतं, एखादा पर्याय सुचवू शकतं किंवा कृती निवडू शकतं.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806179_u15o2/mr.mp3",
+          "audioDuration": 0
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806179_u15o2/hinglish.mp3",
+        "hinglish": {
+          "text": "AI can use information to recognise something, predict what may happen, recommend an option, or choose an action.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806179_u15o2/hinglish.mp3",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "DIRECT TEACHING",
+        "heading": "What can AI do?",
+        "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdGl4dWtwbjE4ejlzaW13cGpkdWIwb3pseHNsNDlpbmI3eHV4ODRwdyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/yZYdkuQsRp8ixIVJQu/giphy.gif",
+        "mediaType": "gif",
+        "sceneType": "textbook",
+        "subheading": "The Big Picture",
+        "contentBody": "AI can use information to recognise something, predict what may happen, recommend an option, or choose an action.",
+        "bottomMessage": "Input → AI → result"
+      },
+      "visualLessonScreen": {
+        "badge": "DIRECT TEACHING",
+        "heading": "What can AI do?",
+        "mediaUrl": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdGl4dWtwbjE4ejlzaW13cGpkdWIwb3pseHNsNDlpbmI3eHV4ODRwdyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/yZYdkuQsRp8ixIVJQu/giphy.gif",
+        "mediaType": "gif",
+        "sceneType": "textbook",
+        "subheading": "The Big Picture",
+        "contentBody": "AI can use information to recognise something, predict what may happen, recommend an option, or choose an action.",
+        "bottomMessage": "Input → AI → result"
+      },
+      "explanation_marathi": "AI माहितीचे रूपांतर थेट परिणामांमध्ये करतं! या माहितीचा वापर करून AI गोष्टी ओळखू शकतं, पुढे काय घडेल याचा अंदाज लावू शकतं, एखादा पर्याय सुचवू शकतं किंवा कृती निवडू शकतं.",
+      "explanation_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806179_u15o2/hinglish.mp3",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806179_u15o2/mr.mp3"
+    },
+    {
+      "id": "scr_1790636806180_f2z36",
+      "type": "c3_sentence_builder",
+      "xpValue": 10,
+      "question": "Build the sentence: what does AI need to do a task?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "This lesson showed that AI works with information: it uses it to recognise, predict, recommend or decide. Without information, AI cannot do a task.",
+        "english": {
+          "text": "This lesson showed that AI works with information: it uses it to recognise, predict, recommend or decide. Without information, AI cannot do a task.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806180_f2z36/explanation_en.mp3",
+          "audioDuration": 12.04
+        },
+        "marathi": {
+          "text": "या धड्यात आपण शिकलो की AI माहितीसोबत काम करतो. तो माहिती वापरून ओळखतो, अंदाज लावतो, सुचवतो किंवा निर्णय घेतो. माहितीशिवाय AI काम करू शकत नाही.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806180_f2z36/explanation_mr.mp3",
+          "audioDuration": 12.68
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806180_f2z36/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Is lesson mein humne seekha ki AI information ke saath kaam karta hai. Wo use pehchanne, predict karne, recommend karne ya decide karne ke liye use karta hai. Information ke bina AI task nahi kar sakta.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806180_f2z36/explanation_hinglish.mp3",
+          "audioDuration": 12.76
+        },
+        "audioDuration": 12.76
+      },
+      "chipsCorrect": [
+        "AI",
+        "uses",
+        "information",
+        "to",
+        "do",
+        "tasks"
+      ],
+      "continueText": "Continue",
+      "mascotMessage": "Nice! 🎯",
+      "targetSentence": "AI uses information to do tasks",
+      "chipsDistractor": [
+        "magic",
+        "ignores",
+        "guesses"
+      ],
+      "explanation_concept": "This lesson showed that AI works with information: it uses it to recognise, predict, recommend or decide. Without information, AI cannot do a task.",
+      "explanation_marathi": "या धड्यात आपण शिकलो की AI माहितीसोबत काम करतो. तो माहिती वापरून ओळखतो, अंदाज लावतो, सुचवतो किंवा निर्णय घेतो. माहितीशिवाय AI काम करू शकत नाही.",
+      "explanation_confused": "Think about what this lesson just taught.",
+      "explanation_speech_script": "Is lesson mein humne seekha ki AI information ke saath kaam karta hai. Wo use pehchanne, predict karne, recommend karne ya decide karne ke liye use karta hai. Information ke bina AI task nahi kar sakta.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806180_f2z36/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "या धड्यात आपण शिकलो की AI माहितीसोबत काम करतो. तो माहिती वापरून ओळखतो, अंदाज लावतो, सुचवतो किंवा निर्णय घेतो. माहितीशिवाय AI काम करू शकत नाही.",
+      "explanation_marathi_audio_duration": 12.68
+    },
+    {
+      "id": "scr_1790636806181_001as",
+      "type": "c4_concept_matcher",
+      "pairs": [
+        {
+          "left": "Recognition",
+          "right": "Identify something"
+        },
+        {
+          "left": "Prediction",
+          "right": "Estimate what may happen"
+        },
+        {
+          "left": "Decision",
+          "right": "Choose an action"
+        }
+      ],
+      "xpValue": 15,
+      "question": "Match the AI task to what it does.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Recognition identifies something (like a face), prediction estimates what may happen (like rain tomorrow), and a decision chooses an action (like which path to take).",
+        "english": {
+          "text": "Recognition identifies something (like a face), prediction estimates what may happen (like rain tomorrow), and a decision chooses an action (like which path to take).",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806181_001as/explanation_en.mp3",
+          "audioDuration": 11.24
+        },
+        "marathi": {
+          "text": "Recognition एखादी गोष्ट ओळखते, जसे चेहरा. Prediction काय होऊ शकते याचा अंदाज लावते, जसे उद्या पाऊस. आणि Decision एक कृती निवडते, जसे कोणता रस्ता घ्यायचा.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806181_001as/explanation_mr.mp3",
+          "audioDuration": 12.64
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806181_001as/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Recognition kisi cheez ko pehchanta hai, jaise chehra. Prediction andaza lagata hai ki kya ho sakta hai, jaise kal baarish. Aur decision ek action chunta hai, jaise kaun sa raasta lena hai.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806181_001as/explanation_hinglish.mp3",
+          "audioDuration": 13.2
+        },
+        "audioDuration": 13.2
+      },
+      "continueText": "Continue",
+      "explanation_concept": "Recognition identifies something (like a face), prediction estimates what may happen (like rain tomorrow), and a decision chooses an action (like which path to take).",
+      "explanation_example": "Face unlock = recognition. Weather app = prediction. Choosing a route = decision.",
+      "explanation_marathi": "Recognition एखादी गोष्ट ओळखते, जसे चेहरा. Prediction काय होऊ शकते याचा अंदाज लावते, जसे उद्या पाऊस. आणि Decision एक कृती निवडते, जसे कोणता रस्ता घ्यायचा.",
+      "explanation_confused": "Think about what this lesson just taught.",
+      "explanation_speech_script": "Recognition kisi cheez ko pehchanta hai, jaise chehra. Prediction andaza lagata hai ki kya ho sakta hai, jaise kal baarish. Aur decision ek action chunta hai, jaise kaun sa raasta lena hai.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806181_001as/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "Recognition एखादी गोष्ट ओळखते, जसे चेहरा. Prediction काय होऊ शकते याचा अंदाज लावते, जसे उद्या पाऊस. आणि Decision एक कृती निवडते, जसे कोणता रस्ता घ्यायचा.",
+      "explanation_marathi_audio_duration": 12.64
+    },
+    {
+      "id": "scr_1790636806182_3d1k3",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "storyVideo": {
+        "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806168/story_5.mp4",
+        "language": "hinglish",
+        "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_806168/story_5.jpg"
+      },
+      "explanation": {
+        "text": "I brush away the leaves and find a small box. It is still warm. Something inside was recently active.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "MYSTERY",
+        "quote": "\"This was not here by accident.\"",
+        "heading": "A Box Under the Leaves",
+        "mediaUrl": "https://i.postimg.cc/DwkhJL10/89b1e640-d2c0-42d0-9dc7-2c800047446b.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "The next clue",
+        "contentBody": "I brush away the leaves and find a small box. It is still warm. Something inside was recently active.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Should I open it?"
+      },
+      "visualLessonScreen": {
+        "badge": "MYSTERY",
+        "quote": "\"This was not here by accident.\"",
+        "heading": "A Box Under the Leaves",
+        "mediaUrl": "https://i.postimg.cc/DwkhJL10/89b1e640-d2c0-42d0-9dc7-2c800047446b.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "The next clue",
+        "contentBody": "I brush away the leaves and find a small box. It is still warm. Something inside was recently active.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Should I open it?"
+      }
+    },
+    {
+      "id": "scr_1790636806183_gculq",
+      "type": "c1_multiple_choice",
+      "options": [
+        "A device that was switched on",
+        "A plastic water bottle",
+        "A paper storybook",
+        "A box of crayons"
+      ],
+      "xpValue": 10,
+      "question": "The box is warm, and something inside was recently active. What is most likely inside?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Use the clues: the box is warm and something inside was recently active. Bottles, books and crayons do not warm up or switch on by themselves, but an electronic device does.",
+        "english": {
+          "text": "Use the clues: the box is warm and something inside was recently active. Bottles, books and crayons do not warm up or switch on by themselves, but an electronic device does.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806183_gculq/explanation_en.mp3",
+          "audioDuration": 13.4
+        },
+        "marathi": {
+          "text": "सुगावे पाहा: पेटी गरम आहे आणि आत काहीतरी नुकतेच चालू होते. बाटली, पुस्तक आणि क्रेयॉन्स स्वतःहून गरम होत नाहीत किंवा चालू होत नाहीत, पण इलेक्ट्रॉनिक device होते.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806183_gculq/explanation_mr.mp3",
+          "audioDuration": 12.52
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806183_gculq/explanation_hinglish.mp3",
+        "hinglish": {
+          "text": "Clues dekho: box garam hai aur andar kuch abhi active tha. Bottle, kitaab aur crayons khud se garam ya on nahi hote, lekin ek electronic device hota hai.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806183_gculq/explanation_hinglish.mp3",
+          "audioDuration": 11.52
+        },
+        "audioDuration": 11.52
+      },
+      "continueText": "Continue",
+      "correctAnswer": "A device that was switched on",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "Use the clues: the box is warm and something inside was recently active. Bottles, books and crayons do not warm up or switch on by themselves, but an electronic device does.",
+      "explanation_example": "Good guesses come from evidence, not luck.",
+      "explanation_marathi": "सुगावे पाहा: पेटी गरम आहे आणि आत काहीतरी नुकतेच चालू होते. बाटली, पुस्तक आणि क्रेयॉन्स स्वतःहून गरम होत नाहीत किंवा चालू होत नाहीत, पण इलेक्ट्रॉनिक device होते.",
+      "explanation_confused": "Think about what this lesson just taught.",
+      "explanation_speech_script": "Clues dekho: box garam hai aur andar kuch abhi active tha. Bottle, kitaab aur crayons khud se garam ya on nahi hote, lekin ek electronic device hota hai.",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_806168/scr_1790636806183_gculq/explanation_mr.mp3",
+      "explanation_marathi_speech_script": "सुगावे पाहा: पेटी गरम आहे आणि आत काहीतरी नुकतेच चालू होते. बाटली, पुस्तक आणि क्रेयॉन्स स्वतःहून गरम होत नाहीत किंवा चालू होत नाहीत, पण इलेक्ट्रॉनिक device होते.",
+      "explanation_marathi_audio_duration": 12.52
+    }
+  ]
+}

@@ -256,16 +256,19 @@ export function ProgressPips({
   current,
   total,
   marks,
+  label,
 }: {
   current: number;
   total: number;
   marks?: ('me' | 'opp' | 'none' | undefined)[];
+  /** Replaces the default "Question n of total" text. */
+  label?: string;
 }) {
   const { t } = useTranslation();
   return (
     <div className="flex items-center gap-2.5">
       <span className="text-[11px] font-black text-white/90 tracking-wide whitespace-nowrap tabular-nums drop-shadow-[0_1px_0_rgba(0,0,0,0.15)]">
-        {t('arena.kit.question_of', 'Question {n} of {total}', { n: Math.min(current + 1, total), total })}
+        {label ?? t('arena.kit.question_of', 'Question {n} of {total}', { n: Math.min(current + 1, total), total })}
       </span>
       <div className="flex-1 flex gap-1">
         {Array.from({ length: total }, (_, i) => {

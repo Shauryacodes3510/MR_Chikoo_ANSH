@@ -1,9 +1,10 @@
 /**
  * Automatic revision nodes for the learning path (Phase 6).
  *
- * - A Challenge Pack after every 2 lessons of a unit (after lessons 2, 4, 6, 8, ...).
- * - A Treasure Chest after every 4 lessons (after lessons 4, 8, ...), placed right after
- *   the Challenge Pack that sits at the same spot.
+ * - A Challenge Pack after lessons 2, 6, 10, ... : revises the 2 lessons just before it.
+ * - A Treasure Chest after lessons 4, 8, 12, ... (instead of a pack at that spot): revises
+ *   EVERYTHING studied in the unit so far.
+ *   Path: L1 L2 [Pack] L3 L4 [Chest] L5 L6 [Pack] L7 L8 [Chest] ...
  *
  * Packs are built on the client from the question screens of the lessons they cover, so
  * nobody has to author them. Everything here is pure (no React, no network) except
@@ -45,7 +46,7 @@ export type AutoNodeState = 'locked' | 'unlocked' | 'done';
 export const CHALLENGE_PACK_EVERY = 2;
 export const TREASURE_CHEST_EVERY = 4;
 export const CHALLENGE_PACK_QUESTION_COUNT = 5;
-export const TREASURE_QUESTION_COUNT = 5;
+export const TREASURE_QUESTION_COUNT = 8;
 export const CHALLENGE_PACK_REWARD = 40;
 export const TREASURE_QUIZ_REWARD = 60;
 /** Extra cookies found inside the chest once the treasure round is cleared. */
@@ -117,7 +118,22 @@ export function buildAutoPathNodes(module: Module): AutoPathItem[] {
   sorted.forEach((lesson, idx) => {
     out.push(items[idx]);
     const count = idx + 1;
-    if (count % CHALLENGE_PACK_EVERY === 0) {
+    if (count % TREASURE_CHEST_EVERY === 0) {
+      // Chest replaces the pack at this spot and revises the whole unit so far.
+      const n = count / TREASURE_CHEST_EVERY;
+      const covered = sorted.slice(0, count).map(l => l.id);
+      const packBefore = makeAutoNodeId('challenge', module.id, (count - CHALLENGE_PACK_EVERY) / CHALLENGE_PACK_EVERY);
+      out.push({
+        kind: 'treasure',
+        id: makeAutoNodeId('treasure', module.id, n),
+        moduleId: module.id,
+        n,
+        coveredLessonIds: covered,
+        requiredIds: [...sorted.slice(count - TREASURE_CHEST_EVERY, count).map(l => l.id), packBefore],
+        title: 'Treasure Chest',
+      });
+    } else if (count % CHALLENGE_PACK_EVERY === 0) {
+      // n keeps the old numbering (count / 2) so packs a kid already cleared stay cleared.
       const n = count / CHALLENGE_PACK_EVERY;
       const covered = sorted.slice(count - CHALLENGE_PACK_EVERY, count).map(l => l.id);
       out.push({
@@ -128,20 +144,6 @@ export function buildAutoPathNodes(module: Module): AutoPathItem[] {
         coveredLessonIds: covered,
         requiredIds: [...covered],
         title: 'Challenge Pack',
-      });
-    }
-    if (count % TREASURE_CHEST_EVERY === 0) {
-      const n = count / TREASURE_CHEST_EVERY;
-      const covered = sorted.slice(count - TREASURE_CHEST_EVERY, count).map(l => l.id);
-      const packBefore = makeAutoNodeId('challenge', module.id, count / CHALLENGE_PACK_EVERY);
-      out.push({
-        kind: 'treasure',
-        id: makeAutoNodeId('treasure', module.id, n),
-        moduleId: module.id,
-        n,
-        coveredLessonIds: covered,
-        requiredIds: [...covered, packBefore],
-        title: 'Treasure Chest',
       });
     }
   });
@@ -400,9 +402,9 @@ export function buildAutoRevisionLesson(
   return {
     id: node.id,
     moduleId: node.moduleId,
-    title: isTreasure ? 'Treasure Chest Round' : `Challenge Pack ${node.n}`,
+    title: isTreasure ? 'Treasure Chest Round' : 'Challenge Pack',
     description: isTreasure
-      ? `Clear this bonus round${unit} to crack open the treasure chest!`
+      ? `Everything you've learned${unit} so far, in one round. Clear it to crack open the chest!`
       : `Quick revision of your last ${node.coveredLessonIds.length} lessons${unit}. Get 60% right to clear it!`,
     difficulty: isTreasure ? 'Hard' : 'Medium',
     xpReward: isTreasure ? TREASURE_QUIZ_REWARD : CHALLENGE_PACK_REWARD,

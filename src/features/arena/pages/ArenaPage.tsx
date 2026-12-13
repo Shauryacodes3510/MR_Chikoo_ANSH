@@ -1,3 +1,5 @@
+import { recordUserDailyActivity } from '../../../lib/userDailyActivityService';
+import { WORLD1_ARENA_QUESTIONS } from '../data/world1Questions';
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ArenaPhase, ArenaQuestion, ArenaResult, RivalProfile } from '../types/arena.types';
@@ -56,7 +58,7 @@ export default function ArenaPage({ onBack, playerName }: { onBack?: () => void;
   const [showJoin, setShowJoin] = useState(false);
   const [phase, setPhase] = useState<ArenaPhase>('lobby');
   // Full question pool; each AI race / friend duel picks its own random subset from it.
-  const [questions, setQuestions] = useState<ArenaQuestion[]>(DEFAULT_ARENA_QUESTIONS);
+  const [questions, setQuestions] = useState<ArenaQuestion[]>(WORLD1_ARENA_QUESTIONS.length ? WORLD1_ARENA_QUESTIONS : DEFAULT_ARENA_QUESTIONS);
   const [raceQuestions, setRaceQuestions] = useState<ArenaQuestion[]>([]);
   const [selectedRival] = useState<RivalProfile>(RIVAL_PROFILES[0]);
   const [isAudioMuted, setIsAudioMuted] = useState(!soundManager.isMusicEnabled());
@@ -103,23 +105,24 @@ export default function ArenaPage({ onBack, playerName }: { onBack?: () => void;
       if (stats && typeof stats.trophies === 'number') {
         setPlayerTrophies(stats.trophies);
       }
-        const pools = getBattlePools();
-      let rawList: ArenaQuestion[] = DEFAULT_ARENA_QUESTIONS;
+      const pools = getBattlePools();
+      // World 1 lesson questions (200+), plus any admin battle pool on top.
+      let rawList: ArenaQuestion[] = WORLD1_ARENA_QUESTIONS.length ? [...WORLD1_ARENA_QUESTIONS] : DEFAULT_ARENA_QUESTIONS;
 
       if (pools && pools.length > 0 && pools[0].questions && pools[0].questions.length > 0) {
-        rawList = pools[0].questions.map((q: any, i: number) => ({
+        rawList = [...rawList, ...pools[0].questions.map((q: any, i: number) => ({
           id: q.id || `pool_q_${i}`,
           category: q.category || 'AI SPEEDWAY',
           question: q.question,
           options: q.options,
           correctAnswer: q.correctAnswer || q.options[0]
-        }));
+        }))];
       }
 
       // Selection + option shuffling happens per match (lib/questionPicker).
       setQuestions(rawList);
     } catch {
-      setQuestions(DEFAULT_ARENA_QUESTIONS);
+      setQuestions(WORLD1_ARENA_QUESTIONS.length ? WORLD1_ARENA_QUESTIONS : DEFAULT_ARENA_QUESTIONS);
     }
   }, []);
 
@@ -221,6 +224,8 @@ export default function ArenaPage({ onBack, playerName }: { onBack?: () => void;
           }
         }
       } else {
+        // A lost race still counts for the "Play an Arena session" quests.
+        void recordUserDailyActivity({ battlesPlayedDelta: 1 });
         saveBattleStats({
           ...stats,
           losses: (stats?.losses || 0) + 1,
