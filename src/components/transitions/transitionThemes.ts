@@ -134,8 +134,28 @@ export function getTransitionThemeForUnit(unit?: number | string | null): Transi
 /** Same Chikoo image the cloud / lesson transitions use (CHIKOO_CLOUD_MASCOT_URL). */
 export const TRANSITION_MASCOT_URL =
   'https://i.postimg.cc/25yH51Xb/f6360331-4e16-48e0-bb04-72a556ee6596.webp';
-/** Transparent-background Chikoo (same as the lesson warp loader's pilot) used on the wipes. */
+/** Generic transparent Chikoo (fallback only). */
 export const TRANSITION_BADGE_URL = '/heading_aibo.webp';
+
+/**
+ * Official Chikoo, redrawn in a pose + outfit for each world (public/loader-chikoo/).
+ * snow: scarf + snowball, bushes: explorer hat on a vine, rocks: hard hat + magnifier,
+ * space: bubble helmet + jetpack, clouds: aviator goggles on a cloud, duo: running with a book.
+ */
+export const CHIKOO_POSE_URL: Record<TransitionTheme, string> = {
+  snow: '/loader-chikoo/chikoo-snow.webp',
+  bushes: '/loader-chikoo/chikoo-jungle.webp',
+  rocks: '/loader-chikoo/chikoo-rocks.webp',
+  space: '/loader-chikoo/chikoo-space.webp',
+  clouds: '/loader-chikoo/chikoo-clouds.webp',
+  duo: '/loader-chikoo/chikoo-loader.webp',
+};
+
+/** Warm the browser cache so the pose is ready before the wipe covers the screen. */
+export function preloadChikooPoses(): void {
+  if (typeof window === 'undefined') return;
+  Object.values(CHIKOO_POSE_URL).forEach((src) => { const i = new Image(); i.src = src; });
+}
 
 /**
  * Kill switch: when true, in-lesson screen transitions (CloudTransition inside

@@ -2,9 +2,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
+  CHIKOO_POSE_URL,
   TRANSITION_BADGE_URL,
-  TRANSITION_MASCOT_URL,
   TRANSITION_THEMES,
+  preloadChikooPoses,
   TransitionTheme,
 } from './transitionThemes';
 import {
@@ -17,6 +18,29 @@ import {
   ThemeLayerProps,
   TransitionPhase,
 } from './themeLayers';
+
+/** How Chikoo arrives / idles / leaves for each world while the screen is covered. */
+const POSE_MOTION: Record<TransitionTheme, {
+  enter: Record<string, number>;
+  exit: Record<string, number>;
+  idle: Record<string, number[]>;
+  idleDuration: number;
+  origin: string;
+}> = {
+  // slides in on the snow like a skier, little wobble
+  snow: { enter: { opacity: 0, x: -160, rotate: -14 }, exit: { opacity: 0, x: 160, rotate: 10 }, idle: { rotate: [-5, 5, -5], x: [-4, 4, -4] }, idleDuration: 0.9, origin: '50% 100%' },
+  // swings in on the vine like a pendulum
+  bushes: { enter: { opacity: 0, x: -120, y: -60, rotate: -30 }, exit: { opacity: 0, x: 120, y: -60, rotate: 25 }, idle: { rotate: [-9, 9, -9] }, idleDuration: 1.1, origin: '30% 0%' },
+  // drops from the top and lands with a squash, then hops
+  rocks: { enter: { opacity: 0, y: -260 }, exit: { opacity: 0, y: -200 }, idle: { y: [0, -16, 0, 0], scaleY: [1, 1.04, 0.92, 1] }, idleDuration: 0.7, origin: '50% 100%' },
+  // floats in spinning gently, then drifts weightlessly
+  space: { enter: { opacity: 0, scale: 0.2, rotate: -120 }, exit: { opacity: 0, scale: 0.2, rotate: 90 }, idle: { y: [0, -12, 0], rotate: [-8, 8, -8] }, idleDuration: 2.2, origin: '50% 50%' },
+  // glides in on his cloud from the right, soft bob
+  clouds: { enter: { opacity: 0, x: 180, y: 20 }, exit: { opacity: 0, x: -180, y: -20 }, idle: { y: [0, -10, 0] }, idleDuration: 1.4, origin: '50% 100%' },
+  duo: { enter: { opacity: 0, y: 30 }, exit: { opacity: 0, y: -24 }, idle: { y: [0, -10, 0] }, idleDuration: 0.7, origin: '50% 100%' },
+};
+
+if (typeof window !== 'undefined') preloadChikooPoses();
 
 export type { TransitionTheme } from './transitionThemes';
 export {
@@ -166,12 +190,12 @@ export const ThemedTransition: React.FC<ThemedTransitionProps> = ({
         >
           {showMascot && (
             <img
-              src={TRANSITION_BADGE_URL}
+              src={CHIKOO_POSE_URL[theme]}
               alt=""
               onError={(e) => {
-                (e.currentTarget as HTMLImageElement).src = TRANSITION_MASCOT_URL;
+                (e.currentTarget as HTMLImageElement).src = TRANSITION_BADGE_URL;
               }}
-              className="w-24 h-24 object-contain"
+              className="w-32 h-32 object-contain"
             />
           )}
         </motion.div>
@@ -205,21 +229,22 @@ export const ThemedTransition: React.FC<ThemedTransitionProps> = ({
                 <motion.div
                   key="badge"
                   className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none"
-                  initial={{ opacity: 0, scale: 0.4, y: 30 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.7, y: -24, transition: { duration: 0.16, ease: 'easeIn' } }}
-                  transition={{ duration: 0.34, delay: s.cover * 0.6, ease: [0.34, 1.56, 0.64, 1] }}
+                  initial={POSE_MOTION[theme].enter}
+                  animate={{ opacity: 1, x: 0, y: 0, scale: 1, rotate: 0 }}
+                  exit={{ ...POSE_MOTION[theme].exit, transition: { duration: 0.2, ease: 'easeIn' } }}
+                  transition={{ duration: 0.42, delay: s.cover * 0.55, ease: [0.34, 1.56, 0.64, 1] }}
                 >
                   <motion.img
-                    src={TRANSITION_BADGE_URL}
+                    src={CHIKOO_POSE_URL[theme]}
                     alt=""
                     draggable={false}
                     onError={(e) => {
-                      (e.currentTarget as HTMLImageElement).src = TRANSITION_MASCOT_URL;
+                      (e.currentTarget as HTMLImageElement).src = TRANSITION_BADGE_URL;
                     }}
-                    className="w-28 h-28 object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.22)]"
-                    animate={{ y: [0, -10, 0], rotate: [-3, 3, -3] }}
-                    transition={{ duration: 0.7, repeat: Infinity, ease: 'easeInOut' }}
+                    className="w-52 h-52 object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.25)]"
+                    style={{ transformOrigin: POSE_MOTION[theme].origin }}
+                    animate={POSE_MOTION[theme].idle}
+                    transition={{ duration: POSE_MOTION[theme].idleDuration, repeat: Infinity, ease: 'easeInOut' }}
                   />
                   {label && (
                     <span

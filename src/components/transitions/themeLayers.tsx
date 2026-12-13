@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { WARP_TIPS } from '../ui/LessonWarpLoader';
-import { TRANSITION_BADGE_URL, TRANSITION_MASCOT_URL } from './transitionThemes';
+import { CHIKOO_POSE_URL, TRANSITION_BADGE_URL } from './transitionThemes';
 
 /**
  * Visual layers for each themed screen transition. Purely presentational:
@@ -639,13 +639,13 @@ export const DuoLoaderLayer: React.FC<ThemeLayerProps & { tip?: string }> = ({
 
       <div className="relative flex flex-col items-center w-full max-w-[360px]">
         <motion.img
-          src={TRANSITION_BADGE_URL}
+          src={CHIKOO_POSE_URL.duo}
           alt=""
           draggable={false}
           onError={(e) => {
-            (e.currentTarget as HTMLImageElement).src = TRANSITION_MASCOT_URL;
+            (e.currentTarget as HTMLImageElement).src = TRANSITION_BADGE_URL;
           }}
-          className="w-32 h-32 object-contain select-none"
+          className="w-40 h-40 object-contain select-none drop-shadow-[0_8px_14px_rgba(0,0,0,0.18)]"
           style={{ transformOrigin: '50% 100%' }}
           animate={{ y: [0, -30, 0, 0], scaleY: [0.9, 1.06, 0.86, 1], scaleX: [1.08, 0.96, 1.12, 1] }}
           transition={{ duration: 0.62, repeat: Infinity, times: [0, 0.45, 0.85, 1], ease: 'easeInOut' }}
