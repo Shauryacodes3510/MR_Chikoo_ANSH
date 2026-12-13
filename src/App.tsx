@@ -388,7 +388,7 @@ function AppContent() {
       setCertResult(null);
       setCertIdentity(null);
       setShowAITest(true);
-      navigateTo('/test');
+      navigateTo('/test?mode=ai');
     } else {
       // Existing user in DB -> Direct into App!
       setView('home');
@@ -3309,11 +3309,11 @@ function AppContent() {
                 onOpenCertificatePaywall={(result) => {
                   // Web browser on learn.mrchikoo.com: certificate payment happens on mrchikoo.com.
                   if (isLearnHostWeb()) { goToMainSite('/app?open=certificate'); return; }
-                  setCertIdentity(null); setCertResult(result); setShowAITest(true); navigateTo('/test');
+                  setCertIdentity(null); setCertResult(result); setShowAITest(true); navigateTo('/test?mode=ai');
                 }}
                 onTakeAITest={() => {
-                  if (isLearnHostWeb()) { goToMainSite('/test'); return; }
-                  setCertIdentity(null); setCertResult(null); setShowAITest(true); navigateTo('/test');
+                  if (isLearnHostWeb()) { goToMainSite('/test?mode=ai'); return; }
+                  setCertIdentity(null); setCertResult(null); setShowAITest(true); navigateTo('/test?mode=ai');
                 }}
               />
             </div>
