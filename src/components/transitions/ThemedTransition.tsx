@@ -27,23 +27,32 @@ const POSE_MOTION: Record<Exclude<TransitionTheme, 'bushes'>, {
   arriveTimes?: number[];
   arriveEase: any;
   exit: Kf;             // exit (keyframes ok)
+  exitTimes?: number[];
   idle: Record<string, number[]>;
   idleDuration: number;
   origin: string;
 }> = {
-  // skis in down the slope from the left, carves to a stop, then keeps skiing off to the right
+  // skis in down the slope from the left, carves a little past centre and settles with a squash;
+  // leaves with a crouch and a jump off to the right
   snow: {
-    enter: { opacity: 1, x: -340, y: -70, rotate: -16 },
-    arrive: { x: [-340, 18, 0], y: [-70, 6, 0], rotate: [-16, 6, 0] }, arriveTimes: [0, 0.78, 1], arriveEase: 'easeOut',
-    exit: { x: [0, 30, 360], y: [0, 4, 60], rotate: [0, -4, 14] },
+    enter: { opacity: 1, x: -360, y: -80, rotate: -18, scaleX: 1, scaleY: 1 },
+    arrive: { x: [-360, 26, -6, 0], y: [-80, 6, -2, 0], rotate: [-18, 9, -3, 0], scaleX: [1, 1, 1.08, 1], scaleY: [1, 1, 0.9, 1] },
+    arriveTimes: [0, 0.7, 0.86, 1], arriveEase: 'easeOut',
+    exit: { x: [0, -14, 60, 380], y: [0, 8, -60, 20], rotate: [0, -8, 6, 18], scaleY: [1, 0.86, 1.08, 1] },
+    exitTimes: [0, 0.22, 0.5, 1],
     idle: { rotate: [-3, 3, -3], y: [0, -3, 0] }, idleDuration: 1.2, origin: '50% 100%',
   },
-  // hops in rock-to-rock from the bottom-left in two arcs, lands with a squash; hops out to the right
+  // hops in rock-to-rock from the bottom-left in two arcs, squashes on each landing;
+  // crouches, then one big hop out to the right
   rocks: {
-    enter: { opacity: 1, x: -300, y: 120, rotate: -10, scaleY: 1 },
-    arrive: { x: [-300, -150, -150, 0, 0], y: [120, -60, 40, -70, 0], rotate: [-10, -4, 0, 4, 0], scaleY: [1, 1.05, 0.88, 1.05, 1] },
-    arriveTimes: [0, 0.28, 0.48, 0.78, 1], arriveEase: 'easeInOut',
-    exit: { x: [0, 150, 320], y: [0, -90, 140], rotate: [0, 8, 14] },
+    enter: { opacity: 1, x: -300, y: 120, rotate: -10, scaleX: 1, scaleY: 1 },
+    arrive: {
+      x: [-300, -150, -150, 0, 0, 0], y: [120, -60, 30, -70, 0, 0], rotate: [-10, -4, 0, 4, 0, 0],
+      scaleX: [1, 0.96, 1.1, 0.96, 1.1, 1], scaleY: [1, 1.06, 0.86, 1.06, 0.88, 1],
+    },
+    arriveTimes: [0, 0.26, 0.44, 0.72, 0.86, 1], arriveEase: 'easeInOut',
+    exit: { x: [0, -6, 160, 340], y: [0, 10, -120, 160], rotate: [0, -4, 8, 16], scaleY: [1, 0.84, 1.08, 1] },
+    exitTimes: [0, 0.2, 0.55, 1],
     idle: { y: [0, -6, 0], scaleY: [1, 1.02, 1] }, idleDuration: 0.9, origin: '50% 100%',
   },
   // floats in spinning gently, then drifts weightlessly (unchanged: the user's favourite)
@@ -53,11 +62,12 @@ const POSE_MOTION: Record<Exclude<TransitionTheme, 'bushes'>, {
     exit: { opacity: 0, scale: 0.2, rotate: 90 },
     idle: { y: [0, -12, 0], rotate: [-8, 8, -8] }, idleDuration: 2.2, origin: '50% 50%',
   },
-  // glides in on his cloud from the right, settles softly, glides out to the left
+  // glides in on his cloud from the right with a soft overshoot; leans back, then zooms out left
   clouds: {
-    enter: { opacity: 1, x: 340, y: 30 },
-    arrive: { x: [340, -10, 0], y: [30, -6, 0] }, arriveTimes: [0, 0.8, 1], arriveEase: [0.22, 1, 0.36, 1],
-    exit: { x: [0, -20, -360], y: [0, 6, -30] },
+    enter: { opacity: 1, x: 360, y: 30, rotate: 8 },
+    arrive: { x: [360, -16, 4, 0], y: [30, -8, 2, 0], rotate: [8, -4, 1, 0] }, arriveTimes: [0, 0.72, 0.88, 1], arriveEase: [0.22, 1, 0.36, 1],
+    exit: { x: [0, 22, -400], y: [0, 4, -40], rotate: [0, 6, -10] },
+    exitTimes: [0, 0.25, 1],
     idle: { y: [0, -8, 0] }, idleDuration: 1.6, origin: '50% 100%',
   },
   duo: {
@@ -80,7 +90,7 @@ function VineSwingChikoo({ arriveDur, delay, exitDur, label, labelColor }: { arr
       style={{ left: 'calc(50% - 58px)', top: -20, width: 0, height: 0, transformOrigin: '0 0' }}
       initial={{ rotate: -78 }}
       animate={{ rotate: [-78, 18, -9, 4, 0] }}
-      exit={{ rotate: [0, -6, 80], transition: { duration: exitDur, ease: 'easeIn', times: [0, 0.25, 1] } }}
+      exit={{ rotate: [0, -16, 95], transition: { duration: exitDur, ease: 'easeInOut', times: [0, 0.3, 1] } }}
       transition={{ duration: arriveDur, delay, times: [0, 0.45, 0.7, 0.88, 1], ease: 'easeInOut' }}
     >
       <motion.div
@@ -154,6 +164,11 @@ export interface ThemedTransitionProps {
   /** Tip text for the 'duo' loader (random tip if omitted). */
   tip?: string;
   zIndex?: number;
+  /**
+   * When given, the 'hold' phase lasts at least holdMs AND until this is true (e.g. a lesson
+   * still loading underneath). Chikoo keeps idling in the middle meanwhile.
+   */
+  ready?: boolean;
 }
 
 type Phase = 'idle' | TransitionPhase;
@@ -188,6 +203,7 @@ export const ThemedTransition: React.FC<ThemedTransitionProps> = ({
   reducedMotion,
   tip,
   zIndex = 99999,
+  ready,
 }) => {
   const meta = TRANSITION_THEMES[theme] || TRANSITION_THEMES.clouds;
   const osReduced = !!useReducedMotion();
@@ -195,6 +211,7 @@ export const ThemedTransition: React.FC<ThemedTransitionProps> = ({
 
   const [phase, setPhase] = useState<Phase>('idle');
   const [runId, setRunId] = useState(0);
+  const [holdDone, setHoldDone] = useState(false);
   const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
   const onCoveredRef = useRef(onCovered);
   const onFinishedRef = useRef(onFinished);
@@ -213,12 +230,14 @@ export const ThemedTransition: React.FC<ThemedTransitionProps> = ({
     clear();
     if (!isActive) {
       setPhase('idle');
+      setHoldDone(false);
       return;
     }
     const add = (cb: () => void, ms: number) => {
       timersRef.current.push(setTimeout(cb, ms));
     };
     setRunId((r) => r + 1);
+    setHoldDone(false);
     setPhase('cover');
     add(() => {
       setPhase('hold');
@@ -227,18 +246,24 @@ export const ThemedTransition: React.FC<ThemedTransitionProps> = ({
       } catch (err) {
         console.error('[ThemedTransition] onCovered failed', err);
       }
-      add(() => {
-        setPhase('reveal');
-        add(() => {
-          setPhase('idle');
-          onFinishedRef.current?.();
-        }, reveal);
-      }, hold);
+      add(() => setHoldDone(true), hold);
     }, cover);
     return clear;
     // Timings are read once per run; restarting mid-run on prop churn would double-fire callbacks.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isActive]);
+
+  // Leave the hold once its minimum time is up and whatever we wait for is ready.
+  useEffect(() => {
+    if (phase !== 'hold' || !holdDone || ready === false) return;
+    setPhase('reveal');
+    const t1 = setTimeout(() => {
+      setPhase('idle');
+      onFinishedRef.current?.();
+    }, reveal);
+    timersRef.current.push(t1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, holdDone, ready]);
 
   if (phase === 'idle' || typeof document === 'undefined') return null;
 
@@ -304,7 +329,7 @@ export const ThemedTransition: React.FC<ThemedTransitionProps> = ({
             // Lands with ~40% of the hold left so he visibly rests in the middle before leaving.
             const delay = s.cover * 0.3;
             const arriveDur = Math.max(0.45, s.cover * 0.7 + s.hold * 0.6);
-            const exitDur = Math.max(0.25, s.reveal * 0.6);
+            const exitDur = Math.max(0.35, s.reveal * 0.75);
             return (
               <AnimatePresence>
                 {covered && theme === 'bushes' && (
@@ -318,7 +343,7 @@ export const ThemedTransition: React.FC<ThemedTransitionProps> = ({
                       className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none"
                       initial={m.enter}
                       animate={m.arrive}
-                      exit={{ ...m.exit, transition: { duration: exitDur, ease: 'easeIn' } }}
+                      exit={{ ...m.exit, transition: { duration: exitDur, ease: 'easeInOut', times: m.exitTimes } }}
                       transition={{ duration: arriveDur, delay, ease: m.arriveEase, times: m.arriveTimes }}
                       style={{ transformOrigin: m.origin }}
                     >

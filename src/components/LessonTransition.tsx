@@ -100,10 +100,14 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
   const [retryCount, setRetryCount] = useState(0);
   // Lesson-open handoff: once loaded, the unit's world wipe (snow / bushes / rocks / space / clouds)
   // covers the warp loader, the lesson mounts underneath, then the wipe reveals it.
-  const [worldWipeActive, setWorldWipeActive] = useState(false);
-  const [warpHidden, setWarpHidden] = useState(false);
+  // Lesson open for a known unit: ONLY the unit's world screen (snow / bushes / rocks / space /
+  // clouds) runs. It covers at once, Chikoo waits in the middle while the lesson loads, the lesson
+  // mounts underneath, then it reveals. The old warp loader only shows up for errors (retry).
   const unitTheme = React.useMemo(() => getTransitionThemeForUnit(kickerInfo.unitNumber ?? null), [kickerInfo.unitNumber]);
-  const useWorldWipe = IN_LESSON_THEMED_TRANSITIONS && kickerInfo.unitNumber != null;
+  const useWorldWipe = IN_LESSON_THEMED_TRANSITIONS && kickerInfo.unitNumber != null && !prefersReducedMotion;
+  const [worldWipeActive, setWorldWipeActive] = useState(useWorldWipe);
+  const [lessonMounted, setLessonMounted] = useState(false);
+  const coveredRef = useRef(false);
 
   const timersRef = useRef<NodeJS.Timeout[]>([]);
   const hasTriggeredReady = useRef(false);
@@ -178,6 +182,16 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
     return timer;
   };
 
+  /** Mount the lesson under the world screen once it is both loaded and fully covered. */
+  const mountLessonIfCovered = () => {
+    const ready = readyLessonRef.current;
+    if (!ready || !coveredRef.current || hasTriggeredReady.current) return;
+    hasTriggeredReady.current = true;
+    onReadyRef.current?.(ready);
+    // Give the lesson a frame to paint before the reveal starts.
+    requestAnimationFrame(() => requestAnimationFrame(() => setLessonMounted(true)));
+  };
+
   useEffect(() => {
     let isMounted = true;
     hasTriggeredReady.current = false;
@@ -185,8 +199,10 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
     loadCompleteRef.current = false;
     clearAllTimers();
     setWarpPhase('loading');
-    setWorldWipeActive(false);
-    setWarpHidden(false);
+    coveredRef.current = false;
+    readyLessonRef.current = null;
+    setLessonMounted(false);
+    setWorldWipeActive(useWorldWipeRef.current);
     setError(null);
     setProgress(10);
 
@@ -260,6 +276,11 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
       //    dwell (so the level card is readable) -> 'launch' (Chikoo hops, pop + haptic)
       //    -> onReady (lesson mounts underneath) + 'reveal' (circular wipe) -> onFinished.
       loadCompleteRef.current = true;
+      if (useWorldWipeRef.current) {
+        readyLessonRef.current = fullLesson;
+        mountLessonIfCovered();
+        return;
+      }
       const reduced = reducedRef.current;
       const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
       const dwellMs = reduced ? 0 : Math.max(0, WARP_MIN_DWELL_MS - (now - mountedAtRef.current));
@@ -277,12 +298,6 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
 
         addTimer(() => {
           if (!isMounted) return;
-          if (useWorldWipeRef.current && !reduced) {
-            // Hand over to the unit's world wipe: it calls onReady when covered and onFinished at the end.
-            readyLessonRef.current = readyLesson;
-            setWorldWipeActive(true);
-            return;
-          }
           console.log(`[LessonTransition][${requestUuid}] ✅ Lesson "${readyLesson.title}" (ID="${readyLesson.id}") fully ready! Invoking onReady callback.`);
           if (!hasTriggeredReady.current) {
             hasTriggeredReady.current = true;
@@ -333,7 +348,7 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
         touchAction: 'none'
       }}
     >
-      {!warpHidden && <LessonWarpLoader
+      {(!useWorldWipe || error) && <LessonWarpLoader
         title={initialLesson?.title || 'Your next adventure'}
         kicker={kickerInfo.kicker}
         unitNumber={kickerInfo.unitNumber}
@@ -346,17 +361,14 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
       />}
       {useWorldWipe && (
         <ThemedTransition
-          isActive={worldWipeActive}
+          isActive={worldWipeActive && !error}
           theme={unitTheme}
           label={kickerInfo.kicker}
           zIndex={100000}
+          ready={lessonMounted}
           onCovered={() => {
-            setWarpHidden(true);
-            const ready = readyLessonRef.current;
-            if (ready && !hasTriggeredReady.current) {
-              hasTriggeredReady.current = true;
-              onReadyRef.current?.(ready);
-            }
+            coveredRef.current = true;
+            mountLessonIfCovered();
           }}
           onFinished={() => {
             if (!hasTriggeredFinish.current) {
