@@ -91,7 +91,7 @@ export const AnimationsPlayground: React.FC<AnimationsPlaygroundProps> = ({
   const [isTransitionPlaying, setIsTransitionPlaying] = useState(false);
   const [demoScreenIdx, setDemoScreenIdx] = useState(0);
   const [forceReducedTransition, setForceReducedTransition] = useState(false);
-  const [slowMoTransition, setSlowMoTransition] = useState(false);
+  const [transitionSpeed, setTransitionSpeed] = useState<number>(1.5);
 
   const playTransition = (theme: TransitionTheme, label: string | null = null) => {
     if (isTransitionPlaying) return;
@@ -329,14 +329,21 @@ export const AnimationsPlayground: React.FC<AnimationsPlaygroundProps> = ({
             />
             Preview reduced-motion version (simple fade)
           </label>
-          <label className="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={slowMoTransition}
-              onChange={(e) => setSlowMoTransition(e.target.checked)}
-            />
-            Slow-mo (3x slower, to inspect the wipe)
-          </label>
+          <div className="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300">
+            <span>Speed:</span>
+            {[1, 1.5, 3].map((sp) => (
+              <button
+                key={sp}
+                type="button"
+                onClick={() => setTransitionSpeed(sp)}
+                className={`px-2.5 py-1 rounded-full border text-[11px] font-black cursor-pointer ${
+                  transitionSpeed === sp ? 'bg-sky-500 text-white border-sky-600' : 'bg-white dark:bg-[#242424] border-slate-200 dark:border-white/10'
+                }`}
+              >
+                {sp === 1 ? '1x (real)' : `${sp}x slower`}
+              </button>
+            ))}
+          </div>
         </section>
 
         {/* Grid of Animation Packs */}
@@ -639,9 +646,9 @@ export const AnimationsPlayground: React.FC<AnimationsPlaygroundProps> = ({
         theme={transitionTheme}
         label={transitionLabel}
         reducedMotion={forceReducedTransition ? true : undefined}
-        coverMs={slowMoTransition ? TRANSITION_THEMES[transitionTheme].coverMs * 3 : undefined}
-        holdMs={slowMoTransition ? TRANSITION_THEMES[transitionTheme].holdMs * 3 : undefined}
-        revealMs={slowMoTransition ? TRANSITION_THEMES[transitionTheme].revealMs * 3 : undefined}
+        coverMs={transitionSpeed !== 1 ? TRANSITION_THEMES[transitionTheme].coverMs * transitionSpeed : undefined}
+        holdMs={transitionSpeed !== 1 ? TRANSITION_THEMES[transitionTheme].holdMs * transitionSpeed : undefined}
+        revealMs={transitionSpeed !== 1 ? TRANSITION_THEMES[transitionTheme].revealMs * transitionSpeed : undefined}
         onCovered={() => setDemoScreenIdx((i) => (i + 1) % DEMO_SCREENS.length)}
         onFinished={() => setIsTransitionPlaying(false)}
       />

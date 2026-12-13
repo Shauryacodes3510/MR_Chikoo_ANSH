@@ -38,7 +38,7 @@ export const TRANSITION_THEMES: Record<TransitionTheme, TransitionThemeMeta> = {
     blurb: 'Fluffy cloud banks rush in from both sides, then part',
     solid: '#f0f9ff',
     coverMs: 520,
-    holdMs: 300,
+    holdMs: 480,
     revealMs: 520,
   },
   bushes: {
@@ -48,7 +48,7 @@ export const TRANSITION_THEMES: Record<TransitionTheme, TransitionThemeMeta> = {
     blurb: 'Leafy bushes grow up from the ground, then part like curtains',
     solid: '#2f9e44',
     coverMs: 560,
-    holdMs: 280,
+    holdMs: 480,
     revealMs: 520,
   },
   rocks: {
@@ -58,7 +58,7 @@ export const TRANSITION_THEMES: Record<TransitionTheme, TransitionThemeMeta> = {
     blurb: 'A boulder wall crashes down with a dust puff, then slides away',
     solid: '#a0703f',
     coverMs: 560,
-    holdMs: 320,
+    holdMs: 480,
     revealMs: 520,
   },
   space: {
@@ -68,7 +68,7 @@ export const TRANSITION_THEMES: Record<TransitionTheme, TransitionThemeMeta> = {
     blurb: 'A starry portal swirls open over the screen, then collapses',
     solid: '#140f35',
     coverMs: 600,
-    holdMs: 320,
+    holdMs: 480,
     revealMs: 560,
   },
   snow: {
@@ -78,7 +78,7 @@ export const TRANSITION_THEMES: Record<TransitionTheme, TransitionThemeMeta> = {
     blurb: 'A snow drift sweeps across in a flurry of snowflakes',
     solid: '#e8f4ff',
     coverMs: 560,
-    holdMs: 300,
+    holdMs: 480,
     revealMs: 560,
   },
   duo: {

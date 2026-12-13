@@ -20,25 +20,101 @@ import {
 } from './themeLayers';
 
 /** How Chikoo arrives / idles / leaves for each world while the screen is covered. */
-const POSE_MOTION: Record<TransitionTheme, {
-  enter: Record<string, number>;
-  exit: Record<string, number>;
+type Kf = Record<string, number | number[]>;
+const POSE_MOTION: Record<Exclude<TransitionTheme, 'bushes'>, {
+  enter: Kf;            // initial
+  arrive: Kf;           // animate (keyframes ok), ends at rest
+  arriveTimes?: number[];
+  arriveEase: any;
+  exit: Kf;             // exit (keyframes ok)
   idle: Record<string, number[]>;
   idleDuration: number;
   origin: string;
 }> = {
-  // slides in on the snow like a skier, little wobble
-  snow: { enter: { opacity: 0, x: -160, rotate: -14 }, exit: { opacity: 0, x: 160, rotate: 10 }, idle: { rotate: [-5, 5, -5], x: [-4, 4, -4] }, idleDuration: 0.9, origin: '50% 100%' },
-  // swings in on the vine like a pendulum
-  bushes: { enter: { opacity: 0, x: -120, y: -60, rotate: -30 }, exit: { opacity: 0, x: 120, y: -60, rotate: 25 }, idle: { rotate: [-9, 9, -9] }, idleDuration: 1.1, origin: '30% 0%' },
-  // drops from the top and lands with a squash, then hops
-  rocks: { enter: { opacity: 0, y: -260 }, exit: { opacity: 0, y: -200 }, idle: { y: [0, -16, 0, 0], scaleY: [1, 1.04, 0.92, 1] }, idleDuration: 0.7, origin: '50% 100%' },
-  // floats in spinning gently, then drifts weightlessly
-  space: { enter: { opacity: 0, scale: 0.2, rotate: -120 }, exit: { opacity: 0, scale: 0.2, rotate: 90 }, idle: { y: [0, -12, 0], rotate: [-8, 8, -8] }, idleDuration: 2.2, origin: '50% 50%' },
-  // glides in on his cloud from the right, soft bob
-  clouds: { enter: { opacity: 0, x: 180, y: 20 }, exit: { opacity: 0, x: -180, y: -20 }, idle: { y: [0, -10, 0] }, idleDuration: 1.4, origin: '50% 100%' },
-  duo: { enter: { opacity: 0, y: 30 }, exit: { opacity: 0, y: -24 }, idle: { y: [0, -10, 0] }, idleDuration: 0.7, origin: '50% 100%' },
+  // skis in down the slope from the left, carves to a stop, then keeps skiing off to the right
+  snow: {
+    enter: { opacity: 1, x: -340, y: -70, rotate: -16 },
+    arrive: { x: [-340, 18, 0], y: [-70, 6, 0], rotate: [-16, 6, 0] }, arriveTimes: [0, 0.78, 1], arriveEase: 'easeOut',
+    exit: { x: [0, 30, 360], y: [0, 4, 60], rotate: [0, -4, 14] },
+    idle: { rotate: [-3, 3, -3], y: [0, -3, 0] }, idleDuration: 1.2, origin: '50% 100%',
+  },
+  // hops in rock-to-rock from the bottom-left in two arcs, lands with a squash; hops out to the right
+  rocks: {
+    enter: { opacity: 1, x: -300, y: 120, rotate: -10, scaleY: 1 },
+    arrive: { x: [-300, -150, -150, 0, 0], y: [120, -60, 40, -70, 0], rotate: [-10, -4, 0, 4, 0], scaleY: [1, 1.05, 0.88, 1.05, 1] },
+    arriveTimes: [0, 0.28, 0.48, 0.78, 1], arriveEase: 'easeInOut',
+    exit: { x: [0, 150, 320], y: [0, -90, 140], rotate: [0, 8, 14] },
+    idle: { y: [0, -6, 0], scaleY: [1, 1.02, 1] }, idleDuration: 0.9, origin: '50% 100%',
+  },
+  // floats in spinning gently, then drifts weightlessly (unchanged: the user's favourite)
+  space: {
+    enter: { opacity: 0, scale: 0.2, rotate: -120 },
+    arrive: { opacity: 1, scale: 1, rotate: 0 }, arriveEase: [0.34, 1.56, 0.64, 1],
+    exit: { opacity: 0, scale: 0.2, rotate: 90 },
+    idle: { y: [0, -12, 0], rotate: [-8, 8, -8] }, idleDuration: 2.2, origin: '50% 50%',
+  },
+  // glides in on his cloud from the right, settles softly, glides out to the left
+  clouds: {
+    enter: { opacity: 1, x: 340, y: 30 },
+    arrive: { x: [340, -10, 0], y: [30, -6, 0] }, arriveTimes: [0, 0.8, 1], arriveEase: [0.22, 1, 0.36, 1],
+    exit: { x: [0, -20, -360], y: [0, 6, -30] },
+    idle: { y: [0, -8, 0] }, idleDuration: 1.6, origin: '50% 100%',
+  },
+  duo: {
+    enter: { opacity: 0, y: 30 }, arrive: { opacity: 1, y: 0 }, arriveEase: 'easeOut',
+    exit: { opacity: 0, y: -24 }, idle: { y: [0, -10, 0] }, idleDuration: 0.7, origin: '50% 100%',
+  },
 };
+
+/** Jungle: Chikoo swings in like a monkey on a vine hanging from the top of the screen. */
+function VineSwingChikoo({ arriveDur, delay, exitDur, label, labelColor }: { arriveDur: number; delay: number; exitDur: number; label?: string; labelColor: string }) {
+  // Image is 329x440; the gripping fist is at ~(62,100). Rendered 250px tall -> fist at (35, 57).
+  const IMG_H = 250;
+  const FIST = { x: 35, y: 57 };
+  const vineLen = 'calc(50dvh - 10px)';
+  return (
+    <motion.div
+      key="vine"
+      className="absolute pointer-events-none"
+      // hang the vine a bit left of centre so Chikoo's body (right of his fist) ends up centred
+      style={{ left: 'calc(50% - 58px)', top: -20, width: 0, height: 0, transformOrigin: '0 0' }}
+      initial={{ rotate: -78 }}
+      animate={{ rotate: [-78, 18, -9, 4, 0] }}
+      exit={{ rotate: [0, -6, 80], transition: { duration: exitDur, ease: 'easeIn', times: [0, 0.25, 1] } }}
+      transition={{ duration: arriveDur, delay, times: [0, 0.45, 0.7, 0.88, 1], ease: 'easeInOut' }}
+    >
+      <motion.div
+        style={{ transformOrigin: '0 0' }}
+        animate={{ rotate: [0, 3.5, 0, -3.5, 0] }}
+        transition={{ duration: 2.4, delay: delay + arriveDur, repeat: Infinity, ease: 'easeInOut' }}
+      >
+        {/* the vine, hanging from above the screen down to Chikoo's fist */}
+        <div className="absolute" style={{ left: -3, top: 0, width: 6, height: vineLen, borderRadius: 3, background: 'linear-gradient(90deg,#3f7d24,#6cbf3c 55%,#3f7d24)' }}>
+          {[18, 34, 52, 70, 86].map((pct, i) => (
+            <span key={pct} className="absolute" style={{
+              top: `${pct}%`, left: i % 2 ? 4 : -16, width: 16, height: 9, borderRadius: '0 80% 0 80%',
+              background: i % 2 ? '#5fb236' : '#4c9a2a', transform: `rotate(${i % 2 ? 25 : -155}deg)`,
+            }} />
+          ))}
+        </div>
+        <img
+          src={CHIKOO_POSE_URL.bushes.replace('chikoo-jungle', 'chikoo-jungle-swing')}
+          alt=""
+          draggable={false}
+          onError={(e) => { (e.currentTarget as HTMLImageElement).src = CHIKOO_POSE_URL.bushes; }}
+          className="absolute max-w-none drop-shadow-[0_10px_18px_rgba(0,0,0,0.25)]"
+          style={{ height: IMG_H, left: -FIST.x, top: `calc(${vineLen} - ${FIST.y}px)` }}
+        />
+        {label && (
+          <span className="absolute whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider"
+            style={{ left: 40, top: `calc(${vineLen} + ${IMG_H - FIST.y + 6}px)`, transform: 'translateX(-50%)', color: labelColor, background: 'rgba(0,0,0,0.22)' }}>
+            {label}
+          </span>
+        )}
+      </motion.div>
+    </motion.div>
+  );
+}
 
 if (typeof window !== 'undefined') preloadChikooPoses();
 
@@ -222,45 +298,59 @@ export const ThemedTransition: React.FC<ThemedTransitionProps> = ({
             <DuoLoaderLayer phase={phase} cover={s.cover} hold={s.hold} reveal={s.reveal} label={label} tip={tip} />
           )}
 
-          {/* Centre badge: Chikoo hops in while the screen is covered. */}
-          {theme !== 'duo' && showMascot && (
-            <AnimatePresence>
-              {covered && (
-                <motion.div
-                  key="badge"
-                  className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none"
-                  initial={POSE_MOTION[theme].enter}
-                  animate={{ opacity: 1, x: 0, y: 0, scale: 1, rotate: 0 }}
-                  exit={{ ...POSE_MOTION[theme].exit, transition: { duration: 0.2, ease: 'easeIn' } }}
-                  transition={{ duration: 0.42, delay: s.cover * 0.55, ease: [0.34, 1.56, 0.64, 1] }}
-                >
-                  <motion.img
-                    src={CHIKOO_POSE_URL[theme]}
-                    alt=""
-                    draggable={false}
-                    onError={(e) => {
-                      (e.currentTarget as HTMLImageElement).src = TRANSITION_BADGE_URL;
-                    }}
-                    className="w-52 h-52 object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.25)]"
-                    style={{ transformOrigin: POSE_MOTION[theme].origin }}
-                    animate={POSE_MOTION[theme].idle}
-                    transition={{ duration: POSE_MOTION[theme].idleDuration, repeat: Infinity, ease: 'easeInOut' }}
-                  />
-                  {label && (
-                    <span
-                      className="mt-2 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider"
-                      style={{
-                        color: BADGE_TEXT[theme],
-                        background: theme === 'clouds' || theme === 'snow' ? 'rgba(186,230,253,0.6)' : 'rgba(0,0,0,0.22)',
-                      }}
+          {/* Centre badge: Chikoo makes a world-specific entrance while the screen is covered. */}
+          {theme !== 'duo' && showMascot && (() => {
+            // Chikoo starts arriving a little before full cover and must have landed before the reveal.
+            // Lands with ~40% of the hold left so he visibly rests in the middle before leaving.
+            const delay = s.cover * 0.3;
+            const arriveDur = Math.max(0.45, s.cover * 0.7 + s.hold * 0.6);
+            const exitDur = Math.max(0.25, s.reveal * 0.6);
+            return (
+              <AnimatePresence>
+                {covered && theme === 'bushes' && (
+                  <VineSwingChikoo key="vine" arriveDur={arriveDur} delay={delay} exitDur={exitDur} label={label} labelColor={BADGE_TEXT[theme]} />
+                )}
+                {covered && theme !== 'bushes' && (() => {
+                  const m = POSE_MOTION[theme as Exclude<TransitionTheme, 'bushes'>];
+                  return (
+                    <motion.div
+                      key="badge"
+                      className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none"
+                      initial={m.enter}
+                      animate={m.arrive}
+                      exit={{ ...m.exit, transition: { duration: exitDur, ease: 'easeIn' } }}
+                      transition={{ duration: arriveDur, delay, ease: m.arriveEase, times: m.arriveTimes }}
+                      style={{ transformOrigin: m.origin }}
                     >
-                      {label}
-                    </span>
-                  )}
-                </motion.div>
-              )}
-            </AnimatePresence>
-          )}
+                      <motion.img
+                        src={CHIKOO_POSE_URL[theme]}
+                        alt=""
+                        draggable={false}
+                        onError={(e) => {
+                          (e.currentTarget as HTMLImageElement).src = TRANSITION_BADGE_URL;
+                        }}
+                        className="w-52 h-52 object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.25)]"
+                        style={{ transformOrigin: m.origin }}
+                        animate={m.idle}
+                        transition={{ duration: m.idleDuration, delay: delay + arriveDur, repeat: Infinity, ease: 'easeInOut' }}
+                      />
+                      {label && (
+                        <span
+                          className="mt-2 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider"
+                          style={{
+                            color: BADGE_TEXT[theme],
+                            background: theme === 'clouds' || theme === 'snow' ? 'rgba(186,230,253,0.6)' : 'rgba(0,0,0,0.22)',
+                          }}
+                        >
+                          {label}
+                        </span>
+                      )}
+                    </motion.div>
+                  );
+                })()}
+              </AnimatePresence>
+            );
+          })()}
         </>
       )}
     </div>
