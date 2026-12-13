@@ -3702,6 +3702,25 @@ function AppContent() {
         </ErrorBoundary>
       );
     }
+    const isHandingOffToLearnApp =
+      typeof window !== 'undefined' &&
+      isMainHostWeb() &&
+      cleanPath === '/app' &&
+      window.location.pathname.toLowerCase().replace(/\/+$/, '') === '/app' &&
+      !!sessionUser &&
+      isOnboardingComplete &&
+      !showAITest &&
+      !showWelcomeCinematic &&
+      new URLSearchParams(window.location.search).get('open') !== 'certificate' &&
+      !(stayOnMainForCertificateRef.current && view === 'profile') &&
+      hasStoredAuthSession();
+    if (isHandingOffToLearnApp) {
+      return (
+        <ErrorBoundary>
+          <ChikooReachingLoader fullScreen={true} />
+        </ErrorBoundary>
+      );
+    }
     if (showAuthView || !hasLocalUserCache) {
       return (
         <ErrorBoundary>
