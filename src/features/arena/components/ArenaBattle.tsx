@@ -8,6 +8,7 @@ import { useCountdownTick } from '../lib/countdownTick';
 import { soundManager } from '../../../lib/sounds';
 import { QUESTION_TIME_SECONDS } from '../constants/arena.constants';
 import { Bot } from 'lucide-react';
+import { useTranslation } from '../../../lib/translation/TranslationContext';
 
 interface ArenaBattleProps {
   questions: ArenaQuestion[];
@@ -26,6 +27,7 @@ export default function ArenaBattle({
   boosterBonus = 0,
   onFinished
 }: ArenaBattleProps) {
+  const { t } = useTranslation();
   const [isAnswering, setIsAnswering] = useState(false);
   const [timedOut, setTimedOut] = useState(false);
   const pendingRef = useRef<number | null>(null);
@@ -111,11 +113,11 @@ export default function ArenaBattle({
 
   if (!currentQuestion) {
     return (
-      <div className="relative isolate w-full h-full min-h-screen flex items-center justify-center text-white">
-        <BattleBackdrop />
+      <div className="relative isolate w-full h-full min-h-screen flex items-center justify-center text-slate-800 dark:text-slate-100">
+        <BattleBackdrop variant="match" />
         <div className="relative flex flex-col items-center gap-2">
           <Bot className="w-8 h-8 text-white animate-bounce" />
-          <span className="text-xs font-bold text-white/80">Loading AI Speedway...</span>
+          <span className="text-xs font-bold text-white/85">{t('arena.race.loading', 'Loading AI Speedway...')}</span>
         </div>
       </div>
     );
@@ -124,14 +126,14 @@ export default function ArenaBattle({
   const frozen = isAnswering || timedOut;
 
   return (
-    <div className="relative isolate w-full h-[100dvh] flex flex-col items-center overflow-hidden select-none font-sans text-white">
-      <BattleBackdrop />
+    <div className="relative isolate w-full h-[100dvh] flex flex-col items-center overflow-hidden select-none font-sans text-slate-800 dark:text-slate-100">
+      <BattleBackdrop variant="match" />
 
       <div className="relative w-full max-w-md flex-1 min-h-0 flex flex-col gap-2.5 px-3.5 pt-11 pb-2">
         {/* TOP HUD: you · timer · rival */}
         <header className="relative z-30 shrink-0">
           <BattleHUD
-            me={{ name: 'You', score: playerScore, avatarUrl: '/avatar.webp', tone: 'blue' }}
+            me={{ name: t('arena.duel.you', 'You'), score: playerScore, avatarUrl: '/avatar.webp', tone: 'blue' }}
             opponent={{ name: rival.name, score: opponentScore, avatarEmoji: rival.avatar || '🤖', tone: 'pink' }}
             center={
               <TimerRing
@@ -149,7 +151,7 @@ export default function ArenaBattle({
         </div>
 
         {/* COMPACT LIVE RACE STRIP */}
-        <section className="relative z-10 w-full h-[160px] shrink-0 rounded-[22px] overflow-hidden border-b-[5px] border-black/25 shadow-lg">
+        <section className="relative z-10 w-full h-[160px] shrink-0 rounded-[22px] overflow-hidden border-2 border-b-[5px] border-slate-200 dark:border-[#333]">
           <PixiRaceScene
             currentSpeed={telemetry.currentSpeed}
             playerState={telemetry.playerState}

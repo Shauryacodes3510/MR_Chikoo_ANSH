@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { ArenaQuestion } from '../types/arena.types';
+import { useTranslation } from '../../../lib/translation/TranslationContext';
 import { AnswerButton, AnswerState, QuestionCard, StatusPill, TimeUpBadge } from './BattleKit';
 
 interface RaceQuestionTerminalProps {
@@ -22,6 +23,7 @@ export function RaceQuestionTerminal({
   isOverdrive,
   timedOut = false,
 }: RaceQuestionTerminalProps) {
+  const { t } = useTranslation();
   const [selectedOpt, setSelectedOpt] = useState<string | null>(null);
   const [hasSubmitted, setHasSubmitted] = useState(false);
 
@@ -63,21 +65,21 @@ export function RaceQuestionTerminal({
   const pickedRight = hasSubmitted && selectedOpt === question.correctAnswer;
 
   let status: React.ReactNode = null;
-  if (timedOut) status = <StatusPill tone="bad">Too slow! Engine stalled</StatusPill>;
+  if (timedOut) status = <StatusPill tone="bad">{t('arena.race.too_slow', 'Too slow! Engine stalled')}</StatusPill>;
   else if (hasSubmitted) {
     status = pickedRight ? (
-      <StatusPill tone="good">Correct! Nitro boost ⚡</StatusPill>
+      <StatusPill tone="good">{t('arena.race.correct', 'Correct! Nitro boost ⚡')}</StatusPill>
     ) : (
-      <StatusPill tone="bad">Oops! Not quite</StatusPill>
+      <StatusPill tone="bad">{t('arena.race.wrong', 'Oops! Not quite')}</StatusPill>
     );
   } else if (isOverdrive) {
-    status = <StatusPill tone="neutral">🔥 Overdrive streak, keep going!</StatusPill>;
+    status = <StatusPill tone="neutral">🔥 {t('arena.race.overdrive', 'Overdrive streak, keep going!')}</StatusPill>;
   }
 
   return (
     <div className="relative w-full flex flex-col gap-3 select-none font-sans">
       <QuestionCard
-        category={question.category || 'AI Challenge'}
+        category={question.category || t('arena.race.category', 'AI Challenge')}
         question={question.question}
         banner={timedOut ? <TimeUpBadge /> : null}
       />

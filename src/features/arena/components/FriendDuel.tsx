@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, Check, Copy, Link2, Share2, Swords, Trophy, UserX } from 'lucide-react';
 import type { ArenaQuestion } from '../types/arena.types';
@@ -12,12 +13,16 @@ import {
 } from '../hooks/useFriendDuel';
 import { buildDuelLink } from '../lib/duelInvite';
 import { soundManager } from '../../../lib/sounds';
+import { useTranslation } from '../../../lib/translation/TranslationContext';
 import {
   AnswerButton,
   AnswerState,
   BattleBackdrop,
   BattleHUD,
+  ChikooMascot,
   HudPlayer,
+  KitButton,
+  KitCard,
   ProgressPips,
   QuestionCard,
   StatusPill,
@@ -25,6 +30,7 @@ import {
   TimerRing,
 } from './BattleKit';
 import { useCountdownTick } from '../lib/countdownTick';
+import DuelResultScreen from './DuelResultScreen';
 
 interface FriendDuelProps {
   code: string;
@@ -32,39 +38,49 @@ interface FriendDuelProps {
   playerName: string;
   questionPool: ArenaQuestion[];
   onExit: () => void;
+  /** Leave the arena to the home screen (result screen "Back": rewards fly into the HUD there). */
+  onExitToHome?: () => void;
   onMatchEnd?: (outcome: 'win' | 'loss' | 'draw') => void;
 }
 
-const glass: React.CSSProperties = {
-  background: 'rgba(10, 20, 50, 0.72)',
-  backdropFilter: 'blur(18px)',
-  WebkitBackdropFilter: 'blur(18px)',
-  border: '1px solid rgba(255, 255, 255, 0.16)',
-  boxShadow: '0 10px 30px rgba(0, 0, 0, 0.45)',
-};
-
-function PointDots({ score, color }: { score: number; color: string }) {
+function PointDots({ score, tone }: { score: number; tone: 'blue' | 'pink' }) {
   return (
     <div className="flex gap-1 mt-1">
       {Array.from({ length: DUEL_WIN_AT }, (_, i) => (
         <motion.span
           key={i}
           animate={{ scale: i < score ? [1, 1.4, 1] : 1 }}
-          className={`w-2 h-2 rounded-full ${i < score ? '' : 'bg-slate-200 dark:bg-slate-700'}`}
-          style={i < score ? { background: color } : undefined}
+          className={`w-2 h-2 rounded-full ${
+            i < score ? (tone === 'blue' ? 'bg-sky-500' : 'bg-rose-400') : 'bg-slate-200 dark:bg-[#3d3d3d]'
+          }`}
         />
       ))}
     </div>
   );
 }
 
-/** Full-height screen with the calm arena backdrop behind everything. */
-function Shell({ children }: { children: React.ReactNode }) {
+/** Full-height screen. `sky` (clouds) for invite/lobby screens, `match` while battling. */
+function Shell({ children, variant = 'sky' }: { children: React.ReactNode; variant?: 'sky' | 'match' }) {
   return (
-    <div className="relative isolate flex-1 flex flex-col text-white">
-      <BattleBackdrop />
-      <div className="relative flex-1 flex flex-col">{children}</div>
+    <div className="relative isolate flex-1 flex flex-col text-slate-800 dark:text-slate-100">
+      <BattleBackdrop variant={variant} />
+      <div className="relative flex-1 flex flex-col w-full max-w-md mx-auto">{children}</div>
     </div>
+  );
+}
+
+function WaitingDots() {
+  return (
+    <span className="inline-flex gap-1">
+      {[0, 1, 2].map(i => (
+        <motion.span
+          key={i}
+          className="w-1.5 h-1.5 rounded-full bg-sky-500"
+          animate={{ opacity: [0.2, 1, 0.2] }}
+          transition={{ repeat: Infinity, duration: 1.2, delay: i * 0.2 }}
+        />
+      ))}
+    </span>
   );
 }
 
@@ -78,21 +94,86 @@ function useNow(active: boolean) {
   return now;
 }
 
-export default function FriendDuel({ code, role, playerName, questionPool, onExit, onMatchEnd }: FriendDuelProps) {
-  const { me, state, myScore, opponentScore, answer, requestRematch } = useFriendDuel({
+/** "Leave the battle?" confirmation, in the style of QuitLessonConfirmationModal. */
+function LeaveBattleModal({ onStay, onLeave }: { onStay: () => void; onLeave: () => void }) {
+  const { t } = useTranslation();
+  return createPortal(
+    <div className="fixed inset-0 z-[2000] flex items-center justify-center p-4 select-none" role="dialog" aria-modal="true">
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        onClick={onStay}
+        className="absolute inset-0 bg-slate-950/70 backdrop-blur-md"
+      />
+      <motion.div
+        initial={{ opacity: 0, scale: 0.9, y: 20 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ type: 'spring', damping: 22, stiffness: 320 }}
+        className="relative w-full max-w-sm rounded-[28px] bg-white dark:bg-[#242424] border-2 border-b-[6px] border-slate-200 dark:border-[#333] p-6 pt-5 text-center text-slate-800 dark:text-slate-100 overflow-hidden"
+      >
+        <div className="absolute -top-16 -left-16 w-36 h-36 bg-sky-400/20 rounded-full blur-2xl pointer-events-none" />
+        <div className="absolute -bottom-16 -right-16 w-36 h-36 bg-rose-400/15 rounded-full blur-2xl pointer-events-none" />
+        <motion.div
+          className="relative mx-auto w-24 h-24 mb-2"
+          animate={{ rotate: [-2, 2, -2], y: [0, -3, 0] }}
+          transition={{ repeat: Infinity, duration: 2.4, ease: 'easeInOut' }}
+        >
+          <ChikooMascot pose="wave" className="w-full h-full" />
+        </motion.div>
+        <h3 className="relative font-display font-black text-2xl tracking-tight">{t('arena.duel.leave_confirm_title', 'Leave the battle?')}</h3>
+        <p className="relative mt-1 mb-5 text-sm font-semibold text-slate-500 dark:text-slate-300">
+          {t('arena.duel.leave_confirm_body', "You'll lose this match.")}
+        </p>
+        <div className="relative flex flex-col gap-2.5">
+          <KitButton tone="green" className="w-full py-3.5 text-base" onClick={onStay}>
+            {t('arena.duel.stay', 'Stay')}
+          </KitButton>
+          <KitButton tone="white" className="w-full !text-rose-500" onClick={onLeave}>
+            {t('arena.duel.leave', 'Leave')}
+          </KitButton>
+        </div>
+      </motion.div>
+    </div>,
+    document.body,
+  );
+}
+
+export default function FriendDuel({ code, role, playerName, questionPool, onExit, onExitToHome, onMatchEnd }: FriendDuelProps) {
+  const { t } = useTranslation();
+  const { me, state, myScore, opponentScore, answer, requestRematch, cancelRematch, declineRematch, leave } = useFriendDuel({
     code,
     role,
     playerName,
     questionPool,
   });
-  const { status, opponent, questions, round, results, myAnswer, opponentAnswered } = state;
+  const { status, opponent, opponentPresent, questions, round, results, myAnswer, opponentAnswered, rematch } = state;
   const link = buildDuelLink(code);
   const [copied, setCopied] = useState(false);
-  const [rematchAsked, setRematchAsked] = useState(false);
   const now = useNow(status === 'playing' || status === 'countdown');
+  const friend = opponent?.name || t('arena.duel.friend', 'Friend');
+  const youLabel = t('arena.duel.you', 'You');
 
-  // Sounds + report the outcome once per match.
-  const reportedRef = useRef(false);
+  const exit = () => {
+    soundManager.play('click');
+    leave();
+    onExit();
+  };
+  // Mid-match, the back button asks first (leaving = losing the match).
+  const [confirmLeave, setConfirmLeave] = useState(false);
+  const inMatch = status === 'countdown' || status === 'playing' || status === 'reveal';
+  useEffect(() => {
+    if (!inMatch) setConfirmLeave(false);
+  }, [inMatch]);
+  const onBackPressed = () => {
+    if (inMatch) {
+      soundManager.play('click');
+      setConfirmLeave(true);
+    } else {
+      exit();
+    }
+  };
+
+  // Round sounds. (Outcome sounds, rewards and onMatchEnd live in DuelResultScreen.)
   const lastResultsLen = useRef(0);
   useEffect(() => {
     if (results.length > lastResultsLen.current) {
@@ -102,22 +183,11 @@ export default function FriendDuel({ code, role, playerName, questionPool, onExi
     lastResultsLen.current = results.length;
   }, [results, me.id]);
   useEffect(() => {
-    if (status === 'countdown') {
-      reportedRef.current = false;
-      setRematchAsked(false);
-      soundManager.play('race_countdown');
-    }
-    if (status === 'finished' && !reportedRef.current) {
-      reportedRef.current = true;
-      const outcome = myScore > opponentScore ? 'win' : myScore < opponentScore ? 'loss' : 'draw';
-      soundManager.play(outcome === 'win' ? 'cheer' : 'complete');
-      onMatchEnd?.(outcome);
-    }
-    if (status === 'opponent_left' && !reportedRef.current && results.length > 0) {
-      reportedRef.current = true;
-      onMatchEnd?.('win');
-    }
-  }, [status, myScore, opponentScore, results.length, onMatchEnd]);
+    if (status === 'countdown') soundManager.play('race_countdown');
+  }, [status]);
+  useEffect(() => {
+    if (rematch.incoming) soundManager.play('pop');
+  }, [rematch.incoming]);
 
   const copyLink = async () => {
     soundManager.play('click');
@@ -130,12 +200,16 @@ export default function FriendDuel({ code, role, playerName, questionPool, onExi
     }
   };
 
-  const shareText = `Chikoo Battle Arena mein mujhse 1v1 quiz khelo! ⚔️ Jo pehle sahi answer dega woh jeetega. Room: ${code}`;
+  const shareText = t(
+    'arena.duel.share_text',
+    'Play a 1v1 quiz battle with me in Mr Chikoo! ⚔️ First correct answer wins the point. Room: {code}',
+    { code },
+  );
   const shareLink = async () => {
     soundManager.play('click');
     if (navigator.share) {
       try {
-        await navigator.share({ title: 'Chikoo Battle', text: shareText, url: link });
+        await navigator.share({ title: t('arena.duel.share_title', 'Chikoo Battle'), text: shareText, url: link });
         return;
       } catch {
         /* cancelled: fall through to copy */
@@ -146,8 +220,8 @@ export default function FriendDuel({ code, role, playerName, questionPool, onExi
   const whatsappHref = `https://wa.me/?text=${encodeURIComponent(`${shareText}\n${link}`)}`;
 
   const question = questions[round];
-  const roundSecondsLeft = Math.max(0, DUEL_ROUND_SECONDS - Math.floor((now - state.roundStartedAt) / 1000));
-  const countdownLeft = Math.max(1, DUEL_COUNTDOWN_SECONDS - Math.floor((now - state.countdownStartedAt) / 1000));
+  const roundSecondsLeft = Math.min(DUEL_ROUND_SECONDS, Math.max(0, DUEL_ROUND_SECONDS - Math.floor((now - state.roundStartedAt) / 1000)));
+  const countdownLeft = Math.min(DUEL_COUNTDOWN_SECONDS, Math.max(1, DUEL_COUNTDOWN_SECONDS - Math.floor((now - state.countdownStartedAt) / 1000)));
   const lastWinner = results[results.length - 1];
 
   // Tick-tock while this player can still answer the current round.
@@ -156,21 +230,18 @@ export default function FriendDuel({ code, role, playerName, questionPool, onExi
   const header = (
     <div className="flex items-center justify-between px-3.5 pt-3 pb-2">
       <button
-        onClick={() => {
-          soundManager.play('click');
-          onExit();
-        }}
-        className="p-2 rounded-[14px] hover:bg-white/10 cursor-pointer"
-        style={{ border: '1px solid rgba(255,255,255,0.25)' }}
-        aria-label="Leave battle"
+        onClick={onBackPressed}
+        className="w-10 h-10 flex items-center justify-center rounded-2xl bg-white dark:bg-[#303030] border-2 border-b-[4px] border-slate-200 dark:border-[#3d3d3d] text-slate-500 dark:text-slate-300 active:translate-y-0.5 active:border-b-2 cursor-pointer"
+        aria-label={t('arena.duel.leave_battle', 'Leave battle')}
       >
-        <ArrowLeft size={16} />
+        <ArrowLeft size={18} strokeWidth={3} />
       </button>
-      <div className="flex items-center gap-1.5 text-[11px] font-black tracking-wider text-sky-200">
-        <Swords size={13} className="text-amber-300" />
-        FRIEND BATTLE · <span className="font-mono">{code}</span>
+      <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 dark:bg-[#242424] border-2 border-slate-200 dark:border-[#333] text-[11px] font-display font-black tracking-wider text-sky-600 dark:text-sky-300">
+        <Swords size={13} className="text-amber-500" />
+        {t('arena.duel.title', 'FRIEND BATTLE')} · <span className="font-mono">{code}</span>
       </div>
-      <div className="w-9" />
+      <div className="w-10" />
+      {confirmLeave && <LeaveBattleModal onStay={() => setConfirmLeave(false)} onLeave={exit} />}
     </div>
   );
 
@@ -181,92 +252,111 @@ export default function FriendDuel({ code, role, playerName, questionPool, onExi
         {header}
         <div className="flex-1 flex flex-col items-center justify-center px-4 pb-10">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="w-full max-w-sm rounded-[24px] p-5 text-center"
-            style={glass}
+            initial={{ y: 30, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+            className="relative z-10 -mb-4"
           >
-            <motion.div
-              animate={{ rotate: [0, -8, 8, 0] }}
-              transition={{ repeat: Infinity, duration: 2.2 }}
-              className="mx-auto mb-3 w-14 h-14 rounded-2xl flex items-center justify-center bg-amber-400/20 border border-amber-300/40"
-            >
-              <Swords size={28} className="text-amber-300" />
+            <motion.div animate={{ y: [0, -6, 0] }} transition={{ repeat: Infinity, duration: 2.4, ease: 'easeInOut' }}>
+              <ChikooMascot pose="wave" className="w-24 h-24" />
             </motion.div>
-
+          </motion.div>
+          <KitCard className="w-full max-w-sm p-5 pt-6 text-center">
             {role === 'host' ? (
               <>
-                <h2 className="text-lg font-black">Apne dost ko bulao!</h2>
-                <p className="text-xs text-slate-300 mt-1 leading-relaxed">
-                  Link bhejo. Jaise hi dost join karega, battle shuru. Har sawaal pe jo pehle sahi answer dega usko point —
-                  pehle {DUEL_WIN_AT} points wala jeetega.
+                <h2 className="font-display text-xl font-black">{t('arena.duel.invite_title', 'Challenge a friend!')}</h2>
+                <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                  {t(
+                    'arena.duel.invite_body',
+                    'Send them this link. The battle starts as soon as they join. First correct answer wins each round. First to {n} points wins!',
+                    { n: DUEL_WIN_AT },
+                  )}
                 </p>
 
-                <div className="mt-4 rounded-2xl py-3 bg-black/30 border border-white/10">
-                  <div className="text-[10px] font-bold tracking-[0.2em] text-slate-400">ROOM CODE</div>
-                  <div className="font-mono text-3xl font-black tracking-[0.25em] text-amber-300">{code}</div>
+                <div className="mt-4 rounded-2xl py-2.5 bg-sky-50 dark:bg-[#303030] border-2 border-sky-100 dark:border-[#3d3d3d]">
+                  <div className="text-[10px] font-black tracking-[0.2em] text-sky-500/80 dark:text-slate-400">
+                    {t('arena.duel.room_code', 'ROOM CODE')}
+                  </div>
+                  <div className="font-mono text-3xl font-black tracking-[0.25em] text-sky-600 dark:text-sky-300">{code}</div>
                 </div>
 
-                <div className="mt-3 flex items-center gap-2 rounded-xl px-3 py-2 bg-black/25 border border-white/10 text-left">
-                  <Link2 size={14} className="text-sky-300 shrink-0" />
-                  <span className="text-[11px] text-slate-300 truncate flex-1">{link}</span>
+                <div className="mt-3 flex items-center gap-2 rounded-xl px-3 py-2 bg-slate-50 dark:bg-[#303030] border-2 border-slate-100 dark:border-[#3d3d3d] text-left">
+                  <Link2 size={14} className="text-sky-500 shrink-0" />
+                  <span className="text-[11px] text-slate-500 dark:text-slate-300 truncate flex-1">{link}</span>
                 </div>
 
                 <div className="mt-3 grid grid-cols-2 gap-2">
-                  <button
-                    onClick={shareLink}
-                    className="flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-sm font-black bg-amber-400 text-slate-950 hover:brightness-110 cursor-pointer"
-                  >
-                    <Share2 size={15} /> Share
-                  </button>
-                  <button
-                    onClick={copyLink}
-                    className="flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-sm font-black bg-white/10 border border-white/20 hover:bg-white/15 cursor-pointer"
-                  >
-                    {copied ? <Check size={15} className="text-emerald-300" /> : <Copy size={15} />}
-                    {copied ? 'Copied!' : 'Copy link'}
-                  </button>
+                  <KitButton tone="blue" onClick={shareLink}>
+                    <Share2 size={15} /> {t('arena.duel.share', 'Share')}
+                  </KitButton>
+                  <KitButton tone="white" onClick={copyLink}>
+                    {copied ? <Check size={15} className="text-[#58cc02]" /> : <Copy size={15} />}
+                    {copied ? t('arena.duel.copied', 'Copied!') : t('arena.duel.copy_link', 'Copy link')}
+                  </KitButton>
                 </div>
                 <a
                   href={whatsappHref}
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => soundManager.play('click')}
-                  className="mt-2 flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-sm font-black bg-emerald-500/90 hover:bg-emerald-500 text-white"
+                  className="mt-2.5 flex items-center justify-center gap-1.5 rounded-2xl py-3 text-sm font-display font-black uppercase tracking-wide bg-[#58cc02] text-white shadow-[0_4px_0_#58a700] active:translate-y-1 active:shadow-none"
                 >
-                  WhatsApp pe bhejo
+                  {t('arena.duel.whatsapp', 'Send on WhatsApp')}
                 </a>
               </>
             ) : (
               <>
-                <h2 className="text-lg font-black">Battle join ho raha hai…</h2>
-                <p className="text-xs text-slate-300 mt-1">
-                  Room <span className="font-mono font-bold text-amber-300">{code}</span>
+                <h2 className="font-display text-xl font-black">{t('arena.duel.joining', 'Joining the battle…')}</h2>
+                <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">
+                  {t('arena.duel.room', 'Room')} <span className="font-mono font-black text-sky-600 dark:text-sky-300">{code}</span>
                 </p>
               </>
             )}
 
-            <div className="mt-4 flex items-center justify-center gap-2 text-xs font-bold text-sky-200">
-              <span className="flex gap-1">
-                {[0, 1, 2].map(i => (
-                  <motion.span
-                    key={i}
-                    className="w-1.5 h-1.5 rounded-full bg-sky-300"
-                    animate={{ opacity: [0.2, 1, 0.2] }}
-                    transition={{ repeat: Infinity, duration: 1.2, delay: i * 0.2 }}
-                  />
-                ))}
-              </span>
+            <div className="mt-4 flex items-center justify-center gap-2 text-xs font-black text-sky-600 dark:text-sky-300">
+              <WaitingDots />
               {status === 'connecting'
-                ? 'Connecting…'
+                ? t('arena.duel.connecting', 'Connecting…')
                 : opponent
-                  ? `${opponent.name} aa gaya! Shuru kar rahe hain…`
+                  ? t('arena.duel.opponent_joined', '{name} is here! Starting…', { name: friend })
                   : role === 'host'
-                    ? 'Dost ka wait kar rahe hain'
-                    : 'Host ka wait kar rahe hain'}
+                    ? t('arena.duel.waiting_friend', 'Waiting for your friend')
+                    : t('arena.duel.waiting_host', 'Waiting for the host')}
             </div>
-          </motion.div>
+          </KitCard>
         </div>
+      </Shell>
+    );
+  }
+
+  // ------------------------------------------------------------------ result (finished, or friend quit mid-match)
+  if (status === 'finished' || (status === 'opponent_left' && results.length > 0)) {
+    return (
+      <Shell variant="match">
+        {header}
+        <DuelResultScreen
+          friend={friend}
+          youLabel={youLabel}
+          myScore={myScore}
+          opponentScore={opponentScore}
+          matchId={state.matchId}
+          opponentPresent={opponentPresent && status === 'finished'}
+          friendQuitMidMatch={status === 'opponent_left'}
+          rematch={rematch}
+          rematchExpiresAt={state.rematchExpiresAt}
+          onRematch={requestRematch}
+          onCancelRematch={cancelRematch}
+          onDeclineRematch={() => {
+            declineRematch();
+            onExit();
+          }}
+          onExit={() => {
+            soundManager.play('click');
+            leave();
+            (onExitToHome || onExit)();
+          }}
+          onMatchEnd={onMatchEnd}
+        />
       </Shell>
     );
   }
@@ -274,28 +364,35 @@ export default function FriendDuel({ code, role, playerName, questionPool, onExi
   // ------------------------------------------------------------------ error / full / left
   if (status === 'error' || status === 'full' || status === 'opponent_left') {
     const title =
-      status === 'full' ? 'Room full hai' : status === 'opponent_left' ? `${opponent?.name || 'Dost'} chala gaya` : 'Connection nahi hua';
+      status === 'full'
+        ? t('arena.duel.full_title', 'This room is full')
+        : status === 'opponent_left'
+          ? t('arena.duel.left_title', '{name} left the battle', { name: friend })
+          : t('arena.duel.error_title', "Couldn't connect");
     const body =
       status === 'full'
-        ? 'Is battle mein already 2 players hain. Apna khud ka battle banao!'
+        ? t('arena.duel.full_body', 'This battle already has 2 players. Start your own battle instead!')
         : status === 'opponent_left'
-          ? 'Tumhara dost battle chhod ke chala gaya — yeh jeet tumhari! 🏆'
-          : state.error || 'Kuch gadbad ho gayi. Dobara try karo.';
+          ? results.length > 0
+            ? t('arena.duel.left_body_win', 'Your friend left the battle, so this win is yours! 🏆')
+            : t('arena.duel.left_body', 'Your friend left before the battle started.')
+          : state.error === 'unavailable'
+            ? t('arena.duel.error_unavailable', 'Multiplayer is not available right now.')
+            : t('arena.duel.error_body', 'Could not connect to the battle room. Check your internet and try again.');
     return (
       <Shell>
         {header}
-        <div className="flex-1 flex items-center justify-center px-4 pb-10">
-          <div className="w-full max-w-sm rounded-[24px] p-5 text-center" style={glass}>
-            <UserX size={36} className="mx-auto text-slate-300 mb-2" />
-            <h2 className="text-lg font-black">{title}</h2>
-            <p className="text-xs text-slate-300 mt-1">{body}</p>
-            <button
-              onClick={onExit}
-              className="mt-4 w-full rounded-xl py-2.5 text-sm font-black bg-amber-400 text-slate-950 cursor-pointer"
-            >
-              Arena pe wapas
-            </button>
-          </div>
+        <div className="flex-1 flex flex-col items-center justify-center px-4 pb-10">
+          <KitCard className="w-full max-w-sm p-5 text-center">
+            <div className="mx-auto mb-2 w-14 h-14 rounded-2xl bg-slate-100 dark:bg-[#303030] flex items-center justify-center">
+              <UserX size={28} className="text-slate-400" />
+            </div>
+            <h2 className="font-display text-lg font-black">{title}</h2>
+            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">{body}</p>
+            <KitButton tone="blue" onClick={exit} className="mt-4 w-full">
+              {t('arena.duel.back_to_arena', 'Back to Arena')}
+            </KitButton>
+          </KitCard>
         </div>
       </Shell>
     );
@@ -305,28 +402,29 @@ export default function FriendDuel({ code, role, playerName, questionPool, onExi
   const isPlaying = status === 'playing';
   const isReveal = status === 'reveal';
   const hudMe: HudPlayer = {
-    name: 'Tum',
+    name: youLabel,
     score: myScore,
     tone: 'blue',
-    extra: <PointDots score={myScore} color="#0ea5e9" />,
+    avatarUrl: '/avatar.webp',
+    extra: <PointDots score={myScore} tone="blue" />,
   };
   const hudOpp: HudPlayer = {
-    name: opponent?.name || 'Dost',
+    name: friend,
     score: opponentScore,
     tone: 'pink',
-    extra: <PointDots score={opponentScore} color="#ec4899" />,
+    extra: <PointDots score={opponentScore} tone="pink" />,
   };
-  const timerFrozen = !isPlaying || !!myAnswer;
-  const smoothLeftMs = Math.max(0, DUEL_ROUND_SECONDS * 1000 - (now - state.roundStartedAt));
+  const timerFrozen = !isPlaying || !!myAnswer || roundSecondsLeft <= 0;
+  const smoothLeftMs = Math.min(DUEL_ROUND_SECONDS * 1000, Math.max(0, DUEL_ROUND_SECONDS * 1000 - (now - state.roundStartedAt)));
   const scoreboard = (
-    <div className="mx-3.5 mt-4">
+    <div className="mx-3.5 mt-1">
       <BattleHUD
         me={hudMe}
         opponent={hudOpp}
         center={
           status === 'countdown' ? (
-            <div className="w-16 h-16 rounded-full bg-white dark:bg-slate-800 shadow-[0_4px_0_rgba(30,27,75,0.35)] flex items-center justify-center font-black text-amber-500 text-lg">
-              VS
+            <div className="w-11 h-11 rounded-full bg-amber-400 border-b-[3px] border-amber-600 flex items-center justify-center font-display font-black text-white text-sm">
+              {t('arena.duel.vs', 'VS')}
             </div>
           ) : (
             <TimerRing
@@ -338,7 +436,9 @@ export default function FriendDuel({ code, role, playerName, questionPool, onExi
           )
         }
         footer={
-          <div className="text-center text-[9px] font-black tracking-wider text-slate-400">FIRST TO {DUEL_WIN_AT} POINTS</div>
+          <div className="text-center text-[9px] font-black tracking-wider text-slate-400">
+            {t('arena.duel.first_to', 'FIRST TO {n} POINTS', { n: DUEL_WIN_AT })}
+          </div>
         }
       />
     </div>
@@ -347,12 +447,19 @@ export default function FriendDuel({ code, role, playerName, questionPool, onExi
   // ------------------------------------------------------------------ countdown
   if (status === 'countdown') {
     return (
-      <Shell>
+      <Shell variant="match">
         {header}
         {scoreboard}
         <div className="flex-1 flex flex-col items-center justify-center pb-16">
-          <div className="text-sm font-black text-slate-200 mb-2">
-            Tum <span className="text-amber-300">VS</span> {opponent?.name || 'Dost'}
+          <motion.div
+            initial={{ y: 40, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ type: 'spring', stiffness: 240, damping: 18 }}
+          >
+            <ChikooMascot pose="walk" className="w-28 h-28" />
+          </motion.div>
+          <div className="mt-1 font-display text-sm font-black text-white/90">
+            {youLabel} <span className="text-amber-500">{t('arena.duel.vs', 'VS')}</span> {friend}
           </div>
           <AnimatePresence mode="popLayout">
             <motion.div
@@ -360,70 +467,16 @@ export default function FriendDuel({ code, role, playerName, questionPool, onExi
               initial={{ scale: 2.2, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.4, opacity: 0 }}
-              className="font-black text-8xl text-amber-300 drop-shadow-[0_0_24px_rgba(251,191,36,0.7)]"
+              className="font-display font-black text-7xl text-white [text-shadow:0_5px_0_rgba(20,40,120,0.35)]"
             >
               {countdownLeft}
             </motion.div>
           </AnimatePresence>
-          <p className="text-xs text-slate-300 mt-3">Jo pehle sahi answer dega, point uska!</p>
-        </div>
-      </Shell>
-    );
-  }
-
-  // ------------------------------------------------------------------ finished
-  if (status === 'finished') {
-    const outcome = myScore > opponentScore ? 'win' : myScore < opponentScore ? 'loss' : 'draw';
-    return (
-      <Shell>
-        {header}
-        <div className="flex-1 flex items-center justify-center px-4 pb-10">
-          <motion.div
-            initial={{ scale: 0.85, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-            className="w-full max-w-sm rounded-[24px] p-5 text-center"
-            style={glass}
-          >
-            <motion.div
-              animate={outcome === 'win' ? { rotate: [0, -10, 10, 0], y: [0, -6, 0] } : {}}
-              transition={{ repeat: Infinity, duration: 1.8 }}
-              className="text-6xl"
-            >
-              {outcome === 'win' ? '🏆' : outcome === 'loss' ? '😤' : '🤝'}
-            </motion.div>
-            <h2 className="text-2xl font-black mt-2">
-              {outcome === 'win' ? 'Tum jeet gaye!' : outcome === 'loss' ? `${opponent?.name || 'Dost'} jeet gaya` : 'Barabari!'}
-            </h2>
-            <div className="mt-3 font-mono text-4xl font-black">
-              <span className="text-sky-300">{myScore}</span>
-              <span className="text-slate-500 mx-2">:</span>
-              <span className="text-rose-300">{opponentScore}</span>
-            </div>
-            <div className="mt-1 text-[11px] text-slate-400">
-              Tum vs {opponent?.name || 'Dost'} · {results.length} sawaal
-            </div>
-            <div className="mt-5 grid grid-cols-2 gap-2">
-              <button
-                onClick={() => {
-                  soundManager.play('charge');
-                  setRematchAsked(true);
-                  requestRematch();
-                }}
-                disabled={!opponent || rematchAsked}
-                className="rounded-xl py-2.5 text-sm font-black bg-amber-400 text-slate-950 disabled:opacity-60 cursor-pointer"
-              >
-                {rematchAsked ? 'Wait…' : 'Rematch'}
-              </button>
-              <button
-                onClick={onExit}
-                className="rounded-xl py-2.5 text-sm font-black bg-white/10 border border-white/20 cursor-pointer"
-              >
-                Arena
-              </button>
-            </div>
-            {!opponent && <p className="mt-2 text-[11px] text-slate-400">Dost chala gaya, rematch nahi ho sakta.</p>}
-          </motion.div>
+          <KitCard className="mt-3 px-4 py-2">
+            <p className="text-xs font-black text-slate-500 dark:text-slate-300">
+              {t('arena.duel.rule', 'First correct answer wins the point!')}
+            </p>
+          </KitCard>
         </div>
       </Shell>
     );
@@ -432,31 +485,40 @@ export default function FriendDuel({ code, role, playerName, questionPool, onExi
   // ------------------------------------------------------------------ playing / reveal
   if (!question) return null;
   const timeUp = isPlaying && roundSecondsLeft <= 0 && !myAnswer;
+  const bothWrong = !!myAnswer && !myAnswer.correct && !!opponentAnswered && !opponentAnswered.correct;
 
   let statusLine: React.ReactNode = null;
   if (isReveal) {
     statusLine =
       lastWinner === me.id ? (
-        <StatusPill tone="good">⚡ Tum sabse fast the! +1</StatusPill>
+        <StatusPill tone="good">⚡ {t('arena.duel.you_first', 'You got it first! +1')}</StatusPill>
       ) : lastWinner ? (
-        <StatusPill tone="bad">{opponent?.name || 'Dost'} pehle pahunch gaya!</StatusPill>
+        <StatusPill tone="bad">{t('arena.duel.friend_first', '{name} got it first!', { name: friend })}</StatusPill>
+      ) : bothWrong ? (
+        <StatusPill tone="neutral">{t('arena.duel.both_wrong', 'Both missed! No point this round')}</StatusPill>
       ) : (
-        <StatusPill tone="neutral">Kisi ko point nahi mila</StatusPill>
+        <StatusPill tone="neutral">{t('arena.duel.no_point', "Time's up! No point this round")}</StatusPill>
       );
-  } else if (timeUp) {
-    statusLine = <StatusPill tone="bad">Time khatam! ⏰</StatusPill>;
   } else if (myAnswer && !myAnswer.correct) {
-    statusLine = <StatusPill tone="bad">Galat! Is round se bahar 😬</StatusPill>;
+    statusLine = (
+      <StatusPill tone="wait">
+        <WaitingDots /> {t('arena.duel.wrong_waiting', 'Wrong — waiting for {name}…', { name: friend })}
+      </StatusPill>
+    );
+  } else if (myAnswer && myAnswer.correct) {
+    statusLine = <StatusPill tone="good">{t('arena.duel.correct_checking', 'Correct! Checking who was first…')}</StatusPill>;
+  } else if (timeUp) {
+    statusLine = <StatusPill tone="bad">{t('arena.duel.time_up', "Time's up!")} ⏰</StatusPill>;
   } else if (opponentAnswered && !opponentAnswered.correct) {
-    statusLine = <StatusPill tone="good">{opponent?.name || 'Dost'} galat! Tumhara chance 🔥</StatusPill>;
+    statusLine = <StatusPill tone="good">{t('arena.duel.friend_missed', '{name} missed! Your chance 🔥', { name: friend })}</StatusPill>;
   } else {
-    statusLine = <StatusPill tone="neutral">Jaldi! Pehla sahi answer jeetega</StatusPill>;
+    statusLine = <StatusPill tone="neutral">{t('arena.duel.hurry', 'Hurry! First correct answer wins')}</StatusPill>;
   }
 
   const marks = results.map(r => (r === me.id ? 'me' : r ? 'opp' : 'none') as 'me' | 'opp' | 'none');
 
   return (
-    <Shell>
+    <Shell variant="match">
       {header}
       {scoreboard}
 
@@ -502,9 +564,9 @@ export default function FriendDuel({ code, role, playerName, questionPool, onExi
           <motion.div
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="mx-auto mt-2 flex items-center gap-1 text-amber-300 font-black text-sm"
+            className="mx-auto mt-2 flex items-center gap-1 text-amber-300 font-display font-black text-sm drop-shadow"
           >
-            <Trophy size={14} /> +1 point
+            <Trophy size={14} /> {t('arena.duel.plus_one', '+1 point')}
           </motion.div>
         )}
       </div>
