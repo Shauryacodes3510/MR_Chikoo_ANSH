@@ -9,7 +9,8 @@ import { haptic } from '../lib/haptics';
 import { CHIKOO_CLOUD_MASCOT_URL } from './CloudTransition';
 import { AI_CURRICULUM } from '../lib/content';
 import { getLessonConcept } from '../data/unitQuickNotes';
-import { getTransitionThemeForUnit, setActiveTransitionTheme } from './transitions/transitionThemes';
+import { getTransitionThemeForUnit, setActiveTransitionTheme, IN_LESSON_THEMED_TRANSITIONS } from './transitions/transitionThemes';
+import ThemedTransition from './transitions/ThemedTransition';
 import {
   LessonWarpLoader,
   WarpPhase,
@@ -97,12 +98,21 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
   const [displayProgress, setDisplayProgress] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [retryCount, setRetryCount] = useState(0);
+  // Lesson-open handoff: once loaded, the unit's world wipe (snow / bushes / rocks / space / clouds)
+  // covers the warp loader, the lesson mounts underneath, then the wipe reveals it.
+  const [worldWipeActive, setWorldWipeActive] = useState(false);
+  const [warpHidden, setWarpHidden] = useState(false);
+  const unitTheme = React.useMemo(() => getTransitionThemeForUnit(kickerInfo.unitNumber ?? null), [kickerInfo.unitNumber]);
+  const useWorldWipe = IN_LESSON_THEMED_TRANSITIONS && kickerInfo.unitNumber != null;
 
   const timersRef = useRef<NodeJS.Timeout[]>([]);
   const hasTriggeredReady = useRef(false);
   const hasTriggeredFinish = useRef(false);
 
   const onReadyRef = useRef(onReady);
+  const readyLessonRef = useRef<Lesson | null>(null);
+  const useWorldWipeRef = useRef(false);
+  useWorldWipeRef.current = useWorldWipe;
   const onFinishedRef = useRef(onFinished);
   const onCancelRef = useRef(onCancel);
   const initialLessonRef = useRef(initialLesson);
@@ -175,6 +185,8 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
     loadCompleteRef.current = false;
     clearAllTimers();
     setWarpPhase('loading');
+    setWorldWipeActive(false);
+    setWarpHidden(false);
     setError(null);
     setProgress(10);
 
@@ -265,6 +277,12 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
 
         addTimer(() => {
           if (!isMounted) return;
+          if (useWorldWipeRef.current && !reduced) {
+            // Hand over to the unit's world wipe: it calls onReady when covered and onFinished at the end.
+            readyLessonRef.current = readyLesson;
+            setWorldWipeActive(true);
+            return;
+          }
           console.log(`[LessonTransition][${requestUuid}] ✅ Lesson "${readyLesson.title}" (ID="${readyLesson.id}") fully ready! Invoking onReady callback.`);
           if (!hasTriggeredReady.current) {
             hasTriggeredReady.current = true;
@@ -315,7 +333,7 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
         touchAction: 'none'
       }}
     >
-      <LessonWarpLoader
+      {!warpHidden && <LessonWarpLoader
         title={initialLesson?.title || 'Your next adventure'}
         kicker={kickerInfo.kicker}
         unitNumber={kickerInfo.unitNumber}
@@ -325,7 +343,30 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
         error={error}
         onRetry={() => setRetryCount(c => c + 1)}
         onCancel={onCancel ? () => onCancelRef.current?.() : undefined}
-      />
+      />}
+      {useWorldWipe && (
+        <ThemedTransition
+          isActive={worldWipeActive}
+          theme={unitTheme}
+          label={kickerInfo.kicker}
+          zIndex={100000}
+          onCovered={() => {
+            setWarpHidden(true);
+            const ready = readyLessonRef.current;
+            if (ready && !hasTriggeredReady.current) {
+              hasTriggeredReady.current = true;
+              onReadyRef.current?.(ready);
+            }
+          }}
+          onFinished={() => {
+            if (!hasTriggeredFinish.current) {
+              hasTriggeredFinish.current = true;
+              onFinishedRef.current?.();
+              setPhase('idle');
+            }
+          }}
+        />
+      )}
     </div>
   );
 
