@@ -3575,7 +3575,11 @@ function AppContent() {
     );
   }
 
-  if (cleanPath === '/test' && !showAITest && new URLSearchParams(window.location.search).get('mode') !== 'ai') {
+  // The /test animation playground is a dev/Deployment-preview tool only. On the live sites
+  // (mrchikoo.com, learn.mrchikoo.com) and in the Android app, /test is always the kids' AI test.
+  const isLiveHost = typeof window !== 'undefined' && ['mrchikoo.com', 'www.mrchikoo.com', 'learn.mrchikoo.com'].includes(window.location.hostname);
+  const playgroundAllowed = !isLiveHost && !isAndroidApp();
+  if (playgroundAllowed && cleanPath === '/test' && !showAITest && new URLSearchParams(window.location.search).get('mode') !== 'ai') {
     return (
       <ErrorBoundary>
         <Suspense fallback={<ChikooReachingLoader fullScreen={true} />}>
