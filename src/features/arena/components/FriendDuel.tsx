@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, Check, Copy, Link2, Share2, Swords, Trophy, UserX, X } from 'lucide-react';
+import { ArrowLeft, Check, Copy, Link2, Share2, Swords, Trophy, UserX } from 'lucide-react';
 import type { ArenaQuestion } from '../types/arena.types';
 import {
   DUEL_COUNTDOWN_SECONDS,
@@ -12,6 +12,19 @@ import {
 } from '../hooks/useFriendDuel';
 import { buildDuelLink } from '../lib/duelInvite';
 import { soundManager } from '../../../lib/sounds';
+import {
+  AnswerButton,
+  AnswerState,
+  BattleBackdrop,
+  BattleHUD,
+  HudPlayer,
+  ProgressPips,
+  QuestionCard,
+  StatusPill,
+  TimeUpBadge,
+  TimerRing,
+} from './BattleKit';
+import { useCountdownTick } from '../lib/countdownTick';
 
 interface FriendDuelProps {
   code: string;
@@ -30,10 +43,6 @@ const glass: React.CSSProperties = {
   boxShadow: '0 10px 30px rgba(0, 0, 0, 0.45)',
 };
 
-function initials(name: string) {
-  return (name || '?').trim().slice(0, 1).toUpperCase();
-}
-
 function PointDots({ score, color }: { score: number; color: string }) {
   return (
     <div className="flex gap-1 mt-1">
@@ -41,10 +50,20 @@ function PointDots({ score, color }: { score: number; color: string }) {
         <motion.span
           key={i}
           animate={{ scale: i < score ? [1, 1.4, 1] : 1 }}
-          className="w-2 h-2 rounded-full"
-          style={{ background: i < score ? color : 'rgba(255,255,255,0.18)' }}
+          className={`w-2 h-2 rounded-full ${i < score ? '' : 'bg-slate-200 dark:bg-slate-700'}`}
+          style={i < score ? { background: color } : undefined}
         />
       ))}
+    </div>
+  );
+}
+
+/** Full-height screen with the calm arena backdrop behind everything. */
+function Shell({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="relative isolate flex-1 flex flex-col text-white">
+      <BattleBackdrop />
+      <div className="relative flex-1 flex flex-col">{children}</div>
     </div>
   );
 }
@@ -131,6 +150,9 @@ export default function FriendDuel({ code, role, playerName, questionPool, onExi
   const countdownLeft = Math.max(1, DUEL_COUNTDOWN_SECONDS - Math.floor((now - state.countdownStartedAt) / 1000));
   const lastWinner = results[results.length - 1];
 
+  // Tick-tock while this player can still answer the current round.
+  useCountdownTick(roundSecondsLeft, status === 'playing' && !myAnswer && roundSecondsLeft > 0);
+
   const header = (
     <div className="flex items-center justify-between px-3.5 pt-3 pb-2">
       <button
@@ -155,7 +177,7 @@ export default function FriendDuel({ code, role, playerName, questionPool, onExi
   // ------------------------------------------------------------------ waiting / connecting
   if (status === 'connecting' || status === 'waiting') {
     return (
-      <div className="flex-1 flex flex-col">
+      <Shell>
         {header}
         <div className="flex-1 flex flex-col items-center justify-center px-4 pb-10">
           <motion.div
@@ -245,7 +267,7 @@ export default function FriendDuel({ code, role, playerName, questionPool, onExi
             </div>
           </motion.div>
         </div>
-      </div>
+      </Shell>
     );
   }
 
@@ -260,7 +282,7 @@ export default function FriendDuel({ code, role, playerName, questionPool, onExi
           ? 'Tumhara dost battle chhod ke chala gaya — yeh jeet tumhari! 🏆'
           : state.error || 'Kuch gadbad ho gayi. Dobara try karo.';
     return (
-      <div className="flex-1 flex flex-col">
+      <Shell>
         {header}
         <div className="flex-1 flex items-center justify-center px-4 pb-10">
           <div className="w-full max-w-sm rounded-[24px] p-5 text-center" style={glass}>
@@ -275,46 +297,57 @@ export default function FriendDuel({ code, role, playerName, questionPool, onExi
             </button>
           </div>
         </div>
-      </div>
+      </Shell>
     );
   }
 
   // ------------------------------------------------------------------ scoreboard (shared)
+  const isPlaying = status === 'playing';
+  const isReveal = status === 'reveal';
+  const hudMe: HudPlayer = {
+    name: 'Tum',
+    score: myScore,
+    tone: 'blue',
+    extra: <PointDots score={myScore} color="#0ea5e9" />,
+  };
+  const hudOpp: HudPlayer = {
+    name: opponent?.name || 'Dost',
+    score: opponentScore,
+    tone: 'pink',
+    extra: <PointDots score={opponentScore} color="#ec4899" />,
+  };
+  const timerFrozen = !isPlaying || !!myAnswer;
+  const smoothLeftMs = Math.max(0, DUEL_ROUND_SECONDS * 1000 - (now - state.roundStartedAt));
   const scoreboard = (
-    <div className="mx-3.5 rounded-[20px] px-3 py-2.5 flex items-center justify-between" style={glass}>
-      <div className="flex items-center gap-2 min-w-0">
-        <div className="w-9 h-9 rounded-full bg-sky-500/30 border border-sky-300/60 flex items-center justify-center font-black">
-          {initials(me.name)}
-        </div>
-        <div className="min-w-0">
-          <div className="text-[11px] font-black truncate max-w-[90px]">Tum</div>
-          <PointDots score={myScore} color="#38bdf8" />
-        </div>
-      </div>
-      <div className="text-center">
-        <div className="font-mono text-xl font-black tabular-nums">
-          <span className="text-sky-300">{myScore}</span>
-          <span className="text-slate-500 mx-1">:</span>
-          <span className="text-rose-300">{opponentScore}</span>
-        </div>
-        <div className="text-[9px] font-bold tracking-wider text-slate-400">FIRST TO {DUEL_WIN_AT}</div>
-      </div>
-      <div className="flex items-center gap-2 min-w-0 flex-row-reverse text-right">
-        <div className="w-9 h-9 rounded-full bg-rose-500/30 border border-rose-300/60 flex items-center justify-center font-black">
-          {initials(opponent?.name || '?')}
-        </div>
-        <div className="min-w-0 flex flex-col items-end">
-          <div className="text-[11px] font-black truncate max-w-[90px]">{opponent?.name || 'Dost'}</div>
-          <PointDots score={opponentScore} color="#fb7185" />
-        </div>
-      </div>
+    <div className="mx-3.5 mt-4">
+      <BattleHUD
+        me={hudMe}
+        opponent={hudOpp}
+        center={
+          status === 'countdown' ? (
+            <div className="w-16 h-16 rounded-full bg-white dark:bg-slate-800 shadow-[0_4px_0_rgba(30,27,75,0.35)] flex items-center justify-center font-black text-amber-500 text-lg">
+              VS
+            </div>
+          ) : (
+            <TimerRing
+              secondsLeft={isReveal ? 0 : roundSecondsLeft}
+              fraction={isReveal ? 0 : smoothLeftMs / (DUEL_ROUND_SECONDS * 1000)}
+              frozen={timerFrozen}
+              sweepMs={220}
+            />
+          )
+        }
+        footer={
+          <div className="text-center text-[9px] font-black tracking-wider text-slate-400">FIRST TO {DUEL_WIN_AT} POINTS</div>
+        }
+      />
     </div>
   );
 
   // ------------------------------------------------------------------ countdown
   if (status === 'countdown') {
     return (
-      <div className="flex-1 flex flex-col">
+      <Shell>
         {header}
         {scoreboard}
         <div className="flex-1 flex flex-col items-center justify-center pb-16">
@@ -334,7 +367,7 @@ export default function FriendDuel({ code, role, playerName, questionPool, onExi
           </AnimatePresence>
           <p className="text-xs text-slate-300 mt-3">Jo pehle sahi answer dega, point uska!</p>
         </div>
-      </div>
+      </Shell>
     );
   }
 
@@ -342,7 +375,7 @@ export default function FriendDuel({ code, role, playerName, questionPool, onExi
   if (status === 'finished') {
     const outcome = myScore > opponentScore ? 'win' : myScore < opponentScore ? 'loss' : 'draw';
     return (
-      <div className="flex-1 flex flex-col">
+      <Shell>
         {header}
         <div className="flex-1 flex items-center justify-center px-4 pb-10">
           <motion.div
@@ -392,120 +425,89 @@ export default function FriendDuel({ code, role, playerName, questionPool, onExi
             {!opponent && <p className="mt-2 text-[11px] text-slate-400">Dost chala gaya, rematch nahi ho sakta.</p>}
           </motion.div>
         </div>
-      </div>
+      </Shell>
     );
   }
 
   // ------------------------------------------------------------------ playing / reveal
   if (!question) return null;
-  const isReveal = status === 'reveal';
-  const timePct = isReveal ? 0 : (roundSecondsLeft / DUEL_ROUND_SECONDS) * 100;
+  const timeUp = isPlaying && roundSecondsLeft <= 0 && !myAnswer;
 
   let statusLine: React.ReactNode = null;
   if (isReveal) {
     statusLine =
       lastWinner === me.id ? (
-        <span className="text-emerald-300">⚡ Tum sabse fast the! +1</span>
+        <StatusPill tone="good">⚡ Tum sabse fast the! +1</StatusPill>
       ) : lastWinner ? (
-        <span className="text-rose-300">{opponent?.name || 'Dost'} pehle pahunch gaya!</span>
+        <StatusPill tone="bad">{opponent?.name || 'Dost'} pehle pahunch gaya!</StatusPill>
       ) : (
-        <span className="text-slate-300">Kisi ko point nahi mila</span>
+        <StatusPill tone="neutral">Kisi ko point nahi mila</StatusPill>
       );
+  } else if (timeUp) {
+    statusLine = <StatusPill tone="bad">Time khatam! ⏰</StatusPill>;
   } else if (myAnswer && !myAnswer.correct) {
-    statusLine = <span className="text-rose-300">Galat! Is round se bahar 😬</span>;
+    statusLine = <StatusPill tone="bad">Galat! Is round se bahar 😬</StatusPill>;
   } else if (opponentAnswered && !opponentAnswered.correct) {
-    statusLine = <span className="text-emerald-300">{opponent?.name || 'Dost'} galat! Tumhara chance 🔥</span>;
+    statusLine = <StatusPill tone="good">{opponent?.name || 'Dost'} galat! Tumhara chance 🔥</StatusPill>;
   } else {
-    statusLine = <span className="text-slate-300">Jaldi! Pehla sahi answer jeetega</span>;
+    statusLine = <StatusPill tone="neutral">Jaldi! Pehla sahi answer jeetega</StatusPill>;
   }
 
+  const marks = results.map(r => (r === me.id ? 'me' : r ? 'opp' : 'none') as 'me' | 'opp' | 'none');
+
   return (
-    <div className="flex-1 flex flex-col">
+    <Shell>
       {header}
       {scoreboard}
 
-      <div className="px-3.5 mt-3 flex items-center justify-between text-[11px] font-black text-slate-300">
-        <span>
-          SAWAAL {round + 1}/{DUEL_TOTAL_ROUNDS}
-        </span>
-        <span className={`font-mono ${roundSecondsLeft <= 5 && !isReveal ? 'text-rose-300' : ''}`}>
-          {isReveal ? '—' : `${roundSecondsLeft}s`}
-        </span>
-      </div>
-      <div className="mx-3.5 mt-1 h-1.5 rounded-full bg-white/10 overflow-hidden">
-        <div
-          className="h-full rounded-full transition-[width] duration-200 ease-linear"
-          style={{ width: `${timePct}%`, background: roundSecondsLeft <= 5 ? '#fb7185' : '#fbbf24' }}
-        />
+      <div className="px-4 mt-3">
+        <ProgressPips current={round} total={DUEL_TOTAL_ROUNDS} marks={marks} />
       </div>
 
       {/* No exit animation: the next question must show the moment the round changes. */}
-        <motion.div
-          key={round}
-          initial={{ opacity: 0, x: 30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.22 }}
-          className="flex-1 flex flex-col px-3.5 pt-3 pb-6"
-        >
-          <div className="rounded-[20px] p-4" style={glass}>
-            {question.category && (
-              <div className="text-[10px] font-black tracking-wider text-sky-300 uppercase mb-1">{question.category}</div>
-            )}
-            <div className="text-[15px] font-extrabold leading-snug">{question.question}</div>
-          </div>
+      <div key={round} className="flex-1 flex flex-col px-3.5 pt-4 pb-6">
+        <QuestionCard
+          category={question.category}
+          question={question.question}
+          banner={timeUp || (isReveal && !lastWinner && !myAnswer) ? <TimeUpBadge /> : null}
+        />
 
-          <div className="mt-3 flex flex-col gap-2">
-            {question.options.map(option => {
-              const isMine = myAnswer?.option === option;
-              const isCorrect = option === question.correctAnswer;
-              const showCorrect = isReveal && isCorrect;
-              const showWrong = isMine && !myAnswer?.correct;
-              const locked = !!myAnswer || isReveal;
-              return (
-                <motion.button
-                  key={option}
-                  whileTap={locked ? undefined : { scale: 0.97 }}
-                  animate={showWrong ? { x: [0, -6, 6, -4, 4, 0] } : showCorrect ? { scale: [1, 1.03, 1] } : {}}
-                  transition={{ duration: 0.35 }}
-                  disabled={locked}
-                  onClick={() => {
-                    soundManager.play(option === question.correctAnswer ? 'pop' : 'incorrect');
-                    answer(option);
-                  }}
-                  className="w-full text-left rounded-2xl px-3.5 py-3 text-[13px] font-bold flex items-center gap-2 transition-colors cursor-pointer disabled:cursor-default"
-                  style={{
-                    background: showCorrect
-                      ? 'rgba(16,185,129,0.35)'
-                      : showWrong
-                        ? 'rgba(244,63,94,0.32)'
-                        : isMine
-                          ? 'rgba(16,185,129,0.25)'
-                          : 'rgba(10,20,50,0.6)',
-                    border: `1px solid ${
-                      showCorrect ? 'rgba(52,211,153,0.9)' : showWrong ? 'rgba(251,113,133,0.9)' : 'rgba(255,255,255,0.14)'
-                    }`,
-                    opacity: locked && !showCorrect && !isMine ? 0.6 : 1,
-                  }}
-                >
-                  <span className="flex-1">{option}</span>
-                  {showCorrect && <Check size={16} className="text-emerald-300 shrink-0" />}
-                  {showWrong && <X size={16} className="text-rose-300 shrink-0" />}
-                </motion.button>
-              );
-            })}
-          </div>
+        <div className="mt-5 flex flex-col gap-2.5">
+          {question.options.map((option, idx) => {
+            const isMine = myAnswer?.option === option;
+            const isCorrect = option === question.correctAnswer;
+            const locked = !!myAnswer || !isPlaying || timeUp;
+            let answerState: AnswerState = 'idle';
+            if (isMine) answerState = myAnswer?.correct ? 'correct' : 'wrong';
+            else if (isReveal) answerState = isCorrect ? 'correct' : 'dim';
+            else if (myAnswer || timeUp) answerState = 'dim';
+            return (
+              <AnswerButton
+                key={option}
+                index={idx}
+                text={option}
+                state={answerState}
+                disabled={locked}
+                onClick={() => {
+                  soundManager.play(option === question.correctAnswer ? 'pop' : 'incorrect');
+                  answer(option);
+                }}
+              />
+            );
+          })}
+        </div>
 
-          <div className="mt-3 text-center text-xs font-black min-h-[18px]">{statusLine}</div>
-          {isReveal && lastWinner === me.id && (
-            <motion.div
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              className="mx-auto mt-2 flex items-center gap-1 text-amber-300 font-black text-sm"
-            >
-              <Trophy size={14} /> +1 point
-            </motion.div>
-          )}
-        </motion.div>
-    </div>
+        <div className="mt-4 min-h-[30px] flex items-center justify-center">{statusLine}</div>
+        {isReveal && lastWinner === me.id && (
+          <motion.div
+            initial={{ scale: 0, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            className="mx-auto mt-2 flex items-center gap-1 text-amber-300 font-black text-sm"
+          >
+            <Trophy size={14} /> +1 point
+          </motion.div>
+        )}
+      </div>
+    </Shell>
   );
 }

@@ -8,7 +8,7 @@ import Chest3D from './ui/Chest3D';
 import FrozenLockedNode from './FrozenLockedNode';
 import EnvironmentalLockedCard from './EnvironmentalLockedCard';
 import ExternalEnvironmentLessonNode from './EnvironmentLessonNode';
-import AutoRevisionPathNode from './AutoRevisionPathNode';
+import AutoRevisionPathNode, { type ChestBiome } from './AutoRevisionPathNode';
 import { buildAutoPathNodes, getAutoNodeState } from '../lib/autoRevisionNodes';
 import { DAILY_CHALLENGES, getRequiredWorld1DailyChallenges } from '../lib/dailyChallenges';
 import { NotebookPen, Bookmark, Lock, Check, X, Star, Zap, Award, Sparkles, Trophy, ChevronRight, HelpCircle, Play, ArrowLeft, ArrowRight, ChevronDown, ChevronUp, Flame, User, Plus } from 'lucide-react';
@@ -187,7 +187,36 @@ const getLessonIconEmoji = (moduleIdx: number, title: string) => {
   return emojis[moduleIdx % emojis.length] || '📝';
 };
 
-const getContrastBadgeClass = (badgeBg: string) => {
+/**
+ * Picks the treasure-chest decoration theme for a unit so the chest matches its biome background.
+ * 1) explicit module metadata (`chest_theme` / `biome`), 2) keywords in the unit title,
+ * 3) the biome artwork the unit actually shows, 4) the default biome order (by index).
+ */
+const getUnitChestBiome = (module: Module | undefined, moduleIdx: number): ChestBiome => {
+  const valid: ChestBiome[] = ['snow', 'jungle', 'space', 'rocks', 'default'];
+  const meta = (module as any)?.metadata;
+  const metaTheme = typeof meta === 'object' && meta ? (meta.chest_theme || meta.biome) : undefined;
+  if (typeof metaTheme === 'string' && valid.includes(metaTheme as ChestBiome)) return metaTheme as ChestBiome;
+
+  const title = `${module?.title || ''}`.toLowerCase();
+  if (/\b(snow\w*|ice|icy|frost\w*|winter|glacier\w*|arctic|freez\w*)\b/.test(title)) return 'snow';
+  if (/\b(space|stars?|planets?|galax\w*|cosmic|orbit\w*|rockets?|moon)\b/.test(title)) return 'space';
+  if (/\b(jungle|forest\w*|plants?|leaf|leaves|garden\w*|trees?|bush\w*|nature)\b/.test(title)) return 'jungle';
+  if (/\b(rocks?|rocky|stones?|desert|canyon|caves?|mountains?)\b/.test(title)) return 'rocks';
+
+  const img = getModuleBiomeImage(module, moduleIdx);
+  if (img.includes('intro_bg') || img.includes('bg1.webp') || img.includes('unit6_bg_image')) return 'snow';
+  if (img.includes('unit2-bg-image')) return 'jungle';
+  if (img.includes('Sunny-Forest-Trail')) return 'rocks';
+  if (img.includes('ab144f31')) return 'space';
+  if (img.includes('e3b04314')) return 'default';
+
+  // Same order as ALL_BIOME_IMAGES: snow, jungle, rocky trail, space, sky castles, teal snow.
+  const byIndex: ChestBiome[] = ['snow', 'jungle', 'rocks', 'space', 'default', 'snow'];
+  return byIndex[Math.abs(moduleIdx) % byIndex.length];
+};
+
+const getContrastBadgeClass =(badgeBg: string) => {
   return badgeBg
     .replace('text-sky-400', 'text-sky-700')
     .replace('text-emerald-400', 'text-emerald-700')
@@ -213,6 +242,11 @@ interface LazyBiomeBackgroundProps {
   customImage?: string;
 }
 
+/** Overlap between stacked copies of a biome image, as a % of the column width (~20-25% of the art's height). */
+const BIOME_TILE_OVERLAP = 45;
+/** Fade-in through the top 20% of a stacked copy (always fits inside the overlap for 1.7-2.2 tall art). */
+const BIOME_TILE_FADE = 'linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 20%)';
+
 const LazyBiomeBackground = memo(function LazyBiomeBackground({
   idx,
   layout,
@@ -233,6 +267,14 @@ const LazyBiomeBackground = memo(function LazyBiomeBackground({
   const top = isFirst ? 0 : Math.max(0, baseTop - blendHeight);
   const bottom = isLast ? undefined : baseTop + baseHeight + blendHeight;
   const height = isLast ? undefined : Math.max(140, (bottom ?? 0) - top);
+
+  // How many width-fitted copies of the art are needed to fill this unit's box (extra copies are
+  // clipped by overflow-hidden). Conservative: assumes a narrow 320px column and a squat 1.7:1 art.
+  const MIN_COL_W = 320;
+  const copyH = MIN_COL_W * 1.7;
+  const stepH = copyH - MIN_COL_W * (BIOME_TILE_OVERLAP / 100);
+  const boxH = height ?? baseHeight + blendHeight + 400;
+  const copies = Math.min(6, 1 + Math.ceil(Math.max(0, boxH - copyH) / stepH));
 
   // Vertical mask gradient for cross-fading edges between adjacent biomes
   let maskGradient = 'none';
@@ -255,20 +297,44 @@ const LazyBiomeBackground = memo(function LazyBiomeBackground({
         contain: 'paint'
       }}
     >
-      <img
-        src={img}
-        alt={`Unit ${idx + 1} Biome`}
-        className="w-full h-full object-cover object-top opacity-95 pointer-events-none select-none"
-        decoding="async"
-        loading="eager"
-        style={{ transform: 'translateZ(0)' }}
-        onError={(e) => {
-          const fallback = PUBLIC_BIOME_FALLBACKS[idx % 6] || ALL_BIOME_IMAGES[idx % 6] || '/bg_image.webp';
-          if (e.currentTarget.src !== fallback) {
-            e.currentTarget.src = fallback;
-          }
-        }}
-      />
+      {/*
+        Sized by WIDTH (w-full / h-auto) so the whole width of the portrait (~369x800) artwork is
+        always visible at its natural scale. `object-cover` on this tall, narrow box used to scale
+        the art up by height, zooming in and cropping the sides (characters, scenery).
+        When the unit is taller than one copy of the art, extra copies are stacked below; each one
+        overlaps the previous by BIOME_TILE_OVERLAP (a % of the width, since vertical margins in %
+        resolve against the width) and fades in through its top edge, so there's no hard seam.
+      */}
+      <div className="flex flex-col w-full">
+        {Array.from({ length: copies }, (_, copyIdx) => (
+          <img
+            key={copyIdx}
+            src={img}
+            alt={copyIdx === 0 ? `Unit ${idx + 1} Biome` : ''}
+            aria-hidden={copyIdx === 0 ? undefined : true}
+            className="block w-full h-auto shrink-0 opacity-95 pointer-events-none select-none"
+            decoding="async"
+            loading="eager"
+            draggable={false}
+            style={{
+              transform: 'translateZ(0)',
+              ...(copyIdx > 0
+                ? {
+                    marginTop: `-${BIOME_TILE_OVERLAP}%`,
+                    maskImage: BIOME_TILE_FADE,
+                    WebkitMaskImage: BIOME_TILE_FADE,
+                  }
+                : null),
+            }}
+            onError={(e) => {
+              const fallback = PUBLIC_BIOME_FALLBACKS[idx % 6] || ALL_BIOME_IMAGES[idx % 6] || '/bg_image.webp';
+              if (e.currentTarget.src !== fallback) {
+                e.currentTarget.src = fallback;
+              }
+            }}
+          />
+        ))}
+      </div>
     </div>
   );
 });
@@ -730,6 +796,7 @@ const HomeWindingSection = memo(function HomeWindingSection({
   // order as before; units with admin-configured adventure nodes get their lessons only).
   const pathItems = useMemo(() => buildAutoPathNodes(module), [module]);
   const completedSet = useMemo(() => new Set(completedLessons), [completedLessons]);
+  const chestBiome = useMemo(() => getUnitChestBiome(module, moduleIdx), [module, moduleIdx]);
 
   const numLessons = pathItems.length; // path slots (lessons + revision nodes)
   const START_OFFSET = moduleIdx === 0 ? 55 : 45;
@@ -838,6 +905,7 @@ const HomeWindingSection = memo(function HomeWindingSection({
                 lessonsCovered={item.coveredLessonIds.length}
                 onOpen={onLessonSelect}
                 showLabel={!nextIsActiveLesson}
+                biome={chestBiome}
               />
             </div>
           );

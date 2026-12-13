@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useArenaBattle } from '../hooks/useArenaBattle';
 import { ArenaQuestion, ArenaResult, RivalProfile } from '../types/arena.types';
 import { PixiRaceScene } from './PixiRaceScene';
-import { RaceHUD } from './RaceHUD';
 import { RaceQuestionTerminal } from './RaceQuestionTerminal';
+import { BattleBackdrop, BattleHUD, ProgressPips, TimerRing } from './BattleKit';
+import { useCountdownTick } from '../lib/countdownTick';
 import { soundManager } from '../../../lib/sounds';
 import { QUESTION_TIME_SECONDS } from '../constants/arena.constants';
 import { Bot } from 'lucide-react';
@@ -15,12 +16,24 @@ interface ArenaBattleProps {
   onFinished: (result: ArenaResult) => void;
 }
 
+/** How long the right/wrong colours stay on screen before the next question. */
+const FEEDBACK_MS = 650;
+const TIMEOUT_FEEDBACK_MS = 1100;
+
 export default function ArenaBattle({
   questions,
   rival,
   boosterBonus = 0,
   onFinished
 }: ArenaBattleProps) {
+  const [isAnswering, setIsAnswering] = useState(false);
+  const [timedOut, setTimedOut] = useState(false);
+  const pendingRef = useRef<number | null>(null);
+
+  // Filled in below once handleAnswer exists; the hook calls it when the clock hits 0.
+  const onTimeoutRef = useRef<() => void>(() => {});
+  const onTimeout = useCallback(() => onTimeoutRef.current(), []);
+
   const {
     currentQuestion,
     questionIndex,
@@ -32,20 +45,36 @@ export default function ArenaBattle({
     telemetry,
     result,
     handleAnswer
-  } = useArenaBattle(questions, rival, boosterBonus);
+  } = useArenaBattle(questions, rival, boosterBonus, { paused: isAnswering, onTimeout });
 
-  const [isAnswering, setIsAnswering] = useState(false);
+  // Always apply answers with the latest race state (distances tick every 150ms).
+  const handleAnswerRef = useRef(handleAnswer);
+  handleAnswerRef.current = handleAnswer;
+
+  onTimeoutRef.current = () => {
+    if (pendingRef.current !== null) return;
+    setIsAnswering(true);
+    setTimedOut(true);
+    soundManager.play('stall_buzz');
+    pendingRef.current = window.setTimeout(() => {
+      pendingRef.current = null;
+      handleAnswerRef.current(null, QUESTION_TIME_SECONDS);
+      setTimedOut(false);
+      setIsAnswering(false);
+    }, TIMEOUT_FEEDBACK_MS);
+  };
+
+  useEffect(() => () => {
+    if (pendingRef.current !== null) window.clearTimeout(pendingRef.current);
+  }, []);
 
   useEffect(() => {
     soundManager.playBattleMusic();
     return () => soundManager.stopBattleMusic();
   }, []);
 
-  useEffect(() => {
-    if (timeLeft <= 4 && timeLeft > 0) {
-      soundManager.play('cms_tick');
-    }
-  }, [timeLeft]);
+  // Tick-tock every second while the kid can still answer.
+  useCountdownTick(timeLeft, !isAnswering && !isFinished && !!currentQuestion);
 
   useEffect(() => {
     if (isFinished && result) {
@@ -61,7 +90,7 @@ export default function ArenaBattle({
   }, [isFinished, result, onFinished]);
 
   const onSelectOption = (opt: string, answerTime: number) => {
-    if (isAnswering) return;
+    if (isAnswering || pendingRef.current !== null) return;
     setIsAnswering(true);
 
     const isCorrect = opt === currentQuestion?.correctAnswer;
@@ -73,38 +102,54 @@ export default function ArenaBattle({
       soundManager.play('incorrect');
     }
 
-    setTimeout(() => {
-      handleAnswer(opt, answerTime);
+    pendingRef.current = window.setTimeout(() => {
+      pendingRef.current = null;
+      handleAnswerRef.current(opt, answerTime);
       setIsAnswering(false);
-    }, 450);
+    }, FEEDBACK_MS);
   };
 
   if (!currentQuestion) {
     return (
-      <div className="relative w-full h-full min-h-screen flex items-center justify-center bg-[#060919] text-white">
-        <div className="flex flex-col items-center gap-2">
-          <Bot className="w-8 h-8 text-cyan-400 animate-bounce" />
-          <span className="text-xs font-bold text-slate-300">Loading AI Speedway...</span>
+      <div className="relative isolate w-full h-full min-h-screen flex items-center justify-center text-white">
+        <BattleBackdrop />
+        <div className="relative flex flex-col items-center gap-2">
+          <Bot className="w-8 h-8 text-white animate-bounce" />
+          <span className="text-xs font-bold text-white/80">Loading AI Speedway...</span>
         </div>
       </div>
     );
   }
 
+  const frozen = isAnswering || timedOut;
+
   return (
-    <div className="relative w-full h-[100dvh] flex flex-col items-center overflow-hidden select-none font-sans bg-slate-950 text-white px-4 py-3 sm:px-6 sm:py-4">
-      <div className="w-full max-w-2xl flex-1 min-h-0 flex flex-col gap-3 sm:gap-4">
-        {/* TOP MINIMAL RACE HUD */}
-        <header className="relative z-30 w-full shrink-0">
-          <RaceHUD
-            telemetry={telemetry}
-            rival={rival}
-            currentLap={questionIndex + 1}
-            totalLaps={totalQuestions}
+    <div className="relative isolate w-full h-[100dvh] flex flex-col items-center overflow-hidden select-none font-sans text-white">
+      <BattleBackdrop />
+
+      <div className="relative w-full max-w-md flex-1 min-h-0 flex flex-col gap-2.5 px-3.5 pt-11 pb-2">
+        {/* TOP HUD: you · timer · rival */}
+        <header className="relative z-30 shrink-0">
+          <BattleHUD
+            me={{ name: 'You', score: playerScore, avatarUrl: '/avatar.webp', tone: 'blue' }}
+            opponent={{ name: rival.name, score: opponentScore, avatarEmoji: rival.avatar || '🤖', tone: 'pink' }}
+            center={
+              <TimerRing
+                secondsLeft={timeLeft}
+                fraction={timeLeft / QUESTION_TIME_SECONDS}
+                frozen={frozen}
+                sweepMs={1000}
+              />
+            }
           />
         </header>
 
-        {/* LIVE ANIMATED RACE SCENE */}
-        <section className="relative z-10 w-full flex-1 min-h-[190px] sm:min-h-[240px] rounded-2xl overflow-hidden border border-white/10 bg-slate-900">
+        <div className="shrink-0 px-1">
+          <ProgressPips current={questionIndex} total={totalQuestions} />
+        </div>
+
+        {/* COMPACT LIVE RACE STRIP */}
+        <section className="relative z-10 w-full h-[160px] shrink-0 rounded-[22px] overflow-hidden border-b-[5px] border-black/25 shadow-lg">
           <PixiRaceScene
             currentSpeed={telemetry.currentSpeed}
             playerState={telemetry.playerState}
@@ -120,8 +165,8 @@ export default function ArenaBattle({
           />
         </section>
 
-        {/* QUESTION & ANSWER CARD */}
-        <section className="relative z-20 w-full shrink-0 max-h-[56dvh] overflow-y-auto no-scrollbar">
+        {/* QUESTION & ANSWERS */}
+        <section className="relative z-20 w-full flex-1 min-h-0 overflow-y-auto no-scrollbar pt-1 pb-2">
           <RaceQuestionTerminal
             key={currentQuestion.id}
             question={currentQuestion}
@@ -130,6 +175,7 @@ export default function ArenaBattle({
             onSelectOption={onSelectOption}
             isAnswering={isAnswering}
             isOverdrive={telemetry.isOverdrive}
+            timedOut={timedOut}
           />
         </section>
       </div>
