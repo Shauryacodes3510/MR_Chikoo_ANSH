@@ -136,6 +136,10 @@ import ranksIcon from '@/leaderboard_icon.webp';
 import rewardsIcon from '@/chest1.webp';
 import avatarIcon from '@/avatar.webp';
 import { getActiveLessonIdx } from './lib/lessonProgress';
+import { captureDuelInviteFromUrl, hasPendingDuelCode } from './features/arena/lib/duelInvite';
+
+// Keep a friend's ?battle=CODE invite through the login screens.
+captureDuelInviteFromUrl();
 import { isAutoRevisionNodeId, loadAutoRevisionLesson, parseAutoRevisionNodeId, TREASURE_CHEST_BONUS_COOKIES } from './lib/autoRevisionNodes';
 
 const REGEN_TIME_PER_UNIT = 60 * 60 * 1000; // 1 hour per energy unit
@@ -547,6 +551,12 @@ function AppContent() {
   }, []);
 
   const { view, setView } = useNavigationContext();
+
+  // A friend's battle invite link (?battle=CODE, captured at load): open the arena once signed in.
+  useEffect(() => {
+    if (isRestoringSession || !sessionUser) return;
+    if (hasPendingDuelCode()) setView('arena');
+  }, [isRestoringSession, sessionUser, setView]);
 
   // Arriving from learn.mrchikoo.com's profile ("get certificate") as /app?open=certificate:
   // open the profile, where the "Unlock Verified Certificate · ₹9" button is.
@@ -3216,7 +3226,7 @@ function AppContent() {
             className="flex-1 flex flex-col h-full bg-transparent overflow-hidden"
           >
             <Suspense fallback={<ChikooReachingLoader />}>
-              <ArenaPage onBack={() => setView('home')} />
+              <ArenaPage onBack={() => setView('home')} playerName={username} />
             </Suspense>
           </motion.div>
         );
@@ -4181,7 +4191,7 @@ function AppContent() {
         </AnimatePresence>
 
         {/* Standard Bottom Navigation Bar (Mobile / Tablet Only) */}
-        <div className={`fixed bottom-4 left-4 right-4 sm:left-auto sm:right-auto sm:w-[360px] sm:mx-auto z-[399] transition-all duration-300 ${
+        <div style={{ bottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))' }} className={`fixed left-4 right-4 sm:left-auto sm:right-auto sm:w-[360px] sm:mx-auto z-[399] transition-all duration-300 ${
           isInBattleRecap || activeLesson || isPracticeActivityActive || activeCelebration || isQuestDetailsOpen || view === 'arena' || view === 'knowledge-arena' ? 'translate-y-20 opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'
         } pointer-events-none lg:hidden`}>
           {(() => {
@@ -4195,9 +4205,6 @@ function AppContent() {
                       ? 'bg-[#172033]/95 border-[rgba(226,232,240,0.14)] shadow-[0_8px_32px_rgba(0,0,0,0.45)]'
                       : 'bg-white/70 border-white/50 shadow-[0_8px_32px_rgba(0,0,0,0.1)]'
                 }`}
-                style={{
-                  paddingBottom: 'env(safe-area-inset-bottom, 0px)'
-                }}
               >
                 <div className="w-full max-w-md mx-auto h-[62px] grid grid-cols-6 items-stretch justify-items-center relative px-1">
               {/* 1. Home Button */}

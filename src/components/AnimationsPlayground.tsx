@@ -23,6 +23,22 @@ import { InteractiveChestTapClaim } from './InteractiveChestTapClaim';
 import { LessonLaunchpadStage } from './ui/LessonLaunchpadStage';
 import { LessonWarpLoaderDemo } from './ui/LessonWarpLoader';
 import { soundManager } from '../lib/sounds';
+import ThemedTransition from './transitions/ThemedTransition';
+import {
+  getTransitionThemeForUnit,
+  TRANSITION_THEMES,
+  TRANSITION_THEME_LIST,
+  TransitionTheme,
+} from './transitions/transitionThemes';
+
+const ArenaPage = React.lazy(() => import('../features/arena/pages/ArenaPage'));
+
+const DEMO_SCREENS = [
+  { title: 'Story: The Bus Has Stopped', bg: 'from-amber-200 to-orange-300', emoji: '🚌' },
+  { title: 'Quiz: Spot the AI', bg: 'from-sky-200 to-indigo-300', emoji: '🤖' },
+  { title: 'Match the Pairs', bg: 'from-emerald-200 to-teal-300', emoji: '🧩' },
+  { title: 'Lesson Complete!', bg: 'from-pink-200 to-fuchsia-300', emoji: '🏆' },
+];
 
 const DEMO_TIPS = [
   'Tip: Answer 3+ in a row for a Streak Combo! 🔥',
@@ -41,6 +57,11 @@ export const AnimationsPlayground: React.FC<AnimationsPlaygroundProps> = ({
   onOpenAITest,
 }) => {
   const { triggerCookieCollect, triggerXpCollect } = useCookieCollect();
+
+  // Battle Arena preview (friend duel by invite link). Opens straight away for ?battle=CODE links.
+  const [showArena, setShowArena] = useState(() => new URLSearchParams(window.location.search).has('battle') || (() => {
+    try { return !!sessionStorage.getItem('chikoo_pending_duel_code'); } catch { return false; }
+  })());
 
   // Live HUD state
   const [cookies, setCookies] = useState(120);
@@ -63,6 +84,21 @@ export const AnimationsPlayground: React.FC<AnimationsPlaygroundProps> = ({
   const [answerState, setAnswerState] = useState<'idle' | 'correct' | 'wrong'>('idle');
   const [showFloatingXp, setShowFloatingXp] = useState(false);
   const [showChestModal, setShowChestModal] = useState(false);
+
+  // World screen transitions
+  const [transitionTheme, setTransitionTheme] = useState<TransitionTheme>('clouds');
+  const [transitionLabel, setTransitionLabel] = useState<string | null>(null);
+  const [isTransitionPlaying, setIsTransitionPlaying] = useState(false);
+  const [demoScreenIdx, setDemoScreenIdx] = useState(0);
+  const [forceReducedTransition, setForceReducedTransition] = useState(false);
+  const [transitionSpeed, setTransitionSpeed] = useState<number>(1.5);
+
+  const playTransition = (theme: TransitionTheme, label: string | null = null) => {
+    if (isTransitionPlaying) return;
+    setTransitionTheme(theme);
+    setTransitionLabel(label);
+    setIsTransitionPlaying(true);
+  };
 
   const autoLoadTimerRef = useRef<number | null>(null);
 
@@ -159,6 +195,18 @@ export const AnimationsPlayground: React.FC<AnimationsPlaygroundProps> = ({
     window.setTimeout(() => setAnswerState('idle'), 700);
   };
 
+  if (showArena) {
+    return (
+      <div className="fixed inset-0 z-50 bg-slate-950 flex justify-center">
+        <div className="w-full max-w-[430px] h-full flex flex-col overflow-y-auto">
+          <React.Suspense fallback={null}>
+            <ArenaPage onBack={() => setShowArena(false)} playerName="Tester" />
+          </React.Suspense>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen w-full bg-gradient-to-b from-[#FFFDF5] via-amber-50/40 to-sky-50/50 dark:from-[#191919] dark:via-[#191919] dark:to-[#191919] text-slate-900 dark:text-slate-100 pb-20">
       {/* Live Top HUD Bar */}
@@ -208,8 +256,112 @@ export const AnimationsPlayground: React.FC<AnimationsPlaygroundProps> = ({
           </div>
         </div>
 
+
+        {/* PACK W: WORLD SCREEN TRANSITIONS */}
+        <section className="bg-white/95 dark:bg-slate-900/90 border border-violet-200/80 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-4">
+          <div>
+            <h2 className="font-black text-base">World Screen Transitions</h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Cover → swap screen → reveal. Watch the mini screen below change while it is covered.
+              Each unit's world gets its own wipe; in-lesson transitions use the lesson's unit theme.
+            </p>
+          </div>
+
+          {/* Mini "screen" that swaps when the transition fully covers */}
+          <div
+            className={`relative h-28 rounded-2xl bg-gradient-to-br ${DEMO_SCREENS[demoScreenIdx].bg} flex items-center gap-3 px-4 border-2 border-white/70 dark:border-slate-700 shadow-inner`}
+            data-testid="transition-demo-screen"
+          >
+            <span className="text-4xl">{DEMO_SCREENS[demoScreenIdx].emoji}</span>
+            <div>
+              <p className="text-[10px] font-black uppercase tracking-wider text-slate-700/70">
+                Screen {demoScreenIdx + 1} / {DEMO_SCREENS.length}
+              </p>
+              <p className="font-black text-slate-900 text-sm">{DEMO_SCREENS[demoScreenIdx].title}</p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2.5">
+            {TRANSITION_THEME_LIST.map((t) => {
+              const units = [1, 2, 3, 4, 5, 6].filter((u) => getTransitionThemeForUnit(u) === t.id);
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  disabled={isTransitionPlaying}
+                  onClick={() => playTransition(t.id, t.id === 'duo' ? 'Unit 2 · Lesson 3' : null)}
+                  className="chikoo-press text-left px-3 py-2.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 disabled:opacity-50 cursor-pointer"
+                >
+                  <span className="block text-sm font-black">
+                    {t.emoji} {t.label}
+                  </span>
+                  <span className="block text-[10px] font-bold text-slate-500 dark:text-slate-400 leading-tight mt-0.5">
+                    {units.length ? `Unit${units.length > 1 ? 's' : ''} ${units.join(', ')}` : 'Generic loader'} · {t.blurb}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[11px] font-black text-slate-500 dark:text-slate-400">Play by unit:</span>
+            {[1, 2, 3, 4, 5, 6].map((u) => {
+              const th = getTransitionThemeForUnit(u);
+              return (
+                <button
+                  key={u}
+                  type="button"
+                  disabled={isTransitionPlaying}
+                  onClick={() => playTransition(th, `Unit ${u}`)}
+                  className="chikoo-press px-2.5 py-1.5 rounded-xl bg-violet-100 dark:bg-violet-950/50 text-violet-800 dark:text-violet-200 font-extrabold text-[11px] disabled:opacity-50 cursor-pointer"
+                >
+                  U{u} {TRANSITION_THEMES[th].emoji}
+                </button>
+              );
+            })}
+          </div>
+
+          <label className="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={forceReducedTransition}
+              onChange={(e) => setForceReducedTransition(e.target.checked)}
+            />
+            Preview reduced-motion version (simple fade)
+          </label>
+          <div className="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300">
+            <span>Speed:</span>
+            {[1, 1.5, 3].map((sp) => (
+              <button
+                key={sp}
+                type="button"
+                onClick={() => setTransitionSpeed(sp)}
+                className={`px-2.5 py-1 rounded-full border text-[11px] font-black cursor-pointer ${
+                  transitionSpeed === sp ? 'bg-sky-500 text-white border-sky-600' : 'bg-white dark:bg-[#242424] border-slate-200 dark:border-white/10'
+                }`}
+              >
+                {sp === 1 ? '1x (real)' : `${sp}x slower`}
+              </button>
+            ))}
+          </div>
+        </section>
+
         {/* Grid of Animation Packs */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {/* PACK 0: BATTLE ARENA / FRIEND DUEL */}
+          <section className="bg-white/95 dark:bg-slate-900/90 border border-amber-200/80 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-3">
+            <h2 className="font-black text-base">Battle Arena · Friend Duel</h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Open the arena, tap "Dost ko challenge karo", then open the link in another tab or phone.
+            </p>
+            <button
+              type="button"
+              onClick={() => setShowArena(true)}
+              className="chikoo-press px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 text-sm font-black cursor-pointer"
+            >
+              Open Battle Arena
+            </button>
+          </section>
           {/* PACK 1: COOKIE COLLECTION */}
           <section className="bg-white/95 dark:bg-slate-900/90 border border-amber-200/80 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-4">
             <div className="flex items-center justify-between">
@@ -489,6 +641,17 @@ export const AnimationsPlayground: React.FC<AnimationsPlaygroundProps> = ({
       </div>
 
       {/* Modals & Overlays */}
+      <ThemedTransition
+        isActive={isTransitionPlaying}
+        theme={transitionTheme}
+        label={transitionLabel}
+        reducedMotion={forceReducedTransition ? true : undefined}
+        coverMs={transitionSpeed !== 1 ? TRANSITION_THEMES[transitionTheme].coverMs * transitionSpeed : undefined}
+        holdMs={transitionSpeed !== 1 ? TRANSITION_THEMES[transitionTheme].holdMs * transitionSpeed : undefined}
+        revealMs={transitionSpeed !== 1 ? TRANSITION_THEMES[transitionTheme].revealMs * transitionSpeed : undefined}
+        onCovered={() => setDemoScreenIdx((i) => (i + 1) % DEMO_SCREENS.length)}
+        onFinished={() => setIsTransitionPlaying(false)}
+      />
       {showSkeletonOverlay && (
         <LessonSkeletonLoader text="Demo: Chikoo staggered skeleton loader..." />
       )}

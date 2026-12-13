@@ -10,8 +10,15 @@ import { soundManager } from '../../../lib/sounds';
 export function useArenaBattle(
   questions: ArenaQuestion[], 
   rival: RivalProfile,
-  boosterBonus: number = 0
+  boosterBonus: number = 0,
+  options: {
+    /** Freeze the per-question clock (e.g. while answer feedback is showing). */
+    paused?: boolean;
+    /** Called when the clock hits 0. If omitted, the hook records a timeout (wrong) answer itself. */
+    onTimeout?: () => void;
+  } = {}
 ) {
+  const { paused = false, onTimeout } = options;
   const [questionIndex, setQuestionIndex] = useState(0);
   const [playerScore, setPlayerScore] = useState(0);
   const [opponentScore, setOpponentScore] = useState(0);
@@ -56,23 +63,24 @@ export function useArenaBattle(
     return () => clearInterval(interval);
   }, [currentSpeed, opponentState, isFinished, rival]);
 
-  // Per-Question Timer Loop
+  // Per-Question Timer Loop (one-shot timeout per second so pausing/answering cancels it cleanly).
+  // handleAnswer / onTimeout are read through refs: they change identity often and must not
+  // restart the clock.
+  const handleAnswerRef = useRef<(answer: string | null, answerTime?: number) => void>(() => {});
+  const onTimeoutRef = useRef(onTimeout);
+  onTimeoutRef.current = onTimeout;
+
   useEffect(() => {
-    if (isFinished || timeLeft === 0) return;
-
-    const timer = setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev <= 1) {
-          // Time expired -> automatic wrong answer
-          handleAnswer(null, QUESTION_TIME_SECONDS);
-          return QUESTION_TIME_SECONDS;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, [timeLeft, isFinished]);
+    if (isFinished || paused) return;
+    if (timeLeft <= 0) {
+      // Time expired -> automatic wrong answer
+      if (onTimeoutRef.current) onTimeoutRef.current();
+      else handleAnswerRef.current(null, QUESTION_TIME_SECONDS);
+      return;
+    }
+    const timer = setTimeout(() => setTimeLeft((prev) => Math.max(0, prev - 1)), 1000);
+    return () => clearTimeout(timer);
+  }, [timeLeft, isFinished, paused]);
 
   // Decay vehicle state back to cruising after boost / stall
   useEffect(() => {
@@ -231,6 +239,8 @@ export function useArenaBattle(
     correctAnswersCount,
     fastAnswersCount
   ]);
+
+  handleAnswerRef.current = handleAnswer;
 
   // Position calculation
   const isFirst = playerDistance >= opponentDistance;

@@ -12,6 +12,24 @@ interface DailyStreakAnimationProps {
 
 const WEEK_DAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
+// Twinkling sparkles scattered around the card (fixed positions so they don't jump).
+const SPARKLES = [
+  { left: '8%', top: '10%', size: 14, delay: 0.2 },
+  { left: '86%', top: '14%', size: 10, delay: 0.9 },
+  { left: '14%', top: '42%', size: 9, delay: 1.5 },
+  { left: '90%', top: '46%', size: 13, delay: 0.5 },
+  { left: '6%', top: '76%', size: 11, delay: 1.1 },
+  { left: '88%', top: '80%', size: 9, delay: 1.8 },
+];
+
+function Sparkle({ size }: { size: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 0 L14.6 9.4 L24 12 L14.6 14.6 L12 24 L9.4 14.6 L0 12 L9.4 9.4 Z" fill="currentColor" />
+    </svg>
+  );
+}
+
 function playStreakIgniteSound() {
   if (typeof window === 'undefined') return;
   try {
@@ -115,8 +133,15 @@ export const DailyStreakAnimation: React.FC<DailyStreakAnimationProps> = ({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[500] flex items-center justify-center bg-slate-950/75 backdrop-blur-md px-4 overflow-hidden select-none"
+        className="fixed inset-0 z-[500] flex items-center justify-center bg-slate-950/70 backdrop-blur-md px-4 overflow-hidden select-none"
       >
+        {/* warm fire glow behind the card */}
+        <motion.div
+          aria-hidden="true"
+          className="absolute w-[520px] h-[520px] rounded-full pointer-events-none bg-[radial-gradient(circle,rgba(251,146,60,0.55)_0%,rgba(250,204,21,0.18)_38%,transparent_68%)]"
+          animate={{ scale: [1, 1.08, 1], opacity: [0.85, 1, 0.85] }}
+          transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+        />
         {/* Main Duolingo-inspired Streak Card with micro-shake on blast */}
         <motion.div
           initial={{ scale: 0.88, y: 24, opacity: 0 }}
@@ -131,13 +156,28 @@ export const DailyStreakAnimation: React.FC<DailyStreakAnimationProps> = ({
               : { scale: 1, y: 0, opacity: 1, x: 0 }
           }
           transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-10 max-w-md w-full bg-white dark:bg-slate-900 border-2 border-orange-200/90 dark:border-orange-500/30 rounded-[32px] p-6 sm:p-8 shadow-[0_28px_70px_rgba(249,115,22,0.32)] text-center flex flex-col items-center overflow-hidden"
+          className="relative z-10 max-w-md w-full bg-gradient-to-b from-[#fff4e0] via-white to-[#fff7ed] dark:from-[#4a2410] dark:via-[#2b170c] dark:to-[#1f140d] border-2 border-b-[6px] border-orange-300 dark:border-orange-500/60 rounded-[32px] p-6 sm:p-8 shadow-[0_28px_70px_rgba(249,115,22,0.45),0_0_0_6px_rgba(251,146,60,0.15)] text-center flex flex-col items-center overflow-hidden"
         >
+          {/* inner glow + sparkles */}
+          <div aria-hidden="true" className="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-[radial-gradient(circle,rgba(251,191,36,0.45),transparent_65%)] dark:bg-[radial-gradient(circle,rgba(249,115,22,0.45),transparent_65%)] pointer-events-none" />
+          {SPARKLES.map((sp, i) => (
+            <motion.span
+              key={`sparkle-${i}`}
+              aria-hidden="true"
+              className="absolute text-amber-400 dark:text-yellow-300 pointer-events-none"
+              style={{ left: sp.left, top: sp.top }}
+              initial={{ scale: 0, opacity: 0 }}
+              animate={ignited ? { scale: [0, 1.2, 0.6, 1, 0], opacity: [0, 1, 0.7, 1, 0], rotate: [0, 45, 90] } : { scale: 0, opacity: 0 }}
+              transition={{ duration: 2.4, delay: sp.delay, repeat: Infinity, repeatDelay: 0.6 }}
+            >
+              <Sparkle size={sp.size} />
+            </motion.span>
+          ))}
           {/* Close button */}
           <button
             type="button"
             onClick={handleContinue}
-            className="absolute top-4 right-4 z-30 p-2 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            className="absolute top-4 right-4 z-30 p-2 rounded-full text-slate-400 dark:text-orange-200/60 hover:text-slate-600 dark:hover:text-orange-50 hover:bg-orange-100 dark:hover:bg-orange-900/40 transition-colors cursor-pointer"
             title="Close"
           >
             <X className="w-5 h-5" />
@@ -248,7 +288,7 @@ export const DailyStreakAnimation: React.FC<DailyStreakAnimationProps> = ({
               className={`relative z-10 w-32 h-32 rounded-full flex items-center justify-center transition-all duration-200 ${
                 ignited
                   ? 'bg-gradient-to-t from-orange-500/25 via-amber-400/20 to-yellow-300/25 shadow-[0_0_55px_rgba(249,115,22,0.75)] ring-4 ring-orange-300/80'
-                  : 'bg-slate-200/80 dark:bg-slate-800/80 ring-4 ring-slate-300 dark:ring-slate-700'
+                  : 'bg-orange-100 dark:bg-orange-950/60 ring-4 ring-orange-200 dark:ring-orange-900'
               }`}
             >
               <motion.img
@@ -285,21 +325,21 @@ export const DailyStreakAnimation: React.FC<DailyStreakAnimationProps> = ({
           {/* Big Bold Streak Number */}
           <motion.div
             key={displayStreak}
-            initial={ignited ? { scale: 0.65, y: 10 } : false}
-            animate={{ scale: 1, y: 0 }}
-            transition={{ type: 'spring', stiffness: 360, damping: 18 }}
-            className="mb-1"
+            initial={ignited ? { scale: 0.3, y: 14 } : false}
+            animate={ignited ? { scale: [0.3, 1.35, 0.92, 1.06, 1], y: 0 } : { scale: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="relative mb-1"
           >
-            <div className="text-5xl sm:text-6xl font-black tracking-tight bg-gradient-to-b from-orange-500 via-orange-600 to-amber-600 bg-clip-text text-transparent leading-none">
+            <div className="font-display text-6xl sm:text-7xl font-black tracking-tight bg-gradient-to-b from-yellow-300 via-orange-500 to-orange-600 dark:from-yellow-200 dark:via-amber-400 dark:to-orange-500 bg-clip-text text-transparent leading-none drop-shadow-[0_4px_14px_rgba(249,115,22,0.55)]">
               {displayStreak}
             </div>
-            <div className="text-sm sm:text-base font-black uppercase tracking-widest text-orange-600 dark:text-orange-400 mt-1">
+            <div className="text-sm sm:text-base font-black uppercase tracking-widest text-orange-600 dark:text-amber-300 mt-1">
               {displayStreak === 1 ? 'Day Streak!' : 'Day Streak!'}
             </div>
           </motion.div>
 
           {/* Duolingo-style 7-Day Week Pill Strip */}
-          <div className="w-full bg-orange-50/90 dark:bg-slate-800/70 border border-orange-200/80 dark:border-slate-700 rounded-2xl px-3 py-3.5 my-4">
+          <div className="relative w-full bg-orange-50/90 dark:bg-orange-950/40 border-2 border-orange-200/80 dark:border-orange-800/60 rounded-2xl px-3 py-3.5 my-4">
             <div className="grid grid-cols-7 gap-1.5">
               {WEEK_DAYS.map((day, idx) => {
                 const isToday = idx === todayIdx;
@@ -312,8 +352,8 @@ export const DailyStreakAnimation: React.FC<DailyStreakAnimationProps> = ({
                     <span
                       className={`text-[11px] font-black ${
                         isToday
-                          ? 'text-orange-600 dark:text-orange-400'
-                          : 'text-slate-400 dark:text-slate-500'
+                          ? 'text-orange-600 dark:text-amber-300'
+                          : 'text-slate-400 dark:text-orange-200/50'
                       }`}
                     >
                       {day}
@@ -333,7 +373,7 @@ export const DailyStreakAnimation: React.FC<DailyStreakAnimationProps> = ({
                       className={`w-8 h-8 rounded-full flex items-center justify-center border-2 ${
                         isLit
                           ? 'bg-gradient-to-b from-orange-400 to-orange-500 border-orange-300 text-white shadow-[0_3px_10px_rgba(249,115,22,0.35)]'
-                          : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-transparent'
+                          : 'bg-white dark:bg-[#2a1a10] border-slate-200 dark:border-orange-900/70 text-transparent'
                       } ${isToday && ignited ? 'ring-4 ring-orange-300/60' : ''}`}
                     >
                       {isLit && <Check size={15} strokeWidth={3.5} />}
@@ -345,18 +385,18 @@ export const DailyStreakAnimation: React.FC<DailyStreakAnimationProps> = ({
           </div>
 
           {/* Motivational Quote */}
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-semibold mb-4 leading-relaxed max-w-sm">
+          <p className="relative text-xs sm:text-sm text-slate-600 dark:text-orange-100/85 font-semibold mb-4 leading-relaxed max-w-sm">
             {streakQuote}
           </p>
 
           {/* Next Milestone Mini Bar */}
-          <div className="w-full bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/40 rounded-2xl p-3 mb-5 text-left">
-            <div className="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+          <div className="relative w-full bg-amber-50/80 dark:bg-amber-950/40 border-2 border-amber-200/70 dark:border-amber-800/50 rounded-2xl p-3 mb-5 text-left">
+            <div className="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-orange-50 mb-1.5">
               <div className="flex items-center gap-1.5">
                 <Trophy className="w-4 h-4 text-amber-500" />
                 <span>Next Milestone: {nextMilestone} Days</span>
               </div>
-              <span className="text-orange-600 dark:text-orange-400 font-black">
+              <span className="text-orange-600 dark:text-amber-300 font-black">
                 {progressPercent}%
               </span>
             </div>

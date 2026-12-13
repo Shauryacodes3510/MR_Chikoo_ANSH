@@ -1,8 +1,15 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import ThemedTransition from './transitions/ThemedTransition';
+import {
+  getActiveTransitionTheme,
+  IN_LESSON_THEMED_TRANSITIONS,
+  TRANSITION_MASCOT_URL,
+  TransitionTheme,
+} from './transitions/transitionThemes';
 
-export const CHIKOO_CLOUD_MASCOT_URL = "https://i.postimg.cc/25yH51Xb/f6360331-4e16-48e0-bb04-72a556ee6596.webp";
+export const CHIKOO_CLOUD_MASCOT_URL = TRANSITION_MASCOT_URL;
 
 export interface CloudTransitionProps {
   isActive: boolean;
@@ -11,6 +18,11 @@ export interface CloudTransitionProps {
   minCoverMs?: number;
   entranceMs?: number;
   exitMs?: number;
+  /**
+   * World theme for the wipe. 'auto' (default) = the current lesson's unit theme
+   * (set by LessonTransition when the lesson opened), falling back to these classic clouds.
+   */
+  theme?: TransitionTheme | 'auto';
 }
 
 type CloudPhase = 'idle' | 'entering' | 'covered' | 'exiting';
@@ -22,7 +34,7 @@ type CloudPhase = 'idle' | 'entering' | 'covered' | 'exiting';
  * - Multi-layer organic cloud billows and center volumetric mist ensuring 100% coverage with zero gaps or background bleed.
  * - GPU-friendly transform/opacity animations with clean lifecycle and resource teardown.
  */
-export const CloudTransition: React.FC<CloudTransitionProps> = ({
+const ClassicCloudTransition: React.FC<CloudTransitionProps> = ({
   isActive,
   onCovered,
   onFinished,
@@ -394,6 +406,36 @@ export const CloudTransition: React.FC<CloudTransitionProps> = ({
   }
 
   return overlayContent;
+};
+
+/**
+ * In-lesson screen transition. Uses the unit's themed wipe (snow / bushes / rocks /
+ * space ...) when one is active, otherwise the classic cloud transition above.
+ * Same props and callback contract either way (onCovered -> swap screen, onFinished).
+ */
+export const CloudTransition: React.FC<CloudTransitionProps> = (props) => {
+  const { isActive, theme = 'auto', onCovered, onFinished, entranceMs = 380, minCoverMs = 180, exitMs = 380 } = props;
+  // Resolve once per activation so the theme can't flip mid-transition.
+  const resolved = React.useMemo<TransitionTheme | null>(() => {
+    if (theme !== 'auto') return theme;
+    return IN_LESSON_THEMED_TRANSITIONS ? getActiveTransitionTheme() : null;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isActive, theme]);
+
+  if (!resolved || resolved === 'clouds') {
+    return <ClassicCloudTransition {...props} />;
+  }
+  return (
+    <ThemedTransition
+      isActive={isActive}
+      theme={resolved}
+      onCovered={onCovered}
+      onFinished={onFinished}
+      coverMs={Math.max(entranceMs, 460)}
+      holdMs={Math.max(minCoverMs, 220)}
+      revealMs={Math.max(exitMs, 460)}
+    />
+  );
 };
 
 export default CloudTransition;

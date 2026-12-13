@@ -5,6 +5,10 @@ import ArenaMatchmaking from '../components/ArenaMatchmaking';
 import ArenaBattle from '../components/ArenaBattle';
 import { RaceCountdownOverlay } from '../components/RaceCountdownOverlay';
 import { RacePodiumModal } from '../components/RacePodiumModal';
+import FriendDuel from '../components/FriendDuel';
+import type { DuelRole } from '../hooks/useFriendDuel';
+import { pickQuestions } from '../lib/questionPicker';
+import { clearPendingDuelCode, generateDuelCode, normalizeDuelCode, peekPendingDuelCode } from '../lib/duelInvite';
 import { 
   DEFAULT_ARENA_QUESTIONS, 
   RIVAL_PROFILES 
@@ -13,17 +17,22 @@ import { getBattlePools, getBattleStats, saveBattleStats } from '../../../lib/pr
 import { soundManager } from '../../../lib/sounds';
 import { useNavigationContext } from '../../student/context/NavigationContext';
 import { progressService } from '../../../lib/progressService';
+import { useTranslation } from '../../../lib/translation/TranslationContext';
 import { 
   ArrowLeft, 
   Volume2, 
   VolumeX, 
   Trophy, 
   Zap, 
-  Crown
+  Crown,
+  Swords,
+  LogIn
 } from 'lucide-react';
 
 const ARENA_BACKGROUND_URL = 'https://i.postimg.cc/nzwyxgYK/chikoo-arena.webp';
 const START_RACE_BUTTON_IMAGE_URL = 'https://i.postimg.cc/SsRYvYxv/image-removebg-preview-(4).webp';
+
+const AI_RACE_QUESTION_COUNT = 10;
 
 interface LeaderboardRacer {
   rank: number;
@@ -33,9 +42,22 @@ interface LeaderboardRacer {
   isPlayer?: boolean;
 }
 
-export default function ArenaPage({ onBack }: { onBack?: () => void }) {
+export default function ArenaPage({ onBack, playerName }: { onBack?: () => void; playerName?: string }) {
+  const { t } = useTranslation();
+  // Friend duel (1v1 over an invite link). Opening the app from a ?battle=CODE link lands here as guest.
+  const [duel, setDuel] = useState<{ code: string; role: DuelRole } | null>(() => {
+    const code = peekPendingDuelCode();
+    return code ? { code, role: 'guest' } : null;
+  });
+  useEffect(() => {
+    clearPendingDuelCode();
+  }, []);
+  const [joinCode, setJoinCode] = useState('');
+  const [showJoin, setShowJoin] = useState(false);
   const [phase, setPhase] = useState<ArenaPhase>('lobby');
+  // Full question pool; each AI race / friend duel picks its own random subset from it.
   const [questions, setQuestions] = useState<ArenaQuestion[]>(DEFAULT_ARENA_QUESTIONS);
+  const [raceQuestions, setRaceQuestions] = useState<ArenaQuestion[]>([]);
   const [selectedRival] = useState<RivalProfile>(RIVAL_PROFILES[0]);
   const [isAudioMuted, setIsAudioMuted] = useState(!soundManager.isMusicEnabled());
   const [battleResult, setBattleResult] = useState<ArenaResult | null>(null);
@@ -94,23 +116,10 @@ export default function ArenaPage({ onBack }: { onBack?: () => void }) {
         }));
       }
 
-      // Shuffle options and questions so Option 1 is never predictable!
-      const preparedQuestions = rawList
-        .map(q => ({
-          ...q,
-          options: [...q.options].sort(() => Math.random() - 0.5)
-        }))
-        .sort(() => Math.random() - 0.5);
-
-      setQuestions(preparedQuestions);
+      // Selection + option shuffling happens per match (lib/questionPicker).
+      setQuestions(rawList);
     } catch {
-      const fallback = DEFAULT_ARENA_QUESTIONS
-        .map(q => ({
-          ...q,
-          options: [...q.options].sort(() => Math.random() - 0.5)
-        }))
-        .sort(() => Math.random() - 0.5);
-      setQuestions(fallback);
+      setQuestions(DEFAULT_ARENA_QUESTIONS);
     }
   }, []);
 
@@ -130,18 +139,39 @@ export default function ArenaPage({ onBack }: { onBack?: () => void }) {
     soundManager.play('charge');
     soundManager.play('turbo_boost');
 
-    // Fresh shuffle for the new race
-    setQuestions(prev => 
-      prev
-        .map(q => ({
-          ...q,
-          options: [...q.options].sort(() => Math.random() - 0.5)
-        }))
-        .sort(() => Math.random() - 0.5)
-    );
-
+    prepareRace();
     setPhase('matchmaking');
   };
+
+  /** Random, non-repeating questions with shuffled options for the next AI race. */
+  const prepareRace = () => {
+    setRaceQuestions(pickQuestions(questions, AI_RACE_QUESTION_COUNT, 'race'));
+  };
+
+  const startFriendDuel = () => {
+    soundManager.play('charge');
+    setDuel({ code: generateDuelCode(), role: 'host' });
+  };
+
+  const joinFriendDuel = () => {
+    const code = normalizeDuelCode(joinCode);
+    if (!code) return;
+    soundManager.play('charge');
+    setShowJoin(false);
+    setJoinCode('');
+    setDuel({ code, role: 'guest' });
+  };
+
+  const handleDuelEnd = React.useCallback((_outcome: 'win' | 'loss' | 'draw') => {
+    // Rewards + battle stats are paid once per match by duelRewards (see DuelResultScreen);
+    // here we only refresh the lobby trophy count from the updated stats.
+    try {
+      const stats = getBattleStats();
+      if (typeof stats?.trophies === 'number') setPlayerTrophies(stats.trophies);
+    } catch {
+      /* ignore */
+    }
+  }, []);
 
   const handleMatchFound = () => {
     setPhase('countdown');
@@ -266,7 +296,7 @@ export default function ArenaPage({ onBack }: { onBack?: () => void }) {
       </div>
 
       {/* 3. MINIMAL TRANSPARENT TOP BAR HUD (LAYER Z-20) */}
-      {phase === 'lobby' && (
+      {phase === 'lobby' && !duel && (
         <header className="relative z-20 w-full px-3.5 sm:px-6 pt-3 sm:pt-4 pb-1 flex items-center justify-between max-w-5xl mx-auto bg-transparent">
           
           {/* Left: Minimal Transparent Back Button */}
@@ -315,7 +345,7 @@ export default function ArenaPage({ onBack }: { onBack?: () => void }) {
       )}
 
       {/* 4. LOBBY VIEW (LIGHTWEIGHT GAME HUD OVERLAY AT Z-20) */}
-      {phase === 'lobby' && (
+      {phase === 'lobby' && !duel && (
         <main className="relative z-20 flex-1 flex flex-col justify-between px-3.5 sm:px-6 max-w-5xl mx-auto w-full pt-2 pb-6 sm:pb-8">
           
           {/* CENTER TOP: BATTLE ARENA TITLE TEXT STICKER (2X BIGGER SIZE & CENTERED) */}
@@ -367,7 +397,7 @@ export default function ArenaPage({ onBack }: { onBack?: () => void }) {
               <div className="relative z-10 flex items-center justify-between pb-1.5 mb-1.5 border-b border-white/10 px-1">
                 <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-slate-200">
                   <Crown size={12} className="text-amber-400" />
-                  <span>TOP DUELISTS</span>
+                  <span>{t('arena.lobby.top_duelists', 'TOP DUELISTS')}</span>
                 </div>
                 <span className="text-[9px] font-mono font-bold text-sky-300 tracking-wider">
                   SEASON 1
@@ -422,6 +452,58 @@ export default function ArenaPage({ onBack }: { onBack?: () => void }) {
               </div>
             </motion.div>
 
+            {/* FRIEND DUEL: invite a friend by link, or join with their code */}
+            <div className="w-full grid grid-cols-[1fr_auto] gap-2 mt-1">
+              <motion.button
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.96 }}
+                onClick={startFriendDuel}
+                className="flex items-center justify-center gap-2 rounded-[18px] py-3 text-sm font-black text-slate-950 cursor-pointer shadow-[0_8px_24px_rgba(245,158,11,0.45)]"
+                style={{ background: 'linear-gradient(180deg, #fcd34d 0%, #f59e0b 100%)' }}
+              >
+                <Swords size={17} /> {t('arena.lobby.challenge_friend', 'Challenge a friend')}
+              </motion.button>
+              <motion.button
+                whileTap={{ scale: 0.95 }}
+                onClick={() => {
+                  soundManager.play('click');
+                  setShowJoin(v => !v);
+                }}
+                className="flex items-center justify-center gap-1.5 rounded-[18px] px-3.5 text-xs font-black text-white cursor-pointer"
+                style={{ background: 'rgba(10, 20, 50, 0.6)', border: '1px solid rgba(255,255,255,0.25)' }}
+                aria-label={t('arena.lobby.join_with_code', 'Join with code')}
+              >
+                <LogIn size={15} /> {t('arena.lobby.code', 'Code')}
+              </motion.button>
+            </div>
+            {showJoin && (
+              <motion.form
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                onSubmit={e => {
+                  e.preventDefault();
+                  joinFriendDuel();
+                }}
+                className="w-full flex gap-2"
+              >
+                <input
+                  value={joinCode}
+                  onChange={e => setJoinCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8))}
+                  placeholder={t('arena.duel.room_code', 'ROOM CODE')}
+                  autoFocus
+                  className="flex-1 min-w-0 rounded-[14px] px-3 py-2.5 font-mono font-black tracking-[0.2em] text-center text-white placeholder:text-slate-400 outline-none"
+                  style={{ background: 'rgba(10, 20, 50, 0.7)', border: '1px solid rgba(255,255,255,0.25)' }}
+                />
+                <button
+                  type="submit"
+                  disabled={!normalizeDuelCode(joinCode)}
+                  className="rounded-[14px] px-4 text-sm font-black bg-sky-400 text-slate-950 disabled:opacity-50 cursor-pointer"
+                >
+                  {t('arena.lobby.join', 'Join')}
+                </button>
+              </motion.form>
+            )}
+
             {/* PRIMARY ACTION CTA: Relocated slightly lower down on screen */}
             <motion.button
               whileHover={{ scale: 1.05, filter: 'drop-shadow(0 12px 36px rgba(245, 158, 11, 0.8))' }}
@@ -441,6 +523,29 @@ export default function ArenaPage({ onBack }: { onBack?: () => void }) {
           </div>
 
         </main>
+      )}
+
+      {/* FRIEND DUEL (LAYER Z-30) */}
+      {duel && (
+        <div className="relative z-30 w-full flex-1 flex flex-col min-h-[100dvh]">
+          <FriendDuel
+            key={`${duel.role}-${duel.code}`}
+            code={duel.code}
+            role={duel.role}
+            playerName={playerName || 'Player'}
+            questionPool={questions}
+            onExit={() => {
+              setDuel(null);
+              setPhase('lobby');
+            }}
+            onExitToHome={() => {
+              setDuel(null);
+              setPhase('lobby');
+              handleBack();
+            }}
+            onMatchEnd={handleDuelEnd}
+          />
+        </div>
       )}
 
       {/* 5. MATCHMAKING (LAYER Z-30) */}
@@ -468,7 +573,7 @@ export default function ArenaPage({ onBack }: { onBack?: () => void }) {
       {phase === 'battle' && (
         <div className="absolute inset-0 z-30 w-full h-full overflow-hidden">
           <ArenaBattle
-            questions={questions}
+            questions={raceQuestions.length ? raceQuestions : questions}
             rival={selectedRival}
             boosterBonus={25}
             onFinished={handleBattleFinished}
@@ -483,6 +588,7 @@ export default function ArenaPage({ onBack }: { onBack?: () => void }) {
             result={battleResult}
             rival={selectedRival}
             onPlayAgain={() => {
+              prepareRace();
               setPhase('matchmaking');
             }}
             onBack={handleBack}

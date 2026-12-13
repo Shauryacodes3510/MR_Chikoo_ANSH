@@ -379,7 +379,7 @@ function TopStatusBar({
       <div className="flex items-center max-w-lg w-full justify-center pointer-events-auto relative" ref={dropdownRef}>
         
         {/* Floating Glass Resources HUD Container */}
-        <div className="w-full h-11 px-3 rounded-[22px] bg-white/75 dark:bg-[#242424]/95 backdrop-blur-xl border border-white/60 dark:border-[rgba(226,232,240,0.14)] shadow-[0_8px_32px_0_rgba(31,38,135,0.06)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)] flex items-center justify-between gap-0.5 relative">
+        <div className="w-full h-[50px] px-3.5 rounded-[25px] bg-white/75 dark:bg-[#242424]/95 backdrop-blur-xl border border-white/60 dark:border-[rgba(226,232,240,0.14)] shadow-[0_8px_32px_0_rgba(31,38,135,0.06)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)] flex items-center justify-between gap-0.5 relative">
           
           {/* 1. World Flag / Globe (AI - Blue) - Toggleable dropdown */}
           <motion.div 

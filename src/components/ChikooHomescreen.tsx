@@ -8,7 +8,7 @@ import Chest3D from './ui/Chest3D';
 import FrozenLockedNode from './FrozenLockedNode';
 import EnvironmentalLockedCard from './EnvironmentalLockedCard';
 import ExternalEnvironmentLessonNode from './EnvironmentLessonNode';
-import AutoRevisionPathNode from './AutoRevisionPathNode';
+import AutoRevisionPathNode, { type ChestBiome } from './AutoRevisionPathNode';
 import { buildAutoPathNodes, getAutoNodeState } from '../lib/autoRevisionNodes';
 import { DAILY_CHALLENGES, getRequiredWorld1DailyChallenges } from '../lib/dailyChallenges';
 import { NotebookPen, Bookmark, Lock, Check, X, Star, Zap, Award, Sparkles, Trophy, ChevronRight, HelpCircle, Play, ArrowLeft, ArrowRight, ChevronDown, ChevronUp, Flame, User, Plus } from 'lucide-react';
@@ -187,7 +187,36 @@ const getLessonIconEmoji = (moduleIdx: number, title: string) => {
   return emojis[moduleIdx % emojis.length] || '📝';
 };
 
-const getContrastBadgeClass = (badgeBg: string) => {
+/**
+ * Picks the treasure-chest decoration theme for a unit so the chest matches its biome background.
+ * 1) explicit module metadata (`chest_theme` / `biome`), 2) keywords in the unit title,
+ * 3) the biome artwork the unit actually shows, 4) the default biome order (by index).
+ */
+const getUnitChestBiome = (module: Module | undefined, moduleIdx: number): ChestBiome => {
+  const valid: ChestBiome[] = ['snow', 'jungle', 'space', 'rocks', 'default'];
+  const meta = (module as any)?.metadata;
+  const metaTheme = typeof meta === 'object' && meta ? (meta.chest_theme || meta.biome) : undefined;
+  if (typeof metaTheme === 'string' && valid.includes(metaTheme as ChestBiome)) return metaTheme as ChestBiome;
+
+  const title = `${module?.title || ''}`.toLowerCase();
+  if (/\b(snow\w*|ice|icy|frost\w*|winter|glacier\w*|arctic|freez\w*)\b/.test(title)) return 'snow';
+  if (/\b(space|stars?|planets?|galax\w*|cosmic|orbit\w*|rockets?|moon)\b/.test(title)) return 'space';
+  if (/\b(jungle|forest\w*|plants?|leaf|leaves|garden\w*|trees?|bush\w*|nature)\b/.test(title)) return 'jungle';
+  if (/\b(rocks?|rocky|stones?|desert|canyon|caves?|mountains?)\b/.test(title)) return 'rocks';
+
+  const img = getModuleBiomeImage(module, moduleIdx);
+  if (img.includes('intro_bg') || img.includes('bg1.webp') || img.includes('unit6_bg_image')) return 'snow';
+  if (img.includes('unit2-bg-image')) return 'jungle';
+  if (img.includes('Sunny-Forest-Trail')) return 'rocks';
+  if (img.includes('ab144f31')) return 'space';
+  if (img.includes('e3b04314')) return 'default';
+
+  // Same order as ALL_BIOME_IMAGES: snow, jungle, rocky trail, space, sky castles, teal snow.
+  const byIndex: ChestBiome[] = ['snow', 'jungle', 'rocks', 'space', 'default', 'snow'];
+  return byIndex[Math.abs(moduleIdx) % byIndex.length];
+};
+
+const getContrastBadgeClass =(badgeBg: string) => {
   return badgeBg
     .replace('text-sky-400', 'text-sky-700')
     .replace('text-emerald-400', 'text-emerald-700')
@@ -213,6 +242,11 @@ interface LazyBiomeBackgroundProps {
   customImage?: string;
 }
 
+/** Overlap between stacked copies of a biome image, as a % of the column width (~20-25% of the art's height). */
+const BIOME_TILE_OVERLAP = 45;
+/** Fade-in through the top 20% of a stacked copy (always fits inside the overlap for 1.7-2.2 tall art). */
+const BIOME_TILE_FADE = 'linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 20%)';
+
 const LazyBiomeBackground = memo(function LazyBiomeBackground({
   idx,
   layout,
@@ -233,6 +267,14 @@ const LazyBiomeBackground = memo(function LazyBiomeBackground({
   const top = isFirst ? 0 : Math.max(0, baseTop - blendHeight);
   const bottom = isLast ? undefined : baseTop + baseHeight + blendHeight;
   const height = isLast ? undefined : Math.max(140, (bottom ?? 0) - top);
+
+  // How many width-fitted copies of the art are needed to fill this unit's box (extra copies are
+  // clipped by overflow-hidden). Conservative: assumes a narrow 320px column and a squat 1.7:1 art.
+  const MIN_COL_W = 320;
+  const copyH = MIN_COL_W * 1.7;
+  const stepH = copyH - MIN_COL_W * (BIOME_TILE_OVERLAP / 100);
+  const boxH = height ?? baseHeight + blendHeight + 400;
+  const copies = Math.min(6, 1 + Math.ceil(Math.max(0, boxH - copyH) / stepH));
 
   // Vertical mask gradient for cross-fading edges between adjacent biomes
   let maskGradient = 'none';
@@ -255,20 +297,44 @@ const LazyBiomeBackground = memo(function LazyBiomeBackground({
         contain: 'paint'
       }}
     >
-      <img
-        src={img}
-        alt={`Unit ${idx + 1} Biome`}
-        className="w-full h-full object-cover object-top opacity-95 pointer-events-none select-none"
-        decoding="async"
-        loading="eager"
-        style={{ transform: 'translateZ(0)' }}
-        onError={(e) => {
-          const fallback = PUBLIC_BIOME_FALLBACKS[idx % 6] || ALL_BIOME_IMAGES[idx % 6] || '/bg_image.webp';
-          if (e.currentTarget.src !== fallback) {
-            e.currentTarget.src = fallback;
-          }
-        }}
-      />
+      {/*
+        Sized by WIDTH (w-full / h-auto) so the whole width of the portrait (~369x800) artwork is
+        always visible at its natural scale. `object-cover` on this tall, narrow box used to scale
+        the art up by height, zooming in and cropping the sides (characters, scenery).
+        When the unit is taller than one copy of the art, extra copies are stacked below; each one
+        overlaps the previous by BIOME_TILE_OVERLAP (a % of the width, since vertical margins in %
+        resolve against the width) and fades in through its top edge, so there's no hard seam.
+      */}
+      <div className="flex flex-col w-full">
+        {Array.from({ length: copies }, (_, copyIdx) => (
+          <img
+            key={copyIdx}
+            src={img}
+            alt={copyIdx === 0 ? `Unit ${idx + 1} Biome` : ''}
+            aria-hidden={copyIdx === 0 ? undefined : true}
+            className="block w-full h-auto shrink-0 opacity-95 pointer-events-none select-none"
+            decoding="async"
+            loading="eager"
+            draggable={false}
+            style={{
+              transform: 'translateZ(0)',
+              ...(copyIdx > 0
+                ? {
+                    marginTop: `-${BIOME_TILE_OVERLAP}%`,
+                    maskImage: BIOME_TILE_FADE,
+                    WebkitMaskImage: BIOME_TILE_FADE,
+                  }
+                : null),
+            }}
+            onError={(e) => {
+              const fallback = PUBLIC_BIOME_FALLBACKS[idx % 6] || ALL_BIOME_IMAGES[idx % 6] || '/bg_image.webp';
+              if (e.currentTarget.src !== fallback) {
+                e.currentTarget.src = fallback;
+              }
+            }}
+          />
+        ))}
+      </div>
     </div>
   );
 });
@@ -730,6 +796,7 @@ const HomeWindingSection = memo(function HomeWindingSection({
   // order as before; units with admin-configured adventure nodes get their lessons only).
   const pathItems = useMemo(() => buildAutoPathNodes(module), [module]);
   const completedSet = useMemo(() => new Set(completedLessons), [completedLessons]);
+  const chestBiome = useMemo(() => getUnitChestBiome(module, moduleIdx), [module, moduleIdx]);
 
   const numLessons = pathItems.length; // path slots (lessons + revision nodes)
   const START_OFFSET = moduleIdx === 0 ? 55 : 45;
@@ -838,6 +905,7 @@ const HomeWindingSection = memo(function HomeWindingSection({
                 lessonsCovered={item.coveredLessonIds.length}
                 onOpen={onLessonSelect}
                 showLabel={!nextIsActiveLesson}
+                biome={chestBiome}
               />
             </div>
           );
@@ -1566,74 +1634,88 @@ function ChikooHomescreen({
       {/* PREMIUM COMPACT GAME-STYLE HEADER (EDGE-TO-EDGE) */}
       <div className="absolute top-0 left-0 w-full z-40 flex flex-col pointer-events-none">
         {/* Greeting Card - Stable persistent card with smooth color transition */}
+        {(() => {
+          // Per-unit theme: card gradient + matching text / divider / notes colours.
+          const isPink = visibleModuleIdx === 3;
+          const isAmber = visibleModuleIdx === 1 || visibleModuleIdx === 4;
+          const theme = isPink
+            ? {
+                bg: 'linear-gradient(135deg, rgba(251, 207, 232, 0.97), rgba(244, 114, 182, 0.92))',
+                border: '1px solid rgba(244, 114, 182, 0.7)',
+                shadow: 'inset 0 1.5px 3px rgba(255, 255, 255, 0.9), 0 5px 0 rgba(190, 24, 93, 0.55), 0 14px 30px rgba(219, 39, 119, 0.25)',
+                kicker: 'text-pink-950/80', title: 'text-pink-950', divider: 'bg-pink-900/20', notes: 'text-pink-950', notesHover: 'hover:bg-pink-900/10',
+              }
+            : isAmber
+              ? {
+                  bg: 'linear-gradient(135deg, rgba(254, 243, 199, 0.97), rgba(251, 191, 36, 0.92))',
+                  border: '1px solid rgba(252, 211, 77, 0.7)',
+                  shadow: 'inset 0 1.5px 3px rgba(255, 255, 255, 0.9), 0 5px 0 rgba(180, 83, 9, 0.5), 0 14px 30px rgba(245, 158, 11, 0.25)',
+                  kicker: 'text-amber-900/80', title: 'text-amber-950', divider: 'bg-amber-900/20', notes: 'text-amber-950', notesHover: 'hover:bg-amber-900/10',
+                }
+              : {
+                  bg: 'linear-gradient(135deg, rgba(16, 185, 129, 0.95), rgba(4, 120, 87, 0.92))',
+                  border: '1px solid rgba(255, 255, 255, 0.35)',
+                  shadow: 'inset 0 1.5px 3px rgba(255, 255, 255, 0.5), 0 5px 0 rgba(6, 78, 59, 0.7), 0 14px 30px rgba(4, 120, 87, 0.3)',
+                  kicker: 'text-emerald-100', title: 'text-white', divider: 'bg-black/20', notes: 'text-white', notesHover: 'hover:bg-white/10',
+                };
+          return (
         <div
           id="tour-welcome"
-          className="w-[calc(100%-20px)] max-w-lg rounded-[18px] px-3.5 py-2 flex items-center justify-between select-none overflow-visible min-h-[60px] mt-[52px] mx-auto relative group transition-all duration-300 pointer-events-auto"
-          style={{ 
-            background: visibleModuleIdx === 3
-              ? 'linear-gradient(135deg, rgba(251, 207, 232, 0.96), rgba(244, 114, 182, 0.88))'
-              : (visibleModuleIdx === 1 || visibleModuleIdx === 4)
-                ? 'linear-gradient(135deg, rgba(254, 243, 199, 0.96), rgba(251, 191, 36, 0.88))'
-                : 'linear-gradient(135deg, rgba(16, 185, 129, 0.92), rgba(4, 120, 87, 0.88))',
+          className="w-[calc(100%-20px)] max-w-lg rounded-[20px] flex items-stretch select-none overflow-visible min-h-[80px] mt-[68px] mx-auto relative group transition-all duration-300 pointer-events-auto"
+          style={{
+            background: theme.bg,
             backdropFilter: 'blur(28px) saturate(160%)',
             WebkitBackdropFilter: 'blur(28px) saturate(160%)',
-            border: visibleModuleIdx === 3
-              ? '1px solid rgba(244, 114, 182, 0.7)'
-              : (visibleModuleIdx === 1 || visibleModuleIdx === 4)
-                ? '1px solid rgba(252, 211, 77, 0.7)'
-                : '1px solid rgba(255, 255, 255, 0.35)',
-            boxShadow: visibleModuleIdx === 3
-              ? 'inset 0 1.5px 3px rgba(255, 255, 255, 0.9), 0 14px 36px rgba(219, 39, 119, 0.28)'
-              : (visibleModuleIdx === 1 || visibleModuleIdx === 4)
-                ? 'inset 0 1.5px 3px rgba(255, 255, 255, 0.9), 0 14px 36px rgba(245, 158, 11, 0.28)'
-                : 'inset 0 1.5px 3px rgba(255, 255, 255, 0.5), 0 14px 36px rgba(4, 120, 87, 0.38)'
+            border: theme.border,
+            boxShadow: theme.shadow,
           }}
         >
           {/* Glass Gloss Sheen Overlay */}
-          <div className="absolute inset-0 rounded-[18px] bg-gradient-to-b from-white/15 via-transparent to-black/15 pointer-events-none" />
-          {/* Left Column: Chikoo Character sticker */}
-          <img 
-            src={getUnitChikooImage(visibleModuleIdx, selectedWorldModules[visibleModuleIdx])}
-            alt={`Unit ${visibleModuleIdx + 1} Character`}
-            onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/heading_aibo.webp'; }}
-            className="h-14 w-auto object-contain pointer-events-none flex-shrink-0 mr-2.5 -my-2 drop-shadow-sm transition-transform duration-300"
-            referrerPolicy="no-referrer"
-          />
+          <div className="absolute inset-0 rounded-[20px] bg-gradient-to-b from-white/15 via-transparent to-black/10 pointer-events-none" />
 
-          {/* Right Column: Unit + Lesson Information, Lesson Title */}
-          <div className="flex flex-col text-left pr-1 flex-1 min-w-0 justify-center">
-            {/* 1. Unit + Lesson Information */}
-            <div className="flex items-center gap-x-2 leading-none mb-0.5">
-              <span className={`text-[10px] font-black tracking-wider uppercase transition-colors duration-200 ${visibleModuleIdx === 3 ? 'text-pink-950/90' : (visibleModuleIdx === 1 || visibleModuleIdx === 4) ? 'text-amber-900/90' : 'text-emerald-100'}`}>
+          {/* Left: Chikoo sticker + Unit/Lesson info + title */}
+          <div className="relative flex items-center flex-1 min-w-0 pl-3 pr-2 py-2.5">
+            <img
+              src={getUnitChikooImage(visibleModuleIdx, selectedWorldModules[visibleModuleIdx])}
+              alt={`Unit ${visibleModuleIdx + 1} Character`}
+              onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/heading_aibo.webp'; }}
+              className="h-[66px] w-auto object-contain pointer-events-none flex-shrink-0 mr-2.5 -my-3 drop-shadow-sm transition-transform duration-300"
+              referrerPolicy="no-referrer"
+            />
+            <div className="flex flex-col text-left flex-1 min-w-0 justify-center gap-1">
+              <span className={`text-[11.5px] font-black tracking-wider uppercase leading-none transition-colors duration-200 ${theme.kicker}`}>
                 {t('home.unit', 'Unit')} {visibleModuleIdx + 1} • {t('home.lesson', 'Lesson')} {Math.min(scrolledNumLessons, scrolledCompletedInModule + 1)} {t('home.of', 'of')} {scrolledNumLessons}
               </span>
+              <h1 className={`text-[18px] font-black leading-tight line-clamp-2 drop-shadow-2xs transition-colors duration-200 ${theme.title}`} title={unitCardsMetadata[visibleModuleIdx]?.title || "Exploring AI Horizons"}>
+                {unitCardsMetadata[visibleModuleIdx]?.title || "Exploring AI Horizons"}
+              </h1>
             </div>
-
-            {/* 2. Lesson Title */}
-            <h1 className={`text-[15px] font-black leading-tight truncate drop-shadow-2xs transition-colors duration-200 ${visibleModuleIdx === 3 ? 'text-pink-950' : (visibleModuleIdx === 1 || visibleModuleIdx === 4) ? 'text-amber-950' : 'text-white'}`} title={unitCardsMetadata[visibleModuleIdx]?.title || "Exploring AI Horizons"}>
-              {unitCardsMetadata[visibleModuleIdx]?.title || "Exploring AI Horizons"}
-            </h1>
           </div>
 
-          {/* 3. Unit Notes button (revision notes for the unit on screen) */}
+          {/* Right: Unit Notes, merged into the card in the unit's own colour (Duolingo-style guidebook segment) */}
           {visibleUnitNotes && (
-            <button
-              type="button"
-              id="tour-unit-notes"
-              onClick={(e) => {
-                e.stopPropagation();
-                soundManager.play('click');
-                setIsHomeNotesOpen(true);
-              }}
-              aria-label={t('home.unit_notes', 'Unit notes')}
-              title={t('home.unit_notes', 'Unit notes')}
-              className="relative z-10 shrink-0 ml-2 flex flex-col items-center justify-center gap-0.5 w-12 h-12 rounded-2xl bg-white/90 hover:bg-white text-slate-800 shadow-[0_3px_0_rgba(0,0,0,0.15)] active:translate-y-[2px] active:shadow-none transition-all cursor-pointer"
-            >
-              <NotebookPen size={20} strokeWidth={2.4} className="text-violet-600" />
-              <span className="text-[8.5px] font-black uppercase tracking-wider leading-none text-violet-600">{t('home.notes', 'Notes')}</span>
-            </button>
+            <>
+              <div className={`relative w-[2px] my-0 shrink-0 ${theme.divider}`} />
+              <button
+                type="button"
+                id="tour-unit-notes"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  soundManager.play('click');
+                  setIsHomeNotesOpen(true);
+                }}
+                aria-label={t('home.unit_notes', 'Unit notes')}
+                title={t('home.unit_notes', 'Unit notes')}
+                className={`relative z-10 shrink-0 w-[64px] flex flex-col items-center justify-center gap-1 rounded-r-[20px] ${theme.notes} ${theme.notesHover} active:brightness-95 transition-colors cursor-pointer`}
+              >
+                <NotebookPen size={24} strokeWidth={2.4} />
+                <span className="text-[9.5px] font-black uppercase tracking-wider leading-none">{t('home.notes', 'Notes')}</span>
+              </button>
+            </>
           )}
         </div>
+          );
+        })()}
       </div>
 
       {visibleUnitNotes && (
@@ -1656,7 +1738,7 @@ function ChikooHomescreen({
           scrollBehavior: 'smooth'
         }}
       >
-        <div className="relative min-h-full w-full pb-28 pt-[120px] sm:pt-[175px] isolate">
+        <div className="relative min-h-full w-full pb-28 pt-[158px] sm:pt-[190px] isolate">
           {/* DYNAMIC BIOME BACKGROUND SYSTEM */}
           {/* Independent solid world backdrop layer: ensures 100% identical artwork in both light & dark themes */}
           <div className="absolute inset-0 bg-white dark:bg-[#191919] pointer-events-none -z-10" />

@@ -9,6 +9,7 @@ import { haptic } from '../lib/haptics';
 import { CHIKOO_CLOUD_MASCOT_URL } from './CloudTransition';
 import { AI_CURRICULUM } from '../lib/content';
 import { getLessonConcept } from '../data/unitQuickNotes';
+import { getTransitionThemeForUnit, setActiveTransitionTheme } from './transitions/transitionThemes';
 import {
   LessonWarpLoader,
   WarpPhase,
@@ -86,6 +87,11 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
   const mountedAtRef = useRef(typeof performance !== 'undefined' ? performance.now() : Date.now());
   const loadCompleteRef = useRef(false);
   const kickerInfo = React.useMemo(() => getLessonKicker(initialLesson), [initialLesson]);
+  // Every lesson opens through here, so record its unit's world theme for the
+  // in-lesson screen transitions (CloudTransition reads it). Unknown unit -> classic clouds.
+  useEffect(() => {
+    setActiveTransitionTheme(kickerInfo.unitNumber ? getTransitionThemeForUnit(kickerInfo.unitNumber) : null);
+  }, [kickerInfo.unitNumber]);
   const [mounted, setMounted] = useState(false);
   const [progress, setProgress] = useState(0);
   const [displayProgress, setDisplayProgress] = useState(0);
