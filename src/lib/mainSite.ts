@@ -53,7 +53,8 @@ export function isMainHostWeb(): boolean {
 
 /** Full-page move to the app on learn.mrchikoo.com. */
 export function goToLearnApp(): void {
-  window.location.replace(LEARN_APP_URL);
+  // ?from=main tells learn.mrchikoo.com not to bounce the student straight back (loop breaker).
+  window.location.replace(`${LEARN_APP_URL}?from=main`);
 }
 
 /** True on learn.mrchikoo.com in a normal browser (not the Android app). */

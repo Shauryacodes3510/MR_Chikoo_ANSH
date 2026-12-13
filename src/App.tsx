@@ -109,6 +109,9 @@ import {
   getLightCurriculumCachedSync
 } from './lib/supabase';
 import { progressService } from './lib/progressService';
+
+/** ?from=main|learn on the first URL of this page load: set when the other host just redirected here. */
+const INITIAL_HOST_HOP_FROM = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('from') : null;
 import { DailyStreakAnimation } from './components/DailyStreakAnimation';
 import { AppExitConfirmationModal } from './components/AppExitConfirmationModal';
 import { useAppBackNavigation } from './features/student/hooks/useAppBackNavigation';
@@ -374,7 +377,10 @@ function AppContent() {
 
   const handleLoginSuccess = useCallback((email: string, isNewSignup?: boolean) => {
     const cleanEmail = email.toLowerCase().trim();
-    localStorage.setItem(`chikoo_onboarding_completed_${cleanEmail}`, 'true');
+    // A brand-new signup still has to onboard: marking it complete here made mrchikoo.com send the
+    // student to learn.mrchikoo.com, which (no such local marker, profile not onboarded) sent them
+    // straight back - an endless redirect loop.
+    if (!isNewSignup) localStorage.setItem(`chikoo_onboarding_completed_${cleanEmail}`, 'true');
     if (isNewSignup) {
       localStorage.setItem(`chikoo_new_signup_${cleanEmail}`, 'true');
       setShowWelcomeCinematic(false);
@@ -3392,6 +3398,17 @@ function AppContent() {
     return false;
   }, [sessionUser, dataLoaded, isProfileReady, onboardingVersion]);
 
+  // Onboarding done according to the SERVER profile. learn.mrchikoo.com has its own localStorage, so
+  // mrchikoo.com must only hand a student over when this is true, or learn bounces them straight back.
+  const isOnboardingConfirmedOnServer = useMemo(() => {
+    if (!sessionUser) return false;
+    const p = progressService.getProfile();
+    if (!p || p.email !== sessionUser.toLowerCase().trim()) return false;
+    return p.onboarding_completed === true
+      || (Array.isArray(p.completed_lessons) && p.completed_lessons.length > 0)
+      || (typeof p.xp === 'number' && p.xp > 0);
+  }, [sessionUser, dataLoaded, isProfileReady, onboardingVersion]);
+
   // -------------------------------------------------------------------------
   // Two hosts (web browsers only; the Android app is never moved):
   //  - mrchikoo.com: signup, onboarding, the AI test and the ₹9 payment. When a
@@ -3409,8 +3426,21 @@ function AppContent() {
     const statusKnown = !sessionUser || isOnboardingComplete || (isProfileReady && dataLoaded);
     if (!statusKnown) return;
 
+    // Loop breaker: a hop that just came from the other host never bounces straight back.
+    // Read once per page load (the param is stripped below, and this effect re-runs).
+    const cameFrom = INITIAL_HOST_HOP_FROM;
+    if (params.get('from') === 'main' || params.get('from') === 'learn') {
+      params.delete('from');
+      const qs = params.toString();
+      window.history.replaceState(window.history.state, '', `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`);
+    }
+
     if (isMainHostWeb()) {
       if (path !== '/app' || !sessionUser || !isOnboardingComplete) return;
+      if (cameFrom === 'learn') return; // learn.mrchikoo.com just sent us here to onboard
+      // Only move to learn.mrchikoo.com when the SERVER agrees onboarding is done: learn has its own
+      // localStorage, so a local-only marker here would get the student bounced straight back.
+      if (!isOnboardingConfirmedOnServer) return;
       if (showAITest || showWelcomeCinematic) return; // test / certificate step still open
       if (params.get('open') === 'certificate') return;
       if (stayOnMainForCertificateRef.current && view === 'profile') return; // paying for the certificate here
@@ -3424,9 +3454,10 @@ function AppContent() {
         if (path === '/' || path === '/app' || path === '/landing' || path === '/home') goToMainSite('/');
         return;
       }
-      if (!isOnboardingComplete && hasStoredAuthSession()) goToMainSite('/app');
+      if (cameFrom === 'main') return; // mrchikoo.com just sent us here: never bounce straight back
+      if (!isOnboardingComplete && hasStoredAuthSession()) goToMainSite('/app?from=learn');
     }
-  }, [isRestoringSession, sessionUser, isOnboardingComplete, isProfileReady, dataLoaded, showAITest, showWelcomeCinematic, view, currentPath]);
+  }, [isRestoringSession, sessionUser, isOnboardingComplete, isOnboardingConfirmedOnServer, isProfileReady, dataLoaded, showAITest, showWelcomeCinematic, view, currentPath]);
 
   // If visitor is browsing public SEO curriculum, features, or knowledge hub routes
   if (isSeoPath(currentPath)) {
@@ -3709,6 +3740,8 @@ function AppContent() {
       window.location.pathname.toLowerCase().replace(/\/+$/, '') === '/app' &&
       !!sessionUser &&
       isOnboardingComplete &&
+      isOnboardingConfirmedOnServer &&
+      INITIAL_HOST_HOP_FROM !== 'learn' &&
       !showAITest &&
       !showWelcomeCinematic &&
       new URLSearchParams(window.location.search).get('open') !== 'certificate' &&
