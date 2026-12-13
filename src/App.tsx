@@ -4135,7 +4135,7 @@ function AppContent() {
         </AnimatePresence>
 
         {/* Standard Bottom Navigation Bar (Mobile / Tablet Only) */}
-        <div className={`fixed bottom-4 left-4 right-4 sm:left-auto sm:right-auto sm:w-[360px] sm:mx-auto z-[399] transition-all duration-300 ${
+        <div style={{ bottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))' }} className={`fixed left-4 right-4 sm:left-auto sm:right-auto sm:w-[360px] sm:mx-auto z-[399] transition-all duration-300 ${
           isInBattleRecap || activeLesson || isPracticeActivityActive || activeCelebration || isQuestDetailsOpen || view === 'arena' || view === 'knowledge-arena' ? 'translate-y-20 opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'
         } pointer-events-none lg:hidden`}>
           {(() => {
@@ -4149,9 +4149,6 @@ function AppContent() {
                       ? 'bg-[#172033]/95 border-[rgba(226,232,240,0.14)] shadow-[0_8px_32px_rgba(0,0,0,0.45)]'
                       : 'bg-white/70 border-white/50 shadow-[0_8px_32px_rgba(0,0,0,0.1)]'
                 }`}
-                style={{
-                  paddingBottom: 'env(safe-area-inset-bottom, 0px)'
-                }}
               >
                 <div className="w-full max-w-md mx-auto h-[62px] grid grid-cols-6 items-stretch justify-items-center relative px-1">
               {/* 1. Home Button */}

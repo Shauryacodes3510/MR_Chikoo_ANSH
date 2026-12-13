@@ -82,7 +82,7 @@ const AutoRevisionPathNode = memo(function AutoRevisionPathNode({
       {isOpen && (
         <span
           className={`absolute rounded-full pointer-events-none animate-ping ${isChest ? 'bg-amber-400/35' : 'bg-violet-500/30'}`}
-          style={{ width: 58, height: 58, animationDuration: '1.8s' }}
+          style={{ width: 64, height: 64, animationDuration: '1.8s' }}
         />
       )}
       {isOpen && (
@@ -116,10 +116,10 @@ const AutoRevisionPathNode = memo(function AutoRevisionPathNode({
         style={{ WebkitTapHighlightColor: 'transparent' }}
       >
         {isChest ? (
-          <div className="relative w-[60px] h-[60px] flex items-center justify-center">
+          <div className="relative w-[88px] h-[84px] flex items-end justify-center">
             {/* Golden pedestal */}
             <div
-              className={`absolute inset-x-1 bottom-0 h-[22px] rounded-[50%] ${
+              className={`absolute inset-x-2 bottom-0 h-[26px] rounded-[50%] ${
                 isLocked ? 'bg-slate-300/80' : 'bg-gradient-to-b from-amber-300 to-amber-500'
               }`}
               style={{ boxShadow: isLocked ? 'none' : '0 4px 0 #b45309, 0 8px 16px rgba(245,158,11,0.35)' }}
@@ -128,21 +128,21 @@ const AutoRevisionPathNode = memo(function AutoRevisionPathNode({
               src="/Chest.webp"
               alt=""
               draggable={false}
-              className={`relative w-[58px] h-[58px] object-contain -translate-y-1.5 drop-shadow-[0_3px_4px_rgba(0,0,0,0.25)] transition-[filter,opacity] duration-300 ${
+              className={`relative w-[84px] h-[84px] object-contain -translate-y-2 drop-shadow-[0_3px_4px_rgba(0,0,0,0.25)] transition-[filter,opacity] duration-300 ${
                 isLocked ? 'grayscale opacity-55' : isDone ? 'opacity-90 saturate-[0.8]' : ''
               }`}
             />
           </div>
         ) : (
-          <div className="relative w-[58px] h-[58px]">
+          <div className="relative w-16 h-16">
             {/* 3D base */}
             <div
-              className={`absolute inset-0 rounded-[18px] translate-y-[5px] ${
+              className={`absolute inset-0 rounded-full translate-y-[5px] ${
                 isLocked ? 'bg-slate-400' : isDone ? 'bg-violet-800/80' : 'bg-violet-800'
               }`}
             />
             <div
-              className={`relative w-full h-full rounded-[18px] border-2 flex items-center justify-center overflow-hidden rotate-0 ${
+              className={`relative w-full h-full rounded-full border-2 flex items-center justify-center overflow-hidden rotate-0 ${
                 isLocked
                   ? 'bg-gradient-to-b from-slate-200 to-slate-300 border-white'
                   : isDone

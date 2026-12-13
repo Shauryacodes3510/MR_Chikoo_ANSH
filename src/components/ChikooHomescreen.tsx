@@ -1566,74 +1566,88 @@ function ChikooHomescreen({
       {/* PREMIUM COMPACT GAME-STYLE HEADER (EDGE-TO-EDGE) */}
       <div className="absolute top-0 left-0 w-full z-40 flex flex-col pointer-events-none">
         {/* Greeting Card - Stable persistent card with smooth color transition */}
+        {(() => {
+          // Per-unit theme: card gradient + matching text / divider / notes colours.
+          const isPink = visibleModuleIdx === 3;
+          const isAmber = visibleModuleIdx === 1 || visibleModuleIdx === 4;
+          const theme = isPink
+            ? {
+                bg: 'linear-gradient(135deg, rgba(251, 207, 232, 0.97), rgba(244, 114, 182, 0.92))',
+                border: '1px solid rgba(244, 114, 182, 0.7)',
+                shadow: 'inset 0 1.5px 3px rgba(255, 255, 255, 0.9), 0 5px 0 rgba(190, 24, 93, 0.55), 0 14px 30px rgba(219, 39, 119, 0.25)',
+                kicker: 'text-pink-950/80', title: 'text-pink-950', divider: 'bg-pink-900/20', notes: 'text-pink-950', notesHover: 'hover:bg-pink-900/10',
+              }
+            : isAmber
+              ? {
+                  bg: 'linear-gradient(135deg, rgba(254, 243, 199, 0.97), rgba(251, 191, 36, 0.92))',
+                  border: '1px solid rgba(252, 211, 77, 0.7)',
+                  shadow: 'inset 0 1.5px 3px rgba(255, 255, 255, 0.9), 0 5px 0 rgba(180, 83, 9, 0.5), 0 14px 30px rgba(245, 158, 11, 0.25)',
+                  kicker: 'text-amber-900/80', title: 'text-amber-950', divider: 'bg-amber-900/20', notes: 'text-amber-950', notesHover: 'hover:bg-amber-900/10',
+                }
+              : {
+                  bg: 'linear-gradient(135deg, rgba(16, 185, 129, 0.95), rgba(4, 120, 87, 0.92))',
+                  border: '1px solid rgba(255, 255, 255, 0.35)',
+                  shadow: 'inset 0 1.5px 3px rgba(255, 255, 255, 0.5), 0 5px 0 rgba(6, 78, 59, 0.7), 0 14px 30px rgba(4, 120, 87, 0.3)',
+                  kicker: 'text-emerald-100', title: 'text-white', divider: 'bg-black/20', notes: 'text-white', notesHover: 'hover:bg-white/10',
+                };
+          return (
         <div
           id="tour-welcome"
-          className="w-[calc(100%-20px)] max-w-lg rounded-[18px] px-3.5 py-2 flex items-center justify-between select-none overflow-visible min-h-[60px] mt-[52px] mx-auto relative group transition-all duration-300 pointer-events-auto"
-          style={{ 
-            background: visibleModuleIdx === 3
-              ? 'linear-gradient(135deg, rgba(251, 207, 232, 0.96), rgba(244, 114, 182, 0.88))'
-              : (visibleModuleIdx === 1 || visibleModuleIdx === 4)
-                ? 'linear-gradient(135deg, rgba(254, 243, 199, 0.96), rgba(251, 191, 36, 0.88))'
-                : 'linear-gradient(135deg, rgba(16, 185, 129, 0.92), rgba(4, 120, 87, 0.88))',
+          className="w-[calc(100%-20px)] max-w-lg rounded-[20px] flex items-stretch select-none overflow-visible min-h-[80px] mt-[68px] mx-auto relative group transition-all duration-300 pointer-events-auto"
+          style={{
+            background: theme.bg,
             backdropFilter: 'blur(28px) saturate(160%)',
             WebkitBackdropFilter: 'blur(28px) saturate(160%)',
-            border: visibleModuleIdx === 3
-              ? '1px solid rgba(244, 114, 182, 0.7)'
-              : (visibleModuleIdx === 1 || visibleModuleIdx === 4)
-                ? '1px solid rgba(252, 211, 77, 0.7)'
-                : '1px solid rgba(255, 255, 255, 0.35)',
-            boxShadow: visibleModuleIdx === 3
-              ? 'inset 0 1.5px 3px rgba(255, 255, 255, 0.9), 0 14px 36px rgba(219, 39, 119, 0.28)'
-              : (visibleModuleIdx === 1 || visibleModuleIdx === 4)
-                ? 'inset 0 1.5px 3px rgba(255, 255, 255, 0.9), 0 14px 36px rgba(245, 158, 11, 0.28)'
-                : 'inset 0 1.5px 3px rgba(255, 255, 255, 0.5), 0 14px 36px rgba(4, 120, 87, 0.38)'
+            border: theme.border,
+            boxShadow: theme.shadow,
           }}
         >
           {/* Glass Gloss Sheen Overlay */}
-          <div className="absolute inset-0 rounded-[18px] bg-gradient-to-b from-white/15 via-transparent to-black/15 pointer-events-none" />
-          {/* Left Column: Chikoo Character sticker */}
-          <img 
-            src={getUnitChikooImage(visibleModuleIdx, selectedWorldModules[visibleModuleIdx])}
-            alt={`Unit ${visibleModuleIdx + 1} Character`}
-            onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/heading_aibo.webp'; }}
-            className="h-14 w-auto object-contain pointer-events-none flex-shrink-0 mr-2.5 -my-2 drop-shadow-sm transition-transform duration-300"
-            referrerPolicy="no-referrer"
-          />
+          <div className="absolute inset-0 rounded-[20px] bg-gradient-to-b from-white/15 via-transparent to-black/10 pointer-events-none" />
 
-          {/* Right Column: Unit + Lesson Information, Lesson Title */}
-          <div className="flex flex-col text-left pr-1 flex-1 min-w-0 justify-center">
-            {/* 1. Unit + Lesson Information */}
-            <div className="flex items-center gap-x-2 leading-none mb-0.5">
-              <span className={`text-[10px] font-black tracking-wider uppercase transition-colors duration-200 ${visibleModuleIdx === 3 ? 'text-pink-950/90' : (visibleModuleIdx === 1 || visibleModuleIdx === 4) ? 'text-amber-900/90' : 'text-emerald-100'}`}>
+          {/* Left: Chikoo sticker + Unit/Lesson info + title */}
+          <div className="relative flex items-center flex-1 min-w-0 pl-3 pr-2 py-2.5">
+            <img
+              src={getUnitChikooImage(visibleModuleIdx, selectedWorldModules[visibleModuleIdx])}
+              alt={`Unit ${visibleModuleIdx + 1} Character`}
+              onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/heading_aibo.webp'; }}
+              className="h-[66px] w-auto object-contain pointer-events-none flex-shrink-0 mr-2.5 -my-3 drop-shadow-sm transition-transform duration-300"
+              referrerPolicy="no-referrer"
+            />
+            <div className="flex flex-col text-left flex-1 min-w-0 justify-center gap-1">
+              <span className={`text-[11.5px] font-black tracking-wider uppercase leading-none transition-colors duration-200 ${theme.kicker}`}>
                 {t('home.unit', 'Unit')} {visibleModuleIdx + 1} • {t('home.lesson', 'Lesson')} {Math.min(scrolledNumLessons, scrolledCompletedInModule + 1)} {t('home.of', 'of')} {scrolledNumLessons}
               </span>
+              <h1 className={`text-[18px] font-black leading-tight line-clamp-2 drop-shadow-2xs transition-colors duration-200 ${theme.title}`} title={unitCardsMetadata[visibleModuleIdx]?.title || "Exploring AI Horizons"}>
+                {unitCardsMetadata[visibleModuleIdx]?.title || "Exploring AI Horizons"}
+              </h1>
             </div>
-
-            {/* 2. Lesson Title */}
-            <h1 className={`text-[15px] font-black leading-tight truncate drop-shadow-2xs transition-colors duration-200 ${visibleModuleIdx === 3 ? 'text-pink-950' : (visibleModuleIdx === 1 || visibleModuleIdx === 4) ? 'text-amber-950' : 'text-white'}`} title={unitCardsMetadata[visibleModuleIdx]?.title || "Exploring AI Horizons"}>
-              {unitCardsMetadata[visibleModuleIdx]?.title || "Exploring AI Horizons"}
-            </h1>
           </div>
 
-          {/* 3. Unit Notes button (revision notes for the unit on screen) */}
+          {/* Right: Unit Notes, merged into the card in the unit's own colour (Duolingo-style guidebook segment) */}
           {visibleUnitNotes && (
-            <button
-              type="button"
-              id="tour-unit-notes"
-              onClick={(e) => {
-                e.stopPropagation();
-                soundManager.play('click');
-                setIsHomeNotesOpen(true);
-              }}
-              aria-label={t('home.unit_notes', 'Unit notes')}
-              title={t('home.unit_notes', 'Unit notes')}
-              className="relative z-10 shrink-0 ml-2 flex flex-col items-center justify-center gap-0.5 w-12 h-12 rounded-2xl bg-white/90 hover:bg-white text-slate-800 shadow-[0_3px_0_rgba(0,0,0,0.15)] active:translate-y-[2px] active:shadow-none transition-all cursor-pointer"
-            >
-              <NotebookPen size={20} strokeWidth={2.4} className="text-violet-600" />
-              <span className="text-[8.5px] font-black uppercase tracking-wider leading-none text-violet-600">{t('home.notes', 'Notes')}</span>
-            </button>
+            <>
+              <div className={`relative w-[2px] my-0 shrink-0 ${theme.divider}`} />
+              <button
+                type="button"
+                id="tour-unit-notes"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  soundManager.play('click');
+                  setIsHomeNotesOpen(true);
+                }}
+                aria-label={t('home.unit_notes', 'Unit notes')}
+                title={t('home.unit_notes', 'Unit notes')}
+                className={`relative z-10 shrink-0 w-[64px] flex flex-col items-center justify-center gap-1 rounded-r-[20px] ${theme.notes} ${theme.notesHover} active:brightness-95 transition-colors cursor-pointer`}
+              >
+                <NotebookPen size={24} strokeWidth={2.4} />
+                <span className="text-[9.5px] font-black uppercase tracking-wider leading-none">{t('home.notes', 'Notes')}</span>
+              </button>
+            </>
           )}
         </div>
+          );
+        })()}
       </div>
 
       {visibleUnitNotes && (
@@ -1656,7 +1670,7 @@ function ChikooHomescreen({
           scrollBehavior: 'smooth'
         }}
       >
-        <div className="relative min-h-full w-full pb-28 pt-[120px] sm:pt-[175px] isolate">
+        <div className="relative min-h-full w-full pb-28 pt-[158px] sm:pt-[190px] isolate">
           {/* DYNAMIC BIOME BACKGROUND SYSTEM */}
           {/* Independent solid world backdrop layer: ensures 100% identical artwork in both light & dark themes */}
           <div className="absolute inset-0 bg-white dark:bg-[#191919] pointer-events-none -z-10" />
