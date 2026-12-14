@@ -4,27 +4,22 @@
  * Framer Motion frame rates, CSS effects, and particle density.
  */
 
+import { isPerfLite } from './perfMode';
+
+/**
+ * Same decision as html.perf-lite (src/lib/perfMode.ts): phones / touch narrow screens,
+ * Android app, <= 4 cores, <= 4 GB memory (when reported), prefers-reduced-motion.
+ * Honours the localStorage 'chikoo_perf' = 'full' | 'lite' override.
+ */
 export const isLowEndDevice = (): boolean => {
   if (typeof window === 'undefined') return false;
-  
-  const nav = window.navigator as any;
-  const isReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
-  if (isReducedMotion) return true;
-
-  // Check hardware concurrency (CPU cores)
-  const cores = nav.hardwareConcurrency || 4;
-  // Check device memory in GB (Chrome/Edge/Opera only)
-  const memory = nav.deviceMemory || 4;
-  // Check mobile user agent or small screen with touch
-  const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(nav.userAgent);
-  const isSmallScreen = window.innerWidth <= 768;
-
-  return cores <= 4 || memory <= 4 || (isMobile && isSmallScreen && (cores <= 6));
+  return isPerfLite();
 };
 
 export const getParticleLimit = (defaultCount: number): number => {
   if (isLowEndDevice()) {
-    return Math.max(8, Math.floor(defaultCount * 0.35));
+    // never more than asked for (small counts stay as they are)
+    return Math.min(defaultCount, Math.max(6, Math.floor(defaultCount * 0.35)));
   }
   return defaultCount;
 };

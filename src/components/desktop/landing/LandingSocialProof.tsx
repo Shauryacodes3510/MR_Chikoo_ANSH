@@ -66,7 +66,7 @@ export const LandingSocialProof: React.FC = () => {
               className="absolute bottom-0 left-0 lg:left-[-20px] w-[240px] aspect-[4/5] z-20 rounded-[2rem] overflow-hidden shadow-2xl ring-8 ring-white/60"
             >
               <img
-                src="/hand chikoo.png"
+                src="/hand chikoo.webp"
                 alt="Chikoo Interface"
                 className="w-full h-full object-cover"
               />

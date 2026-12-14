@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, ReactNode } from 'react';
+import { createContext, useContext, useMemo, useState, ReactNode } from 'react';
 
 type ViewType = 'home' | 'leaderboard' | 'quests' | 'profile' | 'challenges' | 'practice' | 'rewards_store' | 'knowledge-arena' | 'arena';
 
@@ -11,9 +11,10 @@ const NavigationContext = createContext<NavigationContextType | undefined>(undef
 
 export function NavigationProvider({ children }: { children: ReactNode }) {
   const [view, setView] = useState<ViewType>('home');
+  const value = useMemo(() => ({ view, setView }), [view]);
 
   return (
-    <NavigationContext.Provider value={{ view, setView }}>
+    <NavigationContext.Provider value={value}>
       {children}
     </NavigationContext.Provider>
   );

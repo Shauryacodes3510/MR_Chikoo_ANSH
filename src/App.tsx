@@ -10,13 +10,14 @@ import { LessonProvider } from './features/student/context/LessonContext';
 import Header from './components/Header';
 import SplashScreen from './components/SplashScreen';
 import ChikooReachingLoader from './components/ChikooReachingLoader';
-import LearningPath from './components/LearningPath';
 import ErrorBoundary from './components/ErrorBoundary';
 import ErrorView from './components/ui/ErrorView';
 import ChestIcon from './components/ui/ChestIcon';
 import ChikooHomescreen from './components/ChikooHomescreen';
-import ConfettiEffect from './components/ConfettiEffect';
-import LessonTransition from './components/LessonTransition';
+// Lesson-open transition (+ its theme layers / warp loader): not needed for the home screen's
+// first paint. Prefetched in idle time below so the first lesson tap doesn't wait on it.
+const loadLessonTransition = () => import('./components/LessonTransition');
+const LessonTransition = lazy(loadLessonTransition);
 import PWAInstallPrompt from './components/PWAInstallPrompt';
 import { biomeChannel } from './lib/biomeChannel';
 import { bootMark, bootMeasure, bootSummary } from './lib/bootMetrics';
@@ -58,10 +59,13 @@ const CertificatePaywallScreen = lazy(() => import('./components/certificate/Cer
 const InvitePage = lazy(() => import('./features/invite/InvitePage'));
 const StaffDashboardPage = lazy(() => import('./features/hierarchy/StaffDashboardPage'));
 import { inviteTokenFromPath, readPendingInviteToken } from './features/invite/pendingInvite';
-import { DesktopLeftSidebar } from './components/desktop/DesktopLeftSidebar';
-import { DesktopRightPanel } from './components/desktop/DesktopRightPanel';
+// Desktop side panels are hidden below `lg` (the phone column), so load them only on wide screens.
+const DesktopLeftSidebar = lazy(() => import('./components/desktop/DesktopLeftSidebar').then(m => ({ default: m.DesktopLeftSidebar })));
+const DesktopRightPanel = lazy(() => import('./components/desktop/DesktopRightPanel').then(m => ({ default: m.DesktopRightPanel })));
+import { useMediaQuery, LG_MEDIA_QUERY } from './hooks/useMediaQuery';
 import { generateSpinReference, rpcSyncEnergy, rpcAdjustEnergy } from './lib/supabaseRewards';
-import SeoPageRouter from './components/seo/SeoPageRouter';
+// Public SEO/legal pages (+ seoRegistry) are only needed on those routes.
+const SeoPageRouter = lazy(() => import('./components/seo/SeoPageRouter'));
 import { schoolService, School } from './lib/schoolService';
 import { useLearningPathsAndPacksQuery } from './hooks/useLearningPathsAndPacksQuery';
 import { useNetworkStatus } from './hooks/useNetworkStatus';
@@ -112,8 +116,13 @@ import { progressService } from './lib/progressService';
 
 /** ?from=main|learn on the first URL of this page load: set when the other host just redirected here. */
 const INITIAL_HOST_HOP_FROM = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('from') : null;
-import { DailyStreakAnimation } from './components/DailyStreakAnimation';
-import { AppExitConfirmationModal } from './components/AppExitConfirmationModal';
+// Modals/overlays that are never visible at first paint: loaded on demand (prefetched when idle).
+const loadDailyStreakAnimation = () => import('./components/DailyStreakAnimation');
+const loadAppExitConfirmationModal = () => import('./components/AppExitConfirmationModal');
+const loadConfettiEffect = () => import('./components/ConfettiEffect');
+const DailyStreakAnimation = lazy(() => loadDailyStreakAnimation().then(m => ({ default: m.DailyStreakAnimation })));
+const AppExitConfirmationModal = lazy(() => loadAppExitConfirmationModal().then(m => ({ default: m.AppExitConfirmationModal })));
+const ConfettiEffect = lazy(loadConfettiEffect);
 import { useAppBackNavigation } from './features/student/hooks/useAppBackNavigation';
 import { rewardService } from './lib/rewardService';
 import { getISTDateString, isSameISTDay } from './lib/questConfig';
@@ -143,6 +152,13 @@ captureDuelInviteFromUrl();
 import { isAutoRevisionNodeId, loadAutoRevisionLesson, parseAutoRevisionNodeId, TREASURE_CHEST_BONUS_COOKIES } from './lib/autoRevisionNodes';
 
 const REGEN_TIME_PER_UNIT = 60 * 60 * 1000; // 1 hour per energy unit
+/** Fields that show up in the UI; `joinedDate` etc. are ignored so identical refetches don't re-render. */
+function leaderboardSignature(entries: LeaderboardEntry[]): string {
+  return entries
+    .map(e => `${e.id}|${e.name}|${e.xp}|${e.weekly_xp ?? ''}|${e.rank}|${e.isCurrentUser ? 1 : 0}|${e.avatar ?? ''}|${e.streak ?? ''}`)
+    .join('\n');
+}
+const ENERGY_SYNC_MIN_GAP_MS = 30 * 1000; // at most one energy-sync RPC per 30s
 const ENERGY_GAIN_REWARD = 5;
 const COST_PER_QUESTION = 1;
 const REFILL_GEM_COST = 500;
@@ -369,6 +385,11 @@ function AppContent() {
   useEffect(() => {
     const prewarmChunks = () => {
       import('./components/LessonSession');
+      loadLessonTransition().catch(() => {});
+      // Small on-demand overlays: fetch now so they open instantly later (Android back, streak, confetti).
+      loadAppExitConfirmationModal().catch(() => {});
+      loadDailyStreakAnimation().catch(() => {});
+      loadConfettiEffect().catch(() => {});
     };
     if (typeof window !== 'undefined') {
       if ('requestIdleCallback' in window) {
@@ -590,8 +611,16 @@ function AppContent() {
   // Merge standard curriculum lessons, challenges, treasures, and boss battles into a continuous adventure list
   const adventureModules = useMemo(() => {
     return AI_CURRICULUM.map(m => {
-      const lessons = getAdventureNodesForModule(m, dbLearningPaths[m.id], challengePacks, puzzlePacks);
-      assertUniqueKeys(lessons, l => l.id, `AdventureModule(${m.id})`);
+      const rawLessons = getAdventureNodesForModule(m, dbLearningPaths[m.id], challengePacks, puzzlePacks);
+      assertUniqueKeys(rawLessons, l => l.id, `AdventureModule(${m.id})`);
+      // Keep the first node per id: repeated ids render as duplicate React keys on the path.
+      const seenLessonIds = new Set<string>();
+      const lessons = rawLessons.filter(l => {
+        if (!l?.id) return true;
+        if (seenLessonIds.has(l.id)) return false;
+        seenLessonIds.add(l.id);
+        return true;
+      });
       return {
         ...m,
         lessons
@@ -615,6 +644,7 @@ function AppContent() {
   const energyRef = useRef<number>(MAX_ENERGY);
   energyRef.current = energy;
   const energySyncingRef = useRef(false);
+  const lastEnergySyncAttemptRef = useRef(0);
   const [accuracy, setAccuracy] = useState(1.0); // Default to 100%
   const [completedLessons, setCompletedLessons] = useState<string[]>(() => {
     return getStoredCompletedLessonIds(null);
@@ -663,6 +693,18 @@ function AppContent() {
   const [isWheelSpinning, setIsWheelSpinning] = useState(false);
   const [showEnergyRefillModal, setShowEnergyRefillModal] = useState(false);
   const [showDailyStreakAnimation, setShowDailyStreakAnimation] = useState(false);
+  // Stable openers so memoized children (DesktopRightPanel) don't re-render on every App render.
+  const openCookieWheelModal = useCallback(() => setShowCookieWheelModal(true), []);
+  const openEnergyRefillModal = useCallback(() => setShowEnergyRefillModal(true), []);
+  // Stable: ConfettiEffect restarts its burst whenever onComplete's identity changes.
+  const hideGlobalConfetti = useCallback(() => setShowGlobalConfetti(false), []);
+  // Desktop side panels are `hidden` below lg; only mount (and load) them on wide screens.
+  const isLargeScreen = useMediaQuery(LG_MEDIA_QUERY);
+  // Home's "current lesson" id: computed once per data change instead of on every App render.
+  const homeCurrentLessonId = useMemo(() => {
+    const flat = adventureModules.flatMap(m => m.lessons || []);
+    return flat[getActiveLessonIdx(flat, completedLessons)]?.id || flat[0]?.id || '';
+  }, [adventureModules, completedLessons]);
 
   useEffect(() => {
     const handleTestStreakEvent = () => {
@@ -1132,7 +1174,9 @@ function AppContent() {
             : entry
         );
         next.sort((a, b) => b.xp - a.xp);
-        return next.map((e, idx) => ({ ...e, rank: idx + 1 }));
+        const ranked = next.map((e, idx) => ({ ...e, rank: idx + 1 }));
+        // Profile updates fire often; keep the same array (no re-render) when nothing visible changed.
+        return leaderboardSignature(ranked) === leaderboardSignature(prev) ? prev : ranked;
       });
     });
     return unsubscribe;
@@ -1582,7 +1626,16 @@ function AppContent() {
           }
 
           let foundMe = false;
-          let mapped: LeaderboardEntry[] = leaderboardRes.entries.map((entry) => {
+          // Drop repeated ids (they caused duplicate React keys in leaderboard lists).
+          const seenIds = new Set<string>();
+          const uniqueEntries = leaderboardRes.entries.filter((entry) => {
+            const id = String(entry.id ?? '');
+            if (!id) return true;
+            if (seenIds.has(id)) return false;
+            seenIds.add(id);
+            return true;
+          });
+          let mapped: LeaderboardEntry[] = uniqueEntries.map((entry) => {
             const isMe = Boolean(
               entry.isCurrentUser ||
               (currentProfile?.id && entry.id === currentProfile.id) ||
@@ -1622,7 +1675,9 @@ function AppContent() {
           mapped.sort((a, b) => b.xp - a.xp);
           mapped = mapped.map((m, idx) => ({ ...m, rank: idx + 1 }));
 
-          setWeeklyLeaderboard(mapped);
+          // Only update state (and re-render the app) when the visible board actually changed.
+          const sig = leaderboardSignature(mapped);
+          setWeeklyLeaderboard(prev => (leaderboardSignature(prev) === sig ? prev : mapped));
           try {
             localStorage.setItem('CHIKOO_CACHED_LEADERBOARD', JSON.stringify(mapped));
           } catch {}
@@ -1664,11 +1719,17 @@ function AppContent() {
 
     // Setup real-time postgres changes subscription on the public.profiles table
     let channel: any = null;
+    let realtimeRefreshTimer: ReturnType<typeof setTimeout> | null = null;
     if (isSupabaseConfigured && supabase) {
       channel = supabase
         .channel('profiles-realtime-leaderboard')
         .on('postgres_changes', { event: '*', schema: 'public', table: 'profiles' }, () => {
-          loadRealtimeLeaderboard(true);
+          // Any student's profile change fires this: coalesce bursts into one refetch.
+          if (realtimeRefreshTimer) clearTimeout(realtimeRefreshTimer);
+          realtimeRefreshTimer = setTimeout(() => {
+            realtimeRefreshTimer = null;
+            if (isMounted) loadRealtimeLeaderboard(true);
+          }, 1500);
         })
         .subscribe();
     }
@@ -1682,6 +1743,7 @@ function AppContent() {
       isMounted = false;
       clearInterval(fallbackInterval);
       if (resetTimer) clearTimeout(resetTimer);
+      if (realtimeRefreshTimer) clearTimeout(realtimeRefreshTimer);
       window.removeEventListener('focus', handleRefresh);
       window.removeEventListener('chikooRewardGranted', handleRefresh);
       window.removeEventListener('chikooProfileUpdated', handleRefresh);
@@ -1710,7 +1772,7 @@ function AppContent() {
           const record = payload.new as any;
           
           if (record && record.status === 'completed') {
-            console.log("🎉 Challenge Completed Event Intercepted!", record);
+            console.log("🎉 Challenge Completed Event Intercepted!", record?.challenge_id);
             
             const isMyProgress = profileId && record.user_id === profileId;
             const challengeId = record.challenge_id || '';
@@ -1869,7 +1931,8 @@ function AppContent() {
             : entry
         );
         next.sort((a, b) => b.xp - a.xp);
-        return next.map((e, idx) => ({ ...e, rank: idx + 1 }));
+        const ranked = next.map((e, idx) => ({ ...e, rank: idx + 1 }));
+        return leaderboardSignature(ranked) === leaderboardSignature(prev) ? prev : ranked;
       });
     }
   };
@@ -1915,7 +1978,8 @@ function AppContent() {
       });
       if (!updated) return prev;
       next.sort((a, b) => b.xp - a.xp);
-      return next.map((e, idx) => ({ ...e, rank: idx + 1 }));
+      const ranked = next.map((e, idx) => ({ ...e, rank: idx + 1 }));
+      return leaderboardSignature(ranked) === leaderboardSignature(prev) ? prev : ranked;
     });
   }, [weeklyXp, dataLoaded]);
 
@@ -2003,6 +2067,9 @@ function AppContent() {
     const checkEnergy = () => {
       const timePassed = Date.now() - lastEnergyRefill;
       if (timePassed < REGEN_TIME_PER_UNIT || energySyncingRef.current) return;
+      // If the server answers with an unchanged refill time, don't hit the RPC again every 2.5s.
+      if (Date.now() - lastEnergySyncAttemptRef.current < ENERGY_SYNC_MIN_GAP_MS) return;
+      lastEnergySyncAttemptRef.current = Date.now();
       energySyncingRef.current = true;
       rpcSyncEnergy().then(res => {
         if (res.success) {
@@ -2296,7 +2363,6 @@ function AppContent() {
     const rawTargetId = (lessonId || '').trim();
     const cleanTargetId = rawTargetId.toLowerCase();
 
-    console.log(`[handleLessonSelect] --------------------------------------------------`);
     console.log(`[handleLessonSelect] Node clicked with ID: "${rawTargetId}"`);
     console.log(`[handleLessonSelect] User session: "${sessionUser || 'guest'}" | Current Energy: ${energy} | Completed Lessons Count: ${completedLessons.length}`);
 
@@ -2589,7 +2655,7 @@ function AppContent() {
     }
   }, [sessionUser, activeLesson?.title, saveProfileUpdates]);
 
-  const refillEnergy = async () => {
+  const refillEnergy = useCallback(async () => {
     try {
       if (gems < REFILL_GEM_COST) {
         soundManager.play('incorrect');
@@ -2614,7 +2680,17 @@ function AppContent() {
       console.error("Error refilling energy:", err);
       setShowEnergyRefillModal(false);
     }
-  };
+  }, [gems, sessionUser]);
+
+  // Stable props for the memoized <Header/> (it ignores nextChargingIn's exact value, so only
+  // refresh it when energy state changes instead of on every App render).
+  const headerNextEnergyIn = useMemo(() => nextEnergyIn,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [energy, lastEnergyRefill]);
+  const handleHeaderProfileClick = useCallback(() => {
+    setView('profile');
+    soundManager.play('click');
+  }, [setView]);
 
   // Play the queued daily streak celebration once the lesson flow is over and the home screen is
   // showing (after the reward cookies had time to fly into the HUD). If it was already shown
@@ -3194,7 +3270,7 @@ function AppContent() {
               bookmarkedLessons={bookmarkedLessons}
               onToggleBookmark={handleToggleBookmark}
               onLessonSelect={handleLessonSelect}
-              currentLessonId={(() => { const flat = adventureModules.flatMap(m => m.lessons || []); return flat[getActiveLessonIdx(flat, completedLessons)]?.id || flat[0]?.id || ''; })()}
+              currentLessonId={homeCurrentLessonId}
               setView={setView}
               modules={adventureModules}
               isAdmin={isDbAdmin}
@@ -3476,6 +3552,7 @@ function AppContent() {
         className="fixed inset-0 w-full h-full bg-[#FAF9F5] text-slate-800 selection:bg-amber-400 selection:text-slate-900 overflow-y-auto overflow-x-hidden overscroll-y-contain z-10"
         style={{ WebkitOverflowScrolling: 'touch' }}
       >
+        <Suspense fallback={null}>
         <SeoPageRouter
           dynamicModules={adventureModules.length > 0 ? adventureModules : AI_CURRICULUM}
           onLaunchApp={(target) => {
@@ -3493,6 +3570,7 @@ function AppContent() {
             }
           }}
         />
+        </Suspense>
       </div>
     );
   }
@@ -3885,6 +3963,8 @@ function AppContent() {
                   : 'bg-white ambient-ai-gradient sm:border-slate-200/50'
           }`}>
             {/* 1. DESKTOP LEFT SIDEBAR (ALWAYS OPEN ON DESKTOP) */}
+            {isLargeScreen && (
+            <Suspense fallback={<div className="hidden lg:flex lg:w-64 xl:w-72 shrink-0" />}>
             <DesktopLeftSidebar
               view={view}
               setView={setView}
@@ -3902,11 +3982,17 @@ function AppContent() {
               onVisitLanding={() => navigateTo('/')}
               className="hidden lg:flex lg:w-64 xl:w-72 shrink-0"
             />
+            </Suspense>
+            )}
 
             {/* 2. CENTER STAGE (HERO LEARNING PATH / ACTIVE VIEW) */}
             <div className="flex-1 min-w-0 h-full flex flex-col relative overflow-hidden">
               {!activeLesson && <CelebrationOverlay />}
-              <ConfettiEffect active={showGlobalConfetti} onComplete={() => setShowGlobalConfetti(false)} />
+              {showGlobalConfetti && (
+                <Suspense fallback={null}>
+                  <ConfettiEffect active={showGlobalConfetti} onComplete={hideGlobalConfetti} />
+                </Suspense>
+              )}
               {view === 'home' && <Snowfall />}
               
               <motion.div 
@@ -4000,14 +4086,11 @@ function AppContent() {
               gems={gems}
               rank={userRank}
               charging={energy} 
-              nextChargingIn={nextEnergyIn} 
+              nextChargingIn={headerNextEnergyIn} 
               onRefillRequest={refillEnergy}
               isRegenerating={isRegeneratingEnergy}
               avatarId={selectedAvatarId}
-              onProfileClick={() => {
-                setView('profile');
-                soundManager.play('click');
-              }}
+              onProfileClick={handleHeaderProfileClick}
               streak={streak}
               isPracticeView={(view as string) === 'practice'}
               activeRankName={activeRank.name}
@@ -4094,8 +4177,8 @@ function AppContent() {
           {/* Cinematic Game-Style Cloud Transition */}
           <AnimatePresence>
             {loadingLesson && (
+              <Suspense key={`loading_${loadingLesson.id}`} fallback={null}>
               <LessonTransition
-                key={`loading_${loadingLesson.id}`}
                 lessonId={loadingLesson.id}
                 lesson={loadingLesson}
                 onReady={(fullLesson) => {
@@ -4109,6 +4192,7 @@ function AppContent() {
                   setLoadingLesson(null);
                 }}
               />
+              </Suspense>
             )}
           </AnimatePresence>
 
@@ -4434,7 +4518,8 @@ function AppContent() {
       </div>
 
       {/* 3. DESKTOP RIGHT SIDEBAR (REWARDS + QUESTS ON HOME SCREEN) */}
-      {(view === 'home' || view === 'leaderboard') && (
+      {isLargeScreen && (view === 'home' || view === 'leaderboard') && (
+        <Suspense fallback={<div className="hidden lg:flex lg:w-[320px] xl:w-[360px] shrink-0" />}>
         <DesktopRightPanel
           gems={gems}
           streak={streak}
@@ -4450,10 +4535,11 @@ function AppContent() {
           onClaimGems={handleClaimGems}
           onClaimChest={handleClaimDailyChest}
           setView={setView}
-          onOpenCookieWheel={() => setShowCookieWheelModal(true)}
-          onRefillEnergy={() => setShowEnergyRefillModal(true)}
+          onOpenCookieWheel={openCookieWheelModal}
+          onRefillEnergy={openEnergyRefillModal}
           className="hidden lg:flex lg:w-[320px] xl:w-[360px] shrink-0"
         />
+        </Suspense>
       )}
 
       {/* Lucky Cookie Wheel Modal */}
@@ -4600,6 +4686,7 @@ function AppContent() {
 
       {/* Daily Streak Celebration Animation Modal */}
       {showDailyStreakAnimation && (
+        <Suspense fallback={null}>
           <DailyStreakAnimation
           streakCount={Math.max(1, streak)}
           onClose={() => {
@@ -4620,15 +4707,20 @@ function AppContent() {
             }
           }}
         />
+        </Suspense>
       )}
 
       {/* Android Hardware Back & In-App Exit Confirmation Modal */}
-      <AppExitConfirmationModal
-        isOpen={showExitModal}
-        streak={streak}
-        onStay={handleStay}
-        onExit={handleConfirmExit}
-      />
+      {showExitModal && (
+        <Suspense fallback={null}>
+          <AppExitConfirmationModal
+            isOpen={showExitModal}
+            streak={streak}
+            onStay={handleStay}
+            onExit={handleConfirmExit}
+          />
+        </Suspense>
+      )}
 
     </div>
         </>

@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap");
+/* Dancing Script (with Inter + Nunito) loads non-blocking from index.html (media="print" onload swap). */
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -1075,4 +1075,203 @@ html.dark ::-webkit-scrollbar-thumb:hover {
   .opt-fx-press:not(:disabled):active {
     translate: none;
   }
+}
+
+
+/* ==========================================================================
+   PERF LITE (html.perf-lite, set by src/lib/perfMode.ts on phones, the Android
+   app, <=4 cores / <=4 GB, or reduced motion). Full mode is untouched.
+   ========================================================================== */
+
+/* 1. No backdrop-filter anywhere (the single most expensive effect on cheap GPUs).
+      Beats Tailwind backdrop-blur-*, .glass-* (!important) and inline backdropFilter styles. */
+html.perf-lite *,
+html.perf-lite *::before,
+html.perf-lite *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* 2. Keep glass panels readable without the blur: lay a tint over their translucent background.
+      Only elements that had a backdrop blur, only translucent backgrounds, never ones with a
+      gradient/url background-image (inline style backgrounds win over this anyway). */
+html.perf-lite [class*="backdrop-blur"]:is(
+    [class^="bg-white/6"],
+    [class*=" bg-white/6"],
+    [class^="bg-white/7"],
+    [class*=" bg-white/7"],
+    [class^="bg-white/8"],
+    [class*=" bg-white/8"],
+    [class^="bg-white/9"],
+    [class*=" bg-white/9"],
+    [class^="bg-white/[0.6"],
+    [class*=" bg-white/[0.6"],
+    [class^="bg-white/[0.7"],
+    [class*=" bg-white/[0.7"],
+    [class^="bg-white/[0.8"],
+    [class*=" bg-white/[0.8"],
+    [class^="bg-white/[0.9"],
+    [class*=" bg-white/[0.9"],
+    [class^="bg-slate-50/6"],
+    [class*=" bg-slate-50/6"],
+    [class^="bg-slate-50/7"],
+    [class*=" bg-slate-50/7"],
+    [class^="bg-slate-50/8"],
+    [class*=" bg-slate-50/8"],
+    [class^="bg-slate-50/9"],
+    [class*=" bg-slate-50/9"],
+    [class^="bg-blue-50/6"],
+    [class*=" bg-blue-50/6"],
+    [class^="bg-blue-50/7"],
+    [class*=" bg-blue-50/7"],
+    [class^="bg-blue-50/8"],
+    [class*=" bg-blue-50/8"],
+    [class^="bg-blue-50/9"],
+    [class*=" bg-blue-50/9"],
+    [class^="bg-sky-50/6"],
+    [class*=" bg-sky-50/6"],
+    [class^="bg-sky-50/7"],
+    [class*=" bg-sky-50/7"],
+    [class^="bg-sky-50/8"],
+    [class*=" bg-sky-50/8"],
+    [class^="bg-sky-50/9"],
+    [class*=" bg-sky-50/9"],
+    [class^="bg-purple-50/6"],
+    [class*=" bg-purple-50/6"],
+    [class^="bg-purple-50/7"],
+    [class*=" bg-purple-50/7"],
+    [class^="bg-purple-50/8"],
+    [class*=" bg-purple-50/8"],
+    [class^="bg-purple-50/9"],
+    [class*=" bg-purple-50/9"],
+    [class^="bg-amber-50/6"],
+    [class*=" bg-amber-50/6"],
+    [class^="bg-amber-50/7"],
+    [class*=" bg-amber-50/7"],
+    [class^="bg-amber-50/8"],
+    [class*=" bg-amber-50/8"],
+    [class^="bg-amber-50/9"],
+    [class*=" bg-amber-50/9"]
+  ):not([class*="bg-gradient"]):not([class*="bg-linear"]):not([class*="bg-radial"]):not([class*="bg-conic"]):not([class*="bg-[url"]) {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55));
+}
+/* Same light panels in dark mode, when they switch to a dark background. */
+html.perf-lite.dark [class*="backdrop-blur"][class*="dark:bg-"]:is(
+    [class^="bg-white/6"],
+    [class*=" bg-white/6"],
+    [class^="bg-white/7"],
+    [class*=" bg-white/7"],
+    [class^="bg-white/8"],
+    [class*=" bg-white/8"],
+    [class^="bg-white/9"],
+    [class*=" bg-white/9"],
+    [class^="bg-white/[0.6"],
+    [class*=" bg-white/[0.6"],
+    [class^="bg-white/[0.7"],
+    [class*=" bg-white/[0.7"],
+    [class^="bg-white/[0.8"],
+    [class*=" bg-white/[0.8"],
+    [class^="bg-white/[0.9"],
+    [class*=" bg-white/[0.9"],
+    [class^="bg-slate-50/6"],
+    [class*=" bg-slate-50/6"],
+    [class^="bg-slate-50/7"],
+    [class*=" bg-slate-50/7"],
+    [class^="bg-slate-50/8"],
+    [class*=" bg-slate-50/8"],
+    [class^="bg-slate-50/9"],
+    [class*=" bg-slate-50/9"],
+    [class^="bg-blue-50/6"],
+    [class*=" bg-blue-50/6"],
+    [class^="bg-blue-50/7"],
+    [class*=" bg-blue-50/7"],
+    [class^="bg-blue-50/8"],
+    [class*=" bg-blue-50/8"],
+    [class^="bg-blue-50/9"],
+    [class*=" bg-blue-50/9"],
+    [class^="bg-sky-50/6"],
+    [class*=" bg-sky-50/6"],
+    [class^="bg-sky-50/7"],
+    [class*=" bg-sky-50/7"],
+    [class^="bg-sky-50/8"],
+    [class*=" bg-sky-50/8"],
+    [class^="bg-sky-50/9"],
+    [class*=" bg-sky-50/9"],
+    [class^="bg-purple-50/6"],
+    [class*=" bg-purple-50/6"],
+    [class^="bg-purple-50/7"],
+    [class*=" bg-purple-50/7"],
+    [class^="bg-purple-50/8"],
+    [class*=" bg-purple-50/8"],
+    [class^="bg-purple-50/9"],
+    [class*=" bg-purple-50/9"],
+    [class^="bg-amber-50/6"],
+    [class*=" bg-amber-50/6"],
+    [class^="bg-amber-50/7"],
+    [class*=" bg-amber-50/7"],
+    [class^="bg-amber-50/8"],
+    [class*=" bg-amber-50/8"],
+    [class^="bg-amber-50/9"],
+    [class*=" bg-amber-50/9"]
+  ):not([class*="bg-gradient"]):not([class*="bg-linear"]):not([class*="bg-radial"]):not([class*="bg-conic"]):not([class*="bg-[url"]) {
+  background-image: linear-gradient(rgba(25, 25, 25, 0.5), rgba(25, 25, 25, 0.5));
+}
+/* Dark scrims / badges: a touch darker so the unblurred background behind stays calm. */
+html.perf-lite [class*="backdrop-blur"]:is(
+    [class^="bg-black/"],
+    [class*=" bg-black/"],
+    [class^="bg-slate-900/"],
+    [class*=" bg-slate-900/"],
+    [class^="bg-slate-950/"],
+    [class*=" bg-slate-950/"],
+    [class^="bg-gray-900/"],
+    [class*=" bg-gray-900/"],
+    [class^="bg-purple-900/"],
+    [class*=" bg-purple-900/"],
+    [class^="bg-purple-950/"],
+    [class*=" bg-purple-950/"]
+  ):not([class*="bg-gradient"]):not([class*="bg-linear"]):not([class*="bg-radial"]):not([class*="bg-conic"]):not([class*="bg-[url"]) {
+  background-image: linear-gradient(rgba(2, 6, 23, 0.16), rgba(2, 6, 23, 0.16));
+}
+html.perf-lite:not(.dark) .glass-panel,
+html.perf-lite:not(.dark) .glass-dock {
+  background: rgba(255, 255, 255, 0.96) !important;
+}
+html.perf-lite:not(.dark) .glass-badge {
+  background: rgba(248, 250, 252, 0.98) !important;
+}
+
+/* 3. Decorative CSS loops that repaint or re-layout every frame. Spinners, skeleton pulses and
+      transform-only bobs are left alone (they run on the compositor). */
+html.perf-lite .animate-env-shimmer-sweep,   /* animates `left` -> layout every frame */
+html.perf-lite .shimmer-text-ai {            /* animates background-position on text -> paint */
+  animation: none !important;
+}
+html.perf-lite .animate-env-shimmer-sweep {
+  opacity: 0;
+}
+@keyframes perf-lite-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+html.perf-lite .animate-env-breathe-slow {  /* same breathing, without the per-frame brightness filter */
+  animation-name: perf-lite-breathe;
+}
+
+/* 4. Reduced motion (html.perf-reduced): no infinite decorative CSS loops at all. Loaders keep spinning. */
+html.perf-reduced .animate-env-rotate-clockwise,
+html.perf-reduced .animate-env-rotate-counter,
+html.perf-reduced .animate-env-breathe-slow,
+html.perf-reduced .animate-float,
+html.perf-reduced .animate-float-reverse,
+html.perf-reduced .animate-wiggle,
+html.perf-reduced .animate-pulse-subtle,
+html.perf-reduced .animate-bounce,
+html.perf-reduced .node-pulse,
+html.perf-reduced .shimmer-effect,
+html.perf-reduced .shimmer-premium,
+html.perf-reduced .chikoo-flame-glow,
+html.perf-reduced .chikoo-badge-shine::after,
+html.perf-reduced .shine::after {
+  animation: none !important;
 }

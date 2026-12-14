@@ -9,6 +9,15 @@ export default defineConfig(({mode}) => {
   const env = loadEnv(mode, '.', '');
   return {
     plugins: [react(), tailwindcss()],
+    // Production only: strip console.log/info/debug/trace calls and `debugger`
+    // statements during minification (console.error/warn are kept for crash
+    // reports). Dev builds are untouched.
+    esbuild: mode === 'production'
+      ? {
+          pure: ['console.log', 'console.info', 'console.debug', 'console.trace'],
+          drop: ['debugger'],
+        }
+      : undefined,
     define: {
       'process.env.APP_URL': JSON.stringify(env.APP_URL || ''),
       'process.env.VITE_API_URL': JSON.stringify(env.VITE_API_URL || env.APP_URL || ''),

@@ -1,7 +1,9 @@
-import React, { useState, useMemo, useEffect, useCallback, memo } from 'react';
+import React, { useState, useMemo, useEffect, useCallback, memo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Check, Sparkles, Flame, Calendar, Zap, ChevronRight } from 'lucide-react';
 import { soundManager } from '../lib/sounds';
+import { useDecorativeLoop } from '../hooks/useDecorativeLoop';
+import { isPerfLite } from '../lib/perfMode';
 import {
   fetchUserDailyActivityRecords,
   subscribeToUserDailyActivity,
@@ -45,29 +47,34 @@ export const AnimatedFireFlame = memo(function AnimatedFireFlame({
   size?: 'sm' | 'md' | 'lg';
 }) {
   const dimensions = size === 'sm' ? 'w-5 h-5' : size === 'lg' ? 'w-11 h-11' : 'w-8 h-8 sm:w-9 sm:h-9';
+  // Idle flicker only while on screen (never under reduced motion). The per-path SVG morphs repaint
+  // the whole SVG + drop-shadow every frame, so lite mode keeps just the composited outer flicker.
+  const rootRef = useRef<HTMLDivElement>(null);
+  const loop = useDecorativeLoop(rootRef);
+  const rich = loop && !isPerfLite();
 
   return (
-    <div className={`relative flex items-center justify-center select-none ${dimensions}`}>
+    <div ref={rootRef} className={`relative flex items-center justify-center select-none ${dimensions}`}>
       {/* Ambient Radial Heat Glow */}
       <motion.div
         animate={
           isActive
             ? {
-                scale: isBursting ? [1, 1.9, 1.3] : [1, 1.18, 0.96, 1.12, 1],
-                opacity: isBursting ? [0.7, 1, 0.65] : [0.55, 0.8, 0.5, 0.75, 0.55]
+                scale: isBursting ? [1, 1.9, 1.3] : loop ? [1, 1.18, 0.96, 1.12, 1] : 1,
+                opacity: isBursting ? [0.7, 1, 0.65] : loop ? [0.55, 0.8, 0.5, 0.75, 0.55] : 0.65
               }
             : { scale: 1, opacity: 0.2 }
         }
         transition={{
           duration: isBursting ? 0.65 : 2.2,
-          repeat: isBursting ? 0 : Infinity,
+          repeat: isBursting || !loop ? 0 : Infinity,
           ease: 'easeInOut'
         }}
         className="absolute inset-0 rounded-full bg-gradient-to-t from-orange-600 via-amber-400 to-yellow-300 blur-md pointer-events-none"
       />
 
       {/* Rising Continuous Micro-Embers when active */}
-      {isActive && size !== 'sm' && (
+      {isActive && size !== 'sm' && loop && (
         <div className="absolute inset-0 pointer-events-none overflow-visible">
           {[0, 1, 2].map((i) => (
             <motion.span
@@ -100,15 +107,15 @@ export const AnimatedFireFlame = memo(function AnimatedFireFlame({
         animate={
           isActive
             ? {
-                scaleY: isBursting ? [1, 1.32, 0.92, 1.15, 1] : [1, 1.07, 0.96, 1.05, 1],
-                scaleX: isBursting ? [1, 1.22, 0.95, 1.08, 1] : [1, 0.96, 1.04, 0.98, 1],
-                rotate: isBursting ? [0, -8, 8, -4, 0] : [0, -2.5, 2, -1.5, 0]
+                scaleY: isBursting ? [1, 1.32, 0.92, 1.15, 1] : loop ? [1, 1.07, 0.96, 1.05, 1] : 1,
+                scaleX: isBursting ? [1, 1.22, 0.95, 1.08, 1] : loop ? [1, 0.96, 1.04, 0.98, 1] : 1,
+                rotate: isBursting ? [0, -8, 8, -4, 0] : loop ? [0, -2.5, 2, -1.5, 0] : 0
               }
             : { scale: 0.95, opacity: 0.55 }
         }
         transition={{
           duration: isBursting ? 0.6 : 1.8,
-          repeat: isBursting ? 0 : Infinity,
+          repeat: isBursting || !loop ? 0 : Infinity,
           ease: 'easeInOut'
         }}
         style={{ originX: '50%', originY: '85%' }}
@@ -137,7 +144,7 @@ export const AnimatedFireFlame = memo(function AnimatedFireFlame({
           d="M33.5 4C33.5 4 47 16.5 49.5 31C51.6 43.2 43.8 56.5 32 58C20.2 56.5 11.8 44.5 14.5 31.5C16.2 23.3 21.5 18.5 21.5 18.5C21.5 18.5 19.8 25.5 23.5 28C22 17.5 28.5 9.5 33.5 4Z"
           fill="url(#flameOuterGrad)"
           animate={
-            isActive
+            isActive && rich
               ? {
                   d: [
                     'M33.5 4C33.5 4 47 16.5 49.5 31C51.6 43.2 43.8 56.5 32 58C20.2 56.5 11.8 44.5 14.5 31.5C16.2 23.3 21.5 18.5 21.5 18.5C21.5 18.5 19.8 25.5 23.5 28C22 17.5 28.5 9.5 33.5 4Z',
@@ -145,9 +152,11 @@ export const AnimatedFireFlame = memo(function AnimatedFireFlame({
                     'M34.5 4.5C34.5 4.5 46 16 49 30.5C51.5 42.8 44 56.5 32 58C20 56.5 12 45 15 32C16.8 23.8 21 19 21 19C21 19 19.5 26 23 28.5C21.5 18 29.5 10 34.5 4.5Z'
                   ]
                 }
-              : undefined
+              : isActive
+                ? { d: 'M33.5 4C33.5 4 47 16.5 49.5 31C51.6 43.2 43.8 56.5 32 58C20.2 56.5 11.8 44.5 14.5 31.5C16.2 23.3 21.5 18.5 21.5 18.5C21.5 18.5 19.8 25.5 23.5 28C22 17.5 28.5 9.5 33.5 4Z' }
+                : undefined
           }
-          transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
+          transition={rich ? { duration: 1.4, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.3 }}
         />
 
         {/* Middle Golden Dancing Flame */}
@@ -156,13 +165,15 @@ export const AnimatedFireFlame = memo(function AnimatedFireFlame({
           fill="url(#flameMidGrad)"
           animate={
             isActive
-              ? {
-                  scaleY: [1, 1.08, 0.94, 1.04, 1],
-                  rotate: [0, 3, -3, 1.5, 0]
-                }
+              ? rich
+                ? {
+                    scaleY: [1, 1.08, 0.94, 1.04, 1],
+                    rotate: [0, 3, -3, 1.5, 0]
+                  }
+                : { scaleY: 1, rotate: 0 }
               : undefined
           }
-          transition={{ duration: 1.15, repeat: Infinity, ease: 'easeInOut' }}
+          transition={rich ? { duration: 1.15, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.3 }}
           style={{ originX: '50%', originY: '85%' }}
         />
 
@@ -172,13 +183,15 @@ export const AnimatedFireFlame = memo(function AnimatedFireFlame({
           fill="url(#flameCoreGrad)"
           animate={
             isActive
-              ? {
-                  scale: [1, 1.12, 0.92, 1.08, 1],
-                  opacity: [0.9, 1, 0.85, 1, 0.9]
-                }
+              ? rich
+                ? {
+                    scale: [1, 1.12, 0.92, 1.08, 1],
+                    opacity: [0.9, 1, 0.85, 1, 0.9]
+                  }
+                : { scale: 1, opacity: 0.95 }
               : undefined
           }
-          transition={{ duration: 0.95, repeat: Infinity, ease: 'easeInOut' }}
+          transition={rich ? { duration: 0.95, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.3 }}
           style={{ originX: '50%', originY: '90%' }}
         />
       </motion.svg>

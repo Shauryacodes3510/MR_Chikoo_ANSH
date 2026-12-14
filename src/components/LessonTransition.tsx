@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, startTransition } from 'react';
 import { createPortal } from 'react-dom';
 import { useReducedMotion } from 'framer-motion';
 import { Lesson } from '../lib/curriculumTypes';
@@ -11,6 +11,7 @@ import { AI_CURRICULUM } from '../lib/content';
 import { getLessonConcept } from '../data/unitQuickNotes';
 import { getTransitionThemeForUnit, setActiveTransitionTheme, IN_LESSON_THEMED_TRANSITIONS } from './transitions/transitionThemes';
 import ThemedTransition from './transitions/ThemedTransition';
+import { onLessonMounted } from './transitions/lessonMountSignal';
 import {
   LessonWarpLoader,
   WarpPhase,
@@ -109,7 +110,8 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
   const [lessonMounted, setLessonMounted] = useState(false);
   const coveredRef = useRef(false);
 
-  const timersRef = useRef<NodeJS.Timeout[]>([]);
+  const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const mountWaitCleanupRef = useRef<(() => void) | null>(null);
   const hasTriggeredReady = useRef(false);
   const hasTriggeredFinish = useRef(false);
 
@@ -142,6 +144,9 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
   }, []);
 
   useEffect(() => {
+    // The progress number is only shown by the warp loader. Under the world wipe it is hidden, so
+    // don't re-render every frame while the transition (and the lesson mount) needs the main thread.
+    if (useWorldWipe && !error) return;
     let animationFrameId: number;
     let isRunning = true;
     const animate = () => {
@@ -162,7 +167,7 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
       isRunning = false;
       cancelAnimationFrame(animationFrameId);
     };
-  }, [progress]);
+  }, [progress, useWorldWipe, error]);
 
   const getStatusText = (pct: number) => {
     if (pct < 30) return 'Preparing your adventure...';
@@ -182,18 +187,60 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
     return timer;
   };
 
-  /** Mount the lesson under the world screen once it is both loaded and fully covered. */
+  /**
+   * Mount the lesson under the world screen once it is both loaded and fully covered.
+   *
+   * Cheap-phone friendly: wait one frame so the fully-covered frame is on screen, then hand the
+   * lesson to App inside startTransition() so React renders the (big) lesson tree in time slices
+   * instead of one long blocking task. The reveal starts only after LessonSession reports that it
+   * is mounted (+2 frames to paint), with a timeout fallback so we can never get stuck covered.
+   * The world-wipe animations themselves run on the compositor, so they stay smooth meanwhile.
+   */
   const mountLessonIfCovered = () => {
     const ready = readyLessonRef.current;
     if (!ready || !coveredRef.current || hasTriggeredReady.current) return;
     hasTriggeredReady.current = true;
-    onReadyRef.current?.(ready);
-    // Give the lesson a frame to paint before the reveal starts.
-    requestAnimationFrame(() => requestAnimationFrame(() => setLessonMounted(true)));
+
+    let done = false;
+    let raf1 = 0;
+    let raf2 = 0;
+    let unsubscribe: () => void = () => {};
+    let fallback: ReturnType<typeof setTimeout> | null = null;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      unsubscribe();
+      if (fallback) clearTimeout(fallback);
+      raf1 = requestAnimationFrame(() => {
+        raf2 = requestAnimationFrame(() => setLessonMounted(true));
+      });
+    };
+    unsubscribe = onLessonMounted(() => finish());
+    mountWaitCleanupRef.current = () => {
+      done = true;
+      unsubscribe();
+      if (fallback) clearTimeout(fallback);
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+    };
+
+    raf1 = requestAnimationFrame(() => {
+      startTransition(() => {
+        onReadyRef.current?.(ready);
+      });
+      // Safety net: reveal anyway if the mount signal never arrives.
+      fallback = setTimeout(finish, 2500);
+    });
   };
+
+  useEffect(() => () => {
+    mountWaitCleanupRef.current?.();
+  }, []);
 
   useEffect(() => {
     let isMounted = true;
+    mountWaitCleanupRef.current?.();
+    mountWaitCleanupRef.current = null;
     hasTriggeredReady.current = false;
     hasTriggeredFinish.current = false;
     loadCompleteRef.current = false;

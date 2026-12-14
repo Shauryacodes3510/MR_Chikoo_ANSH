@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Zap, Clock, Sparkles } from 'lucide-react';
 import { MAX_ENERGY } from '../../constants';
+import { useDecorativeLoop } from '../../hooks/useDecorativeLoop';
 
 interface EnergyIndicatorProps {
   energyUnits: number;
@@ -22,6 +23,8 @@ export default function EnergyIndicator({
 }: EnergyIndicatorProps) {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  // Glow pulse only while on screen (static glow under reduced motion).
+  const loop = useDecorativeLoop(containerRef);
 
   const formatTime = (ms: number) => {
     if (!ms) return "0:00";
@@ -63,12 +66,15 @@ export default function EnergyIndicator({
             {(isRegenerating || isRecharging) && (
               <motion.div
                 initial={{ scale: 0.8, opacity: 0 }}
-                animate={{ 
-                  scale: isRegenerating ? [1, 1.4, 1] : [1, 1.2, 1],
-                  opacity: isRegenerating ? [0.2, 0.6, 0.2] : [0.1, 0.4, 0.1]
-                }}
+                animate={loop
+                  ? {
+                      scale: isRegenerating ? [1, 1.4, 1] : [1, 1.2, 1],
+                      opacity: isRegenerating ? [0.2, 0.6, 0.2] : [0.1, 0.4, 0.1]
+                    }
+                  : { scale: 1, opacity: isRegenerating ? 0.4 : 0.25 }
+                }
                 exit={{ opacity: 0 }}
-                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                transition={loop ? { duration: 2, repeat: Infinity, ease: "easeInOut" } : { duration: 0.3 }}
                 className="absolute inset-0 bg-amber-400 rounded-full blur-md -z-10"
               />
             )}
@@ -130,8 +136,9 @@ export default function EnergyIndicator({
                     style={{
                       background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent)',
                     }}
+                    // translateX instead of `left`: same sweep, no layout every frame
                     animate={{
-                      left: ['-100%', '100%'],
+                      x: ['-100%', '100%'],
                     }}
                     transition={{
                       duration: 1.5,

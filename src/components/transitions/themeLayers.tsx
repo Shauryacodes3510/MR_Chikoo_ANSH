@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { motion } from 'framer-motion';
+import { Anim, AnimSpec } from './waapi';
 import { WARP_TIPS } from '../ui/LessonWarpLoader';
 import { CHIKOO_POSE_URL, TRANSITION_BADGE_URL } from './transitionThemes';
 
@@ -9,7 +9,8 @@ import { CHIKOO_POSE_URL, TRANSITION_BADGE_URL } from './transitionThemes';
  *
  * Every theme fully covers the viewport at the end of 'cover', stays covered
  * through 'hold', and uncovers during 'reveal'. Only transform / opacity are
- * animated (plus the progress-bar width in the Chikoo loader).
+ * animated, through WAAPI (see ./waapi), so everything runs on the compositor and keeps
+ * moving while the main thread is busy mounting the lesson underneath.
  */
 
 export type TransitionPhase = 'cover' | 'hold' | 'reveal';
@@ -65,16 +66,15 @@ const CloudBank: React.FC<{
     [salt]
   );
   return (
-    <motion.div
-      initial={{ x: `${dir * 135}%` }}
-      animate={{ x: on ? '0%' : `${dir * 140}%` }}
-      transition={{
-        duration: on ? cover : reveal,
-        delay: on ? delay : delay * 0.5,
-        ease: on ? EASE_OUT : EASE_IN,
-      }}
+    <Anim
+      animKey={on ? 'on' : 'off'}
+      spec={
+        on
+          ? { frames: [{ x: `${dir * 135}%` }, { x: '0%' }], duration: cover, delay, ease: EASE_OUT }
+          : { frames: [{ x: '0%' }, { x: `${dir * 140}%` }], duration: reveal, delay: delay * 0.5, ease: EASE_IN }
+      }
       className="absolute top-[-6%] bottom-[-6%]"
-      style={{ [side]: 0, width, background: color, willChange: 'transform' } as React.CSSProperties}
+      style={{ [side]: 0, width, background: color } as React.CSSProperties}
     >
       {puffs.map((p, i) => (
         <span
@@ -90,7 +90,7 @@ const CloudBank: React.FC<{
           } as React.CSSProperties}
         />
       ))}
-    </motion.div>
+    </Anim>
   );
 };
 
@@ -140,16 +140,15 @@ const BushHalf: React.FC<{
     [salt]
   );
   return (
-    <motion.div
-      initial={{ y: '115%', x: '0%' }}
-      animate={on ? { y: '0%', x: '0%' } : { y: '0%', x: `${dir * 125}%` }}
-      transition={{
-        duration: on ? cover : reveal,
-        delay: on ? delay : delay * 0.4,
-        ease: on ? EASE_BACK_OUT : EASE_IN,
-      }}
+    <Anim
+      animKey={on ? 'on' : 'off'}
+      spec={
+        on
+          ? { frames: [{ x: '0%', y: '115%' }, { x: '0%', y: '0%' }], duration: cover, delay, ease: EASE_BACK_OUT }
+          : { frames: [{ x: '0%', y: '0%' }, { x: `${dir * 125}%`, y: '0%' }], duration: reveal, delay: delay * 0.4, ease: EASE_IN }
+      }
       className="absolute bottom-[-4%] h-[108%]"
-      style={{ [side]: 0, width: '57%', background: color, willChange: 'transform' } as React.CSSProperties}
+      style={{ [side]: 0, width: '57%', background: color } as React.CSSProperties}
     >
       {top.map((b, i) => (
         <span
@@ -195,7 +194,7 @@ const BushHalf: React.FC<{
             }}
           />
         ))}
-    </motion.div>
+    </Anim>
   );
 };
 
@@ -214,12 +213,20 @@ const FlyingLeaves: React.FC<{ phase: TransitionPhase; reveal: number }> = ({ ph
   return (
     <>
       {leaves.map((l, i) => (
-        <motion.span
+        <Anim
+          as="span"
           key={i}
+          animKey="fly"
           className="absolute left-1/2 top-1/2"
-          initial={{ x: 0, y: 0, rotate: 0, opacity: 1, scale: 0.6 }}
-          animate={{ x: `${l.x}vw`, y: `${l.y}vh`, rotate: l.rot, opacity: 0, scale: 1.2 }}
-          transition={{ duration: reveal * 1.2, delay: l.delay, ease: 'easeOut' }}
+          spec={{
+            frames: [
+              { x: 0, y: 0, rotate: 0, opacity: 1, scale: 0.6 },
+              { x: `${l.x}vw`, y: `${l.y}vh`, rotate: l.rot, opacity: 0, scale: 1.2 },
+            ],
+            duration: reveal * 1.2,
+            delay: l.delay,
+            ease: 'easeOut',
+          }}
           style={{
             width: '5vmin',
             height: '2.8vmin',
@@ -253,6 +260,20 @@ const BOULDER_SHAPES = [
 ];
 const BOULDER_COLORS = ['#8d6e63', '#a1887f', '#795548', '#9e8a78', '#6d4c41'];
 
+/** Camera shake when the boulder wall lands (framer: x/y keyframes, easeOut per segment). */
+const ROCK_SHAKE: AnimSpec = {
+  frames: [
+    { x: 0, y: 0 },
+    { x: -7, y: 4 },
+    { x: 6, y: -3 },
+    { x: -4, y: 2 },
+    { x: 2, y: 0 },
+    { x: 0, y: 0 },
+  ],
+  duration: 0.32,
+  ease: 'easeOut',
+};
+
 export const RocksLayer: React.FC<ThemeLayerProps> = ({ phase, cover, reveal }) => {
   const on = covering(phase);
   const edgeBoulders = useMemo(
@@ -283,23 +304,29 @@ export const RocksLayer: React.FC<ThemeLayerProps> = ({ phase, cover, reveal }) 
   );
 
   return (
-    <motion.div
+    <Anim
       className="absolute inset-0"
-      animate={phase === 'hold' ? { x: [0, -7, 6, -4, 2, 0], y: [0, 4, -3, 2, 0, 0] } : { x: 0, y: 0 }}
-      transition={{ duration: 0.32, ease: 'easeOut' }}
+      animKey={phase === 'hold' ? 'shake' : 'still'}
+      spec={phase === 'hold' ? ROCK_SHAKE : null}
     >
-      <motion.div
+      <Anim
         className="absolute left-[-4%] right-[-4%] top-[-12%] h-[114%]"
-        initial={{ y: '-125%' }}
-        animate={on ? { y: ['-125%', '0%', '-2.5%', '0%'] } : { y: '125%' }}
-        transition={
+        animKey={on ? 'on' : 'off'}
+        spec={
           on
-            ? { duration: cover, times: [0, 0.72, 0.86, 1], ease: ['easeIn', 'easeOut', 'easeIn'] }
-            : { duration: reveal, ease: EASE_IN }
+            ? {
+                frames: [
+                  { y: '-125%', offset: 0, ease: 'easeIn' },
+                  { y: '0%', offset: 0.72, ease: 'easeOut' },
+                  { y: '-2.5%', offset: 0.86, ease: 'easeIn' },
+                  { y: '0%', offset: 1 },
+                ],
+                duration: cover,
+              }
+            : { frames: [{ y: '0%' }, { y: '125%' }], duration: reveal, ease: EASE_IN }
         }
         style={{
           background: 'linear-gradient(180deg, #c58a4f 0%, #a86f3c 45%, #8a5a32 100%)',
-          willChange: 'transform',
         }}
       >
         {/* canyon strata */}
@@ -331,12 +358,16 @@ export const RocksLayer: React.FC<ThemeLayerProps> = ({ phase, cover, reveal }) 
           />
         ))}
         {edgeBoulders.map((b, i) => (
-          <motion.span
+          <Anim
+            as="span"
             key={`b${i}`}
             className="absolute"
-            initial={{ rotate: b.spin }}
-            animate={{ rotate: on ? 0 : -b.spin }}
-            transition={{ duration: on ? cover : reveal, ease: on ? EASE_OUT : EASE_IN }}
+            animKey={on ? 'on' : 'off'}
+            spec={
+              on
+                ? { frames: [{ rotate: b.spin }, { rotate: 0 }], duration: cover, ease: EASE_OUT }
+                : { frames: [{ rotate: 0 }, { rotate: -b.spin }], duration: reveal, ease: EASE_IN }
+            }
             style={{
               left: `${b.left}%`,
               bottom: `-${b.size * 0.4}vmin`,
@@ -348,16 +379,21 @@ export const RocksLayer: React.FC<ThemeLayerProps> = ({ phase, cover, reveal }) 
             }}
           />
         ))}
-      </motion.div>
+      </Anim>
 
       {phase !== 'cover' &&
         dust.map((d, i) => (
-          <motion.span
+          <Anim
+            as="span"
             key={`d${i}`}
             className="absolute rounded-full"
-            initial={{ scale: 0.3, opacity: 0.95, y: 0 }}
-            animate={{ scale: 1.9, opacity: 0, y: '-6vh' }}
-            transition={{ duration: 0.75, delay: i * 0.02, ease: 'easeOut' }}
+            animKey="puff"
+            spec={{
+              frames: [{ scale: 0.3, opacity: 0.95, y: 0 }, { scale: 1.9, opacity: 0, y: '-6vh' }],
+              duration: 0.75,
+              delay: i * 0.02,
+              ease: 'easeOut',
+            }}
             style={{
               left: `${d.left}%`,
               bottom: `-${d.size * 0.3}vmin`,
@@ -367,7 +403,7 @@ export const RocksLayer: React.FC<ThemeLayerProps> = ({ phase, cover, reveal }) 
             }}
           />
         ))}
-    </motion.div>
+    </Anim>
   );
 };
 
@@ -392,11 +428,14 @@ export const SpaceLayer: React.FC<ThemeLayerProps> = ({ phase, cover, reveal }) 
   return (
     <>
       {/* The portal disc: grows from the centre to cover, collapses back to reveal. */}
-      <motion.div
+      <Anim
         className="absolute left-1/2 top-1/2 rounded-full overflow-hidden"
-        initial={{ scale: 0, rotate: 0 }}
-        animate={on ? { scale: 1, rotate: 90 } : { scale: 0, rotate: 220 }}
-        transition={{ duration: on ? cover : reveal, ease: on ? EASE_IN_OUT : EASE_IN }}
+        animKey={on ? 'on' : 'off'}
+        spec={
+          on
+            ? { frames: [{ scale: 0, rotate: 0 }, { scale: 1, rotate: 90 }], duration: cover, ease: EASE_IN_OUT }
+            : { frames: [{ scale: 1, rotate: 90 }, { scale: 0, rotate: 220 }], duration: reveal, ease: EASE_IN }
+        }
         style={{
           width: '160vmax',
           height: '160vmax',
@@ -404,7 +443,6 @@ export const SpaceLayer: React.FC<ThemeLayerProps> = ({ phase, cover, reveal }) 
           marginTop: '-80vmax',
           background: 'radial-gradient(circle at 50% 50%, #4c3aa8 0%, #2a1f78 22%, #18124a 48%, #0e0a2e 75%)',
           boxShadow: '0 0 0 1.4vmax rgba(167,139,250,0.55), 0 0 8vmax 3vmax rgba(99,102,241,0.55)',
-          willChange: 'transform',
         }}
       >
         <div
@@ -414,42 +452,74 @@ export const SpaceLayer: React.FC<ThemeLayerProps> = ({ phase, cover, reveal }) 
               'repeating-conic-gradient(from 0deg, rgba(196,181,253,0.16) 0deg 9deg, rgba(0,0,0,0) 9deg 24deg)',
           }}
         />
-      </motion.div>
+      </Anim>
 
       {/* Warp streaks shooting out from the centre */}
       {streaks.map((s, i) => (
         <div key={`s${i}`} className="absolute left-1/2 top-1/2" style={{ transform: `rotate(${s.angle}deg)` }}>
-          <motion.span
-            key={phase}
-            className="absolute block rounded-full"
-            initial={{ x: '2vmax', scaleX: 0, opacity: 0 }}
-            animate={{ x: ['2vmax', '30vmax'], scaleX: [0, 1, 0.4], opacity: [0, 1, 0] }}
-            transition={{ duration: (on ? cover : reveal) * 0.9, delay: rnd(i, 57) * 0.12, ease: 'easeOut' }}
-            style={{
-              width: `${s.len}vmax`,
-              height: '0.35vmax',
-              marginTop: '-0.17vmax',
-              transformOrigin: 'left center',
-              background: 'linear-gradient(90deg, rgba(255,255,255,0), #e0e7ff 60%, #ffffff)',
+          {/* x and (scaleX, opacity) have different keyframe counts in the original, so they run
+              on two nested elements: outer = translate, inner = stretch + fade. Restarts every phase. */}
+          <Anim
+            as="span"
+            className="absolute block"
+            animKey={phase}
+            spec={{
+              frames: [{ x: '2vmax' }, { x: '30vmax' }],
+              duration: (on ? cover : reveal) * 0.9,
+              delay: rnd(i, 57) * 0.12,
+              ease: 'easeOut',
             }}
-          />
+          >
+            <Anim
+              as="span"
+              className="absolute block rounded-full"
+              animKey={phase}
+              spec={{
+                frames: [
+                  { scaleX: 0, opacity: 0 },
+                  { scaleX: 1, opacity: 1 },
+                  { scaleX: 0.4, opacity: 0 },
+                ],
+                duration: (on ? cover : reveal) * 0.9,
+                delay: rnd(i, 57) * 0.12,
+                ease: 'easeOut',
+              }}
+              style={{
+                width: `${s.len}vmax`,
+                height: '0.35vmax',
+                marginTop: '-0.17vmax',
+                transformOrigin: 'left center',
+                background: 'linear-gradient(90deg, rgba(255,255,255,0), #e0e7ff 60%, #ffffff)',
+              }}
+            />
+          </Anim>
         </div>
       ))}
 
       {/* Starfield: fades in once covered, then zooms past on reveal (warp). */}
-      <motion.div
+      <Anim
         className="absolute inset-0"
-        initial={{ opacity: 0, scale: 1 }}
-        animate={on ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 2.6 }}
-        transition={on ? { duration: cover * 0.4, delay: cover * 0.55 } : { duration: reveal * 0.8, ease: EASE_IN }}
-        style={{ willChange: 'transform, opacity' }}
+        animKey={on ? 'on' : 'off'}
+        spec={
+          on
+            ? { frames: [{ opacity: 0, scale: 1 }, { opacity: 1, scale: 1 }], duration: cover * 0.4, delay: cover * 0.55 }
+            : { frames: [{ opacity: 1, scale: 1 }, { opacity: 0, scale: 2.6 }], duration: reveal * 0.8, ease: EASE_IN }
+        }
       >
         {stars.map((s, i) => (
-          <motion.span
+          <Anim
+            as="span"
             key={i}
             className="absolute rounded-full bg-white"
-            animate={{ opacity: [0.35, 1, 0.35] }}
-            transition={{ duration: s.tw, repeat: Infinity, ease: 'easeInOut', delay: rnd(i, 58) }}
+            animKey="twinkle"
+            spec={{
+              frames: [{ opacity: 0.35 }, { opacity: 1 }, { opacity: 0.35 }],
+              duration: s.tw,
+              delay: rnd(i, 58),
+              iterations: Infinity,
+              ease: 'easeInOut',
+              fill: 'none',
+            }}
             style={{
               left: `${s.left}%`,
               top: `${s.top}%`,
@@ -460,11 +530,14 @@ export const SpaceLayer: React.FC<ThemeLayerProps> = ({ phase, cover, reveal }) 
           />
         ))}
         {/* ringed planet */}
-        <motion.div
+        <Anim
           className="absolute right-[10%] top-[12%]"
-          initial={{ scale: 0, rotate: -20 }}
-          animate={on ? { scale: 1, rotate: -12 } : { scale: 0, rotate: 30 }}
-          transition={{ duration: 0.4, delay: on ? cover * 0.6 : 0, ease: EASE_BACK_OUT }}
+          animKey={on ? 'on' : 'off'}
+          spec={
+            on
+              ? { frames: [{ scale: 0, rotate: -20 }, { scale: 1, rotate: -12 }], duration: 0.4, delay: cover * 0.6, ease: EASE_BACK_OUT }
+              : { frames: [{ scale: 1, rotate: -12 }, { scale: 0, rotate: 30 }], duration: 0.4, ease: EASE_BACK_OUT }
+          }
           style={{ width: '16vmin', height: '16vmin' }}
         >
           <span
@@ -482,12 +555,12 @@ export const SpaceLayer: React.FC<ThemeLayerProps> = ({ phase, cover, reveal }) 
               borderTopColor: 'transparent',
             }}
           />
-        </motion.div>
+        </Anim>
         <span
           className="absolute left-[12%] bottom-[16%] rounded-full"
           style={{ width: '7vmin', height: '7vmin', background: 'radial-gradient(circle at 35% 30%, #a5f3fc, #22d3ee 55%, #0e7490)' }}
         />
-      </motion.div>
+      </Anim>
     </>
   );
 };
@@ -520,14 +593,16 @@ export const SnowLayer: React.FC<ThemeLayerProps> = ({ phase, cover, reveal, hol
     <>
       {/* Tilted drift sweeping right -> left */}
       <div className="absolute inset-0" style={{ transform: 'rotate(-9deg) scale(1.5)' }}>
-        <motion.div
+        <Anim
           className="absolute top-[-5%] bottom-[-5%] left-0 w-full"
-          initial={{ x: '135%' }}
-          animate={{ x: on ? '0%' : '-140%' }}
-          transition={{ duration: on ? cover : reveal, ease: on ? EASE_OUT : EASE_IN }}
+          animKey={on ? 'on' : 'off'}
+          spec={
+            on
+              ? { frames: [{ x: '135%' }, { x: '0%' }], duration: cover, ease: EASE_OUT }
+              : { frames: [{ x: '0%' }, { x: '-140%' }], duration: reveal, ease: EASE_IN }
+          }
           style={{
             background: 'linear-gradient(90deg, #ffffff 0%, #eef7ff 40%, #d6ebff 100%)',
-            willChange: 'transform',
           }}
         >
           {mounds.map((m, i) => (
@@ -564,23 +639,32 @@ export const SnowLayer: React.FC<ThemeLayerProps> = ({ phase, cover, reveal, hol
               ✦
             </span>
           ))}
-        </motion.div>
+        </Anim>
       </div>
 
       {/* Flurry of snowflakes over everything */}
-      <motion.div
+      <Anim
         className="absolute inset-0"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: on ? 1 : 0 }}
-        transition={{ duration: on ? 0.2 : reveal * 0.6, delay: on ? 0 : reveal * 0.4 }}
+        animKey={on ? 'on' : 'off'}
+        spec={
+          on
+            ? { frames: [{ opacity: 0 }, { opacity: 1 }], duration: 0.2 }
+            : { frames: [{ opacity: 1 }, { opacity: 0 }], duration: reveal * 0.6, delay: reveal * 0.4 }
+        }
       >
         {flakes.map((f, i) => (
-          <motion.span
+          <Anim
+            as="span"
             key={i}
             className="absolute top-0 select-none"
-            initial={{ y: '-8vh', x: 0 }}
-            animate={{ y: '108vh', x: `${f.drift}vw`, rotate: 180 }}
-            transition={{ duration: f.dur, delay: f.delay, repeat: Math.ceil(total / f.dur) + 1, ease: 'linear' }}
+            animKey="fall"
+            spec={{
+              frames: [{ x: 0, y: '-8vh', rotate: 0 }, { x: `${f.drift}vw`, y: '108vh', rotate: 180 }],
+              duration: f.dur,
+              delay: f.delay,
+              iterations: Math.ceil(total / f.dur) + 2,
+              ease: 'linear',
+            }}
             style={
               f.star
                 ? { left: `${f.left}%`, fontSize: `${f.size * 2.2}vmin`, color: '#7cc4ff', lineHeight: 1 }
@@ -595,9 +679,9 @@ export const SnowLayer: React.FC<ThemeLayerProps> = ({ phase, cover, reveal, hol
             }
           >
             {f.star ? '❄' : null}
-          </motion.span>
+          </Anim>
         ))}
-      </motion.div>
+      </Anim>
     </>
   );
 };
@@ -605,6 +689,30 @@ export const SnowLayer: React.FC<ThemeLayerProps> = ({ phase, cover, reveal, hol
 /* ------------------------------------------------------------------ */
 /* DUO-STYLE CHIKOO LOADER                                            */
 /* ------------------------------------------------------------------ */
+
+const DUO_TIMES = [0, 0.45, 0.85, 1];
+const DUO_HOP: AnimSpec = {
+  frames: [
+    { y: 0, scaleX: 1.08, scaleY: 0.9 },
+    { y: -30, scaleX: 0.96, scaleY: 1.06 },
+    { y: 0, scaleX: 1.12, scaleY: 0.86 },
+    { y: 0, scaleX: 1, scaleY: 1 },
+  ].map((f, i) => ({ ...f, offset: DUO_TIMES[i] })),
+  duration: 0.62,
+  iterations: Infinity,
+  ease: 'easeInOut',
+};
+const DUO_SHADOW: AnimSpec = {
+  frames: [
+    { scaleX: 1, opacity: 0.9 },
+    { scaleX: 0.6, opacity: 0.5 },
+    { scaleX: 1, opacity: 0.9 },
+    { scaleX: 1, opacity: 0.9 },
+  ].map((f, i) => ({ ...f, offset: DUO_TIMES[i] })),
+  duration: 0.62,
+  iterations: Infinity,
+  ease: 'easeInOut',
+};
 
 export const DuoLoaderLayer: React.FC<ThemeLayerProps & { tip?: string }> = ({
   phase,
@@ -616,18 +724,25 @@ export const DuoLoaderLayer: React.FC<ThemeLayerProps & { tip?: string }> = ({
 }) => {
   const on = covering(phase);
   const pickedTip = useMemo(() => tip || WARP_TIPS[Math.floor(Math.random() * WARP_TIPS.length)], [tip]);
-  const barWidth = phase === 'cover' ? '18%' : '100%';
+  // Progress bar: a full-width bar slid in from the left with translateX (compositor) instead of
+  // animating its width. Visible fill: 6% -> 18% during cover -> 100% during hold.
+  const barSpec: AnimSpec =
+    phase === 'cover'
+      ? { frames: [{ x: '-94%' }, { x: '-82%' }], duration: cover, ease: 'easeInOut' }
+      : { frames: [{ x: '-82%' }, { x: '0%' }], duration: hold * 0.92, ease: 'easeInOut' };
 
   return (
-    <motion.div
+    <Anim
       className="absolute left-0 right-0 top-[-6vh] h-[112vh] flex flex-col items-center justify-center px-6"
-      initial={{ y: '105%' }}
-      animate={{ y: on ? '0%' : '-108%' }}
-      transition={{ duration: on ? cover : reveal, ease: on ? EASE_BACK_OUT : EASE_IN }}
+      animKey={on ? 'on' : 'off'}
+      spec={
+        on
+          ? { frames: [{ y: '105%' }, { y: '0%' }], duration: cover, ease: EASE_BACK_OUT }
+          : { frames: [{ y: '0%' }, { y: '-108%' }], duration: reveal, ease: EASE_IN }
+      }
       style={{
         background: '#1cb0f6',
         borderRadius: '48px 48px 0 0',
-        willChange: 'transform',
       }}
     >
       {/* skirt below the panel so the overshoot never shows a gap at the bottom */}
@@ -638,22 +753,24 @@ export const DuoLoaderLayer: React.FC<ThemeLayerProps & { tip?: string }> = ({
       <span className="absolute left-[14%] bottom-[22%] w-12 h-12 rounded-full bg-white/10" />
 
       <div className="relative flex flex-col items-center w-full max-w-[360px]">
-        <motion.img
+        <Anim
+          as="img"
           src={CHIKOO_POSE_URL.duo}
           alt=""
           draggable={false}
-          onError={(e) => {
+          onError={(e: React.SyntheticEvent<HTMLImageElement>) => {
             (e.currentTarget as HTMLImageElement).src = TRANSITION_BADGE_URL;
           }}
           className="w-40 h-40 object-contain select-none drop-shadow-[0_8px_14px_rgba(0,0,0,0.18)]"
           style={{ transformOrigin: '50% 100%' }}
-          animate={{ y: [0, -30, 0, 0], scaleY: [0.9, 1.06, 0.86, 1], scaleX: [1.08, 0.96, 1.12, 1] }}
-          transition={{ duration: 0.62, repeat: Infinity, times: [0, 0.45, 0.85, 1], ease: 'easeInOut' }}
+          animKey="hop"
+          spec={DUO_HOP}
         />
-        <motion.span
+        <Anim
+          as="span"
           className="block w-20 h-3 rounded-full bg-black/15 -mt-1"
-          animate={{ scaleX: [1, 0.6, 1, 1], opacity: [0.9, 0.5, 0.9, 0.9] }}
-          transition={{ duration: 0.62, repeat: Infinity, times: [0, 0.45, 0.85, 1], ease: 'easeInOut' }}
+          animKey="hop"
+          spec={DUO_SHADOW}
         />
 
         {label && (
@@ -664,19 +781,18 @@ export const DuoLoaderLayer: React.FC<ThemeLayerProps & { tip?: string }> = ({
         <h2 className="mt-3 text-white text-2xl font-black tracking-tight text-center">Getting things ready…</h2>
 
         <div className="mt-5 w-[82%] h-5 rounded-full bg-white/25 overflow-hidden">
-          <motion.div
-            className="h-full rounded-full relative"
-            initial={{ width: '6%' }}
-            animate={{ width: barWidth }}
-            transition={{ duration: phase === 'cover' ? cover : hold * 0.92, ease: 'easeInOut' }}
+          <Anim
+            className="h-full w-full rounded-full relative"
+            animKey={phase === 'cover' ? 'cover' : 'fill'}
+            spec={barSpec}
             style={{ background: '#ffc800' }}
           >
             <span className="absolute left-2 right-2 top-1 h-1.5 rounded-full bg-white/45" />
-          </motion.div>
+          </Anim>
         </div>
 
         <p className="mt-6 text-white/95 text-sm font-bold text-center leading-snug max-w-[290px]">{pickedTip}</p>
       </div>
-    </motion.div>
+    </Anim>
   );
 };

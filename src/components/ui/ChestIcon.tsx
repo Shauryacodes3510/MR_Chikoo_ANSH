@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
+import { useDecorativeLoop } from '../../hooks/useDecorativeLoop';
 
 interface ChestIconProps {
   className?: string;
@@ -11,6 +12,10 @@ interface ChestIconProps {
 export const OPENED_CHEST_IMAGE_URL = 'https://i.postimg.cc/c4JqTLvT/eee11a5b-9f65-41e4-bbea-701fb184cfc5-(1).webp';
 
 export default function ChestIcon({ className = "w-12 h-12", isLocked = false, isCurrent = false, isOpen = false }: ChestIconProps) {
+  // The "current chest" bob only runs while on screen (never under reduced motion).
+  const rootRef = useRef<HTMLDivElement>(null);
+  const loop = useDecorativeLoop(rootRef);
+
   if (isOpen) {
     return (
       <div className={`relative ${className} flex items-center justify-center select-none`}>
@@ -29,21 +34,21 @@ export default function ChestIcon({ className = "w-12 h-12", isLocked = false, i
   }
 
   return (
-    <div className={`relative ${className} perspective-[1000px]`}>
+    <div ref={rootRef} className={`relative ${className} perspective-[1000px]`}>
       {/* Platform/Base Shadow */}
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[90%] h-2 bg-black/10 rounded-full blur-[2px]" />
 
       <motion.div
-        animate={isCurrent ? {
+        animate={isCurrent && loop ? {
           rotate: [-1, 1, -1],
           y: [0, -4, 0],
           scale: [1, 1.05, 1]
-        } : {}}
-        transition={{
+        } : isCurrent ? { rotate: 0, y: 0, scale: 1 } : {}}
+        transition={isCurrent && loop ? {
           duration: 2,
           repeat: Infinity,
           ease: "easeInOut"
-        }}
+        } : { duration: 0.3 }}
         className="w-full h-full relative"
       >
         {/* Chest Base (Bottom Half) */}

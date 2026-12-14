@@ -95,7 +95,7 @@ export const LandingFeatures: React.FC<LandingFeaturesProps> = ({ onGetApp }) =>
               transition={{ duration: 5, repeat: Infinity, delay: 0 }}
               className="absolute left-[2%] top-[15%] w-[35%] aspect-[1/2] rounded-[2rem] overflow-hidden shadow-xl z-10"
             >
-              <img src="/entry 1.png" alt="App Screen" className="w-full h-full object-cover" />
+              <img src="/entry 1.webp" alt="App Screen" className="w-full h-full object-cover" />
             </motion.div>
 
             {/* Phone 2 (Center Left) */}
@@ -104,7 +104,7 @@ export const LandingFeatures: React.FC<LandingFeaturesProps> = ({ onGetApp }) =>
               transition={{ duration: 6, repeat: Infinity, delay: 1 }}
               className="absolute left-[22%] top-[5%] w-[38%] aspect-[1/2] rounded-[2.5rem] overflow-hidden shadow-2xl z-20 ring-4 ring-white"
             >
-              <img src="/entery 2.png" alt="App Screen" className="w-full h-full object-cover" />
+              <img src="/entery 2.webp" alt="App Screen" className="w-full h-full object-cover" />
             </motion.div>
 
             {/* Phone 3 (Center Right) */}
@@ -113,7 +113,7 @@ export const LandingFeatures: React.FC<LandingFeaturesProps> = ({ onGetApp }) =>
               transition={{ duration: 7, repeat: Infinity, delay: 2 }}
               className="absolute left-[47%] top-[0%] w-[38%] aspect-[1/2] rounded-[2.5rem] overflow-hidden shadow-2xl shadow-blue-900/20 z-30 ring-4 ring-white"
             >
-              <img src="/entry 3.png" alt="App Screen" className="w-full h-full object-cover" />
+              <img src="/entry 3.webp" alt="App Screen" className="w-full h-full object-cover" />
             </motion.div>
 
             {/* Phone 4 (Right) */}
@@ -122,7 +122,7 @@ export const LandingFeatures: React.FC<LandingFeaturesProps> = ({ onGetApp }) =>
               transition={{ duration: 5, repeat: Infinity, delay: 0.5 }}
               className="absolute left-[70%] top-[15%] w-[35%] aspect-[1/2] rounded-[2rem] overflow-hidden shadow-xl z-10"
             >
-              <img src="/entry 4.png" alt="App Screen" className="w-full h-full object-cover" />
+              <img src="/entry 4.webp" alt="App Screen" className="w-full h-full object-cover" />
             </motion.div>
           </div>
         </div>

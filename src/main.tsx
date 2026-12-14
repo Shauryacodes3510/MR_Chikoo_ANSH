@@ -1,9 +1,11 @@
 import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
+import { MotionConfig } from 'framer-motion';
 import App from './App.tsx';
 import VerifyCertificatePage from './components/certificate/VerifyCertificatePage';
 import './index.css';
 import { initAppPlatform } from './lib/appPlatform';
+import { initPerfMode } from './lib/perfMode';
 import { initSignupAttribution } from './lib/signupAttribution';
 import { syncRobotsMeta } from './lib/robotsMeta';
 import { redirectWebSignupToMainSite } from './lib/mainSite';
@@ -11,6 +13,8 @@ import { installGooglePlayAutoVerify } from './lib/certificate';
 
 // Android app: remember ?source=android (survives the Google login redirect) before anything else runs
 initAppPlatform();
+// html.perf-lite / html.perf-reduced (phones, Android app, weak hardware, reduced motion). Needs the app source above.
+initPerfMode();
 // Web browsers on learn.mrchikoo.com: signup / login / test happen on mrchikoo.com.
 redirectWebSignupToMainSite();
 // Marketing CTA params (utm_*, ref, name) -> localStorage, first-touch. Never touches ?source / chikoo_app_source.
@@ -97,6 +101,8 @@ const verifyMatch =
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {verifyMatch ? <VerifyCertificatePage code={verifyMatch[1]} /> : <App />}
+    <MotionConfig reducedMotion="user">
+      {verifyMatch ? <VerifyCertificatePage code={verifyMatch[1]} /> : <App />}
+    </MotionConfig>
   </StrictMode>,
 );

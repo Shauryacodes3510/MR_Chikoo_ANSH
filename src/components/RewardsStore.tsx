@@ -62,8 +62,8 @@ const DEFAULT_FALLBACK_REWARDS: Reward[] = [
     featuredStatus: true,
     isActive: true,
     rarity: 'mythic',
-    visual: '/ather_halo_ultra.jpg',
-    image: '/ather_halo_ultra.jpg'
+    visual: '/ather_halo_ultra.webp',
+    image: '/ather_halo_ultra.webp'
   },
   {
     id: 'spot-macbook',

@@ -1,4 +1,7 @@
+import { useRef } from 'react';
 import { motion } from 'framer-motion';
+import { useDecorativeLoop } from '../../hooks/useDecorativeLoop';
+import { isPerfLite } from '../../lib/perfMode';
 
 interface Chest3DProps {
   isOpen: boolean;
@@ -6,9 +9,14 @@ interface Chest3DProps {
 }
 
 export default function Chest3D({ isOpen, size = 'lg' }: Chest3DProps) {
+  // Idle loops only run while the chest is on screen (and never under reduced motion).
+  const rootRef = useRef<HTMLDivElement>(null);
+  const loop = useDecorativeLoop(rootRef);
+  const lite = isPerfLite();
+
   if (size === 'sm') {
     return (
-      <div className="relative w-14 h-12 flex items-center justify-center pointer-events-none select-none">
+      <div ref={rootRef} className="relative w-14 h-12 flex items-center justify-center pointer-events-none select-none">
         {/* Subtle glow behind chest */}
         <div className={`absolute inset-0 rounded-full blur-md transition-all duration-500 ${
           isOpen ? 'bg-purple-500/25 scale-110' : 'bg-transparent scale-75'
@@ -16,14 +24,14 @@ export default function Chest3D({ isOpen, size = 'lg' }: Chest3DProps) {
 
         {/* Outer 3D perspective wrapper */}
         <motion.div
-          animate={{
-            y: isOpen ? [-0.5, 0.5, -0.5] : [-1, 1, -1],
-          }}
-          transition={{
-            duration: 3.5,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
+          animate={loop
+            ? { y: isOpen ? [-0.5, 0.5, -0.5] : [-1, 1, -1] }
+            : { y: 0 }
+          }
+          transition={loop
+            ? { duration: 3.5, repeat: Infinity, ease: "easeInOut" }
+            : { duration: 0.3 }
+          }
           className="relative w-12 h-10 flex flex-col justify-end"
           style={{ transformStyle: 'preserve-3d', perspective: '600px' }}
         >
@@ -96,7 +104,7 @@ export default function Chest3D({ isOpen, size = 'lg' }: Chest3DProps) {
   }
 
   return (
-    <div className="relative w-36 h-32 mx-auto flex items-center justify-center pointer-events-none select-none my-2">
+    <div ref={rootRef} className="relative w-36 h-32 mx-auto flex items-center justify-center pointer-events-none select-none my-2">
       
       {/* 1. SPECTACULAR BACKLIGHTS & SPOTLIGHT SYSTEM */}
       {/* Ambient background blur circles */}
@@ -105,14 +113,15 @@ export default function Chest3D({ isOpen, size = 'lg' }: Chest3DProps) {
       {/* Rotating conic light sweep rays behind chest when open */}
       {isOpen && (
         <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ repeat: Infinity, duration: 10, ease: "linear" }}
+          animate={loop && !lite ? { rotate: 360 } : { rotate: 0 }}
+          transition={loop && !lite ? { repeat: Infinity, duration: 10, ease: "linear" } : { duration: 0 }}
           className="absolute -inset-16 pointer-events-none z-0"
           style={{
             background: 'conic-gradient(from 0deg, transparent 0deg, rgba(168, 85, 247, 0.22) 40deg, transparent 80deg, transparent 180deg, rgba(6, 182, 212, 0.22) 220deg, transparent 260deg, transparent 360deg)',
             maskImage: 'radial-gradient(circle, black 30%, transparent 70%)',
             WebkitMaskImage: 'radial-gradient(circle, black 30%, transparent 70%)',
-            mixBlendMode: 'screen'
+            // lite: static rays, no blend-mode compositing
+            mixBlendMode: lite ? undefined : 'screen'
           }}
         />
       )}
@@ -121,13 +130,13 @@ export default function Chest3D({ isOpen, size = 'lg' }: Chest3DProps) {
       <motion.div 
         initial={{ opacity: 0, height: 0, scaleX: 0.6 }}
         animate={isOpen 
-          ? { opacity: [0, 0.85, 0.7, 0.85], height: 160, scaleX: 1.15 } 
+          ? { opacity: loop ? [0, 0.85, 0.7, 0.85] : 0.8, height: 160, scaleX: 1.15 } 
           : { opacity: 0.2, height: 80, scaleX: 0.85 }
         }
         transition={{ 
           duration: 1.2, 
           ease: "easeOut",
-          opacity: { repeat: Infinity, duration: 4, ease: "easeInOut" }
+          opacity: loop ? { repeat: Infinity, duration: 4, ease: "easeInOut" } : { duration: 0.6 }
         }}
         className="absolute bottom-6 w-32 bg-gradient-to-t from-purple-500/25 via-cyan-500/10 to-transparent blur-md pointer-events-none z-0 origin-bottom"
         style={{
@@ -138,16 +147,18 @@ export default function Chest3D({ isOpen, size = 'lg' }: Chest3DProps) {
 
       {/* 2. THREE-DIMENSIONAL CHEST CONTAINER */}
       <motion.div
-        animate={{
-          y: isOpen ? [-2, 2, -2] : [-4, 4, -4],
-          rotateY: isOpen ? [-3, 3, -3] : [-6, 6, -6],
-          rotateX: isOpen ? [-1, 2, -1] : [-2, 3, -2],
-        }}
-        transition={{
-          duration: 3.5,
-          repeat: Infinity,
-          ease: "easeInOut"
-        }}
+        animate={loop
+          ? {
+              y: isOpen ? [-2, 2, -2] : [-4, 4, -4],
+              rotateY: isOpen ? [-3, 3, -3] : [-6, 6, -6],
+              rotateX: isOpen ? [-1, 2, -1] : [-2, 3, -2],
+            }
+          : { y: 0, rotateY: 0, rotateX: 0 }
+        }
+        transition={loop
+          ? { duration: 3.5, repeat: Infinity, ease: "easeInOut" }
+          : { duration: 0.4 }
+        }
         className="relative w-24 h-24 flex flex-col justify-end z-10" 
         style={{ transformStyle: 'preserve-3d', perspective: '1200px' }}
       >
@@ -165,13 +176,13 @@ export default function Chest3D({ isOpen, size = 'lg' }: Chest3DProps) {
               y: -35, 
               opacity: [0, 1, 1], 
               scale: 1, 
-              rotate: 360,
+              rotate: loop ? 360 : 0,
             }}
             transition={{
               y: { type: "spring", stiffness: 90, damping: 11, delay: 0.25 },
               opacity: { duration: 0.4, delay: 0.25 },
               scale: { type: "spring", stiffness: 120, damping: 9, delay: 0.25 },
-              rotate: { repeat: Infinity, duration: 8, ease: "linear" }
+              rotate: loop ? { repeat: Infinity, duration: 8, ease: "linear" } : { duration: 0 }
             }}
             className="absolute left-1/2 -translate-x-1/2 top-4 w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 via-indigo-500 to-purple-600 border border-cyan-300 flex items-center justify-center shadow-[0_0_20px_rgba(34,211,238,0.6)] z-25"
           >
@@ -261,8 +272,8 @@ export default function Chest3D({ isOpen, size = 'lg' }: Chest3DProps) {
             {isOpen && (
               <motion.div
                 initial={{ opacity: 0 }}
-                animate={{ opacity: [0.4, 1, 0.4] }}
-                transition={{ repeat: Infinity, duration: 2 }}
+                animate={{ opacity: loop ? [0.4, 1, 0.4] : 0.7 }}
+                transition={loop ? { repeat: Infinity, duration: 2 } : { duration: 0.4 }}
                 className="absolute inset-0 bg-gradient-to-t from-cyan-400/40 via-purple-500/20 to-transparent blur-xs"
               />
             )}

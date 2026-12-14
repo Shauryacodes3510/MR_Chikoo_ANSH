@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, ReactNode } from 'react';
+import { createContext, useContext, useMemo, useState, ReactNode } from 'react';
 import { School } from '../../../lib/schoolService';
 
 interface SchoolContextType {
@@ -16,9 +16,13 @@ export function SchoolProvider({ children }: { children: ReactNode }) {
   const [isSchoolAdminActive, setIsSchoolAdminActive] = useState(false);
   const [schoolInfo, setSchoolInfo] = useState<School | null>(null);
   const [isSchoolAccount, setIsSchoolAccount] = useState(false);
+  const value = useMemo(
+    () => ({ isSchoolAdminActive, setIsSchoolAdminActive, schoolInfo, setSchoolInfo, isSchoolAccount, setIsSchoolAccount }),
+    [isSchoolAdminActive, schoolInfo, isSchoolAccount]
+  );
 
   return (
-    <SchoolContext.Provider value={{ isSchoolAdminActive, setIsSchoolAdminActive, schoolInfo, setSchoolInfo, isSchoolAccount, setIsSchoolAccount }}>
+    <SchoolContext.Provider value={value}>
       {children}
     </SchoolContext.Provider>
   );

@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, ReactNode } from 'react';
+import { createContext, useContext, useMemo, useState, ReactNode } from 'react';
 import { Lesson } from '../../../lib/content';
 
 interface LessonContextType {
@@ -13,9 +13,13 @@ const LessonContext = createContext<LessonContextType | undefined>(undefined);
 export function LessonProvider({ children }: { children: ReactNode }) {
   const [activeLesson, setActiveLesson] = useState<Lesson | null>(null);
   const [activeStudyLesson, setActiveStudyLesson] = useState<{ id: string; title: string; description: string } | null>(null);
+  const value = useMemo(
+    () => ({ activeLesson, setActiveLesson, activeStudyLesson, setActiveStudyLesson }),
+    [activeLesson, activeStudyLesson]
+  );
 
   return (
-    <LessonContext.Provider value={{ activeLesson, setActiveLesson, activeStudyLesson, setActiveStudyLesson }}>
+    <LessonContext.Provider value={value}>
       {children}
     </LessonContext.Provider>
   );

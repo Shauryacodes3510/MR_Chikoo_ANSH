@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from 'framer-motion';
 import {
   CHIKOO_POSE_URL,
   TRANSITION_BADGE_URL,
@@ -18,6 +18,7 @@ import {
   ThemeLayerProps,
   TransitionPhase,
 } from './themeLayers';
+import { Anim, AnimSpec, Ease, Frame } from './waapi';
 
 /** How Chikoo arrives / idles / leaves for each world while the screen is covered. */
 type Kf = Record<string, number | number[]>;
@@ -25,7 +26,7 @@ const POSE_MOTION: Record<Exclude<TransitionTheme, 'bushes'>, {
   enter: Kf;            // initial
   arrive: Kf;           // animate (keyframes ok), ends at rest
   arriveTimes?: number[];
-  arriveEase: any;
+  arriveEase: Ease;
   exit: Kf;             // exit (keyframes ok)
   exitTimes?: number[];
   idle: Record<string, number[]>;
@@ -76,27 +77,81 @@ const POSE_MOTION: Record<Exclude<TransitionTheme, 'bushes'>, {
   },
 };
 
+/**
+ * framer-motion style "props -> keyframe arrays" into WAAPI frames.
+ * `base` holds the values the element has before this animation (props not animated keep them);
+ * scalars mean [from base, to value]; arrays are keyframes (with optional `times`).
+ */
+const toFrames = (base: Record<string, number>, kf: Kf, times?: number[], ease?: Ease): Frame[] => {
+  const count = Math.max(2, ...Object.values(kf).map((v) => (Array.isArray(v) ? v.length : 2)));
+  return Array.from({ length: count }, (_, i) => {
+    const f: Record<string, number> = { ...base };
+    for (const [prop, v] of Object.entries(kf)) {
+      if (Array.isArray(v)) f[prop] = v[Math.min(i, v.length - 1)];
+      else f[prop] = i === 0 ? base[prop] ?? (prop === 'opacity' || prop.startsWith('scale') ? 1 : 0) : v;
+    }
+    const frame = { ...f } as Frame;
+    if (times && times[i] !== undefined) frame.offset = times[i];
+    if (ease) frame.ease = ease;
+    return frame;
+  });
+};
+
+/** End state of a framer keyframe object (last value of every prop) on top of `base`. */
+const endState = (base: Record<string, number>, kf: Kf): Record<string, number> => {
+  const out = { ...base };
+  for (const [prop, v] of Object.entries(kf)) out[prop] = Array.isArray(v) ? v[v.length - 1] : v;
+  return out;
+};
+
+/** Pre-computed WAAPI specs (arrive, exit, idle) for a world's Chikoo pose. */
+const poseSpecs = (theme: Exclude<TransitionTheme, 'bushes'>, delay: number, arriveDur: number, exitDur: number) => {
+  const m = POSE_MOTION[theme];
+  const enter = m.enter as Record<string, number>;
+  const rest = endState(enter, m.arrive);
+  const arrive: AnimSpec = { frames: toFrames(enter, m.arrive, m.arriveTimes), duration: arriveDur, delay, ease: m.arriveEase };
+  const exit: AnimSpec = { frames: toFrames(rest, m.exit, m.exitTimes), duration: exitDur, ease: 'easeInOut' };
+  const idle: AnimSpec = {
+    frames: toFrames({}, m.idle as Kf),
+    duration: m.idleDuration,
+    delay: delay + arriveDur,
+    iterations: Infinity,
+    ease: 'easeInOut',
+    // like framer: no idle pose is applied before the loop starts
+    fill: 'none',
+  };
+  return { arrive, exit, idle };
+};
+
 /** Jungle: Chikoo swings in like a monkey on a vine hanging from the top of the screen. */
-function VineSwingChikoo({ arriveDur, delay, exitDur, label, labelColor }: { arriveDur: number; delay: number; exitDur: number; label?: string; labelColor: string }) {
+function VineSwingChikoo({ covered, arriveDur, delay, exitDur, label, labelColor }: { covered: boolean; arriveDur: number; delay: number; exitDur: number; label?: string | null; labelColor: string }) {
   // Image is 329x440; the gripping fist is at ~(62,100). Rendered 250px tall -> fist at (35, 57).
   const IMG_H = 250;
   const FIST = { x: 35, y: 57 };
   const vineLen = 'calc(50dvh - 10px)';
   return (
-    <motion.div
-      key="vine"
+    <Anim
       className="absolute pointer-events-none"
       // hang the vine a bit left of centre so Chikoo's body (right of his fist) ends up centred
       style={{ left: 'calc(50% - 58px)', top: -20, width: 0, height: 0, transformOrigin: '0 0' }}
-      initial={{ rotate: -78 }}
-      animate={{ rotate: [-78, 18, -9, 4, 0] }}
-      exit={{ rotate: [0, -16, 95], transition: { duration: exitDur, ease: 'easeInOut', times: [0, 0.3, 1] } }}
-      transition={{ duration: arriveDur, delay, times: [0, 0.45, 0.7, 0.88, 1], ease: 'easeInOut' }}
+      animKey={covered ? 'swing-in' : 'swing-out'}
+      spec={
+        covered
+          ? { frames: toFrames({}, { rotate: [-78, 18, -9, 4, 0] }, [0, 0.45, 0.7, 0.88, 1]), duration: arriveDur, delay, ease: 'easeInOut' }
+          : { frames: toFrames({}, { rotate: [0, -16, 95] }, [0, 0.3, 1]), duration: exitDur, ease: 'easeInOut' }
+      }
     >
-      <motion.div
+      <Anim
         style={{ transformOrigin: '0 0' }}
-        animate={{ rotate: [0, 3.5, 0, -3.5, 0] }}
-        transition={{ duration: 2.4, delay: delay + arriveDur, repeat: Infinity, ease: 'easeInOut' }}
+        animKey="sway"
+        spec={{
+          frames: toFrames({}, { rotate: [0, 3.5, 0, -3.5, 0] }),
+          duration: 2.4,
+          delay: delay + arriveDur,
+          iterations: Infinity,
+          ease: 'easeInOut',
+          fill: 'none',
+        }}
       >
         {/* the vine, hanging from above the screen down to Chikoo's fist */}
         <div className="absolute" style={{ left: -3, top: 0, width: 6, height: vineLen, borderRadius: 3, background: 'linear-gradient(90deg,#3f7d24,#6cbf3c 55%,#3f7d24)' }}>
@@ -121,8 +176,8 @@ function VineSwingChikoo({ arriveDur, delay, exitDur, label, labelColor }: { arr
             {label}
           </span>
         )}
-      </motion.div>
-    </motion.div>
+      </Anim>
+    </Anim>
   );
 }
 
@@ -282,11 +337,14 @@ export const ThemedTransition: React.FC<ThemedTransitionProps> = ({
       aria-hidden={theme === 'duo' ? undefined : true}
     >
       {reduced ? (
-        <motion.div
+        <Anim
           className="absolute inset-0 flex items-center justify-center"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: covered ? 1 : 0 }}
-          transition={{ duration: covered ? s.cover : s.reveal, ease: 'easeInOut' }}
+          animKey={covered ? 'on' : 'off'}
+          spec={
+            covered
+              ? { frames: [{ opacity: 0 }, { opacity: 1 }], duration: s.cover, ease: 'easeInOut' }
+              : { frames: [{ opacity: 1 }, { opacity: 0 }], duration: s.reveal, ease: 'easeInOut' }
+          }
           style={{ background: meta.solid }}
         >
           {showMascot && (
@@ -299,19 +357,18 @@ export const ThemedTransition: React.FC<ThemedTransitionProps> = ({
               className="w-32 h-32 object-contain"
             />
           )}
-        </motion.div>
+        </Anim>
       ) : (
         <>
           {/* Coverage backstop: solid theme colour, only fully opaque while the shapes already cover. */}
           {theme !== 'duo' && (
-            <motion.div
+            <Anim
               className="absolute inset-0"
-              initial={{ opacity: 0 }}
-              animate={covered ? { opacity: phase === 'hold' ? 1 : [0, 0, 1] } : { opacity: 0 }}
-              transition={
+              animKey={covered ? 'on' : 'off'}
+              spec={
                 covered
-                  ? { duration: phase === 'hold' ? 0 : s.cover, times: [0, 0.9, 1] }
-                  : { duration: s.reveal * 0.12 }
+                  ? { frames: [{ opacity: 0, offset: 0 }, { opacity: 0, offset: 0.9 }, { opacity: 1, offset: 1 }], duration: s.cover }
+                  : { frames: [{ opacity: 1 }, { opacity: 0 }], duration: s.reveal * 0.12 }
               }
               style={{ background: meta.solid }}
             />
@@ -330,50 +387,46 @@ export const ThemedTransition: React.FC<ThemedTransitionProps> = ({
             const delay = s.cover * 0.3;
             const arriveDur = Math.max(0.45, s.cover * 0.7 + s.hold * 0.6);
             const exitDur = Math.max(0.35, s.reveal * 0.75);
+            if (theme === 'bushes') {
+              return (
+                <VineSwingChikoo covered={covered} arriveDur={arriveDur} delay={delay} exitDur={exitDur} label={label} labelColor={BADGE_TEXT[theme]} />
+              );
+            }
+            const pose = theme as Exclude<TransitionTheme, 'bushes'>;
+            const m = POSE_MOTION[pose];
+            const specs = poseSpecs(pose, delay, arriveDur, exitDur);
             return (
-              <AnimatePresence>
-                {covered && theme === 'bushes' && (
-                  <VineSwingChikoo key="vine" arriveDur={arriveDur} delay={delay} exitDur={exitDur} label={label} labelColor={BADGE_TEXT[theme]} />
+              <Anim
+                className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none"
+                animKey={covered ? 'arrive' : 'exit'}
+                spec={covered ? specs.arrive : specs.exit}
+                style={{ transformOrigin: m.origin }}
+              >
+                <Anim
+                  as="img"
+                  src={CHIKOO_POSE_URL[theme]}
+                  alt=""
+                  draggable={false}
+                  onError={(e: React.SyntheticEvent<HTMLImageElement>) => {
+                    (e.currentTarget as HTMLImageElement).src = TRANSITION_BADGE_URL;
+                  }}
+                  className="w-52 h-52 object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.25)]"
+                  style={{ transformOrigin: m.origin }}
+                  animKey="idle"
+                  spec={specs.idle}
+                />
+                {label && (
+                  <span
+                    className="mt-2 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider"
+                    style={{
+                      color: BADGE_TEXT[theme],
+                      background: theme === 'clouds' || theme === 'snow' ? 'rgba(186,230,253,0.6)' : 'rgba(0,0,0,0.22)',
+                    }}
+                  >
+                    {label}
+                  </span>
                 )}
-                {covered && theme !== 'bushes' && (() => {
-                  const m = POSE_MOTION[theme as Exclude<TransitionTheme, 'bushes'>];
-                  return (
-                    <motion.div
-                      key="badge"
-                      className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none"
-                      initial={m.enter}
-                      animate={m.arrive}
-                      exit={{ ...m.exit, transition: { duration: exitDur, ease: 'easeInOut', times: m.exitTimes } }}
-                      transition={{ duration: arriveDur, delay, ease: m.arriveEase, times: m.arriveTimes }}
-                      style={{ transformOrigin: m.origin }}
-                    >
-                      <motion.img
-                        src={CHIKOO_POSE_URL[theme]}
-                        alt=""
-                        draggable={false}
-                        onError={(e) => {
-                          (e.currentTarget as HTMLImageElement).src = TRANSITION_BADGE_URL;
-                        }}
-                        className="w-52 h-52 object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.25)]"
-                        style={{ transformOrigin: m.origin }}
-                        animate={m.idle}
-                        transition={{ duration: m.idleDuration, delay: delay + arriveDur, repeat: Infinity, ease: 'easeInOut' }}
-                      />
-                      {label && (
-                        <span
-                          className="mt-2 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider"
-                          style={{
-                            color: BADGE_TEXT[theme],
-                            background: theme === 'clouds' || theme === 'snow' ? 'rgba(186,230,253,0.6)' : 'rgba(0,0,0,0.22)',
-                          }}
-                        >
-                          {label}
-                        </span>
-                      )}
-                    </motion.div>
-                  );
-                })()}
-              </AnimatePresence>
+              </Anim>
             );
           })()}
         </>

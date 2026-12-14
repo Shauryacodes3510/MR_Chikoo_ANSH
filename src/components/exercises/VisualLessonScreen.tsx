@@ -3,6 +3,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, Lightbulb, Star, Quote, Heart, Flame, Gift, Volume2, VolumeX, X, ShieldAlert, Bookmark, RotateCcw, Loader2, ChevronLeft, ChevronRight } from 'lucide-react';
 import { soundManager } from '../../lib/sounds';
 import EnergyIndicator from '../ui/EnergyIndicator';
+import { isPerfLite, isPerfReduced } from '../../lib/perfMode';
+
+// Full-screen Ken Burns drift on the (filtered) background art: off on phones / Android app / reduced motion.
+const BG_DRIFT = !isPerfLite() && !isPerfReduced();
 
 interface StoryAudioControlProps {
   isPlaying: boolean;
@@ -243,15 +247,14 @@ export default function VisualLessonScreen({
             src={mediaUrl || "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&auto=format&fit=crop"}
             alt={heading || "Hero Background"}
             referrerPolicy="no-referrer"
-            animate={{ 
-              scale: [1.02, 1.05, 1.02],
-              rotate: [0.1, -0.1, 0.1]
-            }}
-            transition={{
-              repeat: Infinity,
-              duration: 20,
-              ease: "linear"
-            }}
+            animate={BG_DRIFT
+              ? { scale: [1.02, 1.05, 1.02], rotate: [0.1, -0.1, 0.1] }
+              : { scale: 1.02, rotate: 0 }
+            }
+            transition={BG_DRIFT
+              ? { repeat: Infinity, duration: 20, ease: "linear" }
+              : { duration: 0 }
+            }
             className="w-full h-full object-cover filter brightness-[0.85] contrast-[1.05]"
           />
           {/* Movie-grade Vignette overlay: deep smooth black gradient from bottom for perfect readability */}
@@ -579,15 +582,14 @@ export default function VisualLessonScreen({
             src={mediaUrl || "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&auto=format&fit=crop"}
             alt={heading || "Dialogue Scene Background"}
             referrerPolicy="no-referrer"
-            animate={{ 
-              scale: [1.02, 1.05, 1.02],
-              rotate: [0.1, -0.1, 0.1]
-            }}
-            transition={{
-              repeat: Infinity,
-              duration: 20,
-              ease: "linear"
-            }}
+            animate={BG_DRIFT
+              ? { scale: [1.02, 1.05, 1.02], rotate: [0.1, -0.1, 0.1] }
+              : { scale: 1.02, rotate: 0 }
+            }
+            transition={BG_DRIFT
+              ? { repeat: Infinity, duration: 20, ease: "linear" }
+              : { duration: 0 }
+            }
             className="w-full h-full object-cover filter brightness-[0.8] contrast-[1.05]"
           />
           {/* Deep bottom vignette overlay for high contrast and bubble legibility */}
@@ -1087,15 +1089,14 @@ export default function VisualLessonScreen({
             alt={heading || "Cinematic Art"}
             referrerPolicy="no-referrer"
             initial={{ scale: 1.08 }}
-            animate={{ 
-              scale: [1.08, 1.00, 1.02, 1.00],
-              x: [0, -3, 3, 0],
-              y: [0, 2, -2, 0]
-            }}
+            animate={BG_DRIFT
+              ? { scale: [1.08, 1.00, 1.02, 1.00], x: [0, -3, 3, 0], y: [0, 2, -2, 0] }
+              : { scale: [1.08, 1.00, 1.02, 1.00], x: 0, y: 0 }
+            }
             transition={{
               scale: { duration: 0.8, ease: "easeOut" },
-              x: { repeat: Infinity, duration: 22, ease: "easeInOut" },
-              y: { repeat: Infinity, duration: 22, ease: "easeInOut" }
+              x: BG_DRIFT ? { repeat: Infinity, duration: 22, ease: "easeInOut" } : { duration: 0 },
+              y: BG_DRIFT ? { repeat: Infinity, duration: 22, ease: "easeInOut" } : { duration: 0 }
             }}
             onError={(e) => {
               (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=1200&auto=format&fit=crop";

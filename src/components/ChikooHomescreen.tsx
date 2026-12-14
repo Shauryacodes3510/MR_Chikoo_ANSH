@@ -21,7 +21,7 @@ import { useTranslation } from '../lib/translation/TranslationContext';
 import { biomeChannel } from '../lib/biomeChannel';
 // @ts-ignore
 import { getBiomeImage, getBiomeImagesArray, getModuleBiomeImage, preloadNextBiomes, PUBLIC_BIOME_FALLBACKS, getUnitChikooImage, ALL_BIOME_IMAGES } from '../lib/biomeImages';
-import { preloadLessonAssets } from '../lib/lessonPreloader';
+import { prefetchLesson, whenIdle } from '../lib/lessonPrefetch';
 import { getActiveLessonIdx } from '../lib/lessonProgress';
 import TopStatusBar from './TopStatusBar';
 import UnitLearningPath from './UnitLearningPath';
@@ -889,7 +889,7 @@ const HomeWindingSection = memo(function HomeWindingSection({
             && !completedSet.has(nextItem.lesson.id);
           return (
             <div
-              key={`auto-${item.id}`}
+              key={`auto-${item.id}-${slotIdx}`}
               style={{
                 position: 'absolute',
                 left: `${x}px`,
@@ -928,6 +928,8 @@ const HomeWindingSection = memo(function HomeWindingSection({
             <div
               id={isActiveLesson ? "tour-current-lesson" : undefined}
               data-lesson-active={isActiveLesson ? "true" : undefined}
+              // Start fetching the lesson on finger-down (~100ms+ before the tap fires).
+              onPointerDown={isLocked ? undefined : () => prefetchLesson(lesson)}
               style={{
                 position: 'absolute',
                 left: `${x}px`,
@@ -1050,7 +1052,7 @@ function ChikooHomescreen({
   onSelectWorld,
   isLoadingWorlds = false
 }: ChikooHomescreenProps) {
-  const { t } = useTranslation();
+  const { t, narrationLanguage } = useTranslation();
   const [activeModule, setActiveModule] = useState<Module | null>(null);
   const [isMobile, setIsMobile] = useState(false);
   const [puzzlePacks, setPuzzlePacks] = useState<PuzzlePack[]>([]);
@@ -1124,17 +1126,24 @@ function ChikooHomescreen({
     return () => clearTimeout(timer);
   }, []);
 
-  // Intelligent Background Preload: Preload active next lesson assets so tap -> launch is instant
+  // Background prefetch of the current ("START NOW") lesson: its full content (shared promise cache
+  // in curriculumLoader), first-screen images + narration, and the LessonSession chunk, so the tap
+  // opens it almost instantly. Runs in idle time once the path is on screen.
+  const startNowLesson = useMemo(() => {
+    const flat = selectedWorldModules.flatMap(m => m.lessons || []);
+    return flat[getActiveLessonIdx(flat, completedLessons)] || null;
+  }, [selectedWorldModules, completedLessons]);
   useEffect(() => {
-    const idleTimer = setTimeout(() => {
-      const allLessons = modules.flatMap(m => m.lessons || []);
-      const nextLesson = allLessons.find(l => !completedLessons.includes(l.id));
-      if (nextLesson) {
-        preloadLessonAssets(nextLesson, undefined, 4000);
-      }
-    }, 1500);
-    return () => clearTimeout(idleTimer);
-  }, [modules, completedLessons]);
+    if (!startNowLesson) return;
+    let cancelIdle: () => void = () => {};
+    const delay = setTimeout(() => {
+      cancelIdle = whenIdle(() => prefetchLesson(startNowLesson, { language: narrationLanguage }), 2500);
+    }, 600);
+    return () => {
+      clearTimeout(delay);
+      cancelIdle();
+    };
+  }, [startNowLesson, narrationLanguage]);
 
   // Total XP/Progress formulas
   const totalLessonsCount = useMemo(() => modules.flatMap(m => m.lessons).length, [modules]);
@@ -1756,7 +1765,7 @@ function ChikooHomescreen({
               const customImg = (mod as any)?.metadata?.background_image || (mod as any)?.background_image || (mod as any)?.bg_image || getModuleBiomeImage(mod, idx);
               return (
                 <LazyBiomeBackground
-                  key={`biome-bg-${mod?.id || idx}`}
+                  key={`biome-bg-${mod?.id || 'mod'}-${idx}`}
                   idx={idx}
                   layout={layout}
                   modulesCount={selectedWorldModules.length}
@@ -1811,7 +1820,7 @@ function ChikooHomescreen({
 
                         return (
                           <div 
-                            key={`gate-dc-${dc.id}`}
+                            key={`gate-dc-${dc.id}-${idx}`}
                             className={`border-2 rounded-3xl p-5 sm:p-6 transition-all duration-200 ${
                               isCompleted 
                                 ? 'bg-emerald-50/50 dark:bg-emerald-950/30 border-emerald-250 dark:border-emerald-800/60 shadow-xs' 

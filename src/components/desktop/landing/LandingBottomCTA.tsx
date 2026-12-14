@@ -77,7 +77,7 @@ export const LandingBottomCTA: React.FC<LandingBottomCTAProps> = ({ onExplore, o
         <div className="relative h-full min-h-[380px] flex items-center justify-center lg:justify-end pb-10 lg:pb-0">
           <div className="relative w-[90%] max-w-sm aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl ring-8 ring-white/10">
             <img
-              src="/download chikoo.png"
+              src="/download chikoo.webp"
               alt="Download Chikoo"
               className="w-full h-full object-cover"
             />

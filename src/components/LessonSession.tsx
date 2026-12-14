@@ -98,6 +98,25 @@ import { generateAdaptiveSession, UserPerformance } from '../lib/sessionGenerato
 import { soundManager, enterFullscreen, exitFullscreen, isStorylineLesson } from '../lib/sounds';
 import ChikooExplanationOverlay from './ChikooExplanationOverlay';
 import { useScreenAudio, prefetchScreenAudio } from '../hooks/useScreenAudio';
+import { signalLessonMounted } from './transitions/lessonMountSignal';
+
+/**
+ * Runs non-critical work when the browser is idle (or after `timeoutMs` at the latest), so it
+ * never competes with the first paint of a screen / the lesson-open transition. Returns a cancel fn.
+ */
+function scheduleIdle(cb: () => void, timeoutMs = 600): () => void {
+  if (typeof window === 'undefined') {
+    cb();
+    return () => {};
+  }
+  const w = window as any;
+  if (typeof w.requestIdleCallback === 'function') {
+    const id = w.requestIdleCallback(cb, { timeout: timeoutMs });
+    return () => w.cancelIdleCallback?.(id);
+  }
+  const t = setTimeout(cb, Math.min(timeoutMs, 200));
+  return () => clearTimeout(t);
+}
 
 // Memoize exercise components to prevent re-renders when parent state (progress, etc) changes
 const MemoizedDragAndDrop = memo(DragAndDrop);
@@ -245,7 +264,6 @@ export default function LessonSession({
     });
 
     console.log(`[LessonSession] Final active challenges count=${sanitized.length} for Lesson "${lesson?.title}"`);
-    console.log(`[LessonSession] Challenge types:`, sanitized.map(c => c.type || 'unknown'));
 
     if (process.env.NODE_ENV !== 'production') {
       const seenKeys = new Set<string>();
@@ -269,6 +287,13 @@ export default function LessonSession({
       console.warn(`[CHALLENGE PACK AUDIT MISMATCH] Pack ID: ${lesson.id} has mismatch! Configured: ${lesson.challenges.length} Fetched: ${lesson.challenges.length} Session: ${adaptiveChallenges.length} Rendered: ${adaptiveChallenges.length}. This should only happen for non-challenge adaptive sessions.`);
     }
   }, [lesson, adaptiveChallenges]);
+
+  // Tell the lesson-open transition (LessonTransition) that the lesson is in the DOM, so it can
+  // start revealing it.
+  useEffect(() => {
+    signalLessonMounted(lesson?.id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState<any>(null);
@@ -508,11 +533,14 @@ export default function LessonSession({
   useEffect(() => {
     const next = adaptiveChallenges[currentIndex + 1];
     if (!next?.id || getStoryVideo(next)) return;
-    prefetchScreenAudio({
-      lessonId: lesson.id,
-      screenId: next.id,
-      language: narrationLanguage,
-      narrations: (next as any).audioNarrations
+    // Off the critical path: idle time, so it never delays a screen's first paint.
+    return scheduleIdle(() => {
+      prefetchScreenAudio({
+        lessonId: lesson.id,
+        screenId: next.id,
+        language: narrationLanguage,
+        narrations: (next as any).audioNarrations
+      });
     });
   }, [currentIndex, adaptiveChallenges, lesson.id, narrationLanguage]);
 
@@ -867,7 +895,7 @@ export default function LessonSession({
   // Preload next challenge assets/images to eliminate visual latency and keep layout warm
   useEffect(() => {
     if (currentIndex < adaptiveChallenges.length - 1) {
-      preloadNextChallengeAssets(adaptiveChallenges, currentIndex + 1);
+      return scheduleIdle(() => preloadNextChallengeAssets(adaptiveChallenges, currentIndex + 1));
     }
   }, [currentIndex, adaptiveChallenges]);
 

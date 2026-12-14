@@ -54,9 +54,52 @@ export function preserveHydratedChallenges(nextModules: Module[]): void {
 }
 
 /**
- * Fetches lesson content by ID from memory cache or Supabase database.
+ * In-memory promise cache for fetchLessonContentById: the home screen prefetches the current
+ * lesson (idle time + pointerdown on its node), and the lesson-open path then gets the very same
+ * promise back, already resolved or at least in flight. Concurrent calls share one request.
+ * Failures are evicted immediately (a retry really retries); successes expire after a while so
+ * edited content is picked up again.
  */
-export async function fetchLessonContentById(
+const LESSON_CACHE_TTL_MS = 10 * 60 * 1000;
+const LESSON_CACHE_MAX = 40;
+const lessonContentCache = new Map<string, { promise: Promise<Lesson>; at: number }>();
+
+const lessonCacheKey = (lessonId: string) => String(lessonId || '').toLowerCase().trim();
+
+/** Drops one lesson (or all) from the content promise cache. */
+export function invalidateLessonContentCache(lessonId?: string): void {
+  if (lessonId === undefined) lessonContentCache.clear();
+  else lessonContentCache.delete(lessonCacheKey(lessonId));
+}
+
+/**
+ * Fetches lesson content by ID from memory cache or Supabase database.
+ * Repeated calls for the same id return the same (cached) promise.
+ */
+export function fetchLessonContentById(
+  lessonId: string,
+  options?: { requestUuid?: string; startTimeMs?: number }
+): Promise<Lesson> {
+  const key = lessonCacheKey(lessonId);
+  const now = Date.now();
+  const hit = lessonContentCache.get(key);
+  if (hit && now - hit.at < LESSON_CACHE_TTL_MS) return hit.promise;
+
+  const promise = fetchLessonContentByIdUncached(lessonId, options);
+  const entry = { promise, at: now };
+  lessonContentCache.set(key, entry);
+  promise.catch(() => {
+    // Never cache a failure: the next call (e.g. the Retry button) fetches again.
+    if (lessonContentCache.get(key) === entry) lessonContentCache.delete(key);
+  });
+  while (lessonContentCache.size > LESSON_CACHE_MAX) {
+    const oldest = lessonContentCache.keys().next().value as string;
+    lessonContentCache.delete(oldest);
+  }
+  return promise;
+}
+
+async function fetchLessonContentByIdUncached(
   lessonId: string,
   options?: { requestUuid?: string; startTimeMs?: number }
 ): Promise<Lesson> {
@@ -74,16 +117,7 @@ export async function fetchLessonContentById(
       const endMs = performance.now();
       const endIso = new Date().toISOString();
       const durationMs = Math.round(endMs - startMs);
-      console.log(`[SupabaseLoader][${reqUuid}] ✅ Memory Curriculum Cache Match (Module="${mod.title}") at ${endIso} (${durationMs}ms)`, {
-        requestUuid: reqUuid,
-        targetLessonId: lessonId,
-        returnedLessonId: found.id,
-        idMatch: found.id.toLowerCase() === cleanId || ensureUuid(found.id) === ensureUuid(cleanId),
-        title: found.title,
-        screenCount: found.challenges?.length || 0,
-        screenContentValid: (found.challenges?.length || 0) > 0,
-        screenTypes: found.challenges?.map((c: any) => c.type || 'unknown') || []
-      });
+      console.log(`[SupabaseLoader][${reqUuid}] ✅ Memory Curriculum Cache Match (Module="${mod.title}") at ${endIso} (${durationMs}ms), screens=${found.challenges?.length || 0}`);
       return found;
     }
   }
@@ -107,14 +141,7 @@ export async function fetchLessonContentById(
         foundPack.topic || 'AI Adventure Challenge',
         foundPack.description
       );
-      console.log(`[SupabaseLoader][${reqUuid}] ✅ Challenge Pack Match (Topic="${foundPack.topic}") at ${endIso} (${durationMs}ms)`, {
-        requestUuid: reqUuid,
-        targetLessonId: lessonId,
-        returnedLessonId: mapped.id,
-        title: mapped.title,
-        screenCount: mapped.challenges?.length || 0,
-        screenContentValid: (mapped.challenges?.length || 0) > 0
-      });
+      console.log(`[SupabaseLoader][${reqUuid}] ✅ Challenge Pack Match (Topic="${foundPack.topic}") at ${endIso} (${durationMs}ms), screens=${mapped.challenges?.length || 0}`);
       return mapped;
     }
   } catch (e) {
@@ -127,11 +154,7 @@ export async function fetchLessonContentById(
     if (found) {
       const endMs = performance.now();
       const endIso = new Date().toISOString();
-      console.log(`[SupabaseLoader][${reqUuid}] ✅ Window customLessonsArray Match at ${endIso} (${Math.round(endMs - startMs)}ms)`, {
-        requestUuid: reqUuid,
-        returnedLessonId: found.id,
-        title: found.title
-      });
+      console.log(`[SupabaseLoader][${reqUuid}] ✅ Window customLessonsArray Match at ${endIso} (${Math.round(endMs - startMs)}ms), id="${found.id}"`);
       return found;
     }
   }
@@ -171,28 +194,14 @@ export async function fetchLessonContentById(
         };
 
         const idMatch = resultLesson.id.toLowerCase() === cleanId || ensureUuid(resultLesson.id) === ensureUuid(cleanId);
-        const screenCount = resultLesson.challenges.length;
-
-        console.log(`[SupabaseLoader][${reqUuid}] 📊 API RESPONSE VALIDATION RESULTS:`, {
-          requestUuid: reqUuid,
-          targetLessonId: lessonId,
-          returnedLessonId: resultLesson.id,
-          idMatch,
-          title: resultLesson.title,
-          titleValid: !!resultLesson.title && resultLesson.title.trim().length > 0,
-          screenCount,
-          screenContentValid: screenCount > 0,
-          screenTypes: resultLesson.challenges.map(c => c.type || 'unknown'),
-          source: 'API /api/database/lessons',
-          apiDurationMs
-        });
+        console.log(`[SupabaseLoader][${reqUuid}] 📊 API lesson loaded: id="${resultLesson.id}" idMatch=${idMatch} screens=${resultLesson.challenges.length} (${apiDurationMs}ms)`);
 
         cacheHydratedLesson(resultLesson);
         return resultLesson;
       } else if (json && json.success && json.lesson === null) {
         apiConfirmedNotFound = true;
       } else {
-        console.warn(`[SupabaseLoader][${reqUuid}] ⚠️ API returned success=false or missing lesson object:`, json);
+        console.warn(`[SupabaseLoader][${reqUuid}] ⚠️ API returned success=false or missing lesson object`);
       }
     } else {
       console.warn(`[SupabaseLoader][${reqUuid}] ⚠️ API endpoint returned non-200 status code: ${apiRes.status}`);
@@ -240,21 +249,7 @@ export async function fetchLessonContentById(
         };
 
         const idMatch = resultLesson.id.toLowerCase() === cleanId || ensureUuid(resultLesson.id) === ensureUuid(cleanId);
-        const screenCount = resultLesson.challenges.length;
-
-        console.log(`[SupabaseLoader][${reqUuid}] 📊 SUPABASE RESPONSE VALIDATION RESULTS:`, {
-          requestUuid: reqUuid,
-          targetLessonId: lessonId,
-          returnedLessonId: resultLesson.id,
-          idMatch,
-          title: resultLesson.title,
-          titleValid: !!resultLesson.title && resultLesson.title.trim().length > 0,
-          screenCount,
-          screenContentValid: screenCount > 0,
-          screenTypes: resultLesson.challenges.map(c => c.type || 'unknown'),
-          source: 'Supabase Table "lessons"',
-          sbDurationMs
-        });
+        console.log(`[SupabaseLoader][${reqUuid}] 📊 Supabase lesson loaded: id="${resultLesson.id}" idMatch=${idMatch} screens=${resultLesson.challenges.length} (${sbDurationMs}ms)`);
 
         cacheHydratedLesson(resultLesson);
         return resultLesson;
@@ -286,18 +281,7 @@ export async function fetchLessonContentById(
     challenges: getFifteenPremiumChallenges(lessonId, cleanTitle)
   };
 
-  console.log(`[SupabaseLoader][${reqUuid}] 📊 FALLBACK LESSON VALIDATION RESULTS:`, {
-    requestUuid: reqUuid,
-    targetLessonId: lessonId,
-    returnedLessonId: fallbackLesson.id,
-    idMatch: true,
-    title: fallbackLesson.title,
-    titleValid: true,
-    screenCount: fallbackLesson.challenges.length,
-    screenContentValid: fallbackLesson.challenges.length > 0,
-    screenTypes: fallbackLesson.challenges.map(c => c.type || 'unknown'),
-    source: 'Dynamic Generator'
-  });
+  console.log(`[SupabaseLoader][${reqUuid}] 📊 Fallback lesson generated: id="${fallbackLesson.id}" screens=${fallbackLesson.challenges.length}`);
 
   return fallbackLesson;
 }

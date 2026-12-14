@@ -67,7 +67,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ onExplore, onGetApp })
         className="absolute bottom-[-70px] lg:bottom-[-120px] left-[0%] lg:left-[7%] w-[180px] lg:w-[260px] z-30 origin-bottom pointer-events-none"
       >
         <img
-          src="/chikoo bag.png"
+          src="/chikoo bag.webp"
           alt="Chikoo Character"
           className="w-full h-auto object-bottom drop-shadow-md"
         />
@@ -170,7 +170,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({ onExplore, onGetApp })
             className="relative z-10 w-full max-w-[480px] aspect-square flex items-center justify-center"
           >
             <img
-              src="/main.png"
+              src="/main.webp"
               alt="Chikoo Mascot"
               className="w-full h-full object-contain drop-shadow-2xl"
             />

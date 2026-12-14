@@ -70,6 +70,16 @@ interface DesktopRightPanelProps {
   className?: string;
 }
 
+/** Ticks every second on its own so only this <span> re-renders, not the whole panel. */
+function ChestCountdown({ render }: { render?: (timeLeft: string) => React.ReactNode }) {
+  const [timeLeft, setTimeLeft] = useState(() => formatCountdown(msUntilISTMidnight(Date.now())));
+  useEffect(() => {
+    const id = setInterval(() => setTimeLeft(formatCountdown(msUntilISTMidnight(Date.now()))), 1000);
+    return () => clearInterval(id);
+  }, []);
+  return <span>{render ? render(timeLeft) : timeLeft}</span>;
+}
+
 export const DesktopRightPanel = memo(function DesktopRightPanel({
   gems,
   streak,
@@ -91,17 +101,26 @@ export const DesktopRightPanel = memo(function DesktopRightPanel({
 }: DesktopRightPanelProps) {
   const { t } = useTranslation();
   // 1. CHEST STATUS — same IST-midnight reset as QuestsView, so both screens always agree
+  // `now` only changes when the IST day rolls over (drives chest reset + quest keys).
+  // The per-second countdown text lives in <ChestCountdown/>, so the whole panel
+  // no longer re-renders every second.
   const [now, setNow] = useState<number>(Date.now());
   const [isClaimingChest, setIsClaimingChest] = useState<boolean>(false);
 
-  // One ticking clock drives the chest timer AND the midnight rollover of the quests
   useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
+    const checkDayRollover = () => {
+      setNow(prev => (getISTDateString(new Date(prev)) === getISTDateString(new Date()) ? prev : Date.now()));
+    };
+    const id = setInterval(checkDayRollover, 15000);
+    const onVisible = () => { if (document.visibilityState === 'visible') checkDayRollover(); };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
   }, []);
 
   const isClaimed = isSameISTDay(lastChestClaimedAt, new Date(now));
-  const timeLeft = formatCountdown(msUntilISTMidnight(now));
 
   const handleChestClick = async () => {
     if (isClaimed || isClaimingChest) return;
@@ -461,7 +480,7 @@ export const DesktopRightPanel = memo(function DesktopRightPanel({
             {isClaimed ? (
               <div className="w-full py-2.5 px-3 rounded-xl bg-amber-100/70 border border-amber-200 text-amber-800 flex items-center justify-center gap-1.5 text-xs font-black">
                 <Clock size={13} className="text-amber-600" />
-                <span>{t('quests.next_in', 'Next in {time}', { time: timeLeft || '24h' })}</span>
+                <ChestCountdown render={(timeLeft) => t('quests.next_in', 'Next in {time}', { time: timeLeft || '24h' })} />
               </div>
             ) : (
               <motion.button
@@ -635,7 +654,7 @@ export const DesktopRightPanel = memo(function DesktopRightPanel({
           </div>
           <div className="flex items-center gap-1 px-2.5 min-h-[32px] rounded-xl bg-amber-100/80 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 text-amber-800 dark:text-amber-300 text-[11px] font-black font-mono shrink-0">
             <Clock size={12} aria-hidden="true" />
-            <span>{timeLeft}</span>
+            <ChestCountdown />
           </div>
         </div>
 

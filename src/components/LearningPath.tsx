@@ -4,6 +4,8 @@ import { assertUniqueKeys } from '../lib/errorUtils';
 import { Star, Check, Lock, Filter, X, Gift, Trophy, Sparkles, Zap, Award, Bookmark, Heart, ChevronRight, Play, Orbit, Rocket, Cpu, Mountain, Snowflake } from 'lucide-react';
 import cookiesIcon from '@/cookies.webp';
 import ChestIcon from './ui/ChestIcon';
+import DecorGate from './ui/DecorGate';
+import { isPerfLite } from '../lib/perfMode';
 import FrozenLockedNode from './FrozenLockedNode';
 import EnvironmentalLockedCard from './EnvironmentalLockedCard';
 import EnvironmentLessonNode from './EnvironmentLessonNode';
@@ -663,7 +665,8 @@ const LazyBiomeBackground = memo(function LazyBiomeBackground({
             style={{ transform: 'translateZ(0)' }}
           />
 
-          {/* Ambient Living-World Weather Layer Overlay */}
+          {/* Ambient Living-World Weather Layer Overlay (mounted only while this biome is on screen) */}
+          <DecorGate className="absolute inset-0 pointer-events-none" margin="200px">
           {(() => {
             switch (idx % 5) {
               case 0: // Space/Cosmic (Twinkling space sparkles and shooting stars)
@@ -905,6 +908,7 @@ const LazyBiomeBackground = memo(function LazyBiomeBackground({
                 );
             }
           })()}
+          </DecorGate>
     </div>
   );
 });
@@ -922,6 +926,8 @@ const LazyTransitionOverlay = memo(function LazyTransitionOverlay({
   const containerRef = useRef<HTMLDivElement>(null);
 
   const transitionHeight = 400;
+  // lite: clouds drift once and then rest; half the mist particles
+  const lite = isPerfLite();
   // Positioned centered at the boundary of this unit (top of unit idx)
   const transitionTop = layout.top - transitionHeight / 2;
 
@@ -976,21 +982,21 @@ const LazyTransitionOverlay = memo(function LazyTransitionOverlay({
             <motion.div
               className="w-[200%] h-24 bg-gradient-to-r from-transparent via-white/80 to-transparent blur-2xl will-change-transform"
               animate={{ x: ['-50%', '0%'] }}
-              transition={{ duration: 35, repeat: Infinity, ease: "linear" }}
+              transition={{ duration: 35, repeat: lite ? 0 : Infinity, ease: "linear" }}
               style={{ transform: 'translateY(-15px) translateZ(0)' }}
             />
             {/* Cloud layer 2 */}
             <motion.div
               className="w-[250%] h-32 bg-gradient-to-r from-transparent via-sky-50/70 to-transparent blur-3xl will-change-transform"
               animate={{ x: ['0%', '-50%'] }}
-              transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
+              transition={{ duration: 48, repeat: lite ? 0 : Infinity, ease: "linear" }}
               style={{ transform: 'translateY(15px) translateZ(0)' }}
             />
             {/* Cloud layer 3 - soft wispy mist */}
             <motion.div
               className="w-[300%] h-16 bg-gradient-to-r from-transparent via-white/90 to-transparent blur-xl will-change-transform"
               animate={{ x: ['-33%', '0%'] }}
-              transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+              transition={{ duration: 25, repeat: lite ? 0 : Infinity, ease: "linear" }}
               style={{ transform: 'translateZ(0)' }}
             />
           </div>
@@ -1003,7 +1009,7 @@ const LazyTransitionOverlay = memo(function LazyTransitionOverlay({
 
           {/* 4. Ambient Floating Mist / Particles */}
           <div className="absolute inset-0 overflow-hidden">
-            {Array.from({ length: 8 }).map((_, pIdx) => {
+            {Array.from({ length: lite ? 4 : 8 }).map((_, pIdx) => {
               const size = 3 + (pIdx % 3) * 2.5;
               const duration = 12 + (pIdx % 4) * 5;
               const delay = -(pIdx * 1.5);
