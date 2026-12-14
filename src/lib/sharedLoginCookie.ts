@@ -10,7 +10,7 @@
  */
 
 const COOKIE_NAME = "chikoo_logged_in";
-const MAX_AGE_SECONDS = 60 * 60 * 24 * 30; // 30 days
+const MAX_AGE_SECONDS = 60 * 60 * 24 * 365; // same lifetime as the session cookie (authStorage.ts)
 
 /** Cookie domain: `.mrchikoo.com` on our hosts, none elsewhere (localhost, previews). */
 function cookieDomain(): string | null {

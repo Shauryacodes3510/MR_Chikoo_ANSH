@@ -20,6 +20,22 @@ export default function LoggedInLinks() {
   useEffect(() => {
     if (!readLoggedIn()) return;
 
+    // Home page: open the app directly (middleware.ts does this on the server;
+    // this covers a cached copy of the page). Same exceptions as middleware.ts.
+    const { pathname, search, hash } = window.location;
+    const params = new URLSearchParams(search);
+    if (
+      pathname === "/" &&
+      !params.has("home") &&
+      !params.has("code") &&
+      params.get("from") !== "learn" &&
+      !/access_token|refresh_token|error_description/.test(hash)
+    ) {
+      params.set("from", "main");
+      window.location.replace(`${APP_HOME_URL}?${params.toString()}`);
+      return;
+    }
+
     document.querySelectorAll<HTMLAnchorElement>("a[href]").forEach((a) => {
       if (!isSignupHref(a.getAttribute("href"))) return;
       a.setAttribute("href", APP_HOME_URL);

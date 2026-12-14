@@ -82,6 +82,7 @@ import { CookieCollectProvider, useCookieCollect } from './components/ui/CookieC
 const AnimationsPlayground = lazy(() => import('./components/AnimationsPlayground'));
 import { AuthProvider, useAuth } from './components/AuthProvider';
 import { isLearnHostWeb, goToMainSite, isMainHostWeb, goToLearnApp } from './lib/mainSite';
+import { setSharedLoggedIn } from './lib/sharedLoginCookie';
 import { hasStoredAuthSession } from './lib/authStorage';
 import { SessionProvider, useSession } from './components/SessionProvider';
 import { TranslationProvider } from './lib/translation/TranslationContext';
@@ -3537,7 +3538,11 @@ function AppContent() {
 
     if (isLearnHostWeb()) {
       if (!sessionUser) {
-        if (path === '/' || path === '/app' || path === '/landing' || path === '/home') goToMainSite('/');
+        if (path === '/' || path === '/app' || path === '/landing' || path === '/home') {
+          // No session here: drop the stale "logged in" hint and tell mrchikoo.com not to send us back (loop breaker).
+          setSharedLoggedIn(false);
+          goToMainSite('/?from=learn');
+        }
         return;
       }
       if (cameFrom === 'main') return; // mrchikoo.com just sent us here: never bounce straight back
