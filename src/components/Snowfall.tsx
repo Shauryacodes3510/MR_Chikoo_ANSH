@@ -695,10 +695,12 @@ export function Snowfall({ biomeOpacities }: SnowfallProps) {
 
       // Get current biome opacities
       const opacities = opacitiesRef.current;
-      const snowOpacity = opacities[0] !== undefined ? opacities[0] : 1;
-      const forestOpacity = opacities[1] !== undefined ? opacities[1] : 0;
-      const mountainOpacity = opacities[2] !== undefined ? opacities[2] : 0;
-      const spaceOpacity = opacities[3] !== undefined ? opacities[3] : 0;
+      // Unit worlds: 1 jungle river, 2 crystal cave, 3 forest trail, 4 AI galaxy, 6 teal snow.
+      const op = (i: number) => opacities[i] ?? 0;
+      const snowOpacity = op(5);
+      const forestOpacity = Math.min(1, (opacities[0] ?? 1) + op(2));
+      const mountainOpacity = op(1);
+      const spaceOpacity = op(3);
 
       // Draw Volumetric Sun Rays (Unit 2 Only)
       if (forestOpacity > 0.01) {

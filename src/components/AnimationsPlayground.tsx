@@ -14,6 +14,8 @@ import {
   Zap,
 } from 'lucide-react';
 import cookiesIcon from '@/cookies.webp';
+import RewardsComingSoon from './RewardsComingSoon';
+import { QuitLessonConfirmationModal } from './QuitLessonConfirmationModal';
 import TopStatusBar from './TopStatusBar';
 import { useCookieCollect } from './ui/CookieCollectOverlay';
 import { ComboFlameBadge } from './ui/ComboFlameBadge';
@@ -23,6 +25,7 @@ import { InteractiveChestTapClaim } from './InteractiveChestTapClaim';
 import { LessonLaunchpadStage } from './ui/LessonLaunchpadStage';
 import { LessonWarpLoaderDemo } from './ui/LessonWarpLoader';
 import { soundManager } from '../lib/sounds';
+import { UnitDivider, getUnitHeaderTheme } from './map/unitWorlds';
 import ThemedTransition from './transitions/ThemedTransition';
 import {
   getTransitionThemeForUnit,
@@ -65,6 +68,8 @@ export const AnimationsPlayground: React.FC<AnimationsPlaygroundProps> = ({
 
   // Live HUD state
   const [cookies, setCookies] = useState(120);
+  const [showQuitModal, setShowQuitModal] = useState(false);
+  const [showRewardsPage, setShowRewardsPage] = useState(false);
   const [streak, setStreak] = useState(4);
   const [xp, setXp] = useState(340);
 
@@ -88,15 +93,25 @@ export const AnimationsPlayground: React.FC<AnimationsPlaygroundProps> = ({
   // World screen transitions
   const [transitionTheme, setTransitionTheme] = useState<TransitionTheme>('clouds');
   const [transitionLabel, setTransitionLabel] = useState<string | null>(null);
+  const [transitionTitle, setTransitionTitle] = useState<string | null>(null);
   const [isTransitionPlaying, setIsTransitionPlaying] = useState(false);
   const [demoScreenIdx, setDemoScreenIdx] = useState(0);
   const [forceReducedTransition, setForceReducedTransition] = useState(false);
   const [transitionSpeed, setTransitionSpeed] = useState<number>(1.5);
 
+  const INTRO_SAMPLES: Partial<Record<TransitionTheme, { label: string; title: string }>> = {
+    jungle: { label: 'Unit 1 · Lesson 1', title: 'What is AI?' },
+    cave: { label: 'Unit 2 · Lesson 1', title: 'Signals' },
+    bushes: { label: 'Unit 3 · Lesson 1', title: 'Stale Data' },
+    space: { label: 'Unit 4 · Lesson 1', title: 'Labels' },
+  };
   const playTransition = (theme: TransitionTheme, label: string | null = null) => {
     if (isTransitionPlaying) return;
     setTransitionTheme(theme);
-    setTransitionLabel(label);
+    // The four unit worlds show the lesson-open title card + intro tune (what a real lesson open shows)
+    const sample = INTRO_SAMPLES[theme];
+    setTransitionLabel(sample ? label || sample.label : label);
+    setTransitionTitle(sample ? sample.title : null);
     setIsTransitionPlaying(true);
   };
 
@@ -312,7 +327,7 @@ export const AnimationsPlayground: React.FC<AnimationsPlaygroundProps> = ({
                   key={u}
                   type="button"
                   disabled={isTransitionPlaying}
-                  onClick={() => playTransition(th, `Unit ${u}`)}
+                  onClick={() => playTransition(th, `Unit ${u} · Lesson 1`)}
                   className="chikoo-press px-2.5 py-1.5 rounded-xl bg-violet-100 dark:bg-violet-950/50 text-violet-800 dark:text-violet-200 font-extrabold text-[11px] disabled:opacity-50 cursor-pointer"
                 >
                   U{u} {TRANSITION_THEMES[th].emoji}
@@ -361,6 +376,41 @@ export const AnimationsPlayground: React.FC<AnimationsPlaygroundProps> = ({
             >
               Open Battle Arena
             </button>
+          </section>
+          {/* PACK 0a: MAP UNIT DIVIDERS + HEADER COLOURS (the real map needs a login) */}
+          <section className="bg-white/95 dark:bg-slate-900/90 border border-violet-200/80 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-3">
+            <h2 className="font-black text-base">Map · unit dividers + header colours</h2>
+            <div className="space-y-3">
+              {[
+                { n: 1, t: 'Unit 1: How AI Learns', bg: '/unit_bgs/unit1_jungle_river.webp' },
+                { n: 2, t: 'Unit 2: The Dark Cave', bg: '/unit_bgs/unit2_cave.webp' },
+                { n: 3, t: 'Unit 3: The Forest Trail', bg: '/unit_bgs/unit3_forest_trail.webp' },
+                { n: 4, t: 'Unit 4: Jadoo ka Dimaag', bg: '/unit_bgs/unit4_ai_galaxy.webp' },
+              ].map((u) => {
+                const th = getUnitHeaderTheme(u.n - 1);
+                return (
+                  <div key={u.n} className="relative overflow-hidden rounded-2xl h-[190px]" style={{ backgroundImage: `url(${u.bg})`, backgroundSize: 'cover', backgroundPosition: 'center 30%' }}>
+                    <div className="mx-2 mt-2 rounded-[18px] flex items-stretch min-h-[64px] relative" style={{ background: th.bg, border: th.border, boxShadow: th.shadow }}>
+                      <div className="flex flex-col justify-center gap-1 flex-1 px-3 py-2">
+                        <span className={`text-[11px] font-black tracking-wider uppercase leading-none ${th.kicker}`}>Unit {u.n} • Lesson 1 of 8</span>
+                        <span className={`text-[16px] font-black leading-tight ${th.title}`}>{u.t.replace(/^Unit \d+: /, '')}</span>
+                      </div>
+                      <div className={`w-[2px] ${th.divider}`} />
+                      <div className={`w-[56px] grid place-items-center text-[9px] font-black uppercase ${th.notes}`}>Notes</div>
+                    </div>
+                    <div className="absolute left-0 right-0 bottom-3"><UnitDivider unitNumber={u.n} title={u.t} /></div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+          {/* PACK 0b: REWARDS PAGE + QUIT LESSON POPUP */}
+          <section className="bg-white/95 dark:bg-slate-900/90 border border-violet-200/80 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-3">
+            <h2 className="font-black text-base">Rewards page · Quit lesson popup</h2>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" onClick={() => setShowRewardsPage(true)} className="chikoo-press px-4 py-2.5 rounded-xl bg-violet-600 text-white text-sm font-black cursor-pointer">Open Rewards page</button>
+              <button type="button" onClick={() => setShowQuitModal(true)} className="chikoo-press px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 text-sm font-black cursor-pointer">Open Quit popup</button>
+            </div>
           </section>
           {/* PACK 1: COOKIE COLLECTION */}
           <section className="bg-white/95 dark:bg-slate-900/90 border border-amber-200/80 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-4">
@@ -645,6 +695,7 @@ export const AnimationsPlayground: React.FC<AnimationsPlaygroundProps> = ({
         isActive={isTransitionPlaying}
         theme={transitionTheme}
         label={transitionLabel}
+        title={transitionTitle}
         reducedMotion={forceReducedTransition ? true : undefined}
         coverMs={transitionSpeed !== 1 ? TRANSITION_THEMES[transitionTheme].coverMs * transitionSpeed : undefined}
         holdMs={transitionSpeed !== 1 ? TRANSITION_THEMES[transitionTheme].holdMs * transitionSpeed : undefined}
@@ -661,6 +712,20 @@ export const AnimationsPlayground: React.FC<AnimationsPlaygroundProps> = ({
           onClose={() => setShowDailyStreakModal(false)}
         />
       )}
+      {showRewardsPage && (
+        <div className="fixed inset-0 z-[1500] flex justify-center bg-black/80">
+          <div className="relative h-full w-full max-w-[430px] bg-black">
+            <RewardsComingSoon cookies={cookies} onBackToHome={() => setShowRewardsPage(false)} />
+          </div>
+        </div>
+      )}
+      <QuitLessonConfirmationModal
+        isOpen={showQuitModal}
+        currentQuestionIndex={4}
+        totalQuestions={14}
+        onResume={() => setShowQuitModal(false)}
+        onQuit={() => setShowQuitModal(false)}
+      />
       {showChestModal && (
         <InteractiveChestTapClaim
           cookieCount={100}

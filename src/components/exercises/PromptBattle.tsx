@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Sparkles, Check, Flame, MessageSquare, Play } from 'lucide-react';
+import { optionGridClass } from './fx/optionFx';
 
 interface PromptBattleProps {
   promptBattle: {
@@ -28,21 +29,15 @@ export default function PromptBattle({
 
   return (
     <div className="flex flex-col space-y-6 w-full">
-      <div className="text-center">
-        <p className="text-xs font-black uppercase text-slate-400 tracking-widest flex items-center justify-center gap-1.5">
-          <Flame className="w-4 h-4 text-orange-500 animate-pulse" />
-          <span>PROMPT BATTLE: Predict which prompt wins!</span>
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
+      {/* The question is in Chikoo's bubble; below it only the two prompts, side by side. */}
+      <div className={optionGridClass(2)}>
         {/* Prompt A */}
         <motion.button
           disabled={isChecked}
           onClick={() => onSelect('A')}
           whileHover={!isChecked ? { y: -2, scale: 1.01 } : {}}
           whileTap={!isChecked ? { y: 1, scale: 0.99 } : {}}
-          className={`p-5 rounded-2xl border-2 text-left flex flex-col justify-between transition-all relative overflow-hidden h-full cursor-pointer ${
+          className={`p-3 rounded-2xl border-2 text-left flex flex-col justify-between transition-all relative overflow-hidden w-full h-full min-w-0 cursor-pointer ${
             selectedOption === 'A'
               ? isChecked
                 ? isCorrect
@@ -67,7 +62,7 @@ export default function PromptBattle({
                 </div>
               )}
             </div>
-            <p className="font-mono text-xs font-semibold p-4 rounded-xl bg-slate-50 border border-slate-150 text-slate-800 leading-relaxed break-words whitespace-pre-wrap">
+            <p className="font-mono text-xs font-semibold p-2.5 rounded-xl bg-slate-50 border border-slate-150 text-slate-800 leading-relaxed break-words whitespace-pre-wrap">
               "{promptA}"
             </p>
           </div>
@@ -95,7 +90,7 @@ export default function PromptBattle({
           onClick={() => onSelect('B')}
           whileHover={!isChecked ? { y: -2, scale: 1.01 } : {}}
           whileTap={!isChecked ? { y: 1, scale: 0.99 } : {}}
-          className={`p-5 rounded-2xl border-2 text-left flex flex-col justify-between transition-all relative overflow-hidden h-full cursor-pointer ${
+          className={`p-3 rounded-2xl border-2 text-left flex flex-col justify-between transition-all relative overflow-hidden w-full h-full min-w-0 cursor-pointer ${
             selectedOption === 'B'
               ? isChecked
                 ? isCorrect
@@ -120,7 +115,7 @@ export default function PromptBattle({
                 </div>
               )}
             </div>
-            <p className="font-mono text-xs font-semibold p-4 rounded-xl bg-slate-50 border border-slate-150 text-slate-800 leading-relaxed break-words whitespace-pre-wrap">
+            <p className="font-mono text-xs font-semibold p-2.5 rounded-xl bg-slate-50 border border-slate-150 text-slate-800 leading-relaxed break-words whitespace-pre-wrap">
               "{promptB}"
             </p>
           </div>

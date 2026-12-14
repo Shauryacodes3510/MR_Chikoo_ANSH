@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Sparkles, Check, Play, Map } from 'lucide-react';
+import { optionGridClass } from './fx/optionFx';
 
 interface MissionStep {
   id: string;
@@ -48,7 +49,7 @@ export default function StudentMission({
         </div>
       </div>
 
-      <div className="space-y-3.5 w-full">
+      <div className={optionGridClass(steps.length)}>
         {steps.map((step, idx) => {
           const isSelected = selectedOption === step.id || (selectedOption && typeof selectedOption === 'object' && selectedOption.id === step.id);
           const shouldHighlightCorrect = isChecked && step.isCorrect;
@@ -73,7 +74,7 @@ export default function StudentMission({
               onClick={() => onSelect(step)}
               whileHover={!isChecked ? { y: -1, scale: 1.005 } : {}}
               whileTap={!isChecked ? { y: 1, scale: 0.995 } : {}}
-              className={`p-4.5 rounded-xl border-2 text-left flex flex-col space-y-2.5 transition-all relative overflow-hidden w-full cursor-pointer ${cardClass}`}
+              className={`p-3.5 rounded-xl border-2 text-left flex flex-col justify-start space-y-2.5 transition-all relative overflow-hidden w-full h-full min-w-0 cursor-pointer ${cardClass}`}
             >
               <div className="flex items-center gap-3">
                 <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border text-xs font-black ${
@@ -81,8 +82,8 @@ export default function StudentMission({
                 }`}>
                   🚀
                 </div>
-                <div className="flex-1">
-                  <span className="text-xs font-bold leading-normal">{step.action}</span>
+                <div className="flex-1 min-w-0">
+                  <span className="text-xs font-bold leading-normal break-words">{step.action}</span>
                 </div>
               </div>
 

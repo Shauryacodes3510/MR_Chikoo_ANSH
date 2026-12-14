@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chikoo question mascots</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1f2340; --muted:#6b6f86; --bg:#fbf8f1; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Nunito',system-ui,sans-serif; }
+  .wrap { max-width:1040px; margin:0 auto; padding:32px 20px 56px; }
+  h1 { font-family:'Baloo 2',sans-serif; font-weight:800; font-size:clamp(28px,5vw,42px); margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 28px; font-size:15px; }
+  .head, .row { display:grid; grid-template-columns:150px repeat(3,1fr); gap:14px; align-items:stretch; }
+  .head { position:sticky; top:0; z-index:2; background:var(--bg); padding:10px 0; }
+  .head div { font-family:'Baloo 2',sans-serif; font-weight:700; font-size:15px; text-align:center; }
+  .head div small { display:block; font-family:'Nunito'; font-weight:500; color:var(--muted); font-size:12px; }
+  .row { margin-bottom:18px; }
+  .label { display:flex; flex-direction:column; justify-content:center; padding:12px 14px; border-radius:18px; background:var(--tint); }
+  .label b { font-family:'Baloo 2',sans-serif; font-size:20px; line-height:1.1; color:var(--deep); }
+  .label span { font-size:13px; color:var(--muted); margin-top:2px; }
+  .card { background:var(--tint); border:2px solid var(--line); border-radius:20px; padding:12px 12px 10px; display:flex; flex-direction:column; align-items:center; }
+  .card img { width:100%; max-width:220px; aspect-ratio:512/486; object-fit:contain; display:block; }
+  .card p { margin:8px 0 0; font-size:13px; line-height:1.35; text-align:center; color:var(--ink); }
+  .card .tag { display:none; font-family:'Baloo 2'; font-weight:700; font-size:13px; color:var(--deep); }
+  .jungle { --tint:#e6f4dc; --line:#c4e3ad; --deep:#2f7a2a; }
+  .cave   { --tint:#ece4fb; --line:#d4c5f4; --deep:#5b3fa8; }
+  .forest { --tint:#f1f5d4; --line:#dde7a6; --deep:#6c7d12; }
+  .space  { --tint:#f6e2f4; --line:#e8c2e6; --deep:#8e2f86; }
+  .test   { --tint:#efeeeb; --line:#dcdad4; --deep:#444652; }
+  @media (max-width:720px) {
+    .head { display:none; }
+    .row { grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:22px; }
+    .label { grid-column:1 / -1; flex-direction:row; align-items:baseline; gap:8px; padding:10px 14px; }
+    .label b { font-size:18px; }
+    .card { padding:8px 6px; border-radius:16px; }
+    .card .tag { display:block; margin-top:4px; }
+    .card p { font-size:11px; margin-top:2px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Chikoo question mascots</h1>
+  <p class="sub">One Chikoo per mood, dressed for each unit's world. Head-and-shoulders bust, same framing as the question mascot.</p>
+  <div class="head"><div></div>
+    <div>Asking<small>thinking</small></div>
+    <div>Wrong answer<small>crying</small></div>
+    <div>Right answer<small>happy</small></div>
+  </div>
+  <div id="rows"></div>
+</div>
+<script>
+const rows = [
+  ['jungle','Unit 1','Jungle','questions/u1'],
+  ['cave','Unit 2','Cave','questions/u2'],
+  ['forest','Unit 3','Forest trail','questions/u3'],
+  ['space','Unit 4','Space','questions/u4'],
+  ['test','Certificate','test','test/'],
+];
+const cols = [
+  ['ask','think','Asking','Shown while the question is being asked'],
+  ['wrong','wrong','Wrong','Shown when the child picks a wrong answer'],
+  ['right','right','Right','Shown when the child gets it right'],
+];
+document.getElementById('rows').innerHTML = rows.map(([cls, a, b, p]) => {
+  const isTest = cls === 'test';
+  return `<section class="row ${cls}"><div class="label"><b>${a}</b><span>${b}</span></div>` +
+    cols.map(([q, t, tag, cap]) => {
+      const f = isTest ? `img/test_${t}.webp` : `img/${p.split('/')[1]}_${q}.webp`;
+      return `<div class="card"><img src="${f}" alt="Chikoo ${b} ${tag}" loading="lazy"><span class="tag">${tag}</span><p>${isTest ? cap.replace('the question','a test question') : cap}</p></div>`;
+    }).join('') + `</section>`;
+}).join('');
+</script>
+</body>
+</html>

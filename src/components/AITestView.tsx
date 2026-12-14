@@ -3,6 +3,7 @@ import { Sparkles, Flame, CheckCircle2, ArrowRight, Lightbulb, HelpCircle } from
 import { Question, UserProfile, UserTestResult } from '../typesLandingTest';
 import { buildTest, rememberTest } from '../lib/buildTest';
 import { playSuccessChime, playGentleWrongSound, playPopSound } from '../utils/soundFx';
+import { optionGridClass, isTwoColOptions } from './exercises/fx/optionFx';
 
 /** Same mascot poses the lessons use (public/mascot). */
 const MASCOT = {
@@ -13,6 +14,13 @@ const MASCOT = {
   handOnHead: '/mascot/hand_on_head1.webp',
   shock: '/mascot/shock.webp',
   sarcastic: '/mascot/sarcastic.webp',
+} as const;
+
+/** Chikoo busts drawn for the certificate test (public/mascot/test). */
+const TEST_MASCOT = {
+  think: '/mascot/test/think.webp',
+  wrong: '/mascot/test/wrong.webp',
+  right: '/mascot/test/right.webp',
 } as const;
 
 const IDLE_POSES = [MASCOT.talk1, MASCOT.still, MASCOT.talk2];
@@ -51,7 +59,7 @@ export const AITestView: React.FC<AITestViewProps> = ({
   useEffect(() => {
     const t = window.setTimeout(() => {
       import('./certificate/CertificatePaywallScreen').catch(() => {});
-      Object.values(MASCOT).forEach((src) => {
+      [...Object.values(TEST_MASCOT), ...Object.values(MASCOT)].forEach((src) => {
         const img = new Image();
         img.src = src;
       });
@@ -60,8 +68,10 @@ export const AITestView: React.FC<AITestViewProps> = ({
   }, []);
 
   const isCorrectNow = isSubmitted && selectedOption === currentQ.correctIndex;
-  // Mood: correct -> wink, wrong -> hand-on-head / shock / sarcastic, hint open -> talking, else idle poses
-  const mascotSrc = isSubmitted
+  // Mood (certificate-test Chikoo): thinking while answering, laughing when right, crying when wrong.
+  // The older full-body poses are the fallback if a test image is missing.
+  const mascotSrc = isSubmitted ? (isCorrectNow ? TEST_MASCOT.right : TEST_MASCOT.wrong) : TEST_MASCOT.think;
+  const mascotFallback = isSubmitted
     ? isCorrectNow
       ? MASCOT.wink
       : WRONG_POSES[currentIndex % WRONG_POSES.length]
@@ -191,7 +201,11 @@ export const AITestView: React.FC<AITestViewProps> = ({
               key={mascotSrc}
               src={mascotSrc}
               alt="Chikoo Mascot"
-              className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl border-2 border-[#172033] object-cover object-[50%_27%] bg-[#FFE9B8] animate-pop-in"
+              onError={(e) => {
+                const img = e.currentTarget as HTMLImageElement;
+                if (!img.dataset.fellBack) { img.dataset.fellBack = '1'; img.src = mascotFallback; }
+              }}
+              className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl border-2 border-[#172033] object-contain object-bottom bg-[#FFE9B8] animate-pop-in"
             />
           </div>
 
@@ -224,8 +238,8 @@ export const AITestView: React.FC<AITestViewProps> = ({
           </div>
         </div>
 
-        {/* Options List */}
-        <div className="space-y-3">
+        {/* Options: 2 / 4 -> one strict 2-column grid of equal cells (4 = 2x2); other counts -> one column */}
+        <div className={optionGridClass(currentQ.options.length)}>
           {currentQ.options.map((option, idx) => {
             const isSelected = selectedOption === idx;
             const isCorrectOption = idx === currentQ.correctIndex;
@@ -256,12 +270,12 @@ export const AITestView: React.FC<AITestViewProps> = ({
                 type="button"
                 disabled={isSubmitted}
                 onClick={() => handleSelectOption(idx)}
-                className={`w-full text-left p-4 sm:p-5 rounded-2xl border-2 transition-all duration-150 flex items-start gap-3.5 cursor-pointer shadow-xs ${cardStyle}`}
+                className={`w-full h-full min-w-0 text-left rounded-2xl border-2 transition-all duration-150 flex cursor-pointer shadow-xs ${isTwoColOptions(currentQ.options.length) ? 'p-3.5 flex-col items-start gap-2' : 'p-4 items-start gap-3.5'} ${cardStyle}`}
               >
-                <span className={`w-8 h-8 rounded-xl font-display font-black text-sm sm:text-base flex items-center justify-center shrink-0 mt-0.5 ${optionBadge}`}>
+                <span className={`w-8 h-8 rounded-xl font-display font-black text-sm flex items-center justify-center shrink-0 ${optionBadge}`}>
                   {letters[idx]}
                 </span>
-                <span className="font-display font-extrabold text-base sm:text-lg leading-snug flex-1 pt-0.5">
+                <span className={`font-display font-extrabold leading-snug flex-1 min-w-0 break-words ${isTwoColOptions(currentQ.options.length) ? 'text-sm' : 'text-base pt-0.5'}`}>
                   {option}
                 </span>
               </button>

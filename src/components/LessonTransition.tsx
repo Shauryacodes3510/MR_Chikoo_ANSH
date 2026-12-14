@@ -9,7 +9,8 @@ import { haptic } from '../lib/haptics';
 import { CHIKOO_CLOUD_MASCOT_URL } from './CloudTransition';
 import { AI_CURRICULUM } from '../lib/content';
 import { getLessonConcept } from '../data/unitQuickNotes';
-import { getTransitionThemeForUnit, setActiveTransitionTheme, IN_LESSON_THEMED_TRANSITIONS } from './transitions/transitionThemes';
+import { getTransitionThemeForUnit, setActiveTransitionTheme, setActiveLessonUnit, IN_LESSON_THEMED_TRANSITIONS } from './transitions/transitionThemes';
+import { preloadLessonBackground } from '../lib/lessonBackgrounds';
 import ThemedTransition from './transitions/ThemedTransition';
 import { onLessonMounted } from './transitions/lessonMountSignal';
 import {
@@ -89,10 +90,19 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
   const mountedAtRef = useRef(typeof performance !== 'undefined' ? performance.now() : Date.now());
   const loadCompleteRef = useRef(false);
   const kickerInfo = React.useMemo(() => getLessonKicker(initialLesson), [initialLesson]);
+  // Title-card text for the lesson-open intro: the idea the lesson teaches (e.g. "What is AI?").
+  const introTitle = React.useMemo(() => {
+    if (!initialLesson) return null;
+    const concept = !isSpecialNode(initialLesson) ? getLessonConcept(initialLesson) : null;
+    const raw = concept?.term || initialLesson.title || '';
+    return String(raw).replace(/^(module|lesson|unit)\s+\d+(\.\d+)*\s*[:.\-–]\s*/i, '').trim() || null;
+  }, [initialLesson]);
   // Every lesson opens through here, so record its unit's world theme for the
   // in-lesson screen transitions (CloudTransition reads it). Unknown unit -> classic clouds.
   useEffect(() => {
     setActiveTransitionTheme(kickerInfo.unitNumber ? getTransitionThemeForUnit(kickerInfo.unitNumber) : null);
+    setActiveLessonUnit(kickerInfo.unitNumber || null);
+    preloadLessonBackground(kickerInfo.unitNumber);
   }, [kickerInfo.unitNumber]);
   const [mounted, setMounted] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -411,6 +421,7 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
           isActive={worldWipeActive && !error}
           theme={unitTheme}
           label={kickerInfo.kicker}
+          title={introTitle}
           zIndex={100000}
           ready={lessonMounted}
           onCovered={() => {

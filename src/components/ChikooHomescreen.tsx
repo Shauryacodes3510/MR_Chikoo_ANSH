@@ -20,6 +20,7 @@ import { WorldSelector } from './WorldSelector';
 import { useTranslation } from '../lib/translation/TranslationContext';
 import { biomeChannel } from '../lib/biomeChannel';
 // @ts-ignore
+import { UnitDivider, getUnitHeaderTheme } from './map/unitWorlds';
 import { getBiomeImage, getBiomeImagesArray, getModuleBiomeImage, preloadNextBiomes, PUBLIC_BIOME_FALLBACKS, getUnitChikooImage, ALL_BIOME_IMAGES } from '../lib/biomeImages';
 import { prefetchLesson, whenIdle } from '../lib/lessonPrefetch';
 import { getActiveLessonIdx } from '../lib/lessonProgress';
@@ -167,10 +168,10 @@ const TypewriterText = memo(function TypewriterText({ text, speed = 35, delay = 
 });
 
 const BIOME_COLORS = [
-  { r: 224, g: 242, b: 254, a: 0.4 }, // Snow (Cool Blue)
-  { r: 209, g: 250, b: 229, a: 0.4 }, // Forest (Soft Green)
-  { r: 241, g: 245, b: 249, a: 0.4 }, // Mountain (Neutral Gray)
-  { r: 186, g: 230, b: 253, a: 0.4 }, // Ocean (Deep Blue)
+  { r: 120, g: 160, b: 60, a: 0.4 },  // Unit 1: jungle river (green)
+  { r: 120, g: 80, b: 50, a: 0.4 },   // Unit 2: crystal cave (warm brown)
+  { r: 150, g: 150, b: 50, a: 0.4 },  // Unit 3: sunny forest trail (olive)
+  { r: 60, g: 40, b: 150, a: 0.4 },   // Unit 4: AI galaxy (purple)
   { r: 224, g: 231, b: 255, a: 0.4 }  // Space (Purple / Indigo)
 ];
 
@@ -205,14 +206,17 @@ const getUnitChestBiome = (module: Module | undefined, moduleIdx: number): Chest
   if (/\b(rocks?|rocky|stones?|desert|canyon|caves?|mountains?)\b/.test(title)) return 'rocks';
 
   const img = getModuleBiomeImage(module, moduleIdx);
+  if (img.includes('unit1_jungle_river') || img.includes('unit3_forest_trail')) return 'jungle';
+  if (img.includes('unit2_cave')) return 'rocks';
+  if (img.includes('unit4_ai_galaxy')) return 'space';
   if (img.includes('intro_bg') || img.includes('bg1.webp') || img.includes('unit6_bg_image')) return 'snow';
   if (img.includes('unit2-bg-image')) return 'jungle';
   if (img.includes('Sunny-Forest-Trail')) return 'rocks';
   if (img.includes('ab144f31')) return 'space';
   if (img.includes('e3b04314')) return 'default';
 
-  // Same order as ALL_BIOME_IMAGES: snow, jungle, rocky trail, space, sky castles, teal snow.
-  const byIndex: ChestBiome[] = ['snow', 'jungle', 'rocks', 'space', 'default', 'snow'];
+  // Same order as ALL_BIOME_IMAGES: jungle river, cave, forest trail, space, sky castles, teal snow.
+  const byIndex: ChestBiome[] = ['jungle', 'rocks', 'jungle', 'space', 'default', 'snow'];
   return byIndex[Math.abs(moduleIdx) % byIndex.length];
 };
 
@@ -247,6 +251,10 @@ const BIOME_TILE_OVERLAP = 45;
 /** Fade-in through the top 20% of a stacked copy (always fits inside the overlap for 1.7-2.2 tall art). */
 const BIOME_TILE_FADE = 'linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 20%)';
 
+/** Scene art (public/unit_bgs, 2:3) overlaps ~9% of its height, fading in across that whole strip. */
+const SCENE_TILE_OVERLAP = 14;
+const SCENE_TILE_FADE = 'linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 9%)';
+
 const LazyBiomeBackground = memo(function LazyBiomeBackground({
   idx,
   layout,
@@ -271,8 +279,9 @@ const LazyBiomeBackground = memo(function LazyBiomeBackground({
   // How many width-fitted copies of the art are needed to fill this unit's box (extra copies are
   // clipped by overflow-hidden). Conservative: assumes a narrow 320px column and a squat 1.7:1 art.
   const MIN_COL_W = 320;
-  const copyH = MIN_COL_W * 1.7;
-  const stepH = copyH - MIN_COL_W * (BIOME_TILE_OVERLAP / 100);
+  const isSceneArt = img.includes('/unit_bgs/');
+  const copyH = MIN_COL_W * (isSceneArt ? 1.45 : 1.7);
+  const stepH = copyH - MIN_COL_W * ((isSceneArt ? SCENE_TILE_OVERLAP : BIOME_TILE_OVERLAP) / 100);
   const boxH = height ?? baseHeight + blendHeight + 400;
   const copies = Math.min(6, 1 + Math.ceil(Math.max(0, boxH - copyH) / stepH));
 
@@ -320,9 +329,11 @@ const LazyBiomeBackground = memo(function LazyBiomeBackground({
               transform: 'translateZ(0)',
               ...(copyIdx > 0
                 ? {
-                    marginTop: `-${BIOME_TILE_OVERLAP}%`,
-                    maskImage: BIOME_TILE_FADE,
-                    WebkitMaskImage: BIOME_TILE_FADE,
+                    // Scene art (Chikoo in opposite corners) only overlaps a thin path strip so the
+                    // next copy never fades over the Chikoo near the bottom of the previous one.
+                    marginTop: `-${isSceneArt ? SCENE_TILE_OVERLAP : BIOME_TILE_OVERLAP}%`,
+                    maskImage: isSceneArt ? SCENE_TILE_FADE : BIOME_TILE_FADE,
+                    WebkitMaskImage: isSceneArt ? SCENE_TILE_FADE : BIOME_TILE_FADE,
                   }
                 : null),
             }}
@@ -1644,29 +1655,8 @@ function ChikooHomescreen({
       <div className="absolute top-0 left-0 w-full z-40 flex flex-col pointer-events-none">
         {/* Greeting Card - Stable persistent card with smooth color transition */}
         {(() => {
-          // Per-unit theme: card gradient + matching text / divider / notes colours.
-          const isPink = visibleModuleIdx === 3;
-          const isAmber = visibleModuleIdx === 1 || visibleModuleIdx === 4;
-          const theme = isPink
-            ? {
-                bg: 'linear-gradient(135deg, rgba(251, 207, 232, 0.97), rgba(244, 114, 182, 0.92))',
-                border: '1px solid rgba(244, 114, 182, 0.7)',
-                shadow: 'inset 0 1.5px 3px rgba(255, 255, 255, 0.9), 0 5px 0 rgba(190, 24, 93, 0.55), 0 14px 30px rgba(219, 39, 119, 0.25)',
-                kicker: 'text-pink-950/80', title: 'text-pink-950', divider: 'bg-pink-900/20', notes: 'text-pink-950', notesHover: 'hover:bg-pink-900/10',
-              }
-            : isAmber
-              ? {
-                  bg: 'linear-gradient(135deg, rgba(254, 243, 199, 0.97), rgba(251, 191, 36, 0.92))',
-                  border: '1px solid rgba(252, 211, 77, 0.7)',
-                  shadow: 'inset 0 1.5px 3px rgba(255, 255, 255, 0.9), 0 5px 0 rgba(180, 83, 9, 0.5), 0 14px 30px rgba(245, 158, 11, 0.25)',
-                  kicker: 'text-amber-900/80', title: 'text-amber-950', divider: 'bg-amber-900/20', notes: 'text-amber-950', notesHover: 'hover:bg-amber-900/10',
-                }
-              : {
-                  bg: 'linear-gradient(135deg, rgba(16, 185, 129, 0.95), rgba(4, 120, 87, 0.92))',
-                  border: '1px solid rgba(255, 255, 255, 0.35)',
-                  shadow: 'inset 0 1.5px 3px rgba(255, 255, 255, 0.5), 0 5px 0 rgba(6, 78, 59, 0.7), 0 14px 30px rgba(4, 120, 87, 0.3)',
-                  kicker: 'text-emerald-100', title: 'text-white', divider: 'bg-black/20', notes: 'text-white', notesHover: 'hover:bg-white/10',
-                };
+          // Per-unit theme: card colours follow the unit's world (jungle, cave, forest, galaxy, ...).
+          const theme = getUnitHeaderTheme(visibleModuleIdx);
           return (
         <div
           id="tour-welcome"
@@ -2040,6 +2030,9 @@ function ChikooHomescreen({
                   return (
                     <div key={`module-${module.id || 'mod'}-${moduleIdx}`} data-module-index={moduleIdx} className={`w-full flex flex-col items-center ${moduleIdx === 0 ? 'mt-0' : ''}`}>
                       
+                      {/* Unit divider at the start of each unit (themed to its world) */}
+                      {numLessons > 0 && <UnitDivider unitNumber={moduleIdx + 1} title={module.title} />}
+
                       {/* Unit Winding Path Segment */}
                       {numLessons > 0 && (
                         <HomeWindingSection

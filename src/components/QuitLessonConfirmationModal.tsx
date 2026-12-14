@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, AlertTriangle, Play, LogOut } from 'lucide-react';
-import authMascot from '@/auth_mascot.webp';
+import { Play, LogOut } from 'lucide-react';
 import { soundManager } from '../lib/sounds';
 
 interface QuitLessonConfirmationModalProps {
@@ -36,74 +35,77 @@ export const QuitLessonConfirmationModal: React.FC<QuitLessonConfirmationModalPr
           className="absolute inset-0 bg-slate-950/75 backdrop-blur-md"
         />
 
-        {/* Modal Card */}
+        {/* Modal: sad Chikoo peeks over the top edge of the card */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.9, y: 20 }}
           transition={{ type: 'spring', damping: 25, stiffness: 320 }}
-          className="relative w-full max-w-sm rounded-[28px] bg-white dark:bg-[#242424] border-2 border-orange-200/80 dark:border-slate-700/80 p-6 shadow-2xl text-center overflow-hidden"
+          className="relative w-full max-w-sm pt-[166px]"
         >
-          {/* Ambient Warm Gradient Spots */}
-          <div className="absolute -top-16 -left-16 w-36 h-36 bg-amber-400/20 rounded-full blur-2xl pointer-events-none" />
-          <div className="absolute -bottom-16 -right-16 w-36 h-36 bg-red-400/15 rounded-full blur-2xl pointer-events-none" />
+          {/* Warm glow behind Chikoo */}
+          <div className="pointer-events-none absolute left-1/2 top-[56px] h-[180px] w-[290px] -translate-x-1/2 rounded-t-full bg-gradient-to-b from-[#ffe2b3] to-[#f7c98a] shadow-[0_0_40px_rgba(251,191,36,0.35)]" />
 
-          {/* Chikoo Mascot with gentle bobbing */}
-          <div className="relative mx-auto w-24 h-24 mb-3 flex items-center justify-center">
-            <motion.img
-              src={authMascot}
-              alt="Chikoo Mascot"
-              className="w-full h-full object-contain drop-shadow-md"
-              animate={{ rotate: [-2, 2, -2], y: [0, -3, 0] }}
-              transition={{ repeat: Infinity, duration: 2.4, ease: 'easeInOut' }}
-            />
-            <span className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-amber-500 text-white flex items-center justify-center shadow-md">
-              <AlertTriangle size={14} className="stroke-[2.5]" />
-            </span>
-          </div>
+          {/* Sad Chikoo, paws resting on the card's top edge */}
+          <motion.img
+            src="/mascot/chikoo_sad_peek.webp"
+            alt="Sad Chikoo"
+            draggable={false}
+            className="pointer-events-none absolute left-1/2 top-0 z-20 w-[160px] drop-shadow-[0_6px_10px_rgba(0,0,0,0.25)]"
+            initial={{ y: 40, opacity: 0 }}
+            animate={{ y: [0, 2, 0], opacity: 1 }}
+            transition={{ opacity: { duration: 0.25, delay: 0.1 }, y: { repeat: Infinity, duration: 2.6, ease: 'easeInOut', delay: 0.35 } }}
+            style={{ x: '-50%' }}
+          />
 
-          {/* Heading */}
-          <h3 className="font-display font-black text-2xl text-slate-900 dark:text-white tracking-tight mb-1">
-            Quit this Lesson?
-          </h3>
+          {/* Card */}
+          <div className="relative z-10 rounded-[28px] border-2 border-[#f3cf97] bg-[#fdf9f1] px-6 pt-12 pb-6 text-left shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+            <h3 className="text-center font-display text-[26px] font-black leading-tight tracking-tight text-slate-900">
+              Quit this lesson?
+            </h3>
 
-          {/* Current Progress Pill */}
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/60 text-orange-700 dark:text-amber-400 text-xs font-black mb-3">
-            <span>Question {currentQuestionIndex + 1} of {totalQuestions} in progress</span>
-          </div>
+            {/* Progress */}
+            <p className="mt-5 font-display text-sm font-black text-slate-800">
+              Question {currentQuestionIndex + 1} of {totalQuestions}
+            </p>
+            <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[#f3e6cf]">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-amber-400 to-orange-400"
+                style={{ width: `${Math.max(6, Math.min(100, ((currentQuestionIndex + 1) / Math.max(1, totalQuestions)) * 100))}%` }}
+              />
+            </div>
 
-          {/* Body Text */}
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-300 font-medium leading-relaxed mb-6">
-            If you leave right now, your progress in this level won't be saved and you will need to restart from the beginning!
-          </p>
+            <p className="mt-4 text-[15px] font-medium leading-snug text-slate-600">
+              If you quit, you&rsquo;ll restart this lesson from the beginning.
+            </p>
 
-          {/* Action Buttons */}
-          <div className="space-y-3">
-            {/* Primary: Keep Learning */}
-            <button
-              type="button"
-              onClick={() => {
-                soundManager.play('click');
-                onResume();
-              }}
-              className="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-orange-500 via-amber-500 to-yellow-500 hover:brightness-105 active:scale-98 text-white font-display font-black text-base shadow-lg shadow-orange-500/25 flex items-center justify-center gap-2 transition-all cursor-pointer"
-            >
-              <Play size={18} className="fill-white" />
-              <span>Keep Learning</span>
-            </button>
+            <div className="mt-6 space-y-3">
+              {/* Primary: Keep learning */}
+              <button
+                type="button"
+                onClick={() => {
+                  soundManager.play('click');
+                  onResume();
+                }}
+                className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-b from-amber-300 to-amber-500 py-4 font-display text-lg font-black text-slate-900 shadow-[0_5px_0_#d97706] transition-transform active:translate-y-[3px] active:shadow-[0_2px_0_#d97706]"
+              >
+                <Play size={18} className="fill-slate-900" />
+                <span>Keep learning</span>
+              </button>
 
-            {/* Secondary: Leave / Quit Lesson */}
-            <button
-              type="button"
-              onClick={() => {
-                soundManager.play('click');
-                onQuit();
-              }}
-              className="w-full py-3 px-4 rounded-2xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 dark:bg-slate-800/80 dark:hover:bg-rose-950/30 text-slate-500 dark:text-slate-400 dark:hover:text-rose-400 font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer"
-            >
-              <LogOut size={13} />
-              <span>Quit & Exit Level</span>
-            </button>
+              {/* Secondary: Quit lesson */}
+              <button
+                type="button"
+                onClick={() => {
+                  soundManager.play('click');
+                  onQuit();
+                }}
+                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-slate-300 bg-white py-3.5 font-display text-base font-black text-slate-700 transition-colors hover:border-rose-300 hover:text-rose-600 active:scale-[0.98]"
+              >
+                <LogOut size={17} />
+                <span>Quit lesson</span>
+              </button>
+            </div>
           </div>
         </motion.div>
       </div>

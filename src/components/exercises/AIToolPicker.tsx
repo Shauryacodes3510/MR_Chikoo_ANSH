@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
-import { Sparkles, Check, CheckCircle } from 'lucide-react';
+import { Sparkles, Check } from 'lucide-react';
+import { optionGridClass, isTwoColOptions } from './fx/optionFx';
 
 interface Tool {
   id: string;
@@ -29,6 +30,7 @@ export default function AIToolPicker({
   isCorrect
 }: AIToolPickerProps) {
   const { situation, tools } = toolPicker;
+  const compact = isTwoColOptions(tools.length);
 
   return (
     <div className="flex flex-col space-y-6 w-full">
@@ -42,7 +44,7 @@ export default function AIToolPicker({
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
+      <div className={optionGridClass(tools.length)}>
         {tools.map((tool, idx) => {
           // selectedOption can be either the selected tool object or tool ID, match both for flexibility
           const isSelected = selectedOption === tool.id || (selectedOption && typeof selectedOption === 'object' && selectedOption.id === tool.id);
@@ -68,13 +70,13 @@ export default function AIToolPicker({
               onClick={() => onSelect(tool)}
               whileHover={!isChecked ? { y: -2, scale: 1.01 } : {}}
               whileTap={!isChecked ? { y: 1, scale: 0.99 } : {}}
-              className={`p-5 rounded-2xl border-2 text-left flex flex-col space-y-3 transition-all relative overflow-hidden h-full cursor-pointer ${cardClass}`}
+              className={`${compact ? 'p-3.5' : 'p-5'} rounded-2xl border-2 text-left flex flex-col justify-start space-y-3 transition-all relative overflow-hidden w-full h-full min-w-0 cursor-pointer ${cardClass}`}
             >
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-2xl border border-slate-200 group-hover:scale-110 transition-transform">
+              <div className={compact ? 'flex flex-col items-start gap-2' : 'flex items-center gap-3'}>
+                <div className={`${compact ? 'w-10 h-10 text-xl' : 'w-12 h-12 text-2xl'} shrink-0 rounded-xl bg-slate-100 flex items-center justify-center border border-slate-200 group-hover:scale-110 transition-transform`}>
                   {tool.emoji}
                 </div>
-                <div>
+                <div className="min-w-0 break-words">
                   <h4 className="text-sm font-black text-slate-800 leading-tight">
                     {tool.name}
                   </h4>

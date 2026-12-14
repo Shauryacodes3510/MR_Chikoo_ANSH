@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Sparkles, Trophy, Check, MessageSquare } from 'lucide-react';
+import { optionGridClass } from './fx/optionFx';
 
 interface RankerOutput {
   id: string;
@@ -50,7 +51,7 @@ export default function ResultRanker({
         </span>
       </div>
 
-      <div className="space-y-4 w-full">
+      <div className={optionGridClass(outputs.length)}>
         {outputs.map((out, idx) => {
           const isSelected = selectedOption === out.id || (selectedOption && typeof selectedOption === 'object' && selectedOption.id === out.id);
           const shouldHighlightCorrect = isChecked && out.isCorrect;
@@ -75,10 +76,10 @@ export default function ResultRanker({
               onClick={() => onSelect(out)}
               whileHover={!isChecked ? { y: -1, scale: 1.005 } : {}}
               whileTap={!isChecked ? { y: 1, scale: 0.995 } : {}}
-              className={`p-4.5 rounded-2xl border-2 text-left flex flex-col space-y-3.5 transition-all relative overflow-hidden w-full cursor-pointer ${cardClass}`}
+              className={`p-3.5 rounded-2xl border-2 text-left flex flex-col justify-start space-y-3 transition-all relative overflow-hidden w-full h-full min-w-0 break-words cursor-pointer ${cardClass}`}
             >
-              <div className="flex items-center justify-between w-full">
-                <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-1.5 w-full">
+                <div className="flex items-center gap-2 min-w-0">
                   <span className="text-lg bg-slate-100 p-1 rounded border border-slate-150 shrink-0">
                     {out.emoji}
                   </span>
@@ -95,7 +96,7 @@ export default function ResultRanker({
                 )}
               </div>
 
-              <p className="text-xs font-bold leading-relaxed text-slate-600 bg-slate-50/60 p-3 rounded-xl border border-slate-150">
+              <p className="text-xs font-bold leading-relaxed text-slate-600 bg-slate-50/60 p-2.5 rounded-xl border border-slate-150">
                 {out.content}
               </p>
 

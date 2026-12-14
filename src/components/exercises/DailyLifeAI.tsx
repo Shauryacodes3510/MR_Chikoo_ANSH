@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
-import { Sparkles, Check, Heart, Smartphone } from 'lucide-react';
+import { Check, Smartphone } from 'lucide-react';
+import { optionGridClass } from './fx/optionFx';
 
 interface DailyLifeOption {
   id: string;
@@ -56,11 +57,8 @@ export default function DailyLifeAI({
         </div>
       </div>
 
-      <div className="space-y-3.5 w-full">
-        <h4 className="text-xs font-display font-black text-slate-800 text-center uppercase tracking-wider mb-1">
-          Where is AI working behind the scenes here?
-        </h4>
-
+      {/* The question is in Chikoo's bubble; below it only the app card and the options. */}
+      <div className={optionGridClass(options.length)}>
         {options.map((opt, idx) => {
           const isSelected = selectedOption === opt.id || (selectedOption && typeof selectedOption === 'object' && selectedOption.id === opt.id);
           const shouldHighlightCorrect = isChecked && opt.isCorrect;
@@ -85,7 +83,7 @@ export default function DailyLifeAI({
               onClick={() => onSelect(opt)}
               whileHover={!isChecked ? { y: -1, scale: 1.005 } : {}}
               whileTap={!isChecked ? { y: 1, scale: 0.995 } : {}}
-              className={`p-4 rounded-xl border-2 text-left flex flex-col space-y-2 transition-all relative overflow-hidden w-full cursor-pointer ${cardClass}`}
+              className={`p-4 rounded-xl border-2 text-left flex flex-col justify-start space-y-2 transition-all relative overflow-hidden w-full h-full min-w-0 cursor-pointer ${cardClass}`}
             >
               <div className="flex items-center gap-3">
                 <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border text-xs ${
@@ -93,8 +91,8 @@ export default function DailyLifeAI({
                 }`}>
                   🔍
                 </div>
-                <div className="flex-1">
-                  <span className="text-xs font-bold leading-normal">{opt.optionText}</span>
+                <div className="flex-1 min-w-0">
+                  <span className="text-xs font-bold leading-normal break-words">{opt.optionText}</span>
                 </div>
               </div>
 

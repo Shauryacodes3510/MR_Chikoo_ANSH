@@ -22,16 +22,14 @@ export default function OpenResponse({
 
   return (
     <div className="space-y-6">
-      <div className="bg-aibo-blue-50/50 p-6 rounded-[2rem] border-2 border-aibo-blue-100 italic text-lg text-gray-700">
-        "{question}"
-      </div>
-
+      {/* `question` is already shown in Chikoo's bubble above, so it is not repeated here. */}
       <div className="relative">
         <textarea
           value={text}
           onChange={(e) => handleChange(e.target.value)}
           disabled={isChecked}
           placeholder="Type your reflection here..."
+          aria-label={question}
           className={`w-full min-h-[150px] p-6 rounded-3xl border-2 transition-all text-lg font-medium resize-none focus:outline-none focus:ring-4 focus:ring-aibo-blue-100 ${
             isChecked 
               ? 'bg-slate-50 border-slate-200 text-slate-500' 

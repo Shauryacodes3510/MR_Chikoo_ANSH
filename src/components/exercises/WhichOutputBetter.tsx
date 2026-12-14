@@ -2,7 +2,8 @@ import { motion } from 'framer-motion';
 import { Sparkles, Check, Heart, HelpCircle, MessagesSquare } from 'lucide-react';
 import OptionBurst from './fx/OptionBurst';
 import CorrectRevealBadge from './fx/CorrectRevealBadge';
-import { OPT_CORRECT_FX, OPT_PRESS, OPT_REVEAL_FX, useDelayedFlag } from './fx/optionFx';
+import { OPT_CORRECT_FX, OPT_PRESS, OPT_REVEAL_FX, useDelayedFlag, optionGridClass } from './fx/optionFx';
+import { isInBubble } from './questionDedupe';
 
 interface BetterOption {
   title: string;
@@ -22,6 +23,8 @@ interface WhichOutputBetterProps {
   selectedOption: 'A' | 'B' | null;
   isChecked: boolean;
   isCorrect: boolean;
+  /** Text in Chikoo's question bubble; the prompt card is hidden when it repeats it. */
+  bubbleQuestion?: string;
 }
 
 export default function WhichOutputBetter({
@@ -29,7 +32,8 @@ export default function WhichOutputBetter({
   onSelect,
   selectedOption,
   isChecked,
-  isCorrect
+  isCorrect,
+  bubbleQuestion
 }: WhichOutputBetterProps) {
   const { prompt, optionA, optionB, betterOption, insight } = whichOutputBetter;
   // After a wrong pick, let the shake land before revealing the better output.
@@ -37,6 +41,7 @@ export default function WhichOutputBetter({
 
   return (
     <div className="flex flex-col space-y-6 w-full">
+      {!isInBubble(prompt, bubbleQuestion) && (
       <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4">
         <span className="text-[9px] font-black uppercase text-slate-400 tracking-wider flex items-center gap-1.5 mb-1.5">
           <HelpCircle className="w-3.5 h-3.5 text-indigo-500 animate-pulse" />
@@ -46,15 +51,16 @@ export default function WhichOutputBetter({
           "{prompt}"
         </p>
       </div>
+      )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
+      <div className={optionGridClass(2)}>
         {/* Option A */}
         <motion.button
           disabled={isChecked}
           onClick={() => onSelect('A')}
           whileHover={!isChecked ? { y: -2, scale: 1.01 } : {}}
           whileTap={!isChecked ? { scale: 0.98 } : {}}
-          className={`p-5 rounded-2xl border-2 text-left flex flex-col justify-between transition-all relative overflow-hidden h-full cursor-pointer ${OPT_PRESS} ${
+          className={`p-3 rounded-2xl border-2 text-left flex flex-col justify-between transition-all relative overflow-hidden w-full h-full min-w-0 cursor-pointer ${OPT_PRESS} ${
             selectedOption === 'A'
               ? isChecked
                 ? isCorrect
@@ -104,7 +110,7 @@ export default function WhichOutputBetter({
           onClick={() => onSelect('B')}
           whileHover={!isChecked ? { y: -2, scale: 1.01 } : {}}
           whileTap={!isChecked ? { scale: 0.98 } : {}}
-          className={`p-5 rounded-2xl border-2 text-left flex flex-col justify-between transition-all relative overflow-hidden h-full cursor-pointer ${OPT_PRESS} ${
+          className={`p-3 rounded-2xl border-2 text-left flex flex-col justify-between transition-all relative overflow-hidden w-full h-full min-w-0 cursor-pointer ${OPT_PRESS} ${
             selectedOption === 'B'
               ? isChecked
                 ? isCorrect

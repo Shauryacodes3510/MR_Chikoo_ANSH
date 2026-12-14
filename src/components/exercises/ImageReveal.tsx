@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles, Eye } from 'lucide-react';
 import { soundManager } from '../../lib/sounds';
+import { optionGridClass } from './fx/optionFx';
 
 interface ImageRevealProps {
   imageUrl: string;
@@ -69,14 +70,8 @@ export default function ImageReveal({
         )}
       </div>
 
-      <div className="text-center">
-        <p className="text-xs font-black uppercase text-slate-400 tracking-widest">
-          Select what the revealed image represents:
-        </p>
-      </div>
-
-      {/* Options */}
-      <div className="grid grid-cols-2 gap-3 w-full">
+      {/* Options (the question itself is in Chikoo's bubble) */}
+      <div className={optionGridClass(options.length)}>
         {options.map((option, idx) => {
           const isSelected = selectedOption === option;
           const isActuallyCorrect = option === correctAnswer;
@@ -100,9 +95,9 @@ export default function ImageReveal({
               disabled={isChecked}
               onClick={() => onSelect(option)}
               whileTap={!isChecked ? { scale: 0.96 } : {}}
-              className={`p-4 rounded-2xl border-2 font-display font-black text-base transition-all text-center flex flex-col items-center justify-center min-h-[70px] ${btnClass}`}
+              className={`w-full h-full p-3.5 rounded-2xl border-2 font-display font-black text-sm leading-snug transition-all text-center flex flex-col items-center justify-center min-h-[70px] ${btnClass}`}
             >
-              <span>{option}</span>
+              <span className="break-words min-w-0">{option}</span>
             </motion.button>
           );
         })}

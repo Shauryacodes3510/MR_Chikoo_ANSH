@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, Check, Search, Eye, AlertCircle } from 'lucide-react';
+import { optionGridClass } from './fx/optionFx';
+import { isInBubble } from './questionDedupe';
 
 interface HiddenArea {
   id: string;
@@ -20,6 +22,8 @@ interface HiddenAIProps {
   selectedOption: any;
   isChecked: boolean;
   isCorrect: boolean;
+  /** Text in Chikoo's question bubble; the scene card is hidden when it repeats it. */
+  bubbleQuestion?: string;
 }
 
 export default function HiddenAI({
@@ -27,7 +31,8 @@ export default function HiddenAI({
   onSelect,
   selectedOption,
   isChecked,
-  isCorrect
+  isCorrect,
+  bubbleQuestion
 }: HiddenAIProps) {
   const { scene, areas } = hiddenAi;
 
@@ -42,6 +47,7 @@ export default function HiddenAI({
 
   return (
     <div className="flex flex-col space-y-6 w-full">
+      {!isInBubble(scene, bubbleQuestion) && (
       <div className="bg-slate-50 border-2 border-slate-150 rounded-2xl p-4.5 text-center">
         <span className="text-[10px] font-black uppercase text-pink-500 tracking-wider block mb-1">
           🕵️ SCAVENGER SCENE HUNT:
@@ -50,8 +56,9 @@ export default function HiddenAI({
           {scene}
         </p>
       </div>
+      )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
+      <div className={optionGridClass(areas.length)}>
         {areas.map((area) => {
           const isSelected = selectedOption === area.id || (selectedOption && typeof selectedOption === 'object' && selectedOption.id === area.id);
           const shouldHighlightCorrect = isChecked && area.isCorrectSpot;
@@ -76,7 +83,7 @@ export default function HiddenAI({
               onClick={() => handleAreaClick(area)}
               whileHover={!isChecked ? { y: -1, scale: 1.01 } : {}}
               whileTap={!isChecked ? { y: 1, scale: 0.99 } : {}}
-              className={`p-4 rounded-xl border-2 text-left flex flex-col space-y-2.5 transition-all relative overflow-hidden w-full cursor-pointer min-h-[96px] justify-between ${cardClass}`}
+              className={`p-4 rounded-xl border-2 text-left flex flex-col space-y-2.5 transition-all relative overflow-hidden w-full h-full min-w-0 break-words cursor-pointer min-h-[96px] justify-between ${cardClass}`}
             >
               <div className="space-y-1">
                 <span className="text-[9px] font-black uppercase tracking-wider bg-slate-100 text-slate-500 px-2.5 py-0.5 rounded-md">

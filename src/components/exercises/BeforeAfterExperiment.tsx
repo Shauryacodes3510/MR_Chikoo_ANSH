@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, XCircle, Play, ArrowRight } from 'lucide-react';
 import { soundManager } from '../../lib/sounds';
+import { optionGridClass } from './fx/optionFx';
 
 interface Condition {
   name: string;
@@ -143,13 +144,13 @@ export default function BeforeAfterExperiment({
           >
             <h4 className="text-xl font-bold text-gray-900 mb-4">Reflection</h4>
             <p className="text-gray-700 mb-6">{currentQuestion.question}</p>
-            <div className="space-y-3">
+            <div className={optionGridClass(currentQuestion.options.length)}>
               {currentQuestion.options.map((option, i) => (
                 <button
                   key={`reflect-opt-${i}-${option.slice(0, 10)}`}
                   onClick={() => handleReflectionSelect(option)}
                   disabled={isChecked}
-                  className={`w-full p-4 rounded-xl border-2 text-left transition-all ${
+                  className={`w-full h-full min-w-0 break-words p-4 rounded-xl border-2 text-left transition-all ${
                     selectedReflection === option
                       ? 'border-blue-500 bg-blue-50 text-blue-700'
                       : 'border-gray-200 hover:border-blue-300'

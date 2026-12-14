@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion';
 import { Sparkles, Calendar, Clock, ArrowRight, Zap, AlertCircle } from 'lucide-react';
+import { optionGridClass } from './fx/optionFx';
+import { isInBubble } from './questionDedupe';
 
 interface BeforeAfterAiProps {
   beforeAfterAi: {
@@ -19,6 +21,8 @@ interface BeforeAfterAiProps {
   selectedOption: string | null;
   isChecked: boolean;
   isCorrect: boolean;
+  /** Text in Chikoo's question bubble; the quiz question is hidden when it repeats it. */
+  bubbleQuestion?: string;
 }
 
 export default function BeforeAfterAI({
@@ -26,7 +30,8 @@ export default function BeforeAfterAI({
   onSelect,
   selectedOption,
   isChecked,
-  isCorrect
+  isCorrect,
+  bubbleQuestion
 }: BeforeAfterAiProps) {
   const {
     situation,
@@ -100,16 +105,19 @@ export default function BeforeAfterAI({
 
       {/* Quiz Area */}
       <div className="border-t-2 border-slate-100 pt-5 space-y-4">
-        <div className="text-center">
-          <span className="text-[10px] font-black tracking-wider uppercase text-slate-400">
-            COMPARE & REFLECT:
-          </span>
-          <h3 className="text-sm font-display font-black text-slate-800 leading-snug mt-1 text-left">
-            {question}
-          </h3>
-        </div>
+        {/* This quiz question is specific to the case study, so it stays unless Chikoo's bubble already asks it. */}
+        {!!question && !isInBubble(question, bubbleQuestion) && (
+          <div className="text-center">
+            <span className="text-[10px] font-black tracking-wider uppercase text-slate-400">
+              COMPARE & REFLECT:
+            </span>
+            <h3 className="text-sm font-display font-black text-slate-800 leading-snug mt-1 text-left">
+              {question}
+            </h3>
+          </div>
+        )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className={optionGridClass(options.length)}>
           {options.map((option, idx) => {
             const isSelected = selectedOption === option;
             const isActuallyCorrect = option === correctAnswer;
@@ -134,14 +142,14 @@ export default function BeforeAfterAI({
                 onClick={() => onSelect(option)}
                 whileHover={!isChecked ? { y: -1, scale: 1.01 } : {}}
                 whileTap={!isChecked ? { y: 1, scale: 0.99 } : {}}
-                className={`p-4 rounded-xl border-2 font-display font-black text-xs text-left transition-all cursor-pointer flex items-center gap-2.5 relative ${blockClass}`}
+                className={`w-full h-full min-w-0 p-3.5 rounded-xl border-2 font-display font-black text-xs text-left transition-all cursor-pointer flex items-center gap-2.5 relative ${blockClass}`}
               >
                 <div className={`w-6 h-6 rounded-md flex items-center justify-center shrink-0 font-black text-[10px] border ${
                   isSelected ? 'bg-indigo-200 border-indigo-300 text-indigo-800' : 'bg-slate-100 border-slate-200'
                 }`}>
                   {String.fromCharCode(65 + idx)}
                 </div>
-                <span className="leading-snug">{option}</span>
+                <span className="leading-snug break-words min-w-0">{option}</span>
               </motion.button>
             );
           })}

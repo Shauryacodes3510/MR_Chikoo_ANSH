@@ -1,8 +1,8 @@
 import { motion } from 'framer-motion';
-import { Eye, Check, BrainCircuit } from 'lucide-react';
+import { Check } from 'lucide-react';
 import OptionBurst from './fx/OptionBurst';
 import CorrectRevealBadge from './fx/CorrectRevealBadge';
-import { OPT_CORRECT_FX, OPT_PRESS, OPT_REVEAL_FX, useDelayedFlag } from './fx/optionFx';
+import { OPT_CORRECT_FX, OPT_PRESS, OPT_REVEAL_FX, useDelayedFlag, optionGridClass } from './fx/optionFx';
 
 interface PredictionChoice {
   id: string;
@@ -37,13 +37,6 @@ export default function AIPrediction({
 
   return (
     <div className="flex flex-col space-y-6 w-full">
-      <div className="text-center">
-        <p className="text-xs font-black uppercase text-slate-400 tracking-widest flex items-center justify-center gap-1.5">
-          <Eye className="w-4 h-4 text-emerald-500 animate-pulse" />
-          <span>PREDICTIVE ACCURACY: How will the AI behave?</span>
-        </p>
-      </div>
-
       <div className="bg-gradient-to-br from-indigo-900 to-indigo-950 text-white rounded-2xl p-5 shadow-lg border border-indigo-950 space-y-4">
         <div>
           <span className="text-[9px] font-black tracking-widest text-indigo-300 uppercase block mb-1">
@@ -64,10 +57,8 @@ export default function AIPrediction({
         </div>
       </div>
 
-      <div className="space-y-3.5 w-full">
-        <h4 className="text-xs font-display font-black text-slate-800 text-center uppercase tracking-wider mb-1">
-          Predict what the AI will output:
-        </h4>
+      {/* The question is in Chikoo's bubble; below it only the scenario and the choices. */}
+      <div className={optionGridClass(choices.length)}>
 
         {choices.map((choice, idx) => {
           const isSelected = selectedOption === choice.id || (selectedOption && typeof selectedOption === 'object' && selectedOption.id === choice.id);
@@ -95,7 +86,7 @@ export default function AIPrediction({
               onClick={() => onSelect(choice)}
               whileHover={!isChecked ? { y: -1, scale: 1.005 } : {}}
               whileTap={!isChecked ? { scale: 0.99 } : {}}
-              className={`p-4 rounded-xl border-2 text-left flex flex-col space-y-2.5 transition-all relative overflow-hidden w-full cursor-pointer ${OPT_PRESS} ${cardClass}`}
+              className={`p-4 rounded-xl border-2 text-left flex flex-col justify-start space-y-2.5 transition-all relative overflow-hidden w-full h-full cursor-pointer ${OPT_PRESS} ${cardClass}`}
             >
               <div className="flex items-center gap-3">
                 <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border text-xs font-black ${
@@ -103,8 +94,8 @@ export default function AIPrediction({
                 }`}>
                   🔮
                 </div>
-                <div className="flex-1">
-                  <span className="text-xs font-bold leading-normal">{choice.text}</span>
+                <div className="flex-1 min-w-0">
+                  <span className="text-xs font-bold leading-normal break-words">{choice.text}</span>
                 </div>
               </div>
 

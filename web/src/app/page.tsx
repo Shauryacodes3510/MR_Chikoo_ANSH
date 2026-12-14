@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
-import Navbar from "@/components/Navbar";
-import HowItWorks from "@/components/HowItWorks";
-import ZonesSection from "@/components/ZonesSection";
-import FeaturesSection from "@/components/FeaturesSection";
-import SocialProof from "@/components/SocialProof";
-import FAQSection from "@/components/FAQSection";
-import BottomCTA from "@/components/BottomCTA";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import AuthHashForward from "@/components/AuthHashForward";
-import { HomeProvider, HomeHero, HomeGifts } from "@/components/HomeClient";
+import HomeNav from "@/components/home/HomeNav";
+import HomeHero from "@/components/home/HomeHero";
+import JourneySection from "@/components/home/JourneySection";
+import FreeLearningSection from "@/components/home/FreeLearningSection";
+import WhyTestSection from "@/components/home/WhyTestSection";
+import CertificateSection from "@/components/home/CertificateSection";
+import RewardsSection from "@/components/home/RewardsSection";
+import AboutChikooSection from "@/components/home/AboutChikooSection";
+import HomeFAQ from "@/components/home/HomeFAQ";
+import HomeBottomCTA from "@/components/home/HomeBottomCTA";
 import { HOME_FAQS } from "@/data/faqs";
 import { buildMetadata } from "@/lib/seo";
 import { BRAND, PLAY_URL, SITE_URL } from "@/lib/site";
@@ -49,26 +51,25 @@ const faqSchema = {
 };
 
 // Server component: all copy is rendered into the initial HTML.
-// Interactive bits (test modal, name preview) are client islands from
-// HomeClient.tsx; every CTA is a plain link.
+// Sections live in components/home/; every CTA is a plain link
+// (LoggedInLinks turns signup links into "open the app" for logged-in students).
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col bg-[#FAFAFA] selection:bg-blue-600/20">
+    <main className="flex min-h-screen flex-col overflow-x-hidden bg-[#EEF5FF] selection:bg-blue-600/20">
       <JsonLd data={[appSchema, faqSchema]} />
       {/* Supabase sent the student back to "/" with their session in the URL -> hand it to the app. */}
       <AuthHashForward />
-      <HomeProvider>
-        <Navbar campaign="home" />
-        <HomeHero />
-        <HomeGifts />
-        <HowItWorks />
-        <ZonesSection />
-        <FeaturesSection />
-        <SocialProof />
-        <FAQSection />
-        <BottomCTA />
-        <Footer campaign="home" />
-      </HomeProvider>
+      <HomeNav />
+      <HomeHero />
+      <JourneySection />
+      <FreeLearningSection />
+      <WhyTestSection />
+      <CertificateSection />
+      <RewardsSection />
+      <AboutChikooSection />
+      <HomeFAQ />
+      <HomeBottomCTA />
+      <Footer campaign="home" />
     </main>
   );
 }

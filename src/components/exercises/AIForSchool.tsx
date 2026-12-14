@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
-import { Sparkles, Check, School, GraduationCap } from 'lucide-react';
+import { Check } from 'lucide-react';
+import { optionGridClass, isTwoColOptions } from './fx/optionFx';
 
 interface Approach {
   id: string;
@@ -29,6 +30,7 @@ export default function AIForSchool({
   isCorrect
 }: AIForSchoolProps) {
   const { scenario, approaches } = aiForSchool;
+  const compact = isTwoColOptions(approaches.length);
 
   return (
     <div className="flex flex-col space-y-6 w-full">
@@ -46,7 +48,7 @@ export default function AIForSchool({
         </div>
       </div>
 
-      <div className="space-y-3.5 w-full">
+      <div className={optionGridClass(approaches.length)}>
         {approaches.map((app, idx) => {
           // match ID or object
           const isSelected = selectedOption === app.id || (selectedOption && typeof selectedOption === 'object' && selectedOption.id === app.id);
@@ -72,13 +74,13 @@ export default function AIForSchool({
               onClick={() => onSelect(app)}
               whileHover={!isChecked ? { y: -1, scale: 1.005 } : {}}
               whileTap={!isChecked ? { y: 1, scale: 0.995 } : {}}
-              className={`p-4 rounded-xl border-2 text-left flex flex-col space-y-2.5 transition-all relative overflow-hidden w-full cursor-pointer ${cardClass}`}
+              className={`${compact ? 'p-3.5' : 'p-4'} rounded-xl border-2 text-left flex flex-col justify-start space-y-2.5 transition-all relative overflow-hidden w-full h-full min-w-0 cursor-pointer ${cardClass}`}
             >
-              <div className="flex items-center gap-3">
+              <div className={compact ? 'flex flex-col items-start gap-2' : 'flex items-center gap-3'}>
                 <div className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center text-xl shrink-0 border border-slate-200">
                   {app.emoji}
                 </div>
-                <div className="flex-1">
+                <div className="flex-1 min-w-0 break-words">
                   <h4 className="text-xs font-black text-slate-800 leading-tight">
                     {app.title}
                   </h4>

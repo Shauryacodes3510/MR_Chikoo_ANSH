@@ -4,7 +4,7 @@ import { haptic } from '../lib/haptics';
 import ProgressSparks from './lesson-fx/ProgressSparks';
 import XpFlyLayer, { type XpFlyToken } from './lesson-fx/XpFlyLayer';
 import ComboEdgeGlow, { type ComboMilestone } from './lesson-fx/ComboEdgeGlow';
-import { X, CheckCircle2, AlertCircle, Star, Trophy, Zap, Flame, Music, Volume2, Loader2, ChevronLeft, ChevronRight, Lightbulb, RotateCcw, Play, Clapperboard, CircleHelp, Cookie, Sparkles } from 'lucide-react';
+import { X, CheckCircle2, AlertCircle, Star, Trophy, Zap, Flame, Music, Volume2, Loader2, ChevronLeft, ChevronRight, Lightbulb, RotateCcw, Play, Clapperboard, Sparkles } from 'lucide-react';
 import { QuitLessonConfirmationModal } from './QuitLessonConfirmationModal';
 import { 
   Lesson, 
@@ -80,6 +80,8 @@ import WhyShouldICare from './exercises/WhyShouldICare';
 import VisualLessonScreen from './exercises/VisualLessonScreen';
 import LessonVideoScreen from './exercises/LessonVideoScreen';
 import { getLessonConcept } from '../data/unitQuickNotes';
+import { getLessonBackgroundForUnit } from '../lib/lessonBackgrounds';
+import { getActiveLessonUnit } from './transitions/transitionThemes';
 import { pickStoryVideo, getStoryVideo, getVideoContinueLabel, getVideoScreenText, dropScreensCoveredByVideo } from '../lib/lessonVideo';
 import {
   C7SequenceBuilder,
@@ -172,6 +174,16 @@ const PURE_READING_TYPES = [
   'why_should_i_care',
   'surprise'
 ];
+
+/**
+ * The text in Chikoo's question bubble: the challenge's `question`. It is the ONLY place the
+ * question is shown (exercise components below render just the options), so a fill-in-the-blank
+ * sentence keeps its gap visible: "[BLANK]" markers become a readable "_____".
+ */
+export const getBubbleQuestion = (challenge?: any): string => {
+  const q = typeof challenge?.question === 'string' ? challenge.question : '';
+  return q.replace(/\[BLANK\]/gi, '_____');
+};
 
 export const isReadingChallenge = (challenge?: any): boolean => {
   if (!challenge) return false;
@@ -307,6 +319,19 @@ export default function LessonSession({
   const [isStarted, setIsStarted] = useState(false);
   // Start screen + video sheet: which AI idea this lesson teaches, and a sneak-peek clip.
   const lessonConcept = useMemo(() => getLessonConcept(lesson), [lesson.id, lesson.title]);
+  // Unit world art behind question screens (jungle / cave / forest / space); null -> plain background.
+  const lessonBg = useMemo(() => getLessonBackgroundForUnit(lessonConcept?.unitNumber ?? getActiveLessonUnit()), [lessonConcept]);
+  // Question-header Chikoo, themed to the unit (jungle / cave / forest / space): thinking while the
+  // question is asked, happy on a right answer, crying on a wrong one. Waving Chikoo otherwise.
+  const questionUnit = useMemo(() => {
+    const n = lessonConcept?.unitNumber ?? getActiveLessonUnit();
+    return n && n >= 1 && n <= 4 ? n : null;
+  }, [lessonConcept]);
+  useEffect(() => {
+    if (!questionUnit) return;
+    ['ask', 'right', 'wrong'].forEach((m) => { const i = new Image(); i.src = `/mascot/questions/u${questionUnit}_${m}.webp`; });
+  }, [questionUnit]);
+  const [previewDuration, setPreviewDuration] = useState(0);
   const previewVideo = useMemo(() => {
     for (const c of adaptiveChallenges) {
       const v = getStoryVideo(c);
@@ -550,15 +575,16 @@ export default function LessonSession({
 
   useEffect(() => {
     const activeChallenge = adaptiveChallenges[currentIndex];
+    const bubbleText = getBubbleQuestion(activeChallenge);
     // In Hindi/Marathi the question is machine-translated in the DOM; typing it out letter by letter
     // would send every partial string for translation, so show it whole.
-    if (!activeChallenge?.question || isReadingChallenge(activeChallenge) || language !== 'en') {
-      setDisplayedQuestion(activeChallenge?.question || "");
+    if (!bubbleText || isReadingChallenge(activeChallenge) || language !== 'en') {
+      setDisplayedQuestion(bubbleText);
       setIsQuestionTypingComplete(true);
       return;
     }
 
-    const fullText = activeChallenge.question;
+    const fullText = bubbleText;
     setDisplayedQuestion("");
     setIsQuestionTypingComplete(false);
 
@@ -1274,6 +1300,7 @@ export default function LessonSession({
         return (
           <AnalogyCard 
             analogy={currentChallenge.analogy!}
+            bubbleQuestion={getBubbleQuestion(currentChallenge)}
             correctAnswer={currentChallenge.correctAnswer as string}
             onSelect={handleSelect}
             selectedOption={selectedOption}
@@ -1336,6 +1363,7 @@ export default function LessonSession({
             studentRole={currentChallenge.studentRole || ''}
             decisionPrompt={currentChallenge.decisionPrompt || ''}
             options={currentChallenge.scenarioOptions || []}
+            bubbleQuestion={getBubbleQuestion(currentChallenge)}
             onSelect={handleSelect}
             selectedOption={selectedOption}
             isChecked={isChecked}
@@ -1491,6 +1519,7 @@ export default function LessonSession({
         return (
           <BeforeAfterAI 
             beforeAfterAi={currentChallenge.beforeAfterAi}
+            bubbleQuestion={getBubbleQuestion(currentChallenge)}
             onSelect={handleSelect}
             selectedOption={selectedOption}
             isChecked={isChecked}
@@ -1539,6 +1568,7 @@ export default function LessonSession({
         return (
           <AIMythFact 
             aiMythFact={currentChallenge.aiMythFact}
+            bubbleQuestion={getBubbleQuestion(currentChallenge)}
             onSelect={handleSelect}
             selectedOption={selectedOption}
             isChecked={isChecked}
@@ -1579,6 +1609,7 @@ export default function LessonSession({
         return (
           <WhichOutputBetter 
             whichOutputBetter={currentChallenge.whichOutputBetter}
+            bubbleQuestion={getBubbleQuestion(currentChallenge)}
             onSelect={handleSelect}
             selectedOption={selectedOption}
             isChecked={isChecked}
@@ -1598,6 +1629,7 @@ export default function LessonSession({
         return (
           <HiddenAI 
             hiddenAi={currentChallenge.hiddenAi}
+            bubbleQuestion={getBubbleQuestion(currentChallenge)}
             onSelect={handleSelect}
             selectedOption={selectedOption}
             isChecked={isChecked}
@@ -1671,6 +1703,7 @@ export default function LessonSession({
         return (
           <MythBuster 
             mythBuster={currentChallenge.mythBuster}
+            bubbleQuestion={getBubbleQuestion(currentChallenge)}
             onSelect={handleSelect}
             selectedOption={selectedOption}
             isChecked={isChecked}
@@ -1977,31 +2010,44 @@ export default function LessonSession({
       soundManager.play('click');
     };
     const posterUrl = previewVideo?.posterUrl;
+    const overview = lesson.description || lessonConcept?.line || '';
+    const durLabel = previewDuration > 0
+      ? `${Math.floor(previewDuration / 60)}:${String(Math.floor(previewDuration % 60)).padStart(2, '0')}`
+      : '';
     return (
       <div className="absolute inset-0 z-[400] flex flex-col overflow-hidden select-none text-white bg-[radial-gradient(120%_70%_at_50%_0%,#4c1d95_0%,#2e1065_45%,#140a2e_100%)]">
-        {/* Blurred backdrop from the first video's poster */}
-        {posterUrl && (
+        {/* Backdrop: the unit's world art, else a blurred poster of the first video */}
+        {lessonBg ? (
+          <img src={lessonBg} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover pointer-events-none" />
+        ) : posterUrl ? (
           <img src={posterUrl} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-30 pointer-events-none" />
-        )}
+        ) : null}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/20 to-black/40 pointer-events-none" />
 
-        <div className="relative z-10 flex items-center px-4 pt-[max(env(safe-area-inset-top),0.9rem)]">
-          <button
-            onClick={onClose}
-            aria-label="Close lesson"
-            className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 flex items-center justify-center active:scale-90 transition-transform cursor-pointer"
-          >
-            <X className="w-5 h-5" />
-          </button>
-          <div className="flex-1" />
-          {lessonConcept && (
-            <span className="px-3 h-8 inline-flex items-center rounded-full bg-white/10 border border-white/10 text-[11px] font-display font-black tracking-wide">
-              Unit {lessonConcept.unitNumber} · Lesson {lessonConcept.lessonNumber}
-            </span>
-          )}
+        {/* Header */}
+        <div className="relative z-10 px-4 pt-[max(env(safe-area-inset-top),0.9rem)]">
+          <div className="flex items-center">
+            <button
+              onClick={onClose}
+              aria-label="Close lesson"
+              className="w-11 h-11 rounded-full bg-black/30 hover:bg-black/40 border border-white/20 backdrop-blur-md flex items-center justify-center active:scale-90 transition-transform cursor-pointer"
+            >
+              <X className="w-5 h-5" strokeWidth={3} />
+            </button>
+            <div className="flex-1" />
+            {lessonConcept && (
+              <span className="px-4 h-10 inline-flex items-center rounded-full bg-black/30 border border-white/20 backdrop-blur-md text-sm font-display font-black">
+                Unit {lessonConcept.unitNumber} • Lesson {lessonConcept.lessonNumber}
+              </span>
+            )}
+          </div>
+          <div className="mt-3 h-2 rounded-full bg-white/30 overflow-hidden">
+            <div className="h-full w-[14%] rounded-full bg-gradient-to-r from-amber-300 to-amber-400" />
+          </div>
         </div>
 
-        <div className="relative z-10 flex-1 min-h-0 flex flex-col px-5 pt-4 pb-[max(env(safe-area-inset-bottom),1.25rem)] max-w-md w-full mx-auto">
-          {/* Sneak peek: the lesson's first video, muted and looping */}
+        {/* Sneak peek player: 9:16, as tall as the space allows */}
+        <div className="relative z-10 flex-1 min-h-0 flex justify-center px-5 pt-4 pb-3">
           <motion.button
             type="button"
             onClick={startLesson}
@@ -2009,7 +2055,7 @@ export default function LessonSession({
             animate={{ opacity: 1, scale: 1 }}
             transition={{ type: 'spring', stiffness: 160, damping: 18 }}
             aria-label="Start lesson"
-            className="relative flex-1 min-h-[180px] rounded-[28px] overflow-hidden bg-black/50 ring-1 ring-white/15 shadow-[0_18px_40px_rgba(10,0,40,0.55)] cursor-pointer"
+            className="relative h-full max-w-full aspect-[9/16] rounded-[28px] overflow-hidden bg-black/50 border-2 border-white/40 shadow-[0_18px_40px_rgba(0,0,0,0.5)] cursor-pointer"
           >
             {previewVideo ? (
               <video
@@ -2020,6 +2066,7 @@ export default function LessonSession({
                 loop
                 playsInline
                 preload="metadata"
+                onLoadedMetadata={(e) => setPreviewDuration(e.currentTarget.duration || 0)}
                 className="absolute inset-0 w-full h-full object-cover"
               />
             ) : lesson.isChest ? (
@@ -2031,77 +2078,55 @@ export default function LessonSession({
                 <Star size={88} className="text-amber-300 fill-amber-300 drop-shadow-[0_6px_20px_rgba(251,191,36,0.5)]" />
               </div>
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/30 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20 pointer-events-none" />
             {previewVideo && (
-              <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-[10px] font-black uppercase tracking-[0.14em]">
-                <Clapperboard className="w-3 h-3" /> Sneak peek
+              <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/55 backdrop-blur-md text-[11px] font-display font-black uppercase tracking-wider">
+                <Clapperboard className="w-3.5 h-3.5" /> Sneak peek
               </span>
             )}
             <motion.span
               animate={{ scale: [1, 1.08, 1] }}
               transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute inset-0 m-auto w-16 h-16 rounded-full bg-white/95 text-violet-700 flex items-center justify-center shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
+              className="absolute inset-0 m-auto w-16 h-16 rounded-full bg-white/95 text-violet-600 flex items-center justify-center shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
             >
               <Play className="w-7 h-7 ml-1 fill-current" />
             </motion.span>
-            <div className="absolute inset-x-0 bottom-0 p-4 text-left">
-              <h2 className="font-display font-black text-[26px] leading-[1.08] tracking-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]">
+            <div className="absolute inset-x-0 bottom-0 px-4 pb-4 text-center">
+              <h2 className="font-display font-black text-[24px] leading-[1.08] tracking-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)] line-clamp-2">
                 {lesson.title}
               </h2>
-              {lesson.description && (
-                <p className="mt-1 text-[13px] font-semibold text-white/80 leading-snug line-clamp-2">{lesson.description}</p>
-              )}
             </div>
-          </motion.button>
-
-          {/* What you'll learn */}
-          {lessonConcept && (
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.12, duration: 0.3 }}
-              className="mt-4 rounded-[22px] bg-white text-slate-900 px-4 py-3.5 shadow-[0_10px_30px_rgba(10,0,40,0.35)]"
-            >
-              <p className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-[0.14em] text-violet-600">
-                <Sparkles className="w-3 h-3" /> You'll learn
-              </p>
-              <p className="mt-1 font-display font-black text-[20px] leading-tight text-violet-700">{lessonConcept.term}</p>
-              <p className="mt-0.5 text-[14px] font-bold text-slate-600 leading-snug">{lessonConcept.line}</p>
-            </motion.div>
-          )}
-
-          {/* What's inside */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.3 }}
-            className="mt-3 flex items-center justify-center gap-2 text-[12px] font-black"
-          >
-            {previewVideo && (
-              <span className="inline-flex items-center gap-1 px-3 h-8 rounded-full bg-white/10 border border-white/10">
-                <Clapperboard className="w-3.5 h-3.5 text-fuchsia-300" /> Story
+            {durLabel && (
+              <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/55 text-[12px] font-black tabular-nums">
+                {durLabel}
               </span>
             )}
-            {questionCount > 0 && (
-              <span className="inline-flex items-center gap-1 px-3 h-8 rounded-full bg-white/10 border border-white/10">
-                <CircleHelp className="w-3.5 h-3.5 text-sky-300" /> {questionCount} questions
-              </span>
-            )}
-            <span className="inline-flex items-center gap-1 px-3 h-8 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200">
-              <Cookie className="w-3.5 h-3.5" /> +{lesson.xpReward}
-            </span>
-          </motion.div>
-
-          <motion.button
-            onClick={startLesson}
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.28, duration: 0.3 }}
-            className="mt-4 w-full h-14 rounded-2xl bg-gradient-to-r from-violet-500 to-indigo-500 text-white font-display font-black text-lg uppercase tracking-wider shadow-[0_6px_0_#5b21b6] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <Play className="w-5 h-5 fill-current" /> {previewVideo ? 'Watch & start' : 'Start'}
           </motion.button>
         </div>
+
+        {/* Lesson overview sheet */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.12, type: 'spring', stiffness: 140, damping: 18 }}
+          className="relative z-10 mx-3 mb-[max(env(safe-area-inset-bottom),0.75rem)] rounded-[30px] bg-white text-slate-900 px-5 pt-2.5 pb-5 shadow-[0_-8px_40px_rgba(0,0,0,0.35)]"
+        >
+          <div className="mx-auto mb-3 h-1.5 w-11 rounded-full bg-slate-200" />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-100 text-[11px] font-black uppercase tracking-wider text-violet-700">
+            <Sparkles className="w-3.5 h-3.5 fill-current" /> Lesson overview
+          </span>
+          <h3 className="mt-2.5 font-display font-black text-[26px] leading-tight tracking-tight line-clamp-2">{lesson.title}</h3>
+          {overview && (
+            <p className="mt-1 text-[15px] font-semibold text-slate-500 leading-snug line-clamp-3">{overview}</p>
+          )}
+          <div className="mt-4 h-px bg-slate-100" />
+          <button
+            onClick={startLesson}
+            className="mt-4 w-full h-14 rounded-2xl bg-gradient-to-b from-violet-500 to-violet-600 text-white font-display font-black text-lg uppercase tracking-wider shadow-[0_6px_0_#5b21b6] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <Play className="w-5 h-5 fill-current" /> {previewVideo ? 'Watch & start' : 'Start'}
+          </button>
+        </motion.div>
       </div>
     );
   }
@@ -2265,6 +2290,12 @@ export default function LessonSession({
       onPointerDownCapture={() => soundManager.resumeLessonMusic()}
       className="absolute inset-0 z-[400] bg-white dark:bg-[#191919] flex flex-col text-slate-800 dark:text-slate-100"
     >
+      {/* Unit world background behind question screens (reading/story screens keep the plain one) */}
+      {lessonBg && currentChallenge && !isReadingChallenge(currentChallenge) && (
+        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none" aria-hidden>
+          <img src={lessonBg} alt="" draggable={false} decoding="async" className="h-full w-full object-cover object-bottom" />
+        </div>
+      )}
       <CloudTransition
         isActive={isTransitioning}
         onCovered={handleCloudCovered}
@@ -2459,7 +2490,7 @@ export default function LessonSession({
       </div>
 
       {/* Content */}
-      <div className="flex-1 overflow-y-auto scrollbar-hide px-4 py-6 max-w-2xl mx-auto w-full">
+      <div className="relative z-10 flex-1 overflow-y-auto scrollbar-hide px-4 py-6 max-w-2xl mx-auto w-full">
         <AnimatePresence mode="wait">
           {currentChallenge ? (
             <motion.div
@@ -2496,9 +2527,14 @@ export default function LessonSession({
                     className="w-32 h-32 sm:w-40 sm:h-40 shrink-0 relative flex items-center justify-center filter drop-shadow-md"
                   >
                     <img 
-                      src="/heading_aibo.webp" 
+                      key={questionUnit ? `${questionUnit}-${feedback || 'ask'}` : 'wave'}
+                      src={questionUnit ? `/mascot/questions/u${questionUnit}_${feedback === 'correct' ? 'right' : feedback === 'incorrect' ? 'wrong' : 'ask'}.webp` : '/heading_aibo.webp'}
                       alt="Chikoo Mascot" 
-                      onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/avatar.webp'; }}
+                      onError={(e) => {
+                        const img = e.currentTarget as HTMLImageElement;
+                        if (img.src.includes('/mascot/questions/')) img.src = '/heading_aibo.webp';
+                        else img.src = '/avatar.webp';
+                      }}
                       className="w-full h-full object-contain pointer-events-none select-none transition-transform duration-150"
                       referrerPolicy="no-referrer"
                     />
@@ -2592,14 +2628,14 @@ export default function LessonSession({
       </div>
 
       {/* Footer / Feedback Bottom Sheet */}
-      <div className={`p-4 sm:p-6 border-t-2 transition-all duration-300 shadow-lg ${
+      <div className={`relative z-10 p-4 sm:p-6 border-t-2 transition-all duration-300 ${
         isReadingChallenge(currentChallenge)
-          ? 'bg-white dark:bg-[#242424] border-slate-100 dark:border-slate-800'
+          ? 'shadow-lg bg-white dark:bg-[#242424] border-slate-100 dark:border-slate-800'
           : !isChecked 
-            ? 'bg-white dark:bg-[#242424] border-slate-100 dark:border-slate-800' 
+            ? (lessonBg ? 'bg-transparent border-transparent' : 'shadow-lg bg-white dark:bg-[#242424] border-slate-100 dark:border-slate-800')
             : isCorrect 
-              ? 'bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50 dark:from-emerald-950/70 dark:via-teal-950/60 dark:to-emerald-950/70 border-emerald-200 dark:border-emerald-800/80' 
-              : 'bg-gradient-to-r from-amber-50 via-rose-50 to-orange-50 dark:from-rose-950/70 dark:via-orange-950/60 dark:to-rose-950/70 border-rose-200 dark:border-rose-800/80'
+              ? 'shadow-lg ' + 'bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50 dark:from-emerald-950/70 dark:via-teal-950/60 dark:to-emerald-950/70 border-emerald-200 dark:border-emerald-800/80' 
+              : 'shadow-lg ' + 'bg-gradient-to-r from-amber-50 via-rose-50 to-orange-50 dark:from-rose-950/70 dark:via-orange-950/60 dark:to-rose-950/70 border-rose-200 dark:border-rose-800/80'
       }`}>
         <div className="max-w-2xl mx-auto flex flex-col gap-4">
           {isChecked && currentChallenge && !isReadingChallenge(currentChallenge) && (

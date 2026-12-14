@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Bug, ChevronRight, CheckCircle2, AlertCircle } from 'lucide-react';
 import { soundManager } from '../../lib/sounds';
+import { optionGridClass } from './fx/optionFx';
 
 interface Step {
   id: string;
@@ -71,8 +72,8 @@ export default function StepDebugger({
           <Bug size={24} />
         </div>
         <div>
-          <h3 className="text-xl font-bold text-gray-900">{processName}</h3>
-          <p className="text-sm text-gray-500">Step {currentStepIndex + 1} of {steps.length}</p>
+          {/* processName is the challenge question, already in Chikoo's bubble above. */}
+          <p className="text-sm font-bold text-gray-500" aria-label={processName}>Step {currentStepIndex + 1} of {steps.length}</p>
         </div>
       </div>
 
@@ -106,13 +107,13 @@ export default function StepDebugger({
         <div className="p-6 space-y-6">
           <h4 className="text-xl font-bold text-gray-900">{steps[currentStepIndex].question}</h4>
           
-          <div className="space-y-3">
+          <div className={optionGridClass(steps[currentStepIndex].options.length)}>
             {steps[currentStepIndex].options.map((option, i) => (
               <button
                 key={`debug-opt-${currentStepIndex}-${i}-${option.slice(0, 10)}`}
                 onClick={() => handleOptionSelect(i)}
                 disabled={showFeedback || isChecked}
-                className={`w-full p-4 rounded-xl border-2 text-left transition-all flex items-center justify-between ${
+                className={`w-full h-full min-w-0 p-4 rounded-xl border-2 text-left transition-all flex items-center justify-between gap-2 ${
                   selectedOption === i
                     ? isCorrect
                       ? 'border-green-500 bg-green-50 text-green-700'
@@ -120,7 +121,7 @@ export default function StepDebugger({
                     : 'border-gray-200 hover:border-indigo-300'
                 }`}
               >
-                <span className="font-medium">{option}</span>
+                <span className="font-medium break-words min-w-0">{option}</span>
                 {selectedOption === i && (
                   isCorrect ? <CheckCircle2 size={20} /> : <AlertCircle size={20} />
                 )}

@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 import OptionBurst from './fx/OptionBurst';
 import CorrectRevealBadge from './fx/CorrectRevealBadge';
-import { OPT_CORRECT_FX, OPT_PRESS, OPT_REVEAL_FX, useDelayedFlag } from './fx/optionFx';
+import { OPT_CORRECT_FX, OPT_PRESS, OPT_REVEAL_FX, useDelayedFlag, optionGridClass, isTwoColOptions } from './fx/optionFx';
 
 // ==========================================
 // C7 — Sequence Builder
@@ -197,11 +197,8 @@ export function C8TapCorrectObject({
   return (
     <div className="w-full">
       <div className="space-y-4 w-full max-w-md mx-auto">
-        <div className="text-center text-xs font-black uppercase tracking-widest text-slate-400 mb-2">
-          Tap the correct object to select it
-        </div>
-
-        <div className="grid grid-cols-2 gap-4">
+        {/* The question is in Chikoo's bubble; below it only the objects to pick from. */}
+        <div className={optionGridClass(options.length)}>
           {options.map((option, idx) => {
             const isSelected = selectedOption === option;
             const isAnswerCorrect = option === correctAnswer;
@@ -243,12 +240,12 @@ export function C8TapCorrectObject({
                 }}
                 whileHover={!isChecked ? { scale: 1.025, y: -2 } : {}}
                 whileTap={!isChecked ? { scale: 0.98 } : {}}
-                className={`flex flex-col items-center justify-between p-3.5 min-h-[150px] sm:min-h-[170px] rounded-[1.8rem] border transition-all cursor-pointer relative overflow-hidden ${OPT_PRESS} ${cardClass}`}
+                className={`w-full h-full min-w-0 flex flex-col items-center justify-between p-3.5 min-h-[150px] rounded-[1.8rem] border transition-all cursor-pointer relative overflow-hidden ${OPT_PRESS} ${cardClass}`}
               >
                 {isChecked && isSelected && isAnswerCorrect && <OptionBurst />}
                 {isChecked && isAnswerCorrect && !isSelected && revealReady && <CorrectRevealBadge />}
                 {imgUrl ? (
-                  <div className="w-full h-24 sm:h-28 rounded-2xl overflow-hidden bg-slate-50 flex items-center justify-center p-1.5 border border-slate-100 shadow-inner group-hover:scale-105 transition-transform mb-2">
+                  <div className="w-full h-24 rounded-2xl overflow-hidden bg-slate-50 flex items-center justify-center p-1.5 border border-slate-100 shadow-inner group-hover:scale-105 transition-transform mb-2">
                     <img 
                       src={imgUrl} 
                       alt={displayText} 
@@ -263,7 +260,7 @@ export function C8TapCorrectObject({
                     <HelpCircle className="w-6 h-6 stroke-[2.5px]" />
                   </div>
                 )}
-                <span className="font-extrabold text-xs sm:text-sm tracking-wide leading-snug text-slate-800 text-center w-full px-1 py-1">
+                <span className="font-extrabold text-xs tracking-wide leading-snug text-slate-800 text-center w-full px-1 py-1 break-words">
                   {displayText}
                 </span>
               </motion.button>
@@ -301,7 +298,7 @@ export function C9TrueFalse({
 
   return (
     <div className="w-full">
-      <div className="flex flex-col sm:flex-row gap-4.5 max-w-md mx-auto w-full">
+      <div className={`${optionGridClass(2)} max-w-md mx-auto`}>
         {choices.map((choice) => {
           const isSelected = selectedOption === choice.value;
           const isCorrectChoice = choice.value === correctAnswer;
@@ -338,7 +335,7 @@ export function C9TrueFalse({
               }}
               whileHover={!isChecked ? { scale: 1.025, y: -2 } : {}}
               whileTap={!isChecked ? { scale: 0.975, y: 1 } : {}}
-              className={`flex-1 flex flex-col items-center justify-center p-8 rounded-[2rem] border transition-all cursor-pointer h-44 ${style}`}
+              className={`w-full flex flex-col items-center justify-center p-5 rounded-[2rem] border transition-all cursor-pointer h-40 ${style}`}
             >
               <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-3 text-white ${
                 choice.value === 'true' ? 'bg-emerald-500 shadow-emerald-200' : 'bg-rose-500 shadow-rose-200'
@@ -449,7 +446,8 @@ export function C10SwipeLeftRight({
                 <div className="p-3 bg-amber-50 border border-amber-100 rounded-full mb-3">
                   <HelpCircle className="w-8 h-8 text-amber-500 stroke-[2.5px]" />
                 </div>
-                <p className="text-sm sm:text-base font-black text-slate-800 leading-snug px-3 tracking-wide">{question}</p>
+                {/* The statement itself is in Chikoo's bubble above; the card is just the thing you swipe. */}
+                <span className="sr-only">{question}</span>
               </div>
 
               {/* Card Status */}
@@ -975,7 +973,7 @@ export function C15DragToCompleteDiagram({
         </div>
 
         {/* Options Panel */}
-        <div className="flex flex-wrap gap-2.5 justify-center">
+        <div className={optionGridClass(options.length)}>
           {options.map((opt, idx) => {
             const isSelected = selectedOption === opt;
             const optKey = typeof opt === 'string' ? opt.replace(/\s+/g, '_').slice(0, 20) : idx;
@@ -989,7 +987,7 @@ export function C15DragToCompleteDiagram({
                 }}
                 whileHover={!isChecked ? { scale: 1.025, y: -1 } : {}}
                 whileTap={!isChecked ? { scale: 0.975, y: 1 } : {}}
-                className={`px-5 py-2.5 rounded-2xl border text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                className={`w-full h-full min-w-0 break-words text-center px-4 py-3 rounded-2xl border text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                   isSelected 
                     ? 'bg-purple-50 border-2.5 border-purple-400 text-purple-950 shadow-[0_4px_0_#e9d5ff] ring-4 ring-purple-100/50 scale-105' 
                     : 'bg-white border-2 border-slate-200 text-slate-700 hover:border-purple-300 hover:text-slate-950 shadow-[0_4px_0_#f1f5f9]'
@@ -1049,7 +1047,7 @@ export function C16EliminateWrongAnswers({ options, isChecked, onSelect }: C16El
           Discard/eliminate the incorrect options
         </div>
 
-        <div className="grid grid-cols-1 gap-3">
+        <div className={optionGridClass(options.length)}>
           {options.map((opt) => {
             const isEliminated = eliminatedIds.includes(opt.id);
             
@@ -1075,9 +1073,9 @@ export function C16EliminateWrongAnswers({ options, isChecked, onSelect }: C16El
                 onClick={() => handleToggle(opt.id)}
                 whileHover={!isChecked && !isEliminated ? { scale: 1.015, y: -1 } : {}}
                 whileTap={!isChecked ? { scale: 0.985, y: 1 } : {}}
-                className={`w-full text-left p-4.5 rounded-[1.8rem] border flex items-center justify-between transition-all cursor-pointer ${cardStyle}`}
+                className={`w-full h-full min-w-0 text-left ${isTwoColOptions(options.length) ? 'p-3.5 rounded-[1.4rem]' : 'p-4.5 rounded-[1.8rem]'} border flex items-center justify-between gap-2 transition-all cursor-pointer ${cardStyle}`}
               >
-                <span className="font-bold text-xs sm:text-sm uppercase tracking-wide leading-relaxed text-slate-800">{opt.text}</span>
+                <span className="font-bold text-xs uppercase tracking-wide leading-relaxed text-slate-800 break-words min-w-0">{opt.text}</span>
                 
                 <div className={`w-7 h-7 rounded-xl flex items-center justify-center border shrink-0 ${
                   isEliminated 
@@ -1355,7 +1353,7 @@ export function C18AudioQuiz({
         </div>
 
         {/* Answer options */}
-        <div className="grid grid-cols-1 gap-3">
+        <div className={optionGridClass(options.length)}>
           {options.map((opt, idx) => {
             const isSelected = selectedOption === opt;
             const isCorrectOption = opt === correctAnswer;
@@ -1388,10 +1386,10 @@ export function C18AudioQuiz({
                 }}
                 whileHover={!isChecked ? { scale: 1.015, y: -1 } : {}}
                 whileTap={!isChecked ? { scale: 0.985 } : {}}
-                className={`w-full text-left p-4.5 rounded-[1.8rem] border transition-all cursor-pointer font-bold text-xs sm:text-sm uppercase tracking-wide flex items-center justify-between relative overflow-hidden ${OPT_PRESS} ${optionStyle}`}
+                className={`w-full h-full min-w-0 text-left ${isTwoColOptions(options.length) ? 'p-3.5 rounded-[1.4rem]' : 'p-4.5 rounded-[1.8rem]'} border transition-all cursor-pointer font-bold text-xs uppercase tracking-wide flex items-center justify-between gap-2 relative overflow-hidden ${OPT_PRESS} ${optionStyle}`}
               >
                 {isChecked && isSelected && isCorrectOption && <OptionBurst />}
-                <span>{opt}</span>
+                <span className="break-words min-w-0">{opt}</span>
                 {isChecked && isCorrectOption && (isSelected || revealReady) && (
                   <span className="opt-fx-badge-in w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-sm">
                     <Check className="w-4 h-4 stroke-[3.5px]" />

@@ -1,8 +1,9 @@
 import { motion } from 'framer-motion';
-import { HelpCircle, Sparkles, Check, CheckCircle2, ShieldAlert } from 'lucide-react';
+import { Check, CheckCircle2, ShieldAlert } from 'lucide-react';
 import OptionBurst from './fx/OptionBurst';
 import CorrectRevealBadge from './fx/CorrectRevealBadge';
 import { OPT_CORRECT_FX, OPT_PRESS, OPT_REVEAL_FX, useDelayedFlag } from './fx/optionFx';
+import { isInBubble } from './questionDedupe';
 
 interface MythBusterProps {
   mythBuster: {
@@ -16,6 +17,8 @@ interface MythBusterProps {
   selectedOption: string | null;
   isChecked: boolean;
   isCorrect: boolean;
+  /** Text in Chikoo's question bubble; the statement card is hidden when it repeats it. */
+  bubbleQuestion?: string;
 }
 
 export default function MythBuster({
@@ -23,7 +26,8 @@ export default function MythBuster({
   onSelect,
   selectedOption,
   isChecked,
-  isCorrect
+  isCorrect,
+  bubbleQuestion
 }: MythBusterProps) {
   const { statement, isFact, explanation, mythTitle, factTitle } = mythBuster;
   // After a wrong pick, let the shake land before revealing the right card.
@@ -31,20 +35,15 @@ export default function MythBuster({
 
   return (
     <div className="flex flex-col space-y-6 w-full py-2">
-      <div className="text-center">
-        <p className="text-xs font-black uppercase text-pink-500 tracking-widest flex items-center justify-center gap-1.5">
-          <HelpCircle className="w-4 h-4 text-pink-500 animate-pulse" />
-          <span>MYTH BUSTER LAB: Is this a Myth or a Fact?</span>
-        </p>
-      </div>
-
-      {/* Hero statement box */}
+      {/* Hero statement box (skipped when Chikoo's bubble already asks it word for word) */}
+      {!isInBubble(statement, bubbleQuestion) && (
       <div className="bg-gradient-to-br from-indigo-50/50 via-purple-50/50 to-pink-50/50 p-6 rounded-3xl border-4 border-white shadow-md flex flex-col items-center justify-center space-y-3 text-center min-h-[140px]">
         <span className="text-5xl text-center block animate-bounce">🔮</span>
         <p className="text-base font-black font-display text-slate-800 leading-snug">
           "{statement}"
         </p>
       </div>
+      )}
 
       {/* Two interactive Choice Cards: Myth or Fact */}
       <div className="grid grid-cols-2 gap-4 w-full">

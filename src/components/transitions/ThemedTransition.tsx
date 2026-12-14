@@ -10,8 +10,11 @@ import {
 } from './transitionThemes';
 import {
   BushesLayer,
+  CaveLayer,
   CloudsLayer,
   DuoLoaderLayer,
+  IntroTitleCard,
+  JungleLayer,
   RocksLayer,
   SnowLayer,
   SpaceLayer,
@@ -19,6 +22,7 @@ import {
   TransitionPhase,
 } from './themeLayers';
 import { Anim, AnimSpec, Ease, Frame } from './waapi';
+import { playLessonIntro } from './introJingle';
 
 /** How Chikoo arrives / idles / leaves for each world while the screen is covered. */
 type Kf = Record<string, number | number[]>;
@@ -70,6 +74,21 @@ const POSE_MOTION: Record<Exclude<TransitionTheme, 'bushes'>, {
     exit: { x: [0, 22, -400], y: [0, 4, -40], rotate: [0, 6, -10] },
     exitTimes: [0, 0.25, 1],
     idle: { y: [0, -8, 0] }, idleDuration: 1.6, origin: '50% 100%',
+  },
+  // steps out of the dark with his headlamp: fades up from below with a little bounce, sways
+  // like he is looking around; leaves by walking towards the light (grows and fades)
+  cave: {
+    enter: { opacity: 0, x: 0, y: 70, scale: 0.7, rotate: 0 },
+    arrive: { opacity: [0, 1, 1, 1], y: [70, -14, 4, 0], scale: [0.7, 1.06, 0.98, 1] }, arriveTimes: [0, 0.6, 0.82, 1], arriveEase: 'easeOut',
+    exit: { opacity: [1, 1, 0], scale: [1, 1.15, 1.7], y: [0, -6, -20] }, exitTimes: [0, 0.4, 1],
+    idle: { rotate: [-4, 4, -4], y: [0, -4, 0] }, idleDuration: 1.8, origin: '50% 100%',
+  },
+  // pops up from the bottom through the leaves, waves, then runs off right after the paw prints
+  jungle: {
+    enter: { opacity: 1, x: 0, y: 320, rotate: 0, scaleX: 1, scaleY: 1 },
+    arrive: { y: [320, -30, 8, 0], scaleY: [1, 1.06, 0.9, 1], scaleX: [1, 0.96, 1.08, 1], rotate: [0, -4, 2, 0] }, arriveTimes: [0, 0.62, 0.84, 1], arriveEase: 'easeOut',
+    exit: { x: [0, -12, 120, 400], y: [0, 6, -50, -10], rotate: [0, -6, 8, 14], scaleY: [1, 0.86, 1.06, 1] }, exitTimes: [0, 0.2, 0.55, 1],
+    idle: { rotate: [-3, 3, -3], y: [0, -6, 0] }, idleDuration: 1.1, origin: '50% 100%',
   },
   duo: {
     enter: { opacity: 0, y: 30 }, arrive: { opacity: 1, y: 0 }, arriveEase: 'easeOut',
@@ -212,6 +231,8 @@ export interface ThemedTransitionProps {
   revealMs?: number;
   /** Small caption on the centre badge / loader, e.g. "Unit 3 · Lesson 2". */
   label?: string | null;
+  /** Lesson-open title card text (e.g. "What is AI?"); shown by themes that have a title card. */
+  title?: string | null;
   /** Show the bouncing Chikoo in the centre while covered (world themes). Default true. */
   showMascot?: boolean;
   /** Force the reduced-motion fade (otherwise follows the OS setting). */
@@ -234,6 +255,8 @@ const LAYERS: Record<Exclude<TransitionTheme, 'duo'>, React.FC<ThemeLayerProps>>
   rocks: RocksLayer,
   space: SpaceLayer,
   snow: SnowLayer,
+  cave: CaveLayer,
+  jungle: JungleLayer,
 };
 
 const BADGE_TEXT: Record<TransitionTheme, string> = {
@@ -242,6 +265,8 @@ const BADGE_TEXT: Record<TransitionTheme, string> = {
   rocks: '#fff7ed',
   space: '#ffffff',
   snow: '#0369a1',
+  cave: '#f5e9ff',
+  jungle: '#ffffff',
   duo: '#ffffff',
 };
 
@@ -254,6 +279,7 @@ export const ThemedTransition: React.FC<ThemedTransitionProps> = ({
   holdMs,
   revealMs,
   label,
+  title,
   showMascot = true,
   reducedMotion,
   tip,
@@ -274,7 +300,9 @@ export const ThemedTransition: React.FC<ThemedTransitionProps> = ({
   onFinishedRef.current = onFinished;
 
   const cover = reduced ? 180 : coverMs ?? meta.coverMs;
-  const hold = reduced ? Math.min(holdMs ?? meta.holdMs, 400) : holdMs ?? meta.holdMs;
+  // A lesson-open title card needs time to be read: hold at least ~1.5 s when there is one.
+  const baseHold = holdMs ?? meta.holdMs;
+  const hold = reduced ? Math.min(baseHold, 400) : title && theme !== 'duo' ? Math.max(baseHold, 1500) : baseHold;
   const reveal = reduced ? 220 : revealMs ?? meta.revealMs;
 
   useEffect(() => {
@@ -294,6 +322,8 @@ export const ThemedTransition: React.FC<ThemedTransitionProps> = ({
     setRunId((r) => r + 1);
     setHoldDone(false);
     setPhase('cover');
+    // lesson-open intro: the world's little theme tune (title card lands on its big hit)
+    if (title && !reduced) playLessonIntro(theme);
     add(() => {
       setPhase('hold');
       try {
@@ -375,7 +405,7 @@ export const ThemedTransition: React.FC<ThemedTransitionProps> = ({
           )}
 
           {Layer ? (
-            <Layer phase={phase} cover={s.cover} hold={s.hold} reveal={s.reveal} label={label} />
+            <Layer phase={phase} cover={s.cover} hold={s.hold} reveal={s.reveal} label={label} title={title} />
           ) : (
             <DuoLoaderLayer phase={phase} cover={s.cover} hold={s.hold} reveal={s.reveal} label={label} tip={tip} />
           )}
@@ -387,9 +417,11 @@ export const ThemedTransition: React.FC<ThemedTransitionProps> = ({
             const delay = s.cover * 0.3;
             const arriveDur = Math.max(0.45, s.cover * 0.7 + s.hold * 0.6);
             const exitDur = Math.max(0.35, s.reveal * 0.75);
+            // jungle (Unit 1): Chikoo drives the bus inside the layer itself
+            if (theme === 'jungle') return null;
             if (theme === 'bushes') {
               return (
-                <VineSwingChikoo covered={covered} arriveDur={arriveDur} delay={delay} exitDur={exitDur} label={label} labelColor={BADGE_TEXT[theme]} />
+                <VineSwingChikoo covered={covered} arriveDur={arriveDur} delay={delay} exitDur={exitDur} label={title ? null : label} labelColor={BADGE_TEXT[theme]} />
               );
             }
             const pose = theme as Exclude<TransitionTheme, 'bushes'>;
@@ -415,12 +447,12 @@ export const ThemedTransition: React.FC<ThemedTransitionProps> = ({
                   animKey="idle"
                   spec={specs.idle}
                 />
-                {label && (
+                {label && !title && (
                   <span
                     className="mt-2 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider"
                     style={{
                       color: BADGE_TEXT[theme],
-                      background: theme === 'clouds' || theme === 'snow' ? 'rgba(186,230,253,0.6)' : 'rgba(0,0,0,0.22)',
+                      background: theme === 'clouds' || theme === 'snow' ? 'rgba(186,230,253,0.6)' : theme === 'cave' ? 'rgba(124,58,237,0.35)' : 'rgba(0,0,0,0.22)',
                     }}
                   >
                     {label}
@@ -429,6 +461,11 @@ export const ThemedTransition: React.FC<ThemedTransitionProps> = ({
               </Anim>
             );
           })()}
+
+          {/* Lesson-open title card: "Unit N · Lesson M" + the lesson's name, cartoon-intro style */}
+          {theme !== 'duo' && title && (
+            <IntroTitleCard theme={theme} phase={phase} cover={s.cover} reveal={s.reveal} kicker={label} title={title} />
+          )}
         </>
       )}
     </div>

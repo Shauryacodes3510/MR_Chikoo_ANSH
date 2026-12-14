@@ -1,8 +1,8 @@
 import { motion } from 'framer-motion';
-import { Sparkles, User, Brain, AlertCircle, Check } from 'lucide-react';
+import { User, Brain, Check } from 'lucide-react';
 import OptionBurst from './fx/OptionBurst';
 import CorrectRevealBadge from './fx/CorrectRevealBadge';
-import { OPT_CORRECT_FX, OPT_PRESS, OPT_REVEAL_FX, useDelayedFlag } from './fx/optionFx';
+import { OPT_CORRECT_FX, OPT_PRESS, OPT_REVEAL_FX, useDelayedFlag, optionGridClass } from './fx/optionFx';
 
 interface AIOutput {
   id: string;
@@ -33,13 +33,8 @@ export default function AIVsHuman({
   const revealReady = useDelayedFlag(isChecked && !isCorrect);
   return (
     <div className="flex flex-col space-y-6 w-full">
-      <div className="text-center">
-        <p className="text-xs font-black uppercase text-slate-400 tracking-widest">
-          Compare the options below. One is human-crafted, one is AI-generated:
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
+      {/* The question is in Chikoo's bubble; below it only the two outputs, side by side. */}
+      <div className={optionGridClass(outputs.length)}>
         {outputs.map((item) => {
           const isSelected = selectedOption === item.id;
           const isActuallyAI = item.isAI;
@@ -68,11 +63,11 @@ export default function AIVsHuman({
               onClick={() => onSelect(item.id)}
               whileHover={!isChecked ? { y: -3 } : {}}
               whileTap={!isChecked ? { scale: 0.985 } : {}}
-              className={`p-6 rounded-3xl border-2 text-left flex flex-col space-y-4 transition-all duration-300 relative overflow-hidden min-h-[160px] ${OPT_PRESS} ${cardClass}`}
+              className={`p-3.5 rounded-3xl border-2 text-left flex flex-col space-y-3 transition-all duration-300 relative overflow-hidden w-full h-full min-w-0 min-h-[160px] ${OPT_PRESS} ${cardClass}`}
             >
               {/* Header inside card */}
-              <div className="flex items-center justify-between w-full">
-                <span className="font-display font-black text-sm uppercase tracking-wider bg-slate-100 px-3 py-1 rounded-full text-slate-500">
+              <div className="flex flex-wrap items-center justify-between gap-1.5 w-full">
+                <span className="font-display font-black text-xs uppercase tracking-wider bg-slate-100 px-2.5 py-1 rounded-full text-slate-500">
                   {item.title}
                 </span>
 
@@ -97,10 +92,10 @@ export default function AIVsHuman({
                     src={item.imageUrl}
                     alt={item.title}
                     referrerPolicy="no-referrer"
-                    className="w-full h-32 object-cover rounded-2xl mb-3 border-2 border-slate-100"
+                    className="w-full h-24 object-cover rounded-2xl mb-3 border-2 border-slate-100"
                   />
                 )}
-                <p className="text-sm font-semibold leading-relaxed text-slate-700 h-24 overflow-y-auto">
+                <p className="text-xs font-semibold leading-relaxed text-slate-700 h-28 overflow-y-auto break-words">
                   {item.text}
                 </p>
               </div>

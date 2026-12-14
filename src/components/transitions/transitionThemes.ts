@@ -4,10 +4,10 @@
  * Each unit of the learning path lives in a different "world" (see the unit
  * background art in src/lib/biomeImages.ts, ALL_BIOME_IMAGES):
  *
- *   Unit 1  bg1.webp                 snowy valley          -> 'snow'
- *   Unit 2  unit2-bg-image.webp      grassy river meadow   -> 'bushes'
- *   Unit 3  Sunny-Forest-Trail.webp  rocky forest cliffs   -> 'rocks'
- *   Unit 4  (purple galaxy islands)  space                 -> 'space'
+ *   Unit 1  unit1_jungle_river.webp  jungle, river, bridge -> 'jungle' (forest trail bus + title card)
+ *   Unit 2  unit2_cave.webp          dark crystal cave     -> 'cave'
+ *   Unit 3  unit3_forest_trail.webp  sunny forest trail    -> 'bushes'
+ *   Unit 4  unit4_ai_galaxy.webp     AI-brain galaxy       -> 'space'
  *   Unit 5  (sky castles + clouds)   sky kingdom           -> 'clouds'
  *   Unit 6+ cycles through the same five again (unit 6 -> snow, ...)
  *
@@ -15,7 +15,7 @@
  * (bouncing Chikoo + chunky progress bar + tip) for generic loads.
  */
 
-export type TransitionTheme = 'clouds' | 'bushes' | 'rocks' | 'space' | 'snow' | 'duo';
+export type TransitionTheme = 'clouds' | 'bushes' | 'rocks' | 'space' | 'snow' | 'cave' | 'jungle' | 'duo';
 
 export interface TransitionThemeMeta {
   id: TransitionTheme;
@@ -81,6 +81,26 @@ export const TRANSITION_THEMES: Record<TransitionTheme, TransitionThemeMeta> = {
     holdMs: 480,
     revealMs: 560,
   },
+  cave: {
+    id: 'cave',
+    label: 'Cave',
+    emoji: '💎',
+    blurb: 'Unit 2 · Rush into the crystal cave, bats flap past, then fly out through the glowing tunnel',
+    solid: '#1d1033',
+    coverMs: 650,
+    holdMs: 800,
+    revealMs: 650,
+  },
+  jungle: {
+    id: 'jungle',
+    label: 'Forest trail bus',
+    emoji: '🚌',
+    blurb: 'Unit 1 · Forest pops up, Chikoo drives in with the puppies, cartoon title + jingle',
+    solid: '#4fa64a',
+    coverMs: 600,
+    holdMs: 700,
+    revealMs: 600,
+  },
   duo: {
     id: 'duo',
     label: 'Chikoo Loader',
@@ -98,15 +118,18 @@ export const TRANSITION_THEME_LIST: TransitionThemeMeta[] = [
   TRANSITION_THEMES.bushes,
   TRANSITION_THEMES.rocks,
   TRANSITION_THEMES.space,
+  TRANSITION_THEMES.cave,
+  TRANSITION_THEMES.jungle,
   TRANSITION_THEMES.snow,
   TRANSITION_THEMES.duo,
 ];
 
 /** World order of the units (index 0 = Unit 1). Cycles for units beyond 5. */
-export const UNIT_WORLD_ORDER: TransitionTheme[] = ['snow', 'bushes', 'rocks', 'space', 'clouds'];
+export const UNIT_WORLD_ORDER: TransitionTheme[] = ['jungle', 'cave', 'bushes', 'space', 'clouds'];
 
 const BIOME_KEYWORDS: Array<[RegExp, TransitionTheme]> = [
   [/snow|ice|frost|winter|glacier|frozen/i, 'snow'],
+  [/cave|cavern|crystal|tunnel/i, 'cave'],
   [/space|galaxy|star|cosmic|orbit|planet|nexus/i, 'space'],
   [/rock|canyon|desert|stone|mountain|cliff|magma|volcan/i, 'rocks'],
   [/bush|jungle|forest|meadow|grass|sakura|garden|leaf/i, 'bushes'],
@@ -148,6 +171,8 @@ export const CHIKOO_POSE_URL: Record<TransitionTheme, string> = {
   rocks: '/loader-chikoo/chikoo-rocks.webp',
   space: '/loader-chikoo/chikoo-space.webp',
   clouds: '/loader-chikoo/chikoo-clouds.webp',
+  cave: '/loader-chikoo/chikoo-rocks.webp',
+  jungle: '/loader-chikoo/chikoo-bus.webp',
   duo: '/loader-chikoo/chikoo-loader.webp',
 };
 
@@ -176,4 +201,15 @@ export function setActiveTransitionTheme(theme: TransitionTheme | null): void {
 
 export function getActiveTransitionTheme(): TransitionTheme | null {
   return activeTheme;
+}
+
+/** Unit number of the lesson being opened (set alongside the theme); LessonSession uses it for its world background. */
+let activeLessonUnit: number | null = null;
+
+export function setActiveLessonUnit(unitNumber: number | null): void {
+  activeLessonUnit = unitNumber;
+}
+
+export function getActiveLessonUnit(): number | null {
+  return activeLessonUnit;
 }

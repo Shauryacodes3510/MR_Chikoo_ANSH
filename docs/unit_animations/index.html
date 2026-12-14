@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chikoo unit animations</title>
+<meta name="claude:search" content="An animation spec for the four Chikoo learning units: jungle river, crystal cave, forest trail and AI galaxy. Each animation shows two key frames drawn over the unit's background art, a looping live preview, and its definition with trigger, timing, easing and reduced-motion behaviour. Similar to a motion design handoff sheet or storyboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#14110d);--ink:light-dark(#1d1a14,#f6efe2);--soft:light-dark(#5e574a,#c9bfae);--card:light-dark(#ffffff,#211c16);--line:light-dark(#eadfca,#3a3127)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;color:#fff}
+h3{font-size:22px;font-weight:600}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:#1e7a3c;color:#fff;padding-bottom:28px}
+header p{max-width:62ch;font-size:17px;color:#e6f6e9;margin:14px 0 0}
+.units{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.units a{color:#fff;text-decoration:none;font-weight:800;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.14);min-height:44px;display:inline-flex;align-items:center}
+.units a:focus-visible,button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;color:#e6f6e9}
+.legend b{color:#fff}
+section.unit .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:22px}
+section.unit .head p{margin:8px 0 0;color:rgba(255,255,255,.85);max-width:60ch}
+.u1{background:#1f6f37}.u2{background:#2e1f57}.u3{background:#7a5a17}.u4{background:#23206b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
+.card{background:var(--card);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:light-dark(#f1ead9,#2e271f);color:var(--soft)}
+.tag.new{background:#ffe9a8;color:#6b4a00}.tag.built{background:#c9f2d2;color:#145c2a}
+.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fr{display:flex;flex-direction:column;gap:6px}
+.fr span{font-size:13px;font-weight:800;color:var(--soft)}
+.fr span em{font-style:normal;color:#e2531f}
+.scene{position:relative;aspect-ratio:851/1849;border-radius:14px;overflow:hidden;background:#000 center/cover no-repeat}
+.scene i{position:absolute;display:block;left:0;top:0;transform:translate(-50%,-50%);pointer-events:none}
+.live i{transition:left 1.5s ease-in-out,top 1.5s ease-in-out,opacity 1.5s ease-in-out,transform 1.5s ease-in-out,width 1.5s ease-in-out,height 1.5s ease-in-out}
+dl{margin:0;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 10px;font-size:15px}
+dt{font-weight:800;color:var(--soft)}dd{margin:0}
+.desc{margin:0;color:var(--soft)}
+.controls{display:flex;justify-content:flex-end;max-width:1240px;margin:0 auto}
+button{font:800 15px Nunito,sans-serif;border:0;border-radius:999px;padding:10px 18px;min-height:44px;background:#ffd23f;color:#1d1a14;cursor:pointer}
+footer.band{color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:reduce){.live i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>Chikoo unit animations</h1>
+    <p>Three animations for each of the four worlds: two that make the world feel alive (on the map and behind lesson questions), and the screen transition that opens a lesson. Each one shows Frame 1 and Frame 2 on the unit's own art, plus a live preview that loops between them.</p>
+    <nav class="units">
+      <a href="#unit-1">Unit 1 · Jungle river</a>
+      <a href="#unit-2">Unit 2 · Crystal cave</a>
+      <a href="#unit-3">Unit 3 · Forest trail</a>
+      <a href="#unit-4">Unit 4 · AI galaxy</a>
+    </nav>
+    <div class="legend"><span><b>Built</b> already in the app</span><span><b>New</b> to build next</span><span><b>Frame 1</b> start state</span><span><b>Frame 2</b> peak / end state</span></div>
+  </div>
+</header>
+
+<div class="band" style="padding-block:14px 0"><div class="controls"><button id="pause" type="button">Pause live previews</button></div></div>
+
+<main id="units"></main>
+
+<footer class="band"><div class="wrap">Frames are drawn over the lesson background art for each unit. Every ambient animation is switched off when the device asks for reduced motion, and pauses while the tab is hidden.</div></footer>
+
+<script>
+{
+// Overlay element kinds -> inline style builders. x,y in % of the scene; s = size in % of scene width.
+const K = {
+  leaf:(e)=>`width:${e.s}%;aspect-ratio:2/1;background:linear-gradient(135deg,#9be15d,#3f9b2f);border-radius:0 100% 0 100%`,
+  glint:(e)=>`width:${e.s}%;height:3px;background:#fff;border-radius:3px;box-shadow:0 0 8px #bff4ff`,
+  glow:(e)=>`width:${e.s}%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,${e.c||'rgba(255,214,120,.9)'} 0%,transparent 68%)`,
+  dot:(e)=>`width:${e.s}%;aspect-ratio:1;border-radius:50%;background:${e.c||'#fff6c2'};box-shadow:0 0 10px ${e.c||'#ffe58a'}`,
+  beam:(e)=>`width:${e.s}%;height:120%;transform-origin:50% 0;background:linear-gradient(to bottom,rgba(255,240,180,.75),rgba(255,240,180,0));border-radius:40%`,
+  bush:(e)=>`width:${e.s}%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7fd65a,#2f7d26 60%,#1d5a19)`,
+  rock:(e)=>`width:${e.s}%;aspect-ratio:1.25;border-radius:38% 42% 30% 34%;background:radial-gradient(circle at 35% 25%,#b9a99a,#7c6b5d 60%,#4d4038)`,
+  paw:(e)=>`width:${e.s}%;aspect-ratio:1;border-radius:50% 50% 45% 45%;background:#7a4a22;box-shadow:-7px -9px 0 -2px #7a4a22,0 -12px 0 -2px #7a4a22,7px -9px 0 -2px #7a4a22`,
+  cloud:(e)=>`width:${e.s}%;aspect-ratio:2.6;border-radius:999px;background:#fff;box-shadow:12px -8px 0 2px #fff,-14px -4px 0 0 #fff`,
+  portal:(e)=>`width:${e.s}%;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,#7c3aed,#22d3ee,#f0abfc,#7c3aed);box-shadow:0 0 30px #a78bfa`,
+  core:(e)=>`width:${e.s}%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0%,#c4b5fd 30%,rgba(124,58,237,0) 70%)`,
+  veil:(e)=>`width:${e.s}%;height:${e.h||100}%;background:${e.c}`,
+};
+const style = (e)=>`left:${e.x}%;top:${e.y}%;opacity:${e.o ?? 1};transform:translate(-50%,-50%) rotate(${e.r||0}deg) scale(${e.z ?? 1});${K[e.k](e)}`;
+
+// Helper to build matched element lists (same count in both frames).
+const pair = (a,b)=>({f1:a,f2:b});
+
+const UNITS = [
+ { id:'unit-1', cls:'u1', name:'Unit 1 · Jungle river', img:'img/unit1_jungle.webp',
+   blurb:'A jungle trip with a storm, a river and a rope bridge. Motion is breezy and bright.',
+   anims:[
+    { name:'Falling leaves', where:['Map','Lesson bg'], status:'new',
+      what:'Four or five leaves drift down from the canopy, swaying side to side and turning as they fall.',
+      ...pair(
+        [ {k:'leaf',x:18,y:8,s:7,r:-20},{k:'leaf',x:42,y:4,s:6,r:30},{k:'leaf',x:70,y:10,s:8,r:10},{k:'leaf',x:88,y:6,s:6,r:-40} ],
+        [ {k:'leaf',x:26,y:48,s:7,r:190},{k:'leaf',x:36,y:40,s:6,r:240},{k:'leaf',x:78,y:52,s:8,r:200},{k:'leaf',x:82,y:38,s:6,r:150,o:.8} ]),
+      trigger:'Always on while the unit is on screen', timing:'7–9 s per leaf, random 0–4 s start delay, loops', easing:'Linear fall, sine sway ±12 px every 2 s', reduced:'Leaves hidden' },
+    { name:'River shimmer', where:['Map','Lesson bg'], status:'new',
+      what:'Small white glints slide along the river surface and fade in and out, so the water looks like it is flowing.',
+      ...pair(
+        [ {k:'glint',x:72,y:74,s:6,o:.2},{k:'glint',x:84,y:77,s:5,o:.9},{k:'glint',x:93,y:72,s:4,o:.3},{k:'glint',x:78,y:80,s:5,o:.8} ],
+        [ {k:'glint',x:77,y:74,s:6,o:.95},{k:'glint',x:89,y:77,s:5,o:.2},{k:'glint',x:97,y:72,s:4,o:.9},{k:'glint',x:83,y:80,s:5,o:.2} ]),
+      trigger:'Always on while the unit is on screen', timing:'2.4 s per glint, staggered 0.3 s, loops', easing:'Ease-in-out on opacity, linear 8 px slide', reduced:'Glints shown still at 50% opacity' },
+    { name:'Bushes part', where:['Lesson open'], status:'built',
+      what:'Leafy bushes grow up from the bottom until they cover the screen, hold for a moment, then part to the sides like curtains to reveal the lesson.',
+      ...pair(
+        [ {k:'bush',x:15,y:70,s:70},{k:'bush',x:50,y:62,s:80},{k:'bush',x:85,y:70,s:70},{k:'bush',x:30,y:30,s:75},{k:'bush',x:72,y:28,s:75} ],
+        [ {k:'bush',x:-18,y:70,s:60},{k:'bush',x:50,y:118,s:60,o:0},{k:'bush',x:118,y:70,s:60},{k:'bush',x:-15,y:30,s:60},{k:'bush',x:115,y:28,s:60} ]),
+      trigger:'Opening a Unit 1 lesson, and between lesson screens', timing:'Cover 450 ms, hold 500 ms, reveal 500 ms', easing:'Back-out on cover, ease-in on part', reduced:'Simple 200 ms fade' },
+   ]},
+ { id:'unit-2', cls:'u2', name:'Unit 2 · Crystal cave', img:'img/unit2_cave.webp',
+   blurb:'A dark cave lit by crystals, a lantern and the light at the far end. Motion is slow and glowing.',
+   anims:[
+    { name:'Crystal glow pulse', where:['Map','Lesson bg'], status:'new',
+      what:'Each crystal cluster breathes: its glow swells and dims, out of step with the others.',
+      ...pair(
+        [ {k:'glow',x:8,y:70,s:40,c:'rgba(216,140,255,.9)',o:.25},{k:'glow',x:15,y:5,s:34,c:'rgba(196,120,255,.9)',o:.8},{k:'glow',x:92,y:42,s:34,c:'rgba(120,220,255,.9)',o:.3} ],
+        [ {k:'glow',x:8,y:70,s:50,c:'rgba(216,140,255,.9)',o:.9},{k:'glow',x:15,y:5,s:28,c:'rgba(196,120,255,.9)',o:.3},{k:'glow',x:92,y:42,s:44,c:'rgba(120,220,255,.9)',o:.9} ]),
+      trigger:'Always on while the unit is on screen', timing:'3.2 s per breath, each cluster offset by 1 s, loops', easing:'Ease-in-out, alternate', reduced:'Glow held at middle brightness' },
+    { name:'Lantern flicker and fireflies', where:['Map','Lesson bg'], status:'new',
+      what:'The hanging lantern\'s light flickers gently while a few fireflies float up through the cave.',
+      ...pair(
+        [ {k:'glow',x:89,y:15,s:46,c:'rgba(255,196,90,.95)',o:.95},{k:'dot',x:30,y:62,s:1.6,c:'#c8ff8a',o:.2},{k:'dot',x:62,y:55,s:1.4,c:'#c8ff8a'},{k:'dot',x:45,y:70,s:1.2,c:'#c8ff8a',o:.6} ],
+        [ {k:'glow',x:89,y:15,s:38,c:'rgba(255,196,90,.95)',o:.7},{k:'dot',x:34,y:50,s:1.6,c:'#c8ff8a',o:1},{k:'dot',x:58,y:44,s:1.4,c:'#c8ff8a',o:.2},{k:'dot',x:49,y:58,s:1.2,c:'#c8ff8a',o:1} ]),
+      trigger:'Always on while the unit is on screen', timing:'Lantern 0.18–0.4 s random flicker; fireflies 5 s rise, loops', easing:'Steps for flicker, ease-in-out wander', reduced:'Lantern steady, fireflies hidden' },
+    { name:'Boulder wall', where:['Lesson open'], status:'built',
+      what:'A wall of boulders crashes down from the top with a dust puff, covers the screen, then slides away to the sides.',
+      ...pair(
+        [ {k:'rock',x:20,y:20,s:60},{k:'rock',x:70,y:24,s:66},{k:'rock',x:30,y:58,s:70},{k:'rock',x:78,y:64,s:62},{k:'veil',x:50,y:92,s:110,h:14,c:'rgba(230,210,180,.75)'} ],
+        [ {k:'rock',x:-25,y:20,s:50},{k:'rock',x:125,y:24,s:50},{k:'rock',x:-25,y:58,s:50},{k:'rock',x:125,y:64,s:50},{k:'veil',x:50,y:92,s:110,h:14,c:'rgba(230,210,180,.75)',o:0} ]),
+      trigger:'Opening a Unit 2 lesson, and between lesson screens', timing:'Drop 420 ms, dust 300 ms, hold 450 ms, slide away 500 ms', easing:'Gravity ease-in with a small bounce, ease-out slide', reduced:'Simple 200 ms fade' },
+   ]},
+ { id:'unit-3', cls:'u3', name:'Unit 3 · Forest trail', img:'img/unit3_forest.webp',
+   blurb:'Searching the sunny forest for the bus with the dogs. Motion is warm and playful.',
+   anims:[
+    { name:'Paw prints appear', where:['Map','Lesson bg'], status:'new',
+      what:'Fresh paw prints press into the trail one after another, walking up the path, then fade before the walk starts again.',
+      ...pair(
+        [ {k:'paw',x:44,y:92,s:3.2},{k:'paw',x:54,y:86,s:3},{k:'paw',x:46,y:80,s:2.8,o:0},{k:'paw',x:56,y:74,s:2.6,o:0} ],
+        [ {k:'paw',x:44,y:92,s:3.2,o:.25},{k:'paw',x:54,y:86,s:3,o:.5},{k:'paw',x:46,y:80,s:2.8},{k:'paw',x:56,y:74,s:2.6} ]),
+      trigger:'Always on while the unit is on screen', timing:'One print every 0.45 s, 6 prints, then 1.5 s pause, loops', easing:'Pop scale 0.6 → 1 with back-out, fade-out ease-in', reduced:'Prints shown still' },
+    { name:'Sun rays and drifting clouds', where:['Map','Lesson bg'], status:'built',
+      what:'Soft sun rays from the top corner slowly swing and breathe, and the clouds drift sideways across the sky.',
+      ...pair(
+        [ {k:'beam',x:92,y:0,s:16,r:38,o:.35},{k:'beam',x:92,y:0,s:10,r:55,o:.2},{k:'cloud',x:20,y:16,s:22},{k:'cloud',x:74,y:24,s:18} ],
+        [ {k:'beam',x:92,y:0,s:16,r:46,o:.6},{k:'beam',x:92,y:0,s:10,r:62,o:.45},{k:'cloud',x:30,y:16,s:22},{k:'cloud',x:66,y:24,s:18} ]),
+      trigger:'Always on while the unit is on screen', timing:'Rays 6 s alternate; clouds 40 s across, loops', easing:'Ease-in-out for rays, linear for clouds', reduced:'Rays and clouds still' },
+    { name:'Leafy bushes part', where:['Lesson open'], status:'built',
+      what:'The same bushes curtain as Unit 1, with sun-lit leaves scattering off the edges as the bushes part.',
+      ...pair(
+        [ {k:'bush',x:18,y:66,s:72},{k:'bush',x:50,y:60,s:82},{k:'bush',x:82,y:66,s:72},{k:'leaf',x:50,y:30,s:8,r:20,o:0},{k:'leaf',x:40,y:40,s:7,r:-10,o:0} ],
+        [ {k:'bush',x:-20,y:66,s:60},{k:'bush',x:50,y:120,s:60,o:0},{k:'bush',x:120,y:66,s:60},{k:'leaf',x:30,y:22,s:8,r:200},{k:'leaf',x:66,y:34,s:7,r:160} ]),
+      trigger:'Opening a Unit 3 lesson, and between lesson screens', timing:'Cover 450 ms, hold 500 ms, reveal 500 ms with leaves 800 ms', easing:'Back-out on cover, ease-in on part', reduced:'Simple 200 ms fade' },
+   ]},
+ { id:'unit-4', cls:'u4', name:'Unit 4 · AI galaxy', img:'img/unit4_space.webp',
+   blurb:'Inside the "brain" of an AI: glowing neurons joined by star lines. Motion is calm and electric.',
+   anims:[
+    { name:'Neural signal pulse', where:['Map','Lesson bg'], status:'new',
+      what:'A bright spark runs along the star lines from neuron to neuron, and each neuron flashes as the spark reaches it, like a thought travelling.',
+      ...pair(
+        [ {k:'core',x:2,y:17,s:14},{k:'dot',x:9,y:14,s:2.2,c:'#9ff3ff'},{k:'core',x:16,y:11,s:8,o:.4},{k:'core',x:45,y:10,s:8,o:.4} ],
+        [ {k:'core',x:2,y:17,s:8,o:.4},{k:'dot',x:40,y:10,s:2.2,c:'#9ff3ff'},{k:'core',x:16,y:11,s:10,o:.7},{k:'core',x:45,y:10,s:16} ]),
+      trigger:'Always on; plays faster for a moment when a lesson is completed', timing:'1.6 s per hop, 3–4 hops, 1 s rest, loops', easing:'Ease-in-out between neurons', reduced:'Neurons glow still, no spark' },
+    { name:'Galaxy spin and twinkle', where:['Map','Lesson bg'], status:'new',
+      what:'The spiral galaxy in the corner turns very slowly and stars around it twinkle at different times.',
+      ...pair(
+        [ {k:'glow',x:80,y:6,s:40,c:'rgba(240,170,255,.8)',o:.5,r:0},{k:'dot',x:55,y:22,s:1.2},{k:'dot',x:30,y:34,s:1,o:.2},{k:'dot',x:70,y:40,s:1.1} ],
+        [ {k:'glow',x:80,y:6,s:46,c:'rgba(240,170,255,.8)',o:.85,r:40},{k:'dot',x:55,y:22,s:1.2,o:.15},{k:'dot',x:30,y:34,s:1.4},{k:'dot',x:70,y:40,s:1.1,o:.2} ]),
+      trigger:'Always on while the unit is on screen', timing:'Galaxy 60 s per turn; each star 1.8–3 s twinkle, loops', easing:'Linear spin, ease-in-out twinkle', reduced:'Galaxy and stars still' },
+    { name:'Starry portal swirl', where:['Lesson open'], status:'built',
+      what:'A starry portal spins open from the centre until it fills the screen, then collapses back to a point to reveal the lesson.',
+      ...pair(
+        [ {k:'veil',x:50,y:50,s:100,c:'rgba(20,10,60,.55)'},{k:'portal',x:50,y:50,s:20,r:0},{k:'core',x:50,y:50,s:24} ],
+        [ {k:'veil',x:50,y:50,s:100,c:'rgba(20,10,60,.55)',o:.9},{k:'portal',x:50,y:50,s:190,r:300},{k:'core',x:50,y:50,s:60,o:.6} ]),
+      trigger:'Opening a Unit 4 lesson, and between lesson screens', timing:'Spin open 550 ms, hold 450 ms, collapse 450 ms', easing:'Ease-out open, ease-in collapse', reduced:'Simple 200 ms fade' },
+   ]},
+];
+
+const scene = (img, els, live) => `<div class="scene${live ? ' live' : ''}" style="background-image:url('${img}')">${els.map(e => `<i style="${style(e)}"></i>`).join('')}</div>`;
+
+document.getElementById('units').innerHTML = UNITS.map(u => `
+<section class="unit band ${u.cls}" id="${u.id}">
+  <div class="wrap">
+    <div class="head"><div><h2>${u.name}</h2><p>${u.blurb}</p></div></div>
+    <div class="grid">
+      ${u.anims.map((a, ai) => `
+      <article class="card">
+        <div><h3>${a.name}</h3></div>
+        <div class="tags"><span class="tag ${a.status}">${a.status === 'built' ? 'Built' : 'New'}</span>${a.where.map(w => `<span class="tag">${w}</span>`).join('')}</div>
+        <div class="frames">
+          <div class="fr"><span>Frame 1</span>${scene(u.img, a.f1)}</div>
+          <div class="fr"><span>Frame 2</span>${scene(u.img, a.f2)}</div>
+          <div class="fr"><span><em>Live</em></span><div data-live="${u.id}:${ai}">${scene(u.img, a.f1, true)}</div></div>
+        </div>
+        <p class="desc">${a.what}</p>
+        <dl>
+          <dt>Frame 1</dt><dd>${frameText(a, 1)}</dd>
+          <dt>Frame 2</dt><dd>${frameText(a, 2)}</dd>
+          <dt>Trigger</dt><dd>${a.trigger}</dd>
+          <dt>Timing</dt><dd>${a.timing}</dd>
+          <dt>Easing</dt><dd>${a.easing}</dd>
+          <dt>Reduced motion</dt><dd>${a.reduced}</dd>
+        </dl>
+      </article>`).join('')}
+    </div>
+  </div>
+</section>`).join('');
+
+function frameText(a, n) {
+  const t = {
+    'Falling leaves': ['Leaves just leaving the canopy, near the top edge.', 'Leaves halfway down, turned over and drifted sideways.'],
+    'River shimmer': ['Some glints bright, others faded out.', 'Glints slid downstream; bright and faded ones swap.'],
+    'Bushes part': ['Bushes fully cover the screen (the hold).', 'Bushes pushed off both sides; the lesson shows.'],
+    'Crystal glow pulse': ['Left crystals dim, top crystals bright.', 'Left and right crystals bright, top crystals dim.'],
+    'Lantern flicker and fireflies': ['Lantern at full light, fireflies low.', 'Lantern dipped, fireflies risen and blinking.'],
+    'Boulder wall': ['Boulders landed and stacked, dust at the bottom.', 'Boulders slid away to the sides, dust settled.'],
+    'Paw prints appear': ['First two prints pressed in at the bottom.', 'Prints reach further up the trail; older ones fade.'],
+    'Sun rays and drifting clouds': ['Rays narrow and faint, clouds at start.', 'Rays swung wider and brighter, clouds moved on.'],
+    'Leafy bushes part': ['Bushes cover the screen.', 'Bushes parted, loose leaves flying out.'],
+    'Neural signal pulse': ['Spark leaves the first neuron, which is lit.', 'Spark arrives at the far neuron, which flashes.'],
+    'Galaxy spin and twinkle': ['Galaxy at rest angle, some stars bright.', 'Galaxy turned and brighter, other stars bright.'],
+    'Starry portal swirl': ['Small portal starting to spin in the centre.', 'Portal fully open and filling the screen.'],
+  }[a.name];
+  return t ? t[n - 1] : '';
+}
+
+// Live previews: toggle every element between its Frame 1 and Frame 2 styles.
+const lives = [...document.querySelectorAll('[data-live]')].map(el => {
+  const [uid, ai] = el.dataset.live.split(':');
+  const a = UNITS.find(u => u.id === uid).anims[+ai];
+  return { els: [...el.querySelectorAll('i')], a };
+});
+let step = 0, timer = null;
+const tick = () => {
+  step ^= 1;
+  for (const l of lives) {
+    const src = step ? l.a.f2 : l.a.f1;
+    l.els.forEach((i, idx) => { i.setAttribute('style', style(src[idx])); });
+  }
+};
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const btn = document.getElementById('pause');
+const start = () => { if (!timer) { timer = setInterval(tick, 1700); btn.textContent = 'Pause live previews'; } };
+const stop = () => { clearInterval(timer); timer = null; btn.textContent = 'Play live previews'; };
+btn.addEventListener('click', () => (timer ? stop() : start()));
+document.addEventListener('visibilitychange', () => (document.hidden ? stop() : (!reduce && start())));
+if (reduce) stop(); else start();
+}
+</script>
+</body>
+</html>

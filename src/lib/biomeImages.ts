@@ -1,18 +1,18 @@
 export const ALL_BIOME_IMAGES = [
-  'https://i.postimg.cc/brjPWjG3/bg1.webp',
-  'https://i.postimg.cc/CxgF1MXd/unit2-bg-image.webp',
-  'https://i.postimg.cc/y8hZbVkY/Chikoo-s-Sunny-Forest-Trail.webp',
-  'https://i.postimg.cc/RVWrdFpQ/ab144f31-0f23-4367-b5cc-7e6dfb957c3c-(1).webp',
+  '/unit_bgs/unit1_jungle_river.webp',
+  '/unit_bgs/unit2_cave.webp',
+  '/unit_bgs/unit3_forest_trail.webp',
+  '/unit_bgs/unit4_ai_galaxy.webp',
   'https://i.postimg.cc/DwctyXSW/e3b04314-8549-4e91-8afa-8b1fdb56402e.webp',
   '/unit6_bg_image.webp',
 ] as const;
 
 // Permanent cache mapping for fast, synchronous access
 const biomeImagesCache: Record<number, string> = {
-  0: 'https://i.postimg.cc/brjPWjG3/bg1.webp',
-  1: 'https://i.postimg.cc/CxgF1MXd/unit2-bg-image.webp',
-  2: 'https://i.postimg.cc/y8hZbVkY/Chikoo-s-Sunny-Forest-Trail.webp',
-  3: 'https://i.postimg.cc/RVWrdFpQ/ab144f31-0f23-4367-b5cc-7e6dfb957c3c-(1).webp',
+  0: '/unit_bgs/unit1_jungle_river.webp',
+  1: '/unit_bgs/unit2_cave.webp',
+  2: '/unit_bgs/unit3_forest_trail.webp',
+  3: '/unit_bgs/unit4_ai_galaxy.webp',
   4: 'https://i.postimg.cc/DwctyXSW/e3b04314-8549-4e91-8afa-8b1fdb56402e.webp',
   5: '/unit6_bg_image.webp',
 };
@@ -65,10 +65,10 @@ if (typeof window !== 'undefined') {
 }
 
 export const PUBLIC_BIOME_FALLBACKS: Record<number, string> = {
-  0: 'https://i.postimg.cc/brjPWjG3/bg1.webp',
-  1: 'https://i.postimg.cc/CxgF1MXd/unit2-bg-image.webp',
-  2: 'https://i.postimg.cc/y8hZbVkY/Chikoo-s-Sunny-Forest-Trail.webp',
-  3: 'https://i.postimg.cc/RVWrdFpQ/ab144f31-0f23-4367-b5cc-7e6dfb957c3c-(1).webp',
+  0: '/unit_bgs/unit1_jungle_river.webp',
+  1: '/unit_bgs/unit2_cave.webp',
+  2: '/unit_bgs/unit3_forest_trail.webp',
+  3: '/unit_bgs/unit4_ai_galaxy.webp',
   4: 'https://i.postimg.cc/DwctyXSW/e3b04314-8549-4e91-8afa-8b1fdb56402e.webp',
   5: '/unit6_bg_image.webp',
 };
@@ -98,10 +98,6 @@ export function getModuleBiomeImage(module?: any, mIdx: number = 0): string {
     }
     if (typeof module.bg_image === 'string' && module.bg_image.trim()) {
       return module.bg_image;
-    }
-    const title = (module.title || '').toLowerCase();
-    if (title.includes('noticer') || module.id === 'm1') {
-      return '/intro_bg.webp';
     }
   }
   return getBiomeImage(mIdx);

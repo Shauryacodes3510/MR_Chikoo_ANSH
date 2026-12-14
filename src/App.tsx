@@ -3441,7 +3441,7 @@ function AppContent() {
               onBackToHome={handleBackToHome}
             />
             ) : (
-              <RewardsComingSoon onBackToHome={handleBackToHome} />
+              <RewardsComingSoon cookies={gems} onBackToHome={handleBackToHome} />
             )}
           </motion.div>
         );
@@ -4083,7 +4083,7 @@ function AppContent() {
             Creator Mode
           </button>
         )}
-        {!isInBattleRecap && !activeLesson && !isPracticeActivityActive && !activeCelebration && !isQuestDetailsOpen && view !== 'arena' && view !== 'knowledge-arena' && (view as string) !== 'rewards_store' && (() => {
+        {!isInBattleRecap && !activeLesson && !isPracticeActivityActive && !activeCelebration && !isQuestDetailsOpen && view !== 'arena' && view !== 'knowledge-arena' && (view as string) !== 'rewards_store' && (view as string) !== 'rewards' && (() => {
           const activeRank = getRankFromTrophies(trophies);
           return (
             <Header 

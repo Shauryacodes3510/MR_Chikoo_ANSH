@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  X, Play, Pause, RotateCcw, Lock, Maximize2, Minimize2, Volume2, VolumeX,
-  ChevronLeft, Sparkles, HelpCircle, Compass, Check,
+  X, Play, Pause, RotateCcw, Maximize2, Minimize2, Volume2, VolumeX,
+  ChevronLeft, Sparkles, HelpCircle, Check,
 } from 'lucide-react';
 import { soundManager } from '../../lib/sounds';
 import type { StoryVideo, VideoScreenText } from '../../lib/lessonVideo';
@@ -367,7 +367,7 @@ export default function LessonVideoScreen({
   useEffect(() => {
     if (!isPlaying) { setControlsShown(true); return; }
     if (!controlsShown) return;
-    const t = setTimeout(() => setControlsShown(false), 2200);
+    const t = setTimeout(() => setControlsShown(false), 3000);
     return () => clearTimeout(t);
   }, [isPlaying, controlsShown]);
 
@@ -383,42 +383,120 @@ export default function LessonVideoScreen({
     : language === 'english' ? 'en'
     : language;
 
+  // Tap-to-reveal overlay: the label, title, playback controls and chips. While the video plays
+  // only the header and Continue stay, so the reel and its burned-in captions are unobstructed.
+  const detailsShown = controlsShown || !isPlaying;
   const showCenterPlay = !ended && (needsTap || (!isPlaying && (isReady || !playRequested)));
   const showQuestionChip = nextIsQuestion && duration > 0 && (nearEnd || ended);
-  const hud = 'w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 text-white flex items-center justify-center transition-all active:scale-90 cursor-pointer backdrop-blur-md';
+  const hud = 'w-10 h-10 rounded-full bg-black/30 hover:bg-black/40 border border-white/15 text-white flex items-center justify-center transition-all active:scale-90 cursor-pointer backdrop-blur-md';
 
   return (
-    <div className="absolute inset-0 z-[450] flex flex-col overflow-hidden select-none text-white bg-[radial-gradient(120%_70%_at_50%_0%,#4c1d95_0%,#2e1065_45%,#140a2e_100%)]">
+    <div className="absolute inset-0 z-[450] overflow-hidden select-none text-white bg-black">
       {/* Loads the next story video while this one plays. */}
       {nextVideoUrl && (
         <video src={nextVideoUrl} preload="auto" muted playsInline className="hidden" aria-hidden="true" />
       )}
 
-      {/* ---------- Top HUD (same pieces as the story screens' header) ---------- */}
-      <div className={`relative z-20 shrink-0 px-3 sm:px-5 pt-[max(env(safe-area-inset-top),0.75rem)] ${isFullscreen ? 'hidden' : ''}`}>
-        <div className="flex items-center gap-2">
+      {/* ---------- Cinematic stage: the video fills the whole screen ---------- */}
+      <div ref={stageRef} onClick={handleStageTap} className="absolute inset-0 bg-black">
+        {/* Blurred poster fills any bars on wider screens */}
+        {video.posterUrl && (
+          <img
+            src={video.posterUrl}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-60"
+          />
+        )}
+        <video
+          ref={videoRef}
+          key={video.url}
+          src={video.url}
+          poster={video.posterUrl}
+          playsInline
+          preload="auto"
+          controls={false}
+          disablePictureInPicture
+          // eslint-disable-next-line react/no-unknown-property
+          webkit-playsinline="true"
+          className="absolute inset-0 w-full h-full object-cover"
+          onLoadedMetadata={(e) => { setDuration(e.currentTarget.duration || 0); paint(); }}
+          onDurationChange={(e) => setDuration(e.currentTarget.duration || 0)}
+          onCanPlay={() => setIsReady(true)}
+          onPlaying={() => { setIsReady(true); setIsPlaying(true); setNeedsTap(false); setEnded(false); }}
+          onPause={() => setIsPlaying(false)}
+          onTimeUpdate={() => { if (!isPlaying) paint(); }}
+          onSeeking={handleSeeking}
+          onEnded={handleEnded}
+          onError={() => fail('error')}
+        />
+        {/* Cinematic shading so the HUD and controls stay readable */}
+        <div className={`absolute inset-x-0 top-0 bg-gradient-to-b from-black/60 via-black/20 to-transparent pointer-events-none transition-all duration-300 ${detailsShown ? 'h-56' : 'h-24'}`} />
+        <div className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent pointer-events-none transition-all duration-300 ${detailsShown ? 'h-72' : 'h-28'}`} />
+
+        {/* Loading spinner */}
+        {playRequested && !isReady && !needsTap && (
+          <div className="absolute inset-0 m-auto w-14 h-14 rounded-full border-4 border-white/25 border-t-white animate-spin pointer-events-none" />
+        )}
+
+        {/* Big play (autoplay blocked / paused / waiting) and Watch again */}
+        <AnimatePresence>
+          {showCenterPlay && (
+            <motion.button
+              key="play"
+              initial={{ scale: 0.6, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.6, opacity: 0 }}
+              onClick={(e) => { e.stopPropagation(); tryPlay(); }}
+              aria-label="Play video"
+              className="absolute inset-0 m-auto w-20 h-20 rounded-full bg-white/95 text-violet-700 flex items-center justify-center shadow-[0_10px_30px_rgba(0,0,0,0.45)] cursor-pointer"
+            >
+              <Play className="w-9 h-9 ml-1 fill-current" />
+            </motion.button>
+          )}
+          {ended && (
+            <motion.button
+              key="replay"
+              initial={{ scale: 0.6, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.6, opacity: 0 }}
+              onClick={(e) => { e.stopPropagation(); handleReplay(); }}
+              aria-label="Watch again"
+              className="absolute inset-0 m-auto h-12 w-fit px-5 rounded-full bg-black/55 border border-white/20 backdrop-blur-md text-white font-black text-sm flex items-center gap-2 cursor-pointer"
+            >
+              <RotateCcw className="w-4 h-4" /> Watch again
+            </motion.button>
+          )}
+        </AnimatePresence>
+      </div>
+
+      {/* ---------- Top HUD over the video ---------- */}
+      <div className="absolute inset-x-0 top-0 z-20 px-3 sm:px-5 pt-[max(env(safe-area-inset-top),0.75rem)] pointer-events-none">
+        <div className="flex items-center gap-2 pointer-events-auto">
           <button onClick={onClose} aria-label="Close lesson" title="Close Lesson" className={hud}>
             <X className="w-5 h-5" />
           </button>
-          {onPrevious && (
-            <button
-              type="button"
-              onClick={onPrevious}
-              disabled={!canGoPrevious}
-              aria-label="Previous screen"
-              className={`${hud} disabled:opacity-30 disabled:pointer-events-none`}
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-          )}
-          {typeof currentIndex === 'number' && typeof totalScreens === 'number' && (
-            <span className="px-3 h-8 inline-flex items-center rounded-full bg-white/10 border border-white/10 text-xs font-display font-black tracking-wide">
-              {currentIndex + 1} / {totalScreens}
-            </span>
-          )}
+          <div className="h-10 inline-flex items-center rounded-full bg-black/30 border border-white/15 backdrop-blur-md">
+            {onPrevious && (
+              <button
+                type="button"
+                onClick={onPrevious}
+                disabled={!canGoPrevious}
+                aria-label="Previous screen"
+                className="w-10 h-10 flex items-center justify-center cursor-pointer active:scale-90 disabled:opacity-30 disabled:pointer-events-none"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+            )}
+            {typeof currentIndex === 'number' && typeof totalScreens === 'number' && (
+              <span className={`text-sm font-display font-black tabular-nums ${onPrevious ? 'pr-4' : 'px-4'}`}>
+                {currentIndex + 1} / {totalScreens}
+              </span>
+            )}
+          </div>
           <div className="flex-1" />
           {typeof energy === 'number' && (
-            <div className="h-8 px-2.5 inline-flex items-center rounded-full bg-white/10 border border-white/10">
+            <div className="h-10 px-3 inline-flex items-center rounded-full bg-black/30 border border-white/15 backdrop-blur-md">
               <EnergyIndicator energyUnits={energy} nextChargingIn={nextEnergyIn} showZap className="text-white" />
             </div>
           )}
@@ -429,10 +507,10 @@ export default function LessonVideoScreen({
             title={muted ? 'Sound on' : 'Sound off'}
             className={hud}
           >
-            {muted ? <VolumeX className="w-[18px] h-[18px] text-white/60" /> : <Volume2 className="w-[18px] h-[18px] text-amber-300" />}
+            {muted ? <VolumeX className="w-[18px] h-[18px] text-white/60" /> : <Volume2 className="w-[18px] h-[18px]" />}
           </button>
           {onLanguageChange && (
-            <div className="relative h-8 inline-flex items-center rounded-full bg-white/10 border border-white/10 px-2.5">
+            <div className="relative h-10 inline-flex items-center rounded-full bg-black/30 border border-white/15 backdrop-blur-md px-2.5">
               <select
                 data-no-translate="true"
                 value={selectedLang}
@@ -447,299 +525,146 @@ export default function LessonVideoScreen({
             </div>
           )}
         </div>
-        {/* Thin lesson progress bar */}
-        <div className="mt-2.5 h-1.5 rounded-full bg-white/15 overflow-hidden">
+
+        {/* Lesson progress */}
+        <div className="mt-3 h-1.5 rounded-full bg-white/25 overflow-hidden">
           <motion.div
             initial={false}
             animate={{ width: `${Math.max(3, Math.min(100, progress))}%` }}
             transition={{ duration: 0.6, ease: 'easeOut' }}
-            className="h-full rounded-full bg-gradient-to-r from-violet-400 via-fuchsia-400 to-amber-300 shadow-[0_0_8px_rgba(167,139,250,0.7)]"
+            className="h-full rounded-full bg-gradient-to-r from-amber-300 to-yellow-300 shadow-[0_0_8px_rgba(252,211,77,0.7)]"
           />
         </div>
-      </div>
 
-      {/* ---------- Video card ---------- */}
-      <div className={`relative z-10 flex-1 min-h-0 ${isFullscreen ? '' : 'px-3 sm:px-5 pt-3'}`}>
-        <div
-          ref={stageRef}
-          onClick={handleStageTap}
-          className={
-            isFullscreen
-              ? 'relative w-full h-full bg-black overflow-hidden'
-              : 'relative w-full h-full rounded-[28px] overflow-hidden bg-black/60 ring-1 ring-white/15 shadow-[0_18px_40px_rgba(10,0,40,0.55)]'
-          }
-        >
-          {/* Blurred poster fills the bars around a portrait / landscape video */}
-          {video.posterUrl && !isFullscreen && (
-            <img
-              src={video.posterUrl}
-              alt=""
-              aria-hidden="true"
-              className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-60"
-            />
-          )}
-          <video
-            ref={videoRef}
-            key={video.url}
-            src={video.url}
-            poster={video.posterUrl}
-            playsInline
-            preload="auto"
-            controls={false}
-            disablePictureInPicture
-            // eslint-disable-next-line react/no-unknown-property
-            webkit-playsinline="true"
-            className="absolute inset-0 w-full h-full object-contain"
-            onLoadedMetadata={(e) => { setDuration(e.currentTarget.duration || 0); paint(); }}
-            onDurationChange={(e) => setDuration(e.currentTarget.duration || 0)}
-            onCanPlay={() => setIsReady(true)}
-            onPlaying={() => { setIsReady(true); setIsPlaying(true); setNeedsTap(false); setEnded(false); }}
-            onPause={() => setIsPlaying(false)}
-            onTimeUpdate={() => { if (!isPlaying) paint(); }}
-            onSeeking={handleSeeking}
-            onEnded={handleEnded}
-            onError={() => fail('error')}
-          />
-
-          {/* Top overlay: Watch & Discover + the screen's question */}
-          <div className={`absolute inset-x-0 top-0 p-4 pb-10 bg-gradient-to-b from-black/70 via-black/30 to-transparent pointer-events-none transition-opacity duration-300 ${isFullscreen && !controlsShown ? 'opacity-0' : 'opacity-100'}`}>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-violet-500/90 text-[10px] font-black uppercase tracking-[0.14em] shadow-md">
-              <Play className="w-3 h-3 fill-current" /> Watch &amp; Discover
+        {/* Watch & Discover + the screen's question: only while the overlay is up, so captions stay clear */}
+        <div className={`mt-4 transition-opacity duration-300 ${detailsShown ? 'opacity-100' : 'opacity-0'}`}>
+          <span className="relative inline-flex items-center gap-1.5 pl-2 pr-3.5 py-1.5 rounded-full bg-gradient-to-b from-amber-200 to-amber-400 text-amber-950 text-[12px] font-display font-black uppercase tracking-wide shadow-[0_3px_0_#b45309,0_6px_14px_rgba(0,0,0,0.35)]">
+            <span className="w-5 h-5 rounded-full bg-amber-950/85 text-amber-200 flex items-center justify-center">
+              <Play className="w-2.5 h-2.5 ml-0.5 fill-current" />
             </span>
-            <h2 className="mt-2 max-w-[90%] text-lg sm:text-2xl font-display font-black leading-snug drop-shadow-[0_2px_6px_rgba(0,0,0,0.7)] line-clamp-2">
-              {text.title}
-            </h2>
-          </div>
-
-          {/* Loading shimmer */}
-          {playRequested && !isReady && !needsTap && (
-            <div className="absolute inset-0 m-auto w-14 h-14 rounded-full border-4 border-white/25 border-t-white animate-spin pointer-events-none" />
-          )}
-
-          {/* Big play (autoplay blocked / paused / waiting) */}
-          <AnimatePresence>
-            {showCenterPlay && (
-              <motion.button
-                key="play"
-                initial={{ scale: 0.6, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.6, opacity: 0 }}
-                onClick={(e) => { e.stopPropagation(); tryPlay(); }}
-                aria-label="Play video"
-                className="absolute inset-0 m-auto w-20 h-20 rounded-full bg-white/95 text-violet-700 flex items-center justify-center shadow-[0_10px_30px_rgba(0,0,0,0.45)] cursor-pointer"
-              >
-                <Play className="w-9 h-9 ml-1 fill-current" />
-              </motion.button>
-            )}
-            {ended && (
-              <motion.button
-                key="replay"
-                initial={{ scale: 0.6, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.6, opacity: 0 }}
-                onClick={(e) => { e.stopPropagation(); handleReplay(); }}
-                aria-label="Watch again"
-                className="absolute inset-0 m-auto h-12 w-fit px-5 rounded-full bg-black/55 border border-white/20 backdrop-blur-md text-white font-black text-sm flex items-center gap-2 cursor-pointer"
-              >
-                <RotateCcw className="w-4 h-4" /> Watch again
-              </motion.button>
-            )}
-          </AnimatePresence>
-
-          {/* Bottom controls */}
-          <div
-            className="absolute inset-x-0 bottom-0 px-3 pb-3 pt-10 bg-gradient-to-t from-black/80 via-black/40 to-transparent"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <AnimatePresence>
-              {showQuestionChip && (
-                <motion.div
-                  initial={{ y: 10, opacity: 0, scale: 0.9 }}
-                  animate={{ y: 0, opacity: 1, scale: 1 }}
-                  exit={{ y: 10, opacity: 0 }}
-                  transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-                  className="mb-2 ml-auto w-fit inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-300 text-amber-950 text-[11px] font-black shadow-lg"
-                >
-                  <HelpCircle className="w-3.5 h-3.5" /> Question coming next!
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            <div
-              className={`flex items-center gap-2.5 transition-opacity duration-300 ${controlsShown ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
-            >
-              <button
-                onClick={togglePlay}
-                aria-label={isPlaying ? 'Pause' : 'Play'}
-                className="w-9 h-9 shrink-0 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer active:scale-90 transition-transform"
-              >
-                {ended ? <RotateCcw className="w-4 h-4" /> : isPlaying ? <Pause className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 ml-0.5 fill-current" />}
-              </button>
-              {/* First watch: no timeline at all (no skipping ahead). Shown once the screen is unlocked. */}
-              {freeSeek ? (
-              <>
-              <span className="shrink-0 text-[11px] font-bold tabular-nums text-white/90">
-                {formatTime(timeSec)} / {formatTime(duration)}
-              </span>
-
-              <div
-                ref={trackRef}
-                role="slider"
-                aria-label="Seek"
-                aria-valuemin={0}
-                aria-valuemax={Math.round(duration)}
-                aria-valuenow={timeSec}
-                onPointerDown={onTrackPointerDown}
-                onPointerMove={onTrackPointerMove}
-                onPointerUp={onTrackPointerUp}
-                onPointerCancel={onTrackPointerUp}
-                className="relative flex-1 h-6 flex items-center cursor-pointer touch-none"
-              >
-                <div className="relative w-full h-1.5 rounded-full bg-white/20 overflow-hidden">
-                  <div ref={watchedFillRef} className="absolute inset-y-0 left-0 bg-white/35 rounded-full" style={{ width: freeSeek ? '100%' : '0%' }} />
-                  <div ref={playedFillRef} className="absolute inset-y-0 left-0 bg-gradient-to-r from-violet-400 to-fuchsia-400 rounded-full" style={{ width: '0%' }} />
-                </div>
-                <div
-                  ref={thumbRef}
-                  className="absolute top-1/2 w-3.5 h-3.5 -ml-[7px] -mt-[7px] rounded-full bg-white shadow-[0_0_0_3px_rgba(167,139,250,0.55)] pointer-events-none"
-                  style={{ left: '0%' }}
-                />
-              </div>
-              </>
-              ) : (
-                <div className="flex-1" />
-              )}
-
-              <button
-                onClick={toggleFullscreen}
-                aria-label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
-                className="w-9 h-9 shrink-0 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer active:scale-90 transition-transform"
-              >
-                {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
-              </button>
-            </div>
-          </div>
+            Watch &amp; Discover
+          </span>
+          <h2 className="mt-2 max-w-[92%] text-xl sm:text-2xl font-display font-black leading-snug drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)] line-clamp-2">
+            {text.title}
+          </h2>
         </div>
       </div>
 
-      {/* ---------- Bottom sheet ---------- */}
-      <motion.div
-        initial={{ y: 40, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ type: 'spring', stiffness: 120, damping: 18, delay: 0.05 }}
-        className={`${isFullscreen ? 'hidden' : ''} relative z-20 shrink-0 mt-3 bg-white text-slate-900 rounded-t-[30px] shadow-[0_-12px_40px_rgba(10,0,40,0.45)] px-5 sm:px-8 pt-2.5 pb-[max(env(safe-area-inset-bottom),1.25rem)]`}
+      {/* ---------- Bottom: controls, timeline, continue ---------- */}
+      <div
+        className="absolute inset-x-0 bottom-0 z-20 px-4 sm:px-6 pb-[max(env(safe-area-inset-bottom),1.1rem)]"
+        onClick={(e) => e.stopPropagation()}
       >
-        <div className="mx-auto mb-3 h-1.5 w-11 rounded-full bg-slate-200" />
+        <AnimatePresence>
+          {showQuestionChip && detailsShown && (
+            <motion.div
+              initial={{ y: 10, opacity: 0, scale: 0.9 }}
+              animate={{ y: 0, opacity: 1, scale: 1 }}
+              exit={{ y: 10, opacity: 0 }}
+              transition={{ type: 'spring', stiffness: 260, damping: 18 }}
+              className="mb-2 ml-auto w-fit inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-300 text-amber-950 text-[11px] font-black shadow-lg"
+            >
+              <HelpCircle className="w-3.5 h-3.5" /> Question coming next!
+            </motion.div>
+          )}
+        </AnimatePresence>
 
-        <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-violet-50 border border-violet-100 text-[10px] font-black uppercase tracking-[0.14em] text-violet-600">
-            ✦ {concept ? "What you'll learn" : text.tag}
+        {/* Play / time / fullscreen */}
+        <div className={`transition-opacity duration-300 ${detailsShown ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+        <div className="flex items-center gap-3">
+          <button
+            onClick={togglePlay}
+            aria-label={isPlaying ? 'Pause' : 'Play'}
+            className="w-11 h-11 shrink-0 rounded-full bg-black/35 border border-white/15 backdrop-blur-md flex items-center justify-center cursor-pointer active:scale-90 transition-transform"
+          >
+            {ended ? <RotateCcw className="w-4 h-4" /> : isPlaying ? <Pause className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 ml-0.5 fill-current" />}
+          </button>
+          <span className="text-[13px] font-bold tabular-nums text-white/90 drop-shadow">
+            {formatTime(timeSec)} / {formatTime(duration)}
           </span>
+          <div className="flex-1" />
+          <button
+            onClick={toggleFullscreen}
+            aria-label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
+            className="w-11 h-11 shrink-0 rounded-full bg-black/35 border border-white/15 backdrop-blur-md flex items-center justify-center cursor-pointer active:scale-90 transition-transform"
+          >
+            {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+          </button>
+        </div>
 
-          {/* Status: adventure in progress → concept unlocked */}
-          <div className="relative">
-            <AnimatePresence mode="wait" initial={false}>
-              {conceptUnlocked ? (
-                <motion.span
-                  key="unlocked"
-                  initial={{ scale: 0.5, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ type: 'spring', stiffness: 320, damping: 14 }}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-black text-emerald-600"
-                >
-                  <Check className="w-3.5 h-3.5" strokeWidth={3} /> Concept unlocked ✨
-                </motion.span>
-              ) : (
-                <motion.span
-                  key="progress"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0, scale: 0.8 }}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-black text-amber-700"
-                >
-                  <motion.span
-                    animate={{ rotate: [0, 18, -14, 0] }}
-                    transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                    className="inline-flex"
-                  >
-                    <Compass className="w-3.5 h-3.5" />
-                  </motion.span>
-                  {isLessonCompletedBefore ? 'Explored before' : 'Adventure in progress'}
-                  <span className="inline-flex gap-[2px]">
-                    {[0, 1, 2].map((i) => (
-                      <motion.span
-                        key={i}
-                        animate={{ opacity: [0.2, 1, 0.2], y: [0, -2, 0] }}
-                        transition={{ duration: 1.1, repeat: Infinity, delay: i * 0.18 }}
-                        className="w-1 h-1 rounded-full bg-amber-500"
-                      />
-                    ))}
-                  </span>
-                </motion.span>
-              )}
-            </AnimatePresence>
+        {/* Timeline: seekable once the screen is unlocked; on the first watch it only shows progress */}
+        <div
+          ref={trackRef}
+          role={freeSeek ? 'slider' : undefined}
+          aria-label={freeSeek ? 'Seek' : undefined}
+          aria-valuemin={freeSeek ? 0 : undefined}
+          aria-valuemax={freeSeek ? Math.round(duration) : undefined}
+          aria-valuenow={freeSeek ? timeSec : undefined}
+          onPointerDown={freeSeek ? onTrackPointerDown : undefined}
+          onPointerMove={freeSeek ? onTrackPointerMove : undefined}
+          onPointerUp={freeSeek ? onTrackPointerUp : undefined}
+          onPointerCancel={freeSeek ? onTrackPointerUp : undefined}
+          className={`relative mt-2 h-6 flex items-center touch-none ${freeSeek ? 'cursor-pointer' : ''}`}
+        >
+          <div className="relative w-full h-1.5 rounded-full bg-white/25 overflow-hidden">
+            <div ref={watchedFillRef} className="absolute inset-y-0 left-0 bg-white/35 rounded-full" style={{ width: freeSeek ? '100%' : '0%' }} />
+            <div ref={playedFillRef} className="absolute inset-y-0 left-0 bg-gradient-to-r from-amber-300 to-yellow-300 rounded-full" style={{ width: '0%' }} />
+          </div>
+          <div
+            ref={thumbRef}
+            className="absolute top-1/2 w-4 h-4 -ml-2 -mt-2 rounded-full bg-white shadow-[0_0_0_3px_rgba(252,211,77,0.6)] pointer-events-none"
+            style={{ left: '0%' }}
+          />
+        </div>
+        </div>
 
-            {/* Celebration burst when the concept unlocks */}
-            <AnimatePresence>
+        {/* Concept unlocked chip (after the first full watch) */}
+        <AnimatePresence>
+          {conceptUnlocked && concept && detailsShown && (
+            <motion.div
+              initial={{ scale: 0.6, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 14 }}
+              className="relative mt-2 mx-auto w-fit max-w-full inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/50 text-[12px] font-black text-emerald-100 backdrop-blur-md"
+            >
+              <Check className="w-3.5 h-3.5" strokeWidth={3} />
+              <span className="truncate">Concept unlocked: {concept.term}</span>
               {celebrate && BURST.map((b, i) => (
                 <motion.span
                   key={`burst-${i}`}
                   initial={{ x: 0, y: 0, scale: 0, opacity: 1 }}
                   animate={{ x: b.x, y: b.y, scale: [0, 1.2, 0.6], opacity: [1, 1, 0] }}
-                  exit={{ opacity: 0 }}
                   transition={{ duration: 0.9, ease: 'easeOut' }}
                   className="absolute left-1/2 top-1/2 w-2 h-2 -ml-1 -mt-1 rounded-full pointer-events-none"
                   style={{ backgroundColor: b.color }}
                 />
               ))}
-            </AnimatePresence>
-          </div>
-        </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
-        {concept ? (
-          <>
-            <h3 className="mt-2.5 text-xl sm:text-2xl font-display font-black leading-tight tracking-tight text-violet-700 line-clamp-1">
-              {concept.term}
-            </h3>
-            <p className="mt-1 text-[15px] font-bold text-slate-700 leading-snug line-clamp-2">{concept.line}</p>
-            {concept.eg && <p className="mt-0.5 text-[13px] font-semibold text-slate-400 leading-snug line-clamp-1">e.g. {concept.eg}</p>}
-          </>
-        ) : (
-          <>
-            <h3 className="mt-2.5 text-xl sm:text-2xl font-display font-black leading-tight tracking-tight line-clamp-2">
-              {text.sheetTitle}
-            </h3>
-            <p className="mt-1 text-sm sm:text-base font-semibold text-slate-500 leading-snug line-clamp-2">
-              {text.description}
-            </p>
-          </>
-        )}
-
-        {/* Continue: locked until the video has been watched to the end */}
+        {/* Continue: locked (glass, fills as you watch) until the video has been watched to the end */}
         <motion.button
           onClick={handleContinue}
           disabled={!continueUnlocked}
           aria-disabled={!continueUnlocked}
           animate={celebrate ? { scale: [1, 1.05, 1] } : { scale: 1 }}
           transition={{ duration: 0.45 }}
-          className={`relative mt-4 w-full h-14 rounded-2xl overflow-hidden font-display font-black text-lg uppercase tracking-wider flex items-center justify-center gap-2 transition-[box-shadow,transform,background-color] ${
+          className={`relative mt-3 mx-auto w-full max-w-sm h-14 rounded-full overflow-hidden font-display font-black text-lg flex items-center justify-center gap-2 transition-[box-shadow,transform,background-color] ${
             continueUnlocked
-              ? 'bg-gradient-to-r from-violet-500 to-indigo-500 text-white shadow-[0_6px_0_#5b21b6] active:translate-y-1 active:shadow-none cursor-pointer'
-              : 'bg-slate-100 text-slate-400 shadow-[0_6px_0_#e2e8f0] cursor-not-allowed'
+              ? 'bg-gradient-to-r from-violet-500 to-indigo-500 text-white uppercase tracking-wider shadow-[0_6px_0_#5b21b6] active:translate-y-1 active:shadow-none cursor-pointer'
+              : 'bg-emerald-900/40 border-2 border-emerald-300/70 text-white backdrop-blur-md cursor-not-allowed'
           }`}
         >
           {!continueUnlocked && (
-            <div ref={continueFillRef} className="absolute inset-y-0 left-0 bg-violet-200/70" style={{ width: '0%' }} />
+            <div ref={continueFillRef} className="absolute inset-y-0 left-0 bg-emerald-400/25" style={{ width: '0%' }} />
           )}
           <span className="relative inline-flex items-center gap-2">
-            {continueUnlocked ? <Sparkles className="w-5 h-5" /> : <Lock className="w-5 h-5" />}
-            {continueLabel}
+            {continueUnlocked ? <Sparkles className="w-5 h-5" /> : <Play className="w-5 h-5 fill-current" />}
+            {continueUnlocked ? continueLabel : 'Watch to continue'}
           </span>
         </motion.button>
-        {!continueUnlocked && (
-          <p className="mt-2 text-center text-[11px] font-bold text-slate-400">Watch till the end to unlock</p>
-        )}
-      </motion.div>
+      </div>
     </div>
   );
 }

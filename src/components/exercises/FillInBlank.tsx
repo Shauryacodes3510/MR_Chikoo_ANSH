@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { Check } from 'lucide-react';
 import OptionBurst from './fx/OptionBurst';
-import { OPT_REVEAL_FX, useDelayedFlag } from './fx/optionFx';
+import { OPT_REVEAL_FX, useDelayedFlag, optionGridClass } from './fx/optionFx';
 
 interface FillInBlankProps {
   sentence?: string;
@@ -44,8 +44,10 @@ export default function FillInBlank({
 
   return (
     <div className="w-full">
-      <div className="space-y-10 w-full max-w-2xl mx-auto">
-        {/* Playful blank sentence presentation - light card style */}
+      <div className="space-y-6 w-full max-w-2xl mx-auto">
+        {/* The sentence (with its blank) is already in Chikoo's question bubble above, so it is only
+            repeated here once answered, with the picked word filled in. */}
+        {isChecked && (
         <div className="text-xl sm:text-2xl font-display font-black leading-relaxed text-slate-800 text-center px-6 py-8 sm:px-8 sm:py-10 bg-white rounded-[2.5rem] border-2 border-slate-100 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
           <span className="text-slate-800">{parts[0]}</span>
           <span className={`inline-block px-6 py-2 mx-2 rounded-full min-w-[150px] text-center transition-all duration-300 font-black tracking-wide border-2 ${
@@ -61,9 +63,10 @@ export default function FillInBlank({
           </span>
           <span className="text-slate-800">{parts[1]}</span>
         </div>
+        )}
 
-        {/* Dynamic game-like select option buttons */}
-        <div className="flex flex-wrap gap-4.5 justify-center">
+        {/* Word options: 2 / 4 -> equal 2-column grid, otherwise one column */}
+        <div className={optionGridClass(safeOptions.length)}>
           {safeOptions.map((optItem, index) => {
             const itemObj = optItem as any;
             const option = typeof optItem === 'string'
@@ -108,10 +111,10 @@ export default function FillInBlank({
                     : {}
                 }
                 transition={{ duration: 0.4, x: { type: "tween", duration: 0.4 } }}
-                className={`relative inline-flex items-center gap-2 px-8 py-4 sm:px-10 sm:py-5 rounded-full font-display font-black text-base sm:text-lg transition-all cursor-pointer border-2 ${stateClasses}`}
+                className={`relative w-full h-full min-h-[64px] flex items-center justify-center text-center gap-2 px-4 py-3.5 rounded-2xl font-display font-black text-base leading-snug break-words transition-all cursor-pointer border-2 ${stateClasses}`}
               >
                 {isChecked && isThisSelected && isThisCorrect && isCorrect && <OptionBurst count={7} distance={48} />}
-                {option}
+                <span className="min-w-0 break-words">{option}</span>
                 {isChecked && isThisCorrect && !isCorrect && revealReady && (
                   <span aria-label="Correct answer" className="opt-fx-badge-in w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-sm">
                     <Check className="w-4 h-4" strokeWidth={3.5} />

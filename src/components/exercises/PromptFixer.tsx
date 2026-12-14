@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
-import { Sparkles, Check, AlertTriangle, ArrowRight, CornerDownRight } from 'lucide-react';
+import { Check, CornerDownRight } from 'lucide-react';
+import { optionGridClass, isTwoColOptions } from './fx/optionFx';
 
 interface FixOption {
   text: string;
@@ -29,16 +30,10 @@ export default function PromptFixer({
   isCorrect
 }: PromptFixerProps) {
   const { badPrompt, badFeedback, options, correctAnswer, improvedExplanation } = promptFixer;
+  const compact = isTwoColOptions(options.length);
 
   return (
     <div className="flex flex-col space-y-6 w-full">
-      <div className="text-center">
-        <p className="text-xs font-black uppercase text-slate-400 tracking-widest flex items-center justify-center gap-1.5">
-          <AlertTriangle className="w-4 h-4 text-orange-500" />
-          <span>PROMPT RECONSTRUCTION: Fix the vague draft!</span>
-        </p>
-      </div>
-
       {/* Bad Prompt Box */}
       <div className="bg-red-50 border-2 border-red-100 rounded-2xl p-4.5 space-y-2">
         <div className="flex items-center gap-1.5 text-red-700 font-display font-black text-xs uppercase">
@@ -53,13 +48,9 @@ export default function PromptFixer({
         </div>
       </div>
 
-      {/* Interactive Options list */}
-      <div className="border-t-2 border-slate-100 pt-5 space-y-3">
-        <h4 className="text-xs font-display font-black text-slate-800 text-center uppercase tracking-wider mb-2">
-          How would you improve this prompt?
-        </h4>
-
-        <div className="space-y-3">
+      {/* Interactive Options (the question itself is in Chikoo's bubble) */}
+      <div className="border-t-2 border-slate-100 pt-5">
+        <div className={optionGridClass(options.length)}>
           {options.map((opt, idx) => {
             const isSelected = selectedOption === opt.text || (selectedOption && typeof selectedOption === 'object' && selectedOption.text === opt.text);
             const shouldHighlightCorrect = isChecked && opt.isCorrect;
@@ -84,15 +75,15 @@ export default function PromptFixer({
                 onClick={() => onSelect(opt)}
                 whileHover={!isChecked ? { y: -1, scale: 1.005 } : {}}
                 whileTap={!isChecked ? { y: 1, scale: 0.995 } : {}}
-                className={`p-4 rounded-xl border-2 text-left flex flex-col space-y-2.5 transition-all relative overflow-hidden w-full cursor-pointer ${cardClass}`}
+                className={`${compact ? 'p-3' : 'p-4'} rounded-xl border-2 text-left flex flex-col justify-start space-y-2.5 transition-all relative overflow-hidden w-full h-full min-w-0 cursor-pointer ${cardClass}`}
               >
-                <div className="flex items-center gap-3">
+                <div className={compact ? 'flex flex-col items-start gap-2' : 'flex items-center gap-3'}>
                   <div className={`w-6 h-6 rounded-md flex items-center justify-center shrink-0 font-black text-[10px] border ${
                     isSelected ? 'bg-indigo-200 border-indigo-300 text-indigo-800' : 'bg-slate-100 border-slate-200'
                   }`}>
                     {String.fromCharCode(65 + idx)}
                   </div>
-                  <span className="text-xs font-bold leading-normal pr-5">{opt.text}</span>
+                  <span className="text-xs font-bold leading-normal pr-5 break-words min-w-0">{opt.text}</span>
                 </div>
 
                 {isChecked && (opt.isCorrect || isSelected) && (

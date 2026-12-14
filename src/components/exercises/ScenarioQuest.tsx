@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion';
 import OptionBurst from './fx/OptionBurst';
 import CorrectRevealBadge from './fx/CorrectRevealBadge';
-import { OPT_CORRECT_FX, OPT_REVEAL_FX, useDelayedFlag } from './fx/optionFx';
+import { OPT_CORRECT_FX, OPT_REVEAL_FX, useDelayedFlag, optionGridClass, isTwoColOptions } from './fx/optionFx';
+import { isInBubble } from './questionDedupe';
 
 interface Option {
   id: string;
@@ -19,6 +20,8 @@ interface ScenarioQuestProps {
   onSelect: (option: Option) => void;
   selectedOption: Option | null;
   isChecked: boolean;
+  /** Text in Chikoo's question bubble; the decision prompt is hidden when it repeats it. */
+  bubbleQuestion?: string;
 }
 
 export default function ScenarioQuest({
@@ -28,11 +31,14 @@ export default function ScenarioQuest({
   options,
   onSelect,
   selectedOption,
-  isChecked
+  isChecked,
+  bubbleQuestion
 }: ScenarioQuestProps) {
   const pickedBest = isChecked && !!selectedOption?.is_best;
   // After a wrong pick, let the shake land before revealing the best choice.
   const revealReady = useDelayedFlag(isChecked && !!selectedOption && !selectedOption.is_best);
+  const showDecisionPrompt = !!decisionPrompt && !isInBubble(decisionPrompt, bubbleQuestion);
+  const compact = isTwoColOptions(options.length);
 
   return (
     <div className="space-y-8">
@@ -40,16 +46,20 @@ export default function ScenarioQuest({
         <div className="inline-block px-3 py-1 bg-aibo-blue-100 text-aibo-blue-600 rounded-full text-[10px] font-black uppercase tracking-widest mb-4">
           Role: {studentRole}
         </div>
-        <p className="font-display font-bold text-gray-700 leading-relaxed mb-4">
+        <p className={`font-display font-bold text-gray-700 leading-relaxed ${showDecisionPrompt ? 'mb-4' : ''}`}>
           {scenario}
         </p>
-        <div className="h-0.5 bg-gray-50 w-full mb-4" />
-        <p className="font-display font-black text-aibo-blue-500 italic">
-          {decisionPrompt}
-        </p>
+        {showDecisionPrompt && (
+          <>
+            <div className="h-0.5 bg-gray-50 w-full mb-4" />
+            <p className="font-display font-black text-aibo-blue-500 italic">
+              {decisionPrompt}
+            </p>
+          </>
+        )}
       </div>
 
-      <div className="grid grid-cols-1 gap-4">
+      <div className={optionGridClass(options.length)}>
         {options.map((option, idx) => {
           const isThisSelected = selectedOption?.id === option.id;
           const showBest = isChecked && option.is_best && (isThisSelected || revealReady);
@@ -68,11 +78,11 @@ export default function ScenarioQuest({
                   : {}
               }
               transition={{ duration: 0.4, x: { type: "tween", duration: 0.4 } }}
-              className={`card-3d relative overflow-hidden text-left p-6 transition-opacity duration-300 ${
+              className={`card-3d relative overflow-hidden text-left w-full h-full ${compact ? 'p-4' : 'p-6'} transition-opacity duration-300 ${
                 isThisSelected ? 'card-3d-selected' : ''
               } ${isChecked ? (showBest ? `border-duo-green bg-green-50 shadow-[0_4px_0_#58A700] ${isThisSelected ? OPT_CORRECT_FX : OPT_REVEAL_FX}` : option.is_best ? '' : isThisSelected ? 'border-aibo-red-500 bg-red-50 shadow-[0_4px_0_#8C1A1A] opacity-50' : 'opacity-30') : ''}`}
             >
-              <p className="font-display font-bold text-lg">{option.text}</p>
+              <p className={`font-display font-bold break-words ${compact ? 'text-sm leading-snug' : 'text-lg'}`}>{option.text}</p>
               {pickedBest && isThisSelected && <OptionBurst />}
               {showBest && !isThisSelected && <CorrectRevealBadge />}
               {isChecked && isThisSelected && (

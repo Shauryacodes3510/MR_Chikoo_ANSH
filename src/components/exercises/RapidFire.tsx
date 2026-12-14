@@ -4,7 +4,7 @@ import { Timer, Zap, CheckCircle2, AlertCircle } from 'lucide-react';
 import { soundManager } from '../../lib/sounds';
 import { haptic } from '../../lib/haptics';
 import OptionBurst from './fx/OptionBurst';
-import { OPT_CORRECT_FX, OPT_PRESS, OPT_REVEAL_FX, useDelayedFlag } from './fx/optionFx';
+import { OPT_CORRECT_FX, OPT_PRESS, OPT_REVEAL_FX, useDelayedFlag, optionGridClass, isTwoColOptions } from './fx/optionFx';
 
 interface RapidFireProps {
   questions: any[];
@@ -277,7 +277,7 @@ export default function RapidFire({ questions, onComplete, isChecked }: RapidFir
               </h4>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 mt-auto">
+            <div className={`${optionGridClass((currentQ?.options || []).length)} mt-auto`}>
               {(currentQ?.options || []).map((opt: string, optIdx: number) => {
                 const optStr = String(opt || '');
                 const correctStr = String(currentQ?.correctAnswer || '');
@@ -288,11 +288,11 @@ export default function RapidFire({ questions, onComplete, isChecked }: RapidFir
                 return (
                   <motion.button
                     key={`rf-opt-${currentQ?.id || currentIndex}-${optIdx}-${optStr.slice(0, 15)}`}
-                    whileHover={!feedback ? { scale: 1.02, x: 5 } : {}}
+                    whileHover={!feedback ? { scale: 1.02 } : {}}
                     whileTap={!feedback ? { scale: 0.98 } : {}}
                     disabled={!!feedback}
                     onClick={() => handleAnswer(opt)}
-                    className={`group relative p-6 text-left font-display font-black text-xl rounded-3xl border-b-[6px] transition-all duration-200 flex items-center justify-between ${OPT_PRESS} ${
+                    className={`group relative w-full h-full min-w-0 text-left font-display font-black rounded-3xl border-b-[6px] transition-all duration-200 flex items-center justify-between gap-2 ${isTwoColOptions((currentQ?.options || []).length) ? 'p-4 text-base' : 'p-6 text-xl'} ${OPT_PRESS} ${
                       showAsCorrect
                         ? `bg-emerald-500 text-white border-emerald-700 shadow-none translate-y-1 ${feedback === 'correct' ? OPT_CORRECT_FX : OPT_REVEAL_FX}`
                         : feedback && isMatchCorrect
@@ -305,8 +305,8 @@ export default function RapidFire({ questions, onComplete, isChecked }: RapidFir
                     }`}
                   >
                     {feedback === 'correct' && isMatchCorrect && isLastUserAnswer && <OptionBurst />}
-                    <span>{optStr}</span>
-                    <div className={`w-8 h-8 rounded-full border-2 flex items-center justify-center transition-colors ${
+                    <span className="break-words min-w-0">{optStr}</span>
+                    <div className={`w-8 h-8 shrink-0 rounded-full border-2 flex items-center justify-center transition-colors ${
                       showAsCorrect
                         ? 'bg-white text-emerald-500 border-white'
                         : feedback && feedback === 'incorrect' && isLastUserAnswer

@@ -1,4 +1,6 @@
 import { motion } from 'framer-motion';
+import { optionGridClass, isTwoColOptions } from './fx/optionFx';
+import { isInBubble } from './questionDedupe';
 
 interface AnalogyCardProps {
   analogy?: any;
@@ -8,6 +10,8 @@ interface AnalogyCardProps {
   selectedOption: string | null;
   isChecked: boolean;
   isCorrect: boolean;
+  /** Text in Chikoo's question bubble; the analogy card is hidden (until answered) when it repeats it. */
+  bubbleQuestion?: string;
 }
 
 export default function AnalogyCard({
@@ -17,7 +21,8 @@ export default function AnalogyCard({
   onSelect,
   selectedOption,
   isChecked,
-  isCorrect
+  isCorrect,
+  bubbleQuestion
 }: AnalogyCardProps) {
   const rawText = typeof analogy === 'string' ? analogy : (analogy?.text || '');
   const optionsList = Array.isArray(analogy?.options) 
@@ -28,9 +33,14 @@ export default function AnalogyCard({
   const parts = rawText.includes('[BLANK]') 
     ? rawText.split('[BLANK]') 
     : [rawText, ''];
+  // Same rule as fill-in-the-blank: if the bubble already shows this sentence, only show it again
+  // once answered (with the picked word filled in).
+  const showAnalogyCard = !!rawText && (isChecked || !isInBubble(rawText, bubbleQuestion));
+  const compact = isTwoColOptions(optionsList.length);
 
   return (
     <div className="space-y-8 relative">
+      {showAnalogyCard && (
       <div className="bg-chikoo-blue-50 border-2 border-chikoo-blue-200 rounded-3xl p-8 text-center shadow-inner">
         <p className="font-display font-bold text-2xl leading-relaxed text-gray-700">
           {parts[0]}
@@ -48,8 +58,9 @@ export default function AnalogyCard({
           {parts[1]}
         </p>
       </div>
+      )}
 
-      <div className="grid grid-cols-1 gap-4">
+      <div className={optionGridClass(optionsList.length)}>
         {optionsList.map((option: any, index: number) => {
           const optStr = typeof option === 'string' ? option : (option?.text || String(option || ''));
           const isThisSelected = optStr === selectedOption;
@@ -85,7 +96,7 @@ export default function AnalogyCard({
                   : {}
               }
               transition={{ duration: 0.4, x: { type: "tween", duration: 0.4 } }}
-              className={`card-3d text-center font-display font-bold text-lg p-6 transition-opacity duration-300 ${stateClasses}`}
+              className={`card-3d w-full h-full text-center font-display font-bold break-words ${compact ? 'text-base p-4' : 'text-lg p-6'} transition-opacity duration-300 ${stateClasses}`}
             >
               {optStr}
             </motion.button>

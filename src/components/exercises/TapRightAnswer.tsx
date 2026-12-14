@@ -2,7 +2,7 @@ import { memo } from 'react';
 import { motion } from 'framer-motion';
 import { Check, X } from 'lucide-react';
 import OptionBurst from './fx/OptionBurst';
-import { OPT_CORRECT_FX, OPT_PRESS, OPT_REVEAL_FX, useDelayedFlag } from './fx/optionFx';
+import { OPT_CORRECT_FX, OPT_PRESS, OPT_REVEAL_FX, useDelayedFlag, optionGridClass, isTwoColOptions } from './fx/optionFx';
 
 interface TapRightAnswerProps {
   options: (string | Record<string, any>)[];
@@ -28,10 +28,9 @@ function TapRightAnswer({
 }: TapRightAnswerProps) {
   // After a wrong pick, let the shake play on its own before revealing the right answer.
   const revealReady = useDelayedFlag(isChecked && !isCorrect);
-  const isShortAll = options.every(opt => typeof opt === 'string' && opt.length <= 25);
-  const gridClasses = isShortAll 
-    ? 'grid grid-cols-2 gap-4 sm:gap-5 w-full max-w-lg mx-auto' 
-    : 'grid grid-cols-1 gap-4 w-full max-w-xl mx-auto';
+  // 2 / 4 options: strict 2-column grid of equal cells; any other count: one column.
+  const compact = isTwoColOptions(options.length);
+  const gridClasses = `${optionGridClass(options.length)} max-w-xl mx-auto`;
 
   return (
     <div className="w-full select-none">
@@ -85,14 +84,14 @@ function TapRightAnswer({
               whileTap={!isChecked ? { scale: 0.98 } : {}}
               onClick={() => onSelect(option)}
               disabled={isChecked}
-              className={`w-full p-5 sm:p-6 md:p-7 min-h-[82px] sm:min-h-[96px] rounded-[24px] sm:rounded-[28px] border-2 text-left font-display font-black text-lg sm:text-xl transition-all duration-150 relative overflow-hidden flex items-center justify-between gap-4 sm:gap-6 cursor-pointer will-change-transform ${OPT_PRESS} ${cardStyle}`}
+              className={`w-full h-full rounded-[24px] border-2 text-left font-display font-black transition-all duration-150 relative overflow-hidden cursor-pointer will-change-transform ${compact ? 'p-3.5 min-h-[104px] flex flex-col items-start justify-start gap-2' : 'p-5 min-h-[82px] flex items-center justify-between gap-4'} ${OPT_PRESS} ${cardStyle}`}
             >
-              <div className="flex items-center gap-4 sm:gap-5">
+              <div className={compact ? 'flex flex-col items-start gap-2 min-w-0 w-full' : 'flex items-center gap-4 min-w-0'}>
                 {/* Colorful Letter Badge */}
-                <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shrink-0 text-lg sm:text-xl font-extrabold border-2 transition-all shadow-xs ${badgeStyle}`}>
+                <div className={`${compact ? 'w-9 h-9 rounded-xl text-base' : 'w-12 h-12 rounded-2xl text-lg'} flex items-center justify-center shrink-0 font-extrabold border-2 transition-all shadow-xs ${badgeStyle}`}>
                   {optionLabel}
                 </div>
-                <span className="leading-snug font-extrabold tracking-wide text-slate-800 dark:text-white text-base sm:text-lg md:text-xl">{option}</span>
+                <span className={`leading-snug font-extrabold tracking-wide text-slate-800 dark:text-white break-words min-w-0 ${compact ? 'text-sm pr-6' : 'text-base'}`}>{option}</span>
               </div>
 
               {isChecked && isSelected && isCorrect && <OptionBurst />}
@@ -102,14 +101,14 @@ function TapRightAnswer({
                   initial={{ scale: 0, rotate: -20 }}
                   animate={{ scale: 1, rotate: 0 }}
                   transition={{ type: "spring", stiffness: 300, damping: 15 }}
-                  className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-md ${
+                  className={`${compact ? 'absolute top-2.5 right-2.5 w-7 h-7' : 'w-10 h-10'} rounded-full flex items-center justify-center shrink-0 shadow-md ${
                     isActuallyCorrect ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'
                   }`}
                 >
                   {isActuallyCorrect ? (
-                    <Check className="w-6 h-6" strokeWidth={3.5} />
+                    <Check className={compact ? 'w-4 h-4' : 'w-6 h-6'} strokeWidth={3.5} />
                   ) : (
-                    <X className="w-6 h-6" strokeWidth={3.5} />
+                    <X className={compact ? 'w-4 h-4' : 'w-6 h-6'} strokeWidth={3.5} />
                   )}
                 </motion.div>
               )}

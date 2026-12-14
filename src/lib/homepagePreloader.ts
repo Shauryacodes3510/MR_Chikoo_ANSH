@@ -36,9 +36,10 @@ export const DEFERRED_HOMEPAGE_IMAGE_URLS: string[] = [
   'https://i.postimg.cc/8C36gk1q/e4eafdae-c092-4272-8f8a-6b03d9b903dc.webp',
   'https://i.postimg.cc/L8Pd3Nqp/Chat-GPT-Image-Oct-29-2026-07-42-16-PM.webp',
   'https://i.postimg.cc/PJq70M2d/d587b002-b4a4-4c52-93e3-60833f99df16.webp',
-  '/unit2_bg_image.webp',
-  '/unit3_bg_image.webp',
-  '/unit4_bg_image.webp',
+  '/unit_bgs/unit1_jungle_river.webp',
+  '/unit_bgs/unit2_cave.webp',
+  '/unit_bgs/unit3_forest_trail.webp',
+  '/unit_bgs/unit4_ai_galaxy.webp',
   '/unit5_bg_image.webp',
   '/unit6_bg_image.webp'
 ];

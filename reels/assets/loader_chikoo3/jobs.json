@@ -1,0 +1,6 @@
+{
+  "outDir": "assets/loader_chikoo3/raw",
+  "jobs": {
+    "bus": { "ar": "16:9", "refs": ["assets/promo/poses/present.png", "assets/promo/frames/_detail.png"], "prompt": "These images show our mascot CHIKOO. Draw the SAME character exactly (same 2D cartoon style, royal-blue otter fur, cream muzzle, red hoodie with dark drawstrings, black headphones with glowing cyan ear cups and small blue otter logo, same face and proportions). Do not redesign him. Scene: a cute chunky rounded cartoon yellow mini school bus seen exactly from the SIDE, driving towards the RIGHT. Chikoo is the happy driver, his head and one waving arm leaning out of the front driver window. Two cute cartoon puppy dogs (one golden-brown, one white with brown ear patches) poke their heads out of the rear side windows, tongues out, ears flapping in the wind. Round black wheels with grey hubcaps, a red stripe along the bus, a little luggage bundle on the roof. Bright, friendly kids-app 2D style with clean dark outlines. Whole bus fully visible, nothing cropped, centred on a perfectly flat uniform pure chroma-green background (#00FF00). No road, no ground, no shadow, no trees, no text, no green anywhere on the bus, dogs or Chikoo." }
+  }
+}
