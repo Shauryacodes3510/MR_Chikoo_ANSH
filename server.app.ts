@@ -43,7 +43,7 @@ import {
   streamVoiceWithFallback as streamChikooVoice,
   wavSeconds as chikooWavSeconds,
 } from "./server/chikoo/talk";
-import { InMemoryDailyCounter, InMemoryDailySeconds, turnSeconds as chikooTurnSeconds } from "./server/chikoo/dailyCap";
+import { InMemoryDailyCounter } from "./server/chikoo/dailyCap";
 import {
   ChikooTelegramBot,
   makeTelegramApi,
@@ -2466,8 +2466,6 @@ Each question must have exactly 4 choices and 1 correct answer string. Provide a
   // =========================================================================
   const chikooUpload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 1024 * 1024, files: 1 } });
   const chikooTurnCounter = new InMemoryDailyCounter();
-  const chikooTalkTime = new InMemoryDailySeconds();
-  const TIME_UP_MSG = "Aaj ke 10 minute khatam! Kal phir aana, tab tak jo seekha uski practice kar.";
 
   async function resolveChikooUserId(req: express.Request): Promise<string> {
     const authHeader = req.headers.authorization;
@@ -2498,18 +2496,6 @@ Each question must have exactly 4 choices and 1 correct answer string. Provide a
     }
   });
 
-  // Seconds of talk time left today (10 min/day by default, chikoo-brain/config.json limits.dailyTalkMinutesPerStudent).
-  app.get("/api/chikoo/usage", async (req, res) => {
-    try {
-      const brain = await loadChikooBrain();
-      const limitSec = brain.config.limits.dailyTalkMinutesPerStudent * 60;
-      const userId = await resolveChikooUserId(req);
-      res.set("Cache-Control", "no-store").json({ limitSec, leftSec: chikooTalkTime.left(userId, limitSec) });
-    } catch {
-      res.status(503).json({ error: "brain load failed" });
-    }
-  });
-
   app.post("/api/chikoo/talk", chikooUpload.single("audio"), async (req, res) => {
     if (!(await checkAiRateLimitAndAuth(req, res))) return;
     const apiKey = process.env.GEMINI_API_KEY;
@@ -2532,10 +2518,8 @@ Each question must have exactly 4 choices and 1 correct answer string. Provide a
     const file = req.file;
     const typed = typeof req.body?.text === "string" ? req.body.text.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 400) : "";
     let audio: { mimeType: string; data: Buffer } | undefined;
-    let studentAudioSec: number | null = null;
     if (file) {
       const secs = chikooWavSeconds(file.buffer);
-      studentAudioSec = secs;
       if (secs === null) return res.status(400).json({ error: "audio must be WAV" });
       if (secs < 0.2) return res.status(400).json({ error: "audio too short" });
       if (secs > limits.maxUtteranceSeconds + 1) return res.status(400).json({ error: "audio too long" });
@@ -2547,13 +2531,6 @@ Each question must have exactly 4 choices and 1 correct answer string. Provide a
 
     const userId = await resolveChikooUserId(req);
     const uid = crypto.createHash("sha256").update(userId).digest("hex").slice(0, 10);
-    const talkLimitSec = limits.dailyTalkMinutesPerStudent * 60;
-    if (chikooTalkTime.left(userId, talkLimitSec) <= 0) {
-      log({ uid, error: "time_up" });
-      return res.status(429).set("X-Chikoo-Time-Left", "0").json({ error: TIME_UP_MSG, timeUp: true, leftSec: 0 });
-    }
-    // Charge what the student said now; Chikoo's audio is charged after it is sent.
-    chikooTalkTime.add(userId, chikooTurnSeconds({ studentAudioSec, typedText: typed, chikooAudioSec: 0 }));
     const cap = await chikooTurnCounter.tryConsume(userId, limits.dailyTurnsPerStudent);
     if (!cap.ok) {
       log({ uid, error: "daily_cap" });
@@ -2581,8 +2558,7 @@ Each question must have exactly 4 choices and 1 correct answer string. Provide a
         "X-Chikoo-Heard": enc(answer.heard),
         "X-Chikoo-Reply": enc(answer.reply),
         "X-Chikoo-Mood": answer.mood,
-        "X-Chikoo-Time-Left": String(chikooTalkTime.left(userId, talkLimitSec)),
-        "Access-Control-Expose-Headers": "X-Chikoo-Heard, X-Chikoo-Reply, X-Chikoo-Mood, X-Chikoo-Voice, X-Audio-Rate, X-Chikoo-Time-Left",
+        "Access-Control-Expose-Headers": "X-Chikoo-Heard, X-Chikoo-Reply, X-Chikoo-Mood, X-Chikoo-Voice, X-Audio-Rate",
         ...extra,
       });
       res.flushHeaders();
@@ -2611,10 +2587,8 @@ Each question must have exactly 4 choices and 1 correct answer string. Provide a
       head({ "Content-Type": "application/octet-stream", "X-Chikoo-Voice": "failed" });
     }
     if (!res.writableEnded) res.end();
-    // Only audio actually sent is charged (an interrupted reply costs less).
-    chikooTalkTime.add(userId, bytes / 48000);
     log({
-      uid, talkLeftSec: chikooTalkTime.left(userId, talkLimitSec), mood: answer.mood, input: audio ? "audio" : "text", replyWords: answer.reply.split(/\s+/).length,
+      uid, mood: answer.mood, input: audio ? "audio" : "text", replyWords: answer.reply.split(/\s+/).length,
       usage: answer.usage, brainMs, firstAudioMs, totalMs: Date.now() - t0, voiceModel,
       audioSec: Math.round((bytes / 48000) * 10) / 10, aborted: ac.signal.aborted,
     });

@@ -13,7 +13,7 @@ export interface ChikooConfig {
    *  without reading it aloud — leave empty unless you have listened to the result. */
   voiceStyle: string;
   includeAppLessonNotes: boolean;
-  limits: { maxReplyWords: number; historyTurns: number; dailyTurnsPerStudent: number; maxUtteranceSeconds: number; dailyTalkMinutesPerStudent: number };
+  limits: { maxReplyWords: number; historyTurns: number; dailyTurnsPerStudent: number; maxUtteranceSeconds: number };
   telegram: { model: string; maxReplyWords: number; historyTurns: number; dailyMessagesPerUser: number };
 }
 
@@ -22,7 +22,7 @@ export const DEFAULT_CONFIG: ChikooConfig = {
   voiceName: 'Puck',
   voiceStyle: '',
   includeAppLessonNotes: true,
-  limits: { maxReplyWords: 60, historyTurns: 6, dailyTurnsPerStudent: 200, maxUtteranceSeconds: 15, dailyTalkMinutesPerStudent: 10 },
+  limits: { maxReplyWords: 60, historyTurns: 6, dailyTurnsPerStudent: 200, maxUtteranceSeconds: 15 },
   telegram: { model: 'gemini-3.5-flash-lite', maxReplyWords: 160, historyTurns: 6, dailyMessagesPerUser: 40 },
 };
 
@@ -87,7 +87,6 @@ function mergeConfig(raw: unknown, warnings: string[]): ChikooConfig {
   c.limits.historyTurns = num(L.historyTurns, 0, 20) ?? c.limits.historyTurns;
   c.limits.dailyTurnsPerStudent = num(L.dailyTurnsPerStudent, 1, 100000) ?? c.limits.dailyTurnsPerStudent;
   c.limits.maxUtteranceSeconds = num(L.maxUtteranceSeconds, 3, 30) ?? c.limits.maxUtteranceSeconds;
-  c.limits.dailyTalkMinutesPerStudent = num(L.dailyTalkMinutesPerStudent, 1, 1440) ?? c.limits.dailyTalkMinutesPerStudent;
   const T = r.telegram ?? {};
   c.telegram.model = str(T.model) ?? c.telegram.model;
   c.telegram.maxReplyWords = num(T.maxReplyWords, 20, 400) ?? c.telegram.maxReplyWords;

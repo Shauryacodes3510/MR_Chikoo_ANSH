@@ -11,8 +11,7 @@
     "maxReplyWords": 60,
     "historyTurns": 6,
     "dailyTurnsPerStudent": 200,
-    "maxUtteranceSeconds": 15,
-    "dailyTalkMinutesPerStudent": 10
+    "maxUtteranceSeconds": 15
   },
   "telegram": {
     "model": "gemini-3.5-flash-lite",

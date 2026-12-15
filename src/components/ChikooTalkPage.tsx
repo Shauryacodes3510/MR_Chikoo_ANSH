@@ -39,14 +39,9 @@ function useReducedMotion(): boolean {
   return r;
 }
 
-export function formatTimeLeft(sec: number): string {
-  const s = Math.max(0, Math.round(sec));
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-}
-
 export default function ChikooTalkPage({ onBack }: { onBack?: () => void }) {
   const talk = useChikooTalk();
-  const { state, micOn, mood, moodSeq, mouthOpen, caption, errorMsg, timeLeftSec, timeUp } = talk;
+  const { state, micOn, mood, moodSeq, mouthOpen, caption, errorMsg } = talk;
   const reducedMotion = useReducedMotion();
   const [typing, setTyping] = React.useState(false);
   const [draft, setDraft] = React.useState('');
@@ -107,16 +102,8 @@ export default function ChikooTalkPage({ onBack }: { onBack?: () => void }) {
         </button>
         <p className="ck-status" role="status" aria-live="polite">
           <span className="ck-dot" aria-hidden="true" />
-          {timeUp ? 'Aaj ka time khatam' : statusText(state)}
+          {statusText(state)}
         </p>
-        {timeLeftSec !== null && (
-          <p
-            className={`ck-timer${timeLeftSec <= 60 ? ' ck-timer-low' : ''}`}
-            aria-label={`Aaj ka baaki time ${formatTimeLeft(timeLeftSec)} minute`}
-          >
-            <span aria-hidden="true">⏱</span> {formatTimeLeft(timeLeftSec)}
-          </p>
-        )}
       </header>
 
       <section className="ck-stage">
@@ -146,14 +133,6 @@ export default function ChikooTalkPage({ onBack }: { onBack?: () => void }) {
       </section>
 
       <footer className="ck-bottom">
-        {timeUp ? (
-          <div className="ck-timeup" role="status">
-            <p className="ck-timeup-title">Aaj ke 10 minute khatam! 🎉</p>
-            <p className="ck-timeup-text">Kal phir aana. Tab tak jo seekha, uski practice kar.</p>
-            <button type="button" className="ck-send" onClick={goBack}>Wapas jao</button>
-          </div>
-        ) : (
-        <>
         {typing && (
           <form className="ck-composer" onSubmit={submit}>
             <input
@@ -191,8 +170,6 @@ export default function ChikooTalkPage({ onBack }: { onBack?: () => void }) {
           </button>
           <span className="ck-small-btn ck-spacer" aria-hidden="true" />
         </div>
-        </>
-        )}
       </footer>
     </main>
   );
