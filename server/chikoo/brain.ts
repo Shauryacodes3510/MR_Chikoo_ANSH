@@ -18,7 +18,7 @@ export interface ChikooConfig {
 }
 
 export const DEFAULT_CONFIG: ChikooConfig = {
-  models: { brain: 'gemini-3.5-flash-lite', voice: 'gemini-3.1-flash-tts-preview', voiceFallback: 'gemini-3.8-flash-lite-tts' },
+  models: { brain: 'gemini-3.5-flash-lite', voice: 'gemini-3.8-flash-lite-tts', voiceFallback: 'gemini-3.8-flash-tts' },
   voiceName: 'Puck',
   voiceStyle: '',
   includeAppLessonNotes: true,
