@@ -100,6 +100,24 @@ export class UpstreamError extends Error {
   }
 }
 
+/** Gemini calls never wait longer than this; a hung call must not eat the whole serverless time limit. */
+export const BRAIN_TIMEOUT_MS = 20_000;
+export const VOICE_FIRST_AUDIO_TIMEOUT_MS = 15_000;
+export const VOICE_STALL_TIMEOUT_MS = 10_000;
+
+export class TimeoutError extends Error {
+  readonly status = 504;
+  constructor(what: string) {
+    super(`${what} timed out`);
+  }
+}
+
+/** A signal that aborts when `parent` aborts or after `ms`. */
+export function withTimeout(parent: AbortSignal | undefined, ms: number): AbortSignal {
+  const t = AbortSignal.timeout(ms);
+  return parent ? AbortSignal.any([parent, t]) : t;
+}
+
 export async function askBrain(opts: {
   apiKey: string;
   brain: Brain;
@@ -128,6 +146,7 @@ export async function askBrain(opts: {
     generationConfig: {
       temperature: 0.9,
       maxOutputTokens: 800,
+      thinkingConfig: { thinkingLevel: 'minimal' }, // voice replies are short; no time for thinking
       responseMimeType: 'application/json',
       responseSchema: {
         type: 'OBJECT',
@@ -146,7 +165,7 @@ export async function askBrain(opts: {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-goog-api-key': opts.apiKey },
     body: JSON.stringify(body),
-    signal: opts.signal,
+    signal: withTimeout(opts.signal, BRAIN_TIMEOUT_MS),
   });
   if (!res.ok) throw new UpstreamError(res.status, 'brain');
   const j: any = await res.json();
@@ -199,6 +218,22 @@ export async function* streamVoice(opts: {
   signal: AbortSignal;
   fetchImpl?: typeof fetch;
 }): AsyncGenerator<VoiceChunk> {
+  // Own controller: aborts on the caller's signal, or when audio doesn't come / stops coming.
+  const ac = new AbortController();
+  const onParent = () => ac.abort(opts.signal.reason);
+  if (opts.signal.aborted) ac.abort(opts.signal.reason);
+  else opts.signal.addEventListener('abort', onParent, { once: true });
+  let timedOut = false;
+  let timer: ReturnType<typeof setTimeout> | null = null;
+  const arm = (ms: number) => {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(() => {
+      timedOut = true;
+      ac.abort();
+    }, ms);
+  };
+  arm(VOICE_FIRST_AUDIO_TIMEOUT_MS);
+  try {
   const res = await (opts.fetchImpl ?? fetch)(`${API}/models/${encodeURIComponent(opts.model)}:streamGenerateContent?alt=sse`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-goog-api-key': opts.apiKey },
@@ -209,7 +244,7 @@ export async function* streamVoice(opts: {
         speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: opts.voiceName } } },
       },
     }),
-    signal: opts.signal,
+    signal: ac.signal,
   });
   if (!res.ok || !res.body) throw new UpstreamError(res.status, 'voice');
   const reader = res.body.getReader();
@@ -224,12 +259,22 @@ export async function* streamVoice(opts: {
       while ((i = buf.indexOf('\n\n')) >= 0) {
         const block = buf.slice(0, i);
         buf = buf.slice(i + 2);
-        yield* audioFromSse(block);
+        for (const c of audioFromSse(block)) {
+          arm(VOICE_STALL_TIMEOUT_MS);
+          yield c;
+        }
       }
     }
     if (buf.trim()) yield* audioFromSse(buf);
   } finally {
     reader.cancel().catch(() => {});
+  }
+  } catch (e) {
+    if (timedOut && !opts.signal.aborted) throw new TimeoutError('voice');
+    throw e;
+  } finally {
+    if (timer) clearTimeout(timer);
+    opts.signal.removeEventListener('abort', onParent);
   }
 }
 

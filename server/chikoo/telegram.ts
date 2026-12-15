@@ -4,7 +4,7 @@
 // Never logs message text, photos or audio — only counts and timings.
 import type { Brain } from './brain';
 import type { DailyTurnCounter } from './dailyCap';
-import { SAFE_LINE, SAFETY_SETTINGS, UpstreamError, isBlocked, type HistoryItem } from './talk';
+import { SAFE_LINE, SAFETY_SETTINGS, UpstreamError, isBlocked, withTimeout, type HistoryItem } from './talk';
 
 // ---------------------------------------------------------------------------------------------
 // Telegram types (only the fields we use)
@@ -58,6 +58,8 @@ export function makeTelegramApi(token: string, fetchImpl: typeof fetch = fetch):
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(body),
+      // getUpdates long-polls for 25s; everything else must be quick
+      signal: withTimeout(undefined, method === 'getUpdates' ? 35_000 : 15_000),
     });
     const j: any = await r.json().catch(() => ({}));
     if (!j?.ok) throw new TelegramError(j?.error_code ?? r.status, String(j?.description ?? 'error')); // never includes the token
@@ -69,7 +71,7 @@ export function makeTelegramApi(token: string, fetchImpl: typeof fetch = fetch):
       const f = await call('getFile', { file_id: fileId });
       if (!f?.file_path) throw new TelegramError(400, 'no file path');
       if (f.file_size && f.file_size > maxBytes) throw new TelegramError(413, 'file too big');
-      const r = await fetchImpl(`https://api.telegram.org/file/bot${token}/${f.file_path}`);
+      const r = await fetchImpl(`https://api.telegram.org/file/bot${token}/${f.file_path}`, { signal: withTimeout(undefined, 15_000) });
       if (!r.ok) throw new TelegramError(r.status, 'download failed');
       const buf = Buffer.from(await r.arrayBuffer());
       if (buf.length > maxBytes) throw new TelegramError(413, 'file too big');
@@ -221,6 +223,7 @@ export async function askTelegramBrain(opts: {
         generationConfig: { temperature: 0.7, maxOutputTokens: 2000 },
         safetySettings: SAFETY_SETTINGS,
       }),
+      signal: withTimeout(undefined, 30_000), // maths may think; still well under the 60s function limit
     },
   );
   if (!res.ok) throw new UpstreamError(res.status, 'brain');

@@ -2614,7 +2614,7 @@ Each question must have exactly 4 choices and 1 correct answer string. Provide a
       counter: new InMemoryDailyCounter(),
       log: tgLog,
     });
-    if (process.env.TELEGRAM_MODE === "polling") {
+    if (process.env.TELEGRAM_MODE === "polling" && !process.env.VERCEL) {
       startTelegramPolling(tgApi, chikooTelegram, tgLog);
     } else if (process.env.TELEGRAM_WEBHOOK_URL && telegramSecret) {
       ensureTelegramWebhook(tgApi, process.env.TELEGRAM_WEBHOOK_URL, telegramSecret, tgLog)
