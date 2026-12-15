@@ -297,7 +297,7 @@ const LazyBiomeBackground = memo(function LazyBiomeBackground({
 
   return (
     <div
-      className="absolute left-0 right-0 overflow-hidden pointer-events-none select-none z-0"
+      className="absolute left-0 right-0 overflow-hidden pointer-events-none select-none z-0 opacity-65"
       style={{
         top: `${top}px`,
         ...(isLast ? { bottom: 0 } : { height: `${height}px` }),
@@ -872,12 +872,17 @@ const HomeWindingSection = memo(function HomeWindingSection({
           className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-visible"
           style={{ zIndex: 1 }}
         >
+          {/* soft light trail under the dashes so the path reads clearly over the map art */}
+          <path
+            d={pathD}
+            style={{ stroke: 'rgba(255, 255, 255, 0.55)', strokeWidth: 12, strokeLinecap: 'round', fill: 'none' }}
+          />
           <path 
             d={pathD} 
             style={{ 
-              strokeDasharray: '6 6', 
-              stroke: 'rgba(148, 163, 184, 0.85)', 
-              strokeWidth: 2.2, 
+              strokeDasharray: '7 7', 
+              stroke: 'rgba(71, 85, 105, 0.9)', 
+              strokeWidth: 3, 
               strokeLinecap: 'round', 
               fill: 'none'
             }}

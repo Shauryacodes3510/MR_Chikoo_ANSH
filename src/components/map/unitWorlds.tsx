@@ -23,34 +23,24 @@ const WORLD_STYLE: Record<UnitWorld, { pill: string; edge: string; text: string;
 const cleanTitle = (t?: string | null) =>
   String(t || '').replace(/^\s*(unit|module)\s*\d+\s*[:.\-–—]?\s*/i, '').trim();
 
-/** Divider at the start of each unit on the map: line — [icon UNIT N / title] — line. */
+/** Minimal divider at the start of each unit on the map: a thin line with "UNIT N · name" in the middle. */
 export const UnitDivider = memo(function UnitDivider({ unitNumber, title }: { unitNumber: number; title?: string | null }) {
-  const st = WORLD_STYLE[getUnitWorld(unitNumber - 1)];
   const name = cleanTitle(title);
   const line = (dir: 'left' | 'right') => (
     <span
-      className="h-[3px] flex-1 rounded-full"
-      style={{
-        background: `linear-gradient(${dir === 'left' ? 90 : 270}deg, rgba(255,255,255,0), rgba(255,255,255,0.9))`,
-        boxShadow: '0 1px 3px rgba(0,0,0,0.35)',
-      }}
+      className="h-px flex-1"
+      style={{ background: `linear-gradient(${dir === 'left' ? 90 : 270}deg, rgba(255,255,255,0), rgba(255,255,255,0.75))` }}
     />
   );
   return (
-    <div className="relative z-20 w-full px-3 mt-5 mb-2 flex items-center gap-2 select-none pointer-events-none">
+    <div className="relative z-20 w-full px-6 mt-6 mb-3 flex items-center gap-3 select-none pointer-events-none">
       {line('left')}
-      <div
-        className="flex items-center gap-2 rounded-full pl-1 pr-4 py-1 max-w-[80%] min-w-0"
-        style={{ background: st.pill, color: st.text, border: '2px solid rgba(255,255,255,0.9)', boxShadow: `0 4px 0 ${st.edge}, 0 8px 18px rgba(0,0,0,0.35)` }}
+      <span
+        className="shrink min-w-0 truncate text-[11px] font-black uppercase tracking-[0.16em] text-white/90"
+        style={{ textShadow: '0 1px 3px rgba(0,0,0,0.55)' }}
       >
-        <span className="shrink-0 w-9 h-9 rounded-full grid place-items-center text-[19px]" style={{ background: 'rgba(255,255,255,0.92)', boxShadow: `inset 0 -2px 0 rgba(0,0,0,0.12)` }}>
-          {st.icon}
-        </span>
-        <span className="flex flex-col min-w-0 leading-none text-left">
-          <span className="text-[10px] font-black uppercase tracking-[0.18em] opacity-85">Unit {unitNumber}</span>
-          {name && <span className="mt-0.5 text-[14px] font-black truncate" style={{ textShadow: st.text === '#ffffff' ? '0 1px 0 rgba(0,0,0,0.25)' : undefined }}>{name}</span>}
-        </span>
-      </div>
+        Unit {unitNumber}{name ? ` · ${name}` : ''}
+      </span>
       {line('right')}
     </div>
   );

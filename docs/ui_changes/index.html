@@ -1,0 +1,72 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>MR Chikoo – UI Changes (Dec 2026)</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;color:#1e293b;margin:36px 44px;font-size:12.5px;line-height:1.5}
+h1{color:#6d28d9;font-size:26px;margin:0 0 4px} .sub{color:#64748b;margin-bottom:18px}
+h2{color:#fff;background:#7c3aed;padding:6px 12px;border-radius:8px;font-size:15px;margin:22px 0 8px;page-break-after:avoid}
+ul{margin:4px 0 8px 18px;padding:0} li{margin:2px 0} b{color:#0f172a}
+table{border-collapse:collapse;width:100%;margin:6px 0} td,th{border:1px solid #cbd5e1;padding:5px 8px;text-align:left} th{background:#ede9fe}
+.files{color:#64748b;font-size:11px} img{max-width:100%}
+.box{background:#f8fafc;border-left:4px solid #f59e0b;padding:8px 12px;margin:8px 0}
+</style></head><body>
+<h1>MR Chikoo – UI Changes, A to Z</h1>
+<div class="sub">Rewards page se lekar 2×2 options tak · Branch: Deployment → merged into main (commit 136a2b4) · 14 Dec 2026</div>
+
+<h2>1. Rewards page (redesign)</h2>
+<ul>
+<li>Naya dark page: "Rewards" header (spinning sparkle), cookie balance card with shine.</li>
+<li>Hero card: purple gradient, rotating sun rays, twinkling stars, falling confetti, floating cookies, "Unlocking soon" badge, naya Chikoo-with-treasure-chest art, gold title "Rewards coming soon!".</li>
+<li>"Coming to the chest" row: MacBook, iPad, boAt headphones pictures with lock icon.</li>
+<li>"Continue learning" button neeche (pulsing purple). App ka global header is page par hidden.</li>
+</ul><div class="files">src/components/RewardsComingSoon.tsx · public/mascot/chikoo_rewards_chest.webp · public/gifts/*</div>
+
+<h2>2. Quit lesson popup</h2>
+<ul><li>Naya sad Chikoo card ke upar se peek karta hua (nayi art, mockup copy nahi).</li>
+<li>Cream card: "Quit this lesson?", "Question X of Y" + progress bar, warning line, yellow "Keep learning" + white "Quit lesson" buttons.</li></ul>
+<div class="files">src/components/QuitLessonConfirmationModal.tsx · public/mascot/chikoo_sad_peek.webp</div>
+
+<h2>3. Adventure map</h2>
+<ul>
+<li>Nayi unit background art: U1 jungle &amp; river, U2 crystal cave, U3 forest trail (dogs + bus), U4 AI galaxy. Mobile ke hisaab se sized; Unit 1 upar, last unit neeche.</li>
+<li><b>Unit divider:</b> full-width line — [icon · UNIT N · unit name] — line, har unit ke rang mein (🌴 💎 🐾 🪐).</li>
+<li><b>Top header card:</b> ab unit ki world ke rang: jungle green, cave purple, forest yellow-green, galaxy purple-pink (pehle cave amber aur galaxy pink tha).</li>
+</ul><div class="files">public/unit_bgs/* · src/lib/biomeImages.ts · src/components/ChikooHomescreen.tsx · src/components/map/unitWorlds.tsx</div>
+
+<h2>4. Lesson question backgrounds</h2>
+<ul><li>Question screens ab plain black/blue nahi: har unit ka themed background (jungle, cave, forest, space).</li></ul>
+<div class="files">public/lesson_bgs/* · src/lib/lessonBackgrounds.ts · LessonSession.tsx</div>
+
+<h2>5. Lesson preview + cinematic video</h2>
+<ul>
+<li>Preview screen: unit world background, "Unit N • Lesson M" pill, 9:16 sneak-peek player (pehle 1:1 tha), duration, white "Lesson overview" sheet + "Watch &amp; start".</li>
+<li>Video: full-screen cinematic. Chalte waqt sirf reel + header (X, progress) + Continue button — captions clear dikhte hain. Video tap karo to saare options (title, timeline, question chip) aate hain; ~3s mein auto-hide.</li>
+</ul><div class="files">LessonSession.tsx · src/components/exercises/LessonVideoScreen.tsx</div>
+
+<h2>6. Lesson-open intros (har unit ka apna)</h2>
+<table><tr><th>Unit</th><th>Intro animation</th><th>Music</th></tr>
+<tr><td>1</td><td>Forest trail pop-up, Chikoo bus chalata hai 2 puppies ke saath</td><td>Bus horn + "ta-ta-ta-DAAA!" fanfare</td></tr>
+<tr><td>2</td><td>Crystal cave mein rush, rock walls, bats, lantern; glowing tunnel se bahar</td><td>Echo hum, paani ki boondein, bats, bright chord</td></tr>
+<tr><td>3</td><td>Leafy bushes + Chikoo vine par swing</td><td>Patte, chidiya, bouncy tune, "ta-da"</td></tr>
+<tr><td>4</td><td>Starry space portal (unchanged)</td><td>Laser rise, twinkle notes, deep boom</td></tr></table>
+<ul><li>Har intro par cartoon-style title card: "Unit N · Lesson M" pill + lesson ka naam (jaise "What is AI?") letter-by-letter bounce, starburst ke saath.</li>
+<li>Music sirf lesson khulne par, app ke sound switch ko follow karti hai. Sab /test page par try kar sakte ho.</li></ul>
+<div class="files">src/components/transitions/* (themeLayers, ThemedTransition, transitionThemes, introJingle) · LessonTransition.tsx · public/loader-chikoo/chikoo-bus.webp</div>
+
+<h2>7. 15 naye Chikoo mascots</h2>
+<ul><li>Waving Chikoo jitne size ke busts. Har unit ke 3: soch raha (?), galat jawab par rota hua, sahi jawab par hasta hua thumbs-up.</li>
+<li>Unit 1 explorer hat · Unit 2 hard hat + headlamp · Unit 3 green cap + paw badge · Unit 4 star antennas · Certificate (₹9) test ke 3 graduation cap ke saath.</li>
+<li>Question screens aur certificate test mein lag gaye hain. Chart: claude.ai/artifact/BjZay9usciwaGm6sCwsY1C</li></ul>
+<img src="mascots.png" style="width:62%;display:block;margin:6px auto">
+<div class="files">public/mascot/questions/u1–u4_{ask,wrong,right}.webp · public/mascot/test/{think,wrong,right}.webp</div>
+
+<h2>8. Questions: 2×2 options + question sirf ek baar</h2>
+<ul><li>4 options = hamesha ek 2×2 box (2 left, 2 right, sab same size). 2 options side-by-side, 3 options ek column. Koi pyramid nahi. Certificate test mein bhi.</li>
+<li>Question sirf Chikoo ke bubble mein; neeche sirf options. Fill-in-the-blank: bubble mein "AI _____ ..." dikhta hai, answer ke baad bhara hua sentence.</li>
+<li>Extra lines jaise "Is this true or false?" hata di.</li></ul>
+<div class="files">src/components/exercises/* (fx/optionFx.ts, questionDedupe.ts) · LessonSession.tsx · AITestView.tsx</div>
+
+<h2>9. Aur bhi</h2>
+<ul><li>Unit animations spec page (har unit 2 frames + definition): claude.ai/artifact/9Vh2Swe2Unms5UJKxVQBhJ</li>
+<li>/test page par: Rewards page, Quit popup, saare transitions, map dividers preview.</li></ul>
+
+<div class="box"><b>Baaki kaam:</b> Unit 3 ka "thinking" mascot dobara banana hai (image API limit khatam ho gayi thi). Kuch mascots ka muzzle colour cream/light-blue alag hai. Real lesson/map login ke bina live check nahi hua — ek baar app mein dekh lena.</div>
+</body></html>
