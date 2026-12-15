@@ -249,10 +249,12 @@ export default function ArenaPage({
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden>
           <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, #0a1430 0%, #0e1d44 45%, #0b1636 75%, #070f26 100%)' }} />
           {/* spotlights from the top corners */}
-          <div className="absolute -left-24 -top-10 w-[75%] h-[60%] rotate-[18deg] origin-top-left" style={{ background: 'linear-gradient(180deg, rgba(56,189,248,0.22), transparent 75%)', clipPath: 'polygon(30% 0,55% 0,100% 100%,0 100%)' }} />
-          <div className="absolute -right-24 -top-10 w-[75%] h-[60%] -rotate-[18deg] origin-top-right" style={{ background: 'linear-gradient(180deg, rgba(251,146,60,0.22), transparent 75%)', clipPath: 'polygon(45% 0,70% 0,100% 100%,0 100%)' }} />
+          <div className="absolute -left-24 -top-10 w-[75%] h-[82%] rotate-[18deg] origin-top-left" style={{ background: 'linear-gradient(180deg, rgba(56,189,248,0.22), transparent 82%)', clipPath: 'polygon(30% 0,55% 0,100% 100%,0 100%)' }} />
+          <div className="absolute -right-24 -top-10 w-[75%] h-[82%] -rotate-[18deg] origin-top-right" style={{ background: 'linear-gradient(180deg, rgba(251,146,60,0.22), transparent 82%)', clipPath: 'polygon(45% 0,70% 0,100% 100%,0 100%)' }} />
           <div className="absolute -left-16 top-[22%] w-64 h-64 rounded-full blur-3xl" style={{ background: 'rgba(37,99,235,0.35)' }} />
           <div className="absolute -right-16 top-[22%] w-64 h-64 rounded-full blur-3xl" style={{ background: 'rgba(234,88,12,0.30)' }} />
+          <div className="absolute -left-20 bottom-[4%] w-72 h-72 rounded-full blur-3xl" style={{ background: 'rgba(37,99,235,0.22)' }} />
+          <div className="absolute -right-20 bottom-[4%] w-72 h-72 rounded-full blur-3xl" style={{ background: 'rgba(234,88,12,0.18)' }} />
           {/* arena floor ring under the fighters */}
           <div className="absolute left-1/2 top-[43%] -translate-x-1/2 w-[120%] h-24 rounded-[50%]" style={{ background: 'radial-gradient(ellipse at center, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 45%, transparent 70%)' }} />
           {/* crowd-light dots */}
@@ -299,8 +301,8 @@ export default function ArenaPage({
       {/* 3. LOBBY (LAYER Z-20). Bottom padding leaves room for the app's floating nav bar. */}
       {phase === 'lobby' && !duel && (
         <main
-          className="relative z-20 flex-1 min-h-0 w-full max-w-md mx-auto px-4 overflow-y-auto overflow-x-hidden flex flex-col"
-          style={{ paddingBottom: 'calc(6.5rem + env(safe-area-inset-bottom, 0px))' }}
+          className="relative z-20 flex-1 min-h-0 w-full max-w-md mx-auto px-4 overflow-y-auto overflow-x-hidden flex flex-col justify-between"
+          style={{ paddingBottom: 'calc(6rem + env(safe-area-inset-bottom, 0px))' }}
         >
           {/* TITLE: shield with swords + "Battle Arena" plaque */}
           <motion.div
@@ -343,7 +345,7 @@ export default function ArenaPage({
           </motion.div>
 
           {/* DUEL: Chikoo vs his friend Minkuu */}
-          <div className="relative h-[235px] mt-1 shrink-0 select-none pointer-events-none">
+          <div className="relative w-full flex-1 min-h-[225px] max-h-[290px] my-auto select-none pointer-events-none">
             <motion.img
               src="/arena/chikoo_duel.webp"
               alt="Chikoo"
@@ -351,7 +353,7 @@ export default function ArenaPage({
               initial={{ x: -60, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute left-0 bottom-0 h-[228px] w-auto object-contain"
+              className="absolute left-0 bottom-0 h-[94%] max-h-[265px] w-auto object-contain"
               style={{ filter: 'drop-shadow(0 0 22px rgba(59,130,246,0.55)) drop-shadow(0 8px 10px rgba(0,0,0,0.4))' }}
             />
             <motion.img
@@ -361,7 +363,7 @@ export default function ArenaPage({
               initial={{ x: 60, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute right-0 bottom-0 h-[222px] w-auto object-contain"
+              className="absolute right-0 bottom-0 h-[92%] max-h-[258px] w-auto object-contain"
               style={{ filter: 'drop-shadow(0 0 22px rgba(249,115,22,0.5)) drop-shadow(0 8px 10px rgba(0,0,0,0.4))' }}
             />
             <motion.div
@@ -376,6 +378,7 @@ export default function ArenaPage({
           </div>
 
           {/* ACTIONS */}
+          <div className="w-full shrink-0 pt-2">
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.96 }}
@@ -437,6 +440,7 @@ export default function ArenaPage({
               </button>
             </motion.form>
           )}
+          </div>
 
         </main>
       )}
