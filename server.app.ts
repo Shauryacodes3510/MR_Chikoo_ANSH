@@ -43,7 +43,13 @@ import {
   streamVoiceWithFallback as streamChikooVoice,
   wavSeconds as chikooWavSeconds,
 } from "./server/chikoo/talk";
-import { InMemoryDailyCounter } from "./server/chikoo/dailyCap";
+import { InMemoryDailyCounter, InMemoryDailySeconds, turnSeconds as chikooTurnSeconds } from "./server/chikoo/dailyCap";
+import {
+  ChikooTelegramBot,
+  makeTelegramApi,
+  ensureWebhook as ensureTelegramWebhook,
+  startPolling as startTelegramPolling,
+} from "./server/chikoo/telegram";
 
 // App SEO. The app is served on two hosts:
 //  - mrchikoo.com: the web/ (Next.js) service proxies app routes (/signup, /test, /app, /api, ...)
@@ -2460,6 +2466,8 @@ Each question must have exactly 4 choices and 1 correct answer string. Provide a
   // =========================================================================
   const chikooUpload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 1024 * 1024, files: 1 } });
   const chikooTurnCounter = new InMemoryDailyCounter();
+  const chikooTalkTime = new InMemoryDailySeconds();
+  const TIME_UP_MSG = "Aaj ke 10 minute khatam! Kal phir aana, tab tak jo seekha uski practice kar.";
 
   async function resolveChikooUserId(req: express.Request): Promise<string> {
     const authHeader = req.headers.authorization;
@@ -2490,6 +2498,18 @@ Each question must have exactly 4 choices and 1 correct answer string. Provide a
     }
   });
 
+  // Seconds of talk time left today (10 min/day by default, chikoo-brain/config.json limits.dailyTalkMinutesPerStudent).
+  app.get("/api/chikoo/usage", async (req, res) => {
+    try {
+      const brain = await loadChikooBrain();
+      const limitSec = brain.config.limits.dailyTalkMinutesPerStudent * 60;
+      const userId = await resolveChikooUserId(req);
+      res.set("Cache-Control", "no-store").json({ limitSec, leftSec: chikooTalkTime.left(userId, limitSec) });
+    } catch {
+      res.status(503).json({ error: "brain load failed" });
+    }
+  });
+
   app.post("/api/chikoo/talk", chikooUpload.single("audio"), async (req, res) => {
     if (!(await checkAiRateLimitAndAuth(req, res))) return;
     const apiKey = process.env.GEMINI_API_KEY;
@@ -2512,8 +2532,10 @@ Each question must have exactly 4 choices and 1 correct answer string. Provide a
     const file = req.file;
     const typed = typeof req.body?.text === "string" ? req.body.text.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 400) : "";
     let audio: { mimeType: string; data: Buffer } | undefined;
+    let studentAudioSec: number | null = null;
     if (file) {
       const secs = chikooWavSeconds(file.buffer);
+      studentAudioSec = secs;
       if (secs === null) return res.status(400).json({ error: "audio must be WAV" });
       if (secs < 0.2) return res.status(400).json({ error: "audio too short" });
       if (secs > limits.maxUtteranceSeconds + 1) return res.status(400).json({ error: "audio too long" });
@@ -2525,6 +2547,13 @@ Each question must have exactly 4 choices and 1 correct answer string. Provide a
 
     const userId = await resolveChikooUserId(req);
     const uid = crypto.createHash("sha256").update(userId).digest("hex").slice(0, 10);
+    const talkLimitSec = limits.dailyTalkMinutesPerStudent * 60;
+    if (chikooTalkTime.left(userId, talkLimitSec) <= 0) {
+      log({ uid, error: "time_up" });
+      return res.status(429).set("X-Chikoo-Time-Left", "0").json({ error: TIME_UP_MSG, timeUp: true, leftSec: 0 });
+    }
+    // Charge what the student said now; Chikoo's audio is charged after it is sent.
+    chikooTalkTime.add(userId, chikooTurnSeconds({ studentAudioSec, typedText: typed, chikooAudioSec: 0 }));
     const cap = await chikooTurnCounter.tryConsume(userId, limits.dailyTurnsPerStudent);
     if (!cap.ok) {
       log({ uid, error: "daily_cap" });
@@ -2552,7 +2581,8 @@ Each question must have exactly 4 choices and 1 correct answer string. Provide a
         "X-Chikoo-Heard": enc(answer.heard),
         "X-Chikoo-Reply": enc(answer.reply),
         "X-Chikoo-Mood": answer.mood,
-        "Access-Control-Expose-Headers": "X-Chikoo-Heard, X-Chikoo-Reply, X-Chikoo-Mood, X-Chikoo-Voice, X-Audio-Rate",
+        "X-Chikoo-Time-Left": String(chikooTalkTime.left(userId, talkLimitSec)),
+        "Access-Control-Expose-Headers": "X-Chikoo-Heard, X-Chikoo-Reply, X-Chikoo-Mood, X-Chikoo-Voice, X-Audio-Rate, X-Chikoo-Time-Left",
         ...extra,
       });
       res.flushHeaders();
@@ -2581,11 +2611,52 @@ Each question must have exactly 4 choices and 1 correct answer string. Provide a
       head({ "Content-Type": "application/octet-stream", "X-Chikoo-Voice": "failed" });
     }
     if (!res.writableEnded) res.end();
+    // Only audio actually sent is charged (an interrupted reply costs less).
+    chikooTalkTime.add(userId, bytes / 48000);
     log({
-      uid, mood: answer.mood, input: audio ? "audio" : "text", replyWords: answer.reply.split(/\s+/).length,
+      uid, talkLeftSec: chikooTalkTime.left(userId, talkLimitSec), mood: answer.mood, input: audio ? "audio" : "text", replyWords: answer.reply.split(/\s+/).length,
       usage: answer.usage, brainMs, firstAudioMs, totalMs: Date.now() - t0, voiceModel,
       audioSec: Math.round((bytes / 48000) * 10) / 10, aborted: ac.signal.aborted,
     });
+  });
+
+  // =========================================================================
+  // MR. CHIKOO ON TELEGRAM (docs/CHIKOO_TELEGRAM.md)
+  //   TELEGRAM_BOT_TOKEN       bot token from @BotFather (required)
+  //   TELEGRAM_WEBHOOK_SECRET  random string; Telegram sends it back on every call (required for webhook)
+  //   TELEGRAM_WEBHOOK_URL     https://<host>/api/telegram/webhook  -> registered automatically on boot
+  //   TELEGRAM_MODE=polling    local dev only (no public URL needed). Never with the live bot.
+  // =========================================================================
+  const telegramToken = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  const telegramSecret = process.env.TELEGRAM_WEBHOOK_SECRET?.trim();
+  const tgLog = (e: Record<string, unknown>) => console.log(JSON.stringify(e));
+  let chikooTelegram: ChikooTelegramBot | null = null;
+  if (telegramToken && process.env.GEMINI_API_KEY) {
+    const tgApi = makeTelegramApi(telegramToken);
+    chikooTelegram = new ChikooTelegramBot({
+      api: tgApi,
+      geminiApiKey: process.env.GEMINI_API_KEY,
+      loadBrain: () => loadChikooBrain(),
+      counter: new InMemoryDailyCounter(),
+      log: tgLog,
+    });
+    if (process.env.TELEGRAM_MODE === "polling") {
+      startTelegramPolling(tgApi, chikooTelegram, tgLog);
+    } else if (process.env.TELEGRAM_WEBHOOK_URL && telegramSecret) {
+      ensureTelegramWebhook(tgApi, process.env.TELEGRAM_WEBHOOK_URL, telegramSecret, tgLog)
+        .catch((e: any) => tgLog({ evt: "chikoo_tg_webhook_error", code: e?.code ?? null }));
+    }
+  }
+
+  app.post("/api/telegram/webhook", express.json({ limit: "1mb" }), async (req, res) => {
+    if (!chikooTelegram || !telegramSecret) return res.sendStatus(404);
+    if (req.get("X-Telegram-Bot-Api-Secret-Token") !== telegramSecret) return res.sendStatus(401);
+    try {
+      await chikooTelegram.handleUpdate(req.body);
+    } catch (e: any) {
+      tgLog({ evt: "chikoo_tg", error: String(e?.code ?? e?.message ?? e) });
+    }
+    res.sendStatus(200); // always 200, otherwise Telegram keeps retrying the same message
   });
 
   // API router for generating micro explanations with Chikoo

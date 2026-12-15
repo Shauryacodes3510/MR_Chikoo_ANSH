@@ -35,6 +35,10 @@ export interface UseChikooTalkResult {
   mouthOpen: boolean;
   caption: Caption | null;
   errorMsg: string | null;
+  /** Talk time left today in seconds (null until known). */
+  timeLeftSec: number | null;
+  /** Today's talk time is used up: mic and typing are locked until tomorrow. */
+  timeUp: boolean;
   toggleMic: () => void;
   interrupt: () => void;
   sendText: (text: string) => void;
@@ -65,6 +69,9 @@ export function useChikooTalk(): UseChikooTalkResult {
   const [mouthOpen, setMouthOpen] = React.useState(false);
   const [caption, setCaption] = React.useState<Caption | null>(null);
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
+  const [timeLeftSec, setTimeLeftSec] = React.useState<number | null>(null);
+  const [timeUp, setTimeUp] = React.useState(false);
+  const timeUpRef = React.useRef(false);
 
   const stateRef = React.useRef<TalkState>(state);
   stateRef.current = state;
@@ -151,10 +158,20 @@ export function useChikooTalk(): UseChikooTalkResult {
       if (!alive()) return;
       if (!res.ok || !res.body) {
         let msg = '';
+        let body: any = null;
         try {
-          msg = (await res.json())?.error || '';
+          body = await res.json();
+          msg = body?.error || '';
         } catch {
           /* not json */
+        }
+        if (res.status === 429 && body?.timeUp) {
+          setTimeLeftSec(0);
+          timeUpRef.current = true;
+          setTimeUp(true);
+          setErrorMsg(null);
+          dispatch({ type: 'ERROR', mic: false });
+          return;
         }
         setErrorMsg(res.status === 429 ? msg || 'Thoda ruk ja, bahut baatein ho gayi.' : `Chikoo se baat nahi ho paayi (${res.status}${msg ? `: ${msg}` : ''})`);
         dispatch({ type: 'ERROR', mic: micOnRef.current });
@@ -165,6 +182,8 @@ export function useChikooTalk(): UseChikooTalkResult {
       const m = (res.headers.get('X-Chikoo-Mood') || 'neutral') as TalkEmotion;
       setCaption({ heard, reply });
       setErrorMsg(null);
+      const left = Number(res.headers.get('X-Chikoo-Time-Left'));
+      if (res.headers.has('X-Chikoo-Time-Left') && Number.isFinite(left)) setTimeLeftSec(left);
       if (heard) historyRef.current.push({ role: 'student', text: heard });
       if (reply) historyRef.current.push({ role: 'chikoo', text: reply });
       historyRef.current = historyRef.current.slice(-HISTORY_ITEMS);
@@ -359,6 +378,7 @@ export function useChikooTalk(): UseChikooTalkResult {
   const toggleMic = React.useCallback(() => {
     setErrorMsg(null);
     if (!micOnRef.current) {
+      if (timeUpRef.current) return;
       setMicOn(true);
       dispatch({ type: 'MIC_ON' });
       void startMic();
@@ -378,7 +398,7 @@ export function useChikooTalk(): UseChikooTalkResult {
 
   const sendText = React.useCallback((raw: string) => {
     const text = raw.trim();
-    if (!text) return;
+    if (!text || timeUpRef.current) return;
     setErrorMsg(null);
     ensureCtx()?.resume().catch(() => {}); // this tap is the user gesture that unlocks audio
     // typing works with the mic on or off
@@ -389,6 +409,54 @@ export function useChikooTalk(): UseChikooTalkResult {
     dispatch({ type: 'TURN_SENT' });
     void runTurn({ text });
   }, [ensureCtx, runTurn, stopVoice]);
+
+  // Today's talk time: load once, then count down locally while Chikoo speaks (server re-syncs every turn).
+  React.useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch('/api/chikoo/usage', { headers: await authHeaders() });
+        const j = await res.json();
+        if (cancelled || typeof j?.leftSec !== 'number') return;
+        setTimeLeftSec(j.leftSec);
+        if (j.leftSec <= 0) {
+          timeUpRef.current = true;
+          setTimeUp(true);
+        }
+      } catch {
+        /* server still enforces it */
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  React.useEffect(() => {
+    if (state !== 'speaking') return;
+    const id = window.setInterval(() => setTimeLeftSec((s) => (s === null ? s : Math.max(0, s - 1))), 1000);
+    return () => window.clearInterval(id);
+  }, [state]);
+
+  // Out of time: let Chikoo finish his sentence, then lock the mic.
+  React.useEffect(() => {
+    if (timeLeftSec !== 0 || timeUpRef.current) return;
+    if (state === 'speaking' || state === 'thinking') return;
+    timeUpRef.current = true;
+    setTimeUp(true);
+    if (micOnRef.current) {
+      stopMic();
+      setMicOn(false);
+      dispatch({ type: 'MIC_OFF' });
+    }
+  }, [timeLeftSec, state, stopMic, setMicOn]);
+
+  React.useEffect(() => {
+    if (!timeUp || !micOnRef.current) return;
+    stopMic();
+    setMicOn(false);
+    dispatch({ type: 'MIC_OFF' });
+  }, [timeUp, stopMic, setMicOn]);
 
   // lip-flap from the real loudness of Chikoo's voice
   React.useEffect(() => {
@@ -419,5 +487,5 @@ export function useChikooTalk(): UseChikooTalkResult {
     ctxRef.current = null;
   }, [stopMic, stopVoice]);
 
-  return { state, micOn, mood, moodSeq, mouthOpen, caption, errorMsg, toggleMic, interrupt, sendText };
+  return { state, micOn, mood, moodSeq, mouthOpen, caption, errorMsg, timeLeftSec, timeUp, toggleMic, interrupt, sendText };
 }

@@ -79,6 +79,14 @@ export function parseHistory(raw: unknown, maxTurns: number): HistoryItem[] {
 // ---------------------------------------------------------------------------------------------
 // Brain call
 // ---------------------------------------------------------------------------------------------
+// Roasting must not trip the harassment filter; sexual content stays strictly blocked.
+export const SAFETY_SETTINGS = [
+  { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_ONLY_HIGH' },
+  { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+  { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_LOW_AND_ABOVE' },
+  { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+];
+
 export interface BrainAnswer {
   heard: string;
   reply: string; // already cleaned for speech
@@ -132,13 +140,7 @@ export async function askBrain(opts: {
         propertyOrdering: ['heard', 'reply', 'mood'],
       },
     },
-    // Roasting must not trip the harassment filter; sexual content stays strictly blocked.
-    safetySettings: [
-      { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_ONLY_HIGH' },
-      { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
-      { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_LOW_AND_ABOVE' },
-      { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
-    ],
+    safetySettings: SAFETY_SETTINGS,
   };
   const res = await (opts.fetchImpl ?? fetch)(`${API}/models/${encodeURIComponent(brain.config.models.brain)}:generateContent`, {
     method: 'POST',

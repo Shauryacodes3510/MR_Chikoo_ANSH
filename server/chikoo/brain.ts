@@ -13,7 +13,8 @@ export interface ChikooConfig {
    *  without reading it aloud — leave empty unless you have listened to the result. */
   voiceStyle: string;
   includeAppLessonNotes: boolean;
-  limits: { maxReplyWords: number; historyTurns: number; dailyTurnsPerStudent: number; maxUtteranceSeconds: number };
+  limits: { maxReplyWords: number; historyTurns: number; dailyTurnsPerStudent: number; maxUtteranceSeconds: number; dailyTalkMinutesPerStudent: number };
+  telegram: { model: string; maxReplyWords: number; historyTurns: number; dailyMessagesPerUser: number };
 }
 
 export const DEFAULT_CONFIG: ChikooConfig = {
@@ -21,12 +22,18 @@ export const DEFAULT_CONFIG: ChikooConfig = {
   voiceName: 'Puck',
   voiceStyle: '',
   includeAppLessonNotes: true,
-  limits: { maxReplyWords: 60, historyTurns: 6, dailyTurnsPerStudent: 200, maxUtteranceSeconds: 15 },
+  limits: { maxReplyWords: 60, historyTurns: 6, dailyTurnsPerStudent: 200, maxUtteranceSeconds: 15, dailyTalkMinutesPerStudent: 10 },
+  telegram: { model: 'gemini-3.5-flash-lite', maxReplyWords: 160, historyTurns: 6, dailyMessagesPerUser: 40 },
 };
 
 export interface Brain {
   config: ChikooConfig;
+  /** Voice (/chikoo page): base + voice output rules. */
   systemPrompt: string;
+  /** persona + rules + safety + notes + lesson notes, without any output-format rules. */
+  basePrompt: string;
+  /** chikoo-brain/telegram.md (empty if missing). Only used by the Telegram bot. */
+  telegramRules: string;
   hash: string;
   tokenEstimate: number;
   files: { path: string; tokens: number }[];
@@ -34,6 +41,8 @@ export interface Brain {
 }
 
 const CORE = ['persona.md', 'rules.md', 'safety.md'];
+/** Mode-specific files: loaded separately, never mixed into the shared notes. */
+const TELEGRAM_FILE = 'telegram.md';
 
 export function brainDir(): string {
   return resolve(process.env.CHIKOO_BRAIN_DIR || join(process.cwd(), 'chikoo-brain'));
@@ -78,6 +87,12 @@ function mergeConfig(raw: unknown, warnings: string[]): ChikooConfig {
   c.limits.historyTurns = num(L.historyTurns, 0, 20) ?? c.limits.historyTurns;
   c.limits.dailyTurnsPerStudent = num(L.dailyTurnsPerStudent, 1, 100000) ?? c.limits.dailyTurnsPerStudent;
   c.limits.maxUtteranceSeconds = num(L.maxUtteranceSeconds, 3, 30) ?? c.limits.maxUtteranceSeconds;
+  c.limits.dailyTalkMinutesPerStudent = num(L.dailyTalkMinutesPerStudent, 1, 1440) ?? c.limits.dailyTalkMinutesPerStudent;
+  const T = r.telegram ?? {};
+  c.telegram.model = str(T.model) ?? c.telegram.model;
+  c.telegram.maxReplyWords = num(T.maxReplyWords, 20, 400) ?? c.telegram.maxReplyWords;
+  c.telegram.historyTurns = num(T.historyTurns, 0, 20) ?? c.telegram.historyTurns;
+  c.telegram.dailyMessagesPerUser = num(T.dailyMessagesPerUser, 1, 100000) ?? c.telegram.dailyMessagesPerUser;
   if (c.voiceStyle && !/3\.1-flash-tts-preview/.test(c.models.voice)) {
     warnings.push(`voiceStyle is set but ${c.models.voice} may read it aloud. Listen before shipping.`);
   }
@@ -146,11 +161,17 @@ export async function loadBrain(opts: { force?: boolean } = {}): Promise<Brain> 
   const config = mergeConfig(rawConfig, warnings);
 
   const rel = (p: string) => relative(dir, p).replace(/\\/g, '/');
+  const files: Brain['files'] = [];
   const core = CORE.map((n) => paths.find((p) => rel(p) === n)).filter((p): p is string => !!p);
   for (const n of CORE) if (!core.some((p) => rel(p) === n)) warnings.push(`${n} missing`);
-  const extra = paths.filter((p) => !core.includes(p));
+  const telegramPath = paths.find((p) => rel(p) === TELEGRAM_FILE);
+  const extra = paths.filter((p) => !core.includes(p) && p !== telegramPath);
+  let telegramRules = '';
+  if (telegramPath) {
+    telegramRules = clean(await readFile(telegramPath, 'utf8'));
+    files.push({ path: TELEGRAM_FILE + ' (telegram only)', tokens: estimateTokens(telegramRules) });
+  }
 
-  const files: Brain['files'] = [];
   const sections: string[] = [];
   for (const p of core) {
     const text = clean(await readFile(p, 'utf8'));
@@ -170,14 +191,15 @@ export async function loadBrain(opts: { force?: boolean } = {}): Promise<Brain> 
     files.push({ path: 'src/data/unitNotes.ts (app lesson notes)', tokens: estimateTokens(t) });
     sections.push(`=== APP KE LESSON NOTES (jo students ne app mein padha hai) ===\n${t}`);
   }
-  sections.push(outputRules(config));
-
-  const systemPrompt = sections.join('\n\n');
+  const basePrompt = sections.join('\n\n');
+  const systemPrompt = `${basePrompt}\n\n${outputRules(config)}`;
   const tokenEstimate = estimateTokens(systemPrompt);
   if (tokenEstimate > 40000) warnings.push(`brain is ~${tokenEstimate} tokens; every turn pays for it. Trim notes.`);
   const brain: Brain = {
     config,
     systemPrompt,
+    basePrompt,
+    telegramRules,
     hash: createHash('sha256').update(systemPrompt).digest('hex').slice(0, 12),
     tokenEstimate,
     files,
