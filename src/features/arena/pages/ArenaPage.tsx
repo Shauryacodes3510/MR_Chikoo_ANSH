@@ -20,31 +20,30 @@ import { soundManager } from '../../../lib/sounds';
 import { useNavigationContext } from '../../student/context/NavigationContext';
 import { progressService } from '../../../lib/progressService';
 import { useTranslation } from '../../../lib/translation/TranslationContext';
-import { 
-  ArrowLeft, 
-  Volume2, 
-  VolumeX, 
-  Trophy, 
-  Zap, 
-  Crown,
+import {
+  ArrowLeft,
+  ArrowRight,
+  Volume2,
+  VolumeX,
+  Trophy,
+  Zap,
   Swords,
-  LogIn
+  Link2,
+  ScanLine
 } from 'lucide-react';
-
-const ARENA_BACKGROUND_URL = 'https://i.postimg.cc/nzwyxgYK/chikoo-arena.webp';
-const START_RACE_BUTTON_IMAGE_URL = 'https://i.postimg.cc/SsRYvYxv/image-removebg-preview-(4).webp';
 
 const AI_RACE_QUESTION_COUNT = 10;
 
-interface LeaderboardRacer {
-  rank: number;
-  name: string;
-  avatar: string;
-  cups: number;
-  isPlayer?: boolean;
-}
-
-export default function ArenaPage({ onBack, playerName }: { onBack?: () => void; playerName?: string }) {
+export default function ArenaPage({
+  onBack,
+  playerName,
+  onInMatchChange
+}: {
+  onBack?: () => void;
+  playerName?: string;
+  /** Tells the app shell when a match is on screen, so it can hide its bottom nav. */
+  onInMatchChange?: (inMatch: boolean) => void;
+}) {
   const { t } = useTranslation();
   // Friend duel (1v1 over an invite link). Opening the app from a ?battle=CODE link lands here as guest.
   const [duel, setDuel] = useState<{ code: string; role: DuelRole } | null>(() => {
@@ -64,7 +63,26 @@ export default function ArenaPage({ onBack, playerName }: { onBack?: () => void;
   const [isAudioMuted, setIsAudioMuted] = useState(!soundManager.isMusicEnabled());
   const [battleResult, setBattleResult] = useState<ArenaResult | null>(null);
   const [playerTrophies, setPlayerTrophies] = useState<number>(0);
-  const [bgLoaded, setBgLoaded] = useState<boolean>(false);
+
+  const inMatch = phase !== 'lobby' || !!duel;
+  useEffect(() => {
+    onInMatchChange?.(inMatch);
+  }, [inMatch, onInMatchChange]);
+  useEffect(() => () => onInMatchChange?.(false), [onInMatchChange]);
+
+  /** Re-read the trophy count from the stored battle stats (after every match). */
+  const refreshStats = React.useCallback(() => {
+    try {
+      const stats = getBattleStats();
+      if (typeof stats?.trophies === 'number') setPlayerTrophies(stats.trophies);
+    } catch {
+      /* ignore */
+    }
+  }, []);
+  useEffect(() => {
+    if (phase === 'lobby' && !duel) refreshStats();
+  }, [phase, duel, refreshStats]);
+
 
   let navContext: any = null;
   try {
@@ -82,22 +100,6 @@ export default function ArenaPage({ onBack, playerName }: { onBack?: () => void;
       navContext.setView('home');
     }
   };
-
-  // Preload and verify background image & button image
-  useEffect(() => {
-    const bgImg = new Image();
-    bgImg.src = ARENA_BACKGROUND_URL;
-    bgImg.onload = () => {
-      console.log('[ARENA-BG] loaded', ARENA_BACKGROUND_URL);
-      setBgLoaded(true);
-    };
-    bgImg.onerror = (err) => {
-      console.error('[ARENA-BG] failed', ARENA_BACKGROUND_URL, err);
-    };
-
-    const btnImg = new Image();
-    btnImg.src = START_RACE_BUTTON_IMAGE_URL;
-  }, []);
 
   useEffect(() => {
     try {
@@ -167,14 +169,9 @@ export default function ArenaPage({ onBack, playerName }: { onBack?: () => void;
 
   const handleDuelEnd = React.useCallback((_outcome: 'win' | 'loss' | 'draw') => {
     // Rewards + battle stats are paid once per match by duelRewards (see DuelResultScreen);
-    // here we only refresh the lobby trophy count from the updated stats.
-    try {
-      const stats = getBattleStats();
-      if (typeof stats?.trophies === 'number') setPlayerTrophies(stats.trophies);
-    } catch {
-      /* ignore */
-    }
-  }, []);
+    // here we only refresh the lobby record from the updated stats.
+    refreshStats();
+  }, [refreshStats]);
 
   const handleMatchFound = () => {
     setPhase('countdown');
@@ -239,34 +236,6 @@ export default function ArenaPage({ onBack, playerName }: { onBack?: () => void;
     }
   };
 
-  const leaderboardRacers: LeaderboardRacer[] = [
-    {
-      rank: 1,
-      name: 'Chikoo',
-      avatar: 'https://i.postimg.cc/26s9wx65/fd6286db-33fd-4145-9a55-4ca196446b6d-removebg-preview.png',
-      cups: playerTrophies,
-      isPlayer: true
-    },
-    {
-      rank: 2,
-      name: 'Nova',
-      avatar: '🤖',
-      cups: 1280
-    },
-    {
-      rank: 3,
-      name: 'Pixel',
-      avatar: '⚡',
-      cups: 1150
-    },
-    {
-      rank: 4,
-      name: 'Zeno',
-      avatar: '🚀',
-      cups: 980
-    }
-  ];
-
   return (
     <motion.div 
       initial={{ opacity: 0, scale: 0.98, y: 12 }}
@@ -275,257 +244,199 @@ export default function ArenaPage({ onBack, playerName }: { onBack?: () => void;
       className="relative w-full h-full min-h-[100dvh] flex flex-col text-white overflow-hidden select-none font-sans"
     >
       
-      {/* 1. FULL-SCREEN DEDICATED RACING BACKGROUND (HERO ARTWORK AT Z-0) */}
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <img
-          src={ARENA_BACKGROUND_URL}
-          alt="Chikoo Battle Arena"
-          className="w-full h-full object-cover object-center select-none"
-          referrerPolicy="no-referrer"
-          onLoad={() => {
-            console.log('[ARENA-BG] loaded', ARENA_BACKGROUND_URL);
-            setBgLoaded(true);
-          }}
-          onError={(err) => {
-            console.error('[ARENA-BG] failed', ARENA_BACKGROUND_URL, err);
-          }}
-        />
-        {/* Soft, measured contrast vignette (does NOT darken the racers) */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/45 pointer-events-none" />
-      </div>
-
-      {/* 2. SUBTLE ATMOSPHERIC GLOW PARTICLES (LAYER Z-1) */}
-      <div className="absolute inset-0 z-[1] pointer-events-none overflow-hidden">
-        <div className="absolute top-1/4 left-1/4 w-48 h-48 bg-cyan-400/10 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-1/3 right-1/4 w-56 h-56 bg-purple-500/10 rounded-full blur-3xl animate-pulse delay-500" />
-      </div>
-
-      {/* 3. MINIMAL TRANSPARENT TOP BAR HUD (LAYER Z-20) */}
+      {/* 1. BACKGROUND: night stadium, Chikoo's blue light vs Minkuu's orange light (LAYER Z-0) */}
       {phase === 'lobby' && !duel && (
-        <header className="relative z-20 w-full px-3.5 sm:px-6 pt-3 sm:pt-4 pb-1 flex items-center justify-between max-w-5xl mx-auto bg-transparent">
-          
-          {/* Left: Minimal Transparent Back Button */}
+        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden>
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, #0a1430 0%, #0e1d44 45%, #0b1636 75%, #070f26 100%)' }} />
+          {/* spotlights from the top corners */}
+          <div className="absolute -left-24 -top-10 w-[75%] h-[60%] rotate-[18deg] origin-top-left" style={{ background: 'linear-gradient(180deg, rgba(56,189,248,0.22), transparent 75%)', clipPath: 'polygon(30% 0,55% 0,100% 100%,0 100%)' }} />
+          <div className="absolute -right-24 -top-10 w-[75%] h-[60%] -rotate-[18deg] origin-top-right" style={{ background: 'linear-gradient(180deg, rgba(251,146,60,0.22), transparent 75%)', clipPath: 'polygon(45% 0,70% 0,100% 100%,0 100%)' }} />
+          <div className="absolute -left-16 top-[22%] w-64 h-64 rounded-full blur-3xl" style={{ background: 'rgba(37,99,235,0.35)' }} />
+          <div className="absolute -right-16 top-[22%] w-64 h-64 rounded-full blur-3xl" style={{ background: 'rgba(234,88,12,0.30)' }} />
+          {/* arena floor ring under the fighters */}
+          <div className="absolute left-1/2 top-[43%] -translate-x-1/2 w-[120%] h-24 rounded-[50%]" style={{ background: 'radial-gradient(ellipse at center, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 45%, transparent 70%)' }} />
+          {/* crowd-light dots */}
+          {[[10, 7], [24, 15], [70, 5], [88, 17], [52, 10], [6, 34], [94, 36], [38, 4]].map(([x, y], i) => (
+            <span key={i} className="absolute w-1 h-1 rounded-full bg-white/40" style={{ left: `${x}%`, top: `${y}%` }} />
+          ))}
+        </div>
+      )}
+
+      {/* 2. TOP BAR (LAYER Z-20) */}
+      {phase === 'lobby' && !duel && (
+        <header className="relative z-20 w-full px-4 pt-3 pb-1 flex items-center justify-between max-w-md mx-auto">
           <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            whileTap={{ scale: 0.92 }}
             onClick={handleBack}
-            className="p-2 sm:p-2.5 rounded-[16px] text-white transition-all cursor-pointer shadow-none flex items-center justify-center hover:bg-white/10 shrink-0"
-            style={{
-              background: 'transparent',
-              border: '1px solid rgba(255, 255, 255, 0.25)'
-            }}
-            aria-label="Back to Base"
+            className="w-9 h-9 rounded-full flex items-center justify-center text-white cursor-pointer"
+            style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.18)' }}
+            aria-label={t('common.back', 'Back')}
           >
-            <ArrowLeft size={16} className="text-white" />
+            <ArrowLeft size={17} />
           </motion.button>
 
-          {/* Right: Transparent Pill showing Cups/Trophies + Mute Control */}
-          <div className="flex items-center gap-2 shrink-0">
-            <div 
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-black text-amber-300 shadow-none tracking-wide select-none"
-              style={{
-                background: 'transparent',
-                border: '1px solid rgba(251, 191, 36, 0.4)'
-              }}
+          <div className="flex items-center gap-2">
+            <div
+              className="flex items-center gap-1.5 pl-2 pr-3 py-1.5 rounded-full text-sm font-black text-white"
+              style={{ background: 'rgba(8,18,45,0.75)', border: '1px solid rgba(251,191,36,0.4)' }}
             >
-              <Trophy size={13} className="text-amber-400 drop-shadow-[0_0_6px_rgba(251,191,36,0.7)]" />
-              <span className="font-mono tabular-nums">{playerTrophies.toLocaleString()} CUPS</span>
+              <Trophy size={15} className="text-amber-400" />
+              <span className="tabular-nums">{playerTrophies.toLocaleString()}</span>
             </div>
-
             <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              whileTap={{ scale: 0.92 }}
               onClick={toggleSound}
-              className="p-2 sm:p-2.5 rounded-[16px] text-white transition-all cursor-pointer shadow-none flex items-center justify-center hover:bg-white/10"
-              style={{
-                background: 'transparent',
-                border: '1px solid rgba(255, 255, 255, 0.25)'
-              }}
+              className="w-9 h-9 rounded-full flex items-center justify-center cursor-pointer"
+              style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.18)' }}
               aria-label={isAudioMuted ? 'Unmute' : 'Mute'}
             >
-              {isAudioMuted ? <VolumeX size={15} className="text-slate-400" /> : <Volume2 size={15} className="text-cyan-300" />}
+              {isAudioMuted ? <VolumeX size={16} className="text-slate-300" /> : <Volume2 size={16} className="text-cyan-300" />}
             </motion.button>
           </div>
         </header>
       )}
 
-      {/* 4. LOBBY VIEW (LIGHTWEIGHT GAME HUD OVERLAY AT Z-20) */}
+      {/* 3. LOBBY (LAYER Z-20). Bottom padding leaves room for the app's floating nav bar. */}
       {phase === 'lobby' && !duel && (
-        <main className="relative z-20 flex-1 flex flex-col justify-between px-3.5 sm:px-6 max-w-5xl mx-auto w-full pt-2 pb-6 sm:pb-8">
-          
-          {/* CENTER TOP: BATTLE ARENA TITLE TEXT STICKER (2X BIGGER SIZE & CENTERED) */}
-          <div className="w-full flex justify-center items-center pt-1 sm:pt-3 pointer-events-none select-none">
-            <motion.div
-              initial={{ opacity: 0, y: -20, scale: 0.9 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="flex justify-center items-center"
-            >
-              <img
-                src="https://i.postimg.cc/C1V3xkWh/878309c0-6d4b-4e5a-96b5-f58a64e398e8.webp"
-                alt="Battle Arena"
-                className="h-28 sm:h-40 md:h-48 w-auto max-w-[95vw] object-contain drop-shadow-[0_10px_30px_rgba(0,0,0,0.9)] filter"
-                referrerPolicy="no-referrer"
-              />
-            </motion.div>
-          </div>
-
-          {/* CENTER HERO AREA: Completely clear so Chikoo and the racers dominate the screen */}
-          <div className="flex-1 min-h-[60px] sm:min-h-[120px]" />
-
-          {/* BOTTOM SECTION: LEADERBOARD HUD + INFO PILL + START AI RACE CTA */}
-          <div className="w-full flex flex-col items-center gap-2 sm:gap-3 max-w-md sm:max-w-xl mx-auto pb-2 sm:pb-4">
-            
-            {/* REPOSITIONED COMPACT GLASSMORPHISM LEADERBOARD HUD (ABOVE START BUTTON) */}
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, delay: 0.1 }}
-              className="relative overflow-hidden w-full rounded-[20px] p-2.5 sm:p-3 shadow-xl select-none"
+        <main
+          className="relative z-20 flex-1 min-h-0 w-full max-w-md mx-auto px-4 overflow-y-auto overflow-x-hidden flex flex-col"
+          style={{ paddingBottom: 'calc(6.5rem + env(safe-area-inset-bottom, 0px))' }}
+        >
+          {/* TITLE: shield with swords + "Battle Arena" plaque */}
+          <motion.div
+            initial={{ opacity: 0, y: -14, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col items-center pt-1 select-none"
+          >
+            <div
+              className="relative z-10 w-12 h-12 -mb-3 flex items-center justify-center"
               style={{
-                background: 'rgba(10, 20, 50, 0.55)',
-                backdropFilter: 'blur(20px)',
-                WebkitBackdropFilter: 'blur(20px)',
-                border: '1px solid rgba(255, 255, 255, 0.2)',
-                boxShadow: '0 8px 24px rgba(0, 0, 0, 0.4)'
+                background: 'linear-gradient(180deg,#1f3f8f,#0f2257)',
+                clipPath: 'polygon(50% 0,100% 16%,100% 58%,50% 100%,0 58%,0 16%)',
+                boxShadow: 'inset 0 0 0 2px #f5b83d'
               }}
             >
-              {/* Subtle Glass Shimmer */}
-              <div 
-                className="absolute inset-0 -translate-x-full animate-shimmer pointer-events-none"
-                style={{
-                  backgroundImage: 'linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.08) 50%, transparent 100%)'
-                }}
-              />
-
-              {/* Leaderboard Header */}
-              <div className="relative z-10 flex items-center justify-between pb-1.5 mb-1.5 border-b border-white/10 px-1">
-                <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-slate-200">
-                  <Crown size={12} className="text-amber-400" />
-                  <span>{t('arena.lobby.top_duelists', 'TOP DUELISTS')}</span>
-                </div>
-                <span className="text-[9px] font-mono font-bold text-sky-300 tracking-wider">
-                  SEASON 1
-                </span>
-              </div>
-
-              {/* 4-Item Horizontal Grid of Racers */}
-              <div className="relative z-10 grid grid-cols-4 gap-1.5">
-                {leaderboardRacers.map((racer) => (
-                  <div
-                    key={racer.name}
-                    className={`flex flex-col items-center justify-center p-1.5 rounded-xl transition-all text-center ${
-                      racer.isPlayer
-                        ? 'bg-sky-500/25 border border-sky-400/60 shadow-[0_0_10px_rgba(56,189,248,0.3)] ring-1 ring-sky-300/40'
-                        : 'bg-slate-900/40 border border-white/5'
-                    }`}
-                  >
-                    {/* Rank & Avatar */}
-                    <div className="relative mb-1">
-                      <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden flex items-center justify-center bg-slate-800/90 border border-white/15 mx-auto">
-                        {racer.avatar.startsWith('http') ? (
-                          <img
-                            src={racer.avatar}
-                            alt={racer.name}
-                            referrerPolicy="no-referrer"
-                            className="w-6 h-6 sm:w-7 sm:h-7 object-contain"
-                          />
-                        ) : (
-                          <span className="text-sm">{racer.avatar}</span>
-                        )}
-                      </div>
-                      <span className={`absolute -bottom-1 -right-1 font-mono text-[8px] font-black px-1 rounded-full ${
-                        racer.rank === 1 ? 'bg-amber-400 text-slate-950' : racer.rank === 2 ? 'bg-slate-300 text-slate-950' : 'bg-slate-700 text-slate-300'
-                      }`}>
-                        #{racer.rank}
-                      </span>
-                    </div>
-
-                    {/* Name */}
-                    <span className={`text-[10px] sm:text-[11px] font-extrabold truncate w-full ${
-                      racer.isPlayer ? 'text-white' : 'text-slate-200'
-                    }`}>
-                      {racer.name}
-                    </span>
-
-                    {/* Cups */}
-                    <span className="font-mono text-[9px] sm:text-[10px] font-black text-amber-300 flex items-center justify-center gap-0.5 mt-0.5">
-                      <span className="tabular-nums">{racer.cups.toLocaleString()}</span>
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-
-            {/* FRIEND DUEL: invite a friend by link, or join with their code */}
-            <div className="w-full grid grid-cols-[1fr_auto] gap-2 mt-1">
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.96 }}
-                onClick={startFriendDuel}
-                className="flex items-center justify-center gap-2 rounded-[18px] py-3 text-sm font-black text-slate-950 cursor-pointer shadow-[0_8px_24px_rgba(245,158,11,0.45)]"
-                style={{ background: 'linear-gradient(180deg, #fcd34d 0%, #f59e0b 100%)' }}
-              >
-                <Swords size={17} /> {t('arena.lobby.challenge_friend', 'Challenge a friend')}
-              </motion.button>
-              <motion.button
-                whileTap={{ scale: 0.95 }}
-                onClick={() => {
-                  soundManager.play('click');
-                  setShowJoin(v => !v);
-                }}
-                className="flex items-center justify-center gap-1.5 rounded-[18px] px-3.5 text-xs font-black text-white cursor-pointer"
-                style={{ background: 'rgba(10, 20, 50, 0.6)', border: '1px solid rgba(255,255,255,0.25)' }}
-                aria-label={t('arena.lobby.join_with_code', 'Join with code')}
-              >
-                <LogIn size={15} /> {t('arena.lobby.code', 'Code')}
-              </motion.button>
+              <div className="absolute inset-[3px]" style={{ background: 'linear-gradient(180deg,#2b56b8,#13306f)', clipPath: 'polygon(50% 0,100% 16%,100% 58%,50% 100%,0 58%,0 16%)' }} />
+              <Swords size={22} className="relative text-amber-300 drop-shadow" />
             </div>
-            {showJoin && (
-              <motion.form
-                initial={{ opacity: 0, y: -6 }}
-                animate={{ opacity: 1, y: 0 }}
-                onSubmit={e => {
-                  e.preventDefault();
-                  joinFriendDuel();
-                }}
-                className="w-full flex gap-2"
-              >
-                <input
-                  value={joinCode}
-                  onChange={e => setJoinCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8))}
-                  placeholder={t('arena.duel.room_code', 'ROOM CODE')}
-                  autoFocus
-                  className="flex-1 min-w-0 rounded-[14px] px-3 py-2.5 font-mono font-black tracking-[0.2em] text-center text-white placeholder:text-slate-400 outline-none"
-                  style={{ background: 'rgba(10, 20, 50, 0.7)', border: '1px solid rgba(255,255,255,0.25)' }}
-                />
-                <button
-                  type="submit"
-                  disabled={!normalizeDuelCode(joinCode)}
-                  className="rounded-[14px] px-4 text-sm font-black bg-sky-400 text-slate-950 disabled:opacity-50 cursor-pointer"
-                >
-                  {t('arena.lobby.join', 'Join')}
-                </button>
-              </motion.form>
-            )}
-
-            {/* PRIMARY ACTION CTA: Relocated slightly lower down on screen */}
-            <motion.button
-              whileHover={{ scale: 1.05, filter: 'drop-shadow(0 12px 36px rgba(245, 158, 11, 0.8))' }}
-              whileTap={{ scale: 0.94 }}
-              onClick={handleStartMatchmaking}
-              className="relative p-0 border-0 bg-transparent cursor-pointer flex items-center justify-center outline-none select-none focus:outline-none transition-all mt-2 sm:mt-4 mb-2 pt-1"
-              aria-label="Start AI Race"
+            <div
+              className="relative px-7 pt-3 pb-1.5 rounded-[18px]"
+              style={{
+                background: 'linear-gradient(180deg, #1d3d8c 0%, #0f2356 100%)',
+                border: '2px solid #f5b83d',
+                boxShadow: '0 6px 0 #a8701a, 0 14px 30px rgba(0,0,0,0.45)'
+              }}
             >
-              <img
-                src={START_RACE_BUTTON_IMAGE_URL}
-                alt="Start AI Race"
-                className="w-auto h-28 sm:h-36 md:h-40 max-w-[95vw] object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.7)] select-none pointer-events-none"
-                referrerPolicy="no-referrer"
-              />
-            </motion.button>
+              <h1 className="text-[30px] leading-none font-black tracking-tight whitespace-nowrap" style={{ textShadow: '0 3px 0 rgba(0,0,0,0.35)' }}>
+                <span className="text-white">{t('arena.lobby.title_battle', 'Battle')}</span>{' '}
+                <span className="text-transparent bg-clip-text" style={{ backgroundImage: 'linear-gradient(180deg,#ffe27a,#f59e0b)' }}>
+                  {t('arena.lobby.title_arena', 'Arena')}
+                </span>
+              </h1>
+            </div>
+            <p className="mt-3 text-center text-[14px] font-semibold text-sky-100/85 leading-snug">
+              {t('arena.lobby.subtitle_1', 'Challenge your friends in')}
+              <br />
+              <span className="font-black text-white">{t('arena.lobby.subtitle_2', 'an AI Quiz Battle!')}</span>
+            </p>
+          </motion.div>
 
+          {/* DUEL: Chikoo vs his friend Minkuu */}
+          <div className="relative h-[235px] mt-1 shrink-0 select-none pointer-events-none">
+            <motion.img
+              src="/arena/chikoo_duel.webp"
+              alt="Chikoo"
+              draggable={false}
+              initial={{ x: -60, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className="absolute left-0 bottom-0 h-[228px] w-auto object-contain"
+              style={{ filter: 'drop-shadow(0 0 22px rgba(59,130,246,0.55)) drop-shadow(0 8px 10px rgba(0,0,0,0.4))' }}
+            />
+            <motion.img
+              src="/arena/minkuu_duel.webp"
+              alt="Minkuu"
+              draggable={false}
+              initial={{ x: 60, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className="absolute right-0 bottom-0 h-[222px] w-auto object-contain"
+              style={{ filter: 'drop-shadow(0 0 22px rgba(249,115,22,0.5)) drop-shadow(0 8px 10px rgba(0,0,0,0.4))' }}
+            />
+            <motion.div
+              initial={{ scale: 0, rotate: -20 }}
+              animate={{ scale: 1, rotate: 0 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 14, delay: 0.45 }}
+              className="absolute left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 text-[44px] font-black italic text-transparent bg-clip-text"
+              style={{ backgroundImage: 'linear-gradient(180deg,#fff7c2,#fbbf24 55%,#f97316)', filter: 'drop-shadow(0 3px 0 #7c2d12) drop-shadow(0 0 16px rgba(251,191,36,0.55))' }}
+            >
+              VS
+            </motion.div>
           </div>
+
+          {/* ACTIONS */}
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.96 }}
+            onClick={startFriendDuel}
+            className="w-full flex items-center justify-center gap-2.5 rounded-full py-3.5 text-[17px] font-black text-slate-900 cursor-pointer shrink-0"
+            style={{ background: 'linear-gradient(180deg, #ffd84d 0%, #f6b40e 100%)', boxShadow: '0 5px 0 #b07a06, 0 12px 26px rgba(245,180,14,0.35)' }}
+          >
+            <Link2 size={20} strokeWidth={2.6} />
+            {t('arena.lobby.challenge_friend_cta', 'Challenge a Friend')}
+            <ArrowRight size={20} strokeWidth={2.6} />
+          </motion.button>
+
+          <div className="mt-3 grid grid-cols-2 gap-2.5 shrink-0">
+            <motion.button
+              whileTap={{ scale: 0.95 }}
+              onClick={() => {
+                soundManager.play('click');
+                setShowJoin(v => !v);
+              }}
+              className="flex items-center justify-center gap-2 rounded-full py-2.5 text-[14px] font-extrabold text-white cursor-pointer"
+              style={{ background: 'rgba(22,44,98,0.75)', border: '1px solid rgba(125,170,255,0.32)' }}
+            >
+              <ScanLine size={17} /> {t('arena.lobby.join_with_code_cta', 'Join with Code')}
+            </motion.button>
+            <motion.button
+              whileTap={{ scale: 0.95 }}
+              onClick={handleStartMatchmaking}
+              className="flex items-center justify-center gap-2 rounded-full py-2.5 text-[14px] font-extrabold text-white cursor-pointer"
+              style={{ background: 'rgba(22,44,98,0.75)', border: '1px solid rgba(125,170,255,0.32)' }}
+            >
+              <Zap size={16} className="text-amber-300" /> {t('arena.lobby.race_ai', 'Race vs AI')}
+            </motion.button>
+          </div>
+
+          {showJoin && (
+            <motion.form
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              onSubmit={e => {
+                e.preventDefault();
+                joinFriendDuel();
+              }}
+              className="mt-2.5 w-full flex gap-2 shrink-0"
+            >
+              <input
+                value={joinCode}
+                onChange={e => setJoinCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8))}
+                placeholder={t('arena.duel.room_code', 'ROOM CODE')}
+                autoFocus
+                className="flex-1 min-w-0 rounded-full px-4 py-2.5 font-mono font-black tracking-[0.2em] text-center text-white placeholder:text-sky-200/50 outline-none"
+                style={{ background: 'rgba(8,18,45,0.8)', border: '1px solid rgba(125,170,255,0.35)' }}
+              />
+              <button
+                type="submit"
+                disabled={!normalizeDuelCode(joinCode)}
+                className="rounded-full px-5 text-sm font-black bg-amber-400 text-slate-900 disabled:opacity-50 cursor-pointer"
+              >
+                {t('arena.lobby.join', 'Join')}
+              </button>
+            </motion.form>
+          )}
 
         </main>
       )}

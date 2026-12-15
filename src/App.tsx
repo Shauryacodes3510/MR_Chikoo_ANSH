@@ -629,6 +629,8 @@ function AppContent() {
     });
   }, [curriculumVersion, dbLearningPaths, challengePacks, puzzlePacks]);
   const [isInBattleRecap, setIsInBattleRecap] = useState(false);
+  // True while an arena race / friend duel is on screen (the arena lobby itself keeps the bottom nav).
+  const [arenaInMatch, setArenaInMatch] = useState(false);
   const [isPracticeActivityActive, setIsPracticeActivityActive] = useState(false);
   const handleBattleStageChange = useCallback((stage: 'lobby' | 'matchmaking' | 'combat' | 'recap') => {
     setIsInBattleRecap(stage !== 'lobby');
@@ -3303,7 +3305,7 @@ function AppContent() {
             className="flex-1 flex flex-col h-full bg-transparent overflow-hidden"
           >
             <Suspense fallback={<ChikooReachingLoader />}>
-              <ArenaPage onBack={() => setView('home')} playerName={username} />
+              <ArenaPage onBack={() => setView('home')} playerName={username} onInMatchChange={setArenaInMatch} />
             </Suspense>
           </motion.div>
         );
@@ -4281,7 +4283,7 @@ function AppContent() {
 
         {/* Standard Bottom Navigation Bar (Mobile / Tablet Only) */}
         <div style={{ bottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))' }} className={`fixed left-4 right-4 sm:left-auto sm:right-auto sm:w-[360px] sm:mx-auto z-[399] transition-all duration-300 ${
-          isInBattleRecap || activeLesson || isPracticeActivityActive || activeCelebration || isQuestDetailsOpen || view === 'arena' || view === 'knowledge-arena' ? 'translate-y-20 opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'
+          isInBattleRecap || activeLesson || isPracticeActivityActive || activeCelebration || isQuestDetailsOpen || ((view === 'arena' || view === 'knowledge-arena' || view === 'practice') && arenaInMatch) ? 'translate-y-20 opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'
         } pointer-events-none lg:hidden`}>
           {(() => {
             const isRewardsView = (view as string) === 'rewards_store' || (view as string) === 'rewards';
