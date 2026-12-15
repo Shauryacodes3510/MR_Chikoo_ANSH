@@ -8,6 +8,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { AlarmClock, Check, X } from 'lucide-react';
 import { URGENT_SECONDS } from '../lib/countdownTick';
 import { useTranslation } from '../../../lib/translation/TranslationContext';
+import { UserAvatar } from '../../../components/UserAvatar';
 
 // ---------------------------------------------------------------------------------- backdrop
 
@@ -192,9 +193,10 @@ export function TimerRing({ secondsLeft, fraction, frozen = false, sweepMs = 100
 export interface HudPlayer {
   name: string;
   score: React.ReactNode;
-  /** Image URL, emoji, or nothing (falls back to the first letter of the name). */
+  /** Image URL, emoji, avatar ID, or nothing (falls back to the first letter of the name). */
   avatarUrl?: string;
   avatarEmoji?: string;
+  avatarId?: string;
   tone: 'blue' | 'pink';
   extra?: React.ReactNode;
 }
@@ -204,7 +206,9 @@ function Avatar({ p }: { p: HudPlayer }) {
   const ring = p.tone === 'blue' ? 'border-sky-400 bg-sky-500' : 'border-rose-400 bg-rose-500';
   return (
     <div className={`w-9 h-9 rounded-[14px] border-2 border-b-[4px] ${ring} flex items-center justify-center overflow-hidden shrink-0`}>
-      {p.avatarUrl && !broken ? (
+      {p.avatarId ? (
+        <UserAvatar avatar={p.avatarId} name={p.name} className="w-full h-full" iconClassName="w-5 h-5 text-white" />
+      ) : p.avatarUrl && !broken ? (
         <img src={p.avatarUrl} alt="" className="w-full h-full object-cover bg-white" onError={() => setBroken(true)} referrerPolicy="no-referrer" />
       ) : p.avatarEmoji ? (
         <span className="text-lg leading-none">{p.avatarEmoji}</span>

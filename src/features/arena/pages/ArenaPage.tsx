@@ -37,10 +37,12 @@ const AI_RACE_QUESTION_COUNT = 10;
 export default function ArenaPage({
   onBack,
   playerName,
+  playerAvatarId,
   onInMatchChange
 }: {
   onBack?: () => void;
   playerName?: string;
+  playerAvatarId?: string;
   /** Tells the app shell when a match is on screen, so it can hide its bottom nav. */
   onInMatchChange?: (inMatch: boolean) => void;
 }) {
@@ -302,7 +304,7 @@ export default function ArenaPage({
       {phase === 'lobby' && !duel && (
         <main
           className="relative z-20 flex-1 min-h-0 w-full max-w-md mx-auto px-4 overflow-y-auto overflow-x-hidden flex flex-col justify-between"
-          style={{ paddingBottom: 'calc(6rem + env(safe-area-inset-bottom, 0px))' }}
+          style={{ paddingBottom: 'calc(7.5rem + env(safe-area-inset-bottom, 0px))' }}
         >
           {/* TITLE: shield with swords + "Battle Arena" plaque */}
           <motion.div
@@ -345,7 +347,7 @@ export default function ArenaPage({
           </motion.div>
 
           {/* DUEL: Chikoo vs his friend Minkuu */}
-          <div className="relative w-full flex-1 min-h-[225px] max-h-[290px] my-auto select-none pointer-events-none">
+          <div className="relative w-full flex-1 min-h-[200px] max-h-[255px] my-auto select-none pointer-events-none">
             <motion.img
               src="/arena/chikoo_duel.webp"
               alt="Chikoo"
@@ -353,7 +355,7 @@ export default function ArenaPage({
               initial={{ x: -60, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute left-0 bottom-0 h-[94%] max-h-[265px] w-auto object-contain"
+              className="absolute -left-3 sm:-left-1 bottom-0 h-[86%] max-h-[235px] max-w-[44%] w-auto object-contain"
               style={{ filter: 'drop-shadow(0 0 22px rgba(59,130,246,0.55)) drop-shadow(0 8px 10px rgba(0,0,0,0.4))' }}
             />
             <motion.img
@@ -363,14 +365,14 @@ export default function ArenaPage({
               initial={{ x: 60, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute right-0 bottom-0 h-[92%] max-h-[258px] w-auto object-contain"
+              className="absolute -right-3 sm:-right-1 bottom-0 h-[84%] max-h-[228px] max-w-[44%] w-auto object-contain"
               style={{ filter: 'drop-shadow(0 0 22px rgba(249,115,22,0.5)) drop-shadow(0 8px 10px rgba(0,0,0,0.4))' }}
             />
             <motion.div
               initial={{ scale: 0, rotate: -20 }}
               animate={{ scale: 1, rotate: 0 }}
               transition={{ type: 'spring', stiffness: 320, damping: 14, delay: 0.45 }}
-              className="absolute left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 text-[44px] font-black italic text-transparent bg-clip-text"
+              className="absolute z-10 left-1/2 top-[42%] -translate-x-1/2 -translate-y-1/2 text-[38px] sm:text-[42px] font-black italic text-transparent bg-clip-text"
               style={{ backgroundImage: 'linear-gradient(180deg,#fff7c2,#fbbf24 55%,#f97316)', filter: 'drop-shadow(0 3px 0 #7c2d12) drop-shadow(0 0 16px rgba(251,191,36,0.55))' }}
             >
               VS
@@ -453,6 +455,7 @@ export default function ArenaPage({
             code={duel.code}
             role={duel.role}
             playerName={playerName || 'Player'}
+            playerAvatarId={playerAvatarId}
             questionPool={questions}
             onExit={() => {
               setDuel(null);
@@ -495,6 +498,7 @@ export default function ArenaPage({
           <ArenaBattle
             questions={raceQuestions.length ? raceQuestions : questions}
             rival={selectedRival}
+            playerAvatarId={playerAvatarId}
             boosterBonus={25}
             onFinished={handleBattleFinished}
           />

@@ -13,6 +13,7 @@ import { useTranslation } from '../../../lib/translation/TranslationContext';
 interface ArenaBattleProps {
   questions: ArenaQuestion[];
   rival: RivalProfile;
+  playerAvatarId?: string;
   boosterBonus?: number;
   onFinished: (result: ArenaResult) => void;
 }
@@ -24,6 +25,7 @@ const TIMEOUT_FEEDBACK_MS = 1100;
 export default function ArenaBattle({
   questions,
   rival,
+  playerAvatarId,
   boosterBonus = 0,
   onFinished
 }: ArenaBattleProps) {
@@ -133,7 +135,13 @@ export default function ArenaBattle({
         {/* TOP HUD: you · timer · rival */}
         <header className="relative z-30 shrink-0">
           <BattleHUD
-            me={{ name: t('arena.duel.you', 'You'), score: playerScore, avatarUrl: '/avatar.webp', tone: 'blue' }}
+            me={{
+              name: t('arena.duel.you', 'You'),
+              score: playerScore,
+              avatarId: playerAvatarId,
+              avatarUrl: playerAvatarId ? undefined : '/avatar.webp',
+              tone: 'blue',
+            }}
             opponent={{ name: rival.name, score: opponentScore, avatarEmoji: rival.avatar || '🤖', tone: 'pink' }}
             center={
               <TimerRing

@@ -4,6 +4,7 @@ import { Crown, Flame, Sparkles, ChevronRight, Zap } from 'lucide-react';
 import { LeaderboardEntry } from '../types';
 import { soundManager } from '../lib/sounds';
 import { useTranslation } from '../lib/translation/TranslationContext';
+import { UserAvatar } from './UserAvatar';
 
 interface LeaderboardProps {
   leaderboardData: LeaderboardEntry[];
@@ -225,8 +226,12 @@ function Leaderboard({ leaderboardData, resetsAt }: LeaderboardProps) {
           {topThree[1] && (
             <div className="flex flex-col items-center">
               <div className="relative mb-2">
-                <img src={`https://api.dicebear.com/7.x/pixel-art/svg?seed=${topThree[1].name}`} alt={topThree[1].name} onError={(e) => (e.currentTarget.src = 'https://api.dicebear.com/7.x/pixel-art/svg?seed=fallback')} className="w-12 h-12 rounded-full border-2 border-slate-200 shadow-[0_0_15px_rgba(226,232,240,0.8)]" />
-                <span className="absolute -bottom-1 -right-1 text-xs">🇮🇳</span>
+                <UserAvatar
+                  avatar={topThree[1].avatar}
+                  name={topThree[1].name || 'Player'}
+                  className="w-12 h-12 rounded-full border-2 border-slate-200 shadow-[0_0_15px_rgba(226,232,240,0.8)]"
+                  iconClassName="w-6 h-6 text-white"
+                />
               </div>
               <p className="text-white text-xs font-semibold truncate w-full text-center px-1">{topThree[1].name || 'Player'}</p>
               <div className="flex items-center gap-1 bg-slate-400/30 border border-slate-200/40 px-2 py-0.5 rounded-full mt-1.5 mb-[18px] drop-shadow-[0_2px_4px_rgba(203,213,225,0.7)] z-10">
@@ -250,8 +255,12 @@ function Leaderboard({ leaderboardData, resetsAt }: LeaderboardProps) {
             <div className="flex flex-col items-center">
               <Crown className="w-8 h-8 text-[#FFD54F] mb-1 drop-shadow-md animate-bounce" style={{ animationDuration: '3s' }} />
               <div className="relative mb-2">
-                <img src={`https://api.dicebear.com/7.x/pixel-art/svg?seed=${topThree[0].name}`} alt={topThree[0].name} onError={(e) => (e.currentTarget.src = 'https://api.dicebear.com/7.x/pixel-art/svg?seed=fallback')} className="w-16 h-16 rounded-full border-2 border-amber-300 shadow-[0_0_20px_rgba(255,215,0,0.85)] ring-2 ring-yellow-400/50" />
-                <span className="absolute -bottom-1 -right-1 text-xs">🇺🇸</span>
+                <UserAvatar
+                  avatar={topThree[0].avatar}
+                  name={topThree[0].name || 'Player'}
+                  className="w-16 h-16 rounded-full border-2 border-amber-300 shadow-[0_0_20px_rgba(255,215,0,0.85)] ring-2 ring-yellow-400/50"
+                  iconClassName="w-8 h-8 text-white"
+                />
               </div>
               <p className="text-white text-sm font-semibold truncate w-full text-center px-1">{topThree[0].name || 'Player'}</p>
               <div className="flex items-center gap-1 bg-amber-400/35 border border-amber-300/50 px-2 py-0.5 rounded-full mt-1.5 mb-[18px] drop-shadow-[0_2px_4px_rgba(255,215,0,0.9)] z-10">
@@ -274,8 +283,12 @@ function Leaderboard({ leaderboardData, resetsAt }: LeaderboardProps) {
           {topThree[2] && (
             <div className="flex flex-col items-center">
               <div className="relative mb-2">
-                <img src={`https://api.dicebear.com/7.x/pixel-art/svg?seed=${topThree[2].name}`} alt={topThree[2].name} onError={(e) => (e.currentTarget.src = 'https://api.dicebear.com/7.x/pixel-art/svg?seed=fallback')} className="w-12 h-12 rounded-full border-2 border-amber-600 shadow-[0_0_15px_rgba(205,127,50,0.8)]" />
-                <span className="absolute -bottom-1 -right-1 text-xs">🇬🇧</span>
+                <UserAvatar
+                  avatar={topThree[2].avatar}
+                  name={topThree[2].name || 'Player'}
+                  className="w-12 h-12 rounded-full border-2 border-amber-600 shadow-[0_0_15px_rgba(205,127,50,0.8)]"
+                  iconClassName="w-6 h-6 text-white"
+                />
               </div>
               <p className="text-white text-xs font-semibold truncate w-full text-center px-1">{topThree[2].name || 'Player'}</p>
               <div className="flex items-center gap-1 bg-amber-800/35 border border-amber-600/40 px-2 py-0.5 rounded-full mt-1.5 mb-[18px] drop-shadow-[0_2px_4px_rgba(205,127,50,0.8)] z-10">
@@ -393,7 +406,12 @@ function Leaderboard({ leaderboardData, resetsAt }: LeaderboardProps) {
             <div className="w-8 h-8 rounded-full bg-slate-100 dark:bg-[#303030] flex items-center justify-center text-xs font-bold text-slate-500 dark:text-slate-300">
               {player.rank}
             </div>
-            <img src={`https://api.dicebear.com/7.x/pixel-art/svg?seed=${player.name}`} alt={player.name} className="w-10 h-10 rounded-full" />
+            <UserAvatar
+              avatar={player.avatar}
+              name={player.name || 'Player'}
+              className="w-10 h-10 rounded-full"
+              iconClassName="w-5 h-5 text-white"
+            />
             <div className="flex-1">
               <p className="font-bold text-slate-800 dark:text-white">{player.name}</p>
               <div className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400 font-medium">

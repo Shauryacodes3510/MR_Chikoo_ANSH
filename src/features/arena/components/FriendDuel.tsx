@@ -35,6 +35,7 @@ interface FriendDuelProps {
   code: string;
   role: DuelRole;
   playerName: string;
+  playerAvatarId?: string;
   questionPool: ArenaQuestion[];
   onExit: () => void;
   /** Leave the arena to the home screen (result screen "Back": rewards fly into the HUD there). */
@@ -137,7 +138,7 @@ function LeaveBattleModal({ onStay, onLeave }: { onStay: () => void; onLeave: ()
   );
 }
 
-export default function FriendDuel({ code, role, playerName, questionPool, onExit, onExitToHome, onMatchEnd }: FriendDuelProps) {
+export default function FriendDuel({ code, role, playerName, playerAvatarId, questionPool, onExit, onExitToHome, onMatchEnd }: FriendDuelProps) {
   const { t } = useTranslation();
   const { me, state, myScore, opponentScore, answer, requestRematch, cancelRematch, declineRematch, leave } = useFriendDuel({
     code,
@@ -336,6 +337,7 @@ export default function FriendDuel({ code, role, playerName, questionPool, onExi
         <DuelResultScreen
           friend={friend}
           youLabel={youLabel}
+          playerAvatarId={playerAvatarId}
           myScore={myScore}
           opponentScore={opponentScore}
           matchId={state.matchId}
@@ -404,7 +406,8 @@ export default function FriendDuel({ code, role, playerName, questionPool, onExi
     name: youLabel,
     score: myScore,
     tone: 'blue',
-    avatarUrl: '/avatar.webp',
+    avatarId: playerAvatarId,
+    avatarUrl: playerAvatarId ? undefined : '/avatar.webp',
     extra: <PointDots score={myScore} tone="blue" />,
   };
   const hudOpp: HudPlayer = {

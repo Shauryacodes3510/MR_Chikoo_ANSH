@@ -1651,6 +1651,7 @@ function AppContent() {
                 name: usernameRef.current || currentProfile?.username || entry.name,
                 xp: currentWeeklyXp,
                 weekly_xp: currentWeeklyXp,
+                avatar: currentProfile?.avatar_id || entry.avatar || selectedAvatarId,
                 isCurrentUser: true,
               };
             }
@@ -1668,6 +1669,7 @@ function AppContent() {
               name: currentProfile?.username || usernameRef.current || sessionUser.split('@')[0],
               xp: currentWeeklyXp,
               weekly_xp: currentWeeklyXp,
+              avatar: currentProfile?.avatar_id || selectedAvatarId,
               rank: mapped.length + 1,
               isCurrentUser: true,
               joinedDate: Date.now()
@@ -3305,7 +3307,7 @@ function AppContent() {
             className="flex-1 flex flex-col h-full bg-transparent overflow-hidden"
           >
             <Suspense fallback={<ChikooReachingLoader />}>
-              <ArenaPage onBack={() => setView('home')} playerName={username} onInMatchChange={setArenaInMatch} />
+              <ArenaPage onBack={() => setView('home')} playerName={username} playerAvatarId={selectedAvatarId} onInMatchChange={setArenaInMatch} />
             </Suspense>
           </motion.div>
         );
