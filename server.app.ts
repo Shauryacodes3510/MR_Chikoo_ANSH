@@ -1439,33 +1439,74 @@ Strict Requirements:
       // weekly_xp resets lazily (on the next claim), so rows from earlier weeks count as 0.
       const currentWeek = getISTWeekStart();
 
-      // Sanitize each row: assign sequential rank and safe synthetic public ID
-      const sanitizedLeaderboard = (data || []).map((row: any, index: number) => {
-        const weeklyXp = String(row.weekly_xp_week ?? '').slice(0, 10) === currentWeek
-          ? Number(row.weekly_xp ?? 0)
-          : 0;
-        let safeName = (row.username || '').trim();
-        // If the username contains '@' or looks like an email, mask it to prevent PII exposure
-        if (!safeName || safeName.includes('@')) {
-          safeName = `Explorer_${index + 1}`;
+      // Fetch active weekly demo competitors (gracefully empty if migration not yet applied)
+      let demoRows: any[] = [];
+      try {
+        const { data: demos, error: demoErr } = await client
+          .from("leaderboard_demo_users")
+          .select("id, username, avatar_id, streak, weekly_xp, weekly_xp_week, updated_at")
+          .eq("is_active", true)
+          .eq("weekly_xp_week", currentWeek)
+          .order("weekly_xp", { ascending: false })
+          .limit(50);
+        if (!demoErr && Array.isArray(demos)) {
+          demoRows = demos;
         }
+      } catch {
+        // Ignore if table doesn't exist yet
+      }
 
-        return {
-          rank: index + 1,
-          id: `player_${index + 1}`,
-          username: safeName,
-          name: safeName,
-          xp: weeklyXp,
-          gems: Number(row.gems ?? 0),
-          weekly_xp: weeklyXp,
-          weekly_xp_week: row.weekly_xp_week ?? null,
-          streak: Number(row.streak ?? 0),
-          energy: Number(row.energy ?? 5),
-          avatar_id: row.avatar_id || 'user',
-          theme_id: row.theme_id || 'blue',
-          created_at: row.created_at || new Date().toISOString()
-        };
-      });
+      // Sanitize real player rows (only active current-week earners compete on the weekly board)
+      const realEntries = (data || [])
+        .map((row: any, index: number) => {
+          const weeklyXp = String(row.weekly_xp_week ?? '').slice(0, 10) === currentWeek
+            ? Number(row.weekly_xp ?? 0)
+            : 0;
+          let safeName = (row.username || '').trim();
+          // If the username contains '@' or looks like an email, mask it to prevent PII exposure
+          if (!safeName || safeName.includes('@')) {
+            safeName = `Explorer_${index + 1}`;
+          }
+
+          return {
+            id: `player_${index + 1}`,
+            username: safeName,
+            name: safeName,
+            xp: weeklyXp,
+            gems: Number(row.gems ?? 0),
+            weekly_xp: weeklyXp,
+            weekly_xp_week: row.weekly_xp_week ?? null,
+            streak: Number(row.streak ?? 0),
+            energy: Number(row.energy ?? 5),
+            avatar_id: row.avatar_id || 'user',
+            theme_id: row.theme_id || 'blue',
+            created_at: row.created_at || new Date().toISOString()
+          };
+        })
+        .filter((entry: any) => entry.weekly_xp > 0);
+
+      const demoEntries = demoRows.map((row: any, index: number) => ({
+        id: row.id || `demo_${index + 1}`,
+        username: row.username || `Explorer_${index + 1}`,
+        name: row.username || `Explorer_${index + 1}`,
+        xp: Number(row.weekly_xp ?? 0),
+        gems: 0,
+        weekly_xp: Number(row.weekly_xp ?? 0),
+        weekly_xp_week: row.weekly_xp_week ?? currentWeek,
+        streak: Number(row.streak ?? 1),
+        energy: 5,
+        avatar_id: row.avatar_id || 'user',
+        theme_id: 'blue',
+        created_at: row.updated_at || new Date().toISOString()
+      }));
+
+      const sanitizedLeaderboard = [...realEntries, ...demoEntries]
+        .sort((a: any, b: any) => (b.weekly_xp - a.weekly_xp) || (b.streak - a.streak) || a.name.localeCompare(b.name))
+        .slice(0, 100)
+        .map((entry: any, index: number) => ({
+          ...entry,
+          rank: index + 1
+        }));
 
       return res.json({
         success: true,
