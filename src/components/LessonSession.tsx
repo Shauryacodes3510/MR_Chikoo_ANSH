@@ -2296,7 +2296,7 @@ export default function LessonSession({
   return (
     <div 
       onPointerDownCapture={() => soundManager.resumeLessonMusic()}
-      className="absolute inset-0 z-[400] bg-white dark:bg-[#191919] flex flex-col text-slate-800 dark:text-slate-100"
+      className="absolute inset-0 z-[400] bg-slate-50 dark:bg-[#141720] flex flex-col text-slate-800 dark:text-slate-100"
     >
       <CloudTransition
         isActive={isTransitioning}
@@ -2542,15 +2542,15 @@ export default function LessonSession({
                     />
                   </motion.div>
 
-                  {/* Right Side Question Speech Bubble (Onboarding Style - High Contrast in Dark & Light) */}
+                  {/* Right Side Question Speech Bubble (Distinct Sky Prompt Theme in Dark & Light) */}
                   <motion.div 
                     initial={{ opacity: 0, x: 12, scale: 0.95 }}
                     animate={{ opacity: 1, x: 0, scale: 1 }}
                     transition={{ duration: 0.22, ease: "easeOut" }}
-                    className="flex-1 bg-white dark:bg-[#242424] border-2 border-slate-200 dark:border-slate-700/80 rounded-[1.75rem] p-5 sm:p-6 shadow-sm relative text-left min-h-[6rem] flex flex-col justify-center"
+                    className="flex-1 bg-sky-50/95 dark:bg-[#1d273b] border-2 border-sky-200 dark:border-sky-500/35 rounded-[1.75rem] p-5 sm:p-6 shadow-sm relative text-left min-h-[6rem] flex flex-col justify-center"
                   >
                     {/* Speech bubble tail pointing LEFT to Chikoo */}
-                    <div className="absolute -left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 bg-white dark:bg-[#242424] border-b-2 border-l-2 border-slate-200 dark:border-slate-700/80 transform rotate-45" />
+                    <div className="absolute -left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 bg-sky-50/95 dark:bg-[#1d273b] border-b-2 border-l-2 border-sky-200 dark:border-sky-500/35 transform rotate-45" />
 
                     <div className="flex items-center justify-between gap-3 relative z-10">
                       <h2 className="text-lg sm:text-xl md:text-2xl font-black text-slate-900 dark:text-white leading-snug tracking-tight text-left flex-1">
