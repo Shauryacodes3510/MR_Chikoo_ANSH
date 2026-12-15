@@ -35,6 +35,19 @@ import { redis, CACHE_TTL } from "./src/lib/redis";
 import { getISTWeekStart } from "./src/lib/questConfig";
 import { logProductionError } from "./src/lib/errorUtils";
 import { createAiRateLimiter } from "./src/lib/aiRateLimit";
+import multer from "multer";
+import { getBrainStatus } from "./server/chikoo/brain";
+import {
+  getEffectiveCompiledBrain,
+  getAdminBrainState,
+  publishAdminBrain,
+  rollbackAdminBrain,
+} from "./server/chikoo/brainDb";
+import { runTurn, type TurnEvent } from "./server/chikoo/turn";
+import { makeGeminiGenerate } from "./server/chikoo/gemini";
+import { runTts, AudioCache } from "./server/chikoo/tts";
+import { makeGeminiTts } from "./server/chikoo/ttsClient";
+import { InMemoryDailyCounter } from "./server/chikoo/dailyCap";
 
 // App SEO. The app is served on two hosts:
 //  - mrchikoo.com: the web/ (Next.js) service proxies app routes (/signup, /test, /app, /api, ...)
@@ -343,6 +356,7 @@ async function startServer() {
         return deny('is_admin_false', `uid=${user.id}`);
       }
 
+      (req as any).adminUserId = user.id;
       return true;
     } catch (authErr) {
       console.warn("[isAdmin] Supabase auth check exception:", authErr);
@@ -2443,6 +2457,160 @@ Each question must have exactly 4 choices and 1 correct answer string. Provide a
     } catch (err: any) {
       res.status(500).json({ error: err.message || "Failed to process lesson generation." });
     }
+  });
+
+  // =========================================================================
+  // CHIKOO TALK (P1/P2/P3): brain status, streaming turn, and TTS
+  // =========================================================================
+  const chikooUpload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 600 * 1024, files: 1 } });
+  const chikooTurnCounter = new InMemoryDailyCounter();
+  const chikooTtsCounter = new InMemoryDailyCounter();
+  const chikooTtsAudioCache = new AudioCache(64 * 1024 * 1024);
+
+  async function resolveChikooUserId(req: express.Request): Promise<string> {
+    const authHeader = req.headers.authorization;
+    if (authHeader && authHeader.startsWith("Bearer ")) {
+      const token = authHeader.replace(/^Bearer\s+/i, "").trim();
+      const client = getSupabaseServer();
+      if (client && token) {
+        try {
+          const { data: { user } } = await client.auth.getUser(token);
+          if (user?.id) return user.id;
+        } catch {
+          // Fall back to hashed IP below
+        }
+      }
+    }
+    return `ip:${getNormalizedIpHash(req)}`;
+  }
+
+  app.get("/api/chikoo/brain/status", async (req, res) => {
+    if (!(await isAdmin(req))) {
+      return res.status(403).json({ success: false, error: "Unauthorized: Admin access required" });
+    }
+    try {
+      res.json(await getBrainStatus());
+    } catch (e) {
+      res.status(500).json({ error: "brain status failed" });
+    }
+  });
+
+  app.get("/api/admin/chikoo/brain", async (_req, res) => {
+    try {
+      res.json(await getAdminBrainState(getSupabaseServer()));
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || "Failed to load Chikoo brain" });
+    }
+  });
+
+  app.post("/api/admin/chikoo/brain/publish", express.json({ limit: "2mb" }), async (req, res) => {
+    try {
+      const userId: string | null = (req as any).adminUserId ?? null;
+      const r = await publishAdminBrain(getSupabaseServer(), req.body?.files, req.body?.summary, userId);
+      if (!r.ok) {
+        return res.status(r.status).json({ error: r.error, errors: r.errors });
+      }
+      res.json({ ok: true, version: r.version, compiled: r.compiled });
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || "Failed to publish Chikoo brain" });
+    }
+  });
+
+  app.post("/api/admin/chikoo/brain/rollback", express.json({ limit: "16kb" }), async (req, res) => {
+    try {
+      const userId: string | null = (req as any).adminUserId ?? null;
+      const version = Number(req.body?.version);
+      const r = await rollbackAdminBrain(getSupabaseServer(), version, userId);
+      if (!r.ok) {
+        return res.status(r.status).json({ error: r.error, errors: r.errors });
+      }
+      res.json({ ok: true, version: r.version, compiled: r.compiled });
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || "Failed to rollback Chikoo brain" });
+    }
+  });
+
+  app.post("/api/chikoo/turn", chikooUpload.single("audio"), async (req, res) => {
+    if (!(await checkAiRateLimitAndAuth(req, res))) return;
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+      return res.status(500).json({ error: "GEMINI_API_KEY environment variable is missing." });
+    }
+
+    const userId = await resolveChikooUserId(req);
+    const ac = new AbortController();
+    res.on("close", () => { if (!res.writableEnded) ac.abort(); });
+
+    let started = false;
+    const emit = (e: TurnEvent) => {
+      if (!started) {
+        started = true;
+        res.status(200).set({
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "Cache-Control": "no-cache, no-transform",
+          Connection: "keep-alive",
+          "X-Accel-Buffering": "no",
+        });
+        res.flushHeaders();
+      }
+      res.write(`event: ${e.event}\ndata: ${JSON.stringify(e.data)}\n\n`);
+    };
+
+    try {
+      const brain = await getEffectiveCompiledBrain(getSupabaseServer());
+      const r = await runTurn(
+        {
+          userId,
+          audio: req.file?.buffer,
+          mimeType: req.file?.mimetype,
+          text: typeof req.body?.text === "string" ? req.body.text : undefined,
+          stateRaw: req.body?.state,
+          brain,
+          signal: ac.signal,
+          emit,
+        },
+        {
+          generate: makeGeminiGenerate({ apiKey }),
+          counter: chikooTurnCounter,
+          log: (e: Record<string, unknown>) => console.log(JSON.stringify(e)),
+        },
+      );
+      if (!r.ok) return res.status(r.status).json({ error: r.error });
+      res.end();
+    } catch (err: any) {
+      if (!started) {
+        return res.status(500).json({ error: err?.message || "chikoo turn failed" });
+      }
+      res.end();
+    }
+  });
+
+  app.post("/api/chikoo/tts", express.json({ limit: "4kb" }), async (req, res) => {
+    if (!(await checkAiRateLimitAndAuth(req, res))) return;
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+      return res.status(500).json({ error: "GEMINI_API_KEY environment variable is missing." });
+    }
+
+    const userId = await resolveChikooUserId(req);
+    const r = await runTts(
+      { userId, text: req.body?.text, emotion: req.body?.emotion },
+      {
+        synth: makeGeminiTts({ apiKey }),
+        cache: chikooTtsAudioCache,
+        counter: chikooTtsCounter,
+        dailyCap: 1200,
+        voice: "Puck",
+        models: { primary: "gemini-3.1-flash-tts-preview", fallback: "gemini-3.8-flash-tts" },
+        log: (e: Record<string, unknown>) => console.log(JSON.stringify(e)),
+      },
+    );
+    if (!r.ok) return res.status(r.status).json({ error: r.error });
+    res.status(200).set({
+      "Content-Type": "audio/wav",
+      "Content-Length": String(r.wav.length),
+      "Cache-Control": "private, max-age=3600",
+    }).end(r.wav);
   });
 
   // API router for generating micro explanations with Chikoo
@@ -5091,8 +5259,15 @@ Return your response as a JSON object with a single "messages" field which is an
   // Global Error Handler for API routes
   app.use((err: any, req: express.Request, res: express.Response, next: express.NextFunction) => {
     if (req.path.startsWith('/api') || req.originalUrl.startsWith('/api')) {
-      console.error(`[API 500 Uncaught] Error on ${req.method} ${req.originalUrl}:`, err);
       res.setHeader('Content-Type', 'application/json');
+      if (err?.code === 'LIMIT_FILE_SIZE') {
+        return res.status(413).json({
+          error: "Uploaded file too large",
+          status: 413,
+          path: req.originalUrl
+        });
+      }
+      console.error(`[API 500 Uncaught] Error on ${req.method} ${req.originalUrl}:`, err);
       return res.status(500).json({
         error: err.message || "Internal Server Error",
         status: 500,

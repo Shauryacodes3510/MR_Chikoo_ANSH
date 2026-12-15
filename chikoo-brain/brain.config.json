@@ -1,0 +1,13 @@
+{
+  "models": {
+    "turn": "gemini-3.5-flash-lite",
+    "tts": "gemini-3.1-flash-tts-preview",
+    "ttsFallback": "gemini-3.8-flash-tts"
+  },
+  "limits": {
+    "maxWords": 45,
+    "maxReexplains": 2,
+    "dailyTurnCap": 200,
+    "maxBrainTokens": 30000
+  }
+}

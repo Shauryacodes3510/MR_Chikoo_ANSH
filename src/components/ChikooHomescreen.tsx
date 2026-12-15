@@ -21,6 +21,7 @@ import { useTranslation } from '../lib/translation/TranslationContext';
 import { biomeChannel } from '../lib/biomeChannel';
 // @ts-ignore
 import { UnitDivider, getUnitHeaderTheme } from './map/unitWorlds';
+import ChikooEntryButton from './ChikooEntryButton';
 import { getBiomeImage, getBiomeImagesArray, getModuleBiomeImage, preloadNextBiomes, PUBLIC_BIOME_FALLBACKS, getUnitChikooImage, ALL_BIOME_IMAGES } from '../lib/biomeImages';
 import { prefetchLesson, whenIdle } from '../lib/lessonPrefetch';
 import { getActiveLessonIdx } from '../lib/lessonProgress';
@@ -1720,6 +1721,10 @@ function ChikooHomescreen({
         </div>
           );
         })()}
+      </div>
+
+      <div className="px-4 pt-2 flex justify-end empty:hidden">
+        <ChikooEntryButton />
       </div>
 
       {visibleUnitNotes && (

@@ -32,6 +32,7 @@ import { HierarchyExplorer } from '../features/admin/hierarchy';
 import SchoolTestsPanel from '../features/admin/components/SchoolTestsPanel';
 import { OutlineMap, MobileStudioNav, CurriculumStudio, useCurriculumStudio, useScreenForm } from '../features/admin/curriculum';
 import { CopilotPanel } from '../features/admin/curriculum/copilot';
+import ChikooBrainEditor from './admin/ChikooBrainEditor';
 import { 
   supabase,
   isSupabaseConfigured, 
@@ -2025,7 +2026,7 @@ export default function AdminPanel({ onClose, currentUserEmail, isDbAdmin, onPro
   };
   
   // Tab within the workspace
-  const [activeTab, setActiveTab] = useState<'manage' | 'worlds' | 'lessons' | 'modules' | 'challenges' | 'curriculum-json' | 'ai-generator' | 'ai-copilot' | 'practice-arena' | 'celebrations' | 'users-list' | 'rewards-manager' | 'student-intelligence' | 'organizations' | 'schools' | 'school-tests' | 'bulk-narrations' | 'explanation-audio-manager'>('manage');
+  const [activeTab, setActiveTab] = useState<'manage' | 'worlds' | 'lessons' | 'modules' | 'challenges' | 'curriculum-json' | 'ai-generator' | 'ai-copilot' | 'chikoo-brain' | 'practice-arena' | 'celebrations' | 'users-list' | 'rewards-manager' | 'student-intelligence' | 'organizations' | 'schools' | 'school-tests' | 'bulk-narrations' | 'explanation-audio-manager'>('manage');
   const [mobileNavTab, setMobileNavTab] = useState<'home' | 'lessons' | 'create' | 'analytics' | 'settings'>('home');
   const [screenEditorTab, setScreenEditorTab] = useState<'content' | 'config' | 'mascot' | 'simulator'>('content');
   const [showMobileProfileDrawer, setShowMobileProfileDrawer] = useState(false);
@@ -4696,6 +4697,22 @@ export default function AdminPanel({ onClose, currentUserEmail, isDbAdmin, onPro
               type="button"
               onClick={() => {
                 soundManager.play('click');
+                setActiveTab('chikoo-brain');
+              }}
+              className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-bold transition-all ${
+                activeTab === 'chikoo-brain'
+                  ? 'bg-indigo-50 text-indigo-700 font-extrabold shadow-3xs'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+              }`}
+            >
+              <Brain size={16} className={activeTab === 'chikoo-brain' ? 'text-indigo-600' : 'text-slate-400'} />
+              <span className="truncate flex-1 text-left">Chikoo Brain</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                soundManager.play('click');
                 setActiveTab('worlds');
                 loadAdminWorlds();
               }}
@@ -6492,6 +6509,10 @@ export default function AdminPanel({ onClose, currentUserEmail, isDbAdmin, onPro
 
           {activeTab === 'celebrations' && (
             <CelebrationCenter />
+          )}
+
+          {activeTab === 'chikoo-brain' && (
+            <ChikooBrainEditor />
           )}
 
           {/* TAB AI-COPILOT: chat assistant for the selected unit/lesson/screen (Ask mode, read-only) */}
