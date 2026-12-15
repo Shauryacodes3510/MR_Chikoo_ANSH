@@ -1,98 +1,99 @@
-// Chikoo Talk — P4: pure logic for the /chikoo page (state machine, mascot frames, labels, feature flag).
-// No React, no DOM => unit-testable. P5 (useChikooTalk) drives talkReducer with real events.
+// Chikoo Talk v2 — pure logic for /chikoo (state machine, mascot frames, labels, audio helpers).
+// No React, no DOM => unit-testable.
 
 export type TalkState = 'muted' | 'listening' | 'thinking' | 'speaking';
 export type TalkEmotion = 'neutral' | 'sarcastic' | 'wink' | 'shock';
 
+/** `mic` on the "turn is over" events says where to go back to: listening (mic on) or muted (mic off). */
 export type TalkEvent =
-  | { type: 'TOGGLE_MUTE' }
-  | { type: 'TURN_SENT' } // student finished speaking, request sent
-  | { type: 'FIRST_AUDIO' } // first Chikoo audio starts playing
-  | { type: 'AUDIO_DONE' } // last sentence finished
-  | { type: 'INTERRUPT' } // barge-in (student spoke while Chikoo talked / was thinking)
-  | { type: 'ERROR' };
+  | { type: 'MIC_ON' }
+  | { type: 'MIC_OFF' }
+  | { type: 'TURN_SENT' } // student finished speaking (or typed), request sent
+  | { type: 'FIRST_AUDIO' } // Chikoo's voice starts playing
+  | { type: 'AUDIO_DONE'; mic?: boolean } // voice finished
+  | { type: 'INTERRUPT'; mic?: boolean } // student spoke / tapped while Chikoo was thinking or talking
+  | { type: 'ERROR'; mic?: boolean };
 
-/** muted -> listening -> thinking -> speaking -> listening. Mute wins from anywhere. Invalid events are ignored. */
+/** muted/listening -> thinking -> speaking -> listening (or muted if the mic is off). Invalid events are ignored. */
 export function talkReducer(state: TalkState, ev: TalkEvent): TalkState {
+  const back: TalkState = 'mic' in ev && ev.mic === false ? 'muted' : 'listening';
   switch (ev.type) {
-    case 'TOGGLE_MUTE':
-      return state === 'muted' ? 'listening' : 'muted';
+    case 'MIC_ON':
+      return state === 'muted' ? 'listening' : state;
+    case 'MIC_OFF':
+      return 'muted';
     case 'TURN_SENT':
-      return state === 'listening' ? 'thinking' : state;
+      return state === 'listening' || state === 'muted' ? 'thinking' : state;
     case 'FIRST_AUDIO':
       return state === 'thinking' ? 'speaking' : state;
     case 'AUDIO_DONE':
-      return state === 'speaking' ? 'listening' : state;
+      return state === 'speaking' ? back : state;
     case 'INTERRUPT':
-      return state === 'speaking' || state === 'thinking' ? 'listening' : state;
     case 'ERROR':
-      return state === 'thinking' || state === 'speaking' ? 'listening' : state;
+      return state === 'speaking' || state === 'thinking' ? back : state;
     default:
       return state;
   }
 }
 
-// ---- mascot frames (files already in public/mascot/) ----
+// ---- mascot frames (public/mascot/*.webp) ----
 export const MASCOT_FRAMES = [
   'still', 'talk1', 'talk2', 'sarcastic', 'wink', 'shock', 'hand_on_head1', 'hand_on_head2',
 ] as const;
 export type MascotFrame = (typeof MASCOT_FRAMES)[number];
 
-export const MASCOT_BASE = '/mascot/';
-export const MASCOT_EXT = 'webp'; // <- VERIFY against the real files in public/mascot/ (png / webp / svg)
-
 export function frameUrl(f: MascotFrame): string {
-  return `${MASCOT_BASE}${f}.${MASCOT_EXT}`;
+  return `/mascot/${f}.webp`;
 }
 
 export function pickFrame(o: {
   state: TalkState;
   emotion: TalkEmotion;
-  /** true for a short moment after a new sentence with an emotion starts */
+  /** true for a short moment when Chikoo starts a reply with a non-neutral mood */
   emotionActive: boolean;
-  /** alternates every N ms while thinking/speaking */
+  /** speaking: mouth open (from voice loudness). thinking: alternate frame. */
+  mouthOpen: boolean;
   tick: number;
   reducedMotion: boolean;
 }): MascotFrame {
-  const odd = o.tick % 2 === 1;
   switch (o.state) {
     case 'thinking':
-      return o.reducedMotion ? 'hand_on_head1' : odd ? 'hand_on_head2' : 'hand_on_head1';
+      return o.reducedMotion || o.tick % 2 === 0 ? 'hand_on_head1' : 'hand_on_head2';
     case 'speaking':
       if (o.emotionActive && o.emotion !== 'neutral') return o.emotion;
-      return o.reducedMotion ? 'talk1' : odd ? 'talk2' : 'talk1';
+      if (o.reducedMotion) return 'talk1';
+      return o.mouthOpen ? 'talk2' : 'talk1';
     default:
       return 'still';
   }
 }
 
-// ---- labels (Hinglish, shown as visible text so state never depends on colour/animation alone) ----
+export const EMOTION_HOLD_MS = 900;
+
+// ---- labels (visible text, so state never depends on colour/animation alone) ----
 export function statusText(s: TalkState): string {
   switch (s) {
     case 'muted': return 'Mic band hai';
-    case 'listening': return 'Chikoo sun raha hai';
-    case 'thinking': return 'Chikoo soch raha hai...';
+    case 'listening': return 'Bol, sun raha hoon';
+    case 'thinking': return 'Soch raha hoon...';
     case 'speaking': return 'Chikoo bol raha hai';
   }
 }
 
-export function muteButtonLabel(s: TalkState): string {
-  return s === 'muted' ? 'Mic chalu karo' : 'Mic band karo';
+export function muteButtonLabel(micOn: boolean): string {
+  return micOn ? 'Mic band karo' : 'Mic chalu karo';
 }
 
 export function hintText(s: TalkState): string {
   switch (s) {
-    case 'muted': return 'Tap karo aur Chikoo se baat karo';
-    case 'listening': return 'Bolo, Chikoo sun raha hai';
-    case 'thinking': return 'Ek second...';
-    case 'speaking': return 'Beech mein bolo toh Chikoo ruk jayega';
+    case 'muted': return 'Mic dabao aur Chikoo se kuch bhi puchho';
+    case 'listening': return 'Jaise "AI kya hota hai?"';
+    case 'thinking': return 'Chikoo pe tap karo toh ruk jayega';
+    case 'speaking': return 'Beech mein bolo ya Chikoo pe tap karo, ruk jayega';
   }
 }
 
-export const FLAP_MS = { thinking: 600, speaking: 150 } as const;
-export const EMOTION_HOLD_MS = 800;
-
-// ---- feature flag: keeps the entry button hidden for real students until P9 ----
+// ---- feature flag: entry button on Home stays hidden for students until launch ----
 export const CHIKOO_TALK_FLAG_KEY = 'chikoo_talk_enabled';
 export function isChikooTalkEnabled(): boolean {
   try {
@@ -104,4 +105,57 @@ export function isChikooTalkEnabled(): boolean {
   } catch {
     return false;
   }
+}
+
+// ---- audio helpers ----
+export function rms(samples: Float32Array): number {
+  let sum = 0;
+  for (let i = 0; i < samples.length; i++) sum += samples[i] * samples[i];
+  return Math.sqrt(sum / (samples.length || 1));
+}
+
+/** Average-downsample mono Float32 audio (e.g. 48000 -> 16000). */
+export function downsample(input: Float32Array, fromRate: number, toRate: number): Float32Array {
+  if (toRate >= fromRate) return input;
+  const ratio = fromRate / toRate;
+  const out = new Float32Array(Math.floor(input.length / ratio));
+  for (let i = 0; i < out.length; i++) {
+    const start = Math.floor(i * ratio);
+    const end = Math.min(input.length, Math.floor((i + 1) * ratio));
+    let s = 0;
+    for (let j = start; j < end; j++) s += input[j];
+    out[i] = s / Math.max(1, end - start);
+  }
+  return out;
+}
+
+/** 16-bit PCM mono WAV. */
+export function encodeWav(samples: Float32Array, rate: number): ArrayBuffer {
+  const buf = new ArrayBuffer(44 + samples.length * 2);
+  const v = new DataView(buf);
+  const str = (o: number, s: string) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  str(0, 'RIFF'); v.setUint32(4, 36 + samples.length * 2, true); str(8, 'WAVE');
+  str(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  str(36, 'data'); v.setUint32(40, samples.length * 2, true);
+  for (let i = 0; i < samples.length; i++) {
+    const x = Math.max(-1, Math.min(1, samples[i]));
+    v.setInt16(44 + i * 2, x < 0 ? x * 0x8000 : x * 0x7fff, true);
+  }
+  return buf;
+}
+
+/** s16le bytes -> Float32. Returns leftover odd byte (network chunks can split a sample). */
+export function pcm16ToFloat(bytes: Uint8Array, carry: Uint8Array | null): { samples: Float32Array; carry: Uint8Array | null } {
+  let data = bytes;
+  if (carry && carry.length) {
+    data = new Uint8Array(carry.length + bytes.length);
+    data.set(carry, 0);
+    data.set(bytes, carry.length);
+  }
+  const n = Math.floor(data.length / 2);
+  const samples = new Float32Array(n);
+  const v = new DataView(data.buffer, data.byteOffset, n * 2);
+  for (let i = 0; i < n; i++) samples[i] = v.getInt16(i * 2, true) / 0x8000;
+  return { samples, carry: data.length % 2 ? data.slice(n * 2) : null };
 }

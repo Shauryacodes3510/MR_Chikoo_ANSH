@@ -36,17 +36,13 @@ import { getISTWeekStart } from "./src/lib/questConfig";
 import { logProductionError } from "./src/lib/errorUtils";
 import { createAiRateLimiter } from "./src/lib/aiRateLimit";
 import multer from "multer";
-import { getBrainStatus } from "./server/chikoo/brain";
+import { loadBrain as loadChikooBrain } from "./server/chikoo/brain";
 import {
-  getEffectiveCompiledBrain,
-  getAdminBrainState,
-  publishAdminBrain,
-  rollbackAdminBrain,
-} from "./server/chikoo/brainDb";
-import { runTurn, type TurnEvent } from "./server/chikoo/turn";
-import { makeGeminiGenerate } from "./server/chikoo/gemini";
-import { runTts, AudioCache } from "./server/chikoo/tts";
-import { makeGeminiTts } from "./server/chikoo/ttsClient";
+  askBrain as askChikooBrain,
+  parseHistory as parseChikooHistory,
+  streamVoiceWithFallback as streamChikooVoice,
+  wavSeconds as chikooWavSeconds,
+} from "./server/chikoo/talk";
 import { InMemoryDailyCounter } from "./server/chikoo/dailyCap";
 
 // App SEO. The app is served on two hosts:
@@ -2460,12 +2456,10 @@ Each question must have exactly 4 choices and 1 correct answer string. Provide a
   });
 
   // =========================================================================
-  // CHIKOO TALK (P1/P2/P3): brain status, streaming turn, and TTS
+  // CHIKOO TALK v2 (docs/CHIKOO_TALK_V2.md): brain from chikoo-brain/, one turn = brain + streamed voice
   // =========================================================================
-  const chikooUpload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 600 * 1024, files: 1 } });
+  const chikooUpload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 1024 * 1024, files: 1 } });
   const chikooTurnCounter = new InMemoryDailyCounter();
-  const chikooTtsCounter = new InMemoryDailyCounter();
-  const chikooTtsAudioCache = new AudioCache(64 * 1024 * 1024);
 
   async function resolveChikooUserId(req: express.Request): Promise<string> {
     const authHeader = req.headers.authorization;
@@ -2484,133 +2478,114 @@ Each question must have exactly 4 choices and 1 correct answer string. Provide a
     return `ip:${getNormalizedIpHash(req)}`;
   }
 
-  app.get("/api/chikoo/brain/status", async (req, res) => {
+  app.get("/api/chikoo/brain", async (req, res) => {
     if (!(await isAdmin(req))) {
       return res.status(403).json({ success: false, error: "Unauthorized: Admin access required" });
     }
     try {
-      res.json(await getBrainStatus());
-    } catch (e) {
-      res.status(500).json({ error: "brain status failed" });
+      const b = await loadChikooBrain({ force: true });
+      res.json({ hash: b.hash, tokenEstimate: b.tokenEstimate, files: b.files, warnings: b.warnings, config: b.config });
+    } catch (e: any) {
+      res.status(500).json({ error: e?.message || "brain load failed" });
     }
   });
 
-  app.get("/api/admin/chikoo/brain", async (_req, res) => {
-    try {
-      res.json(await getAdminBrainState(getSupabaseServer()));
-    } catch (err: any) {
-      res.status(500).json({ error: err?.message || "Failed to load Chikoo brain" });
-    }
-  });
-
-  app.post("/api/admin/chikoo/brain/publish", express.json({ limit: "2mb" }), async (req, res) => {
-    try {
-      const userId: string | null = (req as any).adminUserId ?? null;
-      const r = await publishAdminBrain(getSupabaseServer(), req.body?.files, req.body?.summary, userId);
-      if (!r.ok) {
-        return res.status(r.status).json({ error: r.error, errors: r.errors });
-      }
-      res.json({ ok: true, version: r.version, compiled: r.compiled });
-    } catch (err: any) {
-      res.status(500).json({ error: err?.message || "Failed to publish Chikoo brain" });
-    }
-  });
-
-  app.post("/api/admin/chikoo/brain/rollback", express.json({ limit: "16kb" }), async (req, res) => {
-    try {
-      const userId: string | null = (req as any).adminUserId ?? null;
-      const version = Number(req.body?.version);
-      const r = await rollbackAdminBrain(getSupabaseServer(), version, userId);
-      if (!r.ok) {
-        return res.status(r.status).json({ error: r.error, errors: r.errors });
-      }
-      res.json({ ok: true, version: r.version, compiled: r.compiled });
-    } catch (err: any) {
-      res.status(500).json({ error: err?.message || "Failed to rollback Chikoo brain" });
-    }
-  });
-
-  app.post("/api/chikoo/turn", chikooUpload.single("audio"), async (req, res) => {
+  app.post("/api/chikoo/talk", chikooUpload.single("audio"), async (req, res) => {
     if (!(await checkAiRateLimitAndAuth(req, res))) return;
     const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) {
-      return res.status(500).json({ error: "GEMINI_API_KEY environment variable is missing." });
-    }
+    if (!apiKey) return res.status(500).json({ error: "GEMINI_API_KEY environment variable is missing." });
 
-    const userId = await resolveChikooUserId(req);
+    const t0 = Date.now();
+    const log = (e: Record<string, unknown>) => console.log(JSON.stringify({ evt: "chikoo_talk", ...e }));
     const ac = new AbortController();
     res.on("close", () => { if (!res.writableEnded) ac.abort(); });
 
-    let started = false;
-    const emit = (e: TurnEvent) => {
-      if (!started) {
-        started = true;
-        res.status(200).set({
-          "Content-Type": "text/event-stream; charset=utf-8",
-          "Cache-Control": "no-cache, no-transform",
-          Connection: "keep-alive",
-          "X-Accel-Buffering": "no",
-        });
-        res.flushHeaders();
-      }
-      res.write(`event: ${e.event}\ndata: ${JSON.stringify(e.data)}\n\n`);
-    };
-
+    let brain;
     try {
-      const brain = await getEffectiveCompiledBrain(getSupabaseServer());
-      const r = await runTurn(
-        {
-          userId,
-          audio: req.file?.buffer,
-          mimeType: req.file?.mimetype,
-          text: typeof req.body?.text === "string" ? req.body.text : undefined,
-          stateRaw: req.body?.state,
-          brain,
-          signal: ac.signal,
-          emit,
-        },
-        {
-          generate: makeGeminiGenerate({ apiKey }),
-          counter: chikooTurnCounter,
-          log: (e: Record<string, unknown>) => console.log(JSON.stringify(e)),
-        },
-      );
-      if (!r.ok) return res.status(r.status).json({ error: r.error });
-      res.end();
-    } catch (err: any) {
-      if (!started) {
-        return res.status(500).json({ error: err?.message || "chikoo turn failed" });
-      }
-      res.end();
+      brain = await loadChikooBrain();
+    } catch (e: any) {
+      log({ error: "brain_load", msg: e?.message });
+      return res.status(503).json({ error: "Chikoo ka brain load nahi hua" });
     }
-  });
+    const { limits } = brain.config;
 
-  app.post("/api/chikoo/tts", express.json({ limit: "4kb" }), async (req, res) => {
-    if (!(await checkAiRateLimitAndAuth(req, res))) return;
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) {
-      return res.status(500).json({ error: "GEMINI_API_KEY environment variable is missing." });
+    const file = req.file;
+    const typed = typeof req.body?.text === "string" ? req.body.text.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 400) : "";
+    let audio: { mimeType: string; data: Buffer } | undefined;
+    if (file) {
+      const secs = chikooWavSeconds(file.buffer);
+      if (secs === null) return res.status(400).json({ error: "audio must be WAV" });
+      if (secs < 0.2) return res.status(400).json({ error: "audio too short" });
+      if (secs > limits.maxUtteranceSeconds + 1) return res.status(400).json({ error: "audio too long" });
+      audio = { mimeType: "audio/wav", data: file.buffer };
+    } else if (!typed) {
+      return res.status(400).json({ error: "audio or text required" });
     }
+    const history = parseChikooHistory(req.body?.history, limits.historyTurns);
 
     const userId = await resolveChikooUserId(req);
-    const r = await runTts(
-      { userId, text: req.body?.text, emotion: req.body?.emotion },
-      {
-        synth: makeGeminiTts({ apiKey }),
-        cache: chikooTtsAudioCache,
-        counter: chikooTtsCounter,
-        dailyCap: 1200,
-        voice: "Puck",
-        models: { primary: "gemini-3.1-flash-tts-preview", fallback: "gemini-3.8-flash-tts" },
-        log: (e: Record<string, unknown>) => console.log(JSON.stringify(e)),
-      },
-    );
-    if (!r.ok) return res.status(r.status).json({ error: r.error });
-    res.status(200).set({
-      "Content-Type": "audio/wav",
-      "Content-Length": String(r.wav.length),
-      "Cache-Control": "private, max-age=3600",
-    }).end(r.wav);
+    const uid = crypto.createHash("sha256").update(userId).digest("hex").slice(0, 10);
+    const cap = await chikooTurnCounter.tryConsume(userId, limits.dailyTurnsPerStudent);
+    if (!cap.ok) {
+      log({ uid, error: "daily_cap" });
+      return res.status(429).json({ error: "Aaj ke liye bahut baat ho gayi. Kal milte hain!" });
+    }
+
+    let answer;
+    const tBrain = Date.now();
+    try {
+      answer = await askChikooBrain({ apiKey, brain, history, audio, text: typed, signal: ac.signal });
+    } catch (e: any) {
+      await chikooTurnCounter.refund(userId);
+      if (ac.signal.aborted) return;
+      log({ uid, error: "brain", status: e?.status ?? null, ms: Date.now() - t0 });
+      return res.status(e?.status === 429 ? 429 : 502).json({ error: e?.status === 429 ? "Gemini quota/rate limit" : "Chikoo soch nahi paaya" });
+    }
+    const brainMs = Date.now() - tBrain;
+    if (ac.signal.aborted) return;
+
+    const enc = (s: string) => encodeURIComponent(s);
+    const head = (extra: Record<string, string>) => {
+      res.status(200).set({
+        "Cache-Control": "no-store",
+        "X-Accel-Buffering": "no",
+        "X-Chikoo-Heard": enc(answer.heard),
+        "X-Chikoo-Reply": enc(answer.reply),
+        "X-Chikoo-Mood": answer.mood,
+        "Access-Control-Expose-Headers": "X-Chikoo-Heard, X-Chikoo-Reply, X-Chikoo-Mood, X-Chikoo-Voice, X-Audio-Rate",
+        ...extra,
+      });
+      res.flushHeaders();
+    };
+
+    let started = false;
+    let bytes = 0;
+    let voiceModel: string | null = null;
+    let firstAudioMs: number | null = null;
+    try {
+      for await (const c of streamChikooVoice({ apiKey, brain, text: answer.reply, signal: ac.signal, log })) {
+        if (!started) {
+          started = true;
+          voiceModel = c.model;
+          firstAudioMs = Date.now() - t0;
+          head({ "Content-Type": `audio/L16;rate=${c.rate};channels=1`, "X-Audio-Rate": String(c.rate), "X-Chikoo-Voice": "ok" });
+        }
+        bytes += c.pcm.length;
+        res.write(c.pcm);
+      }
+    } catch (e: any) {
+      if (!ac.signal.aborted) log({ uid, error: "voice", status: e?.status ?? String(e?.message || e) });
+    }
+    if (!started && !ac.signal.aborted) {
+      // Voice failed: still send what Chikoo said, the page shows it as a caption.
+      head({ "Content-Type": "application/octet-stream", "X-Chikoo-Voice": "failed" });
+    }
+    if (!res.writableEnded) res.end();
+    log({
+      uid, mood: answer.mood, input: audio ? "audio" : "text", replyWords: answer.reply.split(/\s+/).length,
+      usage: answer.usage, brainMs, firstAudioMs, totalMs: Date.now() - t0, voiceModel,
+      audioSec: Math.round((bytes / 48000) * 10) / 10, aborted: ac.signal.aborted,
+    });
   });
 
   // API router for generating micro explanations with Chikoo

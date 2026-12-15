@@ -4,7 +4,7 @@ import { defineConfig } from 'vitest/config';
 // so the production build config is untouched.
 export default defineConfig({
   test: {
-    include: ['src/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'server/**/*.test.ts'],
     environment: 'node',
   },
 });
