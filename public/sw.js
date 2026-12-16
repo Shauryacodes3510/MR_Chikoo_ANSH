@@ -1,9 +1,9 @@
-const CACHE_NAME = 'chikoo-cache-v5';
+const CACHE_NAME = 'chikoo-cache-v6';
 
 // Assets to cache immediately on service worker installation
 const PRECACHE_ASSETS = [
   '/manifest.json',
-  '/splash_screen.webp',
+  '/splash_poster.webp',
   '/Chest.webp',
   '/Home.webp',
   '/Practice.webp',

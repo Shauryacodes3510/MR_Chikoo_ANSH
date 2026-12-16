@@ -28,8 +28,7 @@ export const CRITICAL_HOMEPAGE_IMAGE_URLS: string[] = [
   introBg,
   chikooSneak,
   chestImg,
-  '/bg_image.webp',
-  '/splash_screen.webp'
+  '/bg_image.webp'
 ];
 
 export const DEFERRED_HOMEPAGE_IMAGE_URLS: string[] = [

@@ -1,5 +1,6 @@
 export type ArenaPhase = 
   | 'lobby'
+  | 'select_ai'
   | 'matchmaking'
   | 'match_found'
   | 'countdown'
@@ -37,6 +38,8 @@ export interface RivalProfile {
   colorTheme: string;
   topSpeed: number;
   botBaseSpeed: number;
+  /** Chess-style strength shown on the AI picker. */
+  rating?: number;
   quotes: {
     intro: string;
     overtake: string[];

@@ -18,6 +18,7 @@ export const RIVAL_PROFILES: RivalProfile[] = [
     colorTheme: '#38bdf8', // Sky Cyan
     topSpeed: 460,
     botBaseSpeed: 140,
+    rating: 400,
     quotes: {
       intro: 'Calibrating neural engines... Prepare to test your AI knowledge!',
       overtake: [
@@ -44,6 +45,7 @@ export const RIVAL_PROFILES: RivalProfile[] = [
     colorTheme: '#a855f7', // Purple/Violet
     topSpeed: 540,
     botBaseSpeed: 165,
+    rating: 900,
     quotes: {
       intro: 'Vector calculations locked. Let’s see if you can match my inference speed!',
       overtake: [
@@ -70,6 +72,7 @@ export const RIVAL_PROFILES: RivalProfile[] = [
     colorTheme: '#f59e0b', // Amber/Gold
     topSpeed: 620,
     botBaseSpeed: 190,
+    rating: 1500,
     quotes: {
       intro: 'Welcome to the Championship League. Push your AI brain to the limit!',
       overtake: [
@@ -84,6 +87,63 @@ export const RIVAL_PROFILES: RivalProfile[] = [
       ],
       victory: 'The championship remains undisputed! Great effort, racer!',
       defeat: 'A new AI Grand Prix Legend is born! Take the trophy!'
+    }
+  },
+  {
+    id: 'rival_pip_byte',
+    name: 'Pip-Byte',
+    title: 'Friendly Practice Buddy',
+    avatar: '🐣',
+    difficulty: 'easy',
+    vehicleName: 'Bubble Buggy',
+    colorTheme: '#4ade80', // Mint Green
+    topSpeed: 420,
+    botBaseSpeed: 120,
+    rating: 250,
+    quotes: {
+      intro: 'Hi hi! Let’s learn and race together!',
+      overtake: ['🐣 Peep peep, here I go!', '🌱 Slow and steady!', '✨ Ooh, I got one!'],
+      overtaken: ['😮 Wow, you are fast!', '🐥 Wait for me!', '🎉 Great answer!'],
+      victory: 'Yay, I won! Want to race again?',
+      defeat: 'You were amazing! I learnt a lot from you!'
+    }
+  },
+  {
+    id: 'rival_turbo_tara',
+    name: 'Turbo-Tara',
+    title: 'Speedy Quiz Ranger',
+    avatar: '🦊',
+    difficulty: 'medium',
+    vehicleName: 'Comet Dash',
+    colorTheme: '#f472b6', // Pink
+    topSpeed: 560,
+    botBaseSpeed: 175,
+    rating: 1150,
+    quotes: {
+      intro: 'Think fast, answer faster. Ready?',
+      overtake: ['🦊 Too quick for you!', '💨 Catch me if you can!', '⚡ Ranger boost!'],
+      overtaken: ['😲 Nice move!', '🔥 Okay, you are good!', '🏁 Not done yet!'],
+      victory: 'Turbo-Tara takes the flag!',
+      defeat: 'Super race! You earned it!'
+    }
+  },
+  {
+    id: 'rival_omega_core',
+    name: 'Omega-Core',
+    title: 'Final Boss of the Arena',
+    avatar: '👾',
+    difficulty: 'hard',
+    vehicleName: 'Black-Hole Hyperdrive',
+    colorTheme: '#ef4444', // Red
+    topSpeed: 660,
+    botBaseSpeed: 210,
+    rating: 2000,
+    quotes: {
+      intro: 'No one has beaten Omega-Core. Will you be the first?',
+      overtake: ['👾 Resistance is futile!', '🌌 Hyperdrive engaged!', '💀 Too slow, human!'],
+      overtaken: ['⚠️ Impossible!', '🛑 System error... you passed me?!', '😤 Lucky answer!'],
+      victory: 'Omega-Core remains undefeated.',
+      defeat: 'You... defeated the final boss! Legendary!'
     }
   }
 ];

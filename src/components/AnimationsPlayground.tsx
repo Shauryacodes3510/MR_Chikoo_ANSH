@@ -36,6 +36,7 @@ import {
 } from './transitions/transitionThemes';
 
 const ArenaPage = React.lazy(() => import('../features/arena/pages/ArenaPage'));
+const PlayerProfile = React.lazy(() => import('./PlayerProfile'));
 
 const DEMO_SCREENS = [
   { title: 'Story: The Bus Has Stopped', bg: 'from-amber-200 to-orange-300', emoji: '🚌' },
@@ -66,6 +67,9 @@ export const AnimationsPlayground: React.FC<AnimationsPlaygroundProps> = ({
   const [showArena, setShowArena] = useState(() => new URLSearchParams(window.location.search).has('battle') || (() => {
     try { return !!sessionStorage.getItem('chikoo_pending_duel_code'); } catch { return false; }
   })());
+
+  // Profile page preview (the real one needs a login; signed in it shows live data).
+  const [showProfile, setShowProfile] = useState(false);
 
   // Live HUD state
   const [cookies, setCookies] = useState(120);
@@ -217,6 +221,31 @@ export const AnimationsPlayground: React.FC<AnimationsPlaygroundProps> = ({
         <div className="w-full max-w-[430px] h-full flex flex-col overflow-y-auto">
           <React.Suspense fallback={null}>
             <ArenaPage onBack={() => setShowArena(false)} playerName="Tester" />
+          </React.Suspense>
+        </div>
+      </div>
+    );
+  }
+
+  if (showProfile) {
+    const noop = () => {};
+    return (
+      <div id="app-frame" className="fixed inset-0 z-50 bg-[#F7F8FA] dark:bg-[#191919] flex justify-center overflow-hidden">
+        <div className="w-full max-w-[430px] h-full overflow-y-auto px-4 pt-5 pb-10">
+          <button type="button" onClick={() => setShowProfile(false)} className="mb-2 text-xs font-bold text-violet-500 cursor-pointer">
+            ← Back to playground
+          </button>
+          <React.Suspense fallback={null}>
+            <PlayerProfile
+              username="Tester" setUsername={noop} spaceTitle="Solar Cadet" setSpaceTitle={noop}
+              spaceMotto="" setSpaceMotto={noop} completedLessons={[]} accuracy={0.84}
+              earnedBadges={['b1', 'b2', 'b3']} setEarnedBadges={noop as any} gems={cookies} setGems={noop}
+              xp={xp} setXp={noop} streak={streak} bestAnswerStreak={streak} currentLeagueId="bronze"
+              selectedAvatarId="robot" setSelectedAvatarId={noop} selectedThemeId="" setSelectedThemeId={noop}
+              isPlus={false} sessionUser="" saveProfileUpdates={noop} setView={noop} isDbAdmin={false}
+              setIsAdminActive={noop} setShowSignOutConfirm={noop} bookmarkedLessonsData={[]} handleLessonSelect={noop}
+              trophies={0} totalChestsClaimed={0} onTakeAITest={() => onOpenAITest?.()}
+            />
           </React.Suspense>
         </div>
       </div>
@@ -378,6 +407,20 @@ export const AnimationsPlayground: React.FC<AnimationsPlaygroundProps> = ({
               className="chikoo-press px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 text-sm font-black cursor-pointer"
             >
               Open Battle Arena
+            </button>
+          </section>
+          {/* PACK 0b: NEW PROFILE PAGE */}
+          <section className="bg-white/95 dark:bg-slate-900/90 border border-violet-200/80 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-3">
+            <h2 className="font-black text-base">Profile · new design</h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Sample props here (no login). Signed in, the real profile shows live data.
+            </p>
+            <button
+              type="button"
+              onClick={() => setShowProfile(true)}
+              className="chikoo-press px-4 py-2.5 rounded-xl bg-violet-600 text-white text-sm font-black cursor-pointer"
+            >
+              Open Profile
             </button>
           </section>
           {/* PACK 0a: MAP UNIT DIVIDERS + HEADER COLOURS (the real map needs a login) */}

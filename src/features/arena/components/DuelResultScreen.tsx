@@ -14,6 +14,7 @@ import { soundManager } from '../../../lib/sounds';
 import { useTranslation } from '../../../lib/translation/TranslationContext';
 import { useCookieCollect } from '../../../components/ui/CookieCollectOverlay';
 import { ChikooMascot, KitButton, KitCard } from './BattleKit';
+import { recordArenaMatch } from '../../../lib/friends';
 
 interface DuelResultScreenProps {
   friend: string;
@@ -79,6 +80,8 @@ export default function DuelResultScreen(props: DuelResultScreenProps) {
       if (reportedForRef.current === matchId) return;
       reportedForRef.current = matchId;
       soundManager.play(outcome === 'win' ? 'cheer' : 'complete');
+      // Match history (friend profiles show recent matches). Unique per match on the server.
+      recordArenaMatch({ mode: 'friend', result: outcome, myScore, opponentScore, opponentName: friend, matchKey: `duel_${matchId}` });
       onMatchEnd?.(outcome);
     });
     return () => {

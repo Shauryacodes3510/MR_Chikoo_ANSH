@@ -148,9 +148,13 @@ import rewardsIcon from '@/chest1.webp';
 import avatarIcon from '@/avatar.webp';
 import { getActiveLessonIdx } from './lib/lessonProgress';
 import { captureDuelInviteFromUrl, hasPendingDuelCode } from './features/arena/lib/duelInvite';
+import { captureFriendInviteFromUrl, peekPendingFriendCode } from './lib/friends';
+import { useFriendNotifications } from './hooks/useFriendNotifications';
+import { useProfileProgress } from './hooks/useProfileProgress';
 
-// Keep a friend's ?battle=CODE invite through the login screens.
+// Keep a friend's ?battle=CODE duel invite and ?friend=CODE friend link through the login screens.
 captureDuelInviteFromUrl();
+captureFriendInviteFromUrl();
 import { isAutoRevisionNodeId, loadAutoRevisionLesson, parseAutoRevisionNodeId, TREASURE_CHEST_BONUS_COOKIES } from './lib/autoRevisionNodes';
 import { isAppAdminEmail } from './lib/appAdmins';
 
@@ -580,7 +584,12 @@ function AppContent() {
   useEffect(() => {
     if (isRestoringSession || !sessionUser) return;
     if (hasPendingDuelCode()) setView('arena');
+    else if (peekPendingFriendCode()) setView('profile');
   }, [isRestoringSession, sessionUser, setView]);
+
+  // Friend requests / challenges: red badge on the Profile tab (live).
+  const { profile: navProfile } = useProfileProgress();
+  const { unread: friendUnread } = useFriendNotifications(sessionUser ? navProfile?.id : null);
 
   // Arriving from learn.mrchikoo.com's profile ("get certificate") as /app?open=certificate:
   // open the profile, where the "Unlock Verified Certificate · ₹9" button is.
@@ -3380,10 +3389,10 @@ function AppContent() {
             exit={{ opacity: 0, y: -10, transition: { duration: 0.12, ease: "easeIn" } }}
             transition={{ duration: 0.18, ease: "easeOut" }}
             style={{ willChange: 'transform, opacity', transform: 'translateZ(0)' }}
-            className={`h-full flex flex-col ${isDarkMode ? 'bg-[#191919]' : 'bg-slate-50/20'}`}
+            className={`h-full flex flex-col ${isDarkMode ? 'bg-[#191919]' : 'bg-[#F7F8FA]'}`}
           >
-            {/* Matches QuestsView's 7rem header/nav clearance, plus device safe areas. */}
-            <div className="flex-1 overflow-y-auto scrollbar-hide px-6 pt-[calc(7rem+env(safe-area-inset-top,0px))] pb-[calc(7rem+env(safe-area-inset-bottom,0px))]">
+            {/* No app header on the profile (it has its own title bar); bottom clears the nav. */}
+            <div className="flex-1 overflow-y-auto scrollbar-hide px-4 pt-[calc(1.25rem+env(safe-area-inset-top,0px))] pb-[calc(7rem+env(safe-area-inset-bottom,0px))]">
               <PlayerProfile
                 username={username}
                 setUsername={setUsername}
@@ -4118,7 +4127,7 @@ function AppContent() {
             Creator Mode
           </button>
         )}
-        {!isInBattleRecap && !activeLesson && !isPracticeActivityActive && !activeCelebration && !isQuestDetailsOpen && view !== 'arena' && view !== 'knowledge-arena' && (view as string) !== 'rewards_store' && (view as string) !== 'rewards' && (() => {
+        {!isInBattleRecap && !activeLesson && !isPracticeActivityActive && !activeCelebration && !isQuestDetailsOpen && view !== 'arena' && view !== 'knowledge-arena' && view !== 'profile' && (view as string) !== 'rewards_store' && (view as string) !== 'rewards' && (() => {
           const activeRank = getRankFromTrophies(trophies);
           return (
             <Header 
@@ -4134,7 +4143,6 @@ function AppContent() {
               streak={streak}
               isPracticeView={(view as string) === 'practice'}
               activeRankName={activeRank.name}
-              hideRank={view === 'profile'}
               worlds={visibleWorlds}
               selectedWorldId={selectedWorldId}
               userWorldProgress={displayWorldProgress}
@@ -4529,6 +4537,11 @@ function AppContent() {
                     animate={view === 'profile' ? { scale: 1.08, y: -0.5 } : { scale: 1, y: 0 }}
                     transition={{ type: "spring", stiffness: 400, damping: 17 }}
                   />
+                  {friendUnread > 0 && (
+                    <span className="absolute top-0.5 right-[22%] min-w-[16px] h-[16px] px-1 rounded-full bg-rose-500 text-white text-[9px] font-black flex items-center justify-center border-2 border-white dark:border-[#191919]">
+                      {friendUnread > 9 ? '9+' : friendUnread}
+                    </span>
+                  )}
                 </div>
               </button>
             </div>

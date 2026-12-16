@@ -5,7 +5,8 @@ import {
   Globe, Music, Bell, Shield, Clock, HelpCircle,
   LogOut, Building2, ChevronRight, Award,
   Smartphone, Star, Camera, Trash2, Volume2,
-  ChevronLeft, UserRound
+  ChevronLeft, UserRound, Settings, BookOpen, Trophy, Flame,
+  Check, BarChart3, FileBadge, Users, CalendarDays, Edit3
 } from 'lucide-react';
 import { soundManager } from '../lib/sounds';
 import { AVATARS, ALL_BADGES } from '../constants';
@@ -13,7 +14,6 @@ import { useProfileProgress } from '../hooks/useProfileProgress';
 import { useTranslation } from '../lib/translation/TranslationContext';
 import { NARRATION_LANGUAGES } from '../lib/translation/languages';
 import type { NarrationPreference } from '../lib/translation/TranslationContext';
-import { getWeeklyActivitySummary } from '../lib/streakCalendarStorage';
 import { uploadCertificatePhoto, removeProfilePhoto } from '../lib/certificateIdentity';
 import { getEffectiveXp, getLevelInfo } from '../lib/level';
 import {
@@ -27,14 +27,19 @@ import {
   getSavedMotto,
   setSavedMotto,
 } from '../lib/profileCosmetics';
-import ProfileHeroCard from './profile/ProfileHeroCard';
-import { ProfileCertificateCard } from './profile/ProfileCertificateCard';
-import { ProfileStatsBento } from './profile/ProfileStatsBento';
-import ProfileConsistencyChart from './ProfileConsistencyChart';
-import ProfileBadgesSection from './profile/ProfileBadgesSection';
-import { ProfileShareModal } from './profile/ProfileShareModal';
+import { BadgeMedal, CARD, LevelCard, MUTED, ProfileSubPage } from './profile/ProfileUi';
+import ProfileAchievementsPage from './profile/ProfileAchievementsPage';
+import ProfileStatsPage from './profile/ProfileStatsPage';
+import ProfileCertificatePage, { useMyCertificate } from './profile/ProfileCertificatePage';
+import { useActivityHistory, useActivityStats } from '../hooks/useActivityHistory';
+import { getLeagueStyle } from '../lib/level';
+import { cleanPlayerName, validatePlayerName } from '../lib/certificateIdentity';
 import SchoolTestEntryCard from './schooltest/SchoolTestEntryCard';
 import ProfileIdentityCard from '../features/hierarchy/ProfileIdentityCard';
+import JoinClassByCode from '../features/invite/JoinClassByCode';
+import FriendsPage from './profile/FriendsPage';
+import { useFriendNotifications } from '../hooks/useFriendNotifications';
+import { peekPendingFriendCode } from '../lib/friends';
 import {
   ProfileCenteredModal,
   ProfileFullScreenSheet,
@@ -141,14 +146,18 @@ export default function PlayerProfile({
     setNarrationPreference,
   } = useTranslation();
 
-  // Navigation tab: 'stats' or 'achievements'
-  const [profileTab, setProfileTab] = useState<'stats' | 'achievements'>('stats');
+  // Sub-pages opened from the profile menu
+  const [subPage, setSubPage] = useState<null | 'achievements' | 'stats' | 'certificate' | 'friends'>(null);
+  const openSub = (page: NonNullable<typeof subPage>) => {
+    soundManager.play('click');
+    setSubPage(page);
+  };
 
   // Modals state
   const [showSettingsModal, setShowSettingsModal] = useState(false);
   const [showAvatarPicker, setShowAvatarPicker] = useState(false);
   const [showTitlePicker, setShowTitlePicker] = useState(false);
-  const [showShareModal, setShowShareModal] = useState(false);
+  const [showJoinClass, setShowJoinClass] = useState(false);
   const [selectedBadge, setSelectedBadge] = useState<any | null>(null);
 
   // Profile photo (optional). undefined = follow the saved profile; string/null = just changed here.
@@ -330,19 +339,58 @@ export default function PlayerProfile({
   );
   const levelInfo = useMemo(() => getLevelInfo(effectiveXp), [effectiveXp]);
 
-  const weeklySummary = useMemo(
-    () => getWeeklyActivitySummary(sessionUser, effectiveStreak),
-    [sessionUser, effectiveStreak]
-  );
+  // Day-by-day activity (Supabase user_daily_activity, live) for streak "today" and the stats page.
+  const { rows: activityRows, loaded: activityLoaded } = useActivityHistory(liveProfile?.id, liveProfile?.created_at);
+  const activityStats = useActivityStats(activityRows, liveProfile?.created_at);
+  const { state: certState } = useMyCertificate(sessionUser);
+  const friendNotes = useFriendNotifications(liveProfile?.id);
+  const friendRequestCount = friendNotes.items.filter((n) => n.kind === 'friend_request' && n.relation === 'incoming').length;
+  // Someone's friend link (/app?friend=CODE): open Friends with the "Accept" card on top.
+  const [pendingFriendCode] = useState(() => peekPendingFriendCode());
+  useEffect(() => {
+    if (pendingFriendCode) setSubPage('friends');
+  }, [pendingFriendCode]);
+  const leagueStyle = useMemo(() => getLeagueStyle(_currentLeagueId), [_currentLeagueId]);
+  const joinedLabel = useMemo(() => {
+    const d = liveProfile?.created_at ? new Date(liveProfile.created_at) : null;
+    return d && !Number.isNaN(d.getTime()) ? d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : null;
+  }, [liveProfile?.created_at]);
+  const handle = (username || 'explorer').toLowerCase().replace(/\s+/g, '').replace(/[^a-z0-9_]/g, '') || 'explorer';
+  const badgeById = useMemo(() => new Map(ALL_BADGES.map((b) => [b.id, b])), []);
+
+  // Inline name editing on the profile card
+  const [editingName, setEditingName] = useState(false);
+  const [nameDraft, setNameDraft] = useState(username);
+  const [nameError, setNameError] = useState<string | null>(null);
+  const saveName = (raw: string) => {
+    const cleaned = cleanPlayerName(raw);
+    const problem = validatePlayerName(cleaned);
+    if (problem) {
+      setNameError(problem);
+      return;
+    }
+    soundManager.play('complete');
+    setEditingName(false);
+    setNameError(null);
+    setUsername(cleaned);
+    // One name everywhere: profile, certificate name and this device's caches.
+    saveProfileUpdates({ username: cleaned, display_name: cleaned });
+    try {
+      const key = (sessionUser || '').toLowerCase().trim();
+      if (key) {
+        localStorage.setItem(`CHIKOO_USER_NICKNAME_${key}`, cleaned);
+        const rawIdentity = localStorage.getItem(`chikoo_cert_identity_${key}`);
+        if (rawIdentity) {
+          localStorage.setItem(`chikoo_cert_identity_${key}`, JSON.stringify({ ...JSON.parse(rawIdentity), name: cleaned }));
+        }
+      }
+    } catch (_) {}
+  };
 
   const currentAvatar = useMemo(() => {
     return AVATARS.find(a => a.id === selectedAvatarId) || AVATARS[0];
   }, [selectedAvatarId]);
 
-  // Next badge to unlock
-  const nextMilestoneBadge = useMemo(() => {
-    return ALL_BADGES.find(b => !earnedBadges.includes(b.id)) || null;
-  }, [earnedBadges]);
 
   // Honor titles
   const AVAILABLE_TITLES = useMemo(() => [
@@ -430,233 +478,388 @@ export default function PlayerProfile({
     }, 1200);
   };
 
+  const renderAvatar = (size: number) => {
+    const Icon = currentAvatar.icon;
+    return (
+      <div
+        className="relative shrink-0 rounded-[18px] overflow-hidden flex items-center justify-center bg-gradient-to-br from-violet-400 to-violet-700"
+        style={{ width: size, height: size }}
+      >
+        {showPhoto && profilePhotoUrl ? (
+          <img
+            src={profilePhotoUrl}
+            alt={`${username}'s profile photo`}
+            className="w-full h-full object-cover"
+            referrerPolicy="no-referrer"
+            onError={() => setPhotoBroken(true)}
+          />
+        ) : (
+          <Icon size={size * 0.48} className="text-white" />
+        )}
+      </div>
+    );
+  };
+
+  const identityBlock = (
+    <section className="flex items-start gap-3">
+      <button
+        type="button"
+        onClick={() => {
+          soundManager.play('click');
+          setShowAvatarPicker(true);
+        }}
+        className="relative shrink-0 cursor-pointer active:scale-95 transition"
+        aria-label="Change avatar or photo"
+      >
+        {renderAvatar(68)}
+        <span className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-[#172033] dark:bg-white text-white dark:text-[#172033] border-2 border-[#F7F8FA] dark:border-[#191919] flex items-center justify-center">
+          <Camera size={10} />
+        </span>
+      </button>
+
+      <div className="flex-1 min-w-0 pt-0.5">
+        {editingName ? (
+          <div>
+            <div className="flex items-center gap-1.5">
+              <input
+                value={nameDraft}
+                onChange={(e) => {
+                  setNameDraft(e.target.value);
+                  setNameError(null);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') saveName(nameDraft);
+                  if (e.key === 'Escape') setEditingName(false);
+                }}
+                maxLength={40}
+                autoFocus
+                aria-label="Your name"
+                className="w-full min-w-0 rounded-xl px-2.5 py-1.5 text-[15px] font-bold bg-white dark:bg-[#242424] border border-amber-400 outline-none"
+              />
+              <button type="button" onClick={() => saveName(nameDraft)} className="p-1.5 rounded-lg bg-emerald-500 text-white cursor-pointer" aria-label="Save name">
+                <Check size={14} strokeWidth={3} />
+              </button>
+              <button type="button" onClick={() => setEditingName(false)} className="p-1.5 rounded-lg bg-slate-200 dark:bg-[#2e2e2e] cursor-pointer" aria-label="Cancel">
+                <X size={14} />
+              </button>
+            </div>
+            {nameError && <p className="mt-1 text-[11px] font-bold text-rose-500" role="alert">{nameError}</p>}
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => {
+              soundManager.play('click');
+              setNameDraft(username);
+              setNameError(null);
+              setEditingName(true);
+            }}
+            className="flex items-center gap-1.5 max-w-full text-left cursor-pointer"
+            aria-label="Edit your name"
+          >
+            <span className="text-[19px] leading-tight font-black truncate">{username}</span>
+            <Edit3 size={12} className={`shrink-0 ${MUTED}`} />
+          </button>
+        )}
+        <span className={`block text-[13px] font-semibold truncate ${MUTED}`}>@{handle}</span>
+        {joinedLabel && (
+          <span className={`mt-0.5 flex items-center gap-1 text-[12px] font-semibold ${MUTED}`}>
+            <CalendarDays size={12} /> Joined {joinedLabel}
+          </span>
+        )}
+        <div className="mt-1.5 flex flex-wrap gap-1.5">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold border border-orange-300 dark:border-orange-800 bg-orange-50 dark:bg-[#2b1d14] text-orange-800 dark:text-orange-300">
+            <span aria-hidden>{leagueStyle.emoji}</span> {leagueStyle.name}
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              soundManager.play('click');
+              setShowTitlePicker(true);
+            }}
+            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold border border-amber-400 text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-transparent cursor-pointer active:scale-95"
+            aria-label="Change your title"
+          >
+            <Sun size={12} /> {spaceTitle || 'AI Explorer'}
+          </button>
+        </div>
+        {validPinnedBadgeIds.length > 0 && (
+          <div className="mt-2 flex items-center gap-1">
+            {validPinnedBadgeIds.map((id) => {
+              const b = badgeById.get(id);
+              return b ? (
+                <button
+                  key={id}
+                  type="button"
+                  title={b.name}
+                  onClick={() => setSelectedBadge(b)}
+                  className="cursor-pointer active:scale-95"
+                >
+                  <BadgeMedal badge={b} earned size={32} />
+                </button>
+              ) : null;
+            })}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+
   return (
-    <div 
-      className="w-full max-w-md mx-auto min-h-full pb-28 text-[#172033] dark:text-slate-100 font-sans select-none transition-colors duration-200"
+    <div
+      className="w-full max-w-md mx-auto min-h-full text-[#172033] dark:text-slate-100 font-display select-none"
       id="player-profile-screen"
     >
-      <div className="space-y-3">
-        {/* HERO CARD */}
-        <ProfileHeroCard
-          username={username}
-          onSaveName={(newName) => {
-            setUsername(newName);
-            // One name everywhere: profile, certificate name and this device's caches, so an
-            // older copy (nickname cache / certificate identity) can't bring the old name back.
-            saveProfileUpdates({ username: newName, display_name: newName });
-            try {
-              const key = (sessionUser || "").toLowerCase().trim();
-              if (key) {
-                localStorage.setItem(`CHIKOO_USER_NICKNAME_${key}`, newName);
-                const rawIdentity = localStorage.getItem(`chikoo_cert_identity_${key}`);
-                if (rawIdentity) {
-                  const identity = JSON.parse(rawIdentity);
-                  localStorage.setItem(`chikoo_cert_identity_${key}`, JSON.stringify({ ...identity, name: newName }));
-                }
-              }
-            } catch (_) {}
-          }}
-          spaceTitle={spaceTitle}
-          spaceMotto={localMotto}
-          onSaveMotto={handleSaveMotto}
-          isPlus={isPlus}
-          effectiveXp={effectiveXp}
-          currentLeagueId={_currentLeagueId}
-          equippedFrameId={equippedFrameId}
-          profilePhotoUrl={profilePhotoUrl}
-          showPhoto={showPhoto}
-          onPhotoError={() => setPhotoBroken(true)}
-          CurrentAvatarIcon={currentAvatar.icon}
-          onAvatarClick={() => {
-            soundManager.play('click');
-            setShowAvatarPicker(true);
-          }}
-          onTitleClick={() => {
-            soundManager.play('click');
-            setShowTitlePicker(true);
-          }}
-          onSettingsClick={() => {
+      {/* HEADER */}
+      <header className="flex items-center justify-between mb-4">
+        <h1 className="text-[24px] font-black tracking-tight">{t('profile.title', 'Profile')}</h1>
+        <button
+          type="button"
+          onClick={() => {
             soundManager.play('click');
             setShowSettingsModal(true);
           }}
-          onShareClick={() => {
-            soundManager.play('click');
-            setShowShareModal(true);
-          }}
-          createdAtIso={liveProfile?.created_at ?? null}
-          pinnedBadgeIds={validPinnedBadgeIds}
-          earnedBadges={earnedBadges}
+          className={`w-9 h-9 flex items-center justify-center cursor-pointer active:scale-95 transition ${CARD}`}
+          aria-label={t('settings.title', 'Settings')}
+          id="profile-settings-btn"
+        >
+          <Settings size={18} />
+        </button>
+      </header>
+
+      <div className="space-y-3">
+        {identityBlock}
+
+        <LevelCard
+          level={levelInfo.level}
+          xpIntoLevel={levelInfo.xpIntoLevel}
+          threshold={levelInfo.nextLevelThreshold}
+          xpToNext={levelInfo.xpToNext}
+          ratio={levelInfo.progressRatio}
         />
 
-        {/* WHO AM I: Student ID / school / class, or staff role + dashboard, or "Join your class" */}
+        {/* COOKIES · LESSONS · TROPHIES */}
+        <div className="grid grid-cols-3 gap-2">
+          {[
+            { icon: <span className="text-[18px] leading-none">🍪</span>, value: effectiveGems, label: 'Cookies' },
+            { icon: <BookOpen size={18} className="text-violet-500" />, value: effectiveCompletedLessons.length, label: 'Lessons' },
+            { icon: <Trophy size={18} className="text-amber-500 fill-amber-400/30" />, value: effectiveTrophies, label: 'Trophies' },
+          ].map((tile) => (
+            <div key={tile.label} className={`${CARD} px-3 py-2.5 min-w-0`}>
+              <div className="flex items-center gap-1.5">
+                <span className="shrink-0 flex">{tile.icon}</span>
+                <span className={`text-[12px] font-semibold ${MUTED}`}>{tile.label}</span>
+              </div>
+              <span className="mt-1 block text-[17px] leading-tight font-black tabular-nums truncate">
+                {Number(tile.value || 0).toLocaleString()}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {/* STREAK */}
+        <section className="rounded-2xl px-3.5 py-3 flex items-center gap-2.5 border border-orange-300/70 dark:border-orange-900/70 bg-gradient-to-r from-orange-50 to-white dark:from-[#2b1d14] dark:to-[#242424]">
+          <Flame size={26} className="text-orange-500 fill-orange-400/50 shrink-0" />
+          <div className="min-w-0">
+            <span className="block text-[15px] font-black leading-tight">{effectiveStreak}-day streak</span>
+            <span className={`block text-[12px] font-semibold ${MUTED}`}>Best: {effectiveBestStreak}d</span>
+          </div>
+          <span className="ml-auto h-8 w-px bg-orange-200 dark:bg-orange-900/60 shrink-0" />
+          {activityStats.today.lessons > 0 ? (
+            <span className="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-full border border-emerald-500/60 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">
+              <Check size={12} strokeWidth={3} />
+              {activityStats.today.lessons} {activityStats.today.lessons === 1 ? 'lesson' : 'lessons'} today
+            </span>
+          ) : (
+            <span className={`shrink-0 px-2 py-1 rounded-full border border-slate-300 dark:border-slate-600 text-[11px] font-bold ${MUTED}`}>
+              No lesson yet today
+            </span>
+          )}
+        </section>
+
+        {/* MENU */}
+        {([
+          {
+            id: 'achievements' as const,
+            icon: <Award size={20} className="text-violet-500" />,
+            label: 'Achievements',
+            hint: `${earnedBadges.filter((id) => badgeById.has(id)).length}/${ALL_BADGES.length} unlocked`,
+          },
+          {
+            id: 'stats' as const,
+            icon: <BarChart3 size={20} className="text-teal-500" />,
+            label: 'Detailed statistics',
+            hint: `${activityStats.week.xp.toLocaleString()} XP this week`,
+          },
+          {
+            id: 'certificate' as const,
+            icon: <FileBadge size={20} className="text-sky-500" />,
+            label: 'AI Certificate',
+            hint:
+              certState.kind === 'unlocked'
+                ? 'Unlocked ✓'
+                : certState.kind === 'pending'
+                  ? `Scored ${certState.score}% · ready to unlock`
+                  : certState.kind === 'locked'
+                    ? 'Locked · take the test'
+                    : '',
+          },
+          {
+            id: 'friends' as const,
+            icon: <Users size={20} className="text-violet-500" />,
+            label: 'Friends',
+            hint:
+              friendNotes.unread > 0
+                ? `${friendNotes.unread} new notification${friendNotes.unread === 1 ? '' : 's'}`
+                : friendRequestCount > 0
+                  ? `${friendRequestCount} friend request${friendRequestCount === 1 ? '' : 's'}`
+                  : 'Add friends, challenge them, see their progress',
+            badge: friendNotes.unread,
+          },
+        ]).map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => openSub(item.id)}
+            className={`w-full px-3.5 py-2.5 flex items-center gap-3 text-left cursor-pointer active:scale-[0.99] transition ${CARD}`}
+          >
+            <span className="shrink-0">{item.icon}</span>
+            <span className="flex-1 min-w-0">
+              <span className="flex items-center gap-1.5 text-[14px] font-extrabold">
+                {item.label}
+                {'badge' in item && !!item.badge && (
+                  <span className="min-w-[17px] h-[17px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-black flex items-center justify-center">
+                    {item.badge}
+                  </span>
+                )}
+              </span>
+              {item.hint && <span className={`block text-[11.5px] font-semibold truncate ${MUTED}`}>{item.hint}</span>}
+            </span>
+            <ChevronRight size={17} className={MUTED} />
+          </button>
+        ))}
+
+        {/* WHO AM I (school students / staff) and SCHOOL TEST: render nothing for other users */}
         <ProfileIdentityCard
+          hideJoinPrompt
           onOpenDashboard={() => {
             soundManager.play('click');
-            // App.tsx has its own path state; popstate makes it re-read the URL (no full reload).
             window.history.pushState(null, '', '/dashboard');
             window.dispatchEvent(new PopStateEvent('popstate'));
           }}
         />
-
-        {/* SCHOOL TEST (team members only) */}
         <SchoolTestEntryCard />
+      </div>
 
-        {/* CERTIFICATE CARD */}
-        <ProfileCertificateCard
-          email={sessionUser}
-          onOpenCertificatePaywall={onOpenCertificatePaywall ?? (() => {})}
-          onTakeAITest={onTakeAITest ?? (() => {})}
+      {/* SUB-PAGES */}
+      <ProfileSubPage open={subPage === 'achievements'} title="Achievements" onClose={() => setSubPage(null)}>
+        <ProfileAchievementsPage
+          identity={identityBlock}
+          levelCard={
+            <LevelCard
+              level={levelInfo.level}
+              xpIntoLevel={levelInfo.xpIntoLevel}
+              threshold={levelInfo.nextLevelThreshold}
+              xpToNext={levelInfo.xpToNext}
+              ratio={levelInfo.progressRatio}
+            />
+          }
+          earnedBadges={earnedBadges}
+          pinnedBadgeIds={validPinnedBadgeIds}
+          onTogglePin={handleTogglePinBadge}
+          onInspect={setSelectedBadge}
+          progressStats={{
+            completedCount: effectiveCompletedLessons.length,
+            accuracy: effectiveAccuracy,
+            earnedBadgesCount: earnedBadges.length,
+            xp: effectiveXp,
+            streak: effectiveStreak,
+            bestStreak: effectiveBestStreak,
+            chests: effectiveChestsOpened,
+            bookmarksCount: effectiveBookmarksCount,
+            isEarned: false,
+          }}
         />
+      </ProfileSubPage>
 
-        {/* STREAK & 28-DAY CONSISTENCY HEATMAP */}
-        <ProfileConsistencyChart
+      <ProfileSubPage open={subPage === 'stats'} title="Detailed statistics" onClose={() => setSubPage(null)}>
+        <ProfileStatsPage
+          avatar={renderAvatar(60)}
+          username={username}
+          level={levelInfo.level}
+          xpIntoLevel={levelInfo.xpIntoLevel}
+          threshold={levelInfo.nextLevelThreshold}
+          ratio={levelInfo.progressRatio}
+          stats={activityStats}
+          loaded={activityLoaded}
+          totalXp={effectiveXp}
+          totalLessons={effectiveCompletedLessons.length}
+          accuracyPercent={Math.round((effectiveAccuracy <= 1 ? effectiveAccuracy * 100 : effectiveAccuracy))}
           streak={effectiveStreak}
           bestStreak={effectiveBestStreak}
-          sessionUser={sessionUser}
+          trophies={effectiveTrophies}
+          cookies={effectiveGems}
+          chestsOpened={effectiveChestsOpened}
         />
-      </div>
+      </ProfileSubPage>
 
-      {/* TWO TABS BAR */}
-      <div className="flex border-b border-[#E8ECF3] dark:border-slate-800 mt-4 mb-3" id="profile-tabs-bar">
-        <button
-          onClick={() => {
-            soundManager.play('click');
-            setProfileTab('stats');
+      <ProfileSubPage open={subPage === 'certificate'} title="AI Certificate" onClose={() => setSubPage(null)}>
+        <ProfileCertificatePage
+          email={sessionUser}
+          username={username}
+          state={certState}
+          onTakeTest={() => {
+            setSubPage(null);
+            onTakeAITest?.();
           }}
-          className={`flex-1 py-2 text-center text-sm font-bold transition-colors relative cursor-pointer ${
-            profileTab === 'stats' 
-              ? 'text-[#172033] dark:text-white' 
-              : 'text-[#718096] dark:text-slate-400 hover:text-[#172033] dark:hover:text-white'
-          }`}
-          id="tab-btn-stats"
-        >
-          Stats
-          {profileTab === 'stats' && (
-            <motion.span 
-              layoutId="profileTabLine"
-              className="absolute -bottom-px left-0 right-0 h-0.5 bg-[#8B35E8] rounded-full" 
-            />
-          )}
-        </button>
-
-        <button
-          onClick={() => {
-            soundManager.play('click');
-            setProfileTab('achievements');
+          onUnlock={(result) => {
+            setSubPage(null);
+            onOpenCertificatePaywall?.(result);
           }}
-          className={`flex-1 py-2 text-center text-sm font-bold transition-colors relative cursor-pointer ${
-            profileTab === 'achievements' 
-              ? 'text-[#172033] dark:text-white' 
-              : 'text-[#718096] dark:text-slate-400 hover:text-[#172033] dark:hover:text-white'
-          }`}
-          id="tab-btn-achievements"
-        >
-          Achievements
-          {profileTab === 'achievements' && (
-            <motion.span 
-              layoutId="profileTabLine"
-              className="absolute -bottom-px left-0 right-0 h-0.5 bg-[#8B35E8] rounded-full" 
-            />
-          )}
-        </button>
-      </div>
+        />
+      </ProfileSubPage>
 
-      {/* STATS TAB */}
-      {profileTab === 'stats' && (
-        <div className="space-y-3 animate-in fade-in duration-200" id="stats-tab-content">
-          <ProfileStatsBento
-            effectiveXp={effectiveXp}
-            weeklyXp={effectiveWeeklyXp}
-            userRank={userRank}
-            gems={effectiveGems}
-            lessonsCount={effectiveCompletedLessons.length}
-            totalLessonsCount={totalLessonsCount}
-            accuracyPercent={Math.round(effectiveAccuracy * 100)}
-            bestStreak={effectiveBestStreak}
-            chestsOpened={effectiveChestsOpened}
-            trophies={effectiveTrophies}
-            lessonsThisWeek={weeklySummary.lessonsThisWeek}
-            isSundayInIST={weeklySummary.isSundayInIST}
-            nextMilestoneBadge={nextMilestoneBadge}
-            earnedBadgesCount={earnedBadges.length}
-            streak={effectiveStreak}
-            bookmarksCount={effectiveBookmarksCount}
-          />
+      <ProfileSubPage open={subPage === 'friends'} title="Friends" onClose={() => setSubPage(null)}>
+        <FriendsPage
+          viewerHandle={handle}
+          notifications={friendNotes.items}
+          unread={friendNotes.unread}
+          refreshNotifications={friendNotes.refresh}
+          pendingFriendCode={pendingFriendCode}
+          onOpenArena={() => {
+            setSubPage(null);
+            _setView('arena');
+          }}
+          onJoinDuel={(code) => {
+            try {
+              sessionStorage.setItem('chikoo_pending_duel_code', code);
+            } catch (_) {}
+            setSubPage(null);
+            _setView('arena');
+          }}
+        />
+      </ProfileSubPage>
 
-          {/* Active Honor Title Equip Card */}
-          <div className="bg-white dark:bg-[#242424] border border-[#E8ECF3] dark:border-slate-800/80 rounded-2xl p-3.5 shadow-sm flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-purple-50 dark:bg-purple-950/40 flex items-center justify-center text-[#8B35E8] dark:text-purple-400 shrink-0">
-                <Award size={16} />
-              </div>
-              <div>
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#718096] dark:text-slate-400 block leading-tight">
-                  Active Title
-                </span>
-                <span className="text-sm font-black text-[#172033] dark:text-white block mt-0.5">
-                  {spaceTitle || 'AI Explorer'}
-                </span>
-              </div>
-            </div>
-
-            <button 
-              onClick={() => {
-                soundManager.play('click');
-                setShowTitlePicker(true);
-              }}
-              className="px-3 py-1.5 text-xs font-bold text-[#8B35E8] dark:text-purple-300 bg-purple-50 dark:bg-purple-950/40 hover:bg-purple-100 rounded-lg transition-colors cursor-pointer active:scale-95"
-            >
-              Change
-            </button>
-          </div>
-
-          {/* Chikoo Story Video Replay Card */}
-          <button
-            onClick={() => {
-              soundManager.play('click');
-              window.dispatchEvent(new CustomEvent('chikoo:play_welcome_video'));
-            }}
-            className="w-full flex items-center justify-between p-3.5 rounded-2xl bg-slate-50/70 dark:bg-slate-800/40 border border-[#E8ECF3] dark:border-slate-800/60 text-[#172033] dark:text-slate-200 transition-all text-left cursor-pointer active:scale-[0.99]"
-            id="chikoo-story-replay-btn"
-          >
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-amber-100/60 dark:bg-amber-950/40 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
-                <Sparkles size={15} />
-              </div>
-              <div>
-                <span className="text-sm font-black text-[#172033] dark:text-white block leading-tight">
-                  Chikoo's Story Video
-                </span>
-                <span className="text-xs text-[#718096] dark:text-slate-400 block mt-0.5">
-                  Watch Chikoo building the snowman animation
-                </span>
-              </div>
-            </div>
-            <ChevronRight size={15} className="text-[#718096] dark:text-slate-400 shrink-0" />
+      {/* JOIN YOUR CLASS (from Settings) */}
+      <ProfileCenteredModal
+        open={showJoinClass}
+        onClose={() => setShowJoinClass(false)}
+        closeOnBackdrop
+        cardClassName="w-full max-w-sm bg-white dark:bg-[#242424] rounded-3xl p-4 shadow-xl border border-[#E8ECF3] dark:border-slate-800 text-left"
+      >
+        <div className="flex items-center justify-between pb-2">
+          <h3 className="text-base font-black text-[#172033] dark:text-white">Join your class</h3>
+          <button type="button" onClick={() => setShowJoinClass(false)} className="p-1 text-slate-400 rounded-full cursor-pointer" aria-label="Close">
+            <X size={18} />
           </button>
         </div>
-      )}
-
-      {/* ACHIEVEMENTS TAB */}
-      {profileTab === 'achievements' && (
-        <div className="animate-in fade-in duration-200" id="achievements-tab-content">
-          <ProfileBadgesSection
-            earnedBadges={earnedBadges}
-            pinnedBadgeIds={validPinnedBadgeIds}
-            onTogglePinBadge={handleTogglePinBadge}
-            stats={{
-              completedCount: effectiveCompletedLessons.length,
-              accuracy: effectiveAccuracy,
-              xp: effectiveXp,
-              streak: effectiveStreak,
-              bestStreak: effectiveBestStreak,
-              chests: effectiveChestsOpened,
-              bookmarksCount: effectiveBookmarksCount,
-            }}
-            onInspectBadge={setSelectedBadge}
-          />
-        </div>
-      )}
+        <JoinClassByCode
+          onJoined={() => {
+            soundManager.play('cheer');
+            window.setTimeout(() => setShowJoinClass(false), 1600);
+          }}
+        />
+      </ProfileCenteredModal>
 
       {/* AVATAR PICKER MODAL */}
       <ProfileCenteredModal
@@ -987,6 +1190,25 @@ export default function PlayerProfile({
               {showCopied ? 'Copied!' : 'Copy'}
             </button>
           </div>
+
+          {/* Join your class (class code from the teacher) */}
+          <button
+            type="button"
+            onClick={() => {
+              soundManager.play('click');
+              setShowJoinClass(true);
+            }}
+            className={`${SETTINGS_ROW} w-full text-left cursor-pointer active:bg-slate-50 dark:active:bg-slate-800/60`}
+          >
+            <SettingsIcon className="bg-amber-100 dark:bg-amber-950/50 text-amber-600 dark:text-amber-300">
+              <Users size={16} />
+            </SettingsIcon>
+            <div className="min-w-0 flex-1">
+              <span className="text-sm font-bold text-slate-800 dark:text-slate-200 block">Join your class</span>
+              <span className="text-[11px] text-[#718096] dark:text-slate-400 block">Have a class code from your teacher?</span>
+            </div>
+            <ChevronRight size={16} className="text-slate-400" />
+          </button>
 
           {/* School Admin */}
           {isSchoolAccount && schoolInfo && onOpenSchoolAdmin && (
@@ -1409,23 +1631,6 @@ export default function PlayerProfile({
           </button>
         </div>
       </ProfileFullScreenSheet>
-
-      {/* SHARE STORY CARD MODAL */}
-      <ProfileShareModal
-        open={showShareModal}
-        onClose={() => setShowShareModal(false)}
-        username={username}
-        spaceTitle={spaceTitle || 'AI Explorer'}
-        spaceMotto={localMotto}
-        level={levelInfo.level}
-        effectiveXp={effectiveXp}
-        streak={effectiveStreak}
-        currentLeagueId={_currentLeagueId}
-        equippedFrameId={equippedFrameId}
-        profilePhotoUrl={showPhoto ? profilePhotoUrl : null}
-        CurrentAvatarIcon={currentAvatar.icon}
-        pinnedBadgeIds={validPinnedBadgeIds}
-      />
 
     </div>
   );
