@@ -58,6 +58,7 @@ const SchoolTestPage = lazy(() => import('./components/schooltest/SchoolTestPage
 const CertificatePaywallScreen = lazy(() => import('./components/certificate/CertificatePaywallScreen'));
 const InvitePage = lazy(() => import('./features/invite/InvitePage'));
 const StaffDashboardPage = lazy(() => import('./features/hierarchy/StaffDashboardPage'));
+const ChikooTalkPage = lazy(() => import('./components/ChikooTalkPage'));
 import { inviteTokenFromPath, readPendingInviteToken } from './features/invite/pendingInvite';
 // Desktop side panels are hidden below `lg` (the phone column), so load them only on wide screens.
 const DesktopLeftSidebar = lazy(() => import('./components/desktop/DesktopLeftSidebar').then(m => ({ default: m.DesktopLeftSidebar })));
@@ -147,9 +148,13 @@ import rewardsIcon from '@/chest1.webp';
 import avatarIcon from '@/avatar.webp';
 import { getActiveLessonIdx } from './lib/lessonProgress';
 import { captureDuelInviteFromUrl, hasPendingDuelCode } from './features/arena/lib/duelInvite';
+import { captureFriendInviteFromUrl, peekPendingFriendCode } from './lib/friends';
+import { useFriendNotifications } from './hooks/useFriendNotifications';
+import { useProfileProgress } from './hooks/useProfileProgress';
 
-// Keep a friend's ?battle=CODE invite through the login screens.
+// Keep a friend's ?battle=CODE duel invite and ?friend=CODE friend link through the login screens.
 captureDuelInviteFromUrl();
+captureFriendInviteFromUrl();
 import { isAutoRevisionNodeId, loadAutoRevisionLesson, parseAutoRevisionNodeId, TREASURE_CHEST_BONUS_COOKIES } from './lib/autoRevisionNodes';
 import { isAppAdminEmail } from './lib/appAdmins';
 
@@ -579,7 +584,12 @@ function AppContent() {
   useEffect(() => {
     if (isRestoringSession || !sessionUser) return;
     if (hasPendingDuelCode()) setView('arena');
+    else if (peekPendingFriendCode()) setView('profile');
   }, [isRestoringSession, sessionUser, setView]);
+
+  // Friend requests / challenges: red badge on the Profile tab (live).
+  const { profile: navProfile } = useProfileProgress();
+  const { unread: friendUnread } = useFriendNotifications(sessionUser ? navProfile?.id : null);
 
   // Arriving from learn.mrchikoo.com's profile ("get certificate") as /app?open=certificate:
   // open the profile, where the "Unlock Verified Certificate · ₹9" button is.
@@ -816,6 +826,12 @@ function AppContent() {
 
   // App admins (fixed email list or profiles.is_admin) can open every world, unit and lesson.
   const canBypassLocks = isDbAdmin || isAppAdminEmail(sessionUser);
+  // Worlds still being built have status 'draft' in the DB: only app admins see them.
+  // (The DB's RLS also hides draft worlds from non-admin accounts.)
+  const visibleWorlds = useMemo<World[]>(
+    () => (canBypassLocks ? worlds : worlds.filter(w => w.status !== 'draft')),
+    [canBypassLocks, worlds]
+  );
   // UI-only view of world progress: for admins every world shows as unlocked (never written to the DB).
   const displayWorldProgress = useMemo<UserWorldProgress[]>(() => {
     if (!canBypassLocks) return userWorldProgress;
@@ -3300,7 +3316,7 @@ function AppContent() {
               profiles={allProfiles}
               selectedAvatarId={selectedAvatarId}
               username={username}
-              worlds={worlds}
+              worlds={visibleWorlds}
               selectedWorldId={selectedWorldId}
               userWorldProgress={displayWorldProgress}
               onSelectWorld={setSelectedWorldId}
@@ -3322,7 +3338,7 @@ function AppContent() {
             className="flex-1 flex flex-col h-full bg-transparent overflow-hidden"
           >
             <Suspense fallback={<ChikooReachingLoader />}>
-              <ArenaPage onBack={() => setView('home')} playerName={username} playerAvatarId={selectedAvatarId} onInMatchChange={setArenaInMatch} />
+              <ArenaPage onBack={() => setView('home')} playerName={username} onInMatchChange={setArenaInMatch} />
             </Suspense>
           </motion.div>
         );
@@ -3375,10 +3391,10 @@ function AppContent() {
             exit={{ opacity: 0, y: -10, transition: { duration: 0.12, ease: "easeIn" } }}
             transition={{ duration: 0.18, ease: "easeOut" }}
             style={{ willChange: 'transform, opacity', transform: 'translateZ(0)' }}
-            className={`h-full flex flex-col ${isDarkMode ? 'bg-[#191919]' : 'bg-slate-50/20'}`}
+            className={`h-full flex flex-col ${isDarkMode ? 'bg-[#191919]' : 'bg-[#F7F8FA]'}`}
           >
-            {/* Matches QuestsView's 7rem header/nav clearance, plus device safe areas. */}
-            <div className="flex-1 overflow-y-auto scrollbar-hide px-6 pt-[calc(7rem+env(safe-area-inset-top,0px))] pb-[calc(7rem+env(safe-area-inset-bottom,0px))]">
+            {/* No app header on the profile (it has its own title bar); bottom clears the nav. */}
+            <div className="flex-1 overflow-y-auto scrollbar-hide px-4 pt-[calc(1.25rem+env(safe-area-inset-top,0px))] pb-[calc(7rem+env(safe-area-inset-bottom,0px))]">
               <PlayerProfile
                 username={username}
                 setUsername={setUsername}
@@ -3697,6 +3713,17 @@ function AppContent() {
       <ErrorBoundary>
         <Suspense fallback={<ChikooReachingLoader fullScreen={true} />}>
           <StaffDashboardPage onBack={() => navigateTo('/app')} />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
+  // Chikoo Talk live voice page (P4 shell, gated behind feature flag for entry button)
+  if (cleanPath === '/chikoo') {
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={null}>
+          <ChikooTalkPage />
         </Suspense>
       </ErrorBoundary>
     );
@@ -4102,7 +4129,7 @@ function AppContent() {
             Creator Mode
           </button>
         )}
-        {!isInBattleRecap && !activeLesson && !isPracticeActivityActive && !activeCelebration && !isQuestDetailsOpen && view !== 'arena' && view !== 'knowledge-arena' && (view as string) !== 'rewards_store' && (view as string) !== 'rewards' && (() => {
+        {!isInBattleRecap && !activeLesson && !isPracticeActivityActive && !activeCelebration && !isQuestDetailsOpen && view !== 'arena' && view !== 'knowledge-arena' && view !== 'profile' && (view as string) !== 'rewards_store' && (view as string) !== 'rewards' && (() => {
           const activeRank = getRankFromTrophies(trophies);
           return (
             <Header 
@@ -4118,8 +4145,7 @@ function AppContent() {
               streak={streak}
               isPracticeView={(view as string) === 'practice'}
               activeRankName={activeRank.name}
-              hideRank={view === 'profile'}
-              worlds={worlds}
+              worlds={visibleWorlds}
               selectedWorldId={selectedWorldId}
               userWorldProgress={displayWorldProgress}
               onSelectWorld={setSelectedWorldId}
@@ -4513,6 +4539,11 @@ function AppContent() {
                     animate={view === 'profile' ? { scale: 1.08, y: -0.5 } : { scale: 1, y: 0 }}
                     transition={{ type: "spring", stiffness: 400, damping: 17 }}
                   />
+                  {friendUnread > 0 && (
+                    <span className="absolute top-0.5 right-[22%] min-w-[16px] h-[16px] px-1 rounded-full bg-rose-500 text-white text-[9px] font-black flex items-center justify-center border-2 border-white dark:border-[#191919]">
+                      {friendUnread > 9 ? '9+' : friendUnread}
+                    </span>
+                  )}
                 </div>
               </button>
             </div>

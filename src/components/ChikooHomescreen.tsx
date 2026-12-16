@@ -21,6 +21,7 @@ import { useTranslation } from '../lib/translation/TranslationContext';
 import { biomeChannel } from '../lib/biomeChannel';
 // @ts-ignore
 import { UnitDivider, getUnitHeaderTheme } from './map/unitWorlds';
+import ChikooEntryButton from './ChikooEntryButton';
 import { getBiomeImage, getBiomeImagesArray, getModuleBiomeImage, preloadNextBiomes, PUBLIC_BIOME_FALLBACKS, getUnitChikooImage, ALL_BIOME_IMAGES } from '../lib/biomeImages';
 import { prefetchLesson, whenIdle } from '../lib/lessonPrefetch';
 import { getActiveLessonIdx } from '../lib/lessonProgress';
@@ -874,12 +875,17 @@ const HomeWindingSection = memo(function HomeWindingSection({
           className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-visible"
           style={{ zIndex: 1 }}
         >
+          {/* soft light trail under the dashes so the path reads clearly over the map art */}
+          <path
+            d={pathD}
+            style={{ stroke: 'rgba(255, 255, 255, 0.55)', strokeWidth: 12, strokeLinecap: 'round', fill: 'none' }}
+          />
           <path 
             d={pathD} 
             style={{ 
-              strokeDasharray: '6 6', 
-              stroke: 'rgba(148, 163, 184, 0.85)', 
-              strokeWidth: 2.2, 
+              strokeDasharray: '7 7', 
+              stroke: 'rgba(71, 85, 105, 0.9)', 
+              strokeWidth: 3, 
               strokeLinecap: 'round', 
               fill: 'none'
             }}
@@ -1723,6 +1729,10 @@ function ChikooHomescreen({
         </div>
           );
         })()}
+      </div>
+
+      <div className="px-4 pt-2 flex justify-end empty:hidden">
+        <ChikooEntryButton />
       </div>
 
       {visibleUnitNotes && (

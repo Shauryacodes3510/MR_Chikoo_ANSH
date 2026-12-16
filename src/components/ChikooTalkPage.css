@@ -1,0 +1,136 @@
+/* Chikoo Talk v2. Prefixed .ck- so it can't clash with existing styles (no Tailwind dependency). */
+.ck-page {
+  --ck-bg-1: #eaf4ff;
+  --ck-bg-2: #cfe6ff;
+  --ck-text: #13294b;       /* on bg: > 12:1 */
+  --ck-soft: #3c557a;       /* on bg: > 6:1 */
+  --ck-off-btn: #b3261e;    /* white icon: 6.5:1 */
+  --ck-on-btn: #1a4fd6;     /* white icon: 6.9:1 */
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: max(12px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+  background: radial-gradient(120% 70% at 50% 35%, #ffffff 0%, var(--ck-bg-1) 45%, var(--ck-bg-2) 100%);
+  color: var(--ck-text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+.ck-page *, .ck-page *::before, .ck-page *::after { box-sizing: border-box; }
+
+.ck-top { width: 100%; max-width: 480px; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; }
+
+.ck-back {
+  min-width: 44px; min-height: 44px; padding: 0 14px;
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 2px solid var(--ck-text); border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6); color: var(--ck-text);
+  font: 700 15px/1 inherit; cursor: pointer;
+}
+
+.ck-status {
+  margin: 0; display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.75);
+  font: 700 14px/1.2 inherit;
+}
+.ck-dot { width: 10px; height: 10px; border-radius: 50%; background: #8a9bb5; flex: none; }
+.ck-page[data-state='listening'] .ck-dot { background: #1f9d55; animation: ck-pulse 1.2s ease-in-out infinite; }
+.ck-page[data-state='thinking'] .ck-dot { background: #e0a100; animation: ck-pulse 0.6s ease-in-out infinite; }
+.ck-page[data-state='speaking'] .ck-dot { background: var(--ck-on-btn); }
+@keyframes ck-pulse { 50% { transform: scale(1.5); opacity: 0.6; } }
+
+.ck-stage {
+  flex: 1; width: 100%; max-width: 480px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  min-height: 0;
+}
+
+.ck-mascot-btn {
+  border: 0; padding: 0; background: none; cursor: default;
+  width: min(78vw, 340px, 38vh); width: min(78vw, 340px, 38dvh); aspect-ratio: 1 / 1; flex: none;
+  transition: width 200ms ease;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.ck-mascot-btn:not(:disabled) { cursor: pointer; }
+.ck-page[data-typing='true'] .ck-mascot-btn { width: min(60vw, 260px, 26vh); width: min(60vw, 260px, 26dvh); }
+.ck-mascot {
+  width: 100%; height: 100%; object-fit: cover; border-radius: 28px;
+  box-shadow: 0 10px 28px rgba(19, 41, 75, 0.22);
+  user-select: none; pointer-events: none; transition: transform 200ms ease;
+}
+.ck-page[data-state='speaking'] .ck-mascot { box-shadow: 0 0 0 4px rgba(26, 79, 214, 0.35), 0 10px 28px rgba(19, 41, 75, 0.22); }
+.ck-page[data-state='listening'] .ck-mascot { animation: ck-breathe 2.4s ease-in-out infinite; }
+@keyframes ck-breathe { 50% { transform: translateY(-4px) scale(1.01); } }
+
+.ck-caption { width: 100%; text-align: center; min-height: 96px; display: flex; flex-direction: column; gap: 6px; justify-content: flex-start; }
+.ck-heard { margin: 0; font: 500 14px/1.35 inherit; color: var(--ck-soft); }
+.ck-reply {
+  margin: 0; padding: 12px 16px; border-radius: 18px;
+  background: #ffffff; box-shadow: 0 4px 14px rgba(19, 41, 75, 0.12);
+  font: 700 17px/1.4 inherit; color: var(--ck-text);
+}
+.ck-hint { margin: 0; font: 600 16px/1.35 inherit; color: var(--ck-soft); }
+.ck-hint-small { font-size: 13px; }
+
+.ck-error {
+  width: 100%; padding: 10px 14px; border-radius: 12px;
+  background: #fdecea; color: #8c1d18; font: 600 14px/1.35 inherit; text-align: center;
+}
+
+.ck-bottom { width: 100%; max-width: 480px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.ck-controls { width: 100%; display: flex; align-items: center; justify-content: space-between; }
+
+.ck-mute {
+  width: 84px; height: 84px; border-radius: 50%; border: 0; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--ck-off-btn); color: #fff;
+  box-shadow: 0 8px 22px rgba(19, 41, 75, 0.28);
+  transition: transform 150ms ease, background-color 200ms ease;
+}
+.ck-mute svg { width: 38px; height: 38px; }
+.ck-mute-on { background: var(--ck-on-btn); }
+.ck-page[data-state='listening'] .ck-mute-on { box-shadow: 0 0 0 8px rgba(26, 79, 214, 0.18), 0 8px 22px rgba(19, 41, 75, 0.28); }
+.ck-mute:active { transform: scale(0.95); }
+
+.ck-small-btn {
+  width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--ck-text);
+  background: rgba(255, 255, 255, 0.7); color: var(--ck-text); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.ck-small-btn svg { width: 24px; height: 24px; }
+.ck-small-btn[aria-pressed='true'] { background: var(--ck-text); color: #fff; }
+.ck-spacer { visibility: hidden; }
+
+.ck-composer { width: 100%; display: flex; gap: 8px; }
+.ck-input {
+  flex: 1; min-width: 0; min-height: 48px; padding: 0 16px;
+  border: 2px solid var(--ck-text); border-radius: 999px; background: #fff; color: var(--ck-text);
+  font: 500 16px/1 inherit;
+}
+.ck-send {
+  min-height: 48px; padding: 0 18px; border: 0; border-radius: 999px;
+  background: var(--ck-on-btn); color: #fff; font: 700 16px/1 inherit; cursor: pointer;
+}
+.ck-send:disabled { opacity: 0.5; cursor: default; }
+
+.ck-back:focus-visible, .ck-mute:focus-visible, .ck-send:focus-visible, .ck-small-btn:focus-visible,
+.ck-mascot-btn:focus-visible, .ck-input:focus-visible, .ck-entry:focus-visible { outline: 3px solid #1a4fd6; outline-offset: 3px; }
+
+/* Entry button on Home */
+.ck-entry {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 20px; border-radius: 999px;
+  background: #2f7d32; color: #fff; text-decoration: none;
+  font: 700 16px/1 system-ui, sans-serif;
+  transition: transform 150ms ease, box-shadow 200ms ease;
+}
+.ck-entry:hover { box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2); }
+.ck-entry:active { transform: scale(0.97); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ck-page *, .ck-page *::before, .ck-page *::after, .ck-entry { animation: none !important; transition: none !important; }
+}

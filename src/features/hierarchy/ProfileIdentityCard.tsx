@@ -7,6 +7,8 @@ import { primaryRoleLabel, staffScopes, studentMembership } from './staffScopes'
 interface ProfileIdentityCardProps {
   /** Opens /dashboard (org admin, principal, teacher). */
   onOpenDashboard: () => void;
+  /** Don't show the "Join your class" prompt to plain learners (it lives in Settings instead). */
+  hideJoinPrompt?: boolean;
 }
 
 /**
@@ -15,7 +17,7 @@ interface ProfileIdentityCardProps {
  *  - staff: role, where, and a button into their dashboard
  *  - nobody yet: a small "Join your class" entry (opens the class-code box)
  */
-export default function ProfileIdentityCard({ onOpenDashboard }: ProfileIdentityCardProps) {
+export default function ProfileIdentityCard({ onOpenDashboard, hideJoinPrompt }: ProfileIdentityCardProps) {
   const [h, setH] = useState<MyHierarchy | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [showJoin, setShowJoin] = useState(false);
@@ -38,6 +40,7 @@ export default function ProfileIdentityCard({ onOpenDashboard }: ProfileIdentity
 
   // Plain learner, not in any school: keep it small.
   if (!student && staffRows.length === 0 && !isSuperAdmin) {
+    if (hideJoinPrompt) return null;
     if (showJoin) {
       return <JoinClassByCode onJoined={() => load()} />;
     }

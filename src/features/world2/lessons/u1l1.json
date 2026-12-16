@@ -1,0 +1,154 @@
+{
+  "id": "les_w4u1l1",
+  "module_id": "w4_u1_face",
+  "title": "Your First AI Build",
+  "description": "AI can build, not just chat. Build your very first page.",
+  "difficulty": "Easy",
+  "xp_reward": 100,
+  "order_index": 0,
+  "challenges": [
+    {
+      "id": "w4u1l1_s01",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "storyVideo": {
+        "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_w4u1l1/story_1.mp4",
+        "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_w4u1l1/story_1.jpg",
+        "language": "hinglish",
+        "title": "Your First AI Build",
+        "tag": "UNIT 1 · LESSON 1",
+        "sheetTitle": "AI can build things",
+        "description": "A chat AI answers in words. A builder AI writes code, and the code becomes a real page you can tap.",
+        "continueText": { "en": "Let's build!", "hi": "चलो बनाते हैं!", "mr": "चला, बनवूया!" }
+      },
+      "explanation": { "text": "AI can do more than chat. Tell a builder AI what you want: it writes the code, and the code becomes a real page.", "audioUrl": "", "audioDuration": 0 },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "UNIT 1 · LESSON 1",
+        "heading": "Your First AI Build",
+        "subheading": "Mr Chikoo explains",
+        "contentBody": "AI can do more than chat. Tell a builder AI what you want: it writes the code, and the code becomes a real page. HTML is what is on the page, CSS is how it looks, and JS is what it does.",
+        "mediaType": "image",
+        "mediaUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_w4u1l1/story_1.jpg",
+        "sceneType": "cinematic",
+        "quote": "",
+        "quoteAuthor": "",
+        "bottomMessage": "Every app you use is made of these 3 parts."
+      }
+    },
+    {
+      "id": "w4u1l1_s02",
+      "type": "w2_layer_reveal",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "Every page has 3 layers. Tap them in order and watch this cafe page grow!",
+      "layerReveal": { "levelTag": "LEVEL 1 · GET IT", "page": { "topic": "food", "color": "orange", "vibe": "fun" } },
+      "explanation": { "text": "HTML puts the things on the page. CSS makes them look good. JS makes them work when you tap.", "audioUrl": "", "audioDuration": 0 }
+    },
+    {
+      "id": "w4u1l1_s03",
+      "type": "c4_concept_matcher",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "On a shopping app, which part does each job? Match them.",
+      "pairs": [
+        { "left": "HTML", "right": "Puts the 'Add to cart' button on the page" },
+        { "left": "CSS", "right": "Makes the button yellow and round" },
+        { "left": "JS", "right": "Cart goes 0 → 1 when you tap" }
+      ],
+      "explanation": { "text": "HTML is what is there, CSS is how it looks, JS is what happens when you tap.", "audioUrl": "", "audioDuration": 0 }
+    },
+    {
+      "id": "w4u1l1_s04",
+      "type": "c1_multiple_choice",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "On Instagram you tap ❤️ and the likes go from 99 to 100. Which part makes that happen?",
+      "options": ["HTML", "CSS", "JS"],
+      "correctAnswer": "JS",
+      "explanation": { "text": "Something happens when you tap, so it is JS, the brain of the page. HTML only puts the heart there, and CSS colours it.", "audioUrl": "", "audioDuration": 0 }
+    },
+    {
+      "id": "w4u1l1_s05",
+      "type": "w2_page_builder",
+      "xpValue": 15,
+      "difficulty": "easy",
+      "question": "Your turn! Tell the AI what to build: pick a topic, a colour and a vibe, then press Build.",
+      "pageBuilder": { "mode": "free", "levelTag": "LEVEL 2 · BUILD IT" },
+      "explanation": { "text": "You wrote a prompt, the AI wrote the code, and the code became your page. That is how builder AI works!", "audioUrl": "", "audioDuration": 0 }
+    },
+    {
+      "id": "w4u1l1_s06",
+      "type": "c1_multiple_choice",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "You picked a colour for your page. Which part of the code did the colour go into?",
+      "options": ["HTML", "CSS", "JS"],
+      "correctAnswer": "CSS",
+      "explanation": { "text": "Colours, fonts and sizes are all about how the page looks, so they live in CSS.", "audioUrl": "", "audioDuration": 0 }
+    },
+    {
+      "id": "w4u1l1_s07",
+      "type": "w2_code_peek",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "This is the code of YOUR page. Tap the line that makes the button DO something.",
+      "codePeek": { "correctKind": "js" },
+      "explanation": { "text": "The JS line says what happens on a tap: the counter goes up. HTML lines put things there, CSS lines style them.", "audioUrl": "", "audioDuration": 0 }
+    },
+    {
+      "id": "w4u1l1_s08",
+      "type": "w2_page_builder",
+      "xpValue": 15,
+      "difficulty": "easy",
+      "question": "Remix time! Keep the same page, change only the vibe, and see what changes in the code.",
+      "pageBuilder": { "mode": "remix" },
+      "explanation": { "text": "The words and the button stayed the same. Only the CSS lines changed, because a vibe is all about the look.", "audioUrl": "", "audioDuration": 0 }
+    },
+    {
+      "id": "w4u1l1_s09",
+      "type": "c9_true_false",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "When you changed the vibe, the HTML (the words and the button) changed too.",
+      "options": ["True", "False"],
+      "correctAnswer": "false",
+      "explanation": { "text": "False! The HTML stayed the same. A new vibe only changes the CSS: colours, fonts and background.", "audioUrl": "", "audioDuration": 0 }
+    },
+    {
+      "id": "w4u1l1_s10",
+      "type": "w2_page_builder",
+      "xpValue": 20,
+      "difficulty": "medium",
+      "question": "Challenge! Build this exact page. You get 2 tries and no hints.",
+      "pageBuilder": { "mode": "match", "levelTag": "LEVEL 3 · CHALLENGE", "maxTries": 2, "target": { "topic": "cricket", "color": "purple", "vibe": "cool" } },
+      "explanation": { "text": "The target was a cricket page, purple, with a cool vibe: dark background and glowing letters. Look closely at the topic, the colour and the vibe.", "audioUrl": "", "audioDuration": 0 }
+    },
+    {
+      "id": "w4u1l1_s11",
+      "type": "c1_multiple_choice",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "You want a quiz game you can tap and play. Which AI should you ask?",
+      "options": [
+        "A chat AI, to explain quizzes in words",
+        "A builder AI, to write the code for the game",
+        "A calculator app",
+        "A photo filter app"
+      ],
+      "correctAnswer": "A builder AI, to write the code for the game",
+      "explanation": { "text": "A chat AI is great for answers and ideas. A builder AI writes the code, so you get a game you can actually tap and play.", "audioUrl": "", "audioDuration": 0 }
+    },
+    {
+      "id": "w4u1l1_s12",
+      "type": "w2_robot_boot",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "You built your first page! Now power on your robot Chikoo's face.",
+      "robotBoot": { "part": "face", "step": 1, "total": 10, "message": "Hi! My screen works! 👋" },
+      "explanation": { "text": "Robot Chikoo got his first upgrade. Every lesson in this unit adds to his face.", "audioUrl": "", "audioDuration": 0 }
+    }
+  ]
+}

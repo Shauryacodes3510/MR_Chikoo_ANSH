@@ -86,6 +86,11 @@ export function WorldSelector({
                   <span className={`text-xs font-black truncate max-w-[140px] ${isSelected ? 'text-white' : 'text-slate-800'}`}>
                     World {world.world_number}: {world.title}
                   </span>
+                  {world.status === 'draft' && (
+                    <span className="text-[9px] font-black px-1.5 py-0.5 rounded-md bg-rose-500 text-white shrink-0">
+                      ADMIN
+                    </span>
+                  )}
                 </div>
                 <span className={`text-[10px] font-bold ${isSelected ? 'text-amber-100' : isUnlocked ? 'text-slate-500' : 'text-slate-400'}`}>
                   {isUnlocked ? (isSelected ? 'Active World' : 'Unlocked') : 'Locked World'}

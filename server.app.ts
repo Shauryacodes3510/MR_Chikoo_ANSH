@@ -35,6 +35,21 @@ import { redis, CACHE_TTL } from "./src/lib/redis";
 import { getISTWeekStart } from "./src/lib/questConfig";
 import { logProductionError } from "./src/lib/errorUtils";
 import { createAiRateLimiter } from "./src/lib/aiRateLimit";
+import multer from "multer";
+import { loadBrain as loadChikooBrain } from "./server/chikoo/brain";
+import {
+  askBrain as askChikooBrain,
+  parseHistory as parseChikooHistory,
+  streamVoiceWithFallback as streamChikooVoice,
+  wavSeconds as chikooWavSeconds,
+} from "./server/chikoo/talk";
+import { InMemoryDailyCounter } from "./server/chikoo/dailyCap";
+import {
+  ChikooTelegramBot,
+  makeTelegramApi,
+  ensureWebhook as ensureTelegramWebhook,
+  startPolling as startTelegramPolling,
+} from "./server/chikoo/telegram";
 
 // App SEO. The app is served on two hosts:
 //  - mrchikoo.com: the web/ (Next.js) service proxies app routes (/signup, /test, /app, /api, ...)
@@ -343,6 +358,7 @@ async function startServer() {
         return deny('is_admin_false', `uid=${user.id}`);
       }
 
+      (req as any).adminUserId = user.id;
       return true;
     } catch (authErr) {
       console.warn("[isAdmin] Supabase auth check exception:", authErr);
@@ -2484,6 +2500,178 @@ Each question must have exactly 4 choices and 1 correct answer string. Provide a
     } catch (err: any) {
       res.status(500).json({ error: err.message || "Failed to process lesson generation." });
     }
+  });
+
+  // =========================================================================
+  // CHIKOO TALK v2 (docs/CHIKOO_TALK_V2.md): brain from chikoo-brain/, one turn = brain + streamed voice
+  // =========================================================================
+  const chikooUpload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 1024 * 1024, files: 1 } });
+  const chikooTurnCounter = new InMemoryDailyCounter();
+
+  async function resolveChikooUserId(req: express.Request): Promise<string> {
+    const authHeader = req.headers.authorization;
+    if (authHeader && authHeader.startsWith("Bearer ")) {
+      const token = authHeader.replace(/^Bearer\s+/i, "").trim();
+      const client = getSupabaseServer();
+      if (client && token) {
+        try {
+          const { data: { user } } = await client.auth.getUser(token);
+          if (user?.id) return user.id;
+        } catch {
+          // Fall back to hashed IP below
+        }
+      }
+    }
+    return `ip:${getNormalizedIpHash(req)}`;
+  }
+
+  app.get("/api/chikoo/brain", async (req, res) => {
+    if (!(await isAdmin(req))) {
+      return res.status(403).json({ success: false, error: "Unauthorized: Admin access required" });
+    }
+    try {
+      const b = await loadChikooBrain({ force: true });
+      res.json({ hash: b.hash, tokenEstimate: b.tokenEstimate, files: b.files, warnings: b.warnings, config: b.config });
+    } catch (e: any) {
+      res.status(500).json({ error: e?.message || "brain load failed" });
+    }
+  });
+
+  app.post("/api/chikoo/talk", chikooUpload.single("audio"), async (req, res) => {
+    if (!(await checkAiRateLimitAndAuth(req, res))) return;
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) return res.status(500).json({ error: "GEMINI_API_KEY environment variable is missing." });
+
+    const t0 = Date.now();
+    const log = (e: Record<string, unknown>) => console.log(JSON.stringify({ evt: "chikoo_talk", ...e }));
+    const ac = new AbortController();
+    res.on("close", () => { if (!res.writableEnded) ac.abort(); });
+
+    let brain;
+    try {
+      brain = await loadChikooBrain();
+    } catch (e: any) {
+      log({ error: "brain_load", msg: e?.message });
+      return res.status(503).json({ error: "Chikoo ka brain load nahi hua" });
+    }
+    const { limits } = brain.config;
+
+    const file = req.file;
+    const typed = typeof req.body?.text === "string" ? req.body.text.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 400) : "";
+    let audio: { mimeType: string; data: Buffer } | undefined;
+    if (file) {
+      const secs = chikooWavSeconds(file.buffer);
+      if (secs === null) return res.status(400).json({ error: "audio must be WAV" });
+      if (secs < 0.2) return res.status(400).json({ error: "audio too short" });
+      if (secs > limits.maxUtteranceSeconds + 1) return res.status(400).json({ error: "audio too long" });
+      audio = { mimeType: "audio/wav", data: file.buffer };
+    } else if (!typed) {
+      return res.status(400).json({ error: "audio or text required" });
+    }
+    const history = parseChikooHistory(req.body?.history, limits.historyTurns);
+
+    const userId = await resolveChikooUserId(req);
+    const uid = crypto.createHash("sha256").update(userId).digest("hex").slice(0, 10);
+    const cap = await chikooTurnCounter.tryConsume(userId, limits.dailyTurnsPerStudent);
+    if (!cap.ok) {
+      log({ uid, error: "daily_cap" });
+      return res.status(429).json({ error: "Aaj ke liye bahut baat ho gayi. Kal milte hain!" });
+    }
+
+    let answer;
+    const tBrain = Date.now();
+    try {
+      answer = await askChikooBrain({ apiKey, brain, history, audio, text: typed, signal: ac.signal });
+    } catch (e: any) {
+      await chikooTurnCounter.refund(userId);
+      if (ac.signal.aborted) return;
+      log({ uid, error: "brain", status: e?.status ?? null, ms: Date.now() - t0 });
+      return res.status(e?.status === 429 ? 429 : 502).json({ error: e?.status === 429 ? "Gemini quota/rate limit" : "Chikoo soch nahi paaya" });
+    }
+    const brainMs = Date.now() - tBrain;
+    if (ac.signal.aborted) return;
+
+    const enc = (s: string) => encodeURIComponent(s);
+    const head = (extra: Record<string, string>) => {
+      res.status(200).set({
+        "Cache-Control": "no-store",
+        "X-Accel-Buffering": "no",
+        "X-Chikoo-Heard": enc(answer.heard),
+        "X-Chikoo-Reply": enc(answer.reply),
+        "X-Chikoo-Mood": answer.mood,
+        "Access-Control-Expose-Headers": "X-Chikoo-Heard, X-Chikoo-Reply, X-Chikoo-Mood, X-Chikoo-Voice, X-Audio-Rate",
+        ...extra,
+      });
+      res.flushHeaders();
+    };
+
+    let started = false;
+    let bytes = 0;
+    let voiceModel: string | null = null;
+    let firstAudioMs: number | null = null;
+    try {
+      for await (const c of streamChikooVoice({ apiKey, brain, text: answer.reply, signal: ac.signal, log })) {
+        if (!started) {
+          started = true;
+          voiceModel = c.model;
+          firstAudioMs = Date.now() - t0;
+          head({ "Content-Type": `audio/L16;rate=${c.rate};channels=1`, "X-Audio-Rate": String(c.rate), "X-Chikoo-Voice": "ok" });
+        }
+        bytes += c.pcm.length;
+        res.write(c.pcm);
+      }
+    } catch (e: any) {
+      if (!ac.signal.aborted) log({ uid, error: "voice", status: e?.status ?? String(e?.message || e) });
+    }
+    if (!started && !ac.signal.aborted) {
+      // Voice failed: still send what Chikoo said, the page shows it as a caption.
+      head({ "Content-Type": "application/octet-stream", "X-Chikoo-Voice": "failed" });
+    }
+    if (!res.writableEnded) res.end();
+    log({
+      uid, mood: answer.mood, input: audio ? "audio" : "text", replyWords: answer.reply.split(/\s+/).length,
+      usage: answer.usage, brainMs, firstAudioMs, totalMs: Date.now() - t0, voiceModel,
+      audioSec: Math.round((bytes / 48000) * 10) / 10, aborted: ac.signal.aborted,
+    });
+  });
+
+  // =========================================================================
+  // MR. CHIKOO ON TELEGRAM (docs/CHIKOO_TELEGRAM.md)
+  //   TELEGRAM_BOT_TOKEN       bot token from @BotFather (required)
+  //   TELEGRAM_WEBHOOK_SECRET  random string; Telegram sends it back on every call (required for webhook)
+  //   TELEGRAM_WEBHOOK_URL     https://<host>/api/telegram/webhook  -> registered automatically on boot
+  //   TELEGRAM_MODE=polling    local dev only (no public URL needed). Never with the live bot.
+  // =========================================================================
+  const telegramToken = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  const telegramSecret = process.env.TELEGRAM_WEBHOOK_SECRET?.trim();
+  const tgLog = (e: Record<string, unknown>) => console.log(JSON.stringify(e));
+  let chikooTelegram: ChikooTelegramBot | null = null;
+  if (telegramToken && process.env.GEMINI_API_KEY) {
+    const tgApi = makeTelegramApi(telegramToken);
+    chikooTelegram = new ChikooTelegramBot({
+      api: tgApi,
+      geminiApiKey: process.env.GEMINI_API_KEY,
+      loadBrain: () => loadChikooBrain(),
+      counter: new InMemoryDailyCounter(),
+      log: tgLog,
+    });
+    if (process.env.TELEGRAM_MODE === "polling" && !process.env.VERCEL) {
+      startTelegramPolling(tgApi, chikooTelegram, tgLog);
+    } else if (process.env.TELEGRAM_WEBHOOK_URL && telegramSecret) {
+      ensureTelegramWebhook(tgApi, process.env.TELEGRAM_WEBHOOK_URL, telegramSecret, tgLog)
+        .catch((e: any) => tgLog({ evt: "chikoo_tg_webhook_error", code: e?.code ?? null }));
+    }
+  }
+
+  app.post("/api/telegram/webhook", express.json({ limit: "1mb" }), async (req, res) => {
+    if (!chikooTelegram || !telegramSecret) return res.sendStatus(404);
+    if (req.get("X-Telegram-Bot-Api-Secret-Token") !== telegramSecret) return res.sendStatus(401);
+    try {
+      await chikooTelegram.handleUpdate(req.body);
+    } catch (e: any) {
+      tgLog({ evt: "chikoo_tg", error: String(e?.code ?? e?.message ?? e) });
+    }
+    res.sendStatus(200); // always 200, otherwise Telegram keeps retrying the same message
   });
 
   // API router for generating micro explanations with Chikoo
@@ -5132,8 +5320,15 @@ Return your response as a JSON object with a single "messages" field which is an
   // Global Error Handler for API routes
   app.use((err: any, req: express.Request, res: express.Response, next: express.NextFunction) => {
     if (req.path.startsWith('/api') || req.originalUrl.startsWith('/api')) {
-      console.error(`[API 500 Uncaught] Error on ${req.method} ${req.originalUrl}:`, err);
       res.setHeader('Content-Type', 'application/json');
+      if (err?.code === 'LIMIT_FILE_SIZE') {
+        return res.status(413).json({
+          error: "Uploaded file too large",
+          status: 413,
+          path: req.originalUrl
+        });
+      }
+      console.error(`[API 500 Uncaught] Error on ${req.method} ${req.originalUrl}:`, err);
       return res.status(500).json({
         error: err.message || "Internal Server Error",
         status: 500,

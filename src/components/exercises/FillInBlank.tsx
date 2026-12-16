@@ -48,20 +48,20 @@ export default function FillInBlank({
         {/* The sentence (with its blank) is already in Chikoo's question bubble above, so it is only
             repeated here once answered, with the picked word filled in. */}
         {isChecked && (
-        <div className="text-xl sm:text-2xl font-display font-black leading-relaxed text-slate-800 text-center px-6 py-8 sm:px-8 sm:py-10 bg-white rounded-[2.5rem] border-2 border-slate-100 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
-          <span className="text-slate-800">{parts[0]}</span>
+        <div className="text-xl sm:text-2xl font-display font-black leading-relaxed text-slate-800 dark:text-slate-100 text-center px-6 py-8 sm:px-8 sm:py-10 bg-white dark:bg-[#252a38] rounded-[2.5rem] border-2 border-slate-200 dark:border-slate-600/70 shadow-[0_10px_30px_rgba(0,0,0,0.03)]">
+          <span className="text-slate-800 dark:text-slate-100">{parts[0]}</span>
           <span className={`inline-block px-6 py-2 mx-2 rounded-full min-w-[150px] text-center transition-all duration-300 font-black tracking-wide border-2 ${
             isChecked 
               ? isCorrect 
-                ? 'text-emerald-750 border-emerald-450 bg-emerald-50 ring-4 ring-emerald-100' 
-                : 'text-rose-750 border-rose-450 bg-rose-50 ring-4 ring-rose-100'
+                ? 'text-emerald-750 dark:text-emerald-200 border-emerald-450 dark:border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 ring-4 ring-emerald-100 dark:ring-emerald-900/40' 
+                : 'text-rose-750 dark:text-rose-200 border-rose-450 dark:border-rose-500 bg-rose-50 dark:bg-rose-950/60 ring-4 ring-rose-100 dark:ring-rose-900/40'
               : selectedOption 
-                ? 'text-purple-750 border-purple-450 bg-purple-50 ring-4 ring-purple-100' 
-                : 'text-slate-400 border-dashed border-slate-350 bg-slate-50'
+                ? 'text-purple-750 dark:text-purple-200 border-purple-450 dark:border-purple-400 bg-purple-50 dark:bg-purple-950/60 ring-4 ring-purple-100 dark:ring-purple-900/40' 
+                : 'text-slate-400 dark:text-slate-500 border-dashed border-slate-350 dark:border-slate-600 bg-slate-50 dark:bg-slate-800/60'
           }`}>
             {typeof selectedOption === 'string' ? selectedOption : '______'}
           </span>
-          <span className="text-slate-800">{parts[1]}</span>
+          <span className="text-slate-800 dark:text-slate-100">{parts[1]}</span>
         </div>
         )}
 
@@ -79,18 +79,18 @@ export default function FillInBlank({
               : false;
 
             let stateClasses = isThisSelected 
-              ? 'bg-purple-50 border-2.5 border-purple-500 text-purple-900 shadow-[0_6px_0_#d8b4fe] ring-4 ring-purple-150' 
-              : 'bg-white border-2 border-slate-200 text-slate-700 hover:text-slate-950 hover:border-purple-300 hover:bg-slate-50 shadow-[0_6px_0_#f1f5f9] active:translate-y-1 active:shadow-[0_2px_0_#f1f5f9]';
+              ? 'bg-purple-50 dark:bg-purple-950/60 border-2.5 border-purple-500 dark:border-purple-400 text-purple-900 dark:text-purple-100 shadow-[0_6px_0_#d8b4fe] dark:shadow-[0_6px_0_#581c87] ring-4 ring-purple-150 dark:ring-purple-900/40' 
+              : 'bg-white dark:bg-[#252a38] border-2 border-slate-200 dark:border-slate-600/70 text-slate-800 dark:text-slate-100 hover:text-slate-950 dark:hover:text-white hover:border-purple-400 dark:hover:border-purple-400 hover:bg-purple-50/40 dark:hover:bg-[#2d3344] shadow-[0_6px_0_#cbd5e1] dark:shadow-[0_6px_0_#0d1018] active:translate-y-1 active:shadow-[0_2px_0_#cbd5e1] dark:active:shadow-[0_2px_0_#0d1018]';
 
             if (isChecked) {
               if (isThisCorrect && (isCorrect || revealReady)) {
-                stateClasses = `bg-emerald-50 border-2.5 border-emerald-400 text-emerald-900 shadow-[0_6px_0_#a7f3d0] ring-4 ring-emerald-100 ${isCorrect ? 'opt-fx-glow' : OPT_REVEAL_FX}`;
+                stateClasses = `bg-emerald-50 dark:bg-emerald-950/80 border-2.5 border-emerald-400 dark:border-emerald-500 text-emerald-900 dark:text-emerald-100 shadow-[0_6px_0_#a7f3d0] dark:shadow-[0_6px_0_#064e3b] ring-4 ring-emerald-100 dark:ring-emerald-900/40 ${isCorrect ? 'opt-fx-glow' : OPT_REVEAL_FX}`;
               } else if (isThisCorrect) {
-                stateClasses = 'bg-white border-2 border-slate-200 text-slate-700 shadow-[0_6px_0_#f1f5f9]';
+                stateClasses = 'bg-white dark:bg-[#252a38] border-2 border-slate-200 dark:border-slate-600/70 text-slate-800 dark:text-slate-100 shadow-[0_6px_0_#cbd5e1] dark:shadow-[0_6px_0_#0d1018]';
               } else if (isThisSelected && !isCorrect) {
-                stateClasses = 'bg-rose-50 border-2.5 border-rose-400 text-rose-900 shadow-[0_6px_0_#fecdd3] ring-4 ring-rose-100 opacity-85';
+                stateClasses = 'bg-rose-50 dark:bg-rose-950/80 border-2.5 border-rose-400 dark:border-rose-500 text-rose-900 dark:text-rose-100 shadow-[0_6px_0_#fecdd3] dark:shadow-[0_6px_0_#881337] ring-4 ring-rose-100 dark:ring-rose-900/40 opacity-85';
               } else {
-                stateClasses = 'opacity-25 bg-slate-50 border-2 border-slate-100 text-slate-400 shadow-none scale-95 pointer-events-none';
+                stateClasses = 'opacity-25 bg-slate-50 dark:bg-[#1f232e] border-2 border-slate-100 dark:border-slate-800 text-slate-400 dark:text-slate-600 shadow-none scale-95 pointer-events-none';
               }
             }
 

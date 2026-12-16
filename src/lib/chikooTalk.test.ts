@@ -1,0 +1,83 @@
+import { describe, it, expect } from 'vitest';
+import {
+  talkReducer, pickFrame, frameUrl, downsample, encodeWav, pcm16ToFloat, muteButtonLabel,
+  type TalkState, type TalkEvent,
+} from './chikooTalk';
+
+const run = (start: TalkState, evs: TalkEvent[]) => evs.reduce((s, e) => talkReducer(s, e), start);
+
+describe('talkReducer', () => {
+  it('voice turn: muted -> listening -> thinking -> speaking -> listening', () => {
+    expect(run('muted', [{ type: 'MIC_ON' }, { type: 'TURN_SENT' }, { type: 'FIRST_AUDIO' }, { type: 'AUDIO_DONE', mic: true }])).toBe('listening');
+  });
+  it('typed turn with mic off goes back to muted, not listening', () => {
+    expect(run('muted', [{ type: 'TURN_SENT' }])).toBe('thinking');
+    expect(run('muted', [{ type: 'TURN_SENT' }, { type: 'FIRST_AUDIO' }, { type: 'AUDIO_DONE', mic: false }])).toBe('muted');
+    expect(run('muted', [{ type: 'TURN_SENT' }, { type: 'ERROR', mic: false }])).toBe('muted');
+  });
+  it('mic off wins from anywhere', () => {
+    for (const s of ['listening', 'thinking', 'speaking'] as TalkState[]) expect(talkReducer(s, { type: 'MIC_OFF' })).toBe('muted');
+  });
+  it('mic on while Chikoo is talking does not cut him off', () => {
+    expect(talkReducer('speaking', { type: 'MIC_ON' })).toBe('speaking');
+  });
+  it('barge-in goes back to listening', () => {
+    expect(talkReducer('speaking', { type: 'INTERRUPT', mic: true })).toBe('listening');
+    expect(talkReducer('thinking', { type: 'INTERRUPT', mic: true })).toBe('listening');
+  });
+  it('ignores late events', () => {
+    expect(talkReducer('muted', { type: 'FIRST_AUDIO' })).toBe('muted');
+    expect(talkReducer('listening', { type: 'AUDIO_DONE' })).toBe('listening');
+    expect(talkReducer('speaking', { type: 'TURN_SENT' })).toBe('speaking');
+  });
+  it('labels', () => {
+    expect(muteButtonLabel(true)).toBe('Mic band karo');
+    expect(muteButtonLabel(false)).toBe('Mic chalu karo');
+  });
+});
+
+describe('pickFrame', () => {
+  const base = { emotion: 'neutral' as const, emotionActive: false, mouthOpen: false, tick: 0, reducedMotion: false };
+  it('still while idle', () => {
+    expect(pickFrame({ ...base, state: 'muted' })).toBe('still');
+    expect(pickFrame({ ...base, state: 'listening' })).toBe('still');
+  });
+  it('mouth follows the voice', () => {
+    expect(pickFrame({ ...base, state: 'speaking' })).toBe('talk1');
+    expect(pickFrame({ ...base, state: 'speaking', mouthOpen: true })).toBe('talk2');
+  });
+  it('mood face at the start of a reply', () => {
+    expect(pickFrame({ ...base, state: 'speaking', emotion: 'sarcastic', emotionActive: true })).toBe('sarcastic');
+  });
+  it('thinking alternates hands', () => {
+    expect(pickFrame({ ...base, state: 'thinking', tick: 0 })).toBe('hand_on_head1');
+    expect(pickFrame({ ...base, state: 'thinking', tick: 1 })).toBe('hand_on_head2');
+  });
+  it('frame urls point at public/mascot webp files', () => {
+    expect(frameUrl('talk1')).toBe('/mascot/talk1.webp');
+  });
+});
+
+describe('audio helpers', () => {
+  it('downsample 48k -> 16k keeps length ratio', () => {
+    expect(downsample(new Float32Array(4800), 48000, 16000).length).toBe(1600);
+  });
+  it('encodeWav writes a valid 16-bit header', () => {
+    const b = encodeWav(new Float32Array([0, 0.5, -0.5, 1]), 16000);
+    const v = new DataView(b);
+    expect(String.fromCharCode(v.getUint8(0), v.getUint8(1), v.getUint8(2), v.getUint8(3))).toBe('RIFF');
+    expect(v.getUint32(24, true)).toBe(16000);
+    expect(v.getUint32(40, true)).toBe(8);
+    expect(v.getInt16(44 + 2, true)).toBe(Math.floor(0.5 * 0x7fff));
+  });
+  it('pcm16ToFloat carries an odd byte into the next chunk', () => {
+    const all = new Uint8Array([0x00, 0x40, 0x00, 0xc0]); // 0.5, -0.5
+    const a = pcm16ToFloat(all.slice(0, 3), null);
+    expect(a.samples.length).toBe(1);
+    expect(a.samples[0]).toBeCloseTo(0.5);
+    const b = pcm16ToFloat(all.slice(3), a.carry);
+    expect(b.samples.length).toBe(1);
+    expect(b.samples[0]).toBeCloseTo(-0.5);
+    expect(b.carry).toBeNull();
+  });
+});
