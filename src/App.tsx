@@ -152,6 +152,7 @@ import { captureDuelInviteFromUrl, hasPendingDuelCode } from './features/arena/l
 // Keep a friend's ?battle=CODE invite through the login screens.
 captureDuelInviteFromUrl();
 import { isAutoRevisionNodeId, loadAutoRevisionLesson, parseAutoRevisionNodeId, TREASURE_CHEST_BONUS_COOKIES } from './lib/autoRevisionNodes';
+import { isAppAdminEmail } from './lib/appAdmins';
 
 const REGEN_TIME_PER_UNIT = 60 * 60 * 1000; // 1 hour per energy unit
 /** Fields that show up in the UI; `joinedDate` etc. are ignored so identical refetches don't re-render. */
@@ -813,6 +814,19 @@ function AppContent() {
   const [selectedWorldId, setSelectedWorldId] = useState<string>(WORLD_1_UUID);
   const [userWorldProgress, setUserWorldProgress] = useState<UserWorldProgress[]>([]);
   const [isLoadingWorlds, setIsLoadingWorlds] = useState<boolean>(true);
+
+  // App admins (fixed email list or profiles.is_admin) can open every world, unit and lesson.
+  const canBypassLocks = isDbAdmin || isAppAdminEmail(sessionUser);
+  // UI-only view of world progress: for admins every world shows as unlocked (never written to the DB).
+  const displayWorldProgress = useMemo<UserWorldProgress[]>(() => {
+    if (!canBypassLocks) return userWorldProgress;
+    return worlds.map(w => {
+      const existing = userWorldProgress.find(p => p.world_id === w.id);
+      return existing
+        ? { ...existing, unlocked: true }
+        : { user_id: sessionUser || 'admin', world_id: w.id, unlocked: true };
+    });
+  }, [canBypassLocks, userWorldProgress, worlds, sessionUser]);
 
   useEffect(() => {
     let isMounted = true;
@@ -3278,6 +3292,7 @@ function AppContent() {
               setView={setView}
               modules={adventureModules}
               isAdmin={isDbAdmin}
+              unlockAll={canBypassLocks}
               onAdminClick={handleAdminClick}
               completedDailyChallenges={completedDailyChallenges}
               onCompleteDailyChallenge={handleDailyChallengeComplete}
@@ -3286,7 +3301,7 @@ function AppContent() {
               username={username}
               worlds={worlds}
               selectedWorldId={selectedWorldId}
-              userWorldProgress={userWorldProgress}
+              userWorldProgress={displayWorldProgress}
               onSelectWorld={setSelectedWorldId}
               isLoadingWorlds={isLoadingWorlds}
             />
@@ -4116,7 +4131,7 @@ function AppContent() {
               hideRank={view === 'profile'}
               worlds={worlds}
               selectedWorldId={selectedWorldId}
-              userWorldProgress={userWorldProgress}
+              userWorldProgress={displayWorldProgress}
               onSelectWorld={setSelectedWorldId}
               isOffline={isOffline}
               isSlowConnection={isSlowConnection}

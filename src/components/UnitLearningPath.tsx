@@ -25,6 +25,8 @@ interface UnitLearningPathProps {
   streak?: number;
   gems?: number;
   modules: Module[];
+  /** App admins: every lesson is open. */
+  unlockAll?: boolean;
 }
 
 function AmbientAIEffects() {
@@ -70,7 +72,8 @@ function UnitLearningPath({
   bookmarkedLessons,
   currentLessonId,
   // streak / gems are no longer shown in the unit header; kept in props so callers don't break.
-  modules
+  modules,
+  unlockAll = false
 }: UnitLearningPathProps) {
   const [shakeNodeIndex, setShakeNodeIndex] = useState<number | null>(null);
   const [isDossierCollapsed, setIsDossierCollapsed] = useState(false);
@@ -119,7 +122,7 @@ function UnitLearningPath({
       const isCompleted = completedLessons.includes(lesson.id);
       const allLessons = modules.flatMap(m => m.lessons);
       const globalIdx = allLessons.findIndex(al => al.id === lesson.id);
-      const isLocked = !isCompleted && globalIdx > 0 && !completedLessons.includes(allLessons[globalIdx - 1].id);
+      const isLocked = !unlockAll && !isCompleted && globalIdx > 0 && !completedLessons.includes(allLessons[globalIdx - 1].id);
       return !isCompleted && !isLocked;
     });
   }, [module, completedLessons, modules]);
@@ -374,7 +377,7 @@ function UnitLearningPath({
                 const allLessons = modules.flatMap(m => m.lessons);
                 const globalIdx = allLessons.findIndex(al => al.id === lesson.id);
                 
-                const isLocked = !isLessonCompleted && globalIdx > 0 && !completedLessons.includes(allLessons[globalIdx - 1]?.id || '');
+                const isLocked = !unlockAll && !isLessonCompleted && globalIdx > 0 && !completedLessons.includes(allLessons[globalIdx - 1]?.id || '');
                 const isCurrentLesson = lesson.id === currentLessonId || (!completedLessons.includes(lesson.id) && (idx === 0 || completedLessons.includes(sortedLessons[idx - 1]?.id)));
 
                 const x = lessonXCoords[idx];

@@ -789,6 +789,7 @@ interface HomeWindingSectionProps {
   onLessonSelect: (lessonId: string) => void;
   shakeNodeIndex: number | null;
   setShakeNodeIndex: (idx: number | null) => void;
+  unlockAll?: boolean;
 }
 
 const HomeWindingSection = memo(function HomeWindingSection({
@@ -802,7 +803,8 @@ const HomeWindingSection = memo(function HomeWindingSection({
   isMobile,
   onLessonSelect,
   shakeNodeIndex,
-  setShakeNodeIndex
+  setShakeNodeIndex,
+  unlockAll = false
 }: HomeWindingSectionProps) {
   // Lessons interleaved with the automatic Challenge Pack / Treasure Chest stops (same lesson
   // order as before; units with admin-configured adventure nodes get their lessons only).
@@ -918,7 +920,10 @@ const HomeWindingSection = memo(function HomeWindingSection({
               <AutoRevisionPathNode
                 type={item.kind}
                 nodeId={item.id}
-                state={getAutoNodeState(item, completedSet)}
+                state={(() => {
+                  const s = getAutoNodeState(item, completedSet);
+                  return unlockAll && s === 'locked' ? 'unlocked' : s;
+                })()}
                 lessonsCovered={item.coveredLessonIds.length}
                 onOpen={onLessonSelect}
                 showLabel={!nextIsActiveLesson}
@@ -934,7 +939,7 @@ const HomeWindingSection = memo(function HomeWindingSection({
         const isLessonCompleted = completedLessons.includes(lesson.id);
         const isActiveLesson = globalIdx === resolvedActiveIdx;
         // Never re-lock a lesson the user already finished (e.g. after a module reorder or a new lesson is inserted before it)
-        const isLocked = globalIdx > resolvedActiveIdx && !isLessonCompleted;
+        const isLocked = !unlockAll && globalIdx > resolvedActiveIdx && !isLessonCompleted;
 
         const matchedPack = lesson.isChest ? puzzlePacks.find(p => p.linked_unit_id === module.id || p.linkedUnitId === module.id) : null;
         const customChestUrl = matchedPack?.chest_image_url || matchedPack?.chestImageUrl || matchedPack?.chest_icon_url || matchedPack?.chestIconUrl;
@@ -1026,6 +1031,8 @@ interface ChikooHomescreenProps {
   setView: (view: 'home' | 'leaderboard' | 'quests' | 'profile' | 'challenges' | 'practice' | 'rewards_store') => void;
   modules: Module[];
   isAdmin?: boolean;
+  /** App admins: every world, unit and lesson is open. */
+  unlockAll?: boolean;
   onAdminClick?: () => void;
   onModuleSelect?: (module: Module) => void;
   completedDailyChallenges?: string[];
@@ -1055,6 +1062,7 @@ function ChikooHomescreen({
   setView,
   modules,
   isAdmin = false,
+  unlockAll = false,
   onAdminClick,
   onModuleSelect,
   completedDailyChallenges = [],
@@ -1263,8 +1271,8 @@ function ChikooHomescreen({
     const globalLessonIdx = firstLessonOfScrolled ? flatLessons.findIndex(al => al.id === firstLessonOfScrolled.id) : -1;
     const activeIdx = getActiveLessonIdx(flatLessons, completedLessons);
     const hasProgress = (unitCardsMetadata[visibleModuleIdx]?.lessons || []).some(l => completedLessons.includes(l.id));
-    return globalLessonIdx > 0 && globalLessonIdx > activeIdx && !hasProgress;
-  }, [modules, unitCardsMetadata, completedLessons, visibleModuleIdx]);
+    return !unlockAll && globalLessonIdx > 0 && globalLessonIdx > activeIdx && !hasProgress;
+  }, [modules, unitCardsMetadata, completedLessons, visibleModuleIdx, unlockAll]);
   const [isGuideCollapsed, setIsGuideCollapsed] = useState(false);
   const [isChikooCardCollapsed, setIsChikooCardCollapsed] = useState(false);
   const [chikooStage, setChikooStage] = useState<'slide-in' | 'wave' | 'idle'>('slide-in');
@@ -1630,7 +1638,7 @@ function ChikooHomescreen({
     soundManager.play('click');
     // A fully completed level stays open even if an earlier, unfinished level appears before it
     const isLevelDone = (module.lessons || []).length > 0 && (module.lessons || []).every(l => completedLessons.includes(l.id));
-    const isLocked = idx > activeLevelIdx && !isLevelDone;
+    const isLocked = !unlockAll && idx > activeLevelIdx && !isLevelDone;
     if (isLocked) {
       soundManager.play('pop');
       setShakeNodeIndex(idx);
@@ -1780,7 +1788,7 @@ function ChikooHomescreen({
 
             {(() => {
               const world2Progress = userWorldProgress.find(p => p.world_id === 'world_2' || p.world_id === 'e58dae0a-90e2-4e57-be26-234593fc00be');
-              const isWorld2Locked = (selectedWorldId === 'world_2' || selectedWorldId === 'e58dae0a-90e2-4e57-be26-234593fc00be') && (!world2Progress || !world2Progress.unlocked);
+              const isWorld2Locked = !unlockAll && (selectedWorldId === 'world_2' || selectedWorldId === 'e58dae0a-90e2-4e57-be26-234593fc00be') && (!world2Progress || !world2Progress.unlocked);
 
               if (isWorld2Locked) {
                 // Find all World 1 module IDs to fetch required daily challenges
@@ -2035,7 +2043,7 @@ function ChikooHomescreen({
                   const firstLesson = module.lessons?.[0];
                   const globalLessonIdx = firstLesson ? flatLessons.findIndex(al => al.id === firstLesson.id) : -1;
                   const moduleHasProgress = (module.lessons || []).some(l => completedLessons.includes(l.id));
-                  const isModuleLocked = globalLessonIdx > 0 && globalLessonIdx > resolvedActiveIdx && !moduleHasProgress;
+                  const isModuleLocked = !unlockAll && globalLessonIdx > 0 && globalLessonIdx > resolvedActiveIdx && !moduleHasProgress;
 
                   return (
                     <div key={`module-${module.id || 'mod'}-${moduleIdx}`} data-module-index={moduleIdx} className={`w-full flex flex-col items-center ${moduleIdx === 0 ? 'mt-0' : ''}`}>
@@ -2057,6 +2065,7 @@ function ChikooHomescreen({
                           onLessonSelect={onLessonSelect}
                           shakeNodeIndex={shakeNodeIndex}
                           setShakeNodeIndex={setShakeNodeIndex}
+                          unlockAll={unlockAll}
                         />
                       )}
 
@@ -2091,6 +2100,7 @@ function ChikooHomescreen({
             streak={streak}
             gems={gems}
             modules={selectedWorldModules}
+            unlockAll={unlockAll}
           />
         </div>
       )}
