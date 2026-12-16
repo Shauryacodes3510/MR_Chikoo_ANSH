@@ -96,6 +96,12 @@ import {
   C17ArrangeImages,
   C18AudioQuiz
 } from './exercises/CategoryCExercises';
+import W2PageBuilder from './exercises/w2/W2PageBuilder';
+import W2LayerReveal from './exercises/w2/W2LayerReveal';
+import W2CodePeek from './exercises/w2/W2CodePeek';
+import W2RobotBoot from './exercises/w2/W2RobotBoot';
+/** World 2 screens: each reports `true` (or false) itself once the kid finishes it. */
+const W2_SELF_CHECK_TYPES = ['w2_page_builder', 'w2_layer_reveal', 'w2_code_peek', 'w2_robot_boot'];
 import { generateAdaptiveSession, UserPerformance } from '../lib/sessionGenerator';
 import { soundManager, enterFullscreen, exitFullscreen, isStorylineLesson } from '../lib/sounds';
 import ChikooExplanationOverlay from './ChikooExplanationOverlay';
@@ -203,7 +209,8 @@ export const isReadingChallenge = (challenge?: any): boolean => {
     'sort_sequence', 'rapid_fire', 'tool_match', 'link_builder', 'drag_and_drop',
     'tap_right_answer', 'tap_correct_area', 'step_debugger', 'open_response',
     'ai_myth_fact', 'myth_buster', 'ai_vs_human', 'ai_tool_picker', 'spot_the_ai',
-    'truth_or_hype', 'model_playground', 'prompt_fixer', 'concept_matcher'
+    'truth_or_hype', 'model_playground', 'prompt_fixer', 'concept_matcher',
+    ...W2_SELF_CHECK_TYPES
   ];
 
   if (interactiveTypes.includes(rawType) || interactiveTypes.includes(t)) {
@@ -1092,6 +1099,10 @@ export default function LessonSession({
       case 'c4_concept_matcher':
       case 'c14_memory_flip_cards':
       case 'c16_eliminate_wrong':
+      case 'w2_page_builder':
+      case 'w2_layer_reveal':
+      case 'w2_code_peek':
+      case 'w2_robot_boot':
         correct = optionToUse === true;
         break;
       case 'c5_bucket_sort':
@@ -1267,7 +1278,7 @@ export default function LessonSession({
       'prompt_battle', 'before_after_ai', 'ai_for_school', 'result_ranker', 'prompt_fixer',
       'student_mission', 'daily_life_ai', 'ai_prediction', 'which_output_better',
       'analogy_card', 'before_after_exp', 'c18_audio_quiz', 'rapid_fire', 'step_debugger',
-      'memory_flip_cards', 'achievement_discovery'
+      'memory_flip_cards', 'achievement_discovery', ...W2_SELF_CHECK_TYPES
     ];
 
     if (currentChallenge && immediateCheckTypes.includes(currentChallenge.type)) {
@@ -1928,6 +1939,14 @@ export default function LessonSession({
             selectedOption={selectedOption}
           />
         );
+      case 'w2_page_builder':
+        return <W2PageBuilder key={currentChallenge.id} config={(currentChallenge as any).pageBuilder} isChecked={isChecked} onSelect={handleSelect} />;
+      case 'w2_layer_reveal':
+        return <W2LayerReveal key={currentChallenge.id} config={(currentChallenge as any).layerReveal} isChecked={isChecked} onSelect={handleSelect} />;
+      case 'w2_code_peek':
+        return <W2CodePeek key={currentChallenge.id} config={(currentChallenge as any).codePeek} isChecked={isChecked} onSelect={handleSelect} />;
+      case 'w2_robot_boot':
+        return <W2RobotBoot key={currentChallenge.id} config={(currentChallenge as any).robotBoot} isChecked={isChecked} onSelect={handleSelect} />;
       case 'content_screen':
       case 'visual_lesson_screen': {
         return null;

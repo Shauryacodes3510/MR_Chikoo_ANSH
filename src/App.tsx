@@ -817,6 +817,12 @@ function AppContent() {
 
   // App admins (fixed email list or profiles.is_admin) can open every world, unit and lesson.
   const canBypassLocks = isDbAdmin || isAppAdminEmail(sessionUser);
+  // Worlds still being built have status 'draft' in the DB: only app admins see them.
+  // (The DB's RLS also hides draft worlds from non-admin accounts.)
+  const visibleWorlds = useMemo<World[]>(
+    () => (canBypassLocks ? worlds : worlds.filter(w => w.status !== 'draft')),
+    [canBypassLocks, worlds]
+  );
   // UI-only view of world progress: for admins every world shows as unlocked (never written to the DB).
   const displayWorldProgress = useMemo<UserWorldProgress[]>(() => {
     if (!canBypassLocks) return userWorldProgress;
@@ -3299,7 +3305,7 @@ function AppContent() {
               profiles={allProfiles}
               selectedAvatarId={selectedAvatarId}
               username={username}
-              worlds={worlds}
+              worlds={visibleWorlds}
               selectedWorldId={selectedWorldId}
               userWorldProgress={displayWorldProgress}
               onSelectWorld={setSelectedWorldId}
@@ -4129,7 +4135,7 @@ function AppContent() {
               isPracticeView={(view as string) === 'practice'}
               activeRankName={activeRank.name}
               hideRank={view === 'profile'}
-              worlds={worlds}
+              worlds={visibleWorlds}
               selectedWorldId={selectedWorldId}
               userWorldProgress={displayWorldProgress}
               onSelectWorld={setSelectedWorldId}

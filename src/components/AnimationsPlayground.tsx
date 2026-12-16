@@ -27,6 +27,7 @@ import { LessonWarpLoaderDemo } from './ui/LessonWarpLoader';
 import { soundManager } from '../lib/sounds';
 import { UnitDivider, getUnitHeaderTheme } from './map/unitWorlds';
 import ThemedTransition from './transitions/ThemedTransition';
+import W2LessonPreview from '../features/world2/W2LessonPreview';
 import {
   getTransitionThemeForUnit,
   TRANSITION_THEMES,
@@ -271,6 +272,8 @@ export const AnimationsPlayground: React.FC<AnimationsPlaygroundProps> = ({
           </div>
         </div>
 
+
+        <W2LessonPreview />
 
         {/* PACK W: WORLD SCREEN TRANSITIONS */}
         <section className="bg-white/95 dark:bg-slate-900/90 border border-violet-200/80 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-4">
