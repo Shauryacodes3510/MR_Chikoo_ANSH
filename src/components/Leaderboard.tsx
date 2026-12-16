@@ -1,6 +1,7 @@
-import { useMemo, useState, useEffect, memo } from 'react';
+import { useMemo, useState, useEffect, useRef, memo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Crown, Flame, Sparkles, ChevronRight, Zap } from 'lucide-react';
+import { Crown, Flame, Sparkles, ChevronRight, Zap, ArrowUp } from 'lucide-react';
+import { leaderboardAvatar } from '../lib/leaderboardAvatar';
 import { LeaderboardEntry } from '../types';
 import { soundManager } from '../lib/sounds';
 import { useTranslation } from '../lib/translation/TranslationContext';
@@ -155,6 +156,21 @@ function Leaderboard({ leaderboardData, resetsAt }: LeaderboardProps) {
     return getNextMondayIST().getTime();
   }, [resetsAt]);
 
+  // Scroll-to-top arrow: appears once the player has scrolled down the board
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [showScrollTop, setShowScrollTop] = useState(false);
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const onScroll = () => setShowScrollTop(el.scrollTop > 320);
+    el.addEventListener('scroll', onScroll, { passive: true });
+    return () => el.removeEventListener('scroll', onScroll);
+  }, []);
+  const scrollToTop = () => {
+    soundManager.play('click');
+    scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const [timeRemaining, setTimeRemaining] = useState<string>(() => formatCountdown(targetResetMs));
 
   useEffect(() => {
@@ -166,7 +182,7 @@ function Leaderboard({ leaderboardData, resetsAt }: LeaderboardProps) {
   }, [targetResetMs]);
 
   return (
-    <div className="fixed inset-0 bg-[#6755E4] dark:bg-[#191919] overflow-y-auto pb-10 font-sans transition-colors duration-200">
+    <div ref={scrollRef} className="fixed inset-0 bg-[#6755E4] dark:bg-[#191919] overflow-y-auto pb-10 font-sans transition-colors duration-200">
       {/* Decorative background curves */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <svg className="absolute top-0 left-0 w-full h-full" viewBox="0 0 375 812" fill="none" preserveAspectRatio="none">
@@ -225,8 +241,7 @@ function Leaderboard({ leaderboardData, resetsAt }: LeaderboardProps) {
           {topThree[1] && (
             <div className="flex flex-col items-center">
               <div className="relative mb-2">
-                <img src={`https://api.dicebear.com/7.x/pixel-art/svg?seed=${topThree[1].name}`} alt={topThree[1].name} onError={(e) => (e.currentTarget.src = 'https://api.dicebear.com/7.x/pixel-art/svg?seed=fallback')} className="w-12 h-12 rounded-full border-2 border-slate-200 shadow-[0_0_15px_rgba(226,232,240,0.8)]" />
-                <span className="absolute -bottom-1 -right-1 text-xs">🇮🇳</span>
+                <img src={leaderboardAvatar(topThree[1].name)} alt={topThree[1].name} onError={(e) => (e.currentTarget.src = leaderboardAvatar('Player'))} className="w-12 h-12 rounded-full border-2 border-slate-200 shadow-[0_0_15px_rgba(226,232,240,0.8)]" />
               </div>
               <p className="text-white text-xs font-semibold truncate w-full text-center px-1">{topThree[1].name || 'Player'}</p>
               <div className="flex items-center gap-1 bg-slate-400/30 border border-slate-200/40 px-2 py-0.5 rounded-full mt-1.5 mb-[18px] drop-shadow-[0_2px_4px_rgba(203,213,225,0.7)] z-10">
@@ -250,8 +265,7 @@ function Leaderboard({ leaderboardData, resetsAt }: LeaderboardProps) {
             <div className="flex flex-col items-center">
               <Crown className="w-8 h-8 text-[#FFD54F] mb-1 drop-shadow-md animate-bounce" style={{ animationDuration: '3s' }} />
               <div className="relative mb-2">
-                <img src={`https://api.dicebear.com/7.x/pixel-art/svg?seed=${topThree[0].name}`} alt={topThree[0].name} onError={(e) => (e.currentTarget.src = 'https://api.dicebear.com/7.x/pixel-art/svg?seed=fallback')} className="w-16 h-16 rounded-full border-2 border-amber-300 shadow-[0_0_20px_rgba(255,215,0,0.85)] ring-2 ring-yellow-400/50" />
-                <span className="absolute -bottom-1 -right-1 text-xs">🇺🇸</span>
+                <img src={leaderboardAvatar(topThree[0].name)} alt={topThree[0].name} onError={(e) => (e.currentTarget.src = leaderboardAvatar('Player'))} className="w-16 h-16 rounded-full border-2 border-amber-300 shadow-[0_0_20px_rgba(255,215,0,0.85)] ring-2 ring-yellow-400/50" />
               </div>
               <p className="text-white text-sm font-semibold truncate w-full text-center px-1">{topThree[0].name || 'Player'}</p>
               <div className="flex items-center gap-1 bg-amber-400/35 border border-amber-300/50 px-2 py-0.5 rounded-full mt-1.5 mb-[18px] drop-shadow-[0_2px_4px_rgba(255,215,0,0.9)] z-10">
@@ -274,8 +288,7 @@ function Leaderboard({ leaderboardData, resetsAt }: LeaderboardProps) {
           {topThree[2] && (
             <div className="flex flex-col items-center">
               <div className="relative mb-2">
-                <img src={`https://api.dicebear.com/7.x/pixel-art/svg?seed=${topThree[2].name}`} alt={topThree[2].name} onError={(e) => (e.currentTarget.src = 'https://api.dicebear.com/7.x/pixel-art/svg?seed=fallback')} className="w-12 h-12 rounded-full border-2 border-amber-600 shadow-[0_0_15px_rgba(205,127,50,0.8)]" />
-                <span className="absolute -bottom-1 -right-1 text-xs">🇬🇧</span>
+                <img src={leaderboardAvatar(topThree[2].name)} alt={topThree[2].name} onError={(e) => (e.currentTarget.src = leaderboardAvatar('Player'))} className="w-12 h-12 rounded-full border-2 border-amber-600 shadow-[0_0_15px_rgba(205,127,50,0.8)]" />
               </div>
               <p className="text-white text-xs font-semibold truncate w-full text-center px-1">{topThree[2].name || 'Player'}</p>
               <div className="flex items-center gap-1 bg-amber-800/35 border border-amber-600/40 px-2 py-0.5 rounded-full mt-1.5 mb-[18px] drop-shadow-[0_2px_4px_rgba(205,127,50,0.8)] z-10">
@@ -393,7 +406,7 @@ function Leaderboard({ leaderboardData, resetsAt }: LeaderboardProps) {
             <div className="w-8 h-8 rounded-full bg-slate-100 dark:bg-[#303030] flex items-center justify-center text-xs font-bold text-slate-500 dark:text-slate-300">
               {player.rank}
             </div>
-            <img src={`https://api.dicebear.com/7.x/pixel-art/svg?seed=${player.name}`} alt={player.name} className="w-10 h-10 rounded-full" />
+            <img src={leaderboardAvatar(player.name)} alt={player.name} className="w-10 h-10 rounded-full" />
             <div className="flex-1">
               <p className="font-bold text-slate-800 dark:text-white">{player.name}</p>
               <div className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400 font-medium">
@@ -404,6 +417,24 @@ function Leaderboard({ leaderboardData, resetsAt }: LeaderboardProps) {
           </div>
         ))}
       </div>
+
+      {/* Back-to-top arrow (bottom-right, above the floating nav bar) */}
+      <AnimatePresence>
+        {showScrollTop && (
+          <motion.button
+            initial={{ opacity: 0, scale: 0.6, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.6, y: 12 }}
+            whileTap={{ scale: 0.9 }}
+            onClick={scrollToTop}
+            aria-label="Scroll to top"
+            className="fixed z-40 right-4 w-11 h-11 rounded-full flex items-center justify-center bg-[#6755E4] dark:bg-[#303030] text-white border-2 border-white/80 dark:border-slate-600 shadow-[0_6px_16px_rgba(0,0,0,0.3)] cursor-pointer"
+            style={{ bottom: 'calc(6.5rem + env(safe-area-inset-bottom, 0px))' }}
+          >
+            <ArrowUp size={20} strokeWidth={2.8} />
+          </motion.button>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

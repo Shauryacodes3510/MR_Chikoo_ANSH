@@ -8,6 +8,7 @@ import ArenaBattle from '../components/ArenaBattle';
 import { RaceCountdownOverlay } from '../components/RaceCountdownOverlay';
 import { RacePodiumModal } from '../components/RacePodiumModal';
 import FriendDuel from '../components/FriendDuel';
+import DuelFaceoff from '../components/DuelFaceoff';
 import type { DuelRole } from '../hooks/useFriendDuel';
 import { pickQuestions } from '../lib/questionPicker';
 import { clearPendingDuelCode, generateDuelCode, normalizeDuelCode, peekPendingDuelCode } from '../lib/duelInvite';
@@ -307,10 +308,10 @@ export default function ArenaPage({
             initial={{ opacity: 0, y: -14, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col items-center pt-1 select-none"
+            className="mt-auto flex flex-col items-center pt-1 select-none"
           >
             <div
-              className="relative z-10 w-12 h-12 -mb-3 flex items-center justify-center"
+              className="relative z-10 w-14 h-14 -mb-3.5 flex items-center justify-center"
               style={{
                 background: 'linear-gradient(180deg,#1f3f8f,#0f2257)',
                 clipPath: 'polygon(50% 0,100% 16%,100% 58%,50% 100%,0 58%,0 16%)',
@@ -318,69 +319,39 @@ export default function ArenaPage({
               }}
             >
               <div className="absolute inset-[3px]" style={{ background: 'linear-gradient(180deg,#2b56b8,#13306f)', clipPath: 'polygon(50% 0,100% 16%,100% 58%,50% 100%,0 58%,0 16%)' }} />
-              <Swords size={22} className="relative text-amber-300 drop-shadow" />
+              <Swords size={26} className="relative text-amber-300 drop-shadow" />
             </div>
             <div
-              className="relative px-7 pt-3 pb-1.5 rounded-[18px]"
+              className="relative px-8 pt-3.5 pb-2 rounded-[20px]"
               style={{
                 background: 'linear-gradient(180deg, #1d3d8c 0%, #0f2356 100%)',
                 border: '2px solid #f5b83d',
                 boxShadow: '0 6px 0 #a8701a, 0 14px 30px rgba(0,0,0,0.45)'
               }}
             >
-              <h1 className="text-[30px] leading-none font-black tracking-tight whitespace-nowrap" style={{ textShadow: '0 3px 0 rgba(0,0,0,0.35)' }}>
+              <h1 className="text-[36px] leading-none font-black tracking-tight whitespace-nowrap" style={{ textShadow: '0 3px 0 rgba(0,0,0,0.35)' }}>
                 <span className="text-white">{t('arena.lobby.title_battle', 'Battle')}</span>{' '}
                 <span className="text-transparent bg-clip-text" style={{ backgroundImage: 'linear-gradient(180deg,#ffe27a,#f59e0b)' }}>
                   {t('arena.lobby.title_arena', 'Arena')}
                 </span>
               </h1>
             </div>
-            <p className="mt-3 text-center text-[14px] font-semibold text-sky-100/85 leading-snug">
+            <p className="mt-3.5 text-center text-[16px] font-semibold text-sky-100/85 leading-snug">
               {t('arena.lobby.subtitle_1', 'Challenge your friends in')}
               <br />
               <span className="font-black text-white">{t('arena.lobby.subtitle_2', 'an AI Quiz Battle!')}</span>
             </p>
           </motion.div>
 
-          {/* DUEL: Chikoo vs his friend Minkuu */}
-          <div className="relative h-[235px] mt-1 shrink-0 select-none pointer-events-none">
-            <motion.img
-              src="/arena/chikoo_duel.webp"
-              alt="Chikoo"
-              draggable={false}
-              initial={{ x: -60, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute left-0 bottom-0 h-[228px] w-auto object-contain"
-              style={{ filter: 'drop-shadow(0 0 22px rgba(59,130,246,0.55)) drop-shadow(0 8px 10px rgba(0,0,0,0.4))' }}
-            />
-            <motion.img
-              src="/arena/minkuu_duel.webp"
-              alt="Minkuu"
-              draggable={false}
-              initial={{ x: 60, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute right-0 bottom-0 h-[222px] w-auto object-contain"
-              style={{ filter: 'drop-shadow(0 0 22px rgba(249,115,22,0.5)) drop-shadow(0 8px 10px rgba(0,0,0,0.4))' }}
-            />
-            <motion.div
-              initial={{ scale: 0, rotate: -20 }}
-              animate={{ scale: 1, rotate: 0 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 14, delay: 0.45 }}
-              className="absolute left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 text-[44px] font-black italic text-transparent bg-clip-text"
-              style={{ backgroundImage: 'linear-gradient(180deg,#fff7c2,#fbbf24 55%,#f97316)', filter: 'drop-shadow(0 3px 0 #7c2d12) drop-shadow(0 0 16px rgba(251,191,36,0.55))' }}
-            >
-              VS
-            </motion.div>
-          </div>
+          {/* DUEL: Chikoo vs Minkuu face-off with eye lasers */}
+          <DuelFaceoff />
 
           {/* ACTIONS */}
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.96 }}
             onClick={startFriendDuel}
-            className="w-full flex items-center justify-center gap-2.5 rounded-full py-3.5 text-[17px] font-black text-slate-900 cursor-pointer shrink-0"
+            className="w-full flex items-center justify-center gap-2.5 rounded-full py-4 text-[18px] font-black text-slate-900 cursor-pointer shrink-0"
             style={{ background: 'linear-gradient(180deg, #ffd84d 0%, #f6b40e 100%)', boxShadow: '0 5px 0 #b07a06, 0 12px 26px rgba(245,180,14,0.35)' }}
           >
             <Link2 size={20} strokeWidth={2.6} />
@@ -388,14 +359,14 @@ export default function ArenaPage({
             <ArrowRight size={20} strokeWidth={2.6} />
           </motion.button>
 
-          <div className="mt-3 grid grid-cols-2 gap-2.5 shrink-0">
+          <div className="mt-3.5 grid grid-cols-2 gap-2.5 shrink-0">
             <motion.button
               whileTap={{ scale: 0.95 }}
               onClick={() => {
                 soundManager.play('click');
                 setShowJoin(v => !v);
               }}
-              className="flex items-center justify-center gap-2 rounded-full py-2.5 text-[14px] font-extrabold text-white cursor-pointer"
+              className="flex items-center justify-center gap-2 rounded-full py-3 text-[15px] font-extrabold text-white cursor-pointer"
               style={{ background: 'rgba(22,44,98,0.75)', border: '1px solid rgba(125,170,255,0.32)' }}
             >
               <ScanLine size={17} /> {t('arena.lobby.join_with_code_cta', 'Join with Code')}
@@ -403,7 +374,7 @@ export default function ArenaPage({
             <motion.button
               whileTap={{ scale: 0.95 }}
               onClick={handleStartMatchmaking}
-              className="flex items-center justify-center gap-2 rounded-full py-2.5 text-[14px] font-extrabold text-white cursor-pointer"
+              className="flex items-center justify-center gap-2 rounded-full py-3 text-[15px] font-extrabold text-white cursor-pointer"
               style={{ background: 'rgba(22,44,98,0.75)', border: '1px solid rgba(125,170,255,0.32)' }}
             >
               <Zap size={16} className="text-amber-300" /> {t('arena.lobby.race_ai', 'Race vs AI')}
