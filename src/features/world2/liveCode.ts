@@ -5,6 +5,7 @@
  * so Red -> Green fixes are real, not faked.
  */
 import type { W2CodeKind } from './pageKit';
+import { fillMyQuiz } from './myQuiz';
 
 export interface LiveLine {
   kind: W2CodeKind;
@@ -24,7 +25,8 @@ export function liveDoc(base: LiveBase, lines: LiveLine[]): string {
   const html = lines.filter(l => l.kind === 'html').map(l => l.code).join('\n');
   const css = lines.filter(l => l.kind === 'css').map(l => l.code).join('\n');
   const js = lines.filter(l => l.kind === 'js').map(l => l.code).join('\n');
-  const body = base.html.includes('%LINES%') ? base.html.replace('%LINES%', html) : `${base.html}\n${html}`;
+  const shell = fillMyQuiz(base.html);
+  const body = shell.includes('%LINES%') ? shell.replace('%LINES%', html) : `${shell}\n${html}`;
   // Each JS part runs on its own, so one broken line can't stop the base script.
   const run = (code: string) => (code.trim() ? `<script>try{\n${code}\n}catch(e){}</script>` : '');
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
