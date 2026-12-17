@@ -53,6 +53,8 @@ export default function W2ProjectMaker({ config, isChecked, onSelect }: {
     if (d) return d.project;
     return step === 'pick' ? null : startProject('quiz');
   });
+  // Step 1 always opens on the 5 template cards, even when a saved draft exists.
+  const [picking, setPicking] = useState(step === 'pick');
   const [done, setDone] = useState(false);
   const sent = useRef(false);
   const locked = isChecked || done;
@@ -96,15 +98,23 @@ export default function W2ProjectMaker({ config, isChecked, onSelect }: {
       <div className="mb-2 flex items-center gap-2">
         <img src={say.img} alt="Chikoo" className="h-12 w-12 shrink-0 object-contain" />
         <div className="relative rounded-2xl rounded-bl-sm bg-white px-3 py-1.5 text-[13px] font-extrabold text-slate-700 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:ring-slate-700">
-          {step === 'pick' && project ? `${templateOf(project.template).emoji} ${templateOf(project.template).label}! Now fill it in.` : say.text}
+          {step === 'pick' && project && !picking ? `${templateOf(project.template).emoji} ${templateOf(project.template).label}! Now fill it in.` : say.text}
         </div>
       </div>
 
-      {step === 'pick' && !project && (
-        <TemplatePicker onPick={t => { setProject(startProject(t)); soundManager.play('pop'); haptic('tap'); }} />
+      {step === 'pick' && (picking || !project) && (
+        <TemplatePicker
+          current={project?.template}
+          onPick={t => {
+            setProject(p => (p && p.template === t ? p : startProject(t)));
+            setPicking(false);
+            soundManager.play('pop');
+            haptic('tap');
+          }}
+        />
       )}
 
-      {project && (
+      {project && !(step === 'pick' && picking) && (
         <>
           <W2Phone doc={doc} width={200} height={250} scale={0.68} className="mx-auto mb-3" />
 
@@ -113,7 +123,7 @@ export default function W2ProjectMaker({ config, isChecked, onSelect }: {
               p={project}
               locked={locked}
               update={update}
-              onChangeTemplate={() => { if (!locked) setProject(null); }}
+              onChangeTemplate={() => { if (!locked) setPicking(true); }}
             />
           )}
           {step === 'design' && <DesignForm p={project} locked={locked} update={update} />}
@@ -211,7 +221,7 @@ const CARD_COLORS: Record<W2Template, string> = {
   me: 'from-emerald-400 to-teal-400',
 };
 
-function TemplatePicker({ onPick }: { onPick: (t: W2Template) => void }) {
+function TemplatePicker({ onPick, current }: { onPick: (t: W2Template) => void; current?: W2Template }) {
   return (
     <div className="grid grid-cols-1 gap-2">
       {TEMPLATES.map((t, i) => (
@@ -223,13 +233,16 @@ function TemplatePicker({ onPick }: { onPick: (t: W2Template) => void }) {
           transition={{ delay: i * 0.06 }}
           whileTap={{ scale: 0.96 }}
           onClick={() => onPick(t.id)}
-          className={`flex min-h-[64px] items-center gap-3 rounded-2xl bg-gradient-to-r ${CARD_COLORS[t.id]} px-3 py-2 text-left text-white shadow-[0_4px_0_rgba(0,0,0,.18)]`}
+          className={`relative flex min-h-[64px] items-center gap-3 rounded-2xl bg-gradient-to-r ${CARD_COLORS[t.id]} px-3 py-2 text-left text-white shadow-[0_4px_0_rgba(0,0,0,.18)] ${current === t.id ? 'ring-4 ring-white/80' : ''}`}
         >
           <span className="text-[34px] leading-none drop-shadow">{t.emoji}</span>
           <span className="min-w-0">
             <span className="block text-[16px] font-black leading-tight drop-shadow-sm">{t.label}</span>
             <span className="block text-[12px] font-bold leading-snug opacity-95">{t.blurb}</span>
           </span>
+          {current === t.id && (
+            <span className="absolute right-2 top-2 rounded-full bg-white px-2 py-0.5 text-[10.5px] font-black text-slate-800 shadow">✏️ Your draft</span>
+          )}
         </motion.button>
       ))}
     </div>
