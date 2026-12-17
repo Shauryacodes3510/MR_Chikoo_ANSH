@@ -209,7 +209,7 @@ export default function W2BugHunt({ config, isChecked, onSelect }: Props) {
       soundManager.play('click');
       haptic('tap');
     }
-    if (active !== bi) setDraft('');
+    if (active !== bi) setDraft(bugs[bi].bad);
     setActive(bi);
   };
 
@@ -220,7 +220,6 @@ export default function W2BugHunt({ config, isChecked, onSelect }: Props) {
     if (!ok) {
       setMisses(m => m.map((x, k) => (k === active ? x + 1 : x)));
       setFixShake(n => n + 1);
-      setDraft('');
       soundManager.play('incorrect');
       haptic('wrong');
       setChikoo({ img: 'think', text: 'Still broken! Read the hint and try again.' });
@@ -401,7 +400,8 @@ export default function W2BugHunt({ config, isChecked, onSelect }: Props) {
                           onChange={e => setDraft(e.target.value.slice(0, 20))}
                           onKeyDown={e => { e.stopPropagation(); if (e.key === 'Enter') submitFix(); }}
                           onClick={e => e.stopPropagation()}
-                          placeholder="____"
+                          placeholder={activeBug?.bad || '____'}
+                          onFocus={e => { const el = e.currentTarget; const n = el.value.length; el.setSelectionRange(n, n); }}
                           autoCapitalize="off"
                           autoCorrect="off"
                           autoComplete="off"
@@ -456,7 +456,7 @@ export default function W2BugHunt({ config, isChecked, onSelect }: Props) {
                     className="min-w-0 flex-1 text-[11.5px] font-bold leading-snug text-slate-300"
                   >
                     {activeMiss === 0 ? (
-                      <>⌨️ Type the right word for <span className="font-mono text-red-300">{activeBug.bad}</span></>
+                      <>⌨️ <span className="font-mono text-red-300">{activeBug.bad}</span> has a mistake. Fix the spelling!</>
                     ) : (
                       <span className="flex items-start gap-1 text-amber-300">
                         <Lightbulb className="mt-px h-3.5 w-3.5 shrink-0" />
