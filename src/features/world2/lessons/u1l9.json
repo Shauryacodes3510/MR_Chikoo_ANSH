@@ -96,16 +96,16 @@
       "type": "w2_agent_sim",
       "xpValue": 20,
       "difficulty": "easy",
-      "question": "Boss the agent! 🤖\nWrite a prompt, then approve its plan.",
+      "question": "Tell the AI agent what to build 🤖\nThen say yes to its plan.",
       "agentSim": {
         "mode": "build",
-        "levelTag": "LEVEL 2 · BOSS THE AGENT 🤖",
+        "levelTag": "LEVEL 2 · YOU ARE THE BOSS 🤖",
         "agent": "Claude Code",
         "project": "my-fan-page",
-        "promptTemplate": "Build {0} in a {1} style, with {2}.",
+        "promptTemplate": "Build {0} with {1} colours. The button should {2}",
         "promptParts": [
           {
-            "label": "1 · What app?",
+            "label": "1 · What should it build?",
             "options": [
               {
                 "text": "a cricket fan page 🏏",
@@ -134,7 +134,7 @@
             ]
           },
           {
-            "label": "2 · What style?",
+            "label": "2 · Which colours?",
             "options": [
               {
                 "text": "dark neon 🌙",
@@ -166,17 +166,17 @@
             ]
           },
           {
-            "label": "3 · What button?",
+            "label": "3 · What should the button do?",
             "options": [
               {
-                "text": "a ❤️ Like button",
+                "text": "say ❤️ Liked!",
                 "vars": {
                   "BTNLABEL": "❤️ Like",
                   "MSG": "❤️ Liked! Thank you, fan!"
                 }
               },
               {
-                "text": "a fun fact button 🤩",
+                "text": "show a fun fact 🤩",
                 "vars": {
                   "BTNLABEL": "🤩 Fun fact",
                   "MSG": "%FACT%"

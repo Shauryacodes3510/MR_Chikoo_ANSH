@@ -16,14 +16,14 @@
       "heading": "BOSS LEVEL: Chikoo's Home 🏠",
       "character": "Chikoo",
       "dialogue": "",
-      "contentBody": "Chikoo needs a home on the internet! 🦦 And YOU will build it.\n\nUse ALL your Unit 1 powers:\n🗣️ Prompt: plan what you want\n🎨 CSS: make it look cool\n🦴🧠 HTML + JS: the page and a fun button\n🐞 Bugs: find them, fix them\n🚀 Ship: get a real link\n\nWin, and Chikoo's FACE is complete!",
+      "contentBody": "Chikoo has no home on the internet yet 😢\nToday YOU build one for him, in 4 steps:\n\n📝 Plan it\n🏗️ Build it\n🐞 Fix a bug\n🚀 Put it online\n\nFinish all 4 and you become a BUILDER! 🏆",
       "visualLessonScreen": {
         "badge": "👑 BOSS LEVEL",
         "quote": "",
         "heading": "BOSS LEVEL: Chikoo's Home 🏠",
         "mediaUrl": "/w2/jump.webp",
         "subheading": "",
-        "contentBody": "Chikoo needs a home on the internet! 🦦 And YOU will build it.\n\nUse ALL your Unit 1 powers:\n🗣️ Prompt: plan what you want\n🎨 CSS: make it look cool\n🦴🧠 HTML + JS: the page and a fun button\n🐞 Bugs: find them, fix them\n🚀 Ship: get a real link\n\nWin, and Chikoo's FACE is complete!",
+        "contentBody": "Chikoo has no home on the internet yet 😢\nToday YOU build one for him, in 4 steps:\n\n📝 Plan it\n🏗️ Build it\n🐞 Fix a bug\n🚀 Put it online\n\nFinish all 4 and you become a BUILDER! 🏆",
         "quoteAuthor": "",
         "highlightBox": "📝 Plan → 🏗️ Build → 🐞 Fix → 🚀 Ship",
         "bottomMessage": ""
@@ -41,12 +41,29 @@
       "difficulty": "easy",
       "question": "How does a real builder make an app? 🏗️\nPut the steps in order.",
       "steps": [
-        { "id": "t0", "text": "📝 Plan it: what is it for?" },
-        { "id": "t1", "text": "🏗️ Build the page" },
-        { "id": "t2", "text": "🐞 Test it and fix the bugs" },
-        { "id": "t3", "text": "🚀 Ship it and share the link" }
+        {
+          "id": "t0",
+          "text": "📝 Plan it: what is it for?"
+        },
+        {
+          "id": "t1",
+          "text": "🏗️ Build the page"
+        },
+        {
+          "id": "t2",
+          "text": "🐞 Test it and fix the bugs"
+        },
+        {
+          "id": "t3",
+          "text": "🚀 Ship it and share the link"
+        }
       ],
-      "correctOrder": ["t0", "t1", "t2", "t3"],
+      "correctOrder": [
+        "t0",
+        "t1",
+        "t2",
+        "t3"
+      ],
       "explanation": {
         "text": "Plan → Build → Fix → Ship. That's the builder's path, and it's your boss fight today!",
         "audioUrl": "",
@@ -58,7 +75,7 @@
       "type": "w2_home_builder",
       "xpValue": 15,
       "difficulty": "easy",
-      "question": "Step 1 · PLAN 📝\nWhat is Chikoo's home for? Pick 3 screens and a style.",
+      "question": "Step 1: PLAN 📝\nAnswer 4 quick questions about Chikoo's home.",
       "homeBuilder": {
         "levelTag": "BOSS · STEP 1 OF 4 · PLAN 📝",
         "step": "plan"
@@ -92,7 +109,7 @@
       "type": "w2_home_builder",
       "xpValue": 20,
       "difficulty": "easy",
-      "question": "Step 2 · BUILD 🏗️\nFill in your 3 screens, add a fun feature and sign it.",
+      "question": "Step 2: BUILD 🏗️\nFill in each part. Stuck? Tap a 💡 idea!",
       "homeBuilder": {
         "levelTag": "BOSS · STEP 2 OF 4 · BUILD 🏗️",
         "step": "build"
@@ -108,7 +125,7 @@
       "type": "w2_code_fix",
       "xpValue": 20,
       "difficulty": "medium",
-      "question": "Uh-oh! A bug sneaked into the Pet button! 🐞\nTap Pet Chikoo… nothing happens!",
+      "question": "Step 3: FIX 🐞\nThe Pet button does nothing! Find the typo and fix it.",
       "codeFix": {
         "levelTag": "BOSS · STEP 3 OF 4 · FIX 🐞",
         "goal": "Tap Pet Chikoo → the pet counter goes up",
@@ -159,7 +176,7 @@
       "type": "w2_publish",
       "xpValue": 25,
       "difficulty": "easy",
-      "question": "Step 4 · SHIP IT! 🚀\nPublish Chikoo's Home to the internet!",
+      "question": "Step 4: SHIP IT 🚀\nPut Chikoo's home on the internet!",
       "publish": {
         "levelTag": "BOSS · STEP 4 OF 4 · SHIP 🚀",
         "draftKey": "w2_my_home_v1"

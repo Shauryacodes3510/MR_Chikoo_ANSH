@@ -242,7 +242,7 @@ function PlanSim({ config, isChecked, onSelect }: Props & { config: W2AgentSimCo
   const [chikoo, setChikoo] = useState<{ pose: Pose; text: string }>(() =>
     safety
       ? { pose: 'think', text: 'This agent is fast… but is every step SAFE? You are the boss! 🕵️' }
-      : { pose: 'explain', text: 'Tap the chips to write your prompt. Then send it to the agent! ✍️' },
+      : { pose: 'explain', text: 'An AI agent builds apps for you. First, tell it what to build 👇 Pick one in each row.' },
   );
   const done = useRef(false);
 
@@ -302,7 +302,7 @@ function PlanSim({ config, isChecked, onSelect }: Props & { config: W2AgentSimCo
       try { localStorage.setItem(STORE_KEY, JSON.stringify(vars)); } catch { /* ignore */ }
     }
     setPhase('thinking');
-    setChikoo({ pose: 'think', text: 'The agent is reading your prompt and making a plan… 🤔' });
+    setChikoo({ pose: 'think', text: 'The agent is reading your message and making a plan… 🤔' });
     later(() => {
       setPhase('plan');
       soundManager.play('pop');
@@ -310,7 +310,7 @@ function PlanSim({ config, isChecked, onSelect }: Props & { config: W2AgentSimCo
       later(() => setChikoo(
         safety
           ? { pose: 'explain', text: 'Read each step. Safe → Approve ✅. Dangerous → Reject ❌!' }
-          : { pose: 'explain', text: 'Here is the plan! You are the boss: approve each step ✅' },
+          : { pose: 'explain', text: 'The agent made a plan! Tap ✅ Approve on each step to let it work.' },
       ), 220 * steps.length);
     }, 1600);
   };
@@ -503,7 +503,7 @@ function PlanSim({ config, isChecked, onSelect }: Props & { config: W2AgentSimCo
               <div className={`min-h-[44px] min-w-0 flex-1 rounded-xl border px-2.5 py-1.5 text-[12px] font-bold leading-snug ${
                 promptText ? 'border-violet-400/60 bg-white/5 text-white' : 'border-dashed border-white/20 text-slate-500'
               }`}>
-                {promptText || (safety ? '' : 'Pick one chip in each row to write your prompt…')}
+                {promptText || (safety ? '' : 'Your message to the agent shows here…')}
               </div>
               <motion.button
                 type="button"
