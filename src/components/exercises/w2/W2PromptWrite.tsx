@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles, Star } from 'lucide-react';
 import confetti from 'canvas-confetti';
@@ -9,8 +9,9 @@ import { W2LevelTag } from './W2Parts';
 
 /**
  * World 2 "write your own prompt" screen (type `w2_prompt_write`, config key `promptWrite`).
- * The kid types a builder prompt; 5 part chips light up live; "Rate my prompt" asks the AI
- * (/api/w2/rate-prompt) for 1-5 stars + a tip, with an offline rater as the fallback.
+ * The kid types a builder prompt; "Rate my prompt" asks the AI (/api/w2/rate-prompt), which decides
+ * which of the 5 parts are there and gives 1-5 stars + a tip. No word lists: only the AI judges.
+ * If the AI can't be reached, the kid checks their own prompt (taps the parts they wrote).
  * Passes when the kid keeps a rated prompt, gets 5 stars, or after 3 ratings.
  */
 export interface W2PromptWriteConfig {
@@ -20,29 +21,26 @@ export interface W2PromptWriteConfig {
 
 type PartKey = 'goal' | 'audience' | 'style' | 'content' | 'rules';
 
-const PARTS: { key: PartKey; emoji: string; label: string; test: RegExp; tip: string }[] = [
-  { key: 'goal', emoji: '🎯', label: 'Goal', test: /\b(page|site|website|web ?site|app|blog|shop|store|portfolio|club|game)\b/i, tip: 'Say WHAT you want, like "a page for my cricket club".' },
-  { key: 'audience', emoji: '👥', label: 'Who', test: /\b(kids?|children|child|students?|teens?|teenagers?|parents?|friends?|fans?|players?|guests?|customers?|visitors?|users?|members?|famil(y|ies)|gamers?|readers?|shoppers?|diners?|teachers?|beginners?|adults?|grown-?ups|everyone|classmates?|people|aged?\s*\d+|\d+\s*(-|to)\s*\d+|years? old|class \d+)\b/i, tip: 'Say WHO it is for, like "for kids aged 10 to 14".' },
-  { key: 'style', emoji: '🎨', label: 'Look', test: /\b(red|blue|green|yellow|orange|purple|pink|black|white|gold|neon|dark|light|bright|fun|cool|calm|cute|bold|modern|colou?rs?|font|theme|style)\b/i, tip: 'Say how it LOOKS, like "bright green and fun".' },
-  { key: 'content', emoji: '📋', label: 'What\'s on it', test: /\b(with|show|shows|add|include|includes|has|have|button|photos?|pictures?|images?|list|menu|prices?|times?|dates?|facts?|gallery|form|score|names?|map|video|hero|sections?|cart|contact|about|reviews?|booking|sign ?up|log ?in|search|qr)\b/i, tip: 'Say what goes ON it, like "match times and a Join button".' },
-  { key: 'rules', emoji: '✅', label: 'Must-have', test: /\b(phones?|mobile|must|should|needs? to|has to|have to|so (that )?\w+ can|only|fast|quick|easy|simple|safe|big (buttons?|text)|one page|no |never|always|works? on)\b/i, tip: 'Add a MUST-HAVE, like "must work on phones".' },
+const PARTS: { key: PartKey; emoji: string; label: string; ask: string; tip: string }[] = [
+  { key: 'goal', emoji: '🎯', label: 'Goal', ask: 'Did you say WHAT it is?', tip: 'Say WHAT you want, like "a page for my cricket club".' },
+  { key: 'audience', emoji: '👥', label: 'Who', ask: 'Did you say WHO it is for?', tip: 'Say WHO it is for, like "for kids aged 10 to 14".' },
+  { key: 'style', emoji: '🎨', label: 'Look', ask: 'Did you say how it LOOKS?', tip: 'Say how it LOOKS, like "bright green and fun".' },
+  { key: 'content', emoji: '📋', label: 'What\'s on it', ask: 'Did you say what goes ON it?', tip: 'Say what goes ON it, like "match times and a Join button".' },
+  { key: 'rules', emoji: '✅', label: 'Must-have', ask: 'Did you add a MUST-HAVE?', tip: 'Add a MUST-HAVE, like "must work on phones".' },
 ];
 
 interface Rating { stars: number; parts: Record<PartKey, boolean>; praise: string; tip: string; source: 'ai' | 'local' }
 
 const PRAISE = ['Good start!', 'Nice, keep going!', 'Getting clear!', 'Great prompt!', 'Pro prompt! 🏆'];
 
-function detect(text: string): Record<PartKey, boolean> {
-  return Object.fromEntries(PARTS.map(p => [p.key, p.test.test(text)])) as Record<PartKey, boolean>;
-}
-
-function rateLocal(text: string): Rating {
-  const parts = detect(text);
+function rateFromParts(parts: Record<PartKey, boolean>): Rating {
   const n = PARTS.filter(p => parts[p.key]).length;
   const stars = Math.max(1, n);
   const missing = PARTS.find(p => !parts[p.key]);
   return { stars, parts, praise: PRAISE[stars - 1], tip: missing ? missing.tip : 'All 5 parts! The AI knows exactly what to build.', source: 'local' };
 }
+
+const NONE: Record<PartKey, boolean> = { goal: false, audience: false, style: false, content: false, rules: false };
 
 async function rateWithAi(text: string): Promise<Rating | null> {
   try {
@@ -70,7 +68,8 @@ export default function W2PromptWrite({ config, isChecked, onSelect }: { config?
   const [busy, setBusy] = useState(false);
   const [rounds, setRounds] = useState(0);
   const done = useRef(false);
-  const live = useMemo(() => detect(text), [text]);
+  const [selfCheck, setSelfCheck] = useState(false); // AI unreachable: the kid ticks the parts they wrote
+  const [ticked, setTicked] = useState<Record<PartKey, boolean>>(NONE);
   const locked = isChecked || done.current;
   const canRate = text.trim().length >= 12 && !busy && !locked;
 
@@ -80,13 +79,7 @@ export default function W2PromptWrite({ config, isChecked, onSelect }: { config?
     onSelect(true);
   };
 
-  const rate = async () => {
-    if (!canRate) return;
-    setBusy(true);
-    soundManager.play('whoosh');
-    haptic('tap');
-    const r = (await rateWithAi(text.trim())) || rateLocal(text.trim());
-    setBusy(false);
+  const show = (r: Rating) => {
     setRating(r);
     const n = rounds + 1;
     setRounds(n);
@@ -98,6 +91,27 @@ export default function W2PromptWrite({ config, isChecked, onSelect }: { config?
     } else if (n >= 3) {
       finish();
     }
+  };
+
+  const rate = async () => {
+    if (!canRate) return;
+    setBusy(true);
+    soundManager.play('whoosh');
+    haptic('tap');
+    const r = await rateWithAi(text.trim());
+    setBusy(false);
+    if (r) { setSelfCheck(false); show(r); return; }
+    // AI unreachable: let the kid check their own prompt against the recipe.
+    soundManager.play('pop');
+    setRating(null);
+    setTicked(NONE);
+    setSelfCheck(true);
+  };
+
+  const countSelf = () => {
+    if (locked) return;
+    setSelfCheck(false);
+    show(rateFromParts(ticked));
   };
 
   useEffect(() => { if (isChecked) done.current = true; }, [isChecked]);
@@ -116,8 +130,8 @@ export default function W2PromptWrite({ config, isChecked, onSelect }: { config?
           className="w-full resize-none rounded-xl bg-transparent p-1.5 text-[15px] font-semibold leading-snug text-white outline-none placeholder:text-slate-500 select-text"
         />
         <div className="flex flex-wrap gap-1.5">
-          {PARTS.map(p => {
-            const on = rating ? rating.parts[p.key] : live[p.key];
+          {!selfCheck && PARTS.map(p => {
+            const on = !!rating?.parts?.[p.key];
             return (
               <motion.span
                 key={p.key}
@@ -140,6 +154,28 @@ export default function W2PromptWrite({ config, isChecked, onSelect }: { config?
             <motion.span animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}><Sparkles className="h-4 w-4" /></motion.span>
             Chikoo is reading your prompt…
           </motion.div>
+        ) : selfCheck ? (
+          <motion.div key="self" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+            className="mt-3 rounded-2xl bg-white/5 p-3 ring-1 ring-white/10">
+            <p className="text-center text-[13px] font-black leading-snug text-amber-200">
+              Chikoo can't reach the AI right now 😅<br />Check it yourself: tap each part you wrote!
+            </p>
+            <div className="mt-2 flex flex-col gap-1.5">
+              {PARTS.map(p => (
+                <motion.button key={p.key} type="button" whileTap={{ scale: 0.97 }}
+                  onClick={() => { soundManager.play('click'); setTicked(t => ({ ...t, [p.key]: !t[p.key] })); }}
+                  className={`flex min-h-[38px] items-center gap-2 rounded-xl px-2.5 text-left text-[13px] font-bold ${
+                    ticked[p.key] ? 'bg-emerald-400 text-emerald-950' : 'bg-white/10 text-slate-200'
+                  }`}>
+                  <span>{ticked[p.key] ? '✅' : p.emoji}</span> {p.ask}
+                </motion.button>
+              ))}
+            </div>
+            <motion.button type="button" whileTap={{ scale: 0.96 }} onClick={countSelf}
+              className="mt-2 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-[15px] font-black text-white shadow-[0_4px_0_#9a3412]">
+              <Star className="h-5 w-5" /> Count my stars
+            </motion.button>
+          </motion.div>
         ) : rating ? (
           <motion.div key={`r-${rounds}`} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
             className="mt-3 rounded-2xl bg-white/5 p-3 ring-1 ring-white/10">
@@ -157,7 +193,7 @@ export default function W2PromptWrite({ config, isChecked, onSelect }: { config?
           </motion.div>
         ) : null}
 
-      {!locked && (
+      {!locked && !selfCheck && (
         <div className="mt-3 flex gap-2">
           <motion.button
             type="button"
