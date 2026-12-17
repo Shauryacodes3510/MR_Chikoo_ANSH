@@ -5,6 +5,7 @@
  */
 export const APP_ADMIN_EMAILS: ReadonlyArray<string> = [
   'anshvasvani764@gmail.com',
+  'anshvasvani764@gmail.com',
   'shauryatalks25@gmail.com',
 ];
 
