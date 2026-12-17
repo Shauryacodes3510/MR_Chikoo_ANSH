@@ -6,6 +6,7 @@ import { soundManager } from '../../../lib/sounds';
 import { haptic } from '../../../lib/haptics';
 import { supabase } from '../../../lib/supabase';
 import { W2LevelTag, W2Phone } from './W2Parts';
+import W2LaunchShow, { type BuildState, type LaunchScene } from './W2LaunchShow';
 import {
   LIMITS, THEMES, findPersonalInfo, projectProblem, renderProjectHtml, safeColor, sanitizeProject, themeOf,
   type W2ProjectData,
@@ -28,12 +29,6 @@ export interface W2PublishConfig {
 
 interface PublishResult { slug: string; url: string; version: number }
 type Phase = 'ready' | 'countdown' | 'launch' | 'done' | 'error';
-
-const STEPS = [
-  { emoji: '📦', text: 'Saving your code', who: 'GitHub' },
-  { emoji: '🚀', text: 'Building your app', who: 'Vercel' },
-  { emoji: '🔗', text: 'Link ready!', who: '' },
-];
 
 class PublishError extends Error {
   kind: 'login' | 'busy' | 'server' | 'network';
@@ -92,7 +87,8 @@ export default function W2Publish({ config, isChecked, onSelect }: { config?: W2
   const [showcase, setShowcase] = useState<boolean>(draft?.showcase ?? false);
   const [phase, setPhase] = useState<Phase>(() => (isChecked && draft?.url && !isUpdate ? 'done' : 'ready'));
   const [count, setCount] = useState(3);
-  const [lit, setLit] = useState(0);
+  const [scene, setScene] = useState<LaunchScene>('save');
+  const [build, setBuild] = useState<BuildState>('running');
   const [result, setResult] = useState<PublishResult | null>(() => (draft?.url && draft.slug ? { slug: draft.slug, url: draft.url, version: draft.version ?? 1 } : null));
   const [err, setErr] = useState<PublishError | null>(null);
   const sent = useRef(false);
@@ -123,30 +119,36 @@ export default function W2Publish({ config, isChecked, onSelect }: { config?: W2
     setErr(null);
     setPhase('countdown');
     setCount(3);
-    setLit(0);
+    setScene('save');
+    setBuild('running');
     haptic('tap');
     soundManager.play('race_countdown');
     later(() => setCount(2), 800);
     later(() => setCount(1), 1600);
     later(() => {
+      // Scene 1 (GitHub, 2.2 s) -> scene 2 (Vercel build, at least 2.2 s) -> blast off -> scene 3 (link).
+      const SAVE_MS = 2200;
+      const BUILD_MIN_MS = 2200;
+      const t0 = Date.now();
       setPhase('launch');
       soundManager.play('race_go');
       haptic('combo');
-      const startedAt = Date.now();
-      later(() => { setLit(1); soundManager.play('whoosh'); }, 900);
+      later(() => { setScene('build'); soundManager.play('whoosh'); }, SAVE_MS);
       const clean = sanitizeProject(project);
       publish(clean, draft.slug, isUpdate ? draft.showcase ?? false : showcase)
         .then(r => {
-          const wait = Math.max(0, 2200 - (Date.now() - startedAt));
+          const wait = Math.max(0, SAVE_MS + BUILD_MIN_MS - (Date.now() - t0));
           later(() => {
-            setLit(2);
             const next: MyProjectDraft = { project: clean, slug: r.slug, url: r.url, version: r.version, showcase: isUpdate ? draft.showcase : showcase };
             saveMyProject(next);
             setDraft(next);
             setEdit(clean);
             setResult(r);
+            setBuild('done');
+            soundManager.play('race_go');
+            haptic('combo');
+            later(() => { setScene('link'); soundManager.play('correct'); confetti({ particleCount: 60, spread: 80, origin: { y: 0.35 } }); }, 1300);
             later(() => {
-              setLit(3);
               setPhase('done');
               soundManager.play('cheer');
               haptic('complete');
@@ -154,18 +156,23 @@ export default function W2Publish({ config, isChecked, onSelect }: { config?: W2
               later(() => confetti({ particleCount: 80, angle: 60, spread: 70, origin: { x: 0, y: 0.7 } }), 250);
               later(() => confetti({ particleCount: 80, angle: 120, spread: 70, origin: { x: 1, y: 0.7 } }), 400);
               finishOnce();
-            }, 700);
+            }, 1300 + 3000);
           }, wait);
         })
         .catch((e: unknown) => {
           const pe = e instanceof PublishError ? e : new PublishError('network');
+          const wait = Math.max(0, SAVE_MS + 1400 - (Date.now() - t0));
           later(() => {
-            setErr(pe);
-            setPhase('error');
+            setScene('build');
+            setBuild('fail');
             soundManager.play('incorrect');
             haptic('wrong');
-            finishOnce();
-          }, 900);
+            later(() => {
+              setErr(pe);
+              setPhase('error');
+              finishOnce();
+            }, 2000);
+          }, wait);
         });
     }, 2400);
   };
@@ -260,62 +267,37 @@ export default function W2Publish({ config, isChecked, onSelect }: { config?: W2
           </motion.div>
         )}
 
-        {/* ---------- COUNTDOWN + LAUNCH ---------- */}
-        {(phase === 'countdown' || phase === 'launch') && (
-          <motion.div key="launch" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
-            className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-[#0b1026] via-indigo-950 to-violet-900 p-4 text-white shadow-xl"
-            style={{ minHeight: 420 }}>
+        {/* ---------- COUNTDOWN ---------- */}
+        {phase === 'countdown' && (
+          <motion.div key="countdown" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.05 }}
+            className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-[#070b1f] via-indigo-950 to-violet-900 p-4 text-white shadow-xl"
+            style={{ height: 440 }}>
             <Stars />
-            {phase === 'countdown' && (
-              <div className="relative flex h-[380px] flex-col items-center justify-center">
-                <p className="text-[13px] font-black uppercase tracking-[0.25em] text-violet-200">Launch in</p>
-                <AnimatePresence mode="popLayout">
-                  <motion.p key={count} initial={{ scale: 2.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.3, opacity: 0 }}
-                    transition={{ type: 'spring', stiffness: 260, damping: 16 }}
-                    className="text-[120px] font-black leading-none text-yellow-300 drop-shadow-[0_0_24px_rgba(250,204,21,.7)]">
-                    {count}
-                  </motion.p>
-                </AnimatePresence>
-                <span className="mt-4 text-[46px]">🚀</span>
+            <div className="relative flex h-full flex-col items-center justify-center">
+              <p className="text-[13px] font-black uppercase tracking-[0.25em] text-violet-200">Launch in</p>
+              <AnimatePresence mode="popLayout">
+                <motion.p key={count} initial={{ scale: 2.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.3, opacity: 0 }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 16 }}
+                  className="text-[120px] font-black leading-none text-yellow-300 drop-shadow-[0_0_24px_rgba(250,204,21,.7)]">
+                  {count}
+                </motion.p>
+              </AnimatePresence>
+              <div className="mt-2 flex items-end gap-1">
+                <motion.img src="/w2/wave.webp" alt="Chikoo" className="h-[120px] w-auto"
+                  animate={{ y: [0, -8, 0], rotate: [0, -4, 0] }} transition={{ repeat: Infinity, duration: 0.8 }} />
+                <motion.div className="mb-16 rounded-2xl bg-white px-3 py-1.5 text-[14px] font-black text-slate-800 shadow-lg"
+                  initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 300, damping: 15 }}>
+                  {count === 1 ? 'GO GO GO! 🚀' : 'Get ready! 🤩'}
+                </motion.div>
               </div>
-            )}
-            {phase === 'launch' && (
-              <div className="relative flex h-[380px] flex-col">
-                <div className="relative h-[200px]">
-                  <motion.div className="absolute left-1/2 flex -translate-x-1/2 flex-col items-center"
-                    initial={{ bottom: -10 }} animate={{ bottom: [-10, 40, 120, 260] }} transition={{ duration: 3.2, times: [0, 0.25, 0.6, 1], ease: 'easeIn' }}>
-                    <motion.span className="text-[64px] leading-none" style={{ display: 'inline-block', rotate: -45 }}
-                      animate={{ x: [0, -2, 2, -1, 1, 0] }} transition={{ repeat: Infinity, duration: 0.25 }}>
-                      🚀
-                    </motion.span>
-                    <motion.span className="-mt-2 text-[30px]" animate={{ scaleY: [1, 1.5, 1], opacity: [1, 0.7, 1] }} transition={{ repeat: Infinity, duration: 0.2 }}>
-                      🔥
-                    </motion.span>
-                  </motion.div>
-                  <motion.div className="absolute bottom-0 left-0 right-0 text-center text-[34px]" initial={{ opacity: 1 }} animate={{ opacity: 0 }} transition={{ delay: 0.6, duration: 1 }}>
-                    💨💨💨
-                  </motion.div>
-                </div>
-                <div className="relative mt-auto space-y-2">
-                  {STEPS.map((s, i) => {
-                    const on = lit > i;
-                    const now = lit === i;
-                    return (
-                      <motion.div key={i} animate={on ? { scale: [0.95, 1.05, 1] } : {}}
-                        className={`flex min-h-[44px] items-center gap-3 rounded-2xl px-3 transition-colors ${
-                          on ? 'bg-emerald-400/90 text-slate-900' : now ? 'bg-white/15 text-white' : 'bg-white/5 text-white/40'
-                        }`}>
-                        <span className="text-[22px]">{s.emoji}</span>
-                        <span className="flex-1 text-[14px] font-black">
-                          {s.text}{s.who && <span className="font-bold opacity-80"> ({s.who})</span>}{!on && now ? '…' : ''}
-                        </span>
-                        <span className="text-[16px]">{on ? '✅' : now ? <Spinner /> : ''}</span>
-                      </motion.div>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
+            </div>
+          </motion.div>
+        )}
+
+        {/* ---------- LAUNCH SHOW ---------- */}
+        {phase === 'launch' && (
+          <motion.div key="launch" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            <W2LaunchShow scene={scene} build={build} url={result?.url} />
           </motion.div>
         )}
 
@@ -348,10 +330,6 @@ export default function W2Publish({ config, isChecked, onSelect }: { config?: W2
 }
 
 /* ---------------- pieces ---------------- */
-
-function Spinner() {
-  return <motion.span className="inline-block" animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 0.8, ease: 'linear' }}>⏳</motion.span>;
-}
 
 function Stars() {
   const stars = useMemo(() => Array.from({ length: 28 }, (_, i) => ({ x: (i * 37) % 100, y: (i * 53) % 100, d: 1 + (i % 3), delay: (i % 7) * 0.3 })), []);
