@@ -110,8 +110,9 @@ import W2MockupMatch from './exercises/w2/W2MockupMatch';
 import W2PromptWrite from './exercises/w2/W2PromptWrite';
 import W2MockupDraw from './exercises/w2/W2MockupDraw';
 import W2MockupSend from './exercises/w2/W2MockupSend';
+import W2TapGame from './exercises/w2/W2TapGame';
 /** World 2 screens: each reports `true` (or false) itself once the kid finishes it. */
-const W2_SELF_CHECK_TYPES = ['w2_page_builder', 'w2_layer_reveal', 'w2_code_peek', 'w2_robot_boot', 'w2_code_fix', 'w2_live_edit', 'w2_prompt_ladder', 'w2_prompt_fix', 'w2_logo_maker', 'w2_spot_problems', 'w2_mockup_match', 'w2_prompt_write', 'w2_mockup_draw', 'w2_mockup_send'];
+const W2_SELF_CHECK_TYPES = ['w2_page_builder', 'w2_layer_reveal', 'w2_code_peek', 'w2_robot_boot', 'w2_code_fix', 'w2_live_edit', 'w2_prompt_ladder', 'w2_prompt_fix', 'w2_logo_maker', 'w2_spot_problems', 'w2_mockup_match', 'w2_prompt_write', 'w2_mockup_draw', 'w2_mockup_send', 'w2_tap_game'];
 import { generateAdaptiveSession, UserPerformance } from '../lib/sessionGenerator';
 import { soundManager, enterFullscreen, exitFullscreen, isStorylineLesson } from '../lib/sounds';
 import ChikooExplanationOverlay from './ChikooExplanationOverlay';
@@ -1123,6 +1124,7 @@ export default function LessonSession({
       case 'w2_prompt_write':
       case 'w2_mockup_draw':
       case 'w2_mockup_send':
+      case 'w2_tap_game':
         correct = optionToUse === true;
         break;
       case 'c5_bucket_sort':
@@ -1983,6 +1985,8 @@ export default function LessonSession({
         return <W2MockupMatch key={currentChallenge.id} config={(currentChallenge as any).mockupMatch} isChecked={isChecked} onSelect={handleSelect} />;
       case 'w2_mockup_draw':
         return <W2MockupDraw key={currentChallenge.id} config={(currentChallenge as any).mockupDraw} isChecked={isChecked} onSelect={handleSelect} />;
+      case 'w2_tap_game':
+        return <W2TapGame key={currentChallenge.id} config={(currentChallenge as any).tapGame} isChecked={isChecked} onSelect={handleSelect} />;
       case 'w2_mockup_send':
         return <W2MockupSend key={currentChallenge.id} config={(currentChallenge as any).mockupSend} isChecked={isChecked} onSelect={handleSelect} />;
       case 'w2_prompt_write':

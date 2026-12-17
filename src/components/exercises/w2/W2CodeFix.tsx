@@ -4,7 +4,7 @@ import { AlertTriangle, CheckCircle2, Lightbulb, Target } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { soundManager } from '../../../lib/sounds';
 import { haptic } from '../../../lib/haptics';
-import { liveDoc, type LiveLine } from '../../../features/world2/liveCode';
+import { liveDoc, swapToken, type LiveLine } from '../../../features/world2/liveCode';
 import type { W2CodeFixConfig } from '../../../features/world2/w2Types';
 import { KIND_STYLE, W2LevelTag, W2Phone } from './W2Parts';
 
@@ -12,6 +12,7 @@ import { KIND_STYLE, W2LevelTag, W2Phone } from './W2Parts';
  * World 2 "Red -> Green" fixer (screen type `w2_code_fix`, config key `codeFix`).
  * One code line is broken (red). The kid taps a fix; the line is swapped in and the real
  * page re-renders, so a wrong fix visibly still doesn't work. Right fix -> green + confetti.
+ * Typing mode (`answers`): the kid taps the red word and types the fix in its place.
  */
 
 interface Props {
@@ -46,6 +47,14 @@ export default function W2CodeFix({ config, isChecked, onSelect }: Props) {
   const [renderKey, setRenderKey] = useState(0);
   const done = useRef(false);
   const timers = useRef<number[]>([]);
+  // Typing mode
+  const answers = config?.answers || [];
+  const typed = answers.length > 0 && !!config?.badWord;
+  const [typing, setTyping] = useState(false);
+  const [draft, setDraft] = useState('');
+  const [lastTyped, setLastTyped] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  useEffect(() => { if (typing) inputRef.current?.focus(); }, [typing]);
 
   useEffect(() => () => timers.current.forEach(t => window.clearTimeout(t)), []);
 
@@ -56,12 +65,25 @@ export default function W2CodeFix({ config, isChecked, onSelect }: Props) {
 
   const locked = isChecked || done.current;
 
-  const pick = (opt: string) => {
+  const norm = (s: string) => s.trim().toLowerCase().replace(/;+$/, '').replace(/\(\)$/, '').trim();
+
+  const submitTyped = () => {
+    if (locked || !draft.trim()) return;
+    const v = draft.trim();
+    const ok = answers.some(a => norm(a) === norm(v));
+    setLastTyped(ok ? answers[0] : v);
+    setTyping(false);
+    judge(swapToken(lines0[fixLine].code, config.badWord!, ok ? answers[0] : v), ok);
+  };
+
+  const pick = (opt: string) => judge(opt, opt.trim() === correct.trim());
+
+  const judge = (opt: string, ok: boolean) => {
     if (locked) return;
     haptic('tap');
     setCurrent(opt);
     setRenderKey(k => k + 1);
-    if (opt.trim() === correct.trim()) {
+    if (ok) {
       done.current = true;
       setStatus('fixed');
       soundManager.play('correct');
@@ -82,7 +104,8 @@ export default function W2CodeFix({ config, isChecked, onSelect }: Props) {
       // Let the kid see the wrong page for a moment, then show the real fix.
       timers.current.push(
         window.setTimeout(() => {
-          setCurrent(correct);
+          setCurrent(typed ? swapToken(lines0[fixLine].code, config.badWord!, answers[0]) : correct);
+          if (typed) setLastTyped(answers[0]);
           setRenderKey(k => k + 1);
         }, 900),
       );
@@ -136,7 +159,42 @@ export default function W2CodeFix({ config, isChecked, onSelect }: Props) {
             >
               <span className={`shrink-0 rounded px-1 text-[9px] font-black ${st.pill}`}>{st.label}</span>
               <span className={`min-w-0 flex-1 break-all ${isFix ? (green ? 'text-emerald-200' : 'text-red-200') : st.text}`}>
-                {isFix && !green && config.badWord && ln.code.includes(config.badWord) ? (
+                {isFix && typed && !green ? (
+                  (() => {
+                    const base = lines0[fixLine].code;
+                    const at = base.indexOf(config.badWord!);
+                    return (
+                      <>
+                        {base.slice(0, at)}
+                        {typing ? (
+                          <input
+                            ref={inputRef}
+                            value={draft}
+                            onChange={e => setDraft(e.target.value.slice(0, 20))}
+                            onKeyDown={e => { if (e.key === 'Enter') submitTyped(); }}
+                            placeholder="____"
+                            autoCapitalize="off"
+                            autoCorrect="off"
+                            spellCheck={false}
+                            className="mx-0.5 inline-block rounded-md border-2 border-white bg-white px-1 py-0 font-mono text-[12px] font-bold text-slate-900 outline-none placeholder:text-slate-400"
+                            style={{ width: `${Math.max(5, draft.length + 1.5)}ch` }}
+                          />
+                        ) : (
+                          <motion.button
+                            type="button"
+                            onClick={() => { if (locked) return; soundManager.play('click'); haptic('tap'); setDraft(''); setTyping(true); }}
+                            animate={{ boxShadow: ['0 0 0 0 rgba(248,113,113,0)', '0 0 0 4px rgba(248,113,113,.45)', '0 0 0 0 rgba(248,113,113,0)'] }}
+                            transition={{ duration: 1.4, repeat: Infinity }}
+                            className="mx-0.5 inline-block min-h-[26px] min-w-[36px] rounded-md bg-red-500 px-1.5 py-[3px] text-center text-[12.5px] font-bold text-white underline decoration-white/70 decoration-wavy underline-offset-[3px]"
+                          >
+                            {lastTyped ?? config.badWord}
+                          </motion.button>
+                        )}
+                        {base.slice(at + config.badWord!.length)}
+                      </>
+                    );
+                  })()
+                ) : isFix && !green && config.badWord && ln.code.includes(config.badWord) ? (
                   <>
                     {ln.code.slice(0, ln.code.indexOf(config.badWord))}
                     <span className="rounded bg-yellow-300/25 px-0.5 text-yellow-200 underline decoration-yellow-300 decoration-wavy decoration-2 underline-offset-[3px]">{config.badWord}</span>
@@ -184,9 +242,27 @@ export default function W2CodeFix({ config, isChecked, onSelect }: Props) {
 
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
           <p className="text-[10.5px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            {status === 'fixed' ? 'Fixed!' : status === 'failed' ? 'The right fix' : 'Pick the fix'}
+            {status === 'fixed' ? 'Fixed!' : status === 'failed' ? 'The right fix' : typed ? 'Fix it yourself' : 'Pick the fix'}
           </p>
-          {options.map(opt => {
+          {typed && !locked && (
+            <>
+              <p className="rounded-xl bg-amber-400/15 px-2 py-1.5 text-[12px] font-extrabold leading-snug text-amber-800 ring-1 ring-amber-400/50 dark:text-amber-200">
+                {typing ? '⌨️ Type the right word, then tap Fix it.' : '👆 Tap the red word in the code.'}
+              </p>
+              <motion.button
+                type="button"
+                whileTap={typing && draft.trim() ? { scale: 0.95 } : undefined}
+                onClick={submitTyped}
+                disabled={!typing || !draft.trim()}
+                className={`flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-2xl text-[15px] font-black text-white transition-all ${
+                  typing && draft.trim() ? 'bg-gradient-to-br from-emerald-500 to-green-600 shadow-[0_4px_0_#166534]' : 'cursor-not-allowed bg-slate-400 opacity-50 dark:bg-slate-600'
+                }`}
+              >
+                <CheckCircle2 className="h-4 w-4" /> Fix it
+              </motion.button>
+            </>
+          )}
+          {!typed && options.map(opt => {
             const isRight = opt.trim() === correct.trim();
             const wasTried = tried.includes(opt);
             const showRight = isRight && (status === 'fixed' || status === 'failed');
@@ -217,7 +293,9 @@ export default function W2CodeFix({ config, isChecked, onSelect }: Props) {
               <motion.div key="hint" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex items-start gap-1.5 rounded-xl bg-amber-50 px-2 py-1.5 dark:bg-amber-500/15">
                 <Lightbulb className="mt-px h-3.5 w-3.5 shrink-0 text-amber-500" />
                 <p className="text-[11px] font-bold leading-snug text-amber-800 dark:text-amber-200">
-                  {config.hint || 'Still broken! Look closely at the red line.'}
+                  {typed && misses >= 2 && answers[0].length >= 3
+                    ? `It starts with “${answers[0].slice(0, 2)}…”`
+                    : config.hint || 'Still broken! Look closely at the red line.'}
                 </p>
               </motion.div>
             )}

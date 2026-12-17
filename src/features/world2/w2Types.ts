@@ -31,6 +31,11 @@ export interface W2CodeFixConfig {
   badWord?: string;
   /** Wrong picks allowed before failing. Default 1 (second wrong pick = fail). */
   maxMisses?: number;
+  /**
+   * Typing mode: the kid taps the red `badWord` and types its replacement instead of picking
+   * a line. Accepted answers (case and a trailing `;` / `()` are ignored); the first is canonical.
+   */
+  answers?: string[];
 }
 
 /** [liveEdit] w2_live_edit: some values in the code are tappable; changing them updates the page live. */
@@ -47,13 +52,18 @@ export interface W2LiveEditConfig {
     /** Short label, e.g. "colour". */
     label: string;
     /** Values to choose from (the starting `token` value should be one of them). */
-    choices: string[];
+    choices?: string[];
+    /** Typing mode: the kid types the new value instead of picking one. */
+    input?: 'color' | 'size' | 'number' | 'text';
+    /** For input 'number' / 'size': allowed range. */
+    min?: number;
+    max?: number;
   }[];
   /**
    * Optional challenge goals. If present, a "Run" button checks them: each edited line must
    * contain one of `anyOf`. Without goals the screen passes once every edit has been changed once.
    */
-  goals?: { line: number; anyOf: string[] }[];
+  goals?: { line?: number; anyOf?: string[]; edit?: number; min?: number }[];
   hint?: string;
   /** Failed runs allowed before failing. Default 1. */
   maxMisses?: number;

@@ -1,0 +1,233 @@
+{
+  "id": "les_w4u1l6",
+  "module_id": "w4_u1_face",
+  "title": "Make It Alive",
+  "description": "Tap and something happens! Make your page listen and remember.",
+  "difficulty": "Easy",
+  "xp_reward": 100,
+  "order_index": 5,
+  "challenges": [
+    {
+      "id": "w4u1l6_s01",
+      "type": "visual_lesson_screen",
+      "xpValue": 5,
+      "difficulty": "easy",
+      "question": "",
+      "heading": "Make it alive! ⚡",
+      "character": "Chikoo",
+      "dialogue": "",
+      "contentBody": "Your page looks great… but tap it and nothing happens!\n\n👆 Event = something happens (a tap, a click)\n🧠 State = what the app remembers (your score)\n\nEvent + State = a page that's ALIVE!",
+      "visualLessonScreen": {
+        "badge": "LEVEL 1 · GET IT",
+        "quote": "",
+        "heading": "Make it alive! ⚡",
+        "mediaUrl": "/w2/explain.webp",
+        "subheading": "",
+        "contentBody": "Your page looks great… but tap it and nothing happens!\n\n👆 Event = something happens (a tap, a click)\n🧠 State = what the app remembers (your score)\n\nEvent + State = a page that's ALIVE!",
+        "quoteAuthor": "",
+        "highlightBox": "When THIS happens → do THAT",
+        "bottomMessage": ""
+      },
+      "explanation": {
+        "text": "Your page looks great… but tap it and nothing happens!\n\n👆 Event = something happens (a tap, a click)\n🧠 State = what the app remembers (your score)\n\nEvent + State = a page that's ALIVE!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l6_s02",
+      "type": "c1_multiple_choice",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "Which one is an EVENT? 👆",
+      "options": [
+        "Your score is 10",
+        "You tap a button",
+        "The page is blue"
+      ],
+      "correctAnswer": "You tap a button",
+      "explanation": {
+        "text": "An event is something that HAPPENS, like a tap or a click. The app can react to it.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l6_s03",
+      "type": "w2_code_fix",
+      "xpValue": 15,
+      "difficulty": "easy",
+      "question": "Make Chikoo laugh! 😂",
+      "codeFix": {
+        "levelTag": "LEVEL 2 · BUILD IT",
+        "goal": "Tap the button → Chikoo laughs",
+        "badWord": "????",
+        "base": {
+          "html": "<div class=\"wrap\"><div id=\"chikoo\">🦦</div><button id=\"btn\">Tap me!</button></div>",
+          "css": "body{background:#fef3c7}.wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}#chikoo{font-size:84px;line-height:1}#msg{font-size:24px;font-weight:800;color:#92400e;margin:0}button{font-size:20px;padding:14px 30px;border:0;border-radius:999px;background:#f97316;color:#fff;font-weight:800;box-shadow:0 5px 0 #c2410c}"
+        },
+        "lines": [
+          {
+            "kind": "js",
+            "code": "function laugh() {",
+            "note": "a job called laugh…"
+          },
+          {
+            "kind": "js",
+            "code": "  chikoo.textContent = \"😂\"; }",
+            "note": "…it makes Chikoo laugh"
+          },
+          {
+            "kind": "js",
+            "code": "btn.onclick = ????;",
+            "note": "when the button is tapped, do this job"
+          }
+        ],
+        "fixLine": 2,
+        "options": [],
+        "correct": "btn.onclick = laugh;",
+        "answers": [
+          "laugh"
+        ],
+        "hint": "Which job makes Chikoo laugh? Look at the first line!",
+        "maxMisses": 2
+      },
+      "explanation": {
+        "text": "btn.onclick = laugh means: when the button is tapped (event), run the laugh job.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l6_s04",
+      "type": "c1_multiple_choice",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "Which one is STATE? 🧠",
+      "options": [
+        "You swipe the screen",
+        "You tap Play",
+        "Your score is 25"
+      ],
+      "correctAnswer": "Your score is 25",
+      "explanation": {
+        "text": "State is what the app REMEMBERS, like your score, your name or your level.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l6_s05",
+      "type": "w2_live_edit",
+      "xpValue": 15,
+      "difficulty": "easy",
+      "question": "Add points! ⭐",
+      "liveEdit": {
+        "goalText": "Make each tap worth MORE than 1 point",
+        "base": {
+          "html": "<div class=\"wrap\"><div id=\"chikoo\">🦦</div><p id=\"msg\">Score: 0</p><button id=\"btn\">Tap me!</button></div>",
+          "css": "body{background:#fef3c7}.wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}#chikoo{font-size:84px;line-height:1}#msg{font-size:24px;font-weight:800;color:#92400e;margin:0}button{font-size:20px;padding:14px 30px;border:0;border-radius:999px;background:#f97316;color:#fff;font-weight:800;box-shadow:0 5px 0 #c2410c}"
+        },
+        "lines": [
+          {
+            "kind": "js",
+            "code": "let score = 0;",
+            "note": "Chikoo remembers the score (STATE)"
+          },
+          {
+            "kind": "js",
+            "code": "btn.onclick = () => {",
+            "note": "when you tap (EVENT)…"
+          },
+          {
+            "kind": "js",
+            "code": "  score = score + 1;",
+            "note": "…add points"
+          },
+          {
+            "kind": "js",
+            "code": "  msg.textContent = \"Score: \" + score; };",
+            "note": "…and show the score"
+          }
+        ],
+        "edits": [
+          {
+            "line": 2,
+            "token": "1",
+            "label": "points per tap",
+            "input": "number",
+            "min": 1,
+            "max": 10
+          }
+        ],
+        "goals": [
+          {
+            "edit": 0,
+            "min": 2
+          }
+        ],
+        "hint": "Tap the 1 in the code and type a bigger number, like 5!",
+        "maxMisses": 2
+      },
+      "explanation": {
+        "text": "score = score + 5 means every tap adds 5. Now tap the button on the page and watch the score jump!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l6_s06",
+      "type": "c1_multiple_choice",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "You reload the page.\nWhy is the score 0 again?",
+      "options": [
+        "The page forgot it 💨",
+        "Chikoo ate the points 🦦",
+        "The button broke"
+      ],
+      "correctAnswer": "The page forgot it 💨",
+      "explanation": {
+        "text": "State lives in the page only while it's open. Reload = a fresh start. Real apps SAVE it to remember.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l6_s07",
+      "type": "w2_tap_game",
+      "xpValue": 20,
+      "difficulty": "easy",
+      "question": "Tap Chikoo! 🎮\nScore 30 to win.",
+      "tapGame": {
+        "levelTag": "LEVEL 3 · CHALLENGE",
+        "target": 30,
+        "time": 10,
+        "points": 1
+      },
+      "explanation": {
+        "text": "Every tap is an EVENT. The score is STATE. And YOU changed the game by changing the code!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l6_s08",
+      "type": "w2_robot_boot",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "Power up Chikoo! ⚡",
+      "robotBoot": {
+        "part": "face",
+        "step": 6,
+        "total": 10,
+        "message": "Look, I can wave now! 👋"
+      },
+      "explanation": {
+        "text": "Chikoo learned to react when you tap. That's events + state!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    }
+  ]
+}

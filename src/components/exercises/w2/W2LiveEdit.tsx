@@ -14,7 +14,41 @@ import { KIND_STYLE, W2LevelTag, W2Phone } from './W2Parts';
  * changes and the real page re-renders live.
  *   no goals: change every value once -> pass.
  *   goals:    change values to hit the mission, then tap Run to check.
+ * An edit with `input` is typed by the kid (checked: a real colour, a size, a number, short text).
  */
+
+type Edit = W2LiveEditConfig['edits'][number];
+
+/** Check a typed value. Returns the value to put in the code, or an error for the kid. */
+function checkTyped(e: Edit, raw: string): { value?: string; error?: string } {
+  const v = raw.trim();
+  if (!v) return { error: 'Type something first!' };
+  switch (e.input) {
+    case 'color': {
+      const c = v.toLowerCase();
+      if (!/^[a-z#0-9]+$/.test(c) || (typeof CSS !== 'undefined' && CSS.supports && !CSS.supports('color', c))) {
+        return { error: `The browser doesn't know “${v}”. Try red, gold or pink!` };
+      }
+      return { value: c };
+    }
+    case 'size': {
+      const m = v.toLowerCase().match(/^(\d{1,3})\s*(px)?$/);
+      if (!m) return { error: 'Type a number, like 40px.' };
+      const n = Math.min(e.max ?? 120, Math.max(e.min ?? 8, Number(m[1])));
+      return { value: `${n}px` };
+    }
+    case 'number': {
+      const min = e.min ?? 1;
+      const max = e.max ?? 100;
+      if (!/^\d{1,3}$/.test(v) || Number(v) < min || Number(v) > max) return { error: `Type a number from ${min} to ${max}.` };
+      return { value: String(Number(v)) };
+    }
+    default: {
+      const t = v.replace(/[<>{}"]/g, '').slice(0, e.max ?? 24).trim();
+      return t ? { value: t } : { error: 'Type a few words!' };
+    }
+  }
+}
 
 interface Props {
   config?: W2LiveEditConfig;
@@ -63,6 +97,10 @@ export default function W2LiveEdit({ config, isChecked, onSelect }: Props) {
   const [status, setStatus] = useState<'edit' | 'miss' | 'pass' | 'fail'>('edit');
   const done = useRef(false);
   const timers = useRef<number[]>([]);
+  const [draft, setDraft] = useState('');
+  const [inputErr, setInputErr] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  useEffect(() => { if (openEdit !== null && edits[openEdit]?.input) inputRef.current?.focus(); }, [openEdit, edits]);
 
   useEffect(() => () => timers.current.forEach(t => window.clearTimeout(t)), []);
 
@@ -105,7 +143,28 @@ export default function W2LiveEdit({ config, isChecked, onSelect }: Props) {
     if (locked) return;
     soundManager.play('click');
     haptic('tap');
+    setDraft('');
+    setInputErr(null);
     setOpenEdit(o => (o === i ? null : i));
+  };
+
+  const submitTyped = (i: number) => {
+    if (locked) return;
+    const r = checkTyped(edits[i], draft);
+    if (r.error) {
+      setInputErr(r.error);
+      soundManager.play('incorrect');
+      haptic('wrong');
+      return;
+    }
+    setInputErr(null);
+    setDraft('');
+    if (r.value === values[i]) {
+      // Same as before: nothing to change, but close the box.
+      setOpenEdit(null);
+      return;
+    }
+    choose(i, r.value!);
   };
 
   const choose = (i: number, v: string) => {
@@ -137,8 +196,9 @@ export default function W2LiveEdit({ config, isChecked, onSelect }: Props) {
     haptic('tap');
     setRenderKey(k => k + 1);
     const ok = goals.every(g => {
-      const code = lines[g.line]?.code ?? '';
-      return g.anyOf.some(a => code.includes(a));
+      if (g.edit !== undefined && g.min !== undefined) return parseFloat(values[g.edit]) >= g.min;
+      const code = (lines[g.line ?? 0]?.code ?? '').toLowerCase();
+      return (g.anyOf || []).some(a => code.includes(a.toLowerCase()));
     });
     if (ok) {
       pass();
@@ -183,7 +243,9 @@ export default function W2LiveEdit({ config, isChecked, onSelect }: Props) {
         >
           <span className="text-base">{openEdit === null ? '👆' : '👇'}</span>
           {openEdit === null
-            ? (changedAny ? 'The page changed! Now tap the next glowing word.' : 'Tap a glowing word in the code.')
+            ? (changedAny ? (goals ? 'The page changed! Now tap Run ▶ to check.' : 'The page changed! Now tap the next glowing word.') : 'Tap a glowing word in the code.')
+            : edits[openEdit]?.input
+            ? `Now type a new ${edits[openEdit]?.label ?? 'value'} below, then tap ✓.`
             : `Now pick a new ${edits[openEdit]?.label ?? 'value'} below.`}
         </motion.div>
       )}
@@ -223,7 +285,7 @@ export default function W2LiveEdit({ config, isChecked, onSelect }: Props) {
                           : { boxShadow: '0 0 0 0 rgba(255,255,255,0)' }
                       }
                       transition={{ duration: 1.6, repeat: Infinity }}
-                      className={`mx-px inline rounded-md px-1 py-[2px] font-bold underline decoration-dashed decoration-2 underline-offset-[3px] ${tone.bg} ${tone.under} ${
+                      className={`mx-0.5 inline-block min-h-[26px] min-w-[32px] rounded-md px-1.5 py-[3px] text-center text-[12.5px] font-bold underline decoration-dashed decoration-2 underline-offset-[3px] ${tone.bg} ${tone.under} ${
                         openEdit === s.edit ? `ring-2 ${tone.on}` : ''
                       } ${touched[s.edit] ? 'text-white' : ''}`}
                     >
@@ -249,9 +311,39 @@ export default function W2LiveEdit({ config, isChecked, onSelect }: Props) {
             exit={{ opacity: 0, height: 0 }}
             className="overflow-hidden"
           >
+            {open.input ? (
+              <div className="mt-1.5 pb-1">
+                <div className="flex items-center gap-1.5">
+                  <span className={`shrink-0 rounded-lg px-2 py-1 text-[11px] font-black ${KIND_STYLE[openKind].pill}`}>{open.label}:</span>
+                  <input
+                    ref={inputRef}
+                    value={draft}
+                    onChange={e => { setDraft(e.target.value.slice(0, 30)); setInputErr(null); }}
+                    onKeyDown={e => { if (e.key === 'Enter') submitTyped(openEdit); }}
+                    inputMode={open.input === 'number' || open.input === 'size' ? 'numeric' : 'text'}
+                    placeholder="type here"
+                    autoCapitalize="off"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    className={`min-h-[40px] min-w-0 flex-1 rounded-xl border-2 bg-white px-2.5 font-mono text-[14px] font-bold text-slate-900 outline-none placeholder:font-sans placeholder:text-slate-400 ${
+                      inputErr ? 'border-rose-400' : 'border-violet-400'
+                    }`}
+                  />
+                  <motion.button
+                    type="button"
+                    whileTap={{ scale: 0.92 }}
+                    onClick={() => submitTyped(openEdit)}
+                    className="min-h-[40px] shrink-0 rounded-xl bg-violet-600 px-3 text-[15px] font-black text-white shadow-[0_3px_0_#4c1d95]"
+                  >
+                    ✓
+                  </motion.button>
+                </div>
+                {inputErr && <p className="mt-1 text-[11.5px] font-bold text-rose-500">{inputErr}</p>}
+              </div>
+            ) : (
             <div className="mt-1.5 flex items-center gap-1.5 overflow-x-auto pb-1">
               <span className={`shrink-0 rounded-lg px-2 py-1 text-[11px] font-black ${KIND_STYLE[openKind].pill}`}>{open.label}:</span>
-              {open.choices.map(c => {
+              {(open.choices || []).map(c => {
                 const on = values[openEdit] === c;
                 return (
                   <motion.button
@@ -270,6 +362,7 @@ export default function W2LiveEdit({ config, isChecked, onSelect }: Props) {
                 );
               })}
             </div>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
