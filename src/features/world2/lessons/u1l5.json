@@ -2,7 +2,7 @@
   "id": "les_w4u1l5",
   "module_id": "w4_u1_face",
   "title": "Mockup to Real",
-  "description": "Turn a design into a real page, one exact fix at a time.",
+  "description": "Send your mockup to the AI, then fix what looks different.",
   "difficulty": "Easy",
   "xp_reward": 100,
   "order_index": 4,
@@ -13,76 +13,48 @@
       "xpValue": 5,
       "difficulty": "easy",
       "question": "",
-      "heading": "Drawing → real app ✏️➡️📱",
+      "heading": "Your mockup → a real app 🤖",
       "character": "Chikoo",
       "dialogue": "",
-      "contentBody": "A mockup is a drawing of your app.\nAI turns it into a real page!\n\nIf something looks different, tell the AI EXACTLY what to change.",
+      "contentBody": "1️⃣ 📎 Attach your mockup\n2️⃣ 💬 Tell the AI what to build\n3️⃣ ⚡ The AI builds the page\n4️⃣ 🔧 Fix what looks different",
       "visualLessonScreen": {
         "badge": "LEVEL 1 · GET IT",
         "quote": "",
-        "heading": "Drawing → real app ✏️➡️📱",
+        "heading": "Your mockup → a real app 🤖",
         "mediaUrl": "/w2/explain.webp",
         "subheading": "",
-        "contentBody": "A mockup is a drawing of your app.\nAI turns it into a real page!\n\nIf something looks different, tell the AI EXACTLY what to change.",
+        "contentBody": "1️⃣ 📎 Attach your mockup\n2️⃣ 💬 Tell the AI what to build\n3️⃣ ⚡ The AI builds the page\n4️⃣ 🔧 Fix what looks different",
         "quoteAuthor": "",
-        "highlightBox": "Exact words = exact fixes",
+        "highlightBox": "The AI copies your drawing!",
         "bottomMessage": ""
       },
       "explanation": {
-        "text": "A mockup is a drawing of your app.\nAI turns it into a real page!\n\nIf something looks different, tell the AI EXACTLY what to change.",
+        "text": "1️⃣ 📎 Attach your mockup\n2️⃣ 💬 Tell the AI what to build\n3️⃣ ⚡ The AI builds the page\n4️⃣ 🔧 Fix what looks different",
         "audioUrl": "",
         "audioDuration": 0
       }
     },
     {
       "id": "w4u1l5_s02",
-      "type": "w2_mockup_match",
-      "xpValue": 15,
+      "type": "w2_mockup_send",
+      "xpValue": 20,
       "difficulty": "easy",
-      "question": "Bring the drawing to life! ⚡",
-      "mockupMatch": {
-        "levelTag": "LEVEL 2 · BUILD IT",
-        "mode": "build",
-        "target": {
-          "title": "Chikoo's Quiz",
-          "emoji": "🧠",
-          "accent": "green",
-          "headerSize": "big",
-          "layout": "grid",
-          "buttonText": "Start quiz",
-          "buttonShape": "round",
-          "dark": false
-        }
+      "question": "Send your mockup to the AI! 📎",
+      "mockupSend": {
+        "levelTag": "LEVEL 2 · BUILD IT"
       },
       "explanation": {
-        "text": "Design on the left, real page on the right. A clear design makes building easy.",
+        "text": "Mockup + a clear message = the AI builds exactly your screen.",
         "audioUrl": "",
         "audioDuration": 0
       }
     },
     {
       "id": "w4u1l5_s03",
-      "type": "c1_multiple_choice",
-      "xpValue": 10,
-      "difficulty": "easy",
-      "question": "Which prompt is clearer?",
-      "options": [
-        "Make the header bigger",
-        "Make it better"
-      ],
-      "correctAnswer": "Make the header bigger",
-      "explanation": {
-        "text": "\"Better\" makes the AI guess. \"Header bigger\" says exactly what to change.",
-        "audioUrl": "",
-        "audioDuration": 0
-      }
-    },
-    {
-      "id": "w4u1l5_s04",
       "type": "w2_mockup_match",
       "xpValue": 15,
       "difficulty": "easy",
-      "question": "Make it match! 🎯",
+      "question": "Oops! The AI got 2 things wrong.\nFix them! 🔧",
       "mockupMatch": {
         "mode": "fix",
         "target": {
@@ -131,33 +103,34 @@
             },
             "why": "The design has round buttons."
           }
-        ]
+        ],
+        "useMine": true
       },
       "explanation": {
-        "text": "Two exact prompts fixed two differences. 'Nicer' would have made the AI guess.",
+        "text": "Look at your mockup, then say EXACTLY what to change. \"Make it better\" makes the AI guess.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l5_s04",
+      "type": "c1_multiple_choice",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "Which prompt is clearer?",
+      "options": [
+        "Make the header bigger",
+        "Make it better"
+      ],
+      "correctAnswer": "Make the header bigger",
+      "explanation": {
+        "text": "\"Better\" makes the AI guess. \"Header bigger\" says exactly what to change.",
         "audioUrl": "",
         "audioDuration": 0
       }
     },
     {
       "id": "w4u1l5_s05",
-      "type": "c9_true_false",
-      "xpValue": 10,
-      "difficulty": "easy",
-      "question": "\"Make it nicer\" tells the AI exactly what to fix.",
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "false",
-      "explanation": {
-        "text": "False! Nicer how? Say what to change: the colour, the size, the button…",
-        "audioUrl": "",
-        "audioDuration": 0
-      }
-    },
-    {
-      "id": "w4u1l5_s06",
       "type": "w2_mockup_match",
       "xpValue": 20,
       "difficulty": "medium",
@@ -226,7 +199,7 @@
       }
     },
     {
-      "id": "w4u1l5_s07",
+      "id": "w4u1l5_s06",
       "type": "c7_sequence_builder",
       "xpValue": 10,
       "difficulty": "easy",
@@ -234,30 +207,35 @@
       "steps": [
         {
           "id": "t0",
-          "text": "✏️ Draw it"
+          "text": "✏️ Draw the mockup"
         },
         {
           "id": "t1",
-          "text": "🤖 AI builds it"
+          "text": "📎 Send it to the AI"
         },
         {
           "id": "t2",
-          "text": "🔧 Fix one thing"
+          "text": "⚡ AI builds the page"
+        },
+        {
+          "id": "t3",
+          "text": "🔧 Fix what's different"
         }
       ],
       "correctOrder": [
         "t0",
         "t1",
-        "t2"
+        "t2",
+        "t3"
       ],
       "explanation": {
-        "text": "Draw, build, fix. Then fix again until it matches!",
+        "text": "Draw → Send → Build → Fix. That's how pros build apps with AI!",
         "audioUrl": "",
         "audioDuration": 0
       }
     },
     {
-      "id": "w4u1l5_s08",
+      "id": "w4u1l5_s07",
       "type": "w2_robot_boot",
       "xpValue": 10,
       "difficulty": "easy",

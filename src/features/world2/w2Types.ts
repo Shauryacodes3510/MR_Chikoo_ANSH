@@ -158,4 +158,6 @@ export interface W2MockupMatchConfig {
   fixes?: { text: string; change: Partial<MockSpec> | null; why?: string }[];
   /** Vague/wrong prompts allowed before failing. Default 1. */
   maxMisses?: number;
+  /** fix mode: use the kid's own mockup from Lesson 4 (falls back to target/start/fixes). */
+  useMine?: boolean;
 }

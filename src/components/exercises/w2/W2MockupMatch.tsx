@@ -7,6 +7,7 @@ import { haptic } from '../../../lib/haptics';
 import { W2_COLORS, colorOf } from '../../../features/world2/pageKit';
 import type { MockSpec, W2MockupMatchConfig } from '../../../features/world2/w2Types';
 import { W2LevelTag, W2Phone } from './W2Parts';
+import { fixRoundFromMine, loadMyMockup } from '../../../features/world2/myMockup';
 
 /**
  * World 2 "Mockup to real page" screen (screen type `w2_mockup_match`).
@@ -22,7 +23,7 @@ const CARD_EMOJI = ['⭐', '🔥', '💎', '❤️'];
 
 const PHONE_W = 150;
 const PHONE_H = 236;
-const SCALE = 0.5;
+const SCALE = 0.42;
 
 function esc(s: string): string {
   return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] as string);
@@ -81,11 +82,17 @@ function diffKeys(a: MockSpec, b: MockSpec): (keyof MockSpec)[] {
 type CardState = 'idle' | 'right' | 'miss' | 'auto';
 type Fix = NonNullable<W2MockupMatchConfig['fixes']>[number];
 
-export default function W2MockupMatch({ config, isChecked, onSelect }: {
+export default function W2MockupMatch({ config: rawConfig, isChecked, onSelect }: {
   config?: W2MockupMatchConfig;
   isChecked: boolean;
   onSelect: (ok: boolean) => void;
 }) {
+  // useMine: fix the kid's own Lesson 4 mockup instead of the built-in one.
+  const [config] = useState<W2MockupMatchConfig | undefined>(() => {
+    if (!rawConfig?.useMine) return rawConfig;
+    const mine = loadMyMockup();
+    return mine ? { ...rawConfig, mode: 'fix', ...fixRoundFromMine(mine) } : rawConfig;
+  });
   const target = config?.target;
   const mode = config?.mode === 'fix' && config.start ? 'fix' : 'build';
   const maxMisses = Math.max(0, config?.maxMisses ?? 1);
@@ -147,7 +154,7 @@ export default function W2MockupMatch({ config, isChecked, onSelect }: {
     setShown(target);
     setCur(target);
     [1, 2, 3].forEach((n, i) => later(() => { setUpto(n); setVer(v => v + 1); soundManager.play('pop'); }, 350 + i * 750));
-    later(() => { setNote({ text: 'It matches the design! 🎯', good: true }); finish(true); }, 350 + 3 * 750);
+    later(() => { setNote({ text: 'It matches your mockup! 🎯', good: true }); finish(true); }, 350 + 3 * 750);
   };
 
   /* ---------- fix mode ---------- */
@@ -204,7 +211,7 @@ export default function W2MockupMatch({ config, isChecked, onSelect }: {
     setCur(next);
     show(next);
     const remaining = diffKeys(next, target).length;
-    setNote({ text: remaining ? `Nice! ${remaining} left.` : 'It matches the design! 🎯', good: true });
+    setNote({ text: remaining ? `Nice! ${remaining} left.` : 'It matches your mockup! 🎯', good: true });
     if (remaining === 0) later(() => finish(true), 450);
   };
 
@@ -217,7 +224,7 @@ export default function W2MockupMatch({ config, isChecked, onSelect }: {
       <div className="flex items-start justify-center gap-3">
         <div className="flex flex-col items-center gap-1">
           <span className="inline-flex items-center gap-1 text-[10.5px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            <PencilRuler className="h-3 w-3" /> Design
+            <PencilRuler className="h-3 w-3" /> Mockup
           </span>
           <W2Phone className="" doc={designDoc} width={PHONE_W} height={PHONE_H} scale={SCALE} interactive={false} />
         </div>
