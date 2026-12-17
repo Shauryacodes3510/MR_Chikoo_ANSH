@@ -378,8 +378,8 @@ World 2 is built as an **admin-only draft world**: World 4 in the DB, module `w4
 | 1.4 | Design Studio | les_w4u1l4 | `u1l4.json` | done; kid draws their own mockup (`w2_mockup_draw`) |
 | 1.5 | Mockup to Real | les_w4u1l5 | `u1l5.json` | done; send mockup to AI → fix the mismatches |
 | 1.6 | Make It Alive | les_w4u1l6 | `u1l6.json` | done; **one Quiz App built step by step** (HTML → CSS → JSON → JS event → JS state → bug → play). The kid writes their own question in JSON (`w2_quiz_app`, saved in localStorage `w2_my_quiz_v1`, see `src/features/world2/myQuiz.ts`); live pages show it through `%MYQ%` / `%MYA%` / `%MYW%` placeholders |
-| 1.7 | Bug Hunter | les_w4u1l7 | `u1l7.json` | **to build: 12.3** |
-| 1.8 | Ship It! | les_w4u1l8 | `u1l8.json` | **to build: 12.4** |
+| 1.7 | Bug Hunter | les_w4u1l7 | `u1l7.json` | done; `w2_bug_hunt` (3 hidden bugs, 60 s); card-width goal is 200px (the preview phone is ~234px wide, so 300px would still overflow) |
+| 1.8 | Ship It! | les_w4u1l8 | `u1l8.json` | done; `w2_project_maker` + `w2_publish`, `projectKit.ts`, table `w2_projects` (applied), `/p/:slug`, `/showcase` with admin Review tab |
 
 ### 12.2 How a World 2 screen / lesson is built (rules)
 

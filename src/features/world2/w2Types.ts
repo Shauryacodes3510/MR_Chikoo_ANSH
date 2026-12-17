@@ -61,9 +61,11 @@ export interface W2LiveEditConfig {
   }[];
   /**
    * Optional challenge goals. If present, a "Run" button checks them: each edited line must
-   * contain one of `anyOf`. Without goals the screen passes once every edit has been changed once.
+   * contain one of `anyOf`, or an edit's number must be >= `min` and/or <= `max`
+   * (e.g. `{ edit: 0, max: 200 }` = "make the card 200px or smaller").
+   * Without goals the screen passes once every edit has been changed once.
    */
-  goals?: { line?: number; anyOf?: string[]; edit?: number; min?: number }[];
+  goals?: { line?: number; anyOf?: string[]; edit?: number; min?: number; max?: number }[];
   hint?: string;
   /** Failed runs allowed before failing. Default 1. */
   maxMisses?: number;

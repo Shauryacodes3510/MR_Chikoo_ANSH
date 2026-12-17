@@ -451,8 +451,8 @@ async function startServer() {
   // Hierarchy invitations: create (+ email via Resend) and revoke (see server_invitations.ts)
   registerInvitationRoutes(app);
 
-  // World 2: AI rating of a kid's own builder prompt (see server_w2.ts)
-  registerW2Routes(app, checkAiRateLimitAndAuth);
+  // World 2: AI prompt rating + Lesson 1.8 published projects (/p/:slug, showcase, admin review; see server_w2.ts)
+  registerW2Routes(app, checkAiRateLimitAndAuth, { getSupabase: getSupabaseServer, isAdmin, ipHash: getNormalizedIpHash });
 
   // Admin route protection middleware
   app.use("/api/admin", async (req, res, next) => {

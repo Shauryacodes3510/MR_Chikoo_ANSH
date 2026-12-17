@@ -112,8 +112,11 @@ import W2MockupDraw from './exercises/w2/W2MockupDraw';
 import W2MockupSend from './exercises/w2/W2MockupSend';
 import W2TapGame from './exercises/w2/W2TapGame';
 import W2QuizApp from './exercises/w2/W2QuizApp';
+import W2BugHunt from './exercises/w2/W2BugHunt';
+import W2ProjectMaker from './exercises/w2/W2ProjectMaker';
+import W2Publish from './exercises/w2/W2Publish';
 /** World 2 screens: each reports `true` (or false) itself once the kid finishes it. */
-const W2_SELF_CHECK_TYPES = ['w2_page_builder', 'w2_layer_reveal', 'w2_code_peek', 'w2_robot_boot', 'w2_code_fix', 'w2_live_edit', 'w2_prompt_ladder', 'w2_prompt_fix', 'w2_logo_maker', 'w2_spot_problems', 'w2_mockup_match', 'w2_prompt_write', 'w2_mockup_draw', 'w2_mockup_send', 'w2_tap_game', 'w2_quiz_app'];
+const W2_SELF_CHECK_TYPES = ['w2_page_builder', 'w2_layer_reveal', 'w2_code_peek', 'w2_robot_boot', 'w2_code_fix', 'w2_live_edit', 'w2_prompt_ladder', 'w2_prompt_fix', 'w2_logo_maker', 'w2_spot_problems', 'w2_mockup_match', 'w2_prompt_write', 'w2_mockup_draw', 'w2_mockup_send', 'w2_tap_game', 'w2_quiz_app', 'w2_bug_hunt', 'w2_project_maker', 'w2_publish'];
 import { generateAdaptiveSession, UserPerformance } from '../lib/sessionGenerator';
 import { soundManager, enterFullscreen, exitFullscreen, isStorylineLesson } from '../lib/sounds';
 import ChikooExplanationOverlay from './ChikooExplanationOverlay';
@@ -1126,6 +1129,9 @@ export default function LessonSession({
       case 'w2_mockup_draw':
       case 'w2_mockup_send':
       case 'w2_tap_game':
+      case 'w2_project_maker':
+      case 'w2_publish':
+      case 'w2_bug_hunt':
       case 'w2_quiz_app':
         correct = optionToUse === true;
         break;
@@ -1989,6 +1995,12 @@ export default function LessonSession({
         return <W2MockupDraw key={currentChallenge.id} config={(currentChallenge as any).mockupDraw} isChecked={isChecked} onSelect={handleSelect} />;
       case 'w2_tap_game':
         return <W2TapGame key={currentChallenge.id} config={(currentChallenge as any).tapGame} isChecked={isChecked} onSelect={handleSelect} />;
+      case 'w2_project_maker':
+        return <W2ProjectMaker key={currentChallenge.id} config={(currentChallenge as any).projectMaker} isChecked={isChecked} onSelect={handleSelect} />;
+      case 'w2_publish':
+        return <W2Publish key={currentChallenge.id} config={(currentChallenge as any).publish} isChecked={isChecked} onSelect={handleSelect} />;
+      case 'w2_bug_hunt':
+        return <W2BugHunt key={currentChallenge.id} config={(currentChallenge as any).bugHunt} isChecked={isChecked} onSelect={handleSelect} />;
       case 'w2_quiz_app':
         return <W2QuizApp key={currentChallenge.id} config={(currentChallenge as any).quizApp} isChecked={isChecked} onSelect={handleSelect} />;
       case 'w2_mockup_send':

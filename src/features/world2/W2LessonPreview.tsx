@@ -7,6 +7,8 @@ import u1l3 from './lessons/u1l3.json';
 import u1l4 from './lessons/u1l4.json';
 import u1l5 from './lessons/u1l5.json';
 import u1l6 from './lessons/u1l6.json';
+import u1l7 from './lessons/u1l7.json';
+import u1l8 from './lessons/u1l8.json';
 
 const LessonSession = React.lazy(() => import('../../components/LessonSession'));
 
@@ -18,6 +20,8 @@ const LESSONS: { label: string; data: any }[] = [
   { label: 'Unit 1 · Lesson 4: Design Studio', data: u1l4 },
   { label: 'Unit 1 · Lesson 5: Mockup to Real', data: u1l5 },
   { label: 'Unit 1 · Lesson 6: Make It Alive', data: u1l6 },
+  { label: 'Unit 1 · Lesson 7: Bug Hunter', data: u1l7 },
+  { label: 'Unit 1 · Lesson 8: Ship It!', data: u1l8 },
 ];
 
 export default function W2LessonPreview() {

@@ -196,7 +196,11 @@ export default function W2LiveEdit({ config, isChecked, onSelect }: Props) {
     haptic('tap');
     setRenderKey(k => k + 1);
     const ok = goals.every(g => {
-      if (g.edit !== undefined && g.min !== undefined) return parseFloat(values[g.edit]) >= g.min;
+      if (g.edit !== undefined && (g.min !== undefined || g.max !== undefined)) {
+        const n = parseFloat(values[g.edit]);
+        if (Number.isNaN(n)) return false;
+        return (g.min === undefined || n >= g.min) && (g.max === undefined || n <= g.max);
+      }
       const code = (lines[g.line ?? 0]?.code ?? '').toLowerCase();
       return (g.anyOf || []).some(a => code.includes(a.toLowerCase()));
     });
