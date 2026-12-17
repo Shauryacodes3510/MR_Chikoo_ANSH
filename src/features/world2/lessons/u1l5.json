@@ -13,23 +13,23 @@
       "xpValue": 5,
       "difficulty": "easy",
       "question": "",
-      "heading": "From drawing to real page",
+      "heading": "Design → real page",
       "character": "Chikoo",
       "dialogue": "",
-      "contentBody": "A mockup shows how a screen should look. To turn it into a real page, describe it so exactly that the AI can't get it wrong:\n\n📐 Layout: list or grid? what's on top?\n📏 Sizes: big header? small text?\n🎨 Colours: which colour where?\n✍️ Words: the exact text on buttons and titles",
+      "contentBody": "A mockup is a drawing of your screen.\n\n1️⃣ Describe it exactly\n2️⃣ Let AI build it\n3️⃣ Compare side by side\n4️⃣ Fix ONE thing at a time",
       "visualLessonScreen": {
         "badge": "LEVEL 1 · GET IT",
         "quote": "",
-        "heading": "From drawing to real page",
+        "heading": "Design → real page",
         "mediaUrl": "/w2/explain.webp",
         "subheading": "",
-        "contentBody": "A mockup shows how a screen should look. To turn it into a real page, describe it so exactly that the AI can't get it wrong:\n\n📐 Layout: list or grid? what's on top?\n📏 Sizes: big header? small text?\n🎨 Colours: which colour where?\n✍️ Words: the exact text on buttons and titles",
+        "contentBody": "A mockup is a drawing of your screen.\n\n1️⃣ Describe it exactly\n2️⃣ Let AI build it\n3️⃣ Compare side by side\n4️⃣ Fix ONE thing at a time",
         "quoteAuthor": "",
-        "highlightBox": "Describe it exactly. Then fix ONE thing at a time.",
+        "highlightBox": "Say exactly what to change",
         "bottomMessage": ""
       },
       "explanation": {
-        "text": "A mockup shows how a screen should look. To turn it into a real page, describe it so exactly that the AI can't get it wrong:\n\n📐 Layout: list or grid? what's on top?\n📏 Sizes: big header? small text?\n🎨 Colours: which colour where?\n✍️ Words: the exact text on buttons and titles",
+        "text": "A mockup is a drawing of your screen.\n\n1️⃣ Describe it exactly\n2️⃣ Let AI build it\n3️⃣ Compare side by side\n4️⃣ Fix ONE thing at a time",
         "audioUrl": "",
         "audioDuration": 0
       }
@@ -39,7 +39,7 @@
       "type": "c1_multiple_choice",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "Your design: a big green header, 4 cards in a grid, a round orange button.\nWhich prompt describes it best?",
+      "question": "Best prompt for this design?\n🟩 big header · 4-card grid · round button",
       "options": [
         "A big green header, 4 cards in a 2-column grid, a round orange button",
         "A nice colourful page with some cards",
@@ -58,7 +58,7 @@
       "type": "w2_mockup_match",
       "xpValue": 15,
       "difficulty": "easy",
-      "question": "Left = your design (a drawing).\nTap the button to turn it into a real page!",
+      "question": "Bring the design to life! ⚡",
       "mockupMatch": {
         "levelTag": "LEVEL 2 · BUILD IT",
         "mode": "build",
@@ -84,7 +84,7 @@
       "type": "c1_multiple_choice",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "You only want to change the button colour. Which prompt is best?",
+      "question": "Only the button colour should change. Best prompt?",
       "options": [
         "Change ONLY the button colour to orange. Keep everything else.",
         "Make the button better",
@@ -103,7 +103,7 @@
       "type": "w2_mockup_match",
       "xpValue": 15,
       "difficulty": "easy",
-      "question": "Your page doesn't match the design yet.\nLook: the header size and the colour are different. Tap the prompts that fix them.",
+      "question": "Make it match! 🎯",
       "mockupMatch": {
         "mode": "fix",
         "target": {
@@ -165,7 +165,7 @@
       "type": "c9_true_false",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "\"Make it look nicer\" is a good fix-up prompt.",
+      "question": "\"Make it nicer\" is a good fix-up prompt.",
       "options": [
         "True",
         "False"
@@ -182,7 +182,7 @@
       "type": "c2_fill_in_blank",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "A good fix-up prompt changes [BLANK] thing at a time, so you can see what changed.",
+      "question": "Fix [BLANK] thing at a time.",
       "options": [
         "one",
         "every"
@@ -199,7 +199,7 @@
       "type": "w2_mockup_match",
       "xpValue": 20,
       "difficulty": "medium",
-      "question": "Challenge! 3 things are different:\nthe layout (list or grid), the button shape and the background.\nTap the prompts that fix them.",
+      "question": "Boss level: 3 differences! 🔥",
       "mockupMatch": {
         "levelTag": "LEVEL 3 · CHALLENGE",
         "mode": "fix",
@@ -268,7 +268,7 @@
       "type": "c1_multiple_choice",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "You asked for new colours, but the AI also changed your title. What should you do?",
+      "question": "Oops! The AI changed your title too. Now what?",
       "options": [
         "Undo, then ask: change only the colours, keep the title",
         "Give up and start again",
@@ -287,7 +287,7 @@
       "type": "c7_sequence_builder",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "Put the mockup-to-page steps in order.",
+      "question": "Order the steps!",
       "steps": [
         {
           "id": "a",
@@ -328,7 +328,7 @@
       "type": "c9_true_false",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "Putting your page next to the mockup helps you spot what's different.",
+      "question": "Side by side, differences are easy to spot.",
       "options": [
         "True",
         "False"
@@ -345,7 +345,7 @@
       "type": "w2_robot_boot",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "Design to real page: done! Power on Chikoo's next upgrade.",
+      "question": "Power up Chikoo! ⚡",
       "robotBoot": {
         "part": "face",
         "step": 5,

@@ -12,7 +12,7 @@
       "type": "c1_multiple_choice",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "Which prompt will get you a better page?",
+      "question": "Which prompt gets the better page?",
       "options": [
         "Make a website",
         "Make a one-page site for our school cricket club, for kids 10–14, bright green, with match times and a Join button, working on phones"
@@ -30,23 +30,23 @@
       "xpValue": 5,
       "difficulty": "easy",
       "question": "",
-      "heading": "The 5-part builder prompt",
+      "heading": "5 parts of a pro prompt",
       "character": "Chikoo",
       "dialogue": "",
-      "contentBody": "Pro builders write prompts in 5 parts:\n\n🎯 Goal: what are we making?\n👥 Audience: who is it for?\n🎨 Style: how should it look and feel?\n📋 Content: what goes on it?\n✅ Rules: what must be true (works on phones, one page...)?",
+      "contentBody": "🎯 Goal: what is it?\n👥 Audience: who is it for?\n🎨 Style: how does it look?\n📋 Content: what's on it?\n✅ Rules: must-haves",
       "visualLessonScreen": {
         "badge": "LEVEL 1 · GET IT",
         "quote": "",
-        "heading": "The 5-part builder prompt",
+        "heading": "5 parts of a pro prompt",
         "mediaUrl": "/w2/explain.webp",
         "subheading": "",
-        "contentBody": "Pro builders write prompts in 5 parts:\n\n🎯 Goal: what are we making?\n👥 Audience: who is it for?\n🎨 Style: how should it look and feel?\n📋 Content: what goes on it?\n✅ Rules: what must be true (works on phones, one page...)?",
+        "contentBody": "🎯 Goal: what is it?\n👥 Audience: who is it for?\n🎨 Style: how does it look?\n📋 Content: what's on it?\n✅ Rules: must-haves",
         "quoteAuthor": "",
-        "highlightBox": "Goal + Audience + Style + Content + Rules = a pro prompt",
+        "highlightBox": "Clear words = a better page",
         "bottomMessage": ""
       },
       "explanation": {
-        "text": "Pro builders write prompts in 5 parts:\n\n🎯 Goal: what are we making?\n👥 Audience: who is it for?\n🎨 Style: how should it look and feel?\n📋 Content: what goes on it?\n✅ Rules: what must be true (works on phones, one page...)?",
+        "text": "🎯 Goal: what is it?\n👥 Audience: who is it for?\n🎨 Style: how does it look?\n📋 Content: what's on it?\n✅ Rules: must-haves",
         "audioUrl": "",
         "audioDuration": 0
       }
@@ -56,7 +56,7 @@
       "type": "c4_concept_matcher",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "Match each part of the prompt to its job.",
+      "question": "Match each part to its example!",
       "pairs": [
         {
           "left": "Goal",
@@ -90,7 +90,7 @@
       "type": "w2_prompt_ladder",
       "xpValue": 20,
       "difficulty": "easy",
-      "question": "Build a prompt in 5 steps!\nIn each row, tap the answer that is clear and exact. Watch the page get better!",
+      "question": "Build the perfect prompt! 🏏",
       "promptLadder": {
         "levelTag": "LEVEL 2 · BUILD IT",
         "topic": "cricket",
@@ -210,7 +210,7 @@
       "type": "c1_multiple_choice",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "\"Make a bright cricket page with match times and a Join button.\"\nIt never says WHO the page is for. Which part is missing?",
+      "question": "\"A bright cricket page with match times and a Join button.\"\nWhat's missing?",
       "options": [
         "Audience: who it's for",
         "Style: how it looks",
@@ -229,7 +229,7 @@
       "type": "w2_prompt_fix",
       "xpValue": 15,
       "difficulty": "easy",
-      "question": "Red parts are vague (not clear).\nTap each red part, then pick the clearer words.",
+      "question": "Fix the red parts! 🔧",
       "promptFix": {
         "page": {
           "topic": "food",
@@ -295,7 +295,7 @@
       "type": "c16_eliminate_wrong",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "Vague means not clear.\nCross out the 2 vague parts. Keep the clear ones.",
+      "question": "Cross out the vague ones! ✂️",
       "options": [
         {
           "id": "o1",
@@ -329,7 +329,7 @@
       "type": "w2_prompt_ladder",
       "xpValue": 20,
       "difficulty": "medium",
-      "question": "Your turn! Build a prompt for a space club page.\nIn each row, pick the clear and exact answer.",
+      "question": "Your turn: space club! 🚀",
       "promptLadder": {
         "levelTag": "LEVEL 3 · CHALLENGE",
         "topic": "space",
@@ -449,7 +449,7 @@
       "type": "c9_true_false",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "\"Make it cool\" is a clear Style part.",
+      "question": "\"Make it cool\" is a clear style.",
       "options": [
         "True",
         "False"
@@ -466,7 +466,7 @@
       "type": "c9_true_false",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "\"Must work on phones\" is a good Rule.",
+      "question": "\"Must work on phones\" is a good rule.",
       "options": [
         "True",
         "False"
@@ -483,7 +483,7 @@
       "type": "c1_multiple_choice",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "Your page came out too plain. What is the best next prompt?",
+      "question": "The page looks plain. Best next prompt?",
       "options": [
         "Make it better",
         "Use a dark background, neon green headings and bigger buttons",
@@ -502,7 +502,7 @@
       "type": "w2_robot_boot",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "You write prompts like a pro! Power on Chikoo's next upgrade.",
+      "question": "Power up Chikoo! ⚡",
       "robotBoot": {
         "part": "face",
         "step": 3,

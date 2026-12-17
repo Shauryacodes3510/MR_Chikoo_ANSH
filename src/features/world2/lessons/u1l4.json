@@ -13,23 +13,23 @@
       "xpValue": 5,
       "difficulty": "easy",
       "question": "",
-      "heading": "The image prompt formula",
+      "heading": "Image prompts",
       "character": "Chikoo",
       "dialogue": "",
-      "contentBody": "AI can draw logos, avatars and app screens too. A good image prompt has 4 parts:\n\n🦦 Subject: what is in the picture\n🖌️ Style: cartoon, 3D, pixel or flat\n🎨 Colour: the main colours\n📐 Layout: centred, on a white background, round...",
+      "contentBody": "AI can draw logos too! Tell it:\n\n🦦 Subject: what to draw\n🖌️ Style: cartoon, 3D, pixel or flat\n🎨 Colour: which colours",
       "visualLessonScreen": {
         "badge": "LEVEL 1 · GET IT",
         "quote": "",
-        "heading": "The image prompt formula",
+        "heading": "Image prompts",
         "mediaUrl": "/w2/explain.webp",
         "subheading": "",
-        "contentBody": "AI can draw logos, avatars and app screens too. A good image prompt has 4 parts:\n\n🦦 Subject: what is in the picture\n🖌️ Style: cartoon, 3D, pixel or flat\n🎨 Colour: the main colours\n📐 Layout: centred, on a white background, round...",
+        "contentBody": "AI can draw logos too! Tell it:\n\n🦦 Subject: what to draw\n🖌️ Style: cartoon, 3D, pixel or flat\n🎨 Colour: which colours",
         "quoteAuthor": "",
-        "highlightBox": "Subject + Style + Colour + Layout",
+        "highlightBox": "Subject + Style + Colour",
         "bottomMessage": ""
       },
       "explanation": {
-        "text": "AI can draw logos, avatars and app screens too. A good image prompt has 4 parts:\n\n🦦 Subject: what is in the picture\n🖌️ Style: cartoon, 3D, pixel or flat\n🎨 Colour: the main colours\n📐 Layout: centred, on a white background, round...",
+        "text": "AI can draw logos too! Tell it:\n\n🦦 Subject: what to draw\n🖌️ Style: cartoon, 3D, pixel or flat\n🎨 Colour: which colours",
         "audioUrl": "",
         "audioDuration": 0
       }
@@ -39,7 +39,7 @@
       "type": "w2_logo_maker",
       "xpValue": 15,
       "difficulty": "easy",
-      "question": "Design a logo!\nPick a subject, a style and a colour, then tap Generate.",
+      "question": "Design your logo! ✨",
       "logoMaker": {
         "levelTag": "LEVEL 1 · GET IT",
         "mode": "free"
@@ -55,7 +55,7 @@
       "type": "c1_multiple_choice",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "Prompt: \"a pixel-art rocket logo, orange\"\nWhich word tells the STYLE (how it is drawn)?",
+      "question": "\"a pixel-art rocket logo, orange\"\nWhich word is the STYLE?",
       "options": [
         "pixel-art",
         "rocket",
@@ -73,7 +73,7 @@
       "type": "w2_logo_maker",
       "xpValue": 15,
       "difficulty": "easy",
-      "question": "Copy this logo!\nLook closely: which animal? Which style (blocky squares = Pixel)? Which colour?",
+      "question": "Copy this logo! 🎯",
       "logoMaker": {
         "levelTag": "LEVEL 2 · BUILD IT",
         "mode": "match",
@@ -95,7 +95,7 @@
       "type": "c7_sequence_builder",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "Put the screens of a quiz app in the order a user sees them. This is called a user flow.",
+      "question": "Order the quiz app screens!",
       "steps": [
         {
           "id": "s1",
@@ -131,7 +131,7 @@
       "type": "c1_multiple_choice",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "Why do designers make a mockup (a drawing of the screens) before building?",
+      "question": "Why draw a mockup first?",
       "options": [
         "To find problems before building the wrong thing",
         "Because the AI can't build without one",
@@ -150,7 +150,7 @@
       "type": "w2_spot_problems",
       "xpValue": 20,
       "difficulty": "medium",
-      "question": "This quiz app has 3 design mistakes.\nTap each mistake on the phone screen. The list below tells you what to find.",
+      "question": "Spot 3 design mistakes! 🔍",
       "spotProblems": {
         "levelTag": "LEVEL 3 · CHALLENGE",
         "html": "<div class=\"top\" data-problem=\"clash\">QUIZ TIME!!!</div><div class=\"q\" data-problem=\"tiny\">Question 1: Which planet is called the red planet? Read carefully before you pick an answer.</div><div class=\"opt\">Mars</div><div class=\"opt\">Venus</div><div class=\"opt\">Jupiter</div><div class=\"go\" data-problem=\"hidden\">Next →</div>",
@@ -185,7 +185,7 @@
       "type": "c9_true_false",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "In a set of app icons, each icon should use a different style.",
+      "question": "Icons in one set should all look different.",
       "options": [
         "True",
         "False"
@@ -202,7 +202,7 @@
       "type": "w2_logo_maker",
       "xpValue": 15,
       "difficulty": "medium",
-      "question": "Make the matching icon!\nA green rocket in the Flat style (plain, no shadow).",
+      "question": "Make its twin icon! 🚀",
       "logoMaker": {
         "mode": "match",
         "target": {
@@ -223,7 +223,7 @@
       "type": "c4_concept_matcher",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "Match each design word to what it means.",
+      "question": "Match the design words!",
       "pairs": [
         {
           "left": "Logo",
@@ -253,7 +253,7 @@
       "type": "c1_multiple_choice",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "You need 10 icons that look like one set. What's the best prompt trick?",
+      "question": "10 icons, one look. How?",
       "options": [
         "Keep the same style and colour words in every prompt",
         "Use a totally new prompt each time",
@@ -272,7 +272,7 @@
       "type": "w2_robot_boot",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "Great designing! Power on Chikoo's next upgrade.",
+      "question": "Power up Chikoo! ⚡",
       "robotBoot": {
         "part": "face",
         "step": 4,

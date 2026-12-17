@@ -13,23 +13,23 @@
       "xpValue": 5,
       "difficulty": "easy",
       "question": "",
-      "heading": "Code is just instructions",
+      "heading": "Code = instructions",
       "character": "Chikoo",
       "dialogue": "",
-      "contentBody": "Every page is made of lines of code. Each line does ONE job. Let's read 3 easy ones:\n\n🔤 <h1>Hi!</h1>\nh1 means the heading, the big title. Hi! is the text you see.\n\n🎨 h1 { color: blue; }\nMakes the heading blue.\n\n🖼️ body { background: white; }\nbody is the whole page. This makes its background white.",
+      "contentBody": "Each line does ONE job:\n\n🔤 <h1>Hi!</h1>\nthe big title\n\n🎨 color: blue\nthe title's colour\n\n🖼️ background: white\nthe page's colour",
       "visualLessonScreen": {
         "badge": "LEVEL 1 · GET IT",
         "quote": "",
-        "heading": "Code is just instructions",
+        "heading": "Code = instructions",
         "mediaUrl": "/w2/explain.webp",
         "subheading": "",
-        "contentBody": "Every page is made of lines of code. Each line does ONE job. Let's read 3 easy ones:\n\n🔤 <h1>Hi!</h1>\nh1 means the heading, the big title. Hi! is the text you see.\n\n🎨 h1 { color: blue; }\nMakes the heading blue.\n\n🖼️ body { background: white; }\nbody is the whole page. This makes its background white.",
+        "contentBody": "Each line does ONE job:\n\n🔤 <h1>Hi!</h1>\nthe big title\n\n🎨 color: blue\nthe title's colour\n\n🖼️ background: white\nthe page's colour",
         "quoteAuthor": "",
-        "highlightBox": "Change a word in the code and the page changes!",
+        "highlightBox": "Change a word, the page changes!",
         "bottomMessage": ""
       },
       "explanation": {
-        "text": "Every page is made of lines of code. Each line does ONE job. Let's read 3 easy ones:\n\n🔤 <h1>Hi!</h1>\nh1 means the heading, the big title. Hi! is the text you see.\n\n🎨 h1 { color: blue; }\nMakes the heading blue.\n\n🖼️ body { background: white; }\nbody is the whole page. This makes its background white.",
+        "text": "Each line does ONE job:\n\n🔤 <h1>Hi!</h1>\nthe big title\n\n🎨 color: blue\nthe title's colour\n\n🖼️ background: white\nthe page's colour",
         "audioUrl": "",
         "audioDuration": 0
       }
@@ -39,7 +39,7 @@
       "type": "w2_live_edit",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "Let's change the code!\nTap the glowing word blue and pick a new colour. Then do the same for white.",
+      "question": "Repaint Chikoo's page! 🎨",
       "liveEdit": {
         "levelTag": "LEVEL 1 · GET IT",
         "base": {
@@ -100,7 +100,7 @@
       "type": "w2_code_peek",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "Tap the line that sets the BACKGROUND colour of the page.",
+      "question": "Which line sets the background?",
       "codePeek": {
         "correctLine": 2,
         "lines": [
@@ -136,7 +136,7 @@
       "type": "c1_multiple_choice",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "h1 means the heading (the big title).\nWhat does this line do?\n\nh1 { color: red; }",
+      "question": "What does this do?\nh1 { color: red; }",
       "options": [
         "Makes the heading red",
         "Makes the whole page red",
@@ -154,7 +154,7 @@
       "type": "w2_live_edit",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "Make the heading yours!\nTap Hello! to change the words, then tap 24px to change the size.",
+      "question": "Say hi your way! 👋",
       "liveEdit": {
         "base": {
           "html": "<div class=\"card\"><div class=\"otter\">🦦</div>%LINES%<p class=\"sub\">Welcome to my page</p></div>",
@@ -208,7 +208,7 @@
       "type": "c2_fill_in_blank",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "Bigger number = bigger text.\nTo make the heading BIG, change font-size to [BLANK]",
+      "question": "Make the title HUGE:\nfont-size: [BLANK]",
       "options": [
         "60px",
         "5px"
@@ -225,11 +225,10 @@
       "type": "w2_code_fix",
       "xpValue": 15,
       "difficulty": "easy",
-      "question": "Uh oh! Chikoo's eyes should be white, but they are missing.\nThe word white is spelled wrong. Pick the line with the right spelling.",
+      "question": "Chikoo lost his eyes! 👀 Fix the code.",
       "codeFix": {
         "levelTag": "LEVEL 2 · BUILD IT",
         "goal": "Make Chikoo's eyes white",
-        "clue": "Look at the yellow word. Is it spelled right?",
         "badWord": "whiet",
         "base": {
           "html": "<div class=\"wrap\">%LINES%<div class=\"face\"><div class=\"eye\"><i></i></div><div class=\"eye\"><i></i></div><div class=\"nose\"></div></div></div>",
@@ -254,7 +253,7 @@
           ".eye { background: whitte; }"
         ],
         "correct": ".eye { background: white; }",
-        "hint": "w-h-i-t-e. Find the line with white spelled like that.",
+        "hint": "Check the spelling of the yellow word!",
         "maxMisses": 2
       },
       "explanation": {
@@ -268,7 +267,7 @@
       "type": "c9_true_false",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "One wrong letter, like whiet instead of white, can stop a line of code from working.",
+      "question": "One typo can break a whole line.",
       "options": [
         "True",
         "False"
@@ -285,10 +284,9 @@
       "type": "w2_code_fix",
       "xpValue": 15,
       "difficulty": "easy",
-      "question": "The score goes DOWN when you tap Hit!\nIn code, - means minus and + means plus. Pick the line that ADDS 1.",
+      "question": "Bug! The score goes DOWN. Fix it! 🏏",
       "codeFix": {
         "goal": "Each tap should ADD 1 to the score",
-        "clue": "Look at the yellow sign. Minus takes away. We want plus.",
         "badWord": "-",
         "base": {
           "html": "<div class=\"box\"><div class=\"ball\">🏏</div><p id=\"s\">Score: 0</p><button id=\"b\">Hit!</button></div>",
@@ -318,7 +316,7 @@
           "  score = score - 1;"
         ],
         "correct": "  score = score + 1;",
-        "hint": "We want to add, so pick the + line."
+        "hint": "Look at the yellow sign: + adds, - takes away."
       },
       "explanation": {
         "text": "score = score + 1 means: take the score and add 1. That's JS, the brain of the page.",
@@ -331,7 +329,7 @@
       "type": "w2_live_edit",
       "xpValue": 20,
       "difficulty": "medium",
-      "question": "Challenge! Turn on night mode.\nMake the background black and the heading white. Then tap Run.",
+      "question": "Night mode, ON! 🌙",
       "liveEdit": {
         "levelTag": "LEVEL 3 · CHALLENGE",
         "goalText": "Background: black  ·  Heading: white",
@@ -392,7 +390,7 @@
             ]
           }
         ],
-        "hint": "Background black, heading white. Check both glowing words.",
+        "hint": "Dark background, light words. Check both!",
         "maxMisses": 2
       },
       "explanation": {
@@ -406,7 +404,7 @@
       "type": "c1_multiple_choice",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "Which line changes the WORDS on the page?",
+      "question": "Which line changes the WORDS?",
       "options": [
         "<h1>Hello!</h1>",
         "h1 { color: red; }",
@@ -424,7 +422,7 @@
       "type": "c4_concept_matcher",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "Match each piece of code to what it changes.",
+      "question": "Match the code to its job!",
       "pairs": [
         {
           "left": "color: red",
@@ -450,7 +448,7 @@
       "type": "w2_robot_boot",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "You changed real code! Power on Chikoo's next upgrade.",
+      "question": "Power up Chikoo! ⚡",
       "robotBoot": {
         "part": "face",
         "step": 2,
