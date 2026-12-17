@@ -95,7 +95,7 @@ Tags used below: **[V]** video · **[C]** concept card · **[B]** build · **[F]
 | 1.3 | Prompt Like a Pro | The 5-part builder prompt: Goal, Audience, Style, Content, Rules | Build a prompt chip by chip; fix weak prompts | Chip Prompt Builder + PromptFixer |
 | 1.4 | Design Studio | Image prompts (subject + style + colour + layout), logos, mockups, user flow | Pick style and colour to get a logo and avatar; order app screens | Mockup & Image Gallery |
 | 1.5 | Mockup to Real | Turning a design into a working page | Build from your mockup, side by side; fix gaps with one-line prompts | Templates + side-by-side preview |
-| 1.6 | Make It Alive | Events and state (clicks, buttons, score) | Fill in a 2-line click handler; build the "Tap Chikoo" game | Live Code Previewer + mini game |
+| 1.6 | Make It Alive | A real app = HTML + CSS + JSON (data) + JS (events, state) | Build one Quiz App step by step, write your own question in JSON, play it | Live Code Previewer + Quiz App |
 | 1.7 | Bug Hunter | Finding bugs, error messages, describing a bug clearly to AI | Fix red lines, test on a phone-size screen, timed bug hunt | Red→Green Fixer |
 | 1.8 | Ship It! | Deploy, hosting, links, installing as an app | Tap Publish, add to home screen, ship v2 | One-tap Publish |
 | 1.9 | Meet the Real Tools | Chat AI vs agents (ChatGPT, Claude, Gemini, Antigravity); safety | Approve or reject an agent's steps; catch the unsafe one | Practice Agent |
@@ -357,5 +357,120 @@ The live DB currently has World 2 **"Understand Modern AI"**: 4 units, 36 lesson
 
 - Merge the old World 2 theory into the new lessons, or move it to World 3?
 - Optional hardware track (micro:bit/ESP32)?
-- One-tap publish on our domain (we host the pages) vs teaching GitHub Pages/Netlify with a parent (bonus in 1.8)?
+- ~~One-tap publish on our domain vs GitHub Pages/Netlify?~~ **Decided:** we host (real Publish link), GitHub/Vercel are explained only. See 12.4.
 - Units 3 and 4 in detail: to brainstorm (Ansh plans to use Claude Code).
+
+---
+
+## 12. Unit 1 build status + handoff for Lessons 1.7 and 1.8
+
+**Start here in a new chat.** "Build Lesson 7 and 8" means: follow 12.3 and 12.4 below, using the rules in 12.2.
+
+### 12.1 Status (17 Dec 2026)
+
+World 2 is built as an **admin-only draft world**: World 4 in the DB, module `w4_u1_face`, lessons `les_w4u1l1` to `les_w4u1lN` (order_index 0, 1, 2…). Branch `Deployment`; preview at `/test` (section "World 4 · Build Your Own Robot (admin draft)").
+
+| # | Lesson | DB id | File | Status |
+|---|---|---|---|---|
+| 1.1 | Your First AI Build | les_w4u1l1 | `src/features/world2/lessons/u1l1.json` | done |
+| 1.2 | Hack the Code | les_w4u1l2 | `u1l2.json` | done; kids **type** every code fix (no option buttons) |
+| 1.3 | Prompt Like a Pro | les_w4u1l3 | `u1l3.json` | done; AI prompt rater (`/api/w2/rate-prompt`) with a self-check fallback |
+| 1.4 | Design Studio | les_w4u1l4 | `u1l4.json` | done; kid draws their own mockup (`w2_mockup_draw`) |
+| 1.5 | Mockup to Real | les_w4u1l5 | `u1l5.json` | done; send mockup to AI → fix the mismatches |
+| 1.6 | Make It Alive | les_w4u1l6 | `u1l6.json` | done; **one Quiz App built step by step** (HTML → CSS → JSON → JS event → JS state → bug → play). The kid writes their own question in JSON (`w2_quiz_app`, saved in localStorage `w2_my_quiz_v1`, see `src/features/world2/myQuiz.ts`); live pages show it through `%MYQ%` / `%MYA%` / `%MYW%` placeholders |
+| 1.7 | Bug Hunter | les_w4u1l7 | `u1l7.json` | **to build: 12.3** |
+| 1.8 | Ship It! | les_w4u1l8 | `u1l8.json` | **to build: 12.4** |
+
+### 12.2 How a World 2 screen / lesson is built (rules)
+
+- **Screen contract:** every W2 screen component is `({ config, isChecked, onSelect })` and calls `onSelect(true|false)` **once**. Config shape goes in `src/features/world2/w2Types.ts` (or exported from the component).
+- **Wiring** in `src/components/LessonSession.tsx`: (1) import, (2) add the type to `W2_SELF_CHECK_TYPES`, (3) add it to the `correct = optionToUse === true` case list, (4) add a render case `<X key={currentChallenge.id} config={(currentChallenge as any).<key>} isChecked={isChecked} onSelect={handleSelect} />`.
+- **Preview list:** add the lesson to `src/features/world2/W2LessonPreview.tsx` (`{ label: 'Unit 1 · Lesson N: …', data: u1lN }`).
+- **Reusable screen types:** `visual_lesson_screen` (concept), `c1_multiple_choice`, `c9_true_false`, `c4_concept_matcher` (pairs), `c7_sequence_builder` (steps + correctOrder), `w2_code_fix` (typing mode: `badWord` + `answers`), `w2_live_edit` (tap token, type value: `input: color|size|number|text`, optional `goals`), `w2_quiz_app` (mode json/play), `w2_robot_boot` (`{part:'face', step, total:10, message}`).
+- **Live pages are real:** `liveDoc(base, lines)` in `src/features/world2/liveCode.ts`. A typo really breaks the page, so bugs must be real browser bugs (e.g. `<buton>`, `background: orang;`, `start.onclik`).
+- **Kid UX:** phone-width column (375px); tap targets ≥ 30px; typing boxes start empty; hint after a miss, "It starts with…" after 2 misses; short English sentences, emoji OK; Chikoo stays in every lesson.
+- **Lesson JSON top level:** `id, module_id: "w4_u1_face", title, description, difficulty: "Easy", xp_reward: 100, order_index, challenges[]`. Screen ids `w4u1lN_s01…`. Vary the position of the right MCQ answer.
+- **DB update:** Python script reading `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` from `.env` (never print the key). **New lesson row = POST** with all columns (`/rest/v1/lessons?on_conflict=id`, `Prefer: resolution=merge-duplicates`); **existing row = PATCH** `?id=eq.les_w4u1lN` (a partial POST returns 400).
+- **Checks:** typecheck `NODE_OPTIONS=--max-old-space-size=8192 npx tsc --noEmit -p .` (takes ~10 min: run in the background). Play every screen on localhost `/test` in a 375×812 viewport (dev server name `dev`, port 3000). The phone preview iframe is sandboxed: to test the page code, build it with `liveDoc` in a separate test iframe.
+- **Server changes:** routes go in `server_w2.ts` (`registerW2Routes` in `server.app.ts`). Vercel build runs `vite build && npm run build:api`.
+- **Commits:** stage only your own files (Ansh has many unrelated uncommitted files), trailer `Co-Authored-By: …`, push to `Deployment`, give Ansh the `/test` link.
+
+### 12.3 Lesson 1.7 "Bug Hunter 🐞": the kid breaks nothing, finds everything
+
+**Story:** the kid's own **Quiz App from 1.6** has bugs (live pages use `%MYQ%`, so it is THEIR question). Bugs are normal; real coders fix them every day.
+
+**Screens (~10):**
+1. `visual_lesson_screen` "Bug Hunter 🐞": the 3 kinds of break, each tied to a builder: 😶 *something missing* → HTML · 🎨 *looks wrong* → CSS · 💤 *button does nothing* → JS. Highlight box: "Look → Guess the builder → Fix → Test".
+2. `c4_concept_matcher`: symptom → builder (e.g. "No Start button on the screen" → HTML, "Button is grey, not orange" → CSS, "Tap Start, nothing happens" → JS).
+3. `w2_code_fix` HTML bug: `<buton id="start">Start Quiz</button>`, badWord `buton`, answers `["button"]` (the browser shows plain text, no button).
+4. `w2_code_fix` CSS bug: `button { background: orang; }`, answers `["orange"]` (button stays grey).
+5. `w2_code_fix` JS bug: `start.onclik = show;`, answers `["onclick"]` (Start does nothing).
+6. `c1_multiple_choice` **bug report**: "Your Start button is dead. Which message helps the AI fix it fastest?" Options: "It's broken 😡" / "When I tap Start, nothing happens. My code: start.onclik = show;" / "Fix my app pls". Explanation: a good bug report = what you did + what happened + the code.
+7. `w2_live_edit` **phone-size bug**: `.card { width: 600px; }` makes the card overflow the phone. Kid types a smaller width. Needs a new goal option `{ edit: 0, max: 300 }` in `W2LiveEdit` (today goals only support `min`): add `max`.
+8. **NEW `w2_bug_hunt`** (the crazy one): 6–7 lines of the Quiz App with **3 hidden bugs, no red marks**, a 60 s timer, live phone preview.
+   - Tap a line you think is broken. If it is a bug, it turns red and an inline box opens to type the fix. If it is not a bug, it shakes and costs −5 s.
+   - Fix all 3 → confetti + "Bug Hunter" badge. Time up → "Try again" (new run).
+   - Fail only after 2 lost runs, and then show the 3 bugs.
+   - Config: `{ levelTag, base, lines, bugs: [{ line, bad, answers[] }], time }`.
+9. `c9_true_false`: "Even pro coders make bugs every day." → True.
+10. `w2_robot_boot` step 7: "Bugs can't stop me now! 🐞🔨".
+
+### 12.4 Lesson 1.8 "Ship It! 🚀": every kid ships THEIR OWN project, with a real link
+
+**Decisions (Ansh, 17 Dec 2026):**
+- Kids do **not** make GitHub or Vercel accounts (GitHub is 13+). We **explain** GitHub (📦 code cupboard), Vercel (🚀 shop that gives a link) and Link (🔗 address), and say MR Chikoo itself is built this way. The **Publish button is real**: we host the pages on our own domain.
+- Every kid builds a **different project** from a template, with their own design. Not everyone ships the same quiz.
+- A public **Showcase** page shows what kids built (counter + gallery). **Ansh approves** every project before it appears there.
+- **Profile allowed:** name, age, a short hobby, their dream. **Never allowed:** phone number, email/Gmail, home address, school name, links. A filter blocks these on the client AND the server.
+
+**Templates** (one engine: HTML/JS = template, CSS = design, JSON = kid's content):
+
+| Template | Kid fills in |
+|---|---|
+| 🧠 Quiz App | up to 5 questions (the 1.6 question comes in first), topic |
+| 🐶 Fan / Pet Page | who (pet, hero, sport), 3 fun facts, a ❤️ Like button |
+| 🎂 Greeting Card | to whom, message; tap → confetti |
+| 🎮 Tap Game | hero emoji, seconds, target score |
+| 🌟 All About Me | 3 things I love (uses the profile, no personal info) |
+
+**Design:** about 8 colour themes (or type a colour, as learned in 1.2), 3–4 fonts, a sticker or emoji, the project title (e.g. "Aarav's Dino Quiz 🦖"). Footer on every page: "Made by Aarav, 11 · Loves cricket · Dream: astronaut 🚀 · Built with MR Chikoo 🦦".
+
+**Screens (~11):**
+1. `visual_lesson_screen` "Ship it! 🚀": your app lives only on your phone; to share it you need a link. 📦 GitHub → 🚀 Vercel → 🔗 Link.
+2. `c7_sequence_builder`: Write code → Save to GitHub → Vercel builds → Share the link.
+3. `c4_concept_matcher`: GitHub / Vercel / Link / Home-screen icon → their jobs.
+4. **NEW `w2_project_maker` step `pick`**: 5 big template cards + fill in the content, with a live phone preview.
+5. `w2_project_maker` step `design`: theme, font, sticker, title.
+6. `w2_project_maker` step `me`: name, age, hobby, dream, with the PII filter ("No phone numbers or emails! Keep it safe 🔒").
+   - Steps 4–6 share one localStorage draft `w2_my_project_v1`.
+7. **NEW `w2_publish`**: a crazy launch.
+   - 3-2-1 countdown, rocket, steps light up: "📦 Saving your code (GitHub)… 🚀 Building (Vercel)… 🔗 Link ready!"
+   - Shows the real link card: Copy, Open, Share (`navigator.share`) and a QR code (`qrcode` is already in package.json).
+   - "Add to Home Screen" how-to.
+   - Toggle "Send to Chikoo Showcase 🌟 (we check it first)".
+   - If publishing fails or the kid is not logged in: friendly error, and the lesson can still continue.
+8. `c1_multiple_choice`: "Your friend in another city opens your link. Why does it work?" → "It's on the internet now, not only on my phone".
+9. `w2_publish` with `{ update: true }`: change one thing (title or colour) → "Ship v2" → same link, `v2` badge.
+10. `c9_true_false` or MCQ about safety: "Should you put your phone number on your app?" → No.
+11. `w2_robot_boot` step 8: "I'm LIVE on the internet! 🌍".
+
+**Backend to build:**
+- **Table `w2_projects`:**
+  - `id uuid pk`, `slug text unique` (8 random chars), `user_id uuid`;
+  - `template text`, `title text`, `data jsonb` (theme + content + maker);
+  - `status text` (`private | pending | approved | rejected | removed`), `likes int default 0`, `version int default 1`;
+  - `created_at`, `updated_at`.
+  - RLS on with **no** public policies: only the server (service role) reads and writes.
+- **Shared renderer** `src/features/world2/projectKit.ts`: types, templates, themes, `renderProjectHtml(project)` and `findPersonalInfo(text)`. The client uses it for the live preview, the server for the real page. Escape every kid string (no raw HTML from kids, ever).
+- **Routes in `server_w2.ts`:**
+  - `POST /api/w2/publish` (logged-in, rate-limited): validate, PII check, create or update (owner only), `version+1`, optional `showcase: true` → `status='pending'`. Returns `{ slug, url, version }`.
+  - `GET /p/:slug`: the kid's page as a full HTML page, plus `/p/:slug/manifest.json` (Add to Home Screen). Add a Vercel rewrite `{ "source": "/p/(.*)", "destination": "/api/index" }` **before** the catch-all. Removed or rejected pages show "This app is resting 💤". The site already sends `X-Robots-Tag: noindex`.
+  - `GET /api/w2/showcase`: approved projects (newest / popular, filter by template) + total published count.
+  - `POST /api/w2/like/:slug`: rate-limited.
+  - `GET /api/admin/w2/projects?status=pending` and `POST /api/admin/w2/projects/:slug/status` (admin only: `/api/admin` already checks `profiles.is_admin`).
+- **Showcase page** `/showcase` (route in `src/App.tsx`, lazy-loaded):
+  - Big counter "🚀 N apps built by Chikoo kids!" and a card grid with a mini preview, title, template badge, "by Aarav, 11" and ❤️.
+  - Filter chips and Popular/New. Tap a card → opens `/p/:slug`. A "Build yours" button → the lesson.
+  - **Admin tab "Review" (Ansh):** pending list with a preview, Approve / Reject / Remove.
+  - No comments (bullying risk): only ❤️.
+- Later (not in 1.8): "Remix" button; parent setting "show my child's projects in the Showcase: yes/no".
