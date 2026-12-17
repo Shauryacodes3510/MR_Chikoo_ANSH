@@ -2,11 +2,21 @@ import React, { Suspense, useState } from 'react';
 import { Play } from 'lucide-react';
 import type { Lesson } from '../../lib/curriculumTypes';
 import u1l1 from './lessons/u1l1.json';
+import u1l2 from './lessons/u1l2.json';
+import u1l3 from './lessons/u1l3.json';
+import u1l4 from './lessons/u1l4.json';
+import u1l5 from './lessons/u1l5.json';
 
 const LessonSession = React.lazy(() => import('../../components/LessonSession'));
 
 /** /test playground: play World 2 lessons from their local data, no login or DB needed. */
-const LESSONS: { label: string; data: any }[] = [{ label: 'Unit 1 · Lesson 1: Your First AI Build', data: u1l1 }];
+const LESSONS: { label: string; data: any }[] = [
+  { label: 'Unit 1 · Lesson 1: Your First AI Build', data: u1l1 },
+  { label: 'Unit 1 · Lesson 2: Hack the Code', data: u1l2 },
+  { label: 'Unit 1 · Lesson 3: Prompt Like a Pro', data: u1l3 },
+  { label: 'Unit 1 · Lesson 4: Design Studio', data: u1l4 },
+  { label: 'Unit 1 · Lesson 5: Mockup to Real', data: u1l5 },
+];
 
 export default function W2LessonPreview() {
   const [open, setOpen] = useState<Lesson | null>(null);

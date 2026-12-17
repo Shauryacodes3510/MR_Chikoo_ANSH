@@ -1,0 +1,364 @@
+{
+  "id": "les_w4u1l5",
+  "module_id": "w4_u1_face",
+  "title": "Mockup to Real",
+  "description": "Turn a design into a real page, one exact fix at a time.",
+  "difficulty": "Easy",
+  "xp_reward": 100,
+  "order_index": 4,
+  "challenges": [
+    {
+      "id": "w4u1l5_s01",
+      "type": "visual_lesson_screen",
+      "xpValue": 5,
+      "difficulty": "easy",
+      "question": "",
+      "heading": "From drawing to real page",
+      "character": "Chikoo",
+      "dialogue": "",
+      "contentBody": "A mockup shows how a screen should look. To turn it into a real page, describe it so exactly that the AI can't get it wrong:\n\n📐 Layout: list or grid? what's on top?\n📏 Sizes: big header? small text?\n🎨 Colours: which colour where?\n✍️ Words: the exact text on buttons and titles",
+      "visualLessonScreen": {
+        "badge": "LEVEL 1 · GET IT",
+        "quote": "",
+        "heading": "From drawing to real page",
+        "mediaUrl": "/w2/explain.webp",
+        "subheading": "",
+        "contentBody": "A mockup shows how a screen should look. To turn it into a real page, describe it so exactly that the AI can't get it wrong:\n\n📐 Layout: list or grid? what's on top?\n📏 Sizes: big header? small text?\n🎨 Colours: which colour where?\n✍️ Words: the exact text on buttons and titles",
+        "quoteAuthor": "",
+        "highlightBox": "Describe it exactly. Then fix ONE thing at a time.",
+        "bottomMessage": ""
+      },
+      "explanation": {
+        "text": "A mockup shows how a screen should look. To turn it into a real page, describe it so exactly that the AI can't get it wrong:\n\n📐 Layout: list or grid? what's on top?\n📏 Sizes: big header? small text?\n🎨 Colours: which colour where?\n✍️ Words: the exact text on buttons and titles",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l5_s02",
+      "type": "c1_multiple_choice",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "Your design has: a big green header, 4 cards in a 2-column grid, and a round orange button. Which prompt describes it best?",
+      "options": [
+        "A big green header, 4 cards in a 2-column grid, a round orange button",
+        "A nice colourful page with some cards",
+        "Copy my design",
+        "A green page"
+      ],
+      "correctAnswer": "A big green header, 4 cards in a 2-column grid, a round orange button",
+      "explanation": {
+        "text": "It names the layout, the sizes and the colours, so the AI can build it right the first time.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l5_s03",
+      "type": "w2_mockup_match",
+      "xpValue": 15,
+      "difficulty": "easy",
+      "question": "Here is your design. Press the button and turn it into a real page!",
+      "mockupMatch": {
+        "levelTag": "LEVEL 2 · BUILD IT",
+        "mode": "build",
+        "target": {
+          "title": "Chikoo's Quiz",
+          "emoji": "🧠",
+          "accent": "green",
+          "headerSize": "big",
+          "layout": "grid",
+          "buttonText": "Start quiz",
+          "buttonShape": "round",
+          "dark": false
+        }
+      },
+      "explanation": {
+        "text": "Design on the left, real page on the right. A clear design makes building easy.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l5_s04",
+      "type": "c1_multiple_choice",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "You only want to change the button colour. Which prompt is best?",
+      "options": [
+        "Change ONLY the button colour to orange. Keep everything else.",
+        "Make the button better",
+        "Redo the page with orange",
+        "Change the colours"
+      ],
+      "correctAnswer": "Change ONLY the button colour to orange. Keep everything else.",
+      "explanation": {
+        "text": "Saying ONLY and 'keep everything else' stops the AI from changing things you liked.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l5_s05",
+      "type": "w2_mockup_match",
+      "xpValue": 15,
+      "difficulty": "easy",
+      "question": "The page doesn't match the design yet. Tap the fix-up prompts that make it match.",
+      "mockupMatch": {
+        "mode": "fix",
+        "target": {
+          "title": "Space Club",
+          "emoji": "🚀",
+          "accent": "purple",
+          "headerSize": "big",
+          "layout": "list",
+          "buttonText": "Join now",
+          "buttonShape": "round",
+          "dark": true
+        },
+        "start": {
+          "title": "Space Club",
+          "emoji": "🚀",
+          "accent": "blue",
+          "headerSize": "small",
+          "layout": "list",
+          "buttonText": "Join now",
+          "buttonShape": "round",
+          "dark": true
+        },
+        "maxMisses": 1,
+        "fixes": [
+          {
+            "text": "Make the header big",
+            "change": {
+              "headerSize": "big"
+            }
+          },
+          {
+            "text": "Change only the colour to purple",
+            "change": {
+              "accent": "purple"
+            }
+          },
+          {
+            "text": "Make it look nicer",
+            "change": null,
+            "why": "Too vague! Say exactly what to change."
+          },
+          {
+            "text": "Make the buttons square",
+            "change": {
+              "buttonShape": "square"
+            },
+            "why": "The design has round buttons."
+          }
+        ]
+      },
+      "explanation": {
+        "text": "Two exact prompts fixed two differences. 'Nicer' would have made the AI guess.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l5_s06",
+      "type": "c9_true_false",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "\"Make it look nicer\" is a good fix-up prompt.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "false",
+      "explanation": {
+        "text": "False. The AI has to guess what 'nicer' means and may change things you liked.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l5_s07",
+      "type": "c2_fill_in_blank",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "A good fix-up prompt changes [BLANK] thing at a time.",
+      "options": [
+        "one",
+        "every",
+        "no",
+        "ten"
+      ],
+      "correctAnswer": "one",
+      "explanation": {
+        "text": "One change at a time, so you can see exactly what happened and undo it if needed.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l5_s08",
+      "type": "w2_mockup_match",
+      "xpValue": 20,
+      "difficulty": "medium",
+      "question": "Challenge! 3 things are different. Make the page match the design, with only 1 wrong prompt allowed.",
+      "mockupMatch": {
+        "levelTag": "LEVEL 3 · CHALLENGE",
+        "mode": "fix",
+        "target": {
+          "title": "Chai Cafe",
+          "emoji": "☕",
+          "accent": "orange",
+          "headerSize": "small",
+          "layout": "grid",
+          "buttonText": "Order",
+          "buttonShape": "round",
+          "dark": false
+        },
+        "start": {
+          "title": "Chai Cafe",
+          "emoji": "☕",
+          "accent": "orange",
+          "headerSize": "small",
+          "layout": "list",
+          "buttonText": "Order",
+          "buttonShape": "square",
+          "dark": true
+        },
+        "maxMisses": 1,
+        "fixes": [
+          {
+            "text": "Show the items in a 2-column grid",
+            "change": {
+              "layout": "grid"
+            }
+          },
+          {
+            "text": "Make the buttons round",
+            "change": {
+              "buttonShape": "round"
+            }
+          },
+          {
+            "text": "Use a light background",
+            "change": {
+              "dark": false
+            }
+          },
+          {
+            "text": "Fix the design",
+            "change": null,
+            "why": "Too vague! Which part? Say exactly what to change."
+          },
+          {
+            "text": "Make the header big",
+            "change": {
+              "headerSize": "big"
+            },
+            "why": "The design has a small header."
+          }
+        ]
+      },
+      "explanation": {
+        "text": "Grid, round buttons, light background: three exact prompts, three fixes.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l5_s09",
+      "type": "c1_multiple_choice",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "You asked for new colours, but the AI also changed your title. What should you do?",
+      "options": [
+        "Undo, then ask: change only the colours, keep the title",
+        "Give up and start again",
+        "Keep it, the AI knows best",
+        "Ask it to 'fix everything'"
+      ],
+      "correctAnswer": "Undo, then ask: change only the colours, keep the title",
+      "explanation": {
+        "text": "You are the boss of the AI. Undo and say exactly what to keep.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l5_s10",
+      "type": "c7_sequence_builder",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "Put the mockup-to-page steps in order.",
+      "steps": [
+        {
+          "id": "a",
+          "text": "Draw the mockup"
+        },
+        {
+          "id": "b",
+          "text": "Describe it exactly"
+        },
+        {
+          "id": "c",
+          "text": "Let the AI build it"
+        },
+        {
+          "id": "d",
+          "text": "Compare side by side"
+        },
+        {
+          "id": "e",
+          "text": "Fix one thing at a time"
+        }
+      ],
+      "correctOrder": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": {
+        "text": "Design, describe, build, compare, fix. Builders repeat the last two until it matches.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l5_s11",
+      "type": "c9_true_false",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "Putting your page next to the mockup helps you spot what's different.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "true",
+      "explanation": {
+        "text": "True! Side by side, differences jump out.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l5_s12",
+      "type": "w2_robot_boot",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "Design to real page: done! Power on Chikoo's next upgrade.",
+      "robotBoot": {
+        "part": "face",
+        "step": 5,
+        "total": 10,
+        "message": "My face looks just like the design! 😎"
+      },
+      "explanation": {
+        "text": "Robot Chikoo got another upgrade. Keep going to finish his face!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    }
+  ]
+}

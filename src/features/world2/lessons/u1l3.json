@@ -1,0 +1,511 @@
+{
+  "id": "les_w4u1l3",
+  "module_id": "w4_u1_face",
+  "title": "Prompt Like a Pro",
+  "description": "The 5-part prompt that gets you the page you imagined.",
+  "difficulty": "Easy",
+  "xp_reward": 100,
+  "order_index": 2,
+  "challenges": [
+    {
+      "id": "w4u1l3_s01",
+      "type": "c1_multiple_choice",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "Which prompt will get you a better page?",
+      "options": [
+        "Make a website",
+        "Make a one-page site for our school cricket club, for kids 10–14, bright green, with match times and a Join button, working on phones"
+      ],
+      "correctAnswer": "Make a one-page site for our school cricket club, for kids 10–14, bright green, with match times and a Join button, working on phones",
+      "explanation": {
+        "text": "The AI can only build what you tell it. A specific prompt says what, who, how it looks, what's on it and the rules.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l3_s02",
+      "type": "visual_lesson_screen",
+      "xpValue": 5,
+      "difficulty": "easy",
+      "question": "",
+      "heading": "The 5-part builder prompt",
+      "character": "Chikoo",
+      "dialogue": "",
+      "contentBody": "Pro builders write prompts in 5 parts:\n\n🎯 Goal: what are we making?\n👥 Audience: who is it for?\n🎨 Style: how should it look and feel?\n📋 Content: what goes on it?\n✅ Rules: what must be true (works on phones, one page...)?",
+      "visualLessonScreen": {
+        "badge": "LEVEL 1 · GET IT",
+        "quote": "",
+        "heading": "The 5-part builder prompt",
+        "mediaUrl": "/w2/explain.webp",
+        "subheading": "",
+        "contentBody": "Pro builders write prompts in 5 parts:\n\n🎯 Goal: what are we making?\n👥 Audience: who is it for?\n🎨 Style: how should it look and feel?\n📋 Content: what goes on it?\n✅ Rules: what must be true (works on phones, one page...)?",
+        "quoteAuthor": "",
+        "highlightBox": "Goal + Audience + Style + Content + Rules = a pro prompt",
+        "bottomMessage": ""
+      },
+      "explanation": {
+        "text": "Pro builders write prompts in 5 parts:\n\n🎯 Goal: what are we making?\n👥 Audience: who is it for?\n🎨 Style: how should it look and feel?\n📋 Content: what goes on it?\n✅ Rules: what must be true (works on phones, one page...)?",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l3_s03",
+      "type": "c4_concept_matcher",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "Match each part of the prompt to its job.",
+      "pairs": [
+        {
+          "left": "Goal",
+          "right": "A page for our cricket club"
+        },
+        {
+          "left": "Audience",
+          "right": "For kids aged 10–14"
+        },
+        {
+          "left": "Style",
+          "right": "Bright, fun, green"
+        },
+        {
+          "left": "Content",
+          "right": "Match times + a Join button"
+        },
+        {
+          "left": "Rules",
+          "right": "Must work on phones"
+        }
+      ],
+      "explanation": {
+        "text": "Each part answers one question the AI would otherwise have to guess.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l3_s04",
+      "type": "w2_prompt_ladder",
+      "xpValue": 20,
+      "difficulty": "easy",
+      "question": "Build a pro prompt one part at a time, and watch the page get better!",
+      "promptLadder": {
+        "levelTag": "LEVEL 2 · BUILD IT",
+        "topic": "cricket",
+        "color": "green",
+        "vibe": "fun",
+        "parts": [
+          {
+            "key": "goal",
+            "label": "Goal",
+            "options": [
+              {
+                "text": "A website",
+                "good": false,
+                "why": "Too vague: a website about what?"
+              },
+              {
+                "text": "A one-page site for our gully cricket club",
+                "good": true
+              },
+              {
+                "text": "Something cool",
+                "good": false,
+                "why": "Cool how? Say what the page is for."
+              }
+            ]
+          },
+          {
+            "key": "audience",
+            "label": "Audience",
+            "options": [
+              {
+                "text": "For everyone",
+                "good": false,
+                "why": "Who exactly? Kids? Parents?"
+              },
+              {
+                "text": "For kids aged 10–14 who want to join",
+                "good": true
+              },
+              {
+                "text": "For people",
+                "good": false,
+                "why": "Name who will use it."
+              }
+            ]
+          },
+          {
+            "key": "style",
+            "label": "Style",
+            "options": [
+              {
+                "text": "Nice style",
+                "good": false,
+                "why": "Nice how? Say colours and mood."
+              },
+              {
+                "text": "Bright and fun, green and white, a big bold heading",
+                "good": true
+              },
+              {
+                "text": "Make it pretty",
+                "good": false,
+                "why": "Pretty means different things to everyone."
+              }
+            ]
+          },
+          {
+            "key": "content",
+            "label": "Content",
+            "options": [
+              {
+                "text": "Add stuff",
+                "good": false,
+                "why": "Which stuff? List it."
+              },
+              {
+                "text": "Match times, where we play, and a Join button",
+                "good": true
+              },
+              {
+                "text": "Lots of content",
+                "good": false,
+                "why": "List exactly what should be on the page."
+              }
+            ]
+          },
+          {
+            "key": "rules",
+            "label": "Rules",
+            "options": [
+              {
+                "text": "Do it well",
+                "good": false,
+                "why": "Rules should be checkable, like 'works on phones'."
+              },
+              {
+                "text": "Must work on phones, one page only, big buttons",
+                "good": true
+              },
+              {
+                "text": "No mistakes",
+                "good": false,
+                "why": "Say a rule you can check."
+              }
+            ]
+          }
+        ]
+      },
+      "explanation": {
+        "text": "Every clear part gave the AI one less thing to guess, so the page got better and better.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l3_s05",
+      "type": "c1_multiple_choice",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "\"Make a bright cricket page with match times and a Join button.\" Which part is missing?",
+      "options": [
+        "Audience: who it's for",
+        "Style: how it looks",
+        "Content: what's on it",
+        "Goal: what it is"
+      ],
+      "correctAnswer": "Audience: who it's for",
+      "explanation": {
+        "text": "It says what it is, how it looks and what's on it, but not WHO will use it. A page for 8-year-olds looks different from one for parents.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l3_s06",
+      "type": "w2_prompt_fix",
+      "xpValue": 15,
+      "difficulty": "easy",
+      "question": "This prompt has 3 weak parts (in red). Tap each one and pick a clearer version.",
+      "promptFix": {
+        "page": {
+          "topic": "food",
+          "color": "orange",
+          "vibe": "fun"
+        },
+        "maxMisses": 1,
+        "segments": [
+          {
+            "key": "goal",
+            "text": "Make a page for Chikoo's chai cafe"
+          },
+          {
+            "key": "audience",
+            "text": "for everyone",
+            "weak": true,
+            "fixes": [
+              "for everyone in the world",
+              "for school kids and parents near the cafe",
+              "for people"
+            ],
+            "correctFix": "for school kids and parents near the cafe",
+            "why": "Name exactly who will use it."
+          },
+          {
+            "key": "style",
+            "text": "make it nice",
+            "weak": true,
+            "fixes": [
+              "make it nice and good",
+              "warm orange colours and a fun, rounded font",
+              "make it the best"
+            ],
+            "correctFix": "warm orange colours and a fun, rounded font",
+            "why": "Say real colours and a mood."
+          },
+          {
+            "key": "content",
+            "text": "with the menu, prices and an Add to cart button"
+          },
+          {
+            "key": "rules",
+            "text": "and stuff",
+            "weak": true,
+            "fixes": [
+              "and other stuff",
+              "must work on phones, with big buttons",
+              "and more"
+            ],
+            "correctFix": "must work on phones, with big buttons",
+            "why": "A rule should be something you can check."
+          }
+        ]
+      },
+      "explanation": {
+        "text": "Vague words like 'nice' and 'stuff' make the AI guess. Clear words get you the page you imagined.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l3_s07",
+      "type": "c16_eliminate_wrong",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "Cross out the VAGUE prompt parts. Keep the clear ones.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "nice style",
+          "isCorrect": false
+        },
+        {
+          "id": "o2",
+          "text": "for kids aged 10–14",
+          "isCorrect": true
+        },
+        {
+          "id": "o3",
+          "text": "with stuff",
+          "isCorrect": false
+        },
+        {
+          "id": "o4",
+          "text": "green and white colours",
+          "isCorrect": true
+        }
+      ],
+      "explanation": {
+        "text": "'Nice' and 'stuff' could mean anything. Ages and colours are clear.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l3_s08",
+      "type": "w2_prompt_ladder",
+      "xpValue": 20,
+      "difficulty": "medium",
+      "question": "Challenge! Build a pro prompt for a space club page. No hints this time.",
+      "promptLadder": {
+        "levelTag": "LEVEL 3 · CHALLENGE",
+        "topic": "space",
+        "color": "purple",
+        "vibe": "cool",
+        "hard": true,
+        "maxMisses": 2,
+        "parts": [
+          {
+            "key": "goal",
+            "label": "Goal",
+            "options": [
+              {
+                "text": "A space thing",
+                "good": false
+              },
+              {
+                "text": "A one-page site for our school space club",
+                "good": true
+              },
+              {
+                "text": "Website please",
+                "good": false
+              }
+            ]
+          },
+          {
+            "key": "audience",
+            "label": "Audience",
+            "options": [
+              {
+                "text": "For all humans",
+                "good": false
+              },
+              {
+                "text": "For students in classes 6 to 9",
+                "good": true
+              },
+              {
+                "text": "For users",
+                "good": false
+              }
+            ]
+          },
+          {
+            "key": "style",
+            "label": "Style",
+            "options": [
+              {
+                "text": "Make it awesome",
+                "good": false
+              },
+              {
+                "text": "Dark and cool, purple glow, a space-style font",
+                "good": true
+              },
+              {
+                "text": "Good looking",
+                "good": false
+              }
+            ]
+          },
+          {
+            "key": "content",
+            "label": "Content",
+            "options": [
+              {
+                "text": "Space info",
+                "good": false
+              },
+              {
+                "text": "Next meeting date, 3 planet facts and a Sign up button",
+                "good": true
+              },
+              {
+                "text": "Everything",
+                "good": false
+              }
+            ]
+          },
+          {
+            "key": "rules",
+            "label": "Rules",
+            "options": [
+              {
+                "text": "Be perfect",
+                "good": false
+              },
+              {
+                "text": "Works on phones, loads fast, no tiny text",
+                "good": true
+              },
+              {
+                "text": "Don't be boring",
+                "good": false
+              }
+            ]
+          }
+        ]
+      },
+      "explanation": {
+        "text": "A pro prompt answers all 5 questions: goal, audience, style, content and rules.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l3_s09",
+      "type": "c9_true_false",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "\"Make it cool\" is a clear Style part.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "false",
+      "explanation": {
+        "text": "False. 'Cool' means different things to everyone. Say colours, mood and fonts, like 'dark with neon purple glow'.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l3_s10",
+      "type": "c9_true_false",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "\"Must work on phones\" is a good Rule.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "true",
+      "explanation": {
+        "text": "True! Rules are things you can check after the AI is done.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l3_s11",
+      "type": "c1_multiple_choice",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "Your page came out too plain. What is the best next prompt?",
+      "options": [
+        "Make it better",
+        "Use a dark background, neon green headings and bigger buttons",
+        "Try again",
+        "Add more AI"
+      ],
+      "correctAnswer": "Use a dark background, neon green headings and bigger buttons",
+      "explanation": {
+        "text": "Tell the AI exactly what to change. 'Better' doesn't tell it anything.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l3_s12",
+      "type": "w2_robot_boot",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "You write prompts like a pro! Power on Chikoo's next upgrade.",
+      "robotBoot": {
+        "part": "face",
+        "step": 3,
+        "total": 10,
+        "message": "I understand clear instructions now! 🧠"
+      },
+      "explanation": {
+        "text": "Robot Chikoo got another upgrade. Keep going to finish his face!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    }
+  ]
+}

@@ -100,8 +100,15 @@ import W2PageBuilder from './exercises/w2/W2PageBuilder';
 import W2LayerReveal from './exercises/w2/W2LayerReveal';
 import W2CodePeek from './exercises/w2/W2CodePeek';
 import W2RobotBoot from './exercises/w2/W2RobotBoot';
+import W2CodeFix from './exercises/w2/W2CodeFix';
+import W2LiveEdit from './exercises/w2/W2LiveEdit';
+import W2PromptLadder from './exercises/w2/W2PromptLadder';
+import W2PromptFix from './exercises/w2/W2PromptFix';
+import W2LogoMaker from './exercises/w2/W2LogoMaker';
+import W2SpotProblems from './exercises/w2/W2SpotProblems';
+import W2MockupMatch from './exercises/w2/W2MockupMatch';
 /** World 2 screens: each reports `true` (or false) itself once the kid finishes it. */
-const W2_SELF_CHECK_TYPES = ['w2_page_builder', 'w2_layer_reveal', 'w2_code_peek', 'w2_robot_boot'];
+const W2_SELF_CHECK_TYPES = ['w2_page_builder', 'w2_layer_reveal', 'w2_code_peek', 'w2_robot_boot', 'w2_code_fix', 'w2_live_edit', 'w2_prompt_ladder', 'w2_prompt_fix', 'w2_logo_maker', 'w2_spot_problems', 'w2_mockup_match'];
 import { generateAdaptiveSession, UserPerformance } from '../lib/sessionGenerator';
 import { soundManager, enterFullscreen, exitFullscreen, isStorylineLesson } from '../lib/sounds';
 import ChikooExplanationOverlay from './ChikooExplanationOverlay';
@@ -1103,6 +1110,13 @@ export default function LessonSession({
       case 'w2_layer_reveal':
       case 'w2_code_peek':
       case 'w2_robot_boot':
+      case 'w2_code_fix':
+      case 'w2_live_edit':
+      case 'w2_prompt_ladder':
+      case 'w2_prompt_fix':
+      case 'w2_logo_maker':
+      case 'w2_spot_problems':
+      case 'w2_mockup_match':
         correct = optionToUse === true;
         break;
       case 'c5_bucket_sort':
@@ -1947,6 +1961,20 @@ export default function LessonSession({
         return <W2CodePeek key={currentChallenge.id} config={(currentChallenge as any).codePeek} isChecked={isChecked} onSelect={handleSelect} />;
       case 'w2_robot_boot':
         return <W2RobotBoot key={currentChallenge.id} config={(currentChallenge as any).robotBoot} isChecked={isChecked} onSelect={handleSelect} />;
+      case 'w2_code_fix':
+        return <W2CodeFix key={currentChallenge.id} config={(currentChallenge as any).codeFix} isChecked={isChecked} onSelect={handleSelect} />;
+      case 'w2_live_edit':
+        return <W2LiveEdit key={currentChallenge.id} config={(currentChallenge as any).liveEdit} isChecked={isChecked} onSelect={handleSelect} />;
+      case 'w2_prompt_ladder':
+        return <W2PromptLadder key={currentChallenge.id} config={(currentChallenge as any).promptLadder} isChecked={isChecked} onSelect={handleSelect} />;
+      case 'w2_prompt_fix':
+        return <W2PromptFix key={currentChallenge.id} config={(currentChallenge as any).promptFix} isChecked={isChecked} onSelect={handleSelect} />;
+      case 'w2_logo_maker':
+        return <W2LogoMaker key={currentChallenge.id} config={(currentChallenge as any).logoMaker} isChecked={isChecked} onSelect={handleSelect} />;
+      case 'w2_spot_problems':
+        return <W2SpotProblems key={currentChallenge.id} config={(currentChallenge as any).spotProblems} isChecked={isChecked} onSelect={handleSelect} />;
+      case 'w2_mockup_match':
+        return <W2MockupMatch key={currentChallenge.id} config={(currentChallenge as any).mockupMatch} isChecked={isChecked} onSelect={handleSelect} />;
       case 'content_screen':
       case 'visual_lesson_screen': {
         return null;
