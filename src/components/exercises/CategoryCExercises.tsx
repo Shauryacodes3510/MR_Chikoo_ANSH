@@ -26,7 +26,21 @@ export function C7SequenceBuilder({ steps, correctOrder, isChecked, onSelect }: 
   useEffect(() => {
     // Shuffle on mount but keep ordered if isChecked
     if (!isChecked && items.length === 0) {
-      setItems([...steps].sort(() => Math.random() - 0.5));
+      // Fair shuffle, and keep re-shuffling until at least half the steps are out of place,
+      // so the puzzle never starts (almost) solved.
+      const order = correctOrder?.length ? correctOrder : steps.map(s => s.id);
+      let best = [...steps];
+      for (let attempt = 0; attempt < 30; attempt++) {
+        const arr = [...steps];
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        best = arr;
+        const misplaced = arr.filter((s, i) => s.id !== order[i]).length;
+        if (misplaced >= Math.ceil(arr.length / 2) && arr[0]?.id !== order[0]) break;
+      }
+      setItems(best);
     }
   }, [steps, isChecked, items.length]);
 

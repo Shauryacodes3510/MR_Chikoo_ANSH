@@ -22,10 +22,10 @@ type PartKey = 'goal' | 'audience' | 'style' | 'content' | 'rules';
 
 const PARTS: { key: PartKey; emoji: string; label: string; test: RegExp; tip: string }[] = [
   { key: 'goal', emoji: '🎯', label: 'Goal', test: /\b(page|site|website|web ?site|app|blog|shop|store|portfolio|club|game)\b/i, tip: 'Say WHAT you want, like "a page for my cricket club".' },
-  { key: 'audience', emoji: '👥', label: 'Who', test: /\b(for (kids|students|my|our|the|children|teens|friends|parents|people|class|fans|players|everyone|students)|aged?\s*\d|\d+\s*(-|to)\s*\d+|years? old|class \d)/i, tip: 'Say WHO it is for, like "for kids aged 10 to 14".' },
+  { key: 'audience', emoji: '👥', label: 'Who', test: /\b(kids?|children|child|students?|teens?|teenagers?|parents?|friends?|fans?|players?|guests?|customers?|visitors?|users?|members?|famil(y|ies)|gamers?|readers?|shoppers?|diners?|teachers?|beginners?|adults?|grown-?ups|everyone|classmates?|people|aged?\s*\d+|\d+\s*(-|to)\s*\d+|years? old|class \d+)\b/i, tip: 'Say WHO it is for, like "for kids aged 10 to 14".' },
   { key: 'style', emoji: '🎨', label: 'Look', test: /\b(red|blue|green|yellow|orange|purple|pink|black|white|gold|neon|dark|light|bright|fun|cool|calm|cute|bold|modern|colou?rs?|font|theme|style)\b/i, tip: 'Say how it LOOKS, like "bright green and fun".' },
-  { key: 'content', emoji: '📋', label: 'What\'s on it', test: /\b(with|show|shows|add|include|has|have|button|photos?|pictures?|images?|list|menu|prices?|times?|dates?|facts?|gallery|form|score|names?|map|video)\b/i, tip: 'Say what goes ON it, like "match times and a Join button".' },
-  { key: 'rules', emoji: '✅', label: 'Must-have', test: /\b(phones?|mobile|must|only|fast|easy to read|big (buttons?|text)|one page|no |never|always)\b/i, tip: 'Add a MUST-HAVE, like "must work on phones".' },
+  { key: 'content', emoji: '📋', label: 'What\'s on it', test: /\b(with|show|shows|add|include|includes|has|have|button|photos?|pictures?|images?|list|menu|prices?|times?|dates?|facts?|gallery|form|score|names?|map|video|hero|sections?|cart|contact|about|reviews?|booking|sign ?up|log ?in|search|qr)\b/i, tip: 'Say what goes ON it, like "match times and a Join button".' },
+  { key: 'rules', emoji: '✅', label: 'Must-have', test: /\b(phones?|mobile|must|should|needs? to|has to|have to|so (that )?\w+ can|only|fast|quick|easy|simple|safe|big (buttons?|text)|one page|no |never|always|works? on)\b/i, tip: 'Add a MUST-HAVE, like "must work on phones".' },
 ];
 
 interface Rating { stars: number; parts: Record<PartKey, boolean>; praise: string; tip: string; source: 'ai' | 'local' }

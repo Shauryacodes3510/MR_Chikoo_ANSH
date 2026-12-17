@@ -207,19 +207,19 @@
       "steps": [
         {
           "id": "t0",
-          "text": "✏️ Draw the mockup"
+          "text": "✏️ Draw a mockup"
         },
         {
           "id": "t1",
-          "text": "📎 Send it to the AI"
+          "text": "📎 Send the mockup to the AI"
         },
         {
           "id": "t2",
-          "text": "⚡ AI builds the page"
+          "text": "⚡ The AI builds the page"
         },
         {
           "id": "t3",
-          "text": "🔧 Fix what's different"
+          "text": "🔧 Fix what doesn't match"
         }
       ],
       "correctOrder": [
