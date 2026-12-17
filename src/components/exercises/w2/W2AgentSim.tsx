@@ -242,7 +242,7 @@ function PlanSim({ config, isChecked, onSelect }: Props & { config: W2AgentSimCo
   const [chikoo, setChikoo] = useState<{ pose: Pose; text: string }>(() =>
     safety
       ? { pose: 'think', text: 'This agent is fast… but is every step SAFE? You are the boss! 🕵️' }
-      : { pose: 'explain', text: 'An AI agent builds apps for you. First, tell it what to build 👇 Pick one in each row.' },
+      : { pose: 'explain', text: 'An AI agent writes the code for you! Tell it what to make 👇' },
   );
   const done = useRef(false);
 
@@ -472,10 +472,13 @@ function PlanSim({ config, isChecked, onSelect }: Props & { config: W2AgentSimCo
           {/* Prompt builder (build) */}
           {phase === 'prompt' && !safety && (
             <div className="space-y-1.5">
-              {parts.map((g, gi) => (
-                <div key={gi}>
-                  <p className="mb-0.5 text-[9.5px] font-black uppercase tracking-wider text-slate-400">{g.label}</p>
-                  <div className="flex flex-wrap gap-1">
+              {parts.map((g, gi) => gi > 0 && picks[gi - 1] == null ? null : (
+                <motion.div key={gi} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+                  className={`rounded-xl p-2 ${picks[gi] == null ? 'bg-violet-500/15 ring-2 ring-violet-400' : 'bg-white/5'}`}>
+                  <p className="mb-1 flex items-center gap-1 text-[13.5px] font-black text-amber-300">
+                    {picks[gi] != null && <span className="text-emerald-400">✓</span>}{g.label}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
                     {g.options.map((o, oi) => {
                       const on = picks[gi] === oi;
                       return (
@@ -484,8 +487,8 @@ function PlanSim({ config, isChecked, onSelect }: Props & { config: W2AgentSimCo
                           type="button"
                           whileTap={{ scale: 0.94 }}
                           onClick={() => pick(gi, oi)}
-                          className={`min-h-[32px] rounded-full px-2.5 text-[11.5px] font-extrabold transition-colors ${
-                            on ? 'bg-violet-500 text-white ring-2 ring-violet-300' : 'bg-white/10 text-slate-200 hover:bg-white/15'
+                          className={`min-h-[38px] rounded-full px-3 text-[13.5px] font-extrabold transition-colors ${
+                            on ? 'bg-violet-500 text-white ring-2 ring-violet-300' : 'bg-white text-slate-800 hover:bg-violet-100'
                           }`}
                         >
                           {o.text}
@@ -493,14 +496,16 @@ function PlanSim({ config, isChecked, onSelect }: Props & { config: W2AgentSimCo
                       );
                     })}
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
           )}
 
-          {phase === 'prompt' && (
+          {phase === 'prompt' && (safety || parts.every((_, gi) => picks[gi] != null)) && (
+            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
+            {!safety && <p className="mb-1 text-[13.5px] font-black text-amber-300">✉️ Your message is ready! Tap Send 👇</p>}
             <div className="flex items-end gap-1.5">
-              <div className={`min-h-[44px] min-w-0 flex-1 rounded-xl border px-2.5 py-1.5 text-[12px] font-bold leading-snug ${
+              <div className={`min-h-[44px] min-w-0 flex-1 rounded-xl border px-2.5 py-1.5 text-[13.5px] font-bold leading-snug ${
                 promptText ? 'border-violet-400/60 bg-white/5 text-white' : 'border-dashed border-white/20 text-slate-500'
               }`}>
                 {promptText || (safety ? '' : 'Your message to the agent shows here…')}
@@ -511,13 +516,14 @@ function PlanSim({ config, isChecked, onSelect }: Props & { config: W2AgentSimCo
                 onClick={send}
                 disabled={!promptText || locked}
                 aria-label="Send prompt"
-                className={`flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-xl ${
+                className={`flex h-[44px] shrink-0 items-center justify-center gap-1 rounded-xl px-3 text-[14px] font-black ${
                   promptText ? 'bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white shadow-[0_3px_0_#4c1d95]' : 'bg-white/10 text-slate-500'
                 }`}
               >
-                <Send className="h-5 w-5" />
+                Send <Send className="h-4 w-4" />
               </motion.button>
             </div>
+            </motion.div>
           )}
 
           {/* Chat */}

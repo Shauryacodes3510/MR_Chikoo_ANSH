@@ -105,7 +105,7 @@
         "promptTemplate": "Build {0} with {1} colours. The button should {2}",
         "promptParts": [
           {
-            "label": "1 · What should it build?",
+            "label": "1. What app should it build?",
             "options": [
               {
                 "text": "a cricket fan page 🏏",
@@ -134,7 +134,7 @@
             ]
           },
           {
-            "label": "2 · Which colours?",
+            "label": "2. Which colours?",
             "options": [
               {
                 "text": "dark neon 🌙",
@@ -166,7 +166,7 @@
             ]
           },
           {
-            "label": "3 · What should the button do?",
+            "label": "3. What should the button do?",
             "options": [
               {
                 "text": "say ❤️ Liked!",
