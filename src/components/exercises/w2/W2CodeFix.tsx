@@ -105,6 +105,11 @@ export default function W2CodeFix({ config, isChecked, onSelect }: Props) {
         <Target className="h-3.5 w-3.5 shrink-0 text-violet-500 dark:text-violet-300" />
         <p className="min-w-0 text-[12px] font-extrabold leading-tight text-violet-800 dark:text-violet-100">{config.goal}</p>
       </div>
+      {config.clue && !green && (
+        <p className="mb-2 flex items-center gap-1.5 rounded-xl bg-amber-400/15 px-3 py-1.5 text-[12px] font-extrabold leading-tight text-amber-800 ring-1 ring-amber-400/50 dark:text-amber-200">
+          <span>🔍</span>{config.clue}
+        </p>
+      )}
 
       {/* Editor */}
       <div className="rounded-2xl bg-[#111827] p-2 font-mono text-[11px] leading-[1.4] shadow-inner ring-1 ring-white/5">
@@ -130,7 +135,16 @@ export default function W2CodeFix({ config, isChecked, onSelect }: Props) {
               }`}
             >
               <span className={`shrink-0 rounded px-1 text-[9px] font-black ${st.pill}`}>{st.label}</span>
-              <span className={`min-w-0 flex-1 break-all ${isFix ? (green ? 'text-emerald-200' : 'text-red-200') : st.text}`}>{ln.code}</span>
+              <span className={`min-w-0 flex-1 break-all ${isFix ? (green ? 'text-emerald-200' : 'text-red-200') : st.text}`}>
+                {isFix && !green && config.badWord && ln.code.includes(config.badWord) ? (
+                  <>
+                    {ln.code.slice(0, ln.code.indexOf(config.badWord))}
+                    <span className="rounded bg-yellow-300/25 px-0.5 text-yellow-200 underline decoration-yellow-300 decoration-wavy decoration-2 underline-offset-[3px]">{config.badWord}</span>
+                    {ln.code.slice(ln.code.indexOf(config.badWord) + config.badWord.length)}
+                  </>
+                ) : ln.code}
+                {ln.note && <span className="block font-sans text-[10.5px] font-bold leading-tight text-slate-400">↳ {ln.note}</span>}
+              </span>
               {isFix && (
                 <span
                   className={`shrink-0 rounded-md px-1.5 py-0.5 font-sans text-[9px] font-black ${

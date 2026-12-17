@@ -25,6 +25,10 @@ export interface W2CodeFixConfig {
   correct: string;
   /** Shown after the first wrong pick. */
   hint?: string;
+  /** Shown from the start under the goal, e.g. "Look at how 'white' is spelled". */
+  clue?: string;
+  /** Part of the broken line to mark as the mistake (yellow wavy underline). */
+  badWord?: string;
   /** Wrong picks allowed before failing. Default 1 (second wrong pick = fail). */
   maxMisses?: number;
 }

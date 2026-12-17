@@ -2600,7 +2600,7 @@ export default function LessonSession({
                     <div className="absolute -left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 bg-sky-50/95 dark:bg-[#1d273b] border-b-2 border-l-2 border-sky-200 dark:border-sky-500/35 transform rotate-45" />
 
                     <div className="flex items-center justify-between gap-3 relative z-10">
-                      <h2 className="text-lg sm:text-xl md:text-2xl font-black text-slate-900 dark:text-white leading-snug tracking-tight text-left flex-1">
+                      <h2 className={`text-lg sm:text-xl md:text-2xl font-black text-slate-900 dark:text-white leading-snug tracking-tight text-left flex-1 ${String(lesson.id || '').startsWith('les_w4') ? 'whitespace-pre-line' : ''}`}>
                         {displayedQuestion}
                         {!isQuestionTypingComplete && (
                           <span className="inline-block w-1.5 h-5 bg-amber-500 rounded-full animate-pulse ml-0.5 shrink-0 align-middle" />

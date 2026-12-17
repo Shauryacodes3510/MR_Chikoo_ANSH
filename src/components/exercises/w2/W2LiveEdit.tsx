@@ -173,6 +173,21 @@ export default function W2LiveEdit({ config, isChecked, onSelect }: Props) {
         </div>
       )}
 
+      {/* Step-by-step help, so a beginner always knows the next tap. */}
+      {!locked && status !== 'pass' && (
+        <motion.div
+          key={openEdit === null ? 'step-tap' : 'step-pick'}
+          initial={{ opacity: 0, y: -4 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-2 flex items-center gap-2 rounded-xl bg-amber-400/15 px-3 py-2 text-[12.5px] font-extrabold leading-tight text-amber-800 ring-1 ring-amber-400/50 dark:text-amber-200"
+        >
+          <span className="text-base">{openEdit === null ? '👆' : '👇'}</span>
+          {openEdit === null
+            ? (changedAny ? 'The page changed! Now tap the next glowing word.' : 'Tap a glowing word in the code.')
+            : `Now pick a new ${edits[openEdit]?.label ?? 'value'} below.`}
+        </motion.div>
+      )}
+
       {/* Editor */}
       <motion.div
         key={`ed-${shakeKey}`}
@@ -184,15 +199,13 @@ export default function W2LiveEdit({ config, isChecked, onSelect }: Props) {
           <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
           <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
           <span className="h-2.5 w-2.5 rounded-full bg-green-400" />
-          {!locked && status === 'edit' && !changedAny && (
-            <span className="ml-auto font-sans text-[9.5px] font-bold text-slate-400">tap a glowing value ✏️</span>
-          )}
         </div>
         {lines0.map((ln, li) => {
           const st = KIND_STYLE[ln.kind];
           const tone = PILL_TONE[ln.kind];
           return (
-            <div key={li} className="flex items-center gap-2 rounded-lg px-1.5 py-[3px]">
+            <div key={li} className="rounded-lg px-1.5 py-[3px]">
+              <div className="flex items-center gap-2">
               <span className={`shrink-0 rounded px-1 text-[9px] font-black ${st.pill}`}>{st.label}</span>
               <span className={`min-w-0 flex-1 break-all ${st.text}`}>
                 {segs[li].map((s, si) =>
@@ -219,6 +232,8 @@ export default function W2LiveEdit({ config, isChecked, onSelect }: Props) {
                   ),
                 )}
               </span>
+              </div>
+              {ln.note && <p className="ml-[34px] mt-0.5 font-sans text-[10.5px] font-bold leading-tight text-slate-400">↳ {ln.note}</p>}
             </div>
           );
         })}

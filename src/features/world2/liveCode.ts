@@ -9,6 +9,8 @@ import type { W2CodeKind } from './pageKit';
 export interface LiveLine {
   kind: W2CodeKind;
   code: string;
+  /** Plain-English meaning shown under the line, e.g. "the heading's colour". */
+  note?: string;
 }
 
 export interface LiveBase {

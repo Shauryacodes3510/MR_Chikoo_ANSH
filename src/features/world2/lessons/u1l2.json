@@ -9,13 +9,39 @@
   "challenges": [
     {
       "id": "w4u1l2_s01",
+      "type": "visual_lesson_screen",
+      "xpValue": 5,
+      "difficulty": "easy",
+      "question": "",
+      "heading": "Code is just instructions",
+      "character": "Chikoo",
+      "dialogue": "",
+      "contentBody": "Every page is made of lines of code. Each line does ONE job. Let's read 3 easy ones:\n\n🔤 <h1>Hi!</h1>\nh1 means the heading, the big title. Hi! is the text you see.\n\n🎨 h1 { color: blue; }\nMakes the heading blue.\n\n🖼️ body { background: white; }\nbody is the whole page. This makes its background white.",
+      "visualLessonScreen": {
+        "badge": "LEVEL 1 · GET IT",
+        "quote": "",
+        "heading": "Code is just instructions",
+        "mediaUrl": "/w2/explain.webp",
+        "subheading": "",
+        "contentBody": "Every page is made of lines of code. Each line does ONE job. Let's read 3 easy ones:\n\n🔤 <h1>Hi!</h1>\nh1 means the heading, the big title. Hi! is the text you see.\n\n🎨 h1 { color: blue; }\nMakes the heading blue.\n\n🖼️ body { background: white; }\nbody is the whole page. This makes its background white.",
+        "quoteAuthor": "",
+        "highlightBox": "Change a word in the code and the page changes!",
+        "bottomMessage": ""
+      },
+      "explanation": {
+        "text": "Every page is made of lines of code. Each line does ONE job. Let's read 3 easy ones:\n\n🔤 <h1>Hi!</h1>\nh1 means the heading, the big title. Hi! is the text you see.\n\n🎨 h1 { color: blue; }\nMakes the heading blue.\n\n🖼️ body { background: white; }\nbody is the whole page. This makes its background white.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l2_s02",
       "type": "w2_live_edit",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "This page is made of 3 lines of code. Tap a highlighted word, pick a new value and watch the page change!",
+      "question": "Let's change the code!\nTap the glowing word blue and pick a new colour. Then do the same for white.",
       "liveEdit": {
         "levelTag": "LEVEL 1 · GET IT",
-        "goalText": "Change both colours",
         "base": {
           "html": "<div class=\"card\"><div class=\"otter\">🦦</div>%LINES%<p class=\"sub\">Welcome to my page</p></div>",
           "css": ".card{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box}.otter{font-size:64px}.sub{color:#64748b;font-size:14px}h1{margin:8px 0}"
@@ -23,15 +49,18 @@
         "lines": [
           {
             "kind": "html",
-            "code": "<h1>Hi, I am Chikoo!</h1>"
+            "code": "<h1>Hi, I am Chikoo!</h1>",
+            "note": "the heading (the big title) and its words"
           },
           {
             "kind": "css",
-            "code": "h1 { color: blue; }"
+            "code": "h1 { color: blue; }",
+            "note": "the heading's colour"
           },
           {
             "kind": "css",
-            "code": "body { background: white; }"
+            "code": "body { background: white; }",
+            "note": "the page's background colour"
           }
         ],
         "edits": [
@@ -50,7 +79,7 @@
           {
             "line": 2,
             "token": "white",
-            "label": "background",
+            "label": "background colour",
             "choices": [
               "white",
               "lightyellow",
@@ -61,31 +90,34 @@
         ]
       },
       "explanation": {
-        "text": "You just edited real code! Change one value and the page changes right away.",
+        "text": "You just edited real code! Change one word and the page changes right away.",
         "audioUrl": "",
         "audioDuration": 0
       }
     },
     {
-      "id": "w4u1l2_s02",
+      "id": "w4u1l2_s03",
       "type": "w2_code_peek",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "Read the code. Tap the line that sets the colour BEHIND everything on the page.",
+      "question": "Tap the line that sets the BACKGROUND colour of the page.",
       "codePeek": {
         "correctLine": 2,
         "lines": [
           {
             "kind": "html",
-            "code": "<h1>Hi, I am Chikoo!</h1>"
+            "code": "<h1>Hi, I am Chikoo!</h1>",
+            "note": "the heading (the big title) and its words"
           },
           {
             "kind": "css",
-            "code": "h1 { color: blue; }"
+            "code": "h1 { color: blue; }",
+            "note": "the heading's colour"
           },
           {
             "kind": "css",
-            "code": "body { background: white; }"
+            "code": "body { background: white; }",
+            "note": "the page's background colour"
           }
         ],
         "base": {
@@ -94,69 +126,25 @@
         }
       },
       "explanation": {
-        "text": "`body { background: ... }` paints the whole page. The `h1` line only colours the heading.",
-        "audioUrl": "",
-        "audioDuration": 0
-      }
-    },
-    {
-      "id": "w4u1l2_s03",
-      "type": "c1_multiple_choice",
-      "xpValue": 10,
-      "difficulty": "easy",
-      "question": "What will this line change?  h1 { color: red; }",
-      "options": [
-        "The heading turns red",
-        "The whole page turns red",
-        "The button starts working",
-        "Nothing, it is an HTML line"
-      ],
-      "correctAnswer": "The heading turns red",
-      "explanation": {
-        "text": "`h1` picks the heading and `color` sets its text colour. It is a CSS line, so it changes how the heading looks.",
+        "text": "body { background: white; } sets the page's background. The h1 line only colours the heading.",
         "audioUrl": "",
         "audioDuration": 0
       }
     },
     {
       "id": "w4u1l2_s04",
-      "type": "w2_code_fix",
-      "xpValue": 15,
+      "type": "c1_multiple_choice",
+      "xpValue": 10,
       "difficulty": "easy",
-      "question": "Uh oh, Chikoo's eyes are missing! One line has a mistake. Pick the fix.",
-      "codeFix": {
-        "levelTag": "LEVEL 2 · BUILD IT",
-        "goal": "Chikoo's eyes should be white",
-        "base": {
-          "html": "<div class=\"wrap\">%LINES%<div class=\"face\"><div class=\"eye\"><i></i></div><div class=\"eye\"><i></i></div><div class=\"nose\"></div></div></div>",
-          "css": ".wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;background:#e0f2fe}.face{width:150px;height:130px;border-radius:50% 50% 45% 45%;position:relative;background:#94a3b8}.eye{position:absolute;top:36px;width:40px;height:40px;border-radius:50%}.eye:first-child{left:26px}.eye:nth-child(2){right:26px}.eye i{position:absolute;width:16px;height:16px;border-radius:50%;background:#0f172a;top:12px;left:12px}.nose{position:absolute;bottom:28px;left:62px;width:26px;height:16px;border-radius:50%;background:#1e293b}h2{color:#0f172a;margin:0 0 14px}"
-        },
-        "lines": [
-          {
-            "kind": "html",
-            "code": "<h2>Meet Chikoo</h2>"
-          },
-          {
-            "kind": "css",
-            "code": ".face { background: #3b82f6; }"
-          },
-          {
-            "kind": "css",
-            "code": ".eye { background: whiet; }"
-          }
-        ],
-        "fixLine": 2,
-        "options": [
-          ".eye { colour: white; }",
-          ".eye { background: white; }",
-          ".eye { backgrund: white; }",
-          ".eye { background white; }"
-        ],
-        "correct": ".eye { background: white; }",
-        "hint": "Check the spelling of every word, and the : after background."
-      },
+      "question": "h1 means the heading (the big title).\nWhat does this line do?\n\nh1 { color: red; }",
+      "options": [
+        "Makes the heading red",
+        "Makes the whole page red",
+        "Makes the heading bigger"
+      ],
+      "correctAnswer": "Makes the heading red",
       "explanation": {
-        "text": "Computers are very exact. `whiet` is not a colour, so the browser ignored the whole line. One letter fixed it!",
+        "text": "h1 = the heading, color = its text colour, red = the new colour. So the heading turns red.",
         "audioUrl": "",
         "audioDuration": 0
       }
@@ -166,21 +154,22 @@
       "type": "w2_live_edit",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "Make the greeting yours: change the words and the size.",
+      "question": "Make the heading yours!\nTap Hello! to change the words, then tap 24px to change the size.",
       "liveEdit": {
         "base": {
           "html": "<div class=\"card\"><div class=\"otter\">🦦</div>%LINES%<p class=\"sub\">Welcome to my page</p></div>",
           "css": ".card{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box}.otter{font-size:64px}.sub{color:#64748b;font-size:14px}h1{margin:8px 0}"
         },
-        "goalText": "Change the words and the size",
         "lines": [
           {
             "kind": "html",
-            "code": "<h1>Hello!</h1>"
+            "code": "<h1>Hello!</h1>",
+            "note": "the heading's words"
           },
           {
             "kind": "css",
-            "code": "h1 { font-size: 24px; }"
+            "code": "h1 { font-size: 24px; }",
+            "note": "how big the heading is"
           }
         ],
         "edits": [
@@ -209,7 +198,7 @@
         ]
       },
       "explanation": {
-        "text": "The words live in HTML. The size lives in CSS. Two lines, two jobs.",
+        "text": "The words live in the h1 line. The size lives in font-size. Bigger number = bigger text.",
         "audioUrl": "",
         "audioDuration": 0
       }
@@ -219,16 +208,14 @@
       "type": "c2_fill_in_blank",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "To make the heading bigger, change  font-size: 16px  to  font-size: [BLANK]",
+      "question": "Bigger number = bigger text.\nTo make the heading BIG, change font-size to [BLANK]",
       "options": [
-        "40px",
-        "blue",
-        "bold",
-        "none"
+        "60px",
+        "5px"
       ],
-      "correctAnswer": "40px",
+      "correctAnswer": "60px",
       "explanation": {
-        "text": "Sizes are numbers with px (pixels). A bigger number means bigger text.",
+        "text": "60px is much bigger than 5px, so the heading gets big.",
         "audioUrl": "",
         "audioDuration": 0
       }
@@ -238,40 +225,40 @@
       "type": "w2_code_fix",
       "xpValue": 15,
       "difficulty": "easy",
-      "question": "Tap Hit! on the page. The score goes DOWN. Fix the JS line so it goes up.",
+      "question": "Uh oh! Chikoo's eyes should be white, but they are missing.\nThe word white is spelled wrong. Pick the line with the right spelling.",
       "codeFix": {
-        "goal": "Each tap should ADD 1 to the score",
+        "levelTag": "LEVEL 2 · BUILD IT",
+        "goal": "Make Chikoo's eyes white",
+        "clue": "Look at the yellow word. Is it spelled right?",
+        "badWord": "whiet",
         "base": {
-          "html": "<div class=\"box\"><div class=\"ball\">🏏</div><p id=\"s\">Score: 0</p><button id=\"b\">Hit!</button></div>",
-          "css": ".box{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#ecfccb}.ball{font-size:60px}#s{font-size:24px;font-weight:800;color:#14532d}button{font-size:18px;padding:12px 28px;border:0;border-radius:999px;background:#16a34a;color:#fff;font-weight:800}",
-          "js": "var score = 0; var b = document.getElementById('b'); var s = document.getElementById('s'); function show(){ s.textContent = 'Score: ' + score; }"
+          "html": "<div class=\"wrap\">%LINES%<div class=\"face\"><div class=\"eye\"><i></i></div><div class=\"eye\"><i></i></div><div class=\"nose\"></div></div></div>",
+          "css": ".wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;background:#e0f2fe}.face{width:150px;height:130px;border-radius:50% 50% 45% 45%;position:relative;background:#94a3b8}.eye{position:absolute;top:36px;width:40px;height:40px;border-radius:50%}.eye:first-child{left:26px}.eye:nth-child(2){right:26px}.eye i{position:absolute;width:16px;height:16px;border-radius:50%;background:#0f172a;top:12px;left:12px}.nose{position:absolute;bottom:28px;left:62px;width:26px;height:16px;border-radius:50%;background:#1e293b}h2{color:#0f172a;margin:0 0 14px}"
         },
         "lines": [
           {
-            "kind": "js",
-            "code": "b.onclick = () => {"
+            "kind": "css",
+            "code": ".face { background: #3b82f6; }",
+            "note": "Chikoo's face colour (blue)"
           },
           {
-            "kind": "js",
-            "code": "  score = score - 1;"
-          },
-          {
-            "kind": "js",
-            "code": "  show(); };"
+            "kind": "css",
+            "code": ".eye { background: whiet; }",
+            "note": "Chikoo's eye colour"
           }
         ],
         "fixLine": 1,
         "options": [
-          "  score = score - 1;",
-          "  score = score + 1;",
-          "  score = 1;",
-          "  score + 1;"
+          ".eye { background: white; }",
+          ".eye { background: wite; }",
+          ".eye { background: whitte; }"
         ],
-        "correct": "  score = score + 1;",
-        "hint": "Adding means plus (+). And the new number has to be saved back into score."
+        "correct": ".eye { background: white; }",
+        "hint": "w-h-i-t-e. Find the line with white spelled like that.",
+        "maxMisses": 2
       },
       "explanation": {
-        "text": "`score = score + 1` means: take the score, add 1, and save it. That is JS, the brain of the page.",
+        "text": "Computers are very exact. whiet is not a colour, so the browser skipped it. Fix one letter and it works!",
         "audioUrl": "",
         "audioDuration": 0
       }
@@ -281,27 +268,73 @@
       "type": "c9_true_false",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "A tiny typo, like whiet instead of white, can stop a whole line of code from working.",
+      "question": "One wrong letter, like whiet instead of white, can stop a line of code from working.",
       "options": [
         "True",
         "False"
       ],
       "correctAnswer": "true",
       "explanation": {
-        "text": "True! The browser can't guess what you meant, so it skips the line. That's why we read code carefully.",
+        "text": "True! The computer can't guess what you meant, so check spelling carefully.",
         "audioUrl": "",
         "audioDuration": 0
       }
     },
     {
       "id": "w4u1l2_s09",
+      "type": "w2_code_fix",
+      "xpValue": 15,
+      "difficulty": "easy",
+      "question": "The score goes DOWN when you tap Hit!\nIn code, - means minus and + means plus. Pick the line that ADDS 1.",
+      "codeFix": {
+        "goal": "Each tap should ADD 1 to the score",
+        "clue": "Look at the yellow sign. Minus takes away. We want plus.",
+        "badWord": "-",
+        "base": {
+          "html": "<div class=\"box\"><div class=\"ball\">🏏</div><p id=\"s\">Score: 0</p><button id=\"b\">Hit!</button></div>",
+          "css": ".box{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#ecfccb}.ball{font-size:60px}#s{font-size:24px;font-weight:800;color:#14532d}button{font-size:18px;padding:12px 28px;border:0;border-radius:999px;background:#16a34a;color:#fff;font-weight:800}",
+          "js": "var score = 0; var b = document.getElementById('b'); var s = document.getElementById('s'); function show(){ s.textContent = 'Score: ' + score; }"
+        },
+        "lines": [
+          {
+            "kind": "js",
+            "code": "b.onclick = () => {",
+            "note": "when Hit! is tapped..."
+          },
+          {
+            "kind": "js",
+            "code": "  score = score - 1;",
+            "note": "...change the score..."
+          },
+          {
+            "kind": "js",
+            "code": "  show(); };",
+            "note": "...and show the new score"
+          }
+        ],
+        "fixLine": 1,
+        "options": [
+          "  score = score + 1;",
+          "  score = score - 1;"
+        ],
+        "correct": "  score = score + 1;",
+        "hint": "We want to add, so pick the + line."
+      },
+      "explanation": {
+        "text": "score = score + 1 means: take the score and add 1. That's JS, the brain of the page.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l2_s10",
       "type": "w2_live_edit",
       "xpValue": 20,
       "difficulty": "medium",
-      "question": "Challenge! Turn on dark mode by changing only 2 values. Then press Run.",
+      "question": "Challenge! Turn on night mode.\nMake the background black and the heading white. Then tap Run.",
       "liveEdit": {
         "levelTag": "LEVEL 3 · CHALLENGE",
-        "goalText": "Dark background + light heading",
+        "goalText": "Background: black  ·  Heading: white",
         "base": {
           "html": "<div class=\"p\">%LINES%<p>Dark mode is easy on your eyes at night.</p></div>",
           "css": ".p{padding:48px 18px;text-align:center}p{color:#94a3b8;font-size:15px}h1{font-size:30px}"
@@ -309,26 +342,28 @@
         "lines": [
           {
             "kind": "html",
-            "code": "<h1>Night Mode</h1>"
+            "code": "<h1>Night Mode</h1>",
+            "note": "the heading"
           },
           {
             "kind": "css",
-            "code": "body { background: white; }"
+            "code": "body { background: white; }",
+            "note": "the page's background colour"
           },
           {
             "kind": "css",
-            "code": "h1 { color: black; }"
+            "code": "h1 { color: black; }",
+            "note": "the heading's colour"
           }
         ],
         "edits": [
           {
             "line": 1,
             "token": "white",
-            "label": "background",
+            "label": "background colour",
             "choices": [
               "white",
               "black",
-              "#0f172a",
               "yellow"
             ]
           },
@@ -339,7 +374,6 @@
             "choices": [
               "black",
               "white",
-              "navy",
               "gray"
             ]
           }
@@ -348,8 +382,7 @@
           {
             "line": 1,
             "anyOf": [
-              "black",
-              "#0f172a"
+              "black"
             ]
           },
           {
@@ -359,44 +392,43 @@
             ]
           }
         ],
-        "hint": "Dark mode = a dark background AND light text, so you can still read it.",
-        "maxMisses": 1
+        "hint": "Background black, heading white. Check both glowing words.",
+        "maxMisses": 2
       },
       "explanation": {
-        "text": "Dark mode is just two CSS values: a dark background and light text.",
-        "audioUrl": "",
-        "audioDuration": 0
-      }
-    },
-    {
-      "id": "w4u1l2_s10",
-      "type": "c1_multiple_choice",
-      "xpValue": 10,
-      "difficulty": "easy",
-      "question": "Predict before you run:  button { border-radius: 50px; }  What happens?",
-      "options": [
-        "The button gets round corners",
-        "The button gets 50 px bigger",
-        "The button turns blue",
-        "The button stops working"
-      ],
-      "correctAnswer": "The button gets round corners",
-      "explanation": {
-        "text": "`border-radius` rounds the corners. A big number like 50px makes a pill-shaped button.",
+        "text": "Night mode is just two colours: a dark background and light text, so you can still read it.",
         "audioUrl": "",
         "audioDuration": 0
       }
     },
     {
       "id": "w4u1l2_s11",
+      "type": "c1_multiple_choice",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "Which line changes the WORDS on the page?",
+      "options": [
+        "<h1>Hello!</h1>",
+        "h1 { color: red; }",
+        "body { background: pink; }"
+      ],
+      "correctAnswer": "<h1>Hello!</h1>",
+      "explanation": {
+        "text": "The words are inside <h1> ... </h1>. The other two lines only change colours.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l2_s12",
       "type": "c4_concept_matcher",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "Match each line of CSS to what it changes.",
+      "question": "Match each piece of code to what it changes.",
       "pairs": [
         {
           "left": "color: red",
-          "right": "The colour of the text"
+          "right": "The text colour"
         },
         {
           "left": "font-size: 40px",
@@ -404,21 +436,21 @@
         },
         {
           "left": "background: black",
-          "right": "The colour behind everything"
+          "right": "The page's background colour"
         }
       ],
       "explanation": {
-        "text": "Each CSS property has one job: colour, size or background.",
+        "text": "Each piece has one job: colour, size or background.",
         "audioUrl": "",
         "audioDuration": 0
       }
     },
     {
-      "id": "w4u1l2_s12",
+      "id": "w4u1l2_s13",
       "type": "w2_robot_boot",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "You hacked real code! Power on Chikoo's next upgrade.",
+      "question": "You changed real code! Power on Chikoo's next upgrade.",
       "robotBoot": {
         "part": "face",
         "step": 2,
