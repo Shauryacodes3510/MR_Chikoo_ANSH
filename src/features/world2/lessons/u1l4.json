@@ -13,23 +13,23 @@
       "xpValue": 5,
       "difficulty": "easy",
       "question": "",
-      "heading": "Image prompts",
+      "heading": "AI can draw logos! 🎨",
       "character": "Chikoo",
       "dialogue": "",
-      "contentBody": "AI can draw logos too! Tell it:\n\n🦦 Subject: what to draw\n🖌️ Style: cartoon, 3D, pixel or flat\n🎨 Colour: which colours",
+      "contentBody": "Tell it 3 things:\n\n🦦 What: an otter\n🖌️ Style: cartoon, 3D, pixel or flat\n🎨 Colour: purple",
       "visualLessonScreen": {
         "badge": "LEVEL 1 · GET IT",
         "quote": "",
-        "heading": "Image prompts",
+        "heading": "AI can draw logos! 🎨",
         "mediaUrl": "/w2/explain.webp",
         "subheading": "",
-        "contentBody": "AI can draw logos too! Tell it:\n\n🦦 Subject: what to draw\n🖌️ Style: cartoon, 3D, pixel or flat\n🎨 Colour: which colours",
+        "contentBody": "Tell it 3 things:\n\n🦦 What: an otter\n🖌️ Style: cartoon, 3D, pixel or flat\n🎨 Colour: purple",
         "quoteAuthor": "",
-        "highlightBox": "Subject + Style + Colour",
+        "highlightBox": "What + Style + Colour = your logo",
         "bottomMessage": ""
       },
       "explanation": {
-        "text": "AI can draw logos too! Tell it:\n\n🦦 Subject: what to draw\n🖌️ Style: cartoon, 3D, pixel or flat\n🎨 Colour: which colours",
+        "text": "Tell it 3 things:\n\n🦦 What: an otter\n🖌️ Style: cartoon, 3D, pixel or flat\n🎨 Colour: purple",
         "audioUrl": "",
         "audioDuration": 0
       }
@@ -55,15 +55,15 @@
       "type": "c1_multiple_choice",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "\"a pixel-art rocket logo, orange\"\nWhich word is the STYLE?",
+      "question": "Which one is a STYLE?",
       "options": [
-        "pixel-art",
-        "rocket",
-        "orange"
+        "Pixel",
+        "Rocket",
+        "Orange"
       ],
-      "correctAnswer": "pixel-art",
+      "correctAnswer": "Pixel",
       "explanation": {
-        "text": "Rocket is the subject, orange is the colour, centred is the layout. Pixel-art is the style.",
+        "text": "Rocket is WHAT you draw, orange is the colour. Pixel is HOW it's drawn: the style.",
         "audioUrl": "",
         "audioDuration": 0
       }
@@ -95,58 +95,34 @@
       "type": "c7_sequence_builder",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "Order the quiz app screens!",
+      "question": "Put the quiz app screens in order! 🧩",
       "steps": [
         {
-          "id": "s1",
-          "text": "Sign up"
+          "id": "t0",
+          "text": "🏠 Home"
         },
         {
-          "id": "s2",
-          "text": "Pick a quiz"
+          "id": "t1",
+          "text": "❓ Questions"
         },
         {
-          "id": "s3",
-          "text": "Answer questions"
-        },
-        {
-          "id": "s4",
-          "text": "See your score"
+          "id": "t2",
+          "text": "🏆 Your score"
         }
       ],
       "correctOrder": [
-        "s1",
-        "s2",
-        "s3",
-        "s4"
+        "t0",
+        "t1",
+        "t2"
       ],
       "explanation": {
-        "text": "A user flow is the path through your app. Planning it first means no screen gets forgotten.",
+        "text": "First you open the app, then you answer, then you see your score!",
         "audioUrl": "",
         "audioDuration": 0
       }
     },
     {
       "id": "w4u1l4_s06",
-      "type": "c1_multiple_choice",
-      "xpValue": 10,
-      "difficulty": "easy",
-      "question": "Why draw a mockup first?",
-      "options": [
-        "To find problems before building the wrong thing",
-        "Because the AI can't build without one",
-        "To make the app slower",
-        "Mockups are only for big companies"
-      ],
-      "correctAnswer": "To find problems before building the wrong thing",
-      "explanation": {
-        "text": "Fixing a drawing takes seconds. Fixing a finished app takes hours.",
-        "audioUrl": "",
-        "audioDuration": 0
-      }
-    },
-    {
-      "id": "w4u1l4_s07",
       "type": "w2_spot_problems",
       "xpValue": 20,
       "difficulty": "medium",
@@ -181,28 +157,28 @@
       }
     },
     {
-      "id": "w4u1l4_s08",
+      "id": "w4u1l4_s07",
       "type": "c9_true_false",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "Icons in one set should all look different.",
+      "question": "Tiny text is easy to read on a phone.",
       "options": [
         "True",
         "False"
       ],
       "correctAnswer": "false",
       "explanation": {
-        "text": "False. A set looks professional when every icon keeps the same style and colours. Only the subject changes.",
+        "text": "False! Tiny text is hard to read. Make it big and clear.",
         "audioUrl": "",
         "audioDuration": 0
       }
     },
     {
-      "id": "w4u1l4_s09",
+      "id": "w4u1l4_s08",
       "type": "w2_logo_maker",
       "xpValue": 15,
-      "difficulty": "medium",
-      "question": "Make its twin icon! 🚀",
+      "difficulty": "easy",
+      "question": "Copy this one too! 🚀",
       "logoMaker": {
         "mode": "match",
         "target": {
@@ -213,62 +189,39 @@
         "maxTries": 3
       },
       "explanation": {
-        "text": "Flat, green, rocket. Keep the style and colour words the same and your icons look like one family.",
+        "text": "A green rocket in the Flat style. One word changes the whole picture!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l4_s09",
+      "type": "c4_concept_matcher",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "Match the words!",
+      "pairs": [
+        {
+          "left": "Logo",
+          "right": "Your app's symbol"
+        },
+        {
+          "left": "Mockup",
+          "right": "A drawing of a screen"
+        },
+        {
+          "left": "Avatar",
+          "right": "Your profile picture"
+        }
+      ],
+      "explanation": {
+        "text": "Logo = symbol, Mockup = drawing of a screen, Avatar = profile picture.",
         "audioUrl": "",
         "audioDuration": 0
       }
     },
     {
       "id": "w4u1l4_s10",
-      "type": "c4_concept_matcher",
-      "xpValue": 10,
-      "difficulty": "easy",
-      "question": "Match the design words!",
-      "pairs": [
-        {
-          "left": "Logo",
-          "right": "A small symbol for your app"
-        },
-        {
-          "left": "Avatar",
-          "right": "A picture that stands for a person or character"
-        },
-        {
-          "left": "Mockup",
-          "right": "A drawing of a screen before it's built"
-        },
-        {
-          "left": "User flow",
-          "right": "The order of the screens"
-        }
-      ],
-      "explanation": {
-        "text": "Designers use these 4 tools before anyone writes code.",
-        "audioUrl": "",
-        "audioDuration": 0
-      }
-    },
-    {
-      "id": "w4u1l4_s11",
-      "type": "c1_multiple_choice",
-      "xpValue": 10,
-      "difficulty": "easy",
-      "question": "10 icons, one look. How?",
-      "options": [
-        "Keep the same style and colour words in every prompt",
-        "Use a totally new prompt each time",
-        "Ask for 'nice icons'",
-        "Make every icon a different colour"
-      ],
-      "correctAnswer": "Keep the same style and colour words in every prompt",
-      "explanation": {
-        "text": "Change only the subject. Same style + same colours = one family of icons.",
-        "audioUrl": "",
-        "audioDuration": 0
-      }
-    },
-    {
-      "id": "w4u1l4_s12",
       "type": "w2_robot_boot",
       "xpValue": 10,
       "difficulty": "easy",

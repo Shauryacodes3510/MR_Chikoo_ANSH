@@ -13,52 +13,33 @@
       "xpValue": 5,
       "difficulty": "easy",
       "question": "",
-      "heading": "Design → real page",
+      "heading": "Drawing → real app ✏️➡️📱",
       "character": "Chikoo",
       "dialogue": "",
-      "contentBody": "A mockup is a drawing of your screen.\n\n1️⃣ Describe it exactly\n2️⃣ Let AI build it\n3️⃣ Compare side by side\n4️⃣ Fix ONE thing at a time",
+      "contentBody": "A mockup is a drawing of your app.\nAI turns it into a real page!\n\nIf something looks different, tell the AI EXACTLY what to change.",
       "visualLessonScreen": {
         "badge": "LEVEL 1 · GET IT",
         "quote": "",
-        "heading": "Design → real page",
+        "heading": "Drawing → real app ✏️➡️📱",
         "mediaUrl": "/w2/explain.webp",
         "subheading": "",
-        "contentBody": "A mockup is a drawing of your screen.\n\n1️⃣ Describe it exactly\n2️⃣ Let AI build it\n3️⃣ Compare side by side\n4️⃣ Fix ONE thing at a time",
+        "contentBody": "A mockup is a drawing of your app.\nAI turns it into a real page!\n\nIf something looks different, tell the AI EXACTLY what to change.",
         "quoteAuthor": "",
-        "highlightBox": "Say exactly what to change",
+        "highlightBox": "Exact words = exact fixes",
         "bottomMessage": ""
       },
       "explanation": {
-        "text": "A mockup is a drawing of your screen.\n\n1️⃣ Describe it exactly\n2️⃣ Let AI build it\n3️⃣ Compare side by side\n4️⃣ Fix ONE thing at a time",
+        "text": "A mockup is a drawing of your app.\nAI turns it into a real page!\n\nIf something looks different, tell the AI EXACTLY what to change.",
         "audioUrl": "",
         "audioDuration": 0
       }
     },
     {
       "id": "w4u1l5_s02",
-      "type": "c1_multiple_choice",
-      "xpValue": 10,
-      "difficulty": "easy",
-      "question": "Best prompt for this design?\n🟩 big header · 4-card grid · round button",
-      "options": [
-        "A big green header, 4 cards in a 2-column grid, a round orange button",
-        "A nice colourful page with some cards",
-        "Copy my design",
-        "A green page"
-      ],
-      "correctAnswer": "A big green header, 4 cards in a 2-column grid, a round orange button",
-      "explanation": {
-        "text": "It names the layout, the sizes and the colours, so the AI can build it right the first time.",
-        "audioUrl": "",
-        "audioDuration": 0
-      }
-    },
-    {
-      "id": "w4u1l5_s03",
       "type": "w2_mockup_match",
       "xpValue": 15,
       "difficulty": "easy",
-      "question": "Bring the design to life! ⚡",
+      "question": "Bring the drawing to life! ⚡",
       "mockupMatch": {
         "levelTag": "LEVEL 2 · BUILD IT",
         "mode": "build",
@@ -80,26 +61,24 @@
       }
     },
     {
-      "id": "w4u1l5_s04",
+      "id": "w4u1l5_s03",
       "type": "c1_multiple_choice",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "Only the button colour should change. Best prompt?",
+      "question": "Which prompt is clearer?",
       "options": [
-        "Change ONLY the button colour to orange. Keep everything else.",
-        "Make the button better",
-        "Redo the page with orange",
-        "Change the colours"
+        "Make the header bigger",
+        "Make it better"
       ],
-      "correctAnswer": "Change ONLY the button colour to orange. Keep everything else.",
+      "correctAnswer": "Make the header bigger",
       "explanation": {
-        "text": "Saying ONLY and 'keep everything else' stops the AI from changing things you liked.",
+        "text": "\"Better\" makes the AI guess. \"Header bigger\" says exactly what to change.",
         "audioUrl": "",
         "audioDuration": 0
       }
     },
     {
-      "id": "w4u1l5_s05",
+      "id": "w4u1l5_s04",
       "type": "w2_mockup_match",
       "xpValue": 15,
       "difficulty": "easy",
@@ -161,41 +140,24 @@
       }
     },
     {
-      "id": "w4u1l5_s06",
+      "id": "w4u1l5_s05",
       "type": "c9_true_false",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "\"Make it nicer\" is a good fix-up prompt.",
+      "question": "\"Make it nicer\" tells the AI exactly what to fix.",
       "options": [
         "True",
         "False"
       ],
       "correctAnswer": "false",
       "explanation": {
-        "text": "False. The AI has to guess what 'nicer' means and may change things you liked.",
+        "text": "False! Nicer how? Say what to change: the colour, the size, the button…",
         "audioUrl": "",
         "audioDuration": 0
       }
     },
     {
-      "id": "w4u1l5_s07",
-      "type": "c2_fill_in_blank",
-      "xpValue": 10,
-      "difficulty": "easy",
-      "question": "Fix [BLANK] thing at a time.",
-      "options": [
-        "one",
-        "every"
-      ],
-      "correctAnswer": "one",
-      "explanation": {
-        "text": "One change at a time, so you can see exactly what happened and undo it if needed.",
-        "audioUrl": "",
-        "audioDuration": 0
-      }
-    },
-    {
-      "id": "w4u1l5_s08",
+      "id": "w4u1l5_s06",
       "type": "w2_mockup_match",
       "xpValue": 20,
       "difficulty": "medium",
@@ -264,84 +226,38 @@
       }
     },
     {
-      "id": "w4u1l5_s09",
-      "type": "c1_multiple_choice",
-      "xpValue": 10,
-      "difficulty": "easy",
-      "question": "Oops! The AI changed your title too. Now what?",
-      "options": [
-        "Undo, then ask: change only the colours, keep the title",
-        "Give up and start again",
-        "Keep it, the AI knows best",
-        "Ask it to 'fix everything'"
-      ],
-      "correctAnswer": "Undo, then ask: change only the colours, keep the title",
-      "explanation": {
-        "text": "You are the boss of the AI. Undo and say exactly what to keep.",
-        "audioUrl": "",
-        "audioDuration": 0
-      }
-    },
-    {
-      "id": "w4u1l5_s10",
+      "id": "w4u1l5_s07",
       "type": "c7_sequence_builder",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "Order the steps!",
+      "question": "Put the steps in order!",
       "steps": [
         {
-          "id": "a",
-          "text": "Draw the mockup"
+          "id": "t0",
+          "text": "✏️ Draw it"
         },
         {
-          "id": "b",
-          "text": "Describe it exactly"
+          "id": "t1",
+          "text": "🤖 AI builds it"
         },
         {
-          "id": "c",
-          "text": "Let the AI build it"
-        },
-        {
-          "id": "d",
-          "text": "Compare side by side"
-        },
-        {
-          "id": "e",
-          "text": "Fix one thing at a time"
+          "id": "t2",
+          "text": "🔧 Fix one thing"
         }
       ],
       "correctOrder": [
-        "a",
-        "b",
-        "c",
-        "d",
-        "e"
+        "t0",
+        "t1",
+        "t2"
       ],
       "explanation": {
-        "text": "Design, describe, build, compare, fix. Builders repeat the last two until it matches.",
+        "text": "Draw, build, fix. Then fix again until it matches!",
         "audioUrl": "",
         "audioDuration": 0
       }
     },
     {
-      "id": "w4u1l5_s11",
-      "type": "c9_true_false",
-      "xpValue": 10,
-      "difficulty": "easy",
-      "question": "Side by side, differences are easy to spot.",
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "true",
-      "explanation": {
-        "text": "True! Side by side, differences jump out.",
-        "audioUrl": "",
-        "audioDuration": 0
-      }
-    },
-    {
-      "id": "w4u1l5_s12",
+      "id": "w4u1l5_s08",
       "type": "w2_robot_boot",
       "xpValue": 10,
       "difficulty": "easy",

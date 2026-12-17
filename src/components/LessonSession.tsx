@@ -107,8 +107,9 @@ import W2PromptFix from './exercises/w2/W2PromptFix';
 import W2LogoMaker from './exercises/w2/W2LogoMaker';
 import W2SpotProblems from './exercises/w2/W2SpotProblems';
 import W2MockupMatch from './exercises/w2/W2MockupMatch';
+import W2PromptWrite from './exercises/w2/W2PromptWrite';
 /** World 2 screens: each reports `true` (or false) itself once the kid finishes it. */
-const W2_SELF_CHECK_TYPES = ['w2_page_builder', 'w2_layer_reveal', 'w2_code_peek', 'w2_robot_boot', 'w2_code_fix', 'w2_live_edit', 'w2_prompt_ladder', 'w2_prompt_fix', 'w2_logo_maker', 'w2_spot_problems', 'w2_mockup_match'];
+const W2_SELF_CHECK_TYPES = ['w2_page_builder', 'w2_layer_reveal', 'w2_code_peek', 'w2_robot_boot', 'w2_code_fix', 'w2_live_edit', 'w2_prompt_ladder', 'w2_prompt_fix', 'w2_logo_maker', 'w2_spot_problems', 'w2_mockup_match', 'w2_prompt_write'];
 import { generateAdaptiveSession, UserPerformance } from '../lib/sessionGenerator';
 import { soundManager, enterFullscreen, exitFullscreen, isStorylineLesson } from '../lib/sounds';
 import ChikooExplanationOverlay from './ChikooExplanationOverlay';
@@ -1117,6 +1118,7 @@ export default function LessonSession({
       case 'w2_logo_maker':
       case 'w2_spot_problems':
       case 'w2_mockup_match':
+      case 'w2_prompt_write':
         correct = optionToUse === true;
         break;
       case 'c5_bucket_sort':
@@ -1975,6 +1977,8 @@ export default function LessonSession({
         return <W2SpotProblems key={currentChallenge.id} config={(currentChallenge as any).spotProblems} isChecked={isChecked} onSelect={handleSelect} />;
       case 'w2_mockup_match':
         return <W2MockupMatch key={currentChallenge.id} config={(currentChallenge as any).mockupMatch} isChecked={isChecked} onSelect={handleSelect} />;
+      case 'w2_prompt_write':
+        return <W2PromptWrite key={currentChallenge.id} config={(currentChallenge as any).promptWrite} isChecked={isChecked} onSelect={handleSelect} />;
       case 'content_screen':
       case 'visual_lesson_screen': {
         return null;

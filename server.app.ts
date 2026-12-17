@@ -3,6 +3,7 @@ import { registerPaymentRoutes } from "./server_payments";
 import { registerGooglePlayRoutes } from "./server_google_play";
 import { registerAccountRoutes } from "./server_account";
 import { registerInvitationRoutes } from "./server_invitations";
+import { registerW2Routes } from "./server_w2";
 import crypto from "crypto";
 import path from "path";
 import fs from "fs";
@@ -449,6 +450,9 @@ async function startServer() {
 
   // Hierarchy invitations: create (+ email via Resend) and revoke (see server_invitations.ts)
   registerInvitationRoutes(app);
+
+  // World 2: AI rating of a kid's own builder prompt (see server_w2.ts)
+  registerW2Routes(app, checkAiRateLimitAndAuth);
 
   // Admin route protection middleware
   app.use("/api/admin", async (req, res, next) => {

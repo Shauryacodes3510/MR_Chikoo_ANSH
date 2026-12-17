@@ -154,7 +154,7 @@
       "type": "w2_live_edit",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "Say hi your way! 👋",
+      "question": "Change the words and make them BIG! 👋",
       "liveEdit": {
         "base": {
           "html": "<div class=\"card\"><div class=\"otter\">🦦</div>%LINES%<p class=\"sub\">Welcome to my page</p></div>",
@@ -329,7 +329,7 @@
       "type": "w2_live_edit",
       "xpValue": 20,
       "difficulty": "medium",
-      "question": "Night mode, ON! 🌙",
+      "question": "Night mode! 🌙\nBlack background needs white text.",
       "liveEdit": {
         "levelTag": "LEVEL 3 · CHALLENGE",
         "goalText": "Background: black  ·  Heading: white",
@@ -390,7 +390,7 @@
             ]
           }
         ],
-        "hint": "Dark background, light words. Check both!",
+        "hint": "Black background needs white text!",
         "maxMisses": 2
       },
       "explanation": {
