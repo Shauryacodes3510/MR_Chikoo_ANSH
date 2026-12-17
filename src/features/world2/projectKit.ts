@@ -8,7 +8,7 @@
  * Every kid string is escaped (HTML) or embedded as safe JSON and written with textContent.
  */
 
-export type W2Template = 'quiz' | 'fan' | 'card' | 'tap' | 'me';
+export type W2Template = 'quiz' | 'fan' | 'card' | 'tap' | 'me' | 'home';
 
 export interface W2Maker { name: string; age: string; hobby: string; dream: string }
 
@@ -20,6 +20,23 @@ export interface W2FanContent { who: string; facts: string[] }
 export interface W2CardContent { to: string; message: string }
 export interface W2TapContent { hero: string; seconds: number; target: number }
 export interface W2MeContent { loves: string[] }
+
+/** Lesson 1.10 boss "Chikoo's Home": a multi-section page about Chikoo + 1 interactive feature. */
+export type W2HomePurpose = 'fan' | 'study' | 'game' | 'diary';
+export type W2HomeSection = 'about' | 'favs' | 'facts' | 'quiz' | 'tap' | 'emojis' | 'hi';
+export type W2HomeFeature = 'pet' | 'mood' | 'dance' | 'joke';
+export interface W2HomeContent {
+  purpose: W2HomePurpose | '';
+  /** Exactly 3 when ready (kid's order = tab order). */
+  sections: W2HomeSection[];
+  tagline: string;
+  feature: W2HomeFeature | '';
+  about: string;
+  favs: string[];
+  facts: string[];
+  quiz: W2QuizQ;
+  emojis: string[];
+}
 
 export interface W2ProjectData {
   template: W2Template;
@@ -39,13 +56,41 @@ export interface W2ProjectData {
 /* Catalogue                                                           */
 /* ------------------------------------------------------------------ */
 
-export const TEMPLATES: { id: W2Template; emoji: string; label: string; blurb: string; sticker: string }[] = [
+/** `bossOnly` templates are built in their own lesson (1.10) and are hidden from the 1.8 picker. */
+export const TEMPLATES: { id: W2Template; emoji: string; label: string; blurb: string; sticker: string; bossOnly?: boolean }[] = [
   { id: 'quiz', emoji: '🧠', label: 'Quiz App', blurb: 'Up to 5 questions. Your 1.6 question comes first!', sticker: '🧠' },
   { id: 'fan', emoji: '🐶', label: 'Fan / Pet Page', blurb: 'Your pet, hero or sport + 3 fun facts + a ❤️ button', sticker: '🐶' },
   { id: 'card', emoji: '🎂', label: 'Greeting Card', blurb: 'A message for someone. Tap → confetti!', sticker: '🎂' },
   { id: 'tap', emoji: '🎮', label: 'Tap Game', blurb: 'Pick a hero, a timer and a target score', sticker: '🎮' },
   { id: 'me', emoji: '🌟', label: 'All About Me', blurb: '3 things you love (no secrets!)', sticker: '🌟' },
+  { id: 'home', emoji: '🏠', label: "Chikoo's Home", blurb: "Chikoo's own site: 3 sections + 1 fun feature", sticker: '🦦', bossOnly: true },
 ];
+
+export const HOME_PURPOSES: { id: W2HomePurpose; emoji: string; label: string }[] = [
+  { id: 'fan', emoji: '💙', label: 'Fan club' },
+  { id: 'study', emoji: '📚', label: 'Study buddy' },
+  { id: 'game', emoji: '🎮', label: 'Game zone' },
+  { id: 'diary', emoji: '📔', label: 'Diary' },
+];
+
+export const HOME_SECTIONS: { id: W2HomeSection; emoji: string; label: string; blurb: string }[] = [
+  { id: 'about', emoji: '🦦', label: 'About Chikoo', blurb: 'Who is Chikoo?' },
+  { id: 'favs', emoji: '⭐', label: 'Favourites', blurb: "3 things Chikoo loves" },
+  { id: 'facts', emoji: '💡', label: 'Fun Facts', blurb: '3 cool facts' },
+  { id: 'quiz', emoji: '🧠', label: 'Mini Quiz', blurb: '1 question' },
+  { id: 'tap', emoji: '🎮', label: 'Tap Game', blurb: 'Catch Chikoo!' },
+  { id: 'emojis', emoji: '🖼️', label: 'Emoji Gallery', blurb: 'Pick 3-6 emojis' },
+  { id: 'hi', emoji: '👋', label: 'Say Hi', blurb: 'A wave button' },
+];
+
+export const HOME_FEATURES: { id: W2HomeFeature; emoji: string; label: string; blurb: string }[] = [
+  { id: 'pet', emoji: '🤚', label: 'Pet Chikoo', blurb: 'He reacts + a pet counter' },
+  { id: 'mood', emoji: '😊', label: 'Mood switcher', blurb: 'Tap a mood, Chikoo changes' },
+  { id: 'dance', emoji: '💃', label: 'Dance button', blurb: 'Chikoo spins + confetti' },
+  { id: 'joke', emoji: '😂', label: 'Joke button', blurb: 'Chikoo tells jokes' },
+];
+
+export const HOME_EMOJIS: string[] = ['🦦', '💙', '🎧', '🎒', '🐟', '🌊', '⭐', '🚀', '🎮', '🍕', '🌈', '🤖', '📚', '⚽', '🎨', '🔥'];
 
 export const THEMES: { id: string; label: string; bg: string; card: string; accent: string; text: string }[] = [
   { id: 'sunny', label: 'Sunny ☀️', bg: '#fef3c7', card: '#ffffff', accent: '#f97316', text: '#78350f' },
@@ -89,6 +134,11 @@ export const LIMITS = {
   maxQuestions: 5,
   facts: 3,
   loves: 3,
+  tagline: 50,
+  about: 120,
+  fav: 30,
+  minEmojis: 3,
+  maxEmojis: 6,
   seconds: [10, 60] as [number, number],
   target: [5, 100] as [number, number],
 };
@@ -138,6 +188,14 @@ export function fontOf(id: string) {
 export function templateOf(id: W2Template) {
   return TEMPLATES.find(t => t.id === id) ?? TEMPLATES[0];
 }
+/** Title shown when the kid has not typed one yet. */
+export function fallbackTitle(id: W2Template): string {
+  return id === 'home' ? "Chikoo's Home 🏠" : `My ${templateOf(id).label}`;
+}
+
+const HOME_SECTION_IDS = HOME_SECTIONS.map(s => s.id) as string[];
+const HOME_PURPOSE_IDS = HOME_PURPOSES.map(s => s.id) as string[];
+const HOME_FEATURE_IDS = HOME_FEATURES.map(s => s.id) as string[];
 
 /* ------------------------------------------------------------------ */
 /* Defaults + sanitising                                               */
@@ -150,6 +208,10 @@ export function defaultContent(template: W2Template): Record<string, any> {
     case 'card': return { to: '', message: '' } satisfies W2CardContent;
     case 'tap': return { hero: HEROES[0], seconds: 20, target: 15 } satisfies W2TapContent;
     case 'me': return { loves: ['', '', ''] } satisfies W2MeContent;
+    case 'home': return {
+      purpose: '', sections: [], tagline: '', feature: '', about: '',
+      favs: ['', '', ''], facts: ['', '', ''], quiz: { q: '', a: '', w: '' }, emojis: [],
+    } satisfies W2HomeContent;
   }
 }
 
@@ -194,6 +256,33 @@ function sanitizeContent(template: W2Template, raw: any): Record<string, any> {
     case 'me': {
       const l = Array.isArray(c.loves) ? c.loves : [];
       return { loves: [0, 1, 2].map(i => cleanText(l[i], LIMITS.love)) };
+    }
+    case 'home': {
+      const secs = (Array.isArray(c.sections) ? c.sections : [])
+        .filter((s: unknown, i: number, a: unknown[]) => typeof s === 'string' && HOME_SECTION_IDS.includes(s) && a.indexOf(s) === i)
+        .slice(0, 3) as W2HomeSection[];
+      const has = (s: W2HomeSection) => secs.includes(s);
+      const favs = Array.isArray(c.favs) ? c.favs : [];
+      const facts = Array.isArray(c.facts) ? c.facts : [];
+      const q = c.quiz && typeof c.quiz === 'object' ? c.quiz : {};
+      const em = (Array.isArray(c.emojis) ? c.emojis : [])
+        .filter((e: unknown, i: number, a: unknown[]) => typeof e === 'string' && HOME_EMOJIS.includes(e) && a.indexOf(e) === i)
+        .slice(0, LIMITS.maxEmojis);
+      // Only the 3 picked sections keep their text (nothing hidden gets stored).
+      const out: W2HomeContent = {
+        purpose: HOME_PURPOSE_IDS.includes(c.purpose) ? c.purpose : '',
+        sections: secs,
+        tagline: cleanText(c.tagline, LIMITS.tagline),
+        feature: HOME_FEATURE_IDS.includes(c.feature) ? c.feature : '',
+        about: has('about') ? cleanText(c.about, LIMITS.about) : '',
+        favs: [0, 1, 2].map(i => (has('favs') ? cleanText(favs[i], LIMITS.fav) : '')),
+        facts: [0, 1, 2].map(i => (has('facts') ? cleanText(facts[i], LIMITS.fact) : '')),
+        quiz: has('quiz')
+          ? { q: cleanText(q.q, LIMITS.question), a: cleanText(q.a, LIMITS.answer), w: cleanText(q.w, LIMITS.answer) }
+          : { q: '', a: '', w: '' },
+        emojis: has('emojis') ? em : [],
+      };
+      return out as unknown as Record<string, any>;
     }
   }
 }
@@ -261,6 +350,9 @@ export function projectStrings(p: W2ProjectData): string[] {
     case 'card': out.push(c.to, c.message); break;
     case 'me': out.push(...(c.loves ?? [])); break;
     case 'tap': break;
+    case 'home':
+      out.push(c.tagline, c.about, ...(c.favs ?? []), ...(c.facts ?? []), c.quiz?.q, c.quiz?.a, c.quiz?.w);
+      break;
   }
   return out.filter((s): s is string => typeof s === 'string' && s.length > 0);
 }
@@ -304,6 +396,45 @@ export function contentProblem(p: W2ProjectData): string | null {
       return HEROES.includes(c.hero) ? null : 'Pick a hero.';
     case 'me':
       return (c.loves ?? []).filter((f: string) => filled(f, 2)).length >= 3 ? null : 'Write 3 things you love.';
+    case 'home': {
+      const plan = homePlanProblem(p);
+      if (plan) return plan;
+      if (!c.feature || !HOME_FEATURE_IDS.includes(c.feature)) return 'Pick 1 interactive feature.';
+      if (!filled(c.tagline, 3)) return 'Write a tagline (3+ letters).';
+      for (const s of c.sections as W2HomeSection[]) {
+        const r = homeSectionProblem(c, s);
+        if (r) return r;
+      }
+      return null;
+    }
+  }
+  return null;
+}
+
+/** Home plan (boss step 1): purpose + 3 sections. */
+export function homePlanProblem(p: W2ProjectData): string | null {
+  const c: any = p.content ?? {};
+  if (!c.purpose || !HOME_PURPOSE_IDS.includes(c.purpose)) return 'Pick what your home is for.';
+  const secs = (Array.isArray(c.sections) ? c.sections : []).filter((s: string) => HOME_SECTION_IDS.includes(s));
+  if (secs.length < 3) return `Pick 3 sections (${secs.length}/3).`;
+  return null;
+}
+
+/** What is still missing in one home section (null = ready). */
+export function homeSectionProblem(c: any, s: W2HomeSection): string | null {
+  switch (s) {
+    case 'about': return filled(c.about, 4) ? null : 'Write about Chikoo.';
+    case 'favs': return (c.favs ?? []).filter((f: string) => filled(f, 2)).length >= 3 ? null : "Write 3 of Chikoo's favourites.";
+    case 'facts': return (c.facts ?? []).filter((f: string) => filled(f, 2)).length >= 3 ? null : 'Write 3 fun facts.';
+    case 'quiz': {
+      const q = c.quiz ?? {};
+      if (!(filled(q.q, 3) && filled(q.a) && filled(q.w))) return 'Finish the quiz (question, right and wrong answer).';
+      return q.a.trim().toLowerCase() === q.w.trim().toLowerCase() ? "Quiz: right and wrong can't be the same!" : null;
+    }
+    case 'emojis': return (c.emojis ?? []).length >= LIMITS.minEmojis ? null : `Pick at least ${LIMITS.minEmojis} emojis for the gallery.`;
+    case 'tap':
+    case 'hi':
+      return null;
   }
   return null;
 }
@@ -349,10 +480,23 @@ export function withSamples(p: W2ProjectData): W2ProjectData {
     case 'me':
       c.loves = [0, 1, 2].map(i => or(c.loves?.[i], `Thing I love ${i + 1}`));
       break;
+    case 'home': {
+      const FAV = ['Fish 🐟', 'Coding 💻', 'Swimming 🏊'];
+      const FACT = ['Otters hold hands when they sleep 🤝', 'Chikoo never takes off his headphones 🎧', 'Otters have a favourite rock 🪨'];
+      c.tagline = or(c.tagline, 'Welcome to my home! 🏠');
+      c.feature = c.feature || 'pet';
+      c.about = or(c.about, 'Chikoo is a blue otter who loves to code! 💙');
+      c.favs = [0, 1, 2].map(i => or(c.favs?.[i], FAV[i]));
+      c.facts = [0, 1, 2].map(i => or(c.facts?.[i], FACT[i]));
+      const q = c.quiz ?? {};
+      c.quiz = { q: or(q.q, "What colour is Chikoo's hoodie?"), a: or(q.a, 'Red ❤️'), w: or(q.w, 'Green 💚') };
+      if (!Array.isArray(c.emojis) || !c.emojis.length) c.emojis = ['🦦', '💙', '🎧'];
+      break;
+    }
   }
   return {
     ...p,
-    title: or(p.title, `My ${templateOf(p.template).label}`),
+    title: or(p.title, fallbackTitle(p.template)),
     content: c,
     maker: {
       name: or(p.maker?.name, 'You'),
@@ -408,7 +552,58 @@ tm=setInterval(function(){left--;tl.textContent='⏱ '+left+'s';if(left<=0){clea
 
   me: `var c=h('div','card');c.append(h('p','huge','👋'),h('p','big','Hi! I am '+((D.m&&D.m.name)||'me')+'!'));var r=h('div','chips');if(D.m.age)r.append(h('span','pill','🎂 '+D.m.age+' years old'));if(D.m.hobby)r.append(h('span','pill','💛 Loves '+D.m.hobby));if(D.m.dream)r.append(h('span','pill','🚀 Dream: '+D.m.dream));c.append(r,h('p','muted','3 things I love'));
 var ul=h('div','col'),E=['💖','⭐','🌈'];(D.c.loves||[]).forEach(function(f,k){if(!f)return;var x=h('button','fact',E[k%3]+' '+f);x.onclick=function(){boom(25)};ul.append(x)});c.append(ul);V.append(c);`,
+
+  home: `var C=D.c||{},ID=D.slug||'preview',W=h('div','col hv');V.append(W);
+function st(k,d){try{return Number(localStorage.getItem(k+'_'+ID))||d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k+'_'+ID,String(v))}catch(e){}}
+var PUR={fan:'💙 Fan club',study:'📚 Study buddy',game:'🎮 Game zone',diary:'📔 Diary'};
+var SEC={about:'🦦 About',favs:'⭐ Favourites',facts:'💡 Facts',quiz:'🧠 Quiz',tap:'🎮 Game',emojis:'🖼️ Gallery',hi:'👋 Say Hi'};
+var hero=h('div','card'),ck=h('div','ck'),im=h('img','ckimg');im.alt='Chikoo';im.src=(D.ab||'')+'/w2/wave.webp';im.onerror=function(){im.style.display='none';ck.append(h('span','ckemo','🦦'))};ck.append(im);
+var bub=h('p','bub',C.tagline||'Welcome to my home!');
+if(PUR[C.purpose])hero.append(h('span','pill',PUR[C.purpose]));hero.append(bub,ck);
+function anim(c){ck.classList.remove('pop','wig2','dance');void ck.offsetWidth;ck.classList.add(c)}
+var F=C.feature;
+if(F==='pet'){var pn=st('pets',0),pc=h('p','muted',''),PR=['Hehe! That tickles! 😆','More please! 🥰','Best friend ever! 💙','Otter-ly happy! 🦦'];function pd(){pc.textContent='🤚 Pets: '+pn}pd();var pb=h('button','btn','🤚 Pet Chikoo');pb.onclick=function(){pn++;pd();bub.textContent=PR[pn%PR.length];anim('wig2');if(pn%10===0)boom(40);sv('pets',pn)};hero.append(pb,pc)}
+else if(F==='mood'){var MO=[['😊 Happy',(D.ab||'')+'/w2/wave.webp','I feel happy today! 😊'],['🤔 Think',(D.ab||'')+'/w2/think.webp','Hmm… let me think 🤔'],['🤩 Wow',(D.ab||'')+'/w2/wow.webp','WOW! This is amazing! 🤩'],['😎 Cool',(D.ab||'')+'/w2/thumbs.webp','Looking cool! 😎']],mr=h('div','row');MO.forEach(function(m){var b=h('button','btn ghost sm',m[0]);b.onclick=function(){im.src=m[1];bub.textContent=m[2];anim('pop')};mr.append(b)});hero.append(h('p','muted','Change my mood! 👇'),mr)}
+else if(F==='dance'){var dn=st('dances',0),dc=h('p','muted',''),DB=['Woohoo! 💃','Spin spin spin! 🌀','Dance party! 🎉','Otter moves! 🕺'];function dd(){dc.textContent='💃 Dances: '+dn}dd();var db=h('button','btn','💃 Make Chikoo dance');db.onclick=function(){dn++;dd();bub.textContent=DB[dn%DB.length];anim('dance');boom(30);sv('dances',dn)};hero.append(db,dc)}
+else if(F==='joke'){var J=['Why did the otter cross the river? To get to the otter side! 🦦','Why do coders love nature? It has so many bugs! 🐞','What does an otter drink? Otter-ange juice! 🍊','What do you call a sleepy otter? An otter-nap! 😴','Why was the robot so calm? It had nerves of steel! 🤖'],jk=-1,jb=h('button','btn','😂 Tell me a joke');jb.onclick=function(){jk=(jk+1)%J.length;bub.textContent=J[jk];anim('pop')};hero.append(jb)}
+W.append(hero);
+var S=(C.sections||[]).filter(function(s){return SEC[s]}),tm=null,mv=null,BT=[];
+function stop(){if(tm)clearInterval(tm);if(mv)clearInterval(mv);tm=mv=null}
+function card(t){var c=h('div','card');c.append(h('p','big',t));return c}
+function make(s){
+if(s==='about'){var c=card('🦦 About Chikoo');c.append(h('p','txt',C.about||''));return c}
+if(s==='favs'){var c=card("⭐ Chikoo's Favourites"),l=h('div','col');(C.favs||[]).forEach(function(f){if(f){var r=h('button','fact','⭐ '+f);r.onclick=function(){r.classList.remove('pop');void r.offsetWidth;r.classList.add('pop')};l.append(r)}});c.append(l);return c}
+if(s==='facts'){var c=card('💡 Fun Facts'),l=h('div','col');(C.facts||[]).forEach(function(f,k){if(!f)return;var r=h('div','fact');r.append(h('span','num',String(k+1)),h('span','',f));r.onclick=function(){r.classList.remove('pop');void r.offsetWidth;r.classList.add('pop')};l.append(r)});c.append(l);return c}
+if(s==='quiz'){var c=card('🧠 Mini Quiz'),q=C.quiz||{};function ask(){c.innerHTML='';c.append(h('p','big','🧠 Mini Quiz'),h('p','txt',q.q||''));var r=h('div','col'),m=h('p','msg',''),dn=false;(Math.random()<.5?[q.a,q.w]:[q.w,q.a]).forEach(function(t){var b=h('button','btn opt',t);b.onclick=function(){if(dn)return;dn=true;if(t===q.a){b.classList.add('ok');m.textContent='Right! 🎉';boom(50)}else{b.classList.add('no');m.textContent='Oops! It is '+q.a}var a=h('button','btn ghost','Again 🔁');a.onclick=ask;c.append(a)};r.append(b)});c.append(r,m)}ask();return c}
+if(s==='tap'){var c=card('🎮 Catch Chikoo!'),sc=h('span','pill','⭐ 0'),tl=h('span','pill','⏱ 10s'),bar=h('div','row'),ar=h('div','arena sm'),he=h('button','hero','🦦'),m=h('p','txt','Tap Chikoo as many times as you can in 10 seconds!'),go=h('button','btn','Play ▶'),best=st('best',0),score=0,left=10;bar.append(sc,tl);he.style.display='none';ar.append(he);c.append(bar,ar,m,go);
+function jump(){var X=ar.clientWidth-56,Y=ar.clientHeight-56;he.style.left=Math.max(0,Math.random()*X)+'px';he.style.top=Math.max(0,Math.random()*Y)+'px'}
+he.onclick=function(){if(!tm)return;score++;sc.textContent='⭐ '+score;he.classList.remove('hit');void he.offsetWidth;he.classList.add('hit');jump()};
+go.onclick=function(){stop();score=0;left=10;sc.textContent='⭐ 0';tl.textContent='⏱ 10s';m.textContent='Go go go! 🔥';go.style.display='none';he.style.display='block';jump();mv=setInterval(jump,850);tm=setInterval(function(){left--;tl.textContent='⏱ '+left+'s';if(left<=0){stop();he.style.display='none';var nb=score>best;if(nb){best=score;sv('best',best)}m.textContent=(nb?'New best! ':'Score: ')+score+' ⭐ (best '+best+')';go.textContent='Play again 🔁';go.style.display='inline-block';if(nb)boom()}},1000)};return c}
+if(s==='emojis'){var c=card('🖼️ Emoji Gallery'),g=h('div','eg');(C.emojis||[]).forEach(function(e){var b=h('button','em',e);b.onclick=function(){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');boom(12)};g.append(b)});c.append(g,h('p','muted','Tap them! 👆'));return c}
+if(s==='hi'){var c=card('👋 Say Hi'),n=st('his',0),HI=['Hi friend! 👋','Hello hello! 🦦','Yay, a visitor! 🎉','Thanks for coming! 💙'],t=h('p','txt','Say hi to Chikoo!'),k=h('p','muted',''),b=h('button','btn','👋 Say hi!');function kd(){k.textContent=n+(n==1?' hi':' his')+' so far'}kd();b.onclick=function(){n++;kd();t.textContent=HI[n%HI.length];sv('his',n);boom(15)};c.append(t,b,k);return c}
+return card('')}
+if(S.length){var nav=h('div','tabs'),box=h('div','col');S.forEach(function(s,i){var b=h('button','tab',SEC[s]);b.onclick=function(){show(i)};BT.push(b);nav.append(b)});
+function show(i){stop();BT.forEach(function(b,j){b.classList.toggle('on',j===i)});box.innerHTML='';box.append(make(S[i]))}
+W.append(nav,box);show(0)}`,
 };
+
+const homeCss = (accent: string) => `.hv{gap:12px}
+.ck{width:130px;height:130px;display:flex;align-items:center;justify-content:center}
+.ckimg{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}
+.ckemo{font-size:90px;line-height:1}
+.bub{position:relative;margin:0;background:rgba(127,127,127,.14);border-radius:18px;padding:9px 14px;font-size:16px;font-weight:800;line-height:1.35;word-break:break-word}
+.bub:after{content:'';position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:rgba(127,127,127,.14)}
+.btn.sm{font-size:14px;padding:8px 12px;min-height:40px}
+.wig2{animation:wig2 .6s}@keyframes wig2{20%{transform:rotate(-10deg) scale(1.05)}40%{transform:rotate(9deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(3deg)}}
+.dance{animation:dance 1s}@keyframes dance{25%{transform:translateY(-18px) rotate(-90deg)}50%{transform:translateY(0) rotate(-180deg)}75%{transform:translateY(-18px) rotate(-270deg)}100%{transform:rotate(-360deg)}}
+.tabs{display:flex;gap:6px;width:100%;position:sticky;top:0;z-index:2;padding:4px 0}
+.tab{appearance:none;flex:1;border:0;font:inherit;font-size:13px;font-weight:800;color:inherit;background:rgba(127,127,127,.16);border-radius:14px;padding:8px 4px;min-height:42px;cursor:pointer;word-break:break-word}
+.tab.on{background:${accent};color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.3);box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.txt{margin:0;font-size:16px;font-weight:700;line-height:1.45;word-break:break-word}
+.eg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.em{appearance:none;border:0;background:rgba(127,127,127,.12);border-radius:16px;font-size:40px;min-height:70px;cursor:pointer}
+.arena.sm{height:220px}`;
 
 /**
  * Full standalone HTML page for a project. Escape-safe: kid strings are HTML-escaped in markup
@@ -416,13 +611,13 @@ var ul=h('div','col'),E=['💖','⭐','🌈'];(D.c.loves||[]).forEach(function(f
  */
 export function renderProjectHtml(
   input: W2ProjectData,
-  opts: { slug?: string; version?: number; likesUrl?: string; manifestUrl?: string; likes?: number } = {},
+  opts: { slug?: string; version?: number; likesUrl?: string; manifestUrl?: string; likes?: number; assetBase?: string } = {},
 ): string {
   const p = sanitizeProject(input);
   const th = themeOf(p.theme);
   const accent = p.customColor || th.accent;
   const font = fontOf(p.font).css;
-  const title = p.title || `My ${templateOf(p.template).label}`;
+  const title = p.title || fallbackTitle(p.template);
   const version = Math.max(1, Math.floor(Number(opts.version) || 1));
   const data = {
     t: p.template,
@@ -431,6 +626,8 @@ export function renderProjectHtml(
     slug: opts.slug || '',
     likes: Math.max(0, Math.floor(Number(opts.likes) || 0)),
     likesUrl: opts.likesUrl || '',
+    // Absolute origin for Chikoo images in sandboxed previews (relative URLs are blocked there).
+    ab: /^https?:\/\/[a-z0-9.:-]+$/i.test(opts.assetBase || '') ? opts.assetBase : '',
   };
   const css = `*{box-sizing:border-box}html,body{margin:0}
 body{min-height:100vh;background:${th.bg};color:${th.text};font-family:${font};display:flex;flex-direction:column;align-items:center;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
@@ -466,7 +663,7 @@ h1{margin:0;font-size:25px;line-height:1.2;word-break:break-word}
 .hero.hit{animation:pop .25s}
 footer{width:100%;max-width:480px;padding:12px 14px 20px;font-size:12px;font-weight:600;opacity:.8;text-align:center;line-height:1.5;word-break:break-word}
 .cf{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;z-index:9;pointer-events:none;animation:fall 2.4s linear forwards}
-@keyframes fall{to{top:105vh;transform:rotate(720deg)}}`;
+@keyframes fall{to{top:105vh;transform:rotate(720deg)}}${p.template === 'home' ? `\n${homeCss(accent)}` : ''}`;
 
   const head = [
     '<meta charset="utf-8">',

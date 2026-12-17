@@ -380,6 +380,8 @@ World 2 is built as an **admin-only draft world**: World 4 in the DB, module `w4
 | 1.6 | Make It Alive | les_w4u1l6 | `u1l6.json` | done; **one Quiz App built step by step** (HTML → CSS → JSON → JS event → JS state → bug → play). The kid writes their own question in JSON (`w2_quiz_app`, saved in localStorage `w2_my_quiz_v1`, see `src/features/world2/myQuiz.ts`); live pages show it through `%MYQ%` / `%MYA%` / `%MYW%` placeholders |
 | 1.7 | Bug Hunter | les_w4u1l7 | `u1l7.json` | done; `w2_bug_hunt` (3 hidden bugs, 60 s); card-width goal is 200px (the preview phone is ~234px wide, so 300px would still overflow) |
 | 1.8 | Ship It! | les_w4u1l8 | `u1l8.json` | done; `w2_project_maker` + `w2_publish`, `projectKit.ts`, table `w2_projects` (applied), `/p/:slug`, `/showcase` with admin Review tab |
+| 1.9 | Meet the Real Tools | les_w4u1l9 | `u1l9.json` | done; `w2_agent_sim` (`W2AgentSim.tsx`, modes build / ship / safety): prompt → coding agent (Claude Code, Antigravity, Cursor, Copilot) → GitHub → Vercel → link; safety challenge with 2 unsafe steps |
+| 1.10 | BOSS: Chikoo's Home | les_w4u1l10 | `u1l10.json` | done; `w2_home_builder` (plan / build / badge), boss-only template `home` in `projectKit.ts`, own draft `w2_my_home_v1`, `w2_publish` with `draftKey`; Builder badge in `w2_badges_v1` |
 
 ### 12.2 How a World 2 screen / lesson is built (rules)
 

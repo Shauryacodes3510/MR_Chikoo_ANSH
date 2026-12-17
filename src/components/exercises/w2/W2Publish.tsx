@@ -25,6 +25,8 @@ export interface W2PublishConfig {
   levelTag?: string;
   /** Ship v2: same link, new version. */
   update?: boolean;
+  /** localStorage draft to publish (default: the 1.8 project). Lesson 1.10 uses `w2_my_home_v1`. */
+  draftKey?: string;
 }
 
 interface PublishResult { slug: string; url: string; version: number }
@@ -82,7 +84,8 @@ const ERROR_TEXT: Record<PublishError['kind'], { title: string; text: string }> 
 
 export default function W2Publish({ config, isChecked, onSelect }: { config?: W2PublishConfig; isChecked: boolean; onSelect: (ok: boolean) => void }) {
   const isUpdate = !!config?.update;
-  const [draft, setDraft] = useState<MyProjectDraft | null>(() => loadMyProject());
+  const draftKey = config?.draftKey;
+  const [draft, setDraft] = useState<MyProjectDraft | null>(() => loadMyProject(draftKey));
   const [edit, setEdit] = useState<W2ProjectData | null>(() => draft?.project ?? null); // update mode edits a copy
   const [showcase, setShowcase] = useState<boolean>(draft?.showcase ?? false);
   const [phase, setPhase] = useState<Phase>(() => (isChecked && draft?.url && !isUpdate ? 'done' : 'ready'));
@@ -110,7 +113,7 @@ export default function W2Publish({ config, isChecked, onSelect }: { config?: W2
   const canLaunch = !!project && !problem && (!isUpdate || changed) && (phase === 'ready' || phase === 'error');
 
   const previewDoc = useMemo(
-    () => (project ? renderProjectHtml(project, { version: isUpdate && changed ? (draft?.version ?? 1) + 1 : draft?.version ?? 1 }) : ''),
+    () => (project ? renderProjectHtml(project, { version: isUpdate && changed ? (draft?.version ?? 1) + 1 : draft?.version ?? 1, assetBase: window.location.origin }) : ''),
     [project, isUpdate, changed, draft?.version],
   );
 
@@ -140,7 +143,7 @@ export default function W2Publish({ config, isChecked, onSelect }: { config?: W2
           const wait = Math.max(0, SAVE_MS + BUILD_MIN_MS - (Date.now() - t0));
           later(() => {
             const next: MyProjectDraft = { project: clean, slug: r.slug, url: r.url, version: r.version, showcase: isUpdate ? draft.showcase : showcase };
-            saveMyProject(next);
+            saveMyProject(next, draftKey);
             setDraft(next);
             setEdit(clean);
             setResult(r);

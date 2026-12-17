@@ -219,12 +219,13 @@ const CARD_COLORS: Record<W2Template, string> = {
   card: 'from-pink-400 to-rose-400',
   tap: 'from-violet-500 to-fuchsia-500',
   me: 'from-emerald-400 to-teal-400',
+  home: 'from-blue-500 to-red-500',
 };
 
 function TemplatePicker({ onPick, current }: { onPick: (t: W2Template) => void; current?: W2Template }) {
   return (
     <div className="grid grid-cols-1 gap-2">
-      {TEMPLATES.map((t, i) => (
+      {TEMPLATES.filter(t => !t.bossOnly).map((t, i) => (
         <motion.button
           key={t.id}
           type="button"
