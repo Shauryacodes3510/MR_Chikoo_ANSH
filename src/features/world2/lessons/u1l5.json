@@ -39,7 +39,7 @@
       "type": "c1_multiple_choice",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "Your design has: a big green header, 4 cards in a 2-column grid, and a round orange button. Which prompt describes it best?",
+      "question": "Your design: a big green header, 4 cards in a grid, a round orange button.\nWhich prompt describes it best?",
       "options": [
         "A big green header, 4 cards in a 2-column grid, a round orange button",
         "A nice colourful page with some cards",
@@ -58,7 +58,7 @@
       "type": "w2_mockup_match",
       "xpValue": 15,
       "difficulty": "easy",
-      "question": "Here is your design. Press the button and turn it into a real page!",
+      "question": "Left = your design (a drawing).\nTap the button to turn it into a real page!",
       "mockupMatch": {
         "levelTag": "LEVEL 2 · BUILD IT",
         "mode": "build",
@@ -103,7 +103,7 @@
       "type": "w2_mockup_match",
       "xpValue": 15,
       "difficulty": "easy",
-      "question": "The page doesn't match the design yet. Tap the fix-up prompts that make it match.",
+      "question": "Your page doesn't match the design yet.\nLook: the header size and the colour are different. Tap the prompts that fix them.",
       "mockupMatch": {
         "mode": "fix",
         "target": {
@@ -126,7 +126,7 @@
           "buttonShape": "round",
           "dark": true
         },
-        "maxMisses": 1,
+        "maxMisses": 2,
         "fixes": [
           {
             "text": "Make the header big",
@@ -182,12 +182,10 @@
       "type": "c2_fill_in_blank",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "A good fix-up prompt changes [BLANK] thing at a time.",
+      "question": "A good fix-up prompt changes [BLANK] thing at a time, so you can see what changed.",
       "options": [
         "one",
-        "every",
-        "no",
-        "ten"
+        "every"
       ],
       "correctAnswer": "one",
       "explanation": {
@@ -201,7 +199,7 @@
       "type": "w2_mockup_match",
       "xpValue": 20,
       "difficulty": "medium",
-      "question": "Challenge! 3 things are different. Make the page match the design, with only 1 wrong prompt allowed.",
+      "question": "Challenge! 3 things are different:\nthe layout (list or grid), the button shape and the background.\nTap the prompts that fix them.",
       "mockupMatch": {
         "levelTag": "LEVEL 3 · CHALLENGE",
         "mode": "fix",
@@ -225,7 +223,7 @@
           "buttonShape": "square",
           "dark": true
         },
-        "maxMisses": 1,
+        "maxMisses": 2,
         "fixes": [
           {
             "text": "Show the items in a 2-column grid",

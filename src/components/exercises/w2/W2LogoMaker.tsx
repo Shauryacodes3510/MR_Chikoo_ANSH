@@ -246,7 +246,13 @@ export default function W2LogoMaker({ config, isChecked, onSelect }: {
       }
       soundManager.play('incorrect');
       haptic('wrong');
-      const things = `${wrong} thing${wrong > 1 ? 's are' : ' is'} different`;
+      // Name what is different, so a beginner knows what to change.
+      const diff = target
+        ? [subj.id !== target.subject && 'subject', style !== target.style && 'style', color !== target.color && 'colour'].filter(Boolean) as string[]
+        : [];
+      const things = diff.length
+        ? `The ${diff.length > 1 ? diff.slice(0, -1).join(', ') + ' and ' + diff[diff.length - 1] + ' are' : diff[0] + ' is'} different`
+        : `${wrong} thing${wrong > 1 ? 's are' : ' is'} different`;
       if (next >= maxTries) {
         setResult('fail');
         setMsg(`So close! ${things}.`);

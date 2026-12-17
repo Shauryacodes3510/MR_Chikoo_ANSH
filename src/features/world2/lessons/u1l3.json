@@ -90,7 +90,7 @@
       "type": "w2_prompt_ladder",
       "xpValue": 20,
       "difficulty": "easy",
-      "question": "Build a pro prompt one part at a time, and watch the page get better!",
+      "question": "Build a prompt in 5 steps!\nIn each row, tap the answer that is clear and exact. Watch the page get better!",
       "promptLadder": {
         "levelTag": "LEVEL 2 · BUILD IT",
         "topic": "cricket",
@@ -210,7 +210,7 @@
       "type": "c1_multiple_choice",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "\"Make a bright cricket page with match times and a Join button.\" Which part is missing?",
+      "question": "\"Make a bright cricket page with match times and a Join button.\"\nIt never says WHO the page is for. Which part is missing?",
       "options": [
         "Audience: who it's for",
         "Style: how it looks",
@@ -229,14 +229,14 @@
       "type": "w2_prompt_fix",
       "xpValue": 15,
       "difficulty": "easy",
-      "question": "This prompt has 3 weak parts (in red). Tap each one and pick a clearer version.",
+      "question": "Red parts are vague (not clear).\nTap each red part, then pick the clearer words.",
       "promptFix": {
         "page": {
           "topic": "food",
           "color": "orange",
           "vibe": "fun"
         },
-        "maxMisses": 1,
+        "maxMisses": 2,
         "segments": [
           {
             "key": "goal",
@@ -295,7 +295,7 @@
       "type": "c16_eliminate_wrong",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "Cross out the VAGUE prompt parts. Keep the clear ones.",
+      "question": "Vague means not clear.\nCross out the 2 vague parts. Keep the clear ones.",
       "options": [
         {
           "id": "o1",
@@ -329,14 +329,12 @@
       "type": "w2_prompt_ladder",
       "xpValue": 20,
       "difficulty": "medium",
-      "question": "Challenge! Build a pro prompt for a space club page. No hints this time.",
+      "question": "Your turn! Build a prompt for a space club page.\nIn each row, pick the clear and exact answer.",
       "promptLadder": {
         "levelTag": "LEVEL 3 · CHALLENGE",
         "topic": "space",
         "color": "purple",
         "vibe": "cool",
-        "hard": true,
-        "maxMisses": 2,
         "parts": [
           {
             "key": "goal",
@@ -344,7 +342,8 @@
             "options": [
               {
                 "text": "A space thing",
-                "good": false
+                "good": false,
+                "why": "Too vague! Say it clearly and exactly."
               },
               {
                 "text": "A one-page site for our school space club",
@@ -352,7 +351,8 @@
               },
               {
                 "text": "Website please",
-                "good": false
+                "good": false,
+                "why": "Too vague! Say it clearly and exactly."
               }
             ]
           },
@@ -362,7 +362,8 @@
             "options": [
               {
                 "text": "For all humans",
-                "good": false
+                "good": false,
+                "why": "Too vague! Say it clearly and exactly."
               },
               {
                 "text": "For students in classes 6 to 9",
@@ -370,7 +371,8 @@
               },
               {
                 "text": "For users",
-                "good": false
+                "good": false,
+                "why": "Too vague! Say it clearly and exactly."
               }
             ]
           },
@@ -380,7 +382,8 @@
             "options": [
               {
                 "text": "Make it awesome",
-                "good": false
+                "good": false,
+                "why": "Too vague! Say it clearly and exactly."
               },
               {
                 "text": "Dark and cool, purple glow, a space-style font",
@@ -388,7 +391,8 @@
               },
               {
                 "text": "Good looking",
-                "good": false
+                "good": false,
+                "why": "Too vague! Say it clearly and exactly."
               }
             ]
           },
@@ -398,7 +402,8 @@
             "options": [
               {
                 "text": "Space info",
-                "good": false
+                "good": false,
+                "why": "Too vague! Say it clearly and exactly."
               },
               {
                 "text": "Next meeting date, 3 planet facts and a Sign up button",
@@ -406,7 +411,8 @@
               },
               {
                 "text": "Everything",
-                "good": false
+                "good": false,
+                "why": "Too vague! Say it clearly and exactly."
               }
             ]
           },
@@ -416,7 +422,8 @@
             "options": [
               {
                 "text": "Be perfect",
-                "good": false
+                "good": false,
+                "why": "Too vague! Say it clearly and exactly."
               },
               {
                 "text": "Works on phones, loads fast, no tiny text",
@@ -424,7 +431,8 @@
               },
               {
                 "text": "Don't be boring",
-                "good": false
+                "good": false,
+                "why": "Too vague! Say it clearly and exactly."
               }
             ]
           }

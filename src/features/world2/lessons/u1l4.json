@@ -39,7 +39,7 @@
       "type": "w2_logo_maker",
       "xpValue": 15,
       "difficulty": "easy",
-      "question": "Design a logo! Pick a subject, a style and a colour, then press Generate.",
+      "question": "Design a logo!\nPick a subject, a style and a colour, then tap Generate.",
       "logoMaker": {
         "levelTag": "LEVEL 1 · GET IT",
         "mode": "free"
@@ -55,12 +55,11 @@
       "type": "c1_multiple_choice",
       "xpValue": 10,
       "difficulty": "easy",
-      "question": "In the prompt \"a pixel-art rocket logo, orange, centred\", which word sets the STYLE?",
+      "question": "Prompt: \"a pixel-art rocket logo, orange\"\nWhich word tells the STYLE (how it is drawn)?",
       "options": [
         "pixel-art",
         "rocket",
-        "orange",
-        "centred"
+        "orange"
       ],
       "correctAnswer": "pixel-art",
       "explanation": {
@@ -74,7 +73,7 @@
       "type": "w2_logo_maker",
       "xpValue": 15,
       "difficulty": "easy",
-      "question": "Make this exact logo. Look closely at the subject, style and colour.",
+      "question": "Copy this logo!\nLook closely: which animal? Which style (blocky squares = Pixel)? Which colour?",
       "logoMaker": {
         "levelTag": "LEVEL 2 · BUILD IT",
         "mode": "match",
@@ -83,7 +82,7 @@
           "style": "pixel",
           "color": "purple"
         },
-        "maxTries": 2
+        "maxTries": 3
       },
       "explanation": {
         "text": "It was a purple, pixel-art otter. Changing any one word in a prompt changes the picture.",
@@ -151,12 +150,12 @@
       "type": "w2_spot_problems",
       "xpValue": 20,
       "difficulty": "medium",
-      "question": "This quiz app mockup has 3 design problems. Tap each one on the screen!",
+      "question": "This quiz app has 3 design mistakes.\nTap each mistake on the phone screen. The list below tells you what to find.",
       "spotProblems": {
         "levelTag": "LEVEL 3 · CHALLENGE",
         "html": "<div class=\"top\" data-problem=\"clash\">QUIZ TIME!!!</div><div class=\"q\" data-problem=\"tiny\">Question 1: Which planet is called the red planet? Read carefully before you pick an answer.</div><div class=\"opt\">Mars</div><div class=\"opt\">Venus</div><div class=\"opt\">Jupiter</div><div class=\"go\" data-problem=\"hidden\">Next →</div>",
         "css": "html,body{overflow:hidden}body{background:#fde047;margin:0;font-family:system-ui}.top{background:#f0abfc;color:#a3e635;padding:11px;font-size:22px;font-family:'Comic Sans MS',cursive;text-align:center;font-weight:900}.q{padding:9px 14px;font-size:8px;color:#ca8a04}.opt{margin:6px 14px;padding:8px 12px;border-radius:10px;background:#fff;font-size:15px;font-weight:700;color:#1e293b}.go{margin:12px 14px;padding:11px;text-align:center;border-radius:10px;background:#fde047;color:#fcd34d;font-weight:800;font-size:17px;border:1px solid #fcd34d}",
-        "maxMisses": 3,
+        "maxMisses": 5,
         "problems": [
           {
             "id": "tiny",
@@ -203,7 +202,7 @@
       "type": "w2_logo_maker",
       "xpValue": 15,
       "difficulty": "medium",
-      "question": "Make the matching icon for the app: same family, new subject.",
+      "question": "Make the matching icon!\nA green rocket in the Flat style (plain, no shadow).",
       "logoMaker": {
         "mode": "match",
         "target": {
@@ -211,7 +210,7 @@
           "style": "flat",
           "color": "green"
         },
-        "maxTries": 2
+        "maxTries": 3
       },
       "explanation": {
         "text": "Flat, green, rocket. Keep the style and colour words the same and your icons look like one family.",

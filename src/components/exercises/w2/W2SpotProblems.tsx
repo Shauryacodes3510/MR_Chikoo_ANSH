@@ -218,7 +218,7 @@ export default function W2SpotProblems({ config, isChecked, onSelect }: {
                   <b>{p.label}</b> <span className="text-slate-500 dark:text-slate-400">— {p.fix}</span>
                 </span>
               ) : (
-                <span className="font-black text-slate-400 dark:text-slate-500">?</span>
+                <span className="font-bold text-slate-500 dark:text-slate-400">🔎 Find: <b className="text-slate-700 dark:text-slate-200">{p.label}</b></span>
               )}
             </motion.li>
           );
