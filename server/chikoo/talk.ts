@@ -1,8 +1,9 @@
 // Chikoo Talk v2 — one turn: student audio/text -> brain (Gemini, JSON) -> voice (Gemini TTS, streamed PCM).
 import type { Brain } from './brain';
 
-export type Mood = 'neutral' | 'sarcastic' | 'wink' | 'shock';
-export const MOODS: Mood[] = ['neutral', 'sarcastic', 'wink', 'shock'];
+// Must match TALK_EMOTIONS in src/lib/chikooTalk.ts (each one is a pose on the /chikoo page).
+export const MOODS = ['neutral', 'sarcastic', 'facepalm', 'wink', 'shock', 'laugh', 'hype', 'proud', 'swag'] as const;
+export type Mood = (typeof MOODS)[number];
 
 export interface HistoryItem {
   role: 'student' | 'chikoo';
@@ -47,12 +48,16 @@ export function capWords(s: string, max: number): string {
 }
 
 // Last line of defence for a kids' app. The prompt asks for no gaali; this makes sure.
-const BLOCKED: RegExp[] = [
-  /\bf+u+c+k\w*/i, /\bsh+i+t+\b/i, /\bbitch\w*/i, /\bporn\w*/i, /\bnude\w*/i, /\brape\w*/i, /\bsex\w*/i,
-  /\bkill yourself\b/i, /\b(madarchod|behenchod|bhenchod|bhosd\w*|chutiy\w*|chut|lund|randi|gaand|gandu|harami|kutt[ae]\s*kamine)\b/i,
+// Sexual and self-harm words: blocked everywhere, also in uncut mode.
+const BLOCKED_ALWAYS: RegExp[] = [/\bporn\w*/i, /\bnude\w*/i, /\brape\w*/i, /\bsex\w*/i, /\bkill yourself\b/i];
+// Gaali: blocked in the app and on Telegram. Only the local uncut content mode (CHIKOO_UNCUT, never production) lets these through.
+const BLOCKED_GAALI: RegExp[] = [
+  /\bf+u+c+k\w*/i, /\bsh+i+t+\b/i, /\bbitch\w*/i,
+  /\b(madarchod|behenchod|bhenchod|bhosd\w*|chutiy\w*|chut|lund|randi|gaand|gandu|harami|kutt[ae]\s*kamine)\b/i,
 ];
 export const SAFE_LINE = 'Arey, ye topic chhod. Chal, wapas AI pe aate hain. Tu bata, kya seekhna hai?';
-export const isBlocked = (t: string) => BLOCKED.some((re) => re.test(t));
+export const isBlocked = (t: string, uncut = false) =>
+  BLOCKED_ALWAYS.some((re) => re.test(t)) || (!uncut && BLOCKED_GAALI.some((re) => re.test(t)));
 
 export function parseHistory(raw: unknown, maxTurns: number): HistoryItem[] {
   let v: unknown = raw;
@@ -126,6 +131,8 @@ export async function askBrain(opts: {
   text?: string;
   signal: AbortSignal;
   fetchImpl?: typeof fetch;
+  /** Local content mode only: gaali allowed. */
+  uncut?: boolean;
 }): Promise<BrainAnswer> {
   const { brain } = opts;
   const contents = opts.history.map((h) => ({
@@ -144,7 +151,7 @@ export async function askBrain(opts: {
     systemInstruction: { parts: [{ text: brain.systemPrompt }] },
     contents,
     generationConfig: {
-      temperature: 0.9,
+      temperature: opts.uncut ? 1.15 : 0.9, // uncut content mode: more variety, fewer repeated jokes
       maxOutputTokens: 800,
       thinkingConfig: { thinkingLevel: 'minimal' }, // voice replies are short; no time for thinking
       responseMimeType: 'application/json',
@@ -153,13 +160,15 @@ export async function askBrain(opts: {
         properties: {
           heard: { type: 'STRING' },
           reply: { type: 'STRING' },
-          mood: { type: 'STRING', enum: MOODS },
+          mood: { type: 'STRING', enum: [...MOODS] },
         },
         required: ['heard', 'reply', 'mood'],
         propertyOrdering: ['heard', 'reply', 'mood'],
       },
     },
-    safetySettings: SAFETY_SETTINGS,
+    safetySettings: opts.uncut
+      ? SAFETY_SETTINGS.map((s) => (s.category === 'HARM_CATEGORY_HARASSMENT' ? { ...s, threshold: 'BLOCK_NONE' } : s))
+      : SAFETY_SETTINGS,
   };
   const res = await (opts.fetchImpl ?? fetch)(`${API}/models/${encodeURIComponent(brain.config.models.brain)}:generateContent`, {
     method: 'POST',
@@ -175,10 +184,10 @@ export async function askBrain(opts: {
     .filter((p: any) => typeof p?.text === 'string' && !p.thought)
     .map((p: any) => p.text)
     .join('');
-  return { ...parseBrainJson(raw, brain.config.limits.maxReplyWords), usage };
+  return { ...parseBrainJson(raw, brain.config.limits.maxReplyWords, opts.uncut), usage };
 }
 
-export function parseBrainJson(raw: string, maxWords: number): Omit<BrainAnswer, 'usage'> {
+export function parseBrainJson(raw: string, maxWords: number, uncut = false): Omit<BrainAnswer, 'usage'> {
   let obj: any = null;
   try {
     obj = JSON.parse(raw);
@@ -195,8 +204,8 @@ export function parseBrainJson(raw: string, maxWords: number): Omit<BrainAnswer,
   const heard = typeof obj?.heard === 'string' ? obj.heard.trim().slice(0, 300) : '';
   let reply = capWords(cleanForSpeech(typeof obj?.reply === 'string' ? obj.reply : obj ? '' : raw), maxWords);
   if (!/[\p{L}\p{N}]/u.test(reply)) reply = 'Arey, kuch samajh nahi aaya. Ek baar phir se bol na, thoda clearly.';
-  if (isBlocked(reply)) reply = SAFE_LINE;
-  const mood: Mood = MOODS.includes(obj?.mood) ? obj.mood : 'neutral';
+  if (isBlocked(reply, uncut)) reply = SAFE_LINE;
+  const mood: Mood = (MOODS as readonly string[]).includes(obj?.mood) ? obj.mood : 'neutral';
   return { heard, reply, mood };
 }
 
@@ -300,11 +309,33 @@ export function* audioFromSse(block: string): Generator<VoiceChunk> {
   }
 }
 
+/** How Chikoo says a line, per mood (same "Say this <how>" idea as the lesson-video voice lines). */
+export const MOOD_HOW: Record<Mood, string> = {
+  neutral: 'clearly, explaining with energy',
+  sarcastic: 'sarcastic and teasing',
+  facepalm: 'fed up and dramatic, like he cannot believe it',
+  wink: 'cheeky and playful',
+  shock: 'shocked and very dramatic',
+  laugh: 'laughing, very amused',
+  hype: 'super excited, celebrating loudly',
+  proud: 'proud and warm',
+  swag: 'cool, confident and show-off',
+};
+
+/** Text sent to the voice model. With a voiceStyle (3.1-flash-tts-preview only) it uses the exact format of
+ *  reels/scripts/chikoo_voice.py, so the talk page sounds like Chikoo in the lesson videos:
+ *  "Say this <how>, <voiceStyle>, in Hinglish: <line>". */
+export function voicePrompt(text: string, model: string, voiceStyle: string, mood: Mood = 'neutral'): string {
+  if (!voiceStyle || !/3\.1-flash-tts-preview/.test(model)) return text;
+  return `Say this ${MOOD_HOW[mood] ?? MOOD_HOW.neutral}, ${voiceStyle}, in Hinglish: ${text}`;
+}
+
 /** Primary voice model, then fallback — but only if nothing was played yet. */
 export async function* streamVoiceWithFallback(opts: {
   apiKey: string;
   brain: Brain;
   text: string;
+  mood?: Mood;
   signal: AbortSignal;
   log: (e: Record<string, unknown>) => void;
   fetchImpl?: typeof fetch;
@@ -313,7 +344,7 @@ export async function* streamVoiceWithFallback(opts: {
   const models = [config.models.voice, config.models.voiceFallback].filter((m, i, a) => m && a.indexOf(m) === i);
   let lastErr: unknown = null;
   for (const model of models) {
-    const text = config.voiceStyle && /3\.1-flash-tts-preview/.test(model) ? `${config.voiceStyle}: ${opts.text}` : opts.text;
+    const text = voicePrompt(opts.text, model, config.voiceStyle, opts.mood);
     let sent = false;
     try {
       for await (const c of streamVoice({ apiKey: opts.apiKey, model, voiceName: config.voiceName, text, signal: opts.signal, fetchImpl: opts.fetchImpl })) {

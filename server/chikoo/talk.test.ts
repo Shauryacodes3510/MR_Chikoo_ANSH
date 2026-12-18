@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { audioFromSse, capWords, cleanForSpeech, parseBrainJson, parseHistory, SAFE_LINE, wavSeconds } from './talk';
+import { audioFromSse, capWords, cleanForSpeech, parseBrainJson, parseHistory, isBlocked, voicePrompt, SAFE_LINE, wavSeconds } from './talk';
 import { renderUnitNotes, outputRules, DEFAULT_CONFIG } from './brain';
 import { UNIT_NOTES } from '../../src/data/unitNotes';
 
@@ -79,5 +79,35 @@ describe('brain', () => {
   });
   it('output rules tell the model its reply is spoken as-is', () => {
     expect(outputRules(DEFAULT_CONFIG)).toMatch(/no stage directions/);
+  });
+});
+
+describe('uncut content mode filter', () => {
+  it('gaali is blocked normally but allowed in uncut mode', () => {
+    expect(isBlocked('Abe chutiye sun')).toBe(true);
+    expect(isBlocked('Abe chutiye sun', true)).toBe(false);
+    expect(isBlocked('Oye bhosdike', true)).toBe(false);
+  });
+  it('sexual and self-harm words stay blocked even in uncut mode', () => {
+    expect(isBlocked('porn dekh', true)).toBe(true);
+    expect(isBlocked('kill yourself', true)).toBe(true);
+  });
+  it('parseBrainJson keeps gaali only when uncut', () => {
+    const raw = JSON.stringify({ heard: 'x', reply: 'Abe chutiye, AI data se seekhta hai.', mood: 'sarcastic' });
+    expect(parseBrainJson(raw, 60).reply).toBe(SAFE_LINE);
+    expect(parseBrainJson(raw, 60, true).reply).toBe('Abe chutiye, AI data se seekhta hai.');
+  });
+});
+
+describe('voicePrompt', () => {
+  const style = 'like a friendly, energetic Indian school teacher talking to kids, natural Hindi accent';
+  it('uses the lesson-video format on 3.1-flash-tts-preview', () => {
+    expect(voicePrompt('Abe sun', 'gemini-3.1-flash-tts-preview', style, 'sarcastic')).toBe(
+      `Say this sarcastic and teasing, ${style}, in Hinglish: Abe sun`,
+    );
+  });
+  it('sends only the words to other models or without a style', () => {
+    expect(voicePrompt('Abe sun', 'gemini-3.8-flash-lite-tts', style, 'wink')).toBe('Abe sun');
+    expect(voicePrompt('Abe sun', 'gemini-3.1-flash-tts-preview', '', 'wink')).toBe('Abe sun');
   });
 });

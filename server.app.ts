@@ -2500,6 +2500,15 @@ Each question must have exactly 4 choices and 1 correct answer string. Provide a
     }
   });
 
+  // Uncut content mode: gaali-wala Chikoo for making private videos. Local dev only, never in production,
+  // and only on /chikoo (the Telegram bot always uses the normal brain). Start with CHIKOO_UNCUT=1.
+  const chikooUncut =
+    process.env.CHIKOO_UNCUT === "1" &&
+    process.env.NODE_ENV !== "production" &&
+    !(import.meta.url.includes("/dist/") || (typeof __filename !== "undefined" && __filename.endsWith(".cjs")));
+  const chikooUncutDir = path.join(process.cwd(), "chikoo-brain-uncut");
+  if (chikooUncut) console.warn("[chikoo] UNCUT content mode is ON for /chikoo (local only). Brain:", chikooUncutDir);
+
   app.post("/api/chikoo/talk", chikooUpload.single("audio"), async (req, res) => {
     if (!(await checkAiRateLimitAndAuth(req, res))) return;
     const apiKey = process.env.GEMINI_API_KEY;
@@ -2512,7 +2521,7 @@ Each question must have exactly 4 choices and 1 correct answer string. Provide a
 
     let brain;
     try {
-      brain = await loadChikooBrain();
+      brain = await loadChikooBrain(chikooUncut ? { dir: chikooUncutDir } : {});
     } catch (e: any) {
       log({ error: "brain_load", msg: e?.message });
       return res.status(503).json({ error: "Chikoo ka brain load nahi hua" });
@@ -2544,7 +2553,7 @@ Each question must have exactly 4 choices and 1 correct answer string. Provide a
     let answer;
     const tBrain = Date.now();
     try {
-      answer = await askChikooBrain({ apiKey, brain, history, audio, text: typed, signal: ac.signal });
+      answer = await askChikooBrain({ apiKey, brain, history, audio, text: typed, signal: ac.signal, uncut: chikooUncut });
     } catch (e: any) {
       await chikooTurnCounter.refund(userId);
       if (ac.signal.aborted) return;
@@ -2573,7 +2582,7 @@ Each question must have exactly 4 choices and 1 correct answer string. Provide a
     let voiceModel: string | null = null;
     let firstAudioMs: number | null = null;
     try {
-      for await (const c of streamChikooVoice({ apiKey, brain, text: answer.reply, signal: ac.signal, log })) {
+      for await (const c of streamChikooVoice({ apiKey, brain, text: answer.reply, mood: answer.mood, signal: ac.signal, log })) {
         if (!started) {
           started = true;
           voiceModel = c.model;
@@ -2592,7 +2601,7 @@ Each question must have exactly 4 choices and 1 correct answer string. Provide a
     }
     if (!res.writableEnded) res.end();
     log({
-      uid, mood: answer.mood, input: audio ? "audio" : "text", replyWords: answer.reply.split(/\s+/).length,
+      uid, mode: chikooUncut ? "uncut" : "app", mood: answer.mood, input: audio ? "audio" : "text", replyWords: answer.reply.split(/\s+/).length,
       usage: answer.usage, brainMs, firstAudioMs, totalMs: Date.now() - t0, voiceModel,
       audioSec: Math.round((bytes / 48000) * 10) / 10, aborted: ac.signal.aborted,
     });

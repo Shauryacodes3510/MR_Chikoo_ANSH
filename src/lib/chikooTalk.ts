@@ -2,7 +2,9 @@
 // No React, no DOM => unit-testable.
 
 export type TalkState = 'muted' | 'listening' | 'thinking' | 'speaking';
-export type TalkEmotion = 'neutral' | 'sarcastic' | 'wink' | 'shock';
+/** Must match MOODS in server/chikoo/talk.ts. Every non-neutral mood has its own pose frame. */
+export const TALK_EMOTIONS = ['neutral', 'sarcastic', 'facepalm', 'wink', 'shock', 'laugh', 'hype', 'proud', 'swag'] as const;
+export type TalkEmotion = (typeof TALK_EMOTIONS)[number];
 
 /** `mic` on the "turn is over" events says where to go back to: listening (mic on) or muted (mic off). */
 export type TalkEvent =
@@ -36,14 +38,17 @@ export function talkReducer(state: TalkState, ev: TalkEvent): TalkState {
   }
 }
 
-// ---- mascot frames (public/mascot/*.webp) ----
+// ---- mascot frames (public/mascot/talk/*.webp, canonical Chikoo: hoodie, headphones, backpack) ----
+// All frames share one 600x800 canvas with the feet on the same line, so switching never jumps.
+// talk2 = talk1 with only the mouth opened, for lip-flap.
 export const MASCOT_FRAMES = [
-  'still', 'talk1', 'talk2', 'sarcastic', 'wink', 'shock', 'hand_on_head1', 'hand_on_head2',
+  'idle', 'listen', 'think1', 'think2', 'talk1', 'talk2',
+  'sarcastic', 'facepalm', 'wink', 'shock', 'laugh', 'hype', 'proud', 'swag',
 ] as const;
 export type MascotFrame = (typeof MASCOT_FRAMES)[number];
 
 export function frameUrl(f: MascotFrame): string {
-  return `/mascot/${f}.webp`;
+  return `/mascot/talk/${f}.webp`;
 }
 
 export function pickFrame(o: {
@@ -58,17 +63,19 @@ export function pickFrame(o: {
 }): MascotFrame {
   switch (o.state) {
     case 'thinking':
-      return o.reducedMotion || o.tick % 2 === 0 ? 'hand_on_head1' : 'hand_on_head2';
+      return o.reducedMotion || o.tick % 2 === 0 ? 'think1' : 'think2';
     case 'speaking':
       if (o.emotionActive && o.emotion !== 'neutral') return o.emotion;
       if (o.reducedMotion) return 'talk1';
       return o.mouthOpen ? 'talk2' : 'talk1';
+    case 'listening':
+      return 'listen';
     default:
-      return 'still';
+      return 'idle';
   }
 }
 
-export const EMOTION_HOLD_MS = 900;
+export const EMOTION_HOLD_MS = 1400;
 
 // ---- labels (visible text, so state never depends on colour/animation alone) ----
 export function statusText(s: TalkState): string {

@@ -13,3 +13,6 @@ coverage/
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Uncut Chikoo brain for private content videos (local only, never commit)
+chikoo-brain-uncut/
