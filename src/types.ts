@@ -15,6 +15,10 @@ export interface LeaderboardEntry {
   avatarBadge?: LucideIcon;
   joinedDate?: number;
   avatar?: string;
+  /** Real student's own profile photo (https). Demo competitors never have one. */
+  photoUrl?: string;
+  /** One of the weekly demo competitors (shown with an avatar icon, never a photo). */
+  isDemo?: boolean;
   streak?: number;
 }
 

@@ -1446,7 +1446,7 @@ Strict Requirements:
       // Query only public gaming metrics, strictly omitting email and internal database UUIDs
       const { data, error } = await client
         .from("profiles")
-        .select("username, xp, weekly_xp, weekly_xp_week, gems, streak, energy, avatar_id, theme_id, created_at")
+        .select("username, xp, weekly_xp, weekly_xp_week, gems, streak, energy, avatar_id, avatar_url, theme_id, created_at")
         // Current-week rows first, then by XP, so stale rows can never outrank or crowd out active users.
         .order("weekly_xp_week", { ascending: false, nullsFirst: false })
         .order("weekly_xp", { ascending: false })
@@ -1499,6 +1499,8 @@ Strict Requirements:
             streak: Number(row.streak ?? 0),
             energy: Number(row.energy ?? 5),
             avatar_id: row.avatar_id || 'user',
+            avatar_url: typeof row.avatar_url === 'string' && /^https:\/\//i.test(row.avatar_url) ? row.avatar_url : null,
+            is_demo: false,
             theme_id: row.theme_id || 'blue',
             created_at: row.created_at || new Date().toISOString()
           };
@@ -1516,6 +1518,8 @@ Strict Requirements:
         streak: Number(row.streak ?? 1),
         energy: 5,
         avatar_id: row.avatar_id || 'user',
+        avatar_url: null,
+        is_demo: true,
         theme_id: 'blue',
         created_at: row.updated_at || new Date().toISOString()
       }));

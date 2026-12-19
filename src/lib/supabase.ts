@@ -1433,6 +1433,12 @@ export function invalidateWeeklyLeaderboardCache(): void {
  *     r_streak -> streak
  * - Graceful fallback to `/api/database/leaderboard` on RPC failure
  */
+/** Only real https photo links are shown on the leaderboard. */
+function safePhotoUrl(url: unknown): string | undefined {
+  const u = typeof url === 'string' ? url.trim() : '';
+  return /^https:\/\//i.test(u) ? u : undefined;
+}
+
 export async function getWeeklyLeaderboard(
   limit: number = 100
 ): Promise<{ entries: LeaderboardEntry[]; resetsAt: string | null }> {
@@ -1466,6 +1472,8 @@ export async function getWeeklyLeaderboard(
             rank: Number(row.r_rank ?? (idx + 1)),
             isCurrentUser: Boolean(row.r_is_me),
             avatar: row.r_avatar_id ?? row.avatar_id ?? 'user',
+            photoUrl: safePhotoUrl(row.r_avatar_url ?? row.avatar_url),
+            isDemo: Boolean(row.r_is_demo ?? row.is_demo),
             streak: Number(row.r_streak ?? row.streak ?? 0),
             joinedDate: Date.now()
           };
@@ -1497,6 +1505,8 @@ export async function getWeeklyLeaderboard(
             rank: Number(item.rank ?? (idx + 1)),
             isCurrentUser: Boolean(item.isCurrentUser),
             avatar: item.avatar_id || item.avatar || 'user',
+            photoUrl: safePhotoUrl(item.avatar_url),
+            isDemo: Boolean(item.is_demo),
             streak: Number(item.streak ?? 0),
             joinedDate: item.created_at ? new Date(item.created_at).getTime() : Date.now()
           };

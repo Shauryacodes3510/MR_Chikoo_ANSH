@@ -232,6 +232,11 @@ function splitFlightOrigin(
 }
 
 /** The lesson completion screen's reward cards: cookies card, and the XP card right after it. */
+/** The signed-in student's own photo for the leaderboard (https links only). */
+function myLeaderboardPhoto(url?: string | null): string | undefined {
+  return url && /^https:\/\//i.test(url.trim()) ? url.trim() : undefined;
+}
+
 function getLessonRewardOrigins(): { cookies: HTMLElement | null; xp: HTMLElement | null } {
   if (typeof document === 'undefined') return { cookies: null, xp: null };
   const cookies = document.querySelector('[data-cookie-source="lesson-complete"]') as HTMLElement | null;
@@ -1683,6 +1688,8 @@ function AppContent() {
                 xp: currentWeeklyXp,
                 weekly_xp: currentWeeklyXp,
                 avatar: currentProfile?.avatar_id || entry.avatar || selectedAvatarId,
+                photoUrl: myLeaderboardPhoto(currentProfile?.avatar_url) || entry.photoUrl,
+                isDemo: false,
                 isCurrentUser: true,
               };
             }
@@ -1701,6 +1708,7 @@ function AppContent() {
               xp: currentWeeklyXp,
               weekly_xp: currentWeeklyXp,
               avatar: currentProfile?.avatar_id || selectedAvatarId,
+              photoUrl: myLeaderboardPhoto(currentProfile?.avatar_url),
               rank: mapped.length + 1,
               isCurrentUser: true,
               joinedDate: Date.now()
