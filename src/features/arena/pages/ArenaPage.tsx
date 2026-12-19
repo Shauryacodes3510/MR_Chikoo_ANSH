@@ -436,6 +436,7 @@ export default function ArenaPage({
         <div className="relative z-30 w-full flex-1 flex flex-col min-h-[100dvh]">
           <AiOpponentPicker
             initialRival={selectedRival}
+            playerName={playerName}
             onBack={() => setPhase('lobby')}
             onStart={handleStartMatchmaking}
           />
@@ -470,6 +471,7 @@ export default function ArenaPage({
         <div className="relative z-30 w-full flex-1 flex flex-col min-h-[100dvh]">
           <ArenaMatchmaking
             rival={selectedRival}
+            playerName={playerName}
             onMatchFound={handleMatchFound}
             onCancel={() => setPhase('select_ai')}
           />
@@ -493,6 +495,7 @@ export default function ArenaPage({
             questions={raceQuestions.length ? raceQuestions : questions}
             rival={selectedRival}
             boosterBonus={25}
+            playerName={playerName}
             onFinished={handleBattleFinished}
           />
         </div>

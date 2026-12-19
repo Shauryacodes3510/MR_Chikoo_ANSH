@@ -10,38 +10,41 @@ const WORLD_ORDER: UnitWorld[] = ['jungle', 'cave', 'forest', 'galaxy', 'sky', '
 
 export const getUnitWorld = (unitIdx: number): UnitWorld => WORLD_ORDER[Math.abs(unitIdx) % WORLD_ORDER.length];
 
-const WORLD_STYLE: Record<UnitWorld, { pill: string; edge: string; text: string; icon: string }> = {
-  jungle: { pill: 'linear-gradient(135deg,#22c55e,#15803d)', edge: '#14532d', text: '#ffffff', icon: '🌴' },
-  cave: { pill: 'linear-gradient(135deg,#7c3aed,#3730a3)', edge: '#1e1b4b', text: '#ffffff', icon: '💎' },
-  forest: { pill: 'linear-gradient(135deg,#facc15,#65a30d)', edge: '#3f6212', text: '#1a2e05', icon: '🐾' },
-  galaxy: { pill: 'linear-gradient(135deg,#a855f7,#db2777)', edge: '#581c87', text: '#ffffff', icon: '🪐' },
-  sky: { pill: 'linear-gradient(135deg,#38bdf8,#0284c7)', edge: '#075985', text: '#ffffff', icon: '☁️' },
-  snow: { pill: 'linear-gradient(135deg,#e0f2fe,#7dd3fc)', edge: '#0369a1', text: '#0c4a6e', icon: '❄️' },
-};
 
 /** "Unit 2: The Dark Cave" / "Module 2 - X" -> "The Dark Cave" */
 const cleanTitle = (t?: string | null) =>
   String(t || '').replace(/^\s*(unit|module)\s*\d+\s*[:.\-–—]?\s*/i, '').trim();
 
-/** Minimal divider at the start of each unit on the map: a thin line with "UNIT N · name" in the middle. */
-export const UnitDivider = memo(function UnitDivider({ unitNumber, title }: { unitNumber: number; title?: string | null }) {
+/** Banner at the start of each unit on the map, styled like the map's top header card
+ *  (same world colours): "UNIT N" + unit name on the left, lesson count or a lock on the right. */
+export const UnitDivider = memo(function UnitDivider({
+  unitNumber, title, lessonCount, locked = false,
+}: { unitNumber: number; title?: string | null; lessonCount?: number; locked?: boolean }) {
+  const th = getUnitHeaderTheme(unitNumber - 1);
   const name = cleanTitle(title);
-  const line = (dir: 'left' | 'right') => (
-    <span
-      className="h-px flex-1"
-      style={{ background: `linear-gradient(${dir === 'left' ? 90 : 270}deg, rgba(255,255,255,0), rgba(255,255,255,0.75))` }}
-    />
-  );
   return (
-    <div className="relative z-20 w-full px-6 mt-6 mb-3 flex items-center gap-3 select-none pointer-events-none">
-      {line('left')}
-      <span
-        className="shrink min-w-0 truncate text-[11px] font-black uppercase tracking-[0.16em] text-white/90"
-        style={{ textShadow: '0 1px 3px rgba(0,0,0,0.55)' }}
+    <div className="relative z-20 w-full px-4 mt-7 mb-4 select-none pointer-events-none">
+      <div
+        className="w-full rounded-2xl px-4 py-3 flex items-center gap-3"
+        style={{ background: th.bg, border: th.border, boxShadow: th.shadow, opacity: locked ? 0.92 : 1 }}
       >
-        Unit {unitNumber}{name ? ` · ${name}` : ''}
-      </span>
-      {line('right')}
+        <div className="flex-1 min-w-0 flex flex-col leading-none text-left">
+          <span className={`text-[10.5px] font-black uppercase tracking-[0.18em] ${th.kicker}`}>Unit {unitNumber}</span>
+          {name && <span className={`mt-1.5 text-[16px] font-black truncate ${th.title}`}>{name}</span>}
+        </div>
+        {(locked || !!lessonCount) && <span className={`w-px self-stretch ${th.divider}`} />}
+        {locked ? (
+          <svg viewBox="0 0 24 24" className={`w-5 h-5 shrink-0 ${th.title}`} fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" aria-label="Locked">
+            <rect x="4" y="11" width="16" height="10" rx="2.5" />
+            <path d="M8 11V7.5a4 4 0 0 1 8 0V11" />
+          </svg>
+        ) : lessonCount ? (
+          <span className={`shrink-0 flex flex-col items-center leading-none ${th.title}`}>
+            <span className="text-[16px] font-black tabular-nums">{lessonCount}</span>
+            <span className={`mt-1 text-[9px] font-black uppercase tracking-[0.14em] ${th.kicker}`}>Lessons</span>
+          </span>
+        ) : null}
+      </div>
     </div>
   );
 });

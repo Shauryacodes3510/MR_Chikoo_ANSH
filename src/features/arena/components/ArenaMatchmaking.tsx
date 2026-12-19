@@ -3,9 +3,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, User } from 'lucide-react';
 import { soundManager } from '../../../lib/sounds';
 import { RivalProfile } from '../types/arena.types';
+import { useMyBattleAvatar } from './ArenaAvatars';
 
 interface ArenaMatchmakingProps {
   rival: RivalProfile;
+  playerName?: string;
   onMatchFound: () => void;
   onCancel?: () => void;
 }
@@ -22,9 +24,11 @@ const DIFFICULTY_LABELS: Record<RivalProfile['difficulty'], string> = {
 
 export default function ArenaMatchmaking({
   rival,
+  playerName,
   onMatchFound,
   onCancel,
 }: ArenaMatchmakingProps) {
+  const myAvatar = useMyBattleAvatar(playerName);
   const [seconds, setSeconds] = useState(SEARCH_SECONDS);
   const [isFound, setIsFound] = useState(false);
   const [avatarError, setAvatarError] = useState(false);
@@ -103,7 +107,7 @@ export default function ArenaMatchmaking({
             <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-slate-900 border border-white/15 flex items-center justify-center overflow-hidden">
               {!avatarError ? (
                 <img
-                  src="/avatar.webp"
+                  src={myAvatar}
                   alt="You"
                   referrerPolicy="no-referrer"
                   onError={() => setAvatarError(true)}
@@ -153,9 +157,13 @@ export default function ArenaMatchmaking({
                     transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                     className="w-full h-full rounded-full bg-slate-900 border border-emerald-400/60 flex items-center justify-center"
                   >
-                    <span className="text-3xl sm:text-4xl leading-none" role="img" aria-label={rival.name}>
-                      {rival.avatar || '🤖'}
-                    </span>
+                    {rival.image ? (
+                      <img src={rival.image} alt={rival.name} draggable={false} className="w-full h-full rounded-full object-cover" />
+                    ) : (
+                      <span className="text-3xl sm:text-4xl leading-none" role="img" aria-label={rival.name}>
+                        {rival.avatar || '🤖'}
+                      </span>
+                    )}
                   </motion.div>
                 )}
               </AnimatePresence>

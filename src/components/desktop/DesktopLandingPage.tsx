@@ -142,7 +142,7 @@ export function DesktopLandingPage({
       <header className="a-nav fixed top-0 left-0 right-0 z-50 py-4 px-6 md:px-12 bg-white/85 backdrop-blur-md border-b border-slate-100 transition-all">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <a href="#home" className="flex items-center gap-2.5 group">
-            <img src="/assets/chikoo-logo.svg" alt="Chikoo Logo" className="w-10 h-10 object-contain transition-transform group-hover:scale-105" />
+            <img src="/logo.webp" alt="Chikoo Logo" className="w-10 h-10 rounded-[10px] object-cover shadow-sm transition-transform group-hover:scale-105" />
             <span className="text-2xl font-black tracking-tight text-slate-900">
               Chikoo<span className="text-blue-600">.ai</span>
             </span>

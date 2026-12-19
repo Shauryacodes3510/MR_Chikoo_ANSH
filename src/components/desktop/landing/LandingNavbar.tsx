@@ -31,9 +31,9 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
         <a href="#home" className="flex items-center gap-2.5 group">
           <div className="relative w-10 h-10 flex items-center justify-center">
             <img
-              src="/favicon.svg"
+              src="/logo.webp"
               alt="Chikoo Logo"
-              className="w-10 h-10 object-contain transition-transform group-hover:scale-105"
+              className="w-10 h-10 rounded-[10px] object-cover shadow-sm transition-transform group-hover:scale-105"
             />
           </div>
           <span className="text-2xl font-black tracking-tight text-[#1E3A8A]">

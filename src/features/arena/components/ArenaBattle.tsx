@@ -9,11 +9,13 @@ import { soundManager } from '../../../lib/sounds';
 import { QUESTION_TIME_SECONDS } from '../constants/arena.constants';
 import { Bot } from 'lucide-react';
 import { useTranslation } from '../../../lib/translation/TranslationContext';
+import { useMyBattleAvatar } from './ArenaAvatars';
 
 interface ArenaBattleProps {
   questions: ArenaQuestion[];
   rival: RivalProfile;
   boosterBonus?: number;
+  playerName?: string;
   onFinished: (result: ArenaResult) => void;
 }
 
@@ -25,9 +27,11 @@ export default function ArenaBattle({
   questions,
   rival,
   boosterBonus = 0,
+  playerName,
   onFinished
 }: ArenaBattleProps) {
   const { t } = useTranslation();
+  const myAvatar = useMyBattleAvatar(playerName);
   const [isAnswering, setIsAnswering] = useState(false);
   const [timedOut, setTimedOut] = useState(false);
   const pendingRef = useRef<number | null>(null);
@@ -133,8 +137,8 @@ export default function ArenaBattle({
         {/* TOP HUD: you · timer · rival */}
         <header className="relative z-30 shrink-0">
           <BattleHUD
-            me={{ name: t('arena.duel.you', 'You'), score: playerScore, avatarUrl: '/avatar.webp', tone: 'blue' }}
-            opponent={{ name: rival.name, score: opponentScore, avatarEmoji: rival.avatar || '🤖', tone: 'pink' }}
+            me={{ name: t('arena.duel.you', 'You'), score: playerScore, avatarUrl: myAvatar, tone: 'blue' }}
+            opponent={{ name: rival.name, score: opponentScore, avatarUrl: rival.image, avatarEmoji: rival.avatar || '🤖', tone: 'pink' }}
             center={
               <TimerRing
                 secondsLeft={timeLeft}
@@ -161,6 +165,7 @@ export default function ArenaBattle({
             position={telemetry.position}
             gapMeters={telemetry.gapMeters}
             rival={rival}
+            playerAvatarUrl={myAvatar}
             currentLap={questionIndex + 1}
             totalLaps={totalQuestions}
             lastAnswerResult={telemetry.lastAnswerResult}

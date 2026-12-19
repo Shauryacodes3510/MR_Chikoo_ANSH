@@ -8,142 +8,127 @@ export const COUNTDOWN_SECONDS = 3;
 export const MIN_PLAYERS = 2;
 
 export const RIVAL_PROFILES: RivalProfile[] = [
-  {
-    id: 'rival_nova_bot',
-    name: 'Nova-Bot 9000',
-    title: 'Adaptive AI Rookie',
-    avatar: '🤖',
-    difficulty: 'easy',
-    vehicleName: 'Volt-Speeder X1',
-    colorTheme: '#38bdf8', // Sky Cyan
-    topSpeed: 460,
-    botBaseSpeed: 140,
-    rating: 400,
-    quotes: {
-      intro: 'Calibrating neural engines... Prepare to test your AI knowledge!',
-      overtake: [
-        '⚡ Data acceleration activated!',
-        '💨 Just optimized my speed algorithm!',
-        '🤖 Catch my neural slipstream!'
-      ],
-      overtaken: [
-        '⚠️ Logic anomaly! How did you boost so fast?!',
-        '⚙️ Recalculating race trajectory...',
-        '🔥 Your prediction accuracy is off the charts!'
-      ],
-      victory: 'Race simulation complete. Neural speed victory achieved!',
-      defeat: 'Incredible race! Your AI knowledge surpassed my calculations!'
-    }
-  },
-  {
-    id: 'rival_vector_x',
-    name: 'Vector-X',
-    title: 'High-Velocity Neural Racer',
-    avatar: '⚡',
-    difficulty: 'medium',
-    vehicleName: 'Plasma-Streak Mk-II',
-    colorTheme: '#a855f7', // Purple/Violet
-    topSpeed: 540,
-    botBaseSpeed: 165,
-    rating: 900,
-    quotes: {
-      intro: 'Vector calculations locked. Let’s see if you can match my inference speed!',
-      overtake: [
-        '⚡ Parallel processing speed engaged!',
-        '🚀 Overfitting your racing line!',
-        '💨 01000010 01011001 01000101 (BYE)!'
-      ],
-      overtaken: [
-        '💥 Gradient descent surge detected in your vehicle!',
-        '⚡ What model architecture are you running?!',
-        '🏎️ Clean overtake! I need more training epochs!'
-      ],
-      victory: 'Optimal outcome logged. Vector-X claims the checkered flag!',
-      defeat: 'Outstanding driving and AI mastery! Respect, racer!'
-    }
-  },
-  {
-    id: 'rival_cyber_chikoo',
-    name: 'Mecha-Chikoo',
-    title: 'Grand Prix Arena Champion',
-    avatar: '🏆',
-    difficulty: 'hard',
-    vehicleName: 'Cosmic Quantum Turbo',
-    colorTheme: '#f59e0b', // Amber/Gold
-    topSpeed: 620,
-    botBaseSpeed: 190,
-    rating: 1500,
-    quotes: {
-      intro: 'Welcome to the Championship League. Push your AI brain to the limit!',
-      overtake: [
-        '🔥 Maximum Overdrive initiated!',
-        '⚡ Pure algorithmic horsepower!',
-        '👑 The Arena crown stays with the master!'
-      ],
-      overtaken: [
-        '🌟 Whoa! That was a supersonic inference boost!',
-        '⚡ Your streak is unstoppable!',
-        '🎯 Flawless answer execution!'
-      ],
-      victory: 'The championship remains undisputed! Great effort, racer!',
-      defeat: 'A new AI Grand Prix Legend is born! Take the trophy!'
-    }
-  },
+  // ── Easy ────────────────────────────────────────────────
   {
     id: 'rival_pip_byte',
-    name: 'Pip-Byte',
-    title: 'Friendly Practice Buddy',
-    avatar: '🐣',
+    name: 'Jadoo',
+    title: 'Chikoo ki smart watch',
+    avatar: '⌚',
+    image: '/arena/bots/jadoo.webp',
     difficulty: 'easy',
-    vehicleName: 'Bubble Buggy',
-    colorTheme: '#4ade80', // Mint Green
+    vehicleName: 'Beep Buggy',
+    colorTheme: '#22d3ee',
     topSpeed: 420,
     botBaseSpeed: 120,
     rating: 250,
     quotes: {
-      intro: 'Hi hi! Let’s learn and race together!',
-      overtake: ['🐣 Peep peep, here I go!', '🌱 Slow and steady!', '✨ Ooh, I got one!'],
-      overtaken: ['😮 Wow, you are fast!', '🐥 Wait for me!', '🎉 Great answer!'],
-      victory: 'Yay, I won! Want to race again?',
-      defeat: 'You were amazing! I learnt a lot from you!'
+      intro: 'Beep beep! Chalo saath mein seekhte hain aur race karte hain!',
+      overtake: ['⌚ Beep beep, main aage!', '✨ Ek sahi jawab mila!', '🌱 Dheere dheere, pakka pakka!'],
+      overtaken: ['😮 Wah, tum toh fast ho!', '⌚ Ruko, mera wait karo!', '🎉 Mast jawab!'],
+      victory: 'Yay, main jeet gaya! Ek aur race?',
+      defeat: 'Tum kamaal ho! Maine tumse bahut seekha!'
+    }
+  },
+  {
+    id: 'rival_nova_bot',
+    name: 'Minkuu',
+    title: 'Chikoo ka fox dost',
+    avatar: '🦊',
+    image: '/arena/bots/minkuu.webp',
+    difficulty: 'easy',
+    vehicleName: 'Leaf Racer',
+    colorTheme: '#fb923c',
+    topSpeed: 460,
+    botBaseSpeed: 140,
+    rating: 400,
+    quotes: {
+      intro: 'Hehe! Dekhte hain kaun zyada smart hai!',
+      overtake: ['🦊 Pakdo toh jaanein!', '💨 Fox speed!', '😜 Main aage nikla!'],
+      overtaken: ['😲 Arre, kaise?!', '🦊 Achha move tha!', '🔥 Tum toh tez ho!'],
+      victory: 'Minkuu jeet gaya! Hehe!',
+      defeat: 'Wah dost, tum jeet gaye!'
+    }
+  },
+  // ── Medium ──────────────────────────────────────────────
+  {
+    id: 'rival_vector_x',
+    name: 'Chikoo',
+    title: 'AI explorer otter',
+    avatar: '🦦',
+    image: '/arena/bots/chikoo.webp',
+    difficulty: 'medium',
+    vehicleName: 'Otter Zoom',
+    colorTheme: '#3b82f6',
+    topSpeed: 540,
+    botBaseSpeed: 165,
+    rating: 900,
+    quotes: {
+      intro: 'Chalo dost, dekhte hain AI kitna aata hai!',
+      overtake: ['🦦 Chikoo zoom!', '🎧 Beat ke saath fast!', '🚀 Ab main aage!'],
+      overtaken: ['😮 Arre wah!', '🦦 Tum toh pro ho!', '🔥 Zabardast jawab!'],
+      victory: 'Chikoo jeet gaya! Phir se try karo!',
+      defeat: 'Tum mujhse bhi fast ho! Proud of you!'
     }
   },
   {
     id: 'rival_turbo_tara',
-    name: 'Turbo-Tara',
-    title: 'Speedy Quiz Ranger',
-    avatar: '🦊',
+    name: 'Turbo Jadoo',
+    title: 'Jadoo, full charge pe',
+    avatar: '⚡',
+    image: '/arena/bots/jadoo_turbo.webp',
     difficulty: 'medium',
-    vehicleName: 'Comet Dash',
-    colorTheme: '#f472b6', // Pink
+    vehicleName: 'Charge Dash',
+    colorTheme: '#a855f7',
     topSpeed: 560,
     botBaseSpeed: 175,
     rating: 1150,
     quotes: {
-      intro: 'Think fast, answer faster. Ready?',
-      overtake: ['🦊 Too quick for you!', '💨 Catch me if you can!', '⚡ Ranger boost!'],
-      overtaken: ['😲 Nice move!', '🔥 Okay, you are good!', '🏁 Not done yet!'],
-      victory: 'Turbo-Tara takes the flag!',
-      defeat: 'Super race! You earned it!'
+      intro: 'Battery 100%! Jaldi socho, jaldi jawab do!',
+      overtake: ['⚡ Full charge!', '💨 Turbo mode on!', '⌚ Beep-zoom!'],
+      overtaken: ['😲 Nice move!', '🔋 Battery low ho gayi!', '🏁 Abhi khatam nahi hua!'],
+      victory: 'Turbo Jadoo ne flag le liya!',
+      defeat: 'Super race! Tumne jeeta!'
+    }
+  },
+  // ── Hard ────────────────────────────────────────────────
+  {
+    id: 'rival_cyber_chikoo',
+    name: 'Boss Minkuu',
+    title: 'Arena ka chalaak champion',
+    avatar: '🦊',
+    image: '/arena/bots/minkuu_boss.webp',
+    difficulty: 'hard',
+    vehicleName: 'Shadow Fox Turbo',
+    colorTheme: '#f59e0b',
+    topSpeed: 620,
+    botBaseSpeed: 190,
+    rating: 1500,
+    quotes: {
+      intro: 'Champion League mein swagat hai. Dimaag full power pe chalao!',
+      overtake: ['🔥 Full speed!', '🦊 Chalaak fox, tez fox!', '👑 Crown mera hai!'],
+      overtaken: ['🌟 Whoa! Kya speed hai!', '⚡ Tumhari streak rukti nahi!', '🎯 Perfect jawab!'],
+      victory: 'Champion abhi bhi main hoon! Achha khele!',
+      defeat: 'Naya champion aa gaya! Trophy tumhari!'
     }
   },
   {
     id: 'rival_omega_core',
-    name: 'Omega-Core',
-    title: 'Final Boss of the Arena',
-    avatar: '👾',
+    name: 'Boss Chikoo',
+    title: 'Arena ka final boss',
+    avatar: '😎',
+    image: '/arena/bots/chikoo_boss.webp',
     difficulty: 'hard',
-    vehicleName: 'Black-Hole Hyperdrive',
-    colorTheme: '#ef4444', // Red
+    vehicleName: 'Cool Otter Hyperdrive',
+    colorTheme: '#ef4444',
     topSpeed: 660,
     botBaseSpeed: 210,
     rating: 2000,
     quotes: {
-      intro: 'No one has beaten Omega-Core. Will you be the first?',
-      overtake: ['👾 Resistance is futile!', '🌌 Hyperdrive engaged!', '💀 Too slow, human!'],
-      overtaken: ['⚠️ Impossible!', '🛑 System error... you passed me?!', '😤 Lucky answer!'],
-      victory: 'Omega-Core remains undefeated.',
-      defeat: 'You... defeated the final boss! Legendary!'
+      intro: 'Boss Chikoo ko aaj tak koi nahi hara paya. Tum pehle banoge?',
+      overtake: ['😎 Too slow, dost!', '🕶️ Boss mode on!', '💨 Bye bye!'],
+      overtaken: ['⚠️ Impossible!', '😳 Tumne mujhe pass kiya?!', '😤 Lucky jawab!'],
+      victory: 'Boss Chikoo abhi bhi undefeated.',
+      defeat: 'Tumne final boss ko hara diya! Legend!'
     }
   }
 ];
