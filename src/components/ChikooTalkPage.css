@@ -51,18 +51,25 @@
 
 .ck-mascot-btn {
   border: 0; padding: 0; background: none; cursor: default;
-  width: min(78vw, 340px, 38vh); width: min(78vw, 340px, 38dvh); aspect-ratio: 1 / 1; flex: none;
+  width: min(72vw, 300px, 32vh); width: min(72vw, 300px, 32dvh); aspect-ratio: 3 / 4; flex: none;
+  position: relative; border-radius: 28px; overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 10% at 50% 95%, rgba(19, 41, 75, 0.18), transparent 70%),
+    radial-gradient(circle at 50% 38%, #ffffff 0%, #e3edff 55%, #c9dbff 100%);
+  box-shadow: 0 10px 28px rgba(19, 41, 75, 0.22);
   transition: width 200ms ease;
   display: flex; align-items: flex-end; justify-content: center;
 }
 .ck-mascot-btn:not(:disabled) { cursor: pointer; }
-.ck-page[data-typing='true'] .ck-mascot-btn { width: min(60vw, 260px, 26vh); width: min(60vw, 260px, 26dvh); }
+.ck-page[data-typing='true'] .ck-mascot-btn { width: min(54vw, 220px, 24vh); width: min(54vw, 220px, 24dvh); }
 .ck-mascot {
-  width: 100%; height: 100%; object-fit: cover; border-radius: 28px;
-  box-shadow: 0 10px 28px rgba(19, 41, 75, 0.22);
+  width: 92%; height: 92%; object-fit: contain; object-position: bottom center;
   user-select: none; pointer-events: none; transition: transform 200ms ease;
 }
-.ck-page[data-state='speaking'] .ck-mascot { box-shadow: 0 0 0 4px rgba(26, 79, 214, 0.35), 0 10px 28px rgba(19, 41, 75, 0.22); }
+.ck-page[data-state='speaking'] .ck-mascot-btn { box-shadow: 0 0 0 4px rgba(26, 79, 214, 0.35), 0 10px 28px rgba(19, 41, 75, 0.22); }
+/* a little pop when Chikoo strikes a mood pose */
+.ck-mascot-pose { animation: ck-pop 320ms cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes ck-pop { 0% { transform: scale(0.9) translateY(6px); } 100% { transform: none; } }
 .ck-page[data-state='listening'] .ck-mascot { animation: ck-breathe 2.4s ease-in-out infinite; }
 @keyframes ck-breathe { 50% { transform: translateY(-4px) scale(1.01); } }
 

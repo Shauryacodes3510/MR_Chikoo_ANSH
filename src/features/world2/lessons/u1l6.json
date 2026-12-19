@@ -1,0 +1,382 @@
+{
+  "id": "les_w4u1l6",
+  "module_id": "w4_u1_face",
+  "title": "Make It Alive",
+  "description": "Build a real Quiz App with HTML, CSS, JSON and JS. Write your own question and play it!",
+  "difficulty": "Easy",
+  "xp_reward": 100,
+  "order_index": 5,
+  "challenges": [
+    {
+      "id": "w4u1l6_s01",
+      "type": "visual_lesson_screen",
+      "xpValue": 5,
+      "difficulty": "easy",
+      "question": "",
+      "heading": "Make it ALIVE! ⚡",
+      "character": "Chikoo",
+      "dialogue": "",
+      "contentBody": "Your page from Lesson 5 is like a photo 📸. Tap it… nothing happens!\n\nToday you build a REAL Quiz App 🎮 with 4 builders:\n🦴 HTML = what's on the screen\n👕 CSS = how it looks\n📒 JSON = the app's data (your questions!)\n🧠 JS = what happens when you tap",
+      "visualLessonScreen": {
+        "badge": "LEVEL 1 · GET IT",
+        "quote": "",
+        "heading": "Make it ALIVE! ⚡",
+        "mediaUrl": "/w2/explain.webp",
+        "subheading": "",
+        "contentBody": "Your page from Lesson 5 is like a photo 📸. Tap it… nothing happens!\n\nToday you build a REAL Quiz App 🎮 with 4 builders:\n🦴 HTML = what's on the screen\n👕 CSS = how it looks\n📒 JSON = the app's data (your questions!)\n🧠 JS = what happens when you tap",
+        "quoteAuthor": "",
+        "highlightBox": "HTML + CSS + JSON + JS = a real app!",
+        "bottomMessage": ""
+      },
+      "explanation": {
+        "text": "Your page from Lesson 5 is like a photo 📸. Tap it… nothing happens!\n\nToday you build a REAL Quiz App 🎮 with 4 builders:\n🦴 HTML = what's on the screen\n👕 CSS = how it looks\n📒 JSON = the app's data (your questions!)\n🧠 JS = what happens when you tap",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l6_s02",
+      "type": "c4_concept_matcher",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "Your Quiz App has 4 builders. Who does what?",
+      "pairs": [
+        {
+          "left": "HTML 🦴",
+          "right": "Puts the Start button on the screen"
+        },
+        {
+          "left": "CSS 👕",
+          "right": "Makes the button orange and big"
+        },
+        {
+          "left": "JSON 📒",
+          "right": "Keeps the list of questions"
+        },
+        {
+          "left": "JS 🧠",
+          "right": "Adds points when you're right"
+        }
+      ],
+      "explanation": {
+        "text": "HTML = what's there. CSS = how it looks. JSON = the data. JS = what happens when you tap.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l6_s03",
+      "type": "w2_code_fix",
+      "xpValue": 15,
+      "difficulty": "easy",
+      "question": "Step 1 · HTML 🦴\nThe Start button is missing!",
+      "codeFix": {
+        "levelTag": "STEP 1 OF 4 · HTML 🦴",
+        "goal": "Put a Start button on the screen",
+        "badWord": "????",
+        "base": {
+          "html": "<div class=\"app\">%LINES%</div>",
+          "css": "body{background:#fef3c7}.app{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:10px;box-sizing:border-box}h1{font-size:26px;color:#92400e;margin:0}.q{font-size:20px;font-weight:800;color:#78350f;margin:0 0 6px}button{padding:12px 26px;border:0;border-radius:999px;color:#fff;font-weight:800;font-size:18px;margin:4px}#msg{font-size:24px;font-weight:900;color:#92400e;margin:4px 0 0}button{background:#f97316;box-shadow:0 4px 0 #c2410c}"
+        },
+        "lines": [
+          {
+            "kind": "html",
+            "code": "<h1>Chikoo Quiz 🦦</h1>",
+            "note": "the app's title"
+          },
+          {
+            "kind": "html",
+            "code": "<???? id=\"start\">Start Quiz</button>",
+            "note": "a button you can tap"
+          }
+        ],
+        "fixLine": 1,
+        "options": [],
+        "correct": "<button id=\"start\">Start Quiz</button>",
+        "answers": [
+          "button"
+        ],
+        "hint": "Which tag makes a button you can tap? Look at the end of the line!",
+        "maxMisses": 2
+      },
+      "explanation": {
+        "text": "<button> is the HTML tag for a button. HTML decides WHAT is on the screen.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l6_s04",
+      "type": "w2_live_edit",
+      "xpValue": 15,
+      "difficulty": "easy",
+      "question": "Step 2 · CSS 👕\nMake the button awesome!",
+      "liveEdit": {
+        "levelTag": "STEP 2 OF 4 · CSS 👕",
+        "goalText": "Change the button's colour and size",
+        "base": {
+          "html": "<div class=\"app\"><h1>Chikoo Quiz 🦦</h1><button id=\"start\">Start Quiz</button></div>",
+          "css": "body{background:#fef3c7}.app{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:10px;box-sizing:border-box}h1{font-size:26px;color:#92400e;margin:0}.q{font-size:20px;font-weight:800;color:#78350f;margin:0 0 6px}button{padding:12px 26px;border:0;border-radius:999px;color:#fff;font-weight:800;font-size:18px;margin:4px}#msg{font-size:24px;font-weight:900;color:#92400e;margin:4px 0 0}"
+        },
+        "lines": [
+          {
+            "kind": "css",
+            "code": "button { background: gray; }",
+            "note": "the button's colour"
+          },
+          {
+            "kind": "css",
+            "code": "button { font-size: 12px; }",
+            "note": "the button's text size"
+          }
+        ],
+        "edits": [
+          {
+            "line": 0,
+            "token": "gray",
+            "label": "colour",
+            "input": "color"
+          },
+          {
+            "line": 1,
+            "token": "12px",
+            "label": "size",
+            "input": "size",
+            "min": 10,
+            "max": 40
+          }
+        ]
+      },
+      "explanation": {
+        "text": "CSS decides HOW things look. Same button, new style!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l6_s05",
+      "type": "w2_quiz_app",
+      "xpValue": 15,
+      "difficulty": "easy",
+      "question": "Step 3 · JSON 📒\nWrite YOUR own quiz question!",
+      "quizApp": {
+        "levelTag": "STEP 3 OF 4 · JSON 📒",
+        "mode": "json"
+      },
+      "explanation": {
+        "text": "JSON is the app's notebook. The app reads your question from it. Change the data, and the app changes!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l6_s06",
+      "type": "c1_multiple_choice",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "Your friend wants a NEW question in your app.\nWhich part do you change?",
+      "options": [
+        "HTML 🦴",
+        "JSON 📒",
+        "CSS 👕"
+      ],
+      "correctAnswer": "JSON 📒",
+      "explanation": {
+        "text": "Questions are data, and data lives in JSON. Add a new question there and the app shows it!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l6_s07",
+      "type": "w2_code_fix",
+      "xpValue": 15,
+      "difficulty": "easy",
+      "question": "Step 4 · JS 🧠\nTap Start → show your question!",
+      "codeFix": {
+        "levelTag": "STEP 4 OF 4 · JS 🧠 EVENT",
+        "goal": "Tap Start → your question appears",
+        "badWord": "????",
+        "base": {
+          "html": "<div class=\"app\"><h1>Chikoo Quiz 🦦</h1><button id=\"start\">Start Quiz</button><div id=\"card\" style=\"display:none\"><p class=\"q\">%MYQ%</p><button id=\"right\">%MYA%</button><button id=\"wrong\">%MYW%</button><p id=\"msg\">⭐ 0</p></div></div>",
+          "css": "body{background:#fef3c7}.app{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:10px;box-sizing:border-box}h1{font-size:26px;color:#92400e;margin:0}.q{font-size:20px;font-weight:800;color:#78350f;margin:0 0 6px}button{padding:12px 26px;border:0;border-radius:999px;color:#fff;font-weight:800;font-size:18px;margin:4px}#msg{font-size:24px;font-weight:900;color:#92400e;margin:4px 0 0}button{background:#f97316;box-shadow:0 4px 0 #c2410c}"
+        },
+        "lines": [
+          {
+            "kind": "js",
+            "code": "function show() {",
+            "note": "a job called show…"
+          },
+          {
+            "kind": "js",
+            "code": "  card.style.display = \"block\"; }",
+            "note": "…it shows your question"
+          },
+          {
+            "kind": "js",
+            "code": "start.onclick = ????;",
+            "note": "when Start is tapped (EVENT), do this job"
+          }
+        ],
+        "fixLine": 2,
+        "options": [],
+        "correct": "start.onclick = show;",
+        "answers": [
+          "show"
+        ],
+        "hint": "Which job shows the question? Look at the first line!",
+        "maxMisses": 2
+      },
+      "explanation": {
+        "text": "A tap is an EVENT. start.onclick = show means: when Start is tapped, run the show job. Tap Start in the phone!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l6_s08",
+      "type": "w2_live_edit",
+      "xpValue": 15,
+      "difficulty": "easy",
+      "question": "Count the points! ⭐",
+      "liveEdit": {
+        "levelTag": "JS 🧠 STATE",
+        "goalText": "Make a right answer worth 10 points",
+        "base": {
+          "html": "<div class=\"app\"><p class=\"q\">%MYQ%</p><button id=\"right\">%MYA%</button><button id=\"wrong\">%MYW%</button><p id=\"msg\">⭐ 0</p></div>",
+          "css": "body{background:#fef3c7}.app{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:10px;box-sizing:border-box}h1{font-size:26px;color:#92400e;margin:0}.q{font-size:20px;font-weight:800;color:#78350f;margin:0 0 6px}button{padding:12px 26px;border:0;border-radius:999px;color:#fff;font-weight:800;font-size:18px;margin:4px}#msg{font-size:24px;font-weight:900;color:#92400e;margin:4px 0 0}button{background:#f97316;box-shadow:0 4px 0 #c2410c}"
+        },
+        "lines": [
+          {
+            "kind": "js",
+            "code": "let score = 0;",
+            "note": "the app remembers your score (STATE)"
+          },
+          {
+            "kind": "js",
+            "code": "right.onclick = () => {",
+            "note": "when the RIGHT answer is tapped…"
+          },
+          {
+            "kind": "js",
+            "code": "  score = score + 1;",
+            "note": "…add points"
+          },
+          {
+            "kind": "js",
+            "code": "  msg.textContent = \"⭐ \" + score; };",
+            "note": "…and show the score"
+          }
+        ],
+        "edits": [
+          {
+            "line": 2,
+            "token": "1",
+            "label": "points",
+            "input": "number",
+            "min": 1,
+            "max": 100
+          }
+        ],
+        "goals": [
+          {
+            "edit": 0,
+            "min": 10
+          }
+        ],
+        "hint": "Tap the 1 and type 10!",
+        "maxMisses": 2
+      },
+      "explanation": {
+        "text": "score is STATE: the app remembers it. Now tap the right answer in the phone and watch the stars go up!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l6_s09",
+      "type": "w2_code_fix",
+      "xpValue": 15,
+      "difficulty": "easy",
+      "question": "Bug! 🐞 Right answers LOSE points!",
+      "codeFix": {
+        "levelTag": "LEVEL 3 · BUG HUNT 🐞",
+        "goal": "A right answer should ADD 10 points",
+        "badWord": "-",
+        "base": {
+          "html": "<div class=\"app\"><p class=\"q\">%MYQ%</p><button id=\"right\">%MYA%</button><button id=\"wrong\">%MYW%</button><p id=\"msg\">⭐ 0</p></div>",
+          "css": "body{background:#fef3c7}.app{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:10px;box-sizing:border-box}h1{font-size:26px;color:#92400e;margin:0}.q{font-size:20px;font-weight:800;color:#78350f;margin:0 0 6px}button{padding:12px 26px;border:0;border-radius:999px;color:#fff;font-weight:800;font-size:18px;margin:4px}#msg{font-size:24px;font-weight:900;color:#92400e;margin:4px 0 0}button{background:#f97316;box-shadow:0 4px 0 #c2410c}"
+        },
+        "lines": [
+          {
+            "kind": "js",
+            "code": "let score = 0;",
+            "note": "the app remembers your score (STATE)"
+          },
+          {
+            "kind": "js",
+            "code": "right.onclick = () => {",
+            "note": "when the RIGHT answer is tapped…"
+          },
+          {
+            "kind": "js",
+            "code": "  score = score - 10;",
+            "note": "…add points?"
+          },
+          {
+            "kind": "js",
+            "code": "  msg.textContent = \"⭐ \" + score; };",
+            "note": "…and show the score"
+          }
+        ],
+        "fixLine": 2,
+        "options": [],
+        "correct": "  score = score + 10;",
+        "answers": [
+          "+"
+        ],
+        "hint": "- takes away. Which sign adds?",
+        "maxMisses": 2
+      },
+      "explanation": {
+        "text": "+ adds, - takes away. Real coders fix bugs like this every day!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l6_s10",
+      "type": "w2_quiz_app",
+      "xpValue": 15,
+      "difficulty": "easy",
+      "question": "Your app is ready! 🎮\nPlay it!",
+      "quizApp": {
+        "levelTag": "PLAY YOUR APP 🎮",
+        "mode": "play"
+      },
+      "explanation": {
+        "text": "HTML, CSS, JSON and JS worked together. That's how every real app is made!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l6_s11",
+      "type": "w2_robot_boot",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "Power up Chikoo! ⚡",
+      "robotBoot": {
+        "part": "face",
+        "step": 6,
+        "total": 10,
+        "message": "I can run a real app now! 📱"
+      },
+      "explanation": {
+        "text": "You built a real Quiz App with HTML, CSS, JSON and JS!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    }
+  ]
+}

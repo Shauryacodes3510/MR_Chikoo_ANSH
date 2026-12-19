@@ -30,6 +30,7 @@ import {
 } from './BattleKit';
 import { useCountdownTick } from '../lib/countdownTick';
 import DuelResultScreen from './DuelResultScreen';
+import { useMyBattleAvatar } from './ArenaAvatars';
 
 interface FriendDuelProps {
   code: string;
@@ -140,6 +141,7 @@ function LeaveBattleModal({ onStay, onLeave }: { onStay: () => void; onLeave: ()
 
 export default function FriendDuel({ code, role, playerName, playerAvatarId, questionPool, onExit, onExitToHome, onMatchEnd }: FriendDuelProps) {
   const { t } = useTranslation();
+  const myAvatar = useMyBattleAvatar(playerName);
   const { me, state, myScore, opponentScore, answer, requestRematch, cancelRematch, declineRematch, leave } = useFriendDuel({
     code,
     role,
@@ -337,7 +339,7 @@ export default function FriendDuel({ code, role, playerName, playerAvatarId, que
         <DuelResultScreen
           friend={friend}
           youLabel={youLabel}
-          playerAvatarId={playerAvatarId}
+          myAvatarUrl={myAvatar}
           myScore={myScore}
           opponentScore={opponentScore}
           matchId={state.matchId}
@@ -406,8 +408,7 @@ export default function FriendDuel({ code, role, playerName, playerAvatarId, que
     name: youLabel,
     score: myScore,
     tone: 'blue',
-    avatarId: playerAvatarId,
-    avatarUrl: playerAvatarId ? undefined : '/avatar.webp',
+    avatarUrl: myAvatar,
     extra: <PointDots score={myScore} tone="blue" />,
   };
   const hudOpp: HudPlayer = {

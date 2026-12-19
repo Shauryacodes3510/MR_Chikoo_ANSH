@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  talkReducer, pickFrame, frameUrl, downsample, encodeWav, pcm16ToFloat, muteButtonLabel,
+  talkReducer, pickFrame, frameUrl, MASCOT_FRAMES, TALK_EMOTIONS, downsample, encodeWav, pcm16ToFloat, muteButtonLabel,
   type TalkState, type TalkEvent,
 } from './chikooTalk';
 
@@ -38,9 +38,9 @@ describe('talkReducer', () => {
 
 describe('pickFrame', () => {
   const base = { emotion: 'neutral' as const, emotionActive: false, mouthOpen: false, tick: 0, reducedMotion: false };
-  it('still while idle', () => {
-    expect(pickFrame({ ...base, state: 'muted' })).toBe('still');
-    expect(pickFrame({ ...base, state: 'listening' })).toBe('still');
+  it('idle when muted, listening pose when the mic is on', () => {
+    expect(pickFrame({ ...base, state: 'muted' })).toBe('idle');
+    expect(pickFrame({ ...base, state: 'listening' })).toBe('listen');
   });
   it('mouth follows the voice', () => {
     expect(pickFrame({ ...base, state: 'speaking' })).toBe('talk1');
@@ -48,13 +48,18 @@ describe('pickFrame', () => {
   });
   it('mood face at the start of a reply', () => {
     expect(pickFrame({ ...base, state: 'speaking', emotion: 'sarcastic', emotionActive: true })).toBe('sarcastic');
+    expect(pickFrame({ ...base, state: 'speaking', emotion: 'facepalm', emotionActive: true })).toBe('facepalm');
+    expect(pickFrame({ ...base, state: 'speaking', emotion: 'swag', emotionActive: false })).toBe('talk1');
+  });
+  it('every mood has a frame', () => {
+    for (const m of TALK_EMOTIONS) if (m !== 'neutral') expect(MASCOT_FRAMES).toContain(m);
   });
   it('thinking alternates hands', () => {
-    expect(pickFrame({ ...base, state: 'thinking', tick: 0 })).toBe('hand_on_head1');
-    expect(pickFrame({ ...base, state: 'thinking', tick: 1 })).toBe('hand_on_head2');
+    expect(pickFrame({ ...base, state: 'thinking', tick: 0 })).toBe('think1');
+    expect(pickFrame({ ...base, state: 'thinking', tick: 1 })).toBe('think2');
   });
   it('frame urls point at public/mascot webp files', () => {
-    expect(frameUrl('talk1')).toBe('/mascot/talk1.webp');
+    expect(frameUrl('talk1')).toBe('/mascot/talk/talk1.webp');
   });
 });
 

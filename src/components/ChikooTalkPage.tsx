@@ -83,6 +83,7 @@ export default function ChikooTalkPage({ onBack }: { onBack?: () => void }) {
   }, [toggleMic]);
 
   const frame = pickFrame({ state, emotion: mood, emotionActive, mouthOpen, tick, reducedMotion });
+  const isPose = !['talk1', 'talk2', 'think1', 'think2'].includes(frame); // flip-book frames swap without the pop
   const goBack = onBack ?? (() => (window.history.length > 1 ? window.history.back() : window.location.assign('/')));
   const canStop = state === 'thinking' || state === 'speaking';
 
@@ -114,7 +115,13 @@ export default function ChikooTalkPage({ onBack }: { onBack?: () => void }) {
           disabled={!canStop}
           aria-label={canStop ? 'Chikoo ko roko' : 'Chikoo'}
         >
-          <img className="ck-mascot" src={frameUrl(frame)} alt="" draggable={false} />
+          <img
+            key={isPose ? frame : 'base'}
+            className={`ck-mascot${isPose ? ' ck-mascot-pose' : ''}`}
+            src={frameUrl(frame)}
+            alt=""
+            draggable={false}
+          />
         </button>
 
         <div className="ck-caption" aria-live="polite">

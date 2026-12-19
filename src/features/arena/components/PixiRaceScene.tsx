@@ -10,6 +10,8 @@ interface PixiRaceSceneProps {
   position: 1 | 2; // 1 = player leading, 2 = rival leading
   gapMeters: number;
   rival: RivalProfile;
+  /** Player's own picture (profile photo or leaderboard avatar) for the kart pilot. */
+  playerAvatarUrl?: string;
   currentLap: number;
   totalLaps: number;
   lastAnswerResult?: {
@@ -48,6 +50,7 @@ export function PixiRaceScene({
   position,
   gapMeters,
   rival,
+  playerAvatarUrl,
   currentLap,
   totalLaps,
   lastAnswerResult,
@@ -137,11 +140,23 @@ export function PixiRaceScene({
     let chikooImg: HTMLImageElement | null = null;
     let chikooLoaded = false;
     const img = new Image();
-    img.src = '/avatar.webp';
+    img.referrerPolicy = 'no-referrer';
     img.onload = () => {
       chikooImg = img;
       chikooLoaded = true;
     };
+    img.onerror = () => {
+      if (!img.src.endsWith('/avatar.webp')) img.src = '/avatar.webp';
+    };
+    img.src = playerAvatarUrl || '/avatar.webp';
+
+    // Rival character picture (Jadoo, Minkuu, Chikoo...) for the rival kart pilot
+    let rivalImg: HTMLImageElement | null = null;
+    if (rival?.image) {
+      const ri = new Image();
+      ri.onload = () => { rivalImg = ri; };
+      ri.src = rival.image;
+    }
 
     const resize = () => {
       if (!container || !canvas) return;
@@ -512,6 +527,8 @@ export function PixiRaceScene({
           ctx.beginPath();
           ctx.arc(0, -18, 22, 0, Math.PI * 2);
           ctx.closePath();
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
           ctx.clip();
           ctx.drawImage(chikooImg, -22, -40, 44, 44);
           ctx.restore();
@@ -582,18 +599,36 @@ export function PixiRaceScene({
         ctx.strokeStyle = '#c084fc';
         ctx.stroke();
 
-        // Cyber visor cockpit
-        ctx.fillStyle = '#1e1b4b';
-        ctx.strokeStyle = '#c084fc';
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.roundRect(-17, -25, 34, 19, 5);
-        ctx.fill();
-        ctx.stroke();
+        if (rivalImg) {
+          // Rival pilot portrait
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(0, -17, 20, 0, Math.PI * 2);
+          ctx.closePath();
+          ctx.fillStyle = '#1e1b4b';
+          ctx.fill();
+          ctx.clip();
+          ctx.drawImage(rivalImg, -20, -37, 40, 40);
+          ctx.restore();
+          ctx.beginPath();
+          ctx.arc(0, -17, 20, 0, Math.PI * 2);
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#c084fc';
+          ctx.stroke();
+        } else {
+          // Cyber visor cockpit
+          ctx.fillStyle = '#1e1b4b';
+          ctx.strokeStyle = '#c084fc';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.roundRect(-17, -25, 34, 19, 5);
+          ctx.fill();
+          ctx.stroke();
 
-        // Laser eye line
-        ctx.fillStyle = '#fb7185';
-        ctx.fillRect(-11, -17, 22, 3.5);
+          // Laser eye line
+          ctx.fillStyle = '#fb7185';
+          ctx.fillRect(-11, -17, 22, 3.5);
+        }
 
         ctx.restore();
       };

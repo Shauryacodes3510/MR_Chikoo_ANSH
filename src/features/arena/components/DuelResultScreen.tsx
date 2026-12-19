@@ -14,13 +14,13 @@ import { soundManager } from '../../../lib/sounds';
 import { useTranslation } from '../../../lib/translation/TranslationContext';
 import { useCookieCollect } from '../../../components/ui/CookieCollectOverlay';
 import { ChikooMascot, KitButton, KitCard } from './BattleKit';
-import { UserAvatar } from '../../../components/UserAvatar';
 import { recordArenaMatch } from '../../../lib/friends';
 
 interface DuelResultScreenProps {
   friend: string;
   youLabel: string;
-  playerAvatarId?: string;
+  /** Player's own picture (profile photo or leaderboard avatar). */
+  myAvatarUrl?: string;
   myScore: number;
   opponentScore: number;
   matchId: string;
@@ -60,7 +60,7 @@ function FriendAvatar({ name, className = '' }: { name: string; className?: stri
 
 export default function DuelResultScreen(props: DuelResultScreenProps) {
   const {
-    friend, youLabel, playerAvatarId, myScore, opponentScore, matchId, opponentPresent, friendQuitMidMatch,
+    friend, youLabel, myAvatarUrl, myScore, opponentScore, matchId, opponentPresent, friendQuitMidMatch,
     rematch, rematchExpiresAt, onRematch, onCancelRematch, onDeclineRematch, onExit, onMatchEnd,
   } = props;
   const { t } = useTranslation();
@@ -272,16 +272,7 @@ export default function DuelResultScreen(props: DuelResultScreenProps) {
               {/* Final score */}
               <div className="mt-3 flex items-center justify-center gap-3">
                 <div className="flex flex-col items-center gap-1 w-16">
-                  {playerAvatarId ? (
-                    <UserAvatar
-                      avatar={playerAvatarId}
-                      name={youLabel}
-                      className="w-11 h-11 rounded-2xl border-2 border-b-[4px] border-sky-400"
-                      iconClassName="w-6 h-6 text-white"
-                    />
-                  ) : (
-                    <img src="/avatar.webp" alt="" className="w-11 h-11 rounded-2xl border-2 border-b-[4px] border-sky-400 bg-white object-cover" />
-                  )}
+                  <img src={myAvatarUrl || '/avatar.webp'} alt="" referrerPolicy="no-referrer" onError={(e) => { if (!e.currentTarget.src.endsWith('/avatar.webp')) e.currentTarget.src = '/avatar.webp'; }} className="w-11 h-11 rounded-2xl border-2 border-b-[4px] border-sky-400 bg-white object-cover" />
                   <span className="text-[11px] font-black text-slate-500 dark:text-slate-300 uppercase">{youLabel}</span>
                 </div>
                 <motion.div
@@ -386,16 +377,7 @@ export default function DuelResultScreen(props: DuelResultScreenProps) {
                     <div className="flex items-center justify-center gap-2">
                       <FriendAvatar name={friend} className="w-9 h-9 text-base" />
                       <Swords size={18} className="text-amber-500" />
-                      {playerAvatarId ? (
-                        <UserAvatar
-                          avatar={playerAvatarId}
-                          name={youLabel}
-                          className="w-9 h-9 rounded-2xl border-2 border-b-[4px] border-sky-400"
-                          iconClassName="w-5 h-5 text-white"
-                        />
-                      ) : (
-                        <img src="/avatar.webp" alt="" className="w-9 h-9 rounded-2xl border-2 border-b-[4px] border-sky-400 bg-white object-cover" />
-                      )}
+                      <img src={myAvatarUrl || '/avatar.webp'} alt="" referrerPolicy="no-referrer" onError={(e) => { if (!e.currentTarget.src.endsWith('/avatar.webp')) e.currentTarget.src = '/avatar.webp'; }} className="w-9 h-9 rounded-2xl border-2 border-b-[4px] border-sky-400 bg-white object-cover" />
                     </div>
                     <h3 className="mt-2 font-display text-xl font-black">
                       {t('arena.duel.rematch_invite', '{name} wants a rematch!', { name: friend })}

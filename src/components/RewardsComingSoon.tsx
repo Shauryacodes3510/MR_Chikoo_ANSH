@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Lock, Sparkles, ChevronRight } from 'lucide-react';
+import { Lock, Sparkles } from 'lucide-react';
 import cookiesIcon from '@/cookies.webp';
 import { soundManager } from '../lib/sounds';
 
@@ -175,26 +175,6 @@ export default function RewardsComingSoon({ cookies, onBackToHome }: { cookies: 
         </div>
       </div>
 
-      {/* CTA pinned low, just above the bottom nav */}
-      <div className="min-h-6 flex-1" />
-      <motion.button
-        type="button"
-        onClick={() => { soundManager.play('click'); onBackToHome(); }}
-        className="relative flex w-full shrink-0 cursor-pointer items-center justify-center gap-1.5 overflow-hidden rounded-full bg-gradient-to-b from-[#9b4dff] to-[#7c2cf0] py-4 font-display text-lg font-black text-white shadow-[0_6px_0_#5b1bb5,0_10px_24px_rgba(124,44,240,0.4)] active:translate-y-[3px] active:shadow-[0_3px_0_#5b1bb5]"
-        animate={{ scale: [1, 1.02, 1] }}
-        transition={{ repeat: Infinity, duration: 2.2, ease: 'easeInOut' }}
-      >
-        <span className="relative z-10">Continue learning</span>
-        <motion.span className="relative z-10" animate={{ x: [0, 4, 0] }} transition={{ repeat: Infinity, duration: 1.2 }}>
-          <ChevronRight size={22} strokeWidth={3} />
-        </motion.span>
-        <motion.span
-          className="pointer-events-none absolute inset-y-0 w-20 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent"
-          initial={{ left: '-25%' }}
-          animate={{ left: ['-25%', '125%'] }}
-          transition={{ repeat: Infinity, duration: 1.4, ease: 'easeInOut', repeatDelay: 2 }}
-        />
-      </motion.button>
     </div>
   );
 }

@@ -33,6 +33,8 @@ export interface RivalProfile {
   name: string;
   title: string;
   avatar: string;
+  /** Character picture (Chikoo, Minkuu, Jadoo...). Falls back to the emoji avatar. */
+  image?: string;
   difficulty: 'easy' | 'medium' | 'hard' | 'boss';
   vehicleName: string;
   colorTheme: string;

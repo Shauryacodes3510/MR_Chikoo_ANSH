@@ -1,0 +1,73 @@
+{
+ "outDir": "assets/talk_poses/raw",
+ "jobs": {
+  "c_sarcastic": {
+   "ar": "3:4",
+   "refs": [
+    "assets/scenes/_ref_frame2.png",
+    "assets/scenes/_ref_auth_mascot.png",
+    "assets/ui_chikoo/cut/rewards_chest.png"
+   ],
+   "prompt": "The character is CHIKOO, exactly as in the reference images: a cute cartoon blue otter with bright royal-blue fur, a cream muzzle and cream belly, big glossy dark eyes with white highlights, a small black nose, white whiskers, a fluffy tuft of hair on top, round ears and a thick blue otter tail. He wears a red hoodie with dark drawstrings, black over-ear headphones whose ear cups show a small blue otter logo, and a brown school backpack. Keep his face, colours, outfit and proportions identical to the reference. FRAMING: FULL BODY from the top of his head to his feet and tail, standing, the whole character visible with a small margin, centred, same polished 2D glossy cartoon render style as the reference. POSE: smug sarcastic look, arms crossed over his chest, one eyebrow raised high, half-lidded eyes, lopsided smirk, head tilted slightly, like an older brother who just heard a silly answer. Centred on a perfectly flat uniform pure chroma-green background (#00FF00) edge to edge. No shadow, no ground, no props, no text, no letters, no frame, no green anywhere on the character."
+  },
+  "c_facepalm": {
+   "ar": "3:4",
+   "refs": [
+    "assets/scenes/_ref_frame2.png",
+    "assets/scenes/_ref_auth_mascot.png",
+    "assets/ui_chikoo/cut/rewards_chest.png"
+   ],
+   "prompt": "The character is CHIKOO, exactly as in the reference images: a cute cartoon blue otter with bright royal-blue fur, a cream muzzle and cream belly, big glossy dark eyes with white highlights, a small black nose, white whiskers, a fluffy tuft of hair on top, round ears and a thick blue otter tail. He wears a red hoodie with dark drawstrings, black over-ear headphones whose ear cups show a small blue otter logo, and a brown school backpack. Keep his face, colours, outfit and proportions identical to the reference. FRAMING: FULL BODY from the top of his head to his feet and tail, standing, the whole character visible with a small margin, centred, same polished 2D glossy cartoon render style as the reference. POSE: dramatic facepalm, one paw pressed flat over his eyes and forehead, head tilted down, mouth in a tired exasperated frown, other paw on his hip, totally done with a silly answer. Centred on a perfectly flat uniform pure chroma-green background (#00FF00) edge to edge. No shadow, no ground, no props, no text, no letters, no frame, no green anywhere on the character."
+  },
+  "c_wink": {
+   "ar": "3:4",
+   "refs": [
+    "assets/scenes/_ref_frame2.png",
+    "assets/scenes/_ref_auth_mascot.png",
+    "assets/ui_chikoo/cut/rewards_chest.png"
+   ],
+   "prompt": "The character is CHIKOO, exactly as in the reference images: a cute cartoon blue otter with bright royal-blue fur, a cream muzzle and cream belly, big glossy dark eyes with white highlights, a small black nose, white whiskers, a fluffy tuft of hair on top, round ears and a thick blue otter tail. He wears a red hoodie with dark drawstrings, black over-ear headphones whose ear cups show a small blue otter logo, and a brown school backpack. Keep his face, colours, outfit and proportions identical to the reference. FRAMING: FULL BODY from the top of his head to his feet and tail, standing, the whole character visible with a small margin, centred, same polished 2D glossy cartoon render style as the reference. POSE: cool playful wink, one eye closed, cheeky grin, one paw making a finger-gun pointing at the viewer, other paw on his backpack strap, swaggering stance. Centred on a perfectly flat uniform pure chroma-green background (#00FF00) edge to edge. No shadow, no ground, no props, no text, no letters, no frame, no green anywhere on the character."
+  },
+  "c_shock": {
+   "ar": "3:4",
+   "refs": [
+    "assets/scenes/_ref_frame2.png",
+    "assets/scenes/_ref_auth_mascot.png",
+    "assets/ui_chikoo/cut/rewards_chest.png"
+   ],
+   "prompt": "The character is CHIKOO, exactly as in the reference images: a cute cartoon blue otter with bright royal-blue fur, a cream muzzle and cream belly, big glossy dark eyes with white highlights, a small black nose, white whiskers, a fluffy tuft of hair on top, round ears and a thick blue otter tail. He wears a red hoodie with dark drawstrings, black over-ear headphones whose ear cups show a small blue otter logo, and a brown school backpack. Keep his face, colours, outfit and proportions identical to the reference. FRAMING: FULL BODY from the top of his head to his feet and tail, standing, the whole character visible with a small margin, centred, same polished 2D glossy cartoon render style as the reference. POSE: total shock, jaw dropped wide open, eyes huge and round, both paws pressed on his cheeks, ears perked up, leaning back in surprise. Centred on a perfectly flat uniform pure chroma-green background (#00FF00) edge to edge. No shadow, no ground, no props, no text, no letters, no frame, no green anywhere on the character."
+  },
+  "c_swag": {
+   "ar": "3:4",
+   "refs": [
+    "assets/scenes/_ref_frame2.png",
+    "assets/scenes/_ref_auth_mascot.png",
+    "assets/ui_chikoo/cut/rewards_chest.png"
+   ],
+   "prompt": "The character is CHIKOO, exactly as in the reference images: a cute cartoon blue otter with bright royal-blue fur, a cream muzzle and cream belly, big glossy dark eyes with white highlights, a small black nose, white whiskers, a fluffy tuft of hair on top, round ears and a thick blue otter tail. He wears a red hoodie with dark drawstrings, black over-ear headphones whose ear cups show a small blue otter logo, and a brown school backpack. Keep his face, colours, outfit and proportions identical to the reference. FRAMING: FULL BODY from the top of his head to his feet and tail, standing, the whole character visible with a small margin, centred, same polished 2D glossy cartoon render style as the reference. POSE: super confident swag pose, wearing cool black sunglasses, arms crossed, chin up, big proud cocky grin, weight on one leg. Centred on a perfectly flat uniform pure chroma-green background (#00FF00) edge to edge. No shadow, no ground, no props, no text, no letters, no frame, no green anywhere on the character."
+  },
+  "c_listen": {
+   "ar": "3:4",
+   "refs": [
+    "assets/scenes/_ref_frame2.png",
+    "assets/scenes/_ref_auth_mascot.png",
+    "assets/ui_chikoo/cut/rewards_chest.png"
+   ],
+   "prompt": "The character is CHIKOO, exactly as in the reference images: a cute cartoon blue otter with bright royal-blue fur, a cream muzzle and cream belly, big glossy dark eyes with white highlights, a small black nose, white whiskers, a fluffy tuft of hair on top, round ears and a thick blue otter tail. He wears a red hoodie with dark drawstrings, black over-ear headphones whose ear cups show a small blue otter logo, and a brown school backpack. Keep his face, colours, outfit and proportions identical to the reference. FRAMING: FULL BODY from the top of his head to his feet and tail, standing, the whole character visible with a small margin, centred, same polished 2D glossy cartoon render style as the reference. POSE: listening carefully, leaning forward a little, one paw cupped next to his headphone ear cup, eyebrows raised, curious attentive small smile, mouth closed. Centred on a perfectly flat uniform pure chroma-green background (#00FF00) edge to edge. No shadow, no ground, no props, no text, no letters, no frame, no green anywhere on the character."
+  },
+  "c_think2": {
+   "ar": "3:4",
+   "refs": [
+    "assets/scenes/_ref_frame2.png",
+    "assets/scenes/_ref_auth_mascot.png",
+    "assets/ui_chikoo/cut/rewards_chest.png"
+   ],
+   "prompt": "The character is CHIKOO, exactly as in the reference images: a cute cartoon blue otter with bright royal-blue fur, a cream muzzle and cream belly, big glossy dark eyes with white highlights, a small black nose, white whiskers, a fluffy tuft of hair on top, round ears and a thick blue otter tail. He wears a red hoodie with dark drawstrings, black over-ear headphones whose ear cups show a small blue otter logo, and a brown school backpack. Keep his face, colours, outfit and proportions identical to the reference. FRAMING: FULL BODY from the top of his head to his feet and tail, standing, the whole character visible with a small margin, centred, same polished 2D glossy cartoon render style as the reference. POSE: confused thinking, scratching the top of his head with one paw, eyes looking up and to the side, mouth twisted to one side, other paw on his hip. Centred on a perfectly flat uniform pure chroma-green background (#00FF00) edge to edge. No shadow, no ground, no props, no text, no letters, no frame, no green anywhere on the character."
+  },
+  "c_talk_open": {
+   "ar": "3:4",
+   "base": "assets/w2_poses/raw/p_explain.jpg",
+   "prompt": "Edit this image. Keep EVERYTHING exactly the same: same character, same pose, same paws, same position, same size, same framing, same flat chroma-green background. Change ONLY his mouth: make it open wide in the middle of saying a word, as if talking excitedly, showing the inside of the mouth and tongue. Nothing else changes."
+  }
+ }
+}

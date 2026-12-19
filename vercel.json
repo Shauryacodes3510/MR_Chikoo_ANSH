@@ -25,6 +25,10 @@
       "destination": "/api/index"
     },
     {
+      "source": "/p/(.*)",
+      "destination": "/api/index"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

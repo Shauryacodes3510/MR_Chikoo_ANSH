@@ -19,7 +19,6 @@ import ranksIcon from '@/leaderboard_icon.webp';
 import rewardsIcon from '@/chest1.webp';
 import questIcon from '@/Quest.webp';
 import avatarIcon from '@/avatar.webp';
-import chikooSneak from '@/Aibo_sneak.webp';
 import SmoothImg from '../ui/SmoothImg';
 
 interface DesktopLeftSidebarProps {
@@ -140,15 +139,13 @@ export const DesktopLeftSidebar = memo(function DesktopLeftSidebar({
           onClick={() => handleNavClick('home')}
           className="flex items-center gap-3 group text-left cursor-pointer focus:outline-none"
         >
-          {/* Mascot character badge */}
-          <div className="relative w-11 h-11 rounded-2xl bg-gradient-to-tr from-sky-500 via-blue-500 to-indigo-500 p-0.5 shadow-md group-hover:scale-105 transition-transform duration-200">
-            <div className={`w-full h-full rounded-[14px] flex items-center justify-center overflow-hidden ${
-              isRewardsView ? 'bg-slate-900' : 'bg-white dark:bg-slate-900'
-            }`}>
-              <SmoothImg 
-                src={chikooSneak} 
-                alt="Chikoo" 
-                className="w-9 h-9 object-contain group-hover:rotate-6 transition-transform duration-200"
+          {/* App logo badge */}
+          <div className="relative w-11 h-11 rounded-[11px] shadow-md group-hover:scale-105 transition-transform duration-200">
+            <div className="w-full h-full rounded-[11px] overflow-hidden">
+              <SmoothImg
+                src="/logo.webp"
+                alt="Chikoo"
+                className="w-full h-full object-cover"
                 onError={(e) => {
                   const img = e.currentTarget as HTMLImageElement;
                   if (!img.src.endsWith('/avatar.webp')) img.src = '/avatar.webp';

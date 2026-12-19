@@ -1,0 +1,243 @@
+{
+  "id": "les_w4u1l10",
+  "module_id": "w4_u1_face",
+  "title": "BOSS: Chikoo's Home 🏠",
+  "description": "Boss level! Plan, build, fix and publish Chikoo's own website with a real link, and become a Builder 🏆",
+  "difficulty": "Easy",
+  "xp_reward": 150,
+  "order_index": 9,
+  "challenges": [
+    {
+      "id": "w4u1l10_s01",
+      "type": "visual_lesson_screen",
+      "xpValue": 5,
+      "difficulty": "easy",
+      "question": "",
+      "heading": "BOSS LEVEL: Chikoo's Home 🏠",
+      "character": "Chikoo",
+      "dialogue": "",
+      "contentBody": "Chikoo has no home on the internet yet 😢\nToday YOU build one for him, in 4 steps:\n\n📝 Plan it\n🏗️ Build it\n🐞 Fix a bug\n🚀 Put it online\n\nFinish all 4 and you become a BUILDER! 🏆",
+      "visualLessonScreen": {
+        "badge": "👑 BOSS LEVEL",
+        "quote": "",
+        "heading": "BOSS LEVEL: Chikoo's Home 🏠",
+        "mediaUrl": "/w2/jump.webp",
+        "subheading": "",
+        "contentBody": "Chikoo has no home on the internet yet 😢\nToday YOU build one for him, in 4 steps:\n\n📝 Plan it\n🏗️ Build it\n🐞 Fix a bug\n🚀 Put it online\n\nFinish all 4 and you become a BUILDER! 🏆",
+        "quoteAuthor": "",
+        "highlightBox": "📝 Plan → 🏗️ Build → 🐞 Fix → 🚀 Ship",
+        "bottomMessage": ""
+      },
+      "explanation": {
+        "text": "Real builders plan, build, fix and ship. Today you do all four!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l10_s02",
+      "type": "c7_sequence_builder",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "How does a real builder make an app? 🏗️\nPut the steps in order.",
+      "steps": [
+        {
+          "id": "t0",
+          "text": "📝 Plan it: what is it for?"
+        },
+        {
+          "id": "t1",
+          "text": "🏗️ Build the page"
+        },
+        {
+          "id": "t2",
+          "text": "🐞 Test it and fix the bugs"
+        },
+        {
+          "id": "t3",
+          "text": "🚀 Ship it and share the link"
+        }
+      ],
+      "correctOrder": [
+        "t0",
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "explanation": {
+        "text": "Plan → Build → Fix → Ship. That's the builder's path, and it's your boss fight today!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l10_s03",
+      "type": "w2_home_builder",
+      "xpValue": 15,
+      "difficulty": "easy",
+      "question": "Step 1: PLAN 📝\nAnswer 4 quick questions about Chikoo's home.",
+      "homeBuilder": {
+        "levelTag": "BOSS · STEP 1 OF 4 · PLAN 📝",
+        "step": "plan"
+      },
+      "explanation": {
+        "text": "A good plan = what it's for + what's on it + how it looks. Just like a good prompt!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l10_s04",
+      "type": "c1_multiple_choice",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "You want a button that makes Chikoo dance 💃.\nWhich builder makes the button DO something?",
+      "options": [
+        "🧠 JS, the brain",
+        "👕 CSS, the clothes",
+        "🦴 HTML, the bones"
+      ],
+      "correctAnswer": "🧠 JS, the brain",
+      "explanation": {
+        "text": "HTML puts the button on the page, CSS makes it pretty, and JS makes it DO things when you tap it!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l10_s05",
+      "type": "w2_home_builder",
+      "xpValue": 20,
+      "difficulty": "easy",
+      "question": "Step 2: BUILD 🏗️\nFill in each part. Stuck? Tap a 💡 idea!",
+      "homeBuilder": {
+        "levelTag": "BOSS · STEP 2 OF 4 · BUILD 🏗️",
+        "step": "build"
+      },
+      "explanation": {
+        "text": "You built a real multi-screen website with a button that works. That's HTML, CSS and JS together!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l10_s06",
+      "type": "w2_code_fix",
+      "xpValue": 20,
+      "difficulty": "medium",
+      "question": "Step 3: FIX 🐞\nThe Pet button does nothing! Find the typo and fix it.",
+      "codeFix": {
+        "levelTag": "BOSS · STEP 3 OF 4 · FIX 🐞",
+        "goal": "Tap Pet Chikoo → the pet counter goes up",
+        "badWord": "pett",
+        "base": {
+          "html": "<div class=\"app\"><h1>Chikoo's Home 🏠</h1><img src=\"/w2/wave.webp\" alt=\"Chikoo\"><button id=\"petBtn\">🤚 Pet Chikoo</button><p id=\"msg\">🤚 Pets: 0</p></div>",
+          "css": "body{background:#e0f2fe}.app{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:10px;box-sizing:border-box}h1{font-size:24px;color:#0c4a6e;margin:0}img{height:120px;object-fit:contain}button{padding:12px 24px;border:0;border-radius:999px;color:#fff;font-weight:800;font-size:18px;background:#0284c7;box-shadow:0 4px 0 #075985}#msg{font-size:22px;font-weight:900;color:#0c4a6e;margin:4px 0 0}"
+        },
+        "lines": [
+          {
+            "kind": "js",
+            "code": "let pets = 0;",
+            "note": "Chikoo's pet counter"
+          },
+          {
+            "kind": "js",
+            "code": "function pet() { pets = pets + 1;",
+            "note": "a job called pet…"
+          },
+          {
+            "kind": "js",
+            "code": "  msg.textContent = \"🥰 Pets: \" + pets; }",
+            "note": "…it shows the new count"
+          },
+          {
+            "kind": "js",
+            "code": "petBtn.onclick = pett;",
+            "note": "when Pet is tapped, do the pet job"
+          }
+        ],
+        "fixLine": 3,
+        "options": [],
+        "correct": "petBtn.onclick = pet;",
+        "answers": [
+          "pet"
+        ],
+        "hint": "Look at line 2. What is the job called? Check the spelling!",
+        "maxMisses": 2
+      },
+      "explanation": {
+        "text": "There is no job called pett, so the tap did nothing. The name must match exactly: pet! Now tap Pet Chikoo in the phone.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l10_s07",
+      "type": "w2_publish",
+      "xpValue": 25,
+      "difficulty": "easy",
+      "question": "Step 4: SHIP IT 🚀\nPut Chikoo's home on the internet!",
+      "publish": {
+        "levelTag": "BOSS · STEP 4 OF 4 · SHIP 🚀",
+        "draftKey": "w2_my_home_v1"
+      },
+      "explanation": {
+        "text": "Chikoo has a home on the internet now, and YOU built it! Share the link with your family.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l10_s08",
+      "type": "c1_multiple_choice",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "Chikoo's Home is live! 🌍 Anyone can open it.\nWhat is SAFE to put on it?",
+      "options": [
+        "My phone number, so fans can call 📞",
+        "My school name, so friends find me 🏫",
+        "My first name and my dream 🚀"
+      ],
+      "correctAnswer": "My first name and my dream 🚀",
+      "explanation": {
+        "text": "Your first name, age and dream are fine. Never your phone number, email, address or school. Keep it safe 🔒",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l10_s09",
+      "type": "w2_robot_boot",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "Power up Chikoo's FACE! ⚡",
+      "robotBoot": {
+        "part": "face",
+        "step": 10,
+        "total": 10,
+        "message": "My FACE is complete! I'm a Builder! 🏆"
+      },
+      "explanation": {
+        "text": "10 out of 10! Chikoo's FACE is fully on, thanks to you!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l10_s10",
+      "type": "w2_home_builder",
+      "xpValue": 25,
+      "difficulty": "easy",
+      "question": "BOSS DEFEATED! 🏆\nClaim your Builder badge!",
+      "homeBuilder": {
+        "levelTag": "👑 UNIT 1 COMPLETE",
+        "step": "badge"
+      },
+      "explanation": {
+        "text": "You planned, built, fixed and shipped a real website. You are a Builder! Next up: Chikoo's BRAIN 🧠",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    }
+  ]
+}

@@ -444,7 +444,7 @@ export const AnimationsPlayground: React.FC<AnimationsPlaygroundProps> = ({
                       <div className={`w-[2px] ${th.divider}`} />
                       <div className={`w-[56px] grid place-items-center text-[9px] font-black uppercase ${th.notes}`}>Notes</div>
                     </div>
-                    <div className="absolute left-0 right-0 bottom-3"><UnitDivider unitNumber={u.n} title={u.t} /></div>
+                    <div className="absolute left-0 right-0 bottom-3"><UnitDivider unitNumber={u.n} title={u.t} lessonCount={8} locked={u.n === 4} /></div>
                   </div>
                 );
               })}

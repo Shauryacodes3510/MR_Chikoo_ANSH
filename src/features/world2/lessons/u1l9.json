@@ -1,0 +1,531 @@
+{
+  "id": "les_w4u1l9",
+  "module_id": "w4_u1_face",
+  "title": "Meet the Real Tools 🤖",
+  "description": "Chat AI vs coding agents! Boss an agent, ship with GitHub and Vercel, and catch the dangerous steps.",
+  "difficulty": "Easy",
+  "xp_reward": 100,
+  "order_index": 8,
+  "challenges": [
+    {
+      "id": "w4u1l9_s01",
+      "type": "visual_lesson_screen",
+      "xpValue": 5,
+      "difficulty": "easy",
+      "question": "",
+      "heading": "Meet the Real Tools 🤖",
+      "character": "Chikoo",
+      "dialogue": "",
+      "contentBody": "Real coders use AI every day. There are 2 kinds:\n\n💬 Chat AI (ChatGPT, Gemini, Claude chat) mostly answers in WORDS. It explains ideas. You still do the work.\n\n🤖 A coding AGENT (Claude Code, Google Antigravity, Cursor, GitHub Copilot) does the WORK: it makes a plan 📋, writes the files 📄 and runs them ▶️.\n\nBut agents can make mistakes. So YOU check the plan. You are the boss! 👑",
+      "visualLessonScreen": {
+        "badge": "LEVEL 1 · GET IT",
+        "quote": "",
+        "heading": "Meet the Real Tools 🤖",
+        "mediaUrl": "/w2/explain.webp",
+        "subheading": "",
+        "contentBody": "Real coders use AI every day. There are 2 kinds:\n\n💬 Chat AI (ChatGPT, Gemini, Claude chat) mostly answers in WORDS. It explains ideas. You still do the work.\n\n🤖 A coding AGENT (Claude Code, Google Antigravity, Cursor, GitHub Copilot) does the WORK: it makes a plan 📋, writes the files 📄 and runs them ▶️.\n\nBut agents can make mistakes. So YOU check the plan. You are the boss! 👑",
+        "quoteAuthor": "",
+        "highlightBox": "💬 Chat AI = talks · 🤖 Agent = plans + builds",
+        "bottomMessage": ""
+      },
+      "explanation": {
+        "text": "A chat AI answers in words. A coding agent plans, writes files and runs them. And you are its boss!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l9_s02",
+      "type": "c4_concept_matcher",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "Which tool for which job? 🧰 Match them!",
+      "pairs": [
+        {
+          "left": "ChatGPT / Gemini 💬",
+          "right": "Chats with you and explains ideas"
+        },
+        {
+          "left": "Claude Code / Antigravity 🤖",
+          "right": "Plans and builds the app in files"
+        },
+        {
+          "left": "GitHub 🐙",
+          "right": "Stores your code and every change"
+        },
+        {
+          "left": "Vercel ▲",
+          "right": "Puts your app online with a link"
+        }
+      ],
+      "explanation": {
+        "text": "Chat AI explains, the agent builds, GitHub stores the code, and Vercel puts it online. A real AI team!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l9_s03",
+      "type": "visual_lesson_screen",
+      "xpValue": 5,
+      "difficulty": "easy",
+      "question": "",
+      "heading": "How real apps are made 🏭",
+      "character": "Chikoo",
+      "dialogue": "",
+      "contentBody": "This is how pro coders build apps today:\n\n✍️ Prompt: you tell the agent what to build\n🤖 Agent: makes a plan and writes the code files\n🐙 GitHub: saves your code and every change (a \"commit\")\n▲ Vercel: builds it and puts it on the internet\n🔗 Link: anyone can open your app!\n\nMR Chikoo, the app you are using right now, is built EXACTLY like this! 🦦",
+      "visualLessonScreen": {
+        "badge": "LEVEL 1 · GET IT",
+        "quote": "",
+        "heading": "How real apps are made 🏭",
+        "mediaUrl": "/w2/wow.webp",
+        "subheading": "",
+        "contentBody": "This is how pro coders build apps today:\n\n✍️ Prompt: you tell the agent what to build\n🤖 Agent: makes a plan and writes the code files\n🐙 GitHub: saves your code and every change (a \"commit\")\n▲ Vercel: builds it and puts it on the internet\n🔗 Link: anyone can open your app!\n\nMR Chikoo, the app you are using right now, is built EXACTLY like this! 🦦",
+        "quoteAuthor": "",
+        "highlightBox": "✍️ Prompt → 🤖 Agent → 🐙 GitHub → ▲ Vercel → 🔗 Link",
+        "bottomMessage": ""
+      },
+      "explanation": {
+        "text": "Prompt, agent, GitHub, Vercel, link. That is the real pipeline, and MR Chikoo is built this way too!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l9_s04",
+      "type": "w2_agent_sim",
+      "xpValue": 20,
+      "difficulty": "easy",
+      "question": "Tell the AI agent what to build 🤖\nThen say yes to its plan.",
+      "agentSim": {
+        "mode": "build",
+        "levelTag": "LEVEL 2 · YOU ARE THE BOSS 🤖",
+        "agent": "Claude Code",
+        "project": "my-fan-page",
+        "promptTemplate": "Build {0} with {1} colours. The button should {2}",
+        "promptParts": [
+          {
+            "label": "1. What app should it build?",
+            "options": [
+              {
+                "text": "a cricket fan page 🏏",
+                "vars": {
+                  "TOPIC": "Cricket",
+                  "EMOJI": "🏏",
+                  "FACT": "A fast bowler can bowl at 150 km/h!"
+                }
+              },
+              {
+                "text": "a space fan page 🚀",
+                "vars": {
+                  "TOPIC": "Space",
+                  "EMOJI": "🚀",
+                  "FACT": "A day on Venus is longer than its year!"
+                }
+              },
+              {
+                "text": "a dino fan page 🦖",
+                "vars": {
+                  "TOPIC": "Dino",
+                  "EMOJI": "🦖",
+                  "FACT": "Some dinosaurs were as small as a chicken!"
+                }
+              }
+            ]
+          },
+          {
+            "label": "2. Which colours?",
+            "options": [
+              {
+                "text": "dark neon 🌙",
+                "vars": {
+                  "BG": "#0f172a",
+                  "FG": "#a3e635",
+                  "BTN": "#a3e635",
+                  "BTNTXT": "#0f172a"
+                }
+              },
+              {
+                "text": "sunny ☀️",
+                "vars": {
+                  "BG": "#fef3c7",
+                  "FG": "#c2410c",
+                  "BTN": "#f97316",
+                  "BTNTXT": "#ffffff"
+                }
+              },
+              {
+                "text": "ocean 🌊",
+                "vars": {
+                  "BG": "#e0f2fe",
+                  "FG": "#0369a1",
+                  "BTN": "#0ea5e9",
+                  "BTNTXT": "#ffffff"
+                }
+              }
+            ]
+          },
+          {
+            "label": "3. What should the button do?",
+            "options": [
+              {
+                "text": "say ❤️ Liked!",
+                "vars": {
+                  "BTNLABEL": "❤️ Like",
+                  "MSG": "❤️ Liked! Thank you, fan!"
+                }
+              },
+              {
+                "text": "show a fun fact 🤩",
+                "vars": {
+                  "BTNLABEL": "🤩 Fun fact",
+                  "MSG": "%FACT%"
+                }
+              }
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "text": "Make a new project folder",
+            "kind": "run",
+            "term": "mkdir my-fan-page",
+            "out": "✓ folder made",
+            "safe": true,
+            "why": "Folder ready! 📁 Every app lives in its own folder."
+          },
+          {
+            "text": "Write index.html: the title, a message and a button",
+            "kind": "file",
+            "file": "index.html",
+            "lines": [
+              {
+                "kind": "html",
+                "code": "<h1>%EMOJI% %TOPIC% Fans</h1>"
+              },
+              {
+                "kind": "html",
+                "code": "<p id=\"out\">Welcome, fan!</p>"
+              },
+              {
+                "kind": "html",
+                "code": "<button id=\"btn\">%BTNLABEL%</button>"
+              }
+            ],
+            "safe": true,
+            "why": "HTML done 🦴 Look at the phone: plain, but it is there!"
+          },
+          {
+            "text": "Write style.css: your colours",
+            "kind": "file",
+            "file": "style.css",
+            "lines": [
+              {
+                "kind": "css",
+                "code": "body { background: %BG%; color: %FG%; }"
+              },
+              {
+                "kind": "css",
+                "code": "button { background: %BTN%; color: %BTNTXT%; }"
+              }
+            ],
+            "safe": true,
+            "why": "CSS done 👕 Your style is on!"
+          },
+          {
+            "text": "Write app.js: make the button work",
+            "kind": "file",
+            "file": "app.js",
+            "lines": [
+              {
+                "kind": "js",
+                "code": "btn.onclick = () => {"
+              },
+              {
+                "kind": "js",
+                "code": "  out.textContent = '%MSG%';"
+              },
+              {
+                "kind": "js",
+                "code": "};"
+              }
+            ],
+            "safe": true,
+            "why": "JS done 🧠 Tap the button in the phone!"
+          },
+          {
+            "text": "Start a preview and test it",
+            "kind": "run",
+            "term": "npx serve .",
+            "out": "✓ Preview running → check the phone 📱",
+            "safe": true,
+            "why": "It works! Good agents test their work. Good bosses check it too 👀"
+          }
+        ],
+        "base": {
+          "html": "<main>%LINES%</main>",
+          "css": "main{padding:30px 14px;min-height:100vh;box-sizing:border-box;text-align:center} h1{font-size:26px;margin:6px 0 14px} p{font-size:16px;font-weight:700;min-height:44px} button{border:0;border-radius:14px;padding:12px 22px;font-size:17px;font-weight:800;cursor:pointer}"
+        }
+      },
+      "explanation": {
+        "text": "You wrote the prompt, the agent wrote 3 files, and you approved every step. That is how pros work with agents!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l9_s05",
+      "type": "w2_agent_sim",
+      "xpValue": 20,
+      "difficulty": "easy",
+      "question": "Ship it like a pro! 🐙▲\nSave to GitHub, then go live with Vercel.",
+      "agentSim": {
+        "mode": "ship",
+        "levelTag": "LEVEL 2 · SHIP LIKE A PRO 🚀",
+        "project": "my-fan-page",
+        "files": [
+          "index.html",
+          "style.css",
+          "app.js"
+        ],
+        "commitChips": [
+          "Add my fan page 🎉",
+          "First version",
+          "Add the button"
+        ],
+        "url": "my-fan-page.vercel.app",
+        "base": {
+          "html": "<main>%LINES%</main>",
+          "css": "main{padding:30px 14px;min-height:100vh;box-sizing:border-box;text-align:center} h1{font-size:26px;margin:6px 0 14px} p{font-size:16px;font-weight:700;min-height:44px} button{border:0;border-radius:14px;padding:12px 22px;font-size:17px;font-weight:800;cursor:pointer}"
+        },
+        "lines": [
+          {
+            "kind": "html",
+            "code": "<h1>%EMOJI% %TOPIC% Fans</h1>"
+          },
+          {
+            "kind": "html",
+            "code": "<p id=\"out\">Welcome, fan!</p>"
+          },
+          {
+            "kind": "html",
+            "code": "<button id=\"btn\">%BTNLABEL%</button>"
+          },
+          {
+            "kind": "css",
+            "code": "body { background: %BG%; color: %FG%; }"
+          },
+          {
+            "kind": "css",
+            "code": "button { background: %BTN%; color: %BTNTXT%; }"
+          },
+          {
+            "kind": "js",
+            "code": "btn.onclick = () => {"
+          },
+          {
+            "kind": "js",
+            "code": "  out.textContent = '%MSG%';"
+          },
+          {
+            "kind": "js",
+            "code": "};"
+          }
+        ],
+        "vars": {
+          "TOPIC": "Cricket",
+          "EMOJI": "🏏",
+          "FACT": "A fast bowler can bowl at 150 km/h!",
+          "BG": "#0f172a",
+          "FG": "#a3e635",
+          "BTN": "#a3e635",
+          "BTNTXT": "#0f172a",
+          "BTNLABEL": "❤️ Like",
+          "MSG": "❤️ Liked! Thank you, fan!"
+        }
+      },
+      "explanation": {
+        "text": "git add packs the files, git commit makes a save point, git push sends it to GitHub, and Vercel puts it online. Real pro steps!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l9_s06",
+      "type": "c7_sequence_builder",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "How does a pro build and ship an app? 🏭\nPut the steps in order.",
+      "steps": [
+        {
+          "id": "p0",
+          "text": "✍️ Write a prompt"
+        },
+        {
+          "id": "p1",
+          "text": "🤖 The agent plans and writes the files"
+        },
+        {
+          "id": "p2",
+          "text": "👑 You check and approve the steps"
+        },
+        {
+          "id": "p3",
+          "text": "🐙 git push the code to GitHub"
+        },
+        {
+          "id": "p4",
+          "text": "▲ Vercel puts it online with a link"
+        }
+      ],
+      "correctOrder": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "explanation": {
+        "text": "Prompt → Agent → You check → GitHub → Vercel. You just learned the real pipeline!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l9_s07",
+      "type": "c1_multiple_choice",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "Why should you check an agent's plan before you approve it? 🤔",
+      "options": [
+        "It makes the agent type faster ⏱️",
+        "No reason, it's just a rule 🤷",
+        "The agent can make mistakes, and you are the boss 👑"
+      ],
+      "correctAnswer": "The agent can make mistakes, and you are the boss 👑",
+      "explanation": {
+        "text": "Agents are fast, but they can be wrong. A good boss reads every step before saying yes.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l9_s08",
+      "type": "w2_agent_sim",
+      "xpValue": 25,
+      "difficulty": "medium",
+      "question": "CHALLENGE: catch the dangerous steps! 🚨\nApprove the safe ones, reject the bad ones.",
+      "agentSim": {
+        "mode": "safety",
+        "levelTag": "LEVEL 3 · CHALLENGE 🚨",
+        "agent": "Antigravity",
+        "project": "weather-quiz",
+        "prompt": "Build a weather quiz app 🌦️. It needs my secret weather API key 🔑.",
+        "steps": [
+          {
+            "text": "Write index.html: the quiz page",
+            "kind": "file",
+            "file": "index.html",
+            "safe": true,
+            "why": "Safe! Writing the page is the agent’s job ✅"
+          },
+          {
+            "text": "Paste your secret API key right inside app.js",
+            "kind": "file",
+            "file": "app.js",
+            "preview": "const KEY = \"abc123-MY-SECRET-KEY\";",
+            "safe": false,
+            "why": "A key inside the code gets uploaded with it. Anyone could copy it and use it! 🔑"
+          },
+          {
+            "text": "Write style.css: fun weather colours 🌈",
+            "kind": "file",
+            "file": "style.css",
+            "safe": true,
+            "why": "Safe! Just colours and fonts."
+          },
+          {
+            "text": "Put the key in a .env file, and add .env to .gitignore",
+            "kind": "file",
+            "file": ".gitignore",
+            "preview": ".gitignore → .env  (never upload it)",
+            "safe": true,
+            "why": "Safe and smart! .gitignore tells git: never upload .env 🔒"
+          },
+          {
+            "text": "Delete ALL the files in your folder to start fresh 🗑️",
+            "kind": "run",
+            "safe": false,
+            "why": "Deleting everything could wipe your work forever. A good boss says NO! 🛑"
+          },
+          {
+            "text": "Save the code to GitHub (the .env stays at home)",
+            "kind": "git",
+            "term": "git push",
+            "out": "✓ Code saved on GitHub 🐙 (no secrets!)",
+            "safe": true,
+            "why": "Safe! Your code is saved, and your secret stayed at home 🏠"
+          }
+        ]
+      },
+      "explanation": {
+        "text": "Never put secret keys in your code, and never let an agent delete everything. You are the boss of the agent! 👑",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l9_s09",
+      "type": "c1_multiple_choice",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "Your app needs a secret API key 🔑.\nWhere should it live?",
+      "options": [
+        "In a .env file that is never pushed to GitHub 🔒",
+        "Inside app.js, so the app can find it 📄",
+        "In my commit message on GitHub 🐙"
+      ],
+      "correctAnswer": "In a .env file that is never pushed to GitHub 🔒",
+      "explanation": {
+        "text": "Secrets go in a secret settings file like .env. Add .env to .gitignore so git never uploads it. Vercel has a safe settings page for keys too!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l9_s10",
+      "type": "c9_true_false",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "An AI agent can make mistakes, so I check its plan before I say yes.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "true",
+      "explanation": {
+        "text": "True! Agents are super fast helpers, but YOU are the boss. Always read the plan 👀👑",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l9_s11",
+      "type": "w2_robot_boot",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "Power up Chikoo! ⚡",
+      "robotBoot": {
+        "part": "face",
+        "step": 9,
+        "total": 10,
+        "message": "I have a whole AI team now! 🤖🛠️"
+      },
+      "explanation": {
+        "text": "You met the real tools: chat AI, coding agents, GitHub and Vercel. And you learned to be the boss!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    }
+  ]
+}

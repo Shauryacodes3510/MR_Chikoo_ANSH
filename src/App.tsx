@@ -59,6 +59,7 @@ const CertificatePaywallScreen = lazy(() => import('./components/certificate/Cer
 const InvitePage = lazy(() => import('./features/invite/InvitePage'));
 const StaffDashboardPage = lazy(() => import('./features/hierarchy/StaffDashboardPage'));
 const ChikooTalkPage = lazy(() => import('./components/ChikooTalkPage'));
+const ShowcasePage = lazy(() => import('./features/showcase/ShowcasePage'));
 import { inviteTokenFromPath, readPendingInviteToken } from './features/invite/pendingInvite';
 // Desktop side panels are hidden below `lg` (the phone column), so load them only on wide screens.
 const DesktopLeftSidebar = lazy(() => import('./components/desktop/DesktopLeftSidebar').then(m => ({ default: m.DesktopLeftSidebar })));
@@ -3713,6 +3714,21 @@ function AppContent() {
       <ErrorBoundary>
         <Suspense fallback={<ChikooReachingLoader fullScreen={true} />}>
           <StaffDashboardPage onBack={() => navigateTo('/app')} />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
+  // World 2 Lesson 1.8: gallery of apps kids shipped (admins also get the Review tab).
+  if (cleanPath === '/showcase') {
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<ChikooReachingLoader fullScreen={true} />}>
+          <ShowcasePage
+            isAdmin={isDbAdmin}
+            onBuild={() => navigateTo('/app')}
+            onBack={() => navigateTo(hasLocalUserCache ? '/app' : '/')}
+          />
         </Suspense>
       </ErrorBoundary>
     );

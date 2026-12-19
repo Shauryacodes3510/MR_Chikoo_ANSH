@@ -1,0 +1,306 @@
+{
+  "id": "les_w4u1l3",
+  "module_id": "w4_u1_face",
+  "title": "Prompt Like a Pro",
+  "description": "The 5-part prompt that gets you the page you imagined.",
+  "difficulty": "Easy",
+  "xp_reward": 100,
+  "order_index": 2,
+  "challenges": [
+    {
+      "id": "w4u1l3_s01",
+      "type": "visual_lesson_screen",
+      "xpValue": 5,
+      "difficulty": "easy",
+      "question": "",
+      "heading": "The prompt recipe 🍳",
+      "character": "Chikoo",
+      "dialogue": "",
+      "contentBody": "AI builds what you SAY. So say 5 things:\n\n🎯 Goal: a cricket club page\n👥 Who: for kids 10–14\n🎨 Look: bright green, fun\n📋 What's on it: match times + Join button\n✅ Must-have: works on phones",
+      "visualLessonScreen": {
+        "badge": "LEVEL 1 · GET IT",
+        "quote": "",
+        "heading": "The prompt recipe 🍳",
+        "mediaUrl": "/w2/explain.webp",
+        "subheading": "",
+        "contentBody": "AI builds what you SAY. So say 5 things:\n\n🎯 Goal: a cricket club page\n👥 Who: for kids 10–14\n🎨 Look: bright green, fun\n📋 What's on it: match times + Join button\n✅ Must-have: works on phones",
+        "quoteAuthor": "",
+        "highlightBox": "Skip a part and the AI has to guess!",
+        "bottomMessage": ""
+      },
+      "explanation": {
+        "text": "AI builds what you SAY. So say 5 things:\n\n🎯 Goal: a cricket club page\n👥 Who: for kids 10–14\n🎨 Look: bright green, fun\n📋 What's on it: match times + Join button\n✅ Must-have: works on phones",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l3_s02",
+      "type": "c4_concept_matcher",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "Match each part to its example!",
+      "pairs": [
+        {
+          "left": "🎯 Goal",
+          "right": "A cricket club page"
+        },
+        {
+          "left": "👥 Who",
+          "right": "For kids 10–14"
+        },
+        {
+          "left": "🎨 Look",
+          "right": "Bright green, fun"
+        },
+        {
+          "left": "✅ Must-have",
+          "right": "Works on phones"
+        }
+      ],
+      "explanation": {
+        "text": "Goal, Who, Look, What's on it, Must-have: the 5 parts of a pro prompt.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l3_s03",
+      "type": "w2_prompt_ladder",
+      "xpValue": 20,
+      "difficulty": "easy",
+      "question": "Build the perfect prompt! 🏏",
+      "promptLadder": {
+        "levelTag": "LEVEL 2 · BUILD IT",
+        "topic": "cricket",
+        "color": "green",
+        "vibe": "fun",
+        "parts": [
+          {
+            "key": "goal",
+            "label": "🎯 Goal: what is it?",
+            "options": [
+              {
+                "text": "A website",
+                "good": false,
+                "why": "A website about what?"
+              },
+              {
+                "text": "A page for our cricket club",
+                "good": true
+              },
+              {
+                "text": "Something cool",
+                "good": false,
+                "why": "Cool what? Say what the page is."
+              }
+            ]
+          },
+          {
+            "key": "audience",
+            "label": "👥 Who is it for?",
+            "options": [
+              {
+                "text": "For everyone",
+                "good": false,
+                "why": "Who exactly? Kids? Parents?"
+              },
+              {
+                "text": "For kids aged 10–14",
+                "good": true
+              },
+              {
+                "text": "For people",
+                "good": false,
+                "why": "Which people?"
+              }
+            ]
+          },
+          {
+            "key": "style",
+            "label": "🎨 How does it look?",
+            "options": [
+              {
+                "text": "Make it nice",
+                "good": false,
+                "why": "Nice how? Say colours."
+              },
+              {
+                "text": "Bright green and fun",
+                "good": true
+              },
+              {
+                "text": "Pretty",
+                "good": false,
+                "why": "Pretty how? Say colours."
+              }
+            ]
+          },
+          {
+            "key": "content",
+            "label": "📋 What's on it?",
+            "options": [
+              {
+                "text": "Some stuff",
+                "good": false,
+                "why": "Which stuff?"
+              },
+              {
+                "text": "Match times + a Join button",
+                "good": true
+              },
+              {
+                "text": "Lots of things",
+                "good": false,
+                "why": "Which things?"
+              }
+            ]
+          },
+          {
+            "key": "rules",
+            "label": "✅ Must-have",
+            "options": [
+              {
+                "text": "No mistakes",
+                "good": false,
+                "why": "You can't check that. Try something like phones."
+              },
+              {
+                "text": "Works on phones",
+                "good": true
+              },
+              {
+                "text": "Be awesome",
+                "good": false,
+                "why": "You can't check that."
+              }
+            ]
+          }
+        ]
+      },
+      "explanation": {
+        "text": "Every clear part gave the AI one less thing to guess, so the page got better and better.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l3_s04",
+      "type": "c1_multiple_choice",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "\"A bright cricket page with match times.\"\nWhat's missing?",
+      "options": [
+        "👥 Who it's for",
+        "🎨 How it looks",
+        "🎯 What it is"
+      ],
+      "correctAnswer": "👥 Who it's for",
+      "explanation": {
+        "text": "It never says who will use it. A page for kids looks different from one for grown-ups!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l3_s05",
+      "type": "w2_prompt_fix",
+      "xpValue": 15,
+      "difficulty": "easy",
+      "question": "Fix the red parts! 🔧",
+      "promptFix": {
+        "page": {
+          "topic": "food",
+          "color": "orange",
+          "vibe": "fun"
+        },
+        "maxMisses": 2,
+        "segments": [
+          {
+            "key": "goal",
+            "text": "Make a page for Chikoo's chai cafe"
+          },
+          {
+            "key": "audience",
+            "text": "for everyone",
+            "weak": true,
+            "fixes": [
+              "for everyone in the world",
+              "for school kids and parents near the cafe",
+              "for people"
+            ],
+            "correctFix": "for school kids and parents near the cafe",
+            "why": "Name exactly who will use it."
+          },
+          {
+            "key": "style",
+            "text": "make it nice",
+            "weak": true,
+            "fixes": [
+              "make it nice and good",
+              "warm orange colours and a fun, rounded font",
+              "make it the best"
+            ],
+            "correctFix": "warm orange colours and a fun, rounded font",
+            "why": "Say real colours and a mood."
+          },
+          {
+            "key": "content",
+            "text": "with the menu, prices and an Add to cart button"
+          },
+          {
+            "key": "rules",
+            "text": "and stuff",
+            "weak": true,
+            "fixes": [
+              "and other stuff",
+              "must work on phones, with big buttons",
+              "and more"
+            ],
+            "correctFix": "must work on phones, with big buttons",
+            "why": "A rule should be something you can check."
+          }
+        ]
+      },
+      "explanation": {
+        "text": "Vague words like 'nice' and 'stuff' make the AI guess. Clear words get you the page you imagined.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l3_s06",
+      "type": "w2_prompt_write",
+      "xpValue": 20,
+      "difficulty": "easy",
+      "question": "Your turn! Write a prompt ✍️\nChikoo will rate it.",
+      "promptWrite": {
+        "levelTag": "LEVEL 3 · CHALLENGE",
+        "placeholder": "Make a page for…"
+      },
+      "explanation": {
+        "text": "Every clear part you add = one less guess for the AI. Go for 5 stars!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l3_s07",
+      "type": "w2_robot_boot",
+      "xpValue": 10,
+      "difficulty": "easy",
+      "question": "Power up Chikoo! ⚡",
+      "robotBoot": {
+        "part": "face",
+        "step": 3,
+        "total": 10,
+        "message": "I understand clear instructions now! 🧠"
+      },
+      "explanation": {
+        "text": "Robot Chikoo got another upgrade. Keep going to finish his face!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    }
+  ]
+}

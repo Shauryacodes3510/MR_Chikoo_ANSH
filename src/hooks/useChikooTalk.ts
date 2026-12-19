@@ -5,7 +5,7 @@
 import * as React from 'react';
 import { supabase } from '../lib/supabase';
 import {
-  downsample, encodeWav, pcm16ToFloat, rms, talkReducer,
+  downsample, encodeWav, pcm16ToFloat, rms, talkReducer, TALK_EMOTIONS,
   type TalkEmotion, type TalkState,
 } from '../lib/chikooTalk';
 
@@ -162,7 +162,8 @@ export function useChikooTalk(): UseChikooTalkResult {
       }
       const heard = dec(res.headers.get('X-Chikoo-Heard')) || ('text' in payload ? payload.text : '');
       const reply = dec(res.headers.get('X-Chikoo-Reply'));
-      const m = (res.headers.get('X-Chikoo-Mood') || 'neutral') as TalkEmotion;
+      const rawMood = res.headers.get('X-Chikoo-Mood') || 'neutral';
+      const m: TalkEmotion = (TALK_EMOTIONS as readonly string[]).includes(rawMood) ? (rawMood as TalkEmotion) : 'neutral';
       setCaption({ heard, reply });
       setErrorMsg(null);
       if (heard) historyRef.current.push({ role: 'student', text: heard });
