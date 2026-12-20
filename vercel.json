@@ -35,6 +35,11 @@
   ],
   "redirects": [
     {
+      "source": "/",
+      "destination": "https://learn.mrchikoo.com/",
+      "permanent": false
+    },
+    {
       "source": "/:path*",
       "destination": "https://learn.mrchikoo.com/:path*",
       "permanent": false
