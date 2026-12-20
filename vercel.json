@@ -41,7 +41,7 @@
     },
     {
       "source": "/:path*",
-      "destination": "https://learn.mrchikoo.com/:path*",
+      "destination": "https://learn.mrchikoo.com/",
       "permanent": false
     }
   ]
