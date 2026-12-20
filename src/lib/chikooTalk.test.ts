@@ -86,3 +86,29 @@ describe('audio helpers', () => {
     expect(b.carry).toBeNull();
   });
 });
+
+import { MOOD_FX, moodBurst, POKE_MOODS } from './chikooTalk';
+
+describe('mood effects', () => {
+  it('every mood has an entry, and only neutral is quiet', () => {
+    for (const m of TALK_EMOTIONS) {
+      expect(MOOD_FX[m]).toBeDefined();
+      expect(MOOD_FX[m].emojis.length > 0).toBe(m !== 'neutral');
+    }
+  });
+  it('burst particles fly upward, use the mood glyphs, and neutral has none', () => {
+    let seed = 1;
+    const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const ps = moodBurst('hype', 12, rand);
+    expect(ps).toHaveLength(12);
+    for (const p of ps) {
+      expect(MOOD_FX.hype.emojis).toContain(p.glyph);
+      expect(p.dy).toBeLessThan(0);
+      expect(p.size).toBeGreaterThanOrEqual(22);
+    }
+    expect(moodBurst('neutral')).toEqual([]);
+  });
+  it('poke moods all have a pose frame', () => {
+    for (const m of POKE_MOODS) expect(MASCOT_FRAMES as readonly string[]).toContain(m);
+  });
+});

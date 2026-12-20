@@ -77,6 +77,58 @@ export function pickFrame(o: {
 
 export const EMOTION_HOLD_MS = 1400;
 
+/** Room background for /chikoo (the old explainer room with the old mascot painted out). */
+export const TALK_ROOM_URL = '/mascot/talk/room.webp';
+
+// ---- mood effects: emoji burst from Chikoo's head + a camera move ----
+export type CameraFx = 'none' | 'shake' | 'punch' | 'dip';
+export interface MoodFx {
+  emojis: readonly string[];
+  camera: CameraFx;
+}
+export const MOOD_FX: Record<TalkEmotion, MoodFx> = {
+  neutral: { emojis: [], camera: 'none' },
+  sarcastic: { emojis: ['🙄', '😏', '💅'], camera: 'none' },
+  facepalm: { emojis: ['🤦', '💧', '😩'], camera: 'dip' },
+  wink: { emojis: ['😉', '💙', '✨'], camera: 'none' },
+  shock: { emojis: ['😱', '❗', '⚡'], camera: 'shake' },
+  laugh: { emojis: ['😂', '🤣', 'HA'], camera: 'shake' },
+  hype: { emojis: ['🔥', '🚀', '⚡', '🎉'], camera: 'punch' },
+  proud: { emojis: ['⭐', '🏆', '✨'], camera: 'punch' },
+  swag: { emojis: ['😎', '✨', '💎'], camera: 'none' },
+};
+
+export interface BurstParticle {
+  glyph: string;
+  dx: number; // px, horizontal travel
+  dy: number; // px, vertical travel (negative = up)
+  rot: number; // deg
+  delay: number; // ms
+  size: number; // px
+}
+
+/** Particles for one mood burst. `rand` is injectable for tests. Empty for neutral. */
+export function moodBurst(mood: TalkEmotion, count = 9, rand: () => number = Math.random): BurstParticle[] {
+  const { emojis } = MOOD_FX[mood];
+  if (!emojis.length) return [];
+  return Array.from({ length: count }, (_, i) => {
+    const angle = -Math.PI / 2 + (rand() - 0.5) * Math.PI * 0.9; // a fan pointing up (never below horizontal)
+    const dist = 90 + rand() * 90;
+    return {
+      glyph: emojis[i % emojis.length],
+      dx: Math.round(Math.cos(angle) * dist),
+      dy: Math.round(Math.sin(angle) * dist),
+      rot: Math.round((rand() - 0.5) * 70),
+      delay: Math.round(rand() * 160),
+      size: Math.round(22 + rand() * 16),
+    };
+  });
+}
+
+/** Moods a tap on an idle Chikoo can trigger (a little reaction while nobody is talking). */
+export type PokeMood = Exclude<TalkEmotion, 'neutral'>;
+export const POKE_MOODS: readonly PokeMood[] = ['wink', 'laugh', 'swag', 'hype', 'sarcastic', 'shock'];
+
 // ---- labels (visible text, so state never depends on colour/animation alone) ----
 export function statusText(s: TalkState): string {
   switch (s) {

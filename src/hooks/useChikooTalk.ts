@@ -38,6 +38,8 @@ export interface UseChikooTalkResult {
   toggleMic: () => void;
   interrupt: () => void;
   sendText: (text: string) => void;
+  /** Live loudness 0..1 of Chikoo's voice and of the student's mic, for animation (read every frame, no re-render). */
+  getLevels: () => { voice: number; mic: number };
 }
 
 async function authHeaders(): Promise<Record<string, string>> {
@@ -88,6 +90,7 @@ export function useChikooTalk(): UseChikooTalkResult {
   const uttStartRef = React.useRef(0);
   const lastVoiceRef = React.useRef(0);
   const bargeMsRef = React.useRef(0);
+  const micLevelRef = React.useRef(0);
 
   // playback
   const epochRef = React.useRef(0);
@@ -250,6 +253,7 @@ export function useChikooTalk(): UseChikooTalkResult {
     const frame = new Float32Array(input); // input buffer is reused by the browser
     const frameMs = (frame.length / sampleRate) * 1000;
     const level = rms(frame);
+    micLevelRef.current = level;
     const st = stateRef.current;
     const now = performance.now();
 
@@ -322,6 +326,7 @@ export function useChikooTalk(): UseChikooTalkResult {
     uttRef.current = null;
     preRollRef.current = [];
     voicedMsRef.current = 0;
+    micLevelRef.current = 0;
   }, []);
 
   const startMic = React.useCallback(async () => {
@@ -413,6 +418,19 @@ export function useChikooTalk(): UseChikooTalkResult {
     return () => window.clearInterval(id);
   }, [state]);
 
+  const levelBufRef = React.useRef<Float32Array | null>(null);
+  const getLevels = React.useCallback(() => {
+    let voice = 0;
+    const an = outRef.current?.analyser;
+    if (an && sourcesRef.current.length) {
+      if (!levelBufRef.current || levelBufRef.current.length !== an.fftSize) levelBufRef.current = new Float32Array(an.fftSize);
+      an.getFloatTimeDomainData(levelBufRef.current);
+      voice = Math.min(1, rms(levelBufRef.current) * 5);
+    }
+    const mic = micOnRef.current ? Math.min(1, micLevelRef.current * 8) : 0;
+    return { voice, mic };
+  }, []);
+
   React.useEffect(() => () => {
     stopVoice();
     stopMic();
@@ -420,5 +438,5 @@ export function useChikooTalk(): UseChikooTalkResult {
     ctxRef.current = null;
   }, [stopMic, stopVoice]);
 
-  return { state, micOn, mood, moodSeq, mouthOpen, caption, errorMsg, toggleMic, interrupt, sendText };
+  return { state, micOn, mood, moodSeq, mouthOpen, caption, errorMsg, toggleMic, interrupt, sendText, getLevels };
 }

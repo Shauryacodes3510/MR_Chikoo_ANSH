@@ -1,8 +1,11 @@
-// Chikoo Talk v2 — full-screen talking Chikoo. Mascot + caption + mic. No chat log.
+// Chikoo Talk v3 — Chikoo lives in a room. Every pose is a layer that cross-fades; on top of the
+// pose frames, Chikoo breathes, sways, bounces with his own voice, leans in when you talk, and
+// mood replies throw an emoji burst + a camera move. Tap him when nobody is talking for a reaction.
 import * as React from 'react';
 import './ChikooTalkPage.css';
 import {
-  EMOTION_HOLD_MS, MASCOT_FRAMES, frameUrl, hintText, muteButtonLabel, pickFrame, statusText,
+  EMOTION_HOLD_MS, MASCOT_FRAMES, MOOD_FX, POKE_MOODS, TALK_ROOM_URL, frameUrl, hintText, moodBurst,
+  muteButtonLabel, pickFrame, statusText, type BurstParticle, type MascotFrame, type PokeMood, type TalkEmotion,
 } from '../lib/chikooTalk';
 import { useChikooTalk } from '../hooks/useChikooTalk';
 
@@ -39,20 +42,39 @@ function useReducedMotion(): boolean {
   return r;
 }
 
+// flip-book pairs swap instantly (only the mouth / hand moves); everything else cross-fades
+const FLIP = new Set<MascotFrame>(['talk1', 'talk2', 'think1', 'think2']);
+
+// light motes floating in the lamp's cone (scene %), fixed so renders are stable
+const MOTES = [
+  [22, 22, 0], [30, 30, 1.6], [26, 40, 3.1], [36, 26, 0.8], [19, 34, 2.4],
+  [33, 44, 4.0], [28, 18, 5.2], [40, 36, 2.0], [24, 48, 3.6], [35, 52, 1.1],
+] as const;
+
+type Burst = { id: number; parts: BurstParticle[] };
+
 export default function ChikooTalkPage({ onBack }: { onBack?: () => void }) {
   const talk = useChikooTalk();
-  const { state, micOn, mood, moodSeq, mouthOpen, caption, errorMsg } = talk;
+  const { state, micOn, mood, moodSeq, mouthOpen, caption, errorMsg, getLevels } = talk;
   const reducedMotion = useReducedMotion();
   const [typing, setTyping] = React.useState(false);
   const [draft, setDraft] = React.useState('');
   const [tick, setTick] = React.useState(0);
   const [emotionActive, setEmotionActive] = React.useState(false);
+  const [poke, setPoke] = React.useState<PokeMood | null>(null);
+  const [bursts, setBursts] = React.useState<Burst[]>([]);
 
-  // preload every frame so switching never flashes
+  const pageRef = React.useRef<HTMLElement | null>(null);
+  const sceneRef = React.useRef<HTMLDivElement | null>(null);
+  const popRef = React.useRef<HTMLDivElement | null>(null);
+  const hopRef = React.useRef<HTMLDivElement | null>(null);
+  const burstIdRef = React.useRef(0);
+
+  // preload room + every frame so switching never flashes
   React.useEffect(() => {
-    for (const f of MASCOT_FRAMES) {
+    for (const src of [TALK_ROOM_URL, ...MASCOT_FRAMES.map(frameUrl)]) {
       const img = new Image();
-      img.src = frameUrl(f);
+      img.src = src;
     }
   }, []);
 
@@ -62,12 +84,96 @@ export default function ChikooTalkPage({ onBack }: { onBack?: () => void }) {
     return () => window.clearInterval(id);
   }, [state]);
 
+  // ---- mood effects ----
+  const fireMood = React.useCallback((m: TalkEmotion) => {
+    if (reducedMotion || m === 'neutral') return;
+    const id = ++burstIdRef.current;
+    setBursts((b) => [...b.slice(-2), { id, parts: moodBurst(m) }]);
+    window.setTimeout(() => setBursts((b) => b.filter((x) => x.id !== id)), 1700);
+    const scene = sceneRef.current;
+    if (!scene?.animate) return;
+    const cam = MOOD_FX[m].camera;
+    if (cam === 'shake') {
+      scene.animate(
+        [0, -7, 6, -5, 4, -2, 0].map((x, i) => ({ transform: `translate(${x}px, ${i % 2 ? 2 : -2}px)` })),
+        { duration: 420, easing: 'ease-out' },
+      );
+    } else if (cam === 'punch') {
+      scene.animate(
+        [{ transform: 'scale(1)' }, { transform: 'scale(1.06)', offset: 0.25 }, { transform: 'scale(1)' }],
+        { duration: 650, easing: 'cubic-bezier(.2,.9,.3,1)' },
+      );
+    } else if (cam === 'dip') {
+      scene.animate(
+        [{ filter: 'brightness(1)' }, { filter: 'brightness(0.82)', offset: 0.3 }, { filter: 'brightness(1)' }],
+        { duration: 900 },
+      );
+    }
+  }, [reducedMotion]);
+
   React.useEffect(() => {
     if (!moodSeq || mood === 'neutral') return;
     setEmotionActive(true);
+    fireMood(mood);
     const id = window.setTimeout(() => setEmotionActive(false), EMOTION_HOLD_MS);
     return () => window.clearTimeout(id);
-  }, [moodSeq, mood]);
+  }, [moodSeq, mood, fireMood]);
+
+  // ---- live levels -> CSS vars, every frame, no React re-render ----
+  React.useEffect(() => {
+    const page = pageRef.current;
+    if (!page || reducedMotion) return;
+    let raf = 0;
+    let voice = 0;
+    let mic = 0;
+    const loop = () => {
+      const l = getLevels();
+      voice += (l.voice - voice) * (l.voice > voice ? 0.55 : 0.18); // fast attack, slow release
+      mic += (l.mic - mic) * (l.mic > mic ? 0.4 : 0.1);
+      page.style.setProperty('--ck-lvl', voice.toFixed(3));
+      page.style.setProperty('--ck-mic', mic.toFixed(3));
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, [getLevels, reducedMotion]);
+
+  // parallax: the room drifts against the pointer, Chikoo with it (desktop; phones get the idle drift)
+  React.useEffect(() => {
+    const page = pageRef.current;
+    if (!page || reducedMotion) return;
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = page.getBoundingClientRect();
+      page.style.setProperty('--ck-px', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+      page.style.setProperty('--ck-py', (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+    };
+    page.addEventListener('pointermove', onMove);
+    return () => page.removeEventListener('pointermove', onMove);
+  }, [reducedMotion]);
+
+  // idle life: every few seconds while nobody talks, a little hop
+  React.useEffect(() => {
+    if (reducedMotion || (state !== 'muted' && state !== 'listening')) return;
+    let id = 0;
+    const schedule = () => {
+      id = window.setTimeout(() => {
+        hopRef.current?.animate?.(
+          [
+            { transform: 'translateY(0) scale(1,1)' },
+            { transform: 'translateY(0) scale(1.05,0.95)', offset: 0.15 },
+            { transform: 'translateY(-14px) scale(0.97,1.03)', offset: 0.45 },
+            { transform: 'translateY(0) scale(1.04,0.96)', offset: 0.75 },
+            { transform: 'translateY(0) scale(1,1)' },
+          ],
+          { duration: 620, easing: 'ease-in-out' },
+        );
+        schedule();
+      }, 6000 + Math.random() * 5000);
+    };
+    schedule();
+    return () => window.clearTimeout(id);
+  }, [state, reducedMotion]);
 
   // M = mic on/off (not while typing)
   const { toggleMic } = talk;
@@ -82,10 +188,47 @@ export default function ChikooTalkPage({ onBack }: { onBack?: () => void }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [toggleMic]);
 
-  const frame = pickFrame({ state, emotion: mood, emotionActive, mouthOpen, tick, reducedMotion });
-  const isPose = !['talk1', 'talk2', 'think1', 'think2'].includes(frame); // flip-book frames swap without the pop
+  const idleNow = state === 'muted' || state === 'listening';
+  const frame: MascotFrame = poke && idleNow
+    ? poke
+    : pickFrame({ state, emotion: mood, emotionActive, mouthOpen, tick, reducedMotion });
+
+  // squash-and-stretch whenever Chikoo changes pose (not on lip-flap)
+  const prevFrameRef = React.useRef<MascotFrame>(frame);
+  // lip-flap / thinking flip-book swaps instantly; every other change cross-fades
+  const instant = reducedMotion || (FLIP.has(frame) && FLIP.has(prevFrameRef.current));
+  React.useEffect(() => {
+    const prev = prevFrameRef.current;
+    prevFrameRef.current = frame;
+    if (prev === frame || reducedMotion) return;
+    if (FLIP.has(prev) && FLIP.has(frame) && prev.slice(0, 4) === frame.slice(0, 4)) return;
+    popRef.current?.animate?.(
+      [
+        { transform: 'scale(1.06, 0.94)' },
+        { transform: 'scale(0.97, 1.04)', offset: 0.45 },
+        { transform: 'scale(1, 1)' },
+      ],
+      { duration: 380, easing: 'cubic-bezier(.3,1.4,.5,1)' },
+    );
+  }, [frame, reducedMotion]);
+
+  const pokeTimerRef = React.useRef(0);
+  React.useEffect(() => () => window.clearTimeout(pokeTimerRef.current), []);
   const goBack = onBack ?? (() => (window.history.length > 1 ? window.history.back() : window.location.assign('/')));
   const canStop = state === 'thinking' || state === 'speaking';
+
+  const onChikooTap = () => {
+    if (canStop) {
+      talk.interrupt();
+      return;
+    }
+    const pool = POKE_MOODS.filter((m) => m !== poke);
+    const m = pool[Math.floor(Math.random() * pool.length)];
+    setPoke(m);
+    fireMood(m);
+    window.clearTimeout(pokeTimerRef.current);
+    pokeTimerRef.current = window.setTimeout(() => setPoke(null), 1300);
+  };
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -96,7 +239,82 @@ export default function ChikooTalkPage({ onBack }: { onBack?: () => void }) {
   };
 
   return (
-    <main className="ck-page" data-state={state} data-typing={typing} aria-label="Chikoo se baat karo">
+    <main
+      ref={pageRef}
+      className="ck-page"
+      data-state={state}
+      data-typing={typing}
+      data-rm={reducedMotion}
+      aria-label="Chikoo se baat karo"
+    >
+      {/* ---- the room (decorative) ---- */}
+      <div className="ck-scene-wrap" aria-hidden="true">
+        <div className="ck-scene" ref={sceneRef}>
+          <div className="ck-room" style={{ backgroundImage: `url(${TALK_ROOM_URL})` }} />
+          <div className="ck-lamp-glow" />
+          <div className="ck-motes">
+            {MOTES.map(([x, y, d], i) => (
+              <span key={i} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${-d}s` }} />
+            ))}
+          </div>
+          <div className="ck-spot" />
+          <div className="ck-shadow" />
+
+          <div className="ck-chikoo">
+            <div className="ck-enter">
+              <div className="ck-hop" ref={hopRef}>
+                <div className="ck-lean">
+                  <div className="ck-voice">
+                    <div className="ck-breathe">
+                      <div className={`ck-pop${instant ? ' instant' : ''}`} ref={popRef}>
+                        {MASCOT_FRAMES.map((f) => (
+                          <img
+                            key={f}
+                            className={`ck-frame${f === frame ? ' on' : ''}`}
+                            src={frameUrl(f)}
+                            alt=""
+                            draggable={false}
+                            decoding="async"
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="ck-think-fx">
+              <span>?</span><span>?</span><span>?</span>
+            </div>
+            <div className="ck-bursts">
+              {bursts.map((b) => (
+                <div key={b.id} className="ck-burst">
+                  {b.parts.map((p, i) => (
+                    <span
+                      key={i}
+                      style={{
+                        '--dx': `${p.dx}px`, '--dy': `${p.dy}px`, '--rot': `${p.rot}deg`,
+                        animationDelay: `${p.delay}ms`, fontSize: `${p.size}px`,
+                      } as React.CSSProperties}
+                    >
+                      {p.glyph}
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* tap target over Chikoo: stop him while he talks, poke him otherwise */}
+      <button
+        type="button"
+        className="ck-mascot-btn"
+        onClick={onChikooTap}
+        aria-label={canStop ? 'Chikoo ko roko' : 'Chikoo ko tap karo'}
+      />
+
       <header className="ck-top">
         <button type="button" className="ck-back" onClick={goBack} aria-label="Wapas jao">
           <span aria-hidden="true">←</span> Wapas
@@ -107,35 +325,20 @@ export default function ChikooTalkPage({ onBack }: { onBack?: () => void }) {
         </p>
       </header>
 
-      <section className="ck-stage">
-        <button
-          type="button"
-          className="ck-mascot-btn"
-          onClick={talk.interrupt}
-          disabled={!canStop}
-          aria-label={canStop ? 'Chikoo ko roko' : 'Chikoo'}
-        >
-          <img
-            key={isPose ? frame : 'base'}
-            className={`ck-mascot${isPose ? ' ck-mascot-pose' : ''}`}
-            src={frameUrl(frame)}
-            alt=""
-            draggable={false}
-          />
-        </button>
-
-        <div className="ck-caption" aria-live="polite">
-          {caption ? (
+      <section className="ck-bubble-zone">
+        <div className={`ck-bubble${caption?.reply ? ' has-reply' : ''}`} aria-live="polite" key={caption?.reply || state}>
+          {state === 'thinking' ? (
+            <p className="ck-dots" aria-label="Soch raha hoon"><i /><i /><i /></p>
+          ) : caption ? (
             <>
               {caption.heard && <p className="ck-heard">Tune bola: “{caption.heard}”</p>}
               {caption.reply && <p className="ck-reply">{caption.reply}</p>}
+              <p className="ck-hint ck-hint-small">{hintText(state)}</p>
             </>
           ) : (
             <p className="ck-hint">{hintText(state)}</p>
           )}
-          {caption && <p className="ck-hint ck-hint-small">{hintText(state)}</p>}
         </div>
-
         {errorMsg && <div className="ck-error" role="alert">{errorMsg}</div>}
       </section>
 
@@ -165,16 +368,20 @@ export default function ChikooTalkPage({ onBack }: { onBack?: () => void }) {
           >
             <KeyboardIcon />
           </button>
-          <button
-            type="button"
-            className={`ck-mute${micOn ? ' ck-mute-on' : ''}`}
-            onClick={toggleMic}
-            aria-pressed={micOn}
-            aria-label={muteButtonLabel(micOn)}
-            title={`${muteButtonLabel(micOn)} (M)`}
-          >
-            <MicIcon off={!micOn} />
-          </button>
+          <span className="ck-mic-wrap">
+            <span className="ck-mic-ring" aria-hidden="true" />
+            <span className="ck-mic-ring r2" aria-hidden="true" />
+            <button
+              type="button"
+              className={`ck-mute${micOn ? ' ck-mute-on' : ''}`}
+              onClick={toggleMic}
+              aria-pressed={micOn}
+              aria-label={muteButtonLabel(micOn)}
+              title={`${muteButtonLabel(micOn)} (M)`}
+            >
+              <MicIcon off={!micOn} />
+            </button>
+          </span>
           <span className="ck-small-btn ck-spacer" aria-hidden="true" />
         </div>
       </footer>

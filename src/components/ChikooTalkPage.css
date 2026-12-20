@@ -1,40 +1,208 @@
-/* Chikoo Talk v2. Prefixed .ck- so it can't clash with existing styles (no Tailwind dependency). */
+/* Chikoo Talk v3 — Chikoo in his room. Prefixed .ck- so it can't clash with existing styles (no Tailwind). */
 .ck-page {
-  --ck-bg-1: #eaf4ff;
-  --ck-bg-2: #cfe6ff;
-  --ck-text: #13294b;       /* on bg: > 12:1 */
-  --ck-soft: #3c557a;       /* on bg: > 6:1 */
+  --ck-text: #13294b;       /* on white pills: > 12:1 */
+  --ck-soft: #3c557a;       /* on white: > 6:1 */
   --ck-off-btn: #b3261e;    /* white icon: 6.5:1 */
   --ck-on-btn: #1a4fd6;     /* white icon: 6.9:1 */
+  --ck-lvl: 0;              /* Chikoo's voice loudness 0..1 (set every frame from JS) */
+  --ck-mic: 0;              /* student's mic loudness 0..1 */
+  --ck-px: 0;               /* pointer -1..1, for parallax */
+  --ck-py: 0;
+  /* the room picture is 941x1672: always full height (phones crop the sides), wide screens get a blurred
+     copy of the room in the gaps so Chikoo never grows bigger than the screen is tall */
+  --ck-ar: 0.5628;
+  --sh: 100cqh;
+  --sw: calc(100cqh * var(--ck-ar));
+  container-type: size;
   position: relative;
-  min-height: 100vh;
-  min-height: 100dvh;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: max(12px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
-  background: radial-gradient(120% 70% at 50% 35%, #ffffff 0%, var(--ck-bg-1) 45%, var(--ck-bg-2) 100%);
+  padding: max(12px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  background: #f3d9b8;
   color: var(--ck-text);
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
 }
 .ck-page *, .ck-page *::before, .ck-page *::after { box-sizing: border-box; }
+.ck-page::before {
+  content: ''; position: absolute; inset: -30px; z-index: 0; pointer-events: none;
+  background: url('/mascot/talk/room.webp') center bottom / cover;
+  filter: blur(18px) brightness(0.92) saturate(1.1);
+}
 
-.ck-top { width: 100%; max-width: 480px; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; }
+/* ================= the room ================= */
+.ck-scene-wrap {
+  position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  transition: transform 300ms ease;
+}
+.ck-page[data-typing='true'] .ck-scene-wrap { transform: translateY(-52px); }
+.ck-scene {
+  position: absolute; bottom: 0;
+  left: calc(50% - var(--sw) / 2);
+  width: var(--sw); height: var(--sh);
+  transform-origin: 50% 62%;
+  animation: ck-cam-drift 14s ease-in-out infinite alternate;
+}
+@keyframes ck-cam-drift { from { scale: 1; } to { scale: 1.025; } }
+.ck-room {
+  position: absolute; inset: -12px;
+  background-size: cover; background-position: center bottom;
+  transform: translate(calc(var(--ck-px) * -8px), calc(var(--ck-py) * -5px));
+  transition: transform 400ms ease-out;
+  animation: ck-fade-in 500ms ease both;
+}
+@keyframes ck-fade-in { from { opacity: 0; } }
 
+/* the hanging lamp: warm glow that breathes, brightens with Chikoo's voice, flickers while he thinks */
+.ck-lamp-glow {
+  position: absolute; left: 26.6%; top: 11%; width: 90%; aspect-ratio: 1;
+  translate: -50% -38%;
+  background: radial-gradient(closest-side, rgba(255, 226, 160, 0.95), rgba(255, 210, 140, 0.35) 45%, transparent 75%);
+  mix-blend-mode: soft-light;
+  opacity: calc(0.55 + var(--ck-lvl) * 0.45);
+  animation: ck-glow 5s ease-in-out infinite;
+}
+@keyframes ck-glow { 50% { scale: 1.06; } }
+.ck-page[data-state='thinking'] .ck-lamp-glow { animation: ck-flicker 1.4s steps(1) infinite; }
+@keyframes ck-flicker { 0%, 100% { opacity: 0.9; } 12% { opacity: 0.35; } 16% { opacity: 0.85; } 52% { opacity: 0.55; } 58% { opacity: 1; } }
+
+/* dust in the light cone */
+.ck-motes span {
+  position: absolute; width: 5px; height: 5px; border-radius: 50%;
+  background: rgba(255, 244, 214, 0.9); box-shadow: 0 0 6px rgba(255, 230, 170, 0.9);
+  animation: ck-mote 7s ease-in-out infinite;
+}
+@keyframes ck-mote {
+  0% { opacity: 0; transform: translate(0, 0); }
+  25% { opacity: 0.9; }
+  50% { transform: translate(14px, -22px); }
+  75% { opacity: 0.6; }
+  100% { opacity: 0; transform: translate(-6px, -44px); }
+}
+
+/* floor spotlight + contact shadow, both react to the voice */
+.ck-spot {
+  position: absolute; left: 50%; top: 80.5%; width: 86%; height: 11%; translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 238, 200, 0.9), transparent);
+  mix-blend-mode: soft-light;
+  opacity: calc(0.35 + var(--ck-lvl) * 0.65);
+}
+.ck-shadow {
+  position: absolute; left: 50%; top: 80.6%; width: 40%; height: 3.4%; translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(70, 40, 20, 0.38), transparent);
+  scale: calc(1 - var(--ck-lvl) * 0.12);
+}
+
+/* ================= Chikoo ================= */
+/* box in scene %: frames are 600x800 with the feet on one line at 98.5% */
+.ck-chikoo {
+  position: absolute; left: 12%; width: 76%; bottom: 18%; aspect-ratio: 3 / 4;
+  transform: translate(calc(var(--ck-px) * 5px), calc(var(--ck-py) * 3px));
+  transition: transform 400ms ease-out;
+}
+.ck-enter, .ck-hop, .ck-lean, .ck-voice, .ck-breathe, .ck-pop { position: absolute; inset: 0; transform-origin: 50% 98%; }
+.ck-enter { animation: ck-drop-in 820ms cubic-bezier(.3, 1.35, .5, 1) both; }
+@keyframes ck-drop-in {
+  0% { opacity: 0; transform: translateY(-18%) scale(0.92); }
+  55% { opacity: 1; transform: translateY(1.5%) scale(1.04, 0.95); }
+  100% { transform: none; }
+}
+/* leans in toward you when you talk */
+.ck-lean {
+  transform: rotate(calc(var(--ck-mic) * -3.5deg)) translateY(calc(var(--ck-mic) * 4px));
+  transition: transform 140ms ease-out;
+}
+/* bounces with his own voice */
+.ck-voice {
+  transform:
+    translateY(calc(var(--ck-lvl) * -9px))
+    scale(calc(1 + var(--ck-lvl) * 0.025), calc(1 + var(--ck-lvl) * 0.045));
+}
+/* always alive: breathing + a slow sway */
+.ck-breathe { animation: ck-breathe 3.4s ease-in-out infinite, ck-sway 6.2s ease-in-out infinite; }
+@keyframes ck-breathe { 0%, 100% { scale: 1 1; } 50% { scale: 1.006 1.018; } }
+@keyframes ck-sway { 0%, 100% { rotate: -1deg; } 50% { rotate: 1.1deg; } }
+.ck-page[data-state='speaking'] .ck-breathe { animation-duration: 2.2s, 3.4s; }
+
+/* pose layers: the new pose fades in on top, the old one stays until it's covered (= a real cross-fade) */
+.ck-frame {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom center;
+  user-select: none; pointer-events: none;
+  opacity: 0; z-index: 1;
+  transition: opacity 0s linear 220ms;
+}
+.ck-frame.on { opacity: 1; z-index: 2; transition: opacity 220ms ease; }
+.ck-pop.instant .ck-frame { transition: none; }
+
+/* thinking: question marks float up from his head */
+.ck-think-fx { position: absolute; left: 62%; top: 6%; width: 30%; height: 20%; pointer-events: none; }
+.ck-think-fx span {
+  position: absolute; bottom: 0; font: 900 34px/1 system-ui, sans-serif; color: #1a4fd6;
+  text-shadow: 0 2px 0 #fff, 0 0 12px rgba(255, 255, 255, 0.8);
+  opacity: 0;
+}
+.ck-page[data-state='thinking'] .ck-think-fx span { animation: ck-q 1.8s ease-out infinite; }
+.ck-think-fx span:nth-child(1) { left: 0; }
+.ck-think-fx span:nth-child(2) { left: 38%; font-size: 26px; animation-delay: 0.6s !important; }
+.ck-think-fx span:nth-child(3) { left: 70%; font-size: 30px; animation-delay: 1.2s !important; }
+@keyframes ck-q {
+  0% { opacity: 0; transform: translateY(10px) scale(0.6) rotate(-10deg); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-70px) scale(1.15) rotate(12deg); }
+}
+
+/* mood bursts: emojis fan out from his head */
+.ck-bursts { position: absolute; left: 50%; top: 22%; width: 0; height: 0; pointer-events: none; }
+.ck-burst span {
+  position: absolute; left: 0; top: 0; line-height: 1; translate: -50% -50%;
+  font-weight: 900; color: #e0362c; text-shadow: 0 2px 0 #fff;
+  opacity: 0;
+  animation: ck-burst 1.25s cubic-bezier(.15, .8, .3, 1) both;
+}
+@keyframes ck-burst {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.3) rotate(0); }
+  15% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.15) rotate(var(--rot)); }
+}
+
+/* invisible tap target over Chikoo (same geometry as .ck-chikoo, in page coords) */
+.ck-mascot-btn {
+  position: absolute; z-index: 1;
+  left: 50%; translate: -50% 0;
+  bottom: calc(var(--sh) * 0.19);
+  width: calc(var(--sw) * 0.5);
+  height: calc(var(--sh) * 0.46);
+  border: 0; padding: 0; background: none; cursor: pointer; border-radius: 40%;
+}
+.ck-page[data-typing='true'] .ck-mascot-btn { bottom: calc(var(--sh) * 0.19 + 52px); }
+
+/* ================= UI on top ================= */
+.ck-top {
+  position: relative; z-index: 2;
+  width: 100%; max-width: 480px; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px;
+}
+.ck-back, .ck-status {
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px rgba(60, 35, 10, 0.15);
+}
 .ck-back {
   min-width: 44px; min-height: 44px; padding: 0 14px;
   display: inline-flex; align-items: center; gap: 6px;
-  border: 2px solid var(--ck-text); border-radius: 999px;
-  background: rgba(255, 255, 255, 0.6); color: var(--ck-text);
+  border: 0; border-radius: 999px; color: var(--ck-text);
   font: 700 15px/1 inherit; cursor: pointer;
 }
-
 .ck-status {
   margin: 0; display: inline-flex; align-items: center; gap: 8px;
-  padding: 8px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.75);
+  padding: 8px 14px; border-radius: 999px;
   font: 700 14px/1.2 inherit;
 }
 .ck-dot { width: 10px; height: 10px; border-radius: 50%; background: #8a9bb5; flex: none; }
@@ -43,69 +211,79 @@
 .ck-page[data-state='speaking'] .ck-dot { background: var(--ck-on-btn); }
 @keyframes ck-pulse { 50% { transform: scale(1.5); opacity: 0.6; } }
 
-.ck-stage {
-  flex: 1; width: 100%; max-width: 480px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
-  min-height: 0;
+/* speech bubble in the space above his head, tail pointing at him */
+.ck-bubble-zone {
+  position: relative; z-index: 2;
+  width: 100%; max-width: 420px; margin-top: 10px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
 }
-
-.ck-mascot-btn {
-  border: 0; padding: 0; background: none; cursor: default;
-  width: min(72vw, 300px, 32vh); width: min(72vw, 300px, 32dvh); aspect-ratio: 3 / 4; flex: none;
-  position: relative; border-radius: 28px; overflow: hidden;
-  background:
-    radial-gradient(ellipse 70% 10% at 50% 95%, rgba(19, 41, 75, 0.18), transparent 70%),
-    radial-gradient(circle at 50% 38%, #ffffff 0%, #e3edff 55%, #c9dbff 100%);
-  box-shadow: 0 10px 28px rgba(19, 41, 75, 0.22);
-  transition: width 200ms ease;
-  display: flex; align-items: flex-end; justify-content: center;
+.ck-bubble {
+  position: relative; width: 100%;
+  max-height: max(120px, calc(var(--sh) * 0.31 - 84px));
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: 12px 16px; border-radius: 22px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 8px 24px rgba(60, 35, 10, 0.18);
+  text-align: center;
+  animation: ck-bubble-in 360ms cubic-bezier(.3, 1.5, .5, 1) both;
+  transform-origin: 50% 100%;
 }
-.ck-mascot-btn:not(:disabled) { cursor: pointer; }
-.ck-page[data-typing='true'] .ck-mascot-btn { width: min(54vw, 220px, 24vh); width: min(54vw, 220px, 24dvh); }
-.ck-mascot {
-  width: 92%; height: 92%; object-fit: contain; object-position: bottom center;
-  user-select: none; pointer-events: none; transition: transform 200ms ease;
-}
-.ck-page[data-state='speaking'] .ck-mascot-btn { box-shadow: 0 0 0 4px rgba(26, 79, 214, 0.35), 0 10px 28px rgba(19, 41, 75, 0.22); }
-/* a little pop when Chikoo strikes a mood pose */
-.ck-mascot-pose { animation: ck-pop 320ms cubic-bezier(.3, 1.6, .5, 1); }
-@keyframes ck-pop { 0% { transform: scale(0.9) translateY(6px); } 100% { transform: none; } }
-.ck-page[data-state='listening'] .ck-mascot { animation: ck-breathe 2.4s ease-in-out infinite; }
-@keyframes ck-breathe { 50% { transform: translateY(-4px) scale(1.01); } }
-
-.ck-caption { width: 100%; text-align: center; min-height: 96px; display: flex; flex-direction: column; gap: 6px; justify-content: flex-start; }
-.ck-heard { margin: 0; font: 500 14px/1.35 inherit; color: var(--ck-soft); }
-.ck-reply {
-  margin: 0; padding: 12px 16px; border-radius: 18px;
-  background: #ffffff; box-shadow: 0 4px 14px rgba(19, 41, 75, 0.12);
-  font: 700 17px/1.4 inherit; color: var(--ck-text);
-}
-.ck-hint { margin: 0; font: 600 16px/1.35 inherit; color: var(--ck-soft); }
-.ck-hint-small { font-size: 13px; }
+@keyframes ck-bubble-in { from { opacity: 0; transform: translateY(8px) scale(0.92); } }
+.ck-bubble::-webkit-scrollbar { width: 0; }
+.ck-heard { margin: 0 0 6px; font: 500 13px/1.35 inherit; color: var(--ck-soft); }
+.ck-reply { margin: 0; font: 700 17px/1.4 inherit; color: var(--ck-text); }
+.ck-hint { margin: 0; font: 600 15px/1.35 inherit; color: var(--ck-soft); }
+.ck-hint-small { margin-top: 6px; font-size: 12px; }
+.ck-dots { margin: 0; display: flex; justify-content: center; gap: 6px; padding: 4px 0; }
+.ck-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--ck-on-btn); animation: ck-dot 1s ease-in-out infinite; }
+.ck-dots i:nth-child(2) { animation-delay: 0.15s; }
+.ck-dots i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes ck-dot { 0%, 100% { transform: translateY(0); opacity: 0.4; } 40% { transform: translateY(-6px); opacity: 1; } }
 
 .ck-error {
   width: 100%; padding: 10px 14px; border-radius: 12px;
   background: #fdecea; color: #8c1d18; font: 600 14px/1.35 inherit; text-align: center;
+  box-shadow: 0 4px 14px rgba(60, 35, 10, 0.15);
 }
 
-.ck-bottom { width: 100%; max-width: 480px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.ck-bottom {
+  position: relative; z-index: 2; margin-top: auto;
+  width: 100%; max-width: 480px; display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
 .ck-controls { width: 100%; display: flex; align-items: center; justify-content: space-between; }
 
+.ck-mic-wrap { position: relative; display: inline-flex; }
+.ck-mic-ring {
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  border: 3px solid rgba(26, 79, 214, 0.55);
+  opacity: 0; transform: scale(1);
+}
+.ck-page[data-state='listening'] .ck-mic-ring {
+  opacity: calc(0.25 + var(--ck-mic) * 0.75);
+  transform: scale(calc(1.12 + var(--ck-mic) * 0.55));
+  transition: transform 90ms linear;
+}
+.ck-page[data-state='listening'] .ck-mic-ring.r2 {
+  border-color: rgba(26, 79, 214, 0.3);
+  transform: scale(calc(1.25 + var(--ck-mic) * 1.05));
+}
 .ck-mute {
-  width: 84px; height: 84px; border-radius: 50%; border: 0; cursor: pointer;
+  position: relative;
+  width: 76px; height: 76px; border-radius: 50%; border: 3px solid #fff; cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center;
   background: var(--ck-off-btn); color: #fff;
-  box-shadow: 0 8px 22px rgba(19, 41, 75, 0.28);
+  box-shadow: 0 8px 22px rgba(60, 35, 10, 0.32);
   transition: transform 150ms ease, background-color 200ms ease;
 }
-.ck-mute svg { width: 38px; height: 38px; }
+.ck-mute svg { width: 34px; height: 34px; }
 .ck-mute-on { background: var(--ck-on-btn); }
-.ck-page[data-state='listening'] .ck-mute-on { box-shadow: 0 0 0 8px rgba(26, 79, 214, 0.18), 0 8px 22px rgba(19, 41, 75, 0.28); }
-.ck-mute:active { transform: scale(0.95); }
+.ck-mute:active { transform: scale(0.94); }
 
 .ck-small-btn {
-  width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--ck-text);
-  background: rgba(255, 255, 255, 0.7); color: var(--ck-text); cursor: pointer;
+  width: 52px; height: 52px; border-radius: 50%; border: 0;
+  background: rgba(255, 255, 255, 0.85); color: var(--ck-text); cursor: pointer;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px rgba(60, 35, 10, 0.18);
   display: inline-flex; align-items: center; justify-content: center;
 }
 .ck-small-btn svg { width: 24px; height: 24px; }
@@ -138,6 +316,7 @@
 .ck-entry:hover { box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2); }
 .ck-entry:active { transform: scale(0.97); }
 
+.ck-page[data-rm='true'] *, .ck-page[data-rm='true'] *::before, .ck-page[data-rm='true'] *::after { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .ck-page *, .ck-page *::before, .ck-page *::after, .ck-entry { animation: none !important; transition: none !important; }
 }
