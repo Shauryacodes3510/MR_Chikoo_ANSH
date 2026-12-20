@@ -1,0 +1,515 @@
+{
+  "id": "les_765516",
+  "title": "Clues in the Dark",
+  "challenges": [
+    {
+      "id": "scr_1790638765714_fput5",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "The tunnel becomes almost completely dark. Minkuu hears water. Chikoo feels the damp wall. Jadoo checks the floor and the air around them.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "STORY 3",
+        "quote": "“We need all the readings together.”",
+        "heading": "Clues in the Dark",
+        "mediaUrl": "https://i.postimg.cc/cCWyQ9SC/U2-L3-IG-1.webp",
+        "mediaType": "image",
+        "sceneType": "comic",
+        "subheading": "More Than One Sensor",
+        "contentBody": "The tunnel becomes almost completely dark. Minkuu hears water. Chikoo feels the damp wall. Jadoo checks the floor and the air around them.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Different sensors can notice different things."
+      },
+      "visualLessonScreen": {
+        "badge": "STORY 3",
+        "quote": "“We need all the readings together.”",
+        "heading": "Clues in the Dark",
+        "mediaUrl": "https://i.postimg.cc/cCWyQ9SC/U2-L3-IG-1.webp",
+        "mediaType": "image",
+        "sceneType": "comic",
+        "subheading": "More Than One Sensor",
+        "contentBody": "The tunnel becomes almost completely dark. Minkuu hears water. Chikoo feels the damp wall. Jadoo checks the floor and the air around them.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Different sensors can notice different things."
+      }
+    },
+    {
+      "id": "scr_1790638765715_fhd4c",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Sensor fusion means combining information from multiple sensors to understand a situation better. A smart system may combine location, motion, sound, or other sensor readings.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "AI LEARNING",
+        "heading": "What Is Sensor Fusion?",
+        "mediaUrl": "https://i.postimg.cc/PJHsm3jv/U2-L3-IG-2.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "Combine Sensor Clues",
+        "contentBody": "Sensor fusion means combining information from multiple sensors to understand a situation better. A smart system may combine location, motion, sound, or other sensor readings."
+      },
+      "visualLessonScreen": {
+        "badge": "AI LEARNING",
+        "heading": "What Is Sensor Fusion?",
+        "mediaUrl": "https://i.postimg.cc/PJHsm3jv/U2-L3-IG-2.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "Combine Sensor Clues",
+        "contentBody": "Sensor fusion means combining information from multiple sensors to understand a situation better. A smart system may combine location, motion, sound, or other sensor readings."
+      }
+    },
+    {
+      "id": "scr_1790638765716_w3s49",
+      "type": "c1_multiple_choice",
+      "options": [
+        "Combining information from multiple sensors",
+        "Using one sensor only",
+        "Deleting sensor data",
+        "Making a random guess"
+      ],
+      "xpValue": 10,
+      "question": "What is sensor fusion?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Sensor fusion combines several sensor readings to understand a situation.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "Combining information from multiple sensors",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "Sensor fusion combines several sensor readings to understand a situation.",
+      "explanation_example": "",
+      "explanation_confused": "Choose the option that best fits the concept.",
+      "explanation_takeaway": "Sensor fusion combines several sensor readings to understand a situation.",
+      "explanation_speech_script": "Sensor fusion combines several sensor readings to understand a situation."
+    },
+    {
+      "id": "scr_1790638765717_hkqq5",
+      "type": "c1_multiple_choice",
+      "options": [
+        "A phone combines GPS and motion readings",
+        "A flashlight turns on",
+        "A paper map is folded",
+        "A clock shows the time"
+      ],
+      "xpValue": 10,
+      "question": "Which example uses sensor fusion?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Two different sensor sources are being combined.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "A phone combines GPS and motion readings",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "Two different sensor sources are being combined.",
+      "explanation_example": "",
+      "explanation_confused": "Choose the option that best fits the concept.",
+      "explanation_takeaway": "Two different sensor sources are being combined.",
+      "explanation_speech_script": "Two different sensor sources are being combined."
+    },
+    {
+      "id": "scr_1790638765718_gl2se",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Open Google Maps → start navigation → notice the blue-dot location and movement updates. Phones can provide GPS and other device-sensor data that support navigation.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "TRY A TOOL",
+        "quote": "“The phone can tell the system more than one thing.”",
+        "heading": "Try Google Maps",
+        "mediaUrl": "https://i.postimg.cc/DZvC2rvj/1200x630wa.png",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "See Location + Sensor Data",
+        "contentBody": "Open Google Maps → start navigation → notice the blue-dot location and movement updates. Phones can provide GPS and other device-sensor data that support navigation.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Different readings can work together."
+      },
+      "visualLessonScreen": {
+        "badge": "TRY A TOOL",
+        "quote": "“The phone can tell the system more than one thing.”",
+        "heading": "Try Google Maps",
+        "mediaUrl": "https://i.postimg.cc/DZvC2rvj/1200x630wa.png",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "See Location + Sensor Data",
+        "contentBody": "Open Google Maps → start navigation → notice the blue-dot location and movement updates. Phones can provide GPS and other device-sensor data that support navigation.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Different readings can work together."
+      }
+    },
+    {
+      "id": "scr_1790638765719_tibl7",
+      "type": "c1_multiple_choice",
+      "options": [
+        "Location + movement-related sensor data",
+        "Phone wallpaper + ringtone",
+        "Battery icon + font size",
+        "Case colour + volume"
+      ],
+      "xpValue": 10,
+      "question": "What should a navigation system combine to understand movement better?",
+      "difficulty": "medium",
+      "explanation": {
+        "text": "Different sensor readings can describe movement from different angles.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "Location + movement-related sensor data",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "Different sensor readings can describe movement from different angles.",
+      "explanation_example": "",
+      "explanation_confused": "Choose the option that best fits the concept.",
+      "explanation_takeaway": "Different sensor readings can describe movement from different angles.",
+      "explanation_speech_script": "Different sensor readings can describe movement from different angles."
+    },
+    {
+      "id": "scr_1790638765720_hplsj",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "The dripping sound gets louder. The wall is colder. Jadoo detects a change in the floor surface.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "STORY 3",
+        "quote": "“Three clues. One place.”",
+        "heading": "Water Drips",
+        "mediaUrl": "https://i.postimg.cc/dVpkQBXm/e0715e43-e8f4-4184-bb87-c4c3efae99cb.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Three Readings",
+        "contentBody": "The dripping sound gets louder. The wall is colder. Jadoo detects a change in the floor surface.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "Now the team can cross-check the readings."
+      },
+      "visualLessonScreen": {
+        "badge": "STORY 3",
+        "quote": "“Three clues. One place.”",
+        "heading": "Water Drips",
+        "mediaUrl": "https://i.postimg.cc/dVpkQBXm/e0715e43-e8f4-4184-bb87-c4c3efae99cb.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Three Readings",
+        "contentBody": "The dripping sound gets louder. The wall is colder. Jadoo detects a change in the floor surface.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "Now the team can cross-check the readings."
+      }
+    },
+    {
+      "id": "scr_1790638765721_r8tjo",
+      "type": "c4_concept_matcher",
+      "pairs": [
+        {
+          "left": "GPS",
+          "right": "Location"
+        },
+        {
+          "left": "Microphone",
+          "right": "Sound"
+        },
+        {
+          "left": "Temperature sensor",
+          "right": "Heat or cold"
+        }
+      ],
+      "xpValue": 15,
+      "question": "Match each sensor clue to what it can tell a system.",
+      "difficulty": "medium",
+      "explanation": {
+        "text": "Different sensors observe different parts of the same situation.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "explanation_concept": "Different sensors observe different parts of the same situation.",
+      "explanation_example": "",
+      "explanation_confused": "Match each term to what it does.",
+      "explanation_takeaway": "Different sensors observe different parts of the same situation.",
+      "explanation_speech_script": "Different sensors observe different parts of the same situation."
+    },
+    {
+      "id": "scr_1790638765722_39kjz",
+      "type": "c9_true_false",
+      "options": [
+        "True",
+        "False"
+      ],
+      "xpValue": 10,
+      "question": "Sensor fusion means every sensor must say exactly the same thing.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Sensor fusion is useful because different sensors can provide different but related information.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "False",
+      "explanation_concept": "Sensor fusion is useful because different sensors can provide different but related information.",
+      "explanation_example": "",
+      "explanation_confused": "Read the statement carefully and focus on the main concept.",
+      "explanation_takeaway": "Sensor fusion is useful because different sensors can provide different but related information.",
+      "explanation_speech_script": "Sensor fusion is useful because different sensors can provide different but related information."
+    },
+    {
+      "id": "scr_1790638765723_gez1b",
+      "type": "c2_fill_in_blank",
+      "options": [
+        "fusion",
+        "memory",
+        "prediction",
+        "search"
+      ],
+      "xpValue": 10,
+      "question": "Sensor [BLANK] combines readings from more than one sensor.",
+      "difficulty": "easy",
+      "explanation": "The term sensor fusion means combining sensor information.",
+      "continueText": "Continue",
+      "correctAnswer": "fusion"
+    },
+    {
+      "id": "scr_1790638765724_2i4nc",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "A single sensor can be noisy or miss something. Combining readings can help a system cross-check the situation.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "AI IN ACTION",
+        "heading": "Why One Sensor Can Fail",
+        "mediaUrl": "https://i.postimg.cc/wjyMrNvk/491c05e2-3c4a-4fbd-b67b-fbe04e40338e.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "Cross-Check",
+        "contentBody": "A single sensor can be noisy or miss something. Combining readings can help a system cross-check the situation."
+      },
+      "audioNarrations": {
+        "en": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765516/scr_1790638765724_2i4nc/en.mp3",
+          "hash": "y3hoaw",
+          "text": "A single sensor can be noisy or miss something. Combining multiple readings helps a system cross-check the situation.",
+          "status": "ready",
+          "voiceId": "Aoede",
+          "ttsModel": "gemini-3.8-flash-tts",
+          "updatedAt": "2026-10-06T12:52:10.099Z",
+          "errorMessage": null
+        },
+        "mr": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765516/scr_1790638765724_2i4nc/mr.mp3",
+          "hash": "8zvrp5",
+          "text": "एकच सेन्सर कधी गोंधळात पडू शकतो किंवा काही गोष्टी चुकवू शकतो. म्हणूनच वेगवेगळ्या नोंदी एकत्र केल्याने सिस्टीमला परिस्थिती नीट तपासून पाहता येते.",
+          "status": "ready",
+          "voiceId": "Aoede",
+          "ttsModel": "gemini-3.8-flash-tts",
+          "updatedAt": "2026-10-06T12:52:23.966Z",
+          "errorMessage": null
+        },
+        "english": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765516/scr_1790638765724_2i4nc/en.mp3",
+          "hash": "y3hoaw",
+          "text": "A single sensor can be noisy or miss something. Combining multiple readings helps a system cross-check the situation.",
+          "status": "ready",
+          "voiceId": "Aoede",
+          "ttsModel": "gemini-3.8-flash-tts",
+          "updatedAt": "2026-10-06T12:52:10.099Z",
+          "errorMessage": null
+        },
+        "marathi": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765516/scr_1790638765724_2i4nc/mr.mp3",
+          "hash": "8zvrp5",
+          "text": "एकच सेन्सर कधी गोंधळात पडू शकतो किंवा काही गोष्टी चुकवू शकतो. म्हणूनच वेगवेगळ्या नोंदी एकत्र केल्याने सिस्टीमला परिस्थिती नीट तपासून पाहता येते.",
+          "status": "ready",
+          "voiceId": "Aoede",
+          "ttsModel": "gemini-3.8-flash-tts",
+          "updatedAt": "2026-10-06T12:52:23.966Z",
+          "errorMessage": null
+        },
+        "hinglish": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765516/scr_1790638765724_2i4nc/hinglish.mp3",
+          "hash": "2wrupg",
+          "text": "Ek single sensor noisy ho sakta hai ya kuch miss kar sakta hai. Lekin alag-alag readings combine karne se system situation ko achhe se cross-check kar pata hai.",
+          "status": "ready",
+          "voiceId": "Aoede",
+          "ttsModel": "gemini-3.8-flash-tts",
+          "updatedAt": "2026-10-06T12:52:17.230Z",
+          "errorMessage": null
+        }
+      },
+      "visualLessonScreen": {
+        "badge": "AI IN ACTION",
+        "heading": "Why One Sensor Can Fail",
+        "mediaUrl": "https://i.postimg.cc/wjyMrNvk/491c05e2-3c4a-4fbd-b67b-fbe04e40338e.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "Cross-Check",
+        "contentBody": "A single sensor can be noisy or miss something. Combining readings can help a system cross-check the situation."
+      }
+    },
+    {
+      "id": "scr_1790638765725_8kz8n",
+      "type": "c16_eliminate_wrong",
+      "options": [
+        "Use only GPS to decide everything",
+        "Combine GPS + motion + map information",
+        "Combine camera + radar in a smart vehicle",
+        "Combine sound + location in a search task"
+      ],
+      "xpValue": 10,
+      "question": "Which choice is the weakest sensor-fusion example?",
+      "difficulty": "medium",
+      "explanation": {
+        "text": "Using one sensor alone is not sensor fusion.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "Use only GPS to decide everything",
+      "explanation_concept": "Using one sensor alone is not sensor fusion.",
+      "explanation_example": "",
+      "explanation_confused": "Eliminate the option that does not fit the concept.",
+      "explanation_takeaway": "Using one sensor alone is not sensor fusion.",
+      "explanation_speech_script": "Using one sensor alone is not sensor fusion."
+    },
+    {
+      "id": "scr_1790638765726_lijdo",
+      "type": "c1_multiple_choice",
+      "options": [
+        "It can provide another clue about movement",
+        "It makes GPS stronger by magic",
+        "It removes the tunnel",
+        "It guarantees the exact location"
+      ],
+      "xpValue": 10,
+      "question": "A phone is inside a tunnel and GPS becomes weak. Why might another sensor help?",
+      "difficulty": "hard",
+      "explanation": {
+        "text": "Another sensor can add information when one source is weak.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "It can provide another clue about movement",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "Another sensor can add information when one source is weak.",
+      "explanation_example": "",
+      "explanation_confused": "Choose the option that best fits the concept.",
+      "explanation_takeaway": "Another sensor can add information when one source is weak.",
+      "explanation_speech_script": "Another sensor can add information when one source is weak."
+    },
+    {
+      "id": "scr_1790638765727_c3ruf",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "The crack opens into a low tunnel with a cool breeze. Chikoo follows the sound while Jadoo checks the changing readings.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "STORY 3",
+        "quote": "“The clues are pointing the same way.”",
+        "heading": "The Tunnel",
+        "mediaUrl": "https://i.postimg.cc/V61N5HFF/25926527-c85e-4128-b00b-1a090373fe07.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "A Possible Route",
+        "contentBody": "The crack opens into a low tunnel with a cool breeze. Chikoo follows the sound while Jadoo checks the changing readings.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "The tunnel may lead outside."
+      },
+      "visualLessonScreen": {
+        "badge": "STORY 3",
+        "quote": "“The clues are pointing the same way.”",
+        "heading": "The Tunnel",
+        "mediaUrl": "https://i.postimg.cc/V61N5HFF/25926527-c85e-4128-b00b-1a090373fe07.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "A Possible Route",
+        "contentBody": "The crack opens into a low tunnel with a cool breeze. Chikoo follows the sound while Jadoo checks the changing readings.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "The tunnel may lead outside."
+      }
+    },
+    {
+      "id": "scr_1790638765728_79bbp",
+      "type": "c6_timeline_sort",
+      "items": [
+        "Collect sensor readings",
+        "Compare the readings",
+        "Combine useful information",
+        "Understand the situation"
+      ],
+      "xpValue": 10,
+      "question": "Put the sensor-fusion idea in order.",
+      "difficulty": "hard",
+      "explanation": "Sensor readings are collected first, then compared and combined to help the system understand the situation.",
+      "continueText": "Continue",
+      "correctOrder": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "scr_1790638765729_41x17",
+      "type": "c1_multiple_choice",
+      "options": [
+        "Different sensors can cover different weaknesses",
+        "One sensor becomes perfect",
+        "No data is needed",
+        "It always removes uncertainty"
+      ],
+      "xpValue": 10,
+      "question": "Why is sensor fusion useful in a difficult environment?",
+      "difficulty": "hard",
+      "explanation": {
+        "text": "Combining sources can make the system better informed, although it does not guarantee perfection.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "Different sensors can cover different weaknesses",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "Combining sources can make the system better informed, although it does not guarantee perfection.",
+      "explanation_example": "",
+      "explanation_confused": "Choose the option that best fits the concept.",
+      "explanation_takeaway": "Combining sources can make the system better informed, although it does not guarantee perfection.",
+      "explanation_speech_script": "Combining sources can make the system better informed, although it does not guarantee perfection."
+    }
+  ]
+}
