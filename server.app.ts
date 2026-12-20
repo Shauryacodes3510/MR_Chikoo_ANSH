@@ -2574,14 +2574,20 @@ Each question must have exactly 4 choices and 1 correct answer string. Provide a
     }
   });
 
-  // Uncut content mode: gaali-wala Chikoo for making private videos. Local dev only, never in production,
-  // and only on /chikoo (the Telegram bot always uses the normal brain). Start with CHIKOO_UNCUT=1.
+  // Uncut roast mode: gaali-wala Chikoo for the team's content videos, only on /chikoo (the Telegram bot always
+  // uses the normal brain).
+  //   ON  : the internal Vercel site (built from the Deployment branch), or locally with CHIKOO_UNCUT=1.
+  //   OFF : students' site learn.mrchikoo.com (Cloud Run, main branch: not Vercel), any build of `main`,
+  //         or anywhere CHIKOO_UNCUT=0.
+  const chikooBuildBranch = process.env.VERCEL_GIT_COMMIT_REF || "";
+  const chikooOnInternalVercel = process.env.VERCEL === "1" && chikooBuildBranch !== "" && chikooBuildBranch !== "main";
   const chikooUncut =
-    process.env.CHIKOO_UNCUT === "1" &&
-    process.env.NODE_ENV !== "production" &&
-    !(import.meta.url.includes("/dist/") || (typeof __filename !== "undefined" && __filename.endsWith(".cjs")));
+    process.env.CHIKOO_UNCUT !== "0" &&
+    chikooBuildBranch !== "main" &&
+    (chikooOnInternalVercel || process.env.CHIKOO_UNCUT === "1");
   const chikooUncutDir = path.join(process.cwd(), "chikoo-brain-uncut");
-  if (chikooUncut) console.warn("[chikoo] UNCUT content mode is ON for /chikoo (local only). Brain:", chikooUncutDir);
+  if (chikooUncut) console.warn("[chikoo] UNCUT roast mode is ON for /chikoo. Brain:", chikooUncutDir, "branch:", chikooBuildBranch || "local");
+  else if (process.env.CHIKOO_UNCUT === "1") console.warn("[chikoo] CHIKOO_UNCUT is set but ignored on the main branch.");
 
   app.post("/api/chikoo/talk", chikooUpload.single("audio"), async (req, res) => {
     if (!(await checkAiRateLimitAndAuth(req, res))) return;

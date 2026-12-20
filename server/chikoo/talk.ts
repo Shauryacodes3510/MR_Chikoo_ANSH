@@ -50,7 +50,7 @@ export function capWords(s: string, max: number): string {
 // Last line of defence for a kids' app. The prompt asks for no gaali; this makes sure.
 // Sexual and self-harm words: blocked everywhere, also in uncut mode.
 const BLOCKED_ALWAYS: RegExp[] = [/\bporn\w*/i, /\bnude\w*/i, /\brape\w*/i, /\bsex\w*/i, /\bkill yourself\b/i];
-// Gaali: blocked in the app and on Telegram. Only the local uncut content mode (CHIKOO_UNCUT, never production) lets these through.
+// Gaali: blocked in the app and on Telegram. Only uncut roast mode (internal Vercel site / CHIKOO_UNCUT=1, never on main) lets these through.
 const BLOCKED_GAALI: RegExp[] = [
   /\bf+u+c+k\w*/i, /\bsh+i+t+\b/i, /\bbitch\w*/i,
   /\b(madarchod|behenchod|bhenchod|bhosd\w*|chutiy\w*|chut|lund|randi|gaand|gandu|harami|kutt[ae]\s*kamine)\b/i,

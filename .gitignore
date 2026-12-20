@@ -14,5 +14,5 @@ coverage/
 __pycache__/
 *.pyc
 
-# Uncut Chikoo brain for private content videos (local only, never commit)
-chikoo-brain-uncut/
+# Uncut Chikoo brain (roast mode for content videos)
+# chikoo-brain-uncut/ is committed on purpose: roast mode is only used on the internal Vercel site (see server.app.ts)

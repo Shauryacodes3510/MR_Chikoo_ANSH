@@ -12385,9 +12385,12 @@ Each question must have exactly 4 choices and 1 correct answer string. Provide a
       res.status(500).json({ error: e?.message || "brain load failed" });
     }
   });
-  const chikooUncut = process.env.CHIKOO_UNCUT === "1" && process.env.NODE_ENV !== "production" && !(import.meta.url.includes("/dist/") || typeof __filename !== "undefined" && __filename.endsWith(".cjs"));
+  const chikooBuildBranch = process.env.VERCEL_GIT_COMMIT_REF || "";
+  const chikooOnInternalVercel = process.env.VERCEL === "1" && chikooBuildBranch !== "" && chikooBuildBranch !== "main";
+  const chikooUncut = process.env.CHIKOO_UNCUT !== "0" && chikooBuildBranch !== "main" && (chikooOnInternalVercel || process.env.CHIKOO_UNCUT === "1");
   const chikooUncutDir = path2.join(process.cwd(), "chikoo-brain-uncut");
-  if (chikooUncut) console.warn("[chikoo] UNCUT content mode is ON for /chikoo (local only). Brain:", chikooUncutDir);
+  if (chikooUncut) console.warn("[chikoo] UNCUT roast mode is ON for /chikoo. Brain:", chikooUncutDir, "branch:", chikooBuildBranch || "local");
+  else if (process.env.CHIKOO_UNCUT === "1") console.warn("[chikoo] CHIKOO_UNCUT is set but ignored on the main branch.");
   app.post("/api/chikoo/talk", chikooUpload.single("audio"), async (req, res) => {
     if (!await checkAiRateLimitAndAuth(req, res)) return;
     const apiKey = process.env.GEMINI_API_KEY;
