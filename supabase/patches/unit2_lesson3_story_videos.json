@@ -1,0 +1,35 @@
+{
+  "lessonId": "les_765516",
+  "screens": {
+    "scr_1790638765714_fput5": {
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765516/story_1.mp4",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765516/story_1.jpg",
+      "language": "hinglish"
+    },
+    "scr_1790638765715_fhd4c": {
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765516/concept_1.mp4",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765516/concept_1.jpg",
+      "language": "hinglish"
+    },
+    "scr_1790638765718_gl2se": {
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765516/tool_1.mp4",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765516/tool_1.jpg",
+      "language": "hinglish"
+    },
+    "scr_1790638765720_hplsj": {
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765516/story_2.mp4",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765516/story_2.jpg",
+      "language": "hinglish"
+    },
+    "scr_1790638765724_2i4nc": {
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765516/concept_2.mp4",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765516/concept_2.jpg",
+      "language": "hinglish"
+    },
+    "scr_1790638765727_c3ruf": {
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765516/story_3.mp4",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765516/story_3.jpg",
+      "language": "hinglish"
+    }
+  }
+}
