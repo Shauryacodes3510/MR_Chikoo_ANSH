@@ -369,19 +369,10 @@ export default function ChikooTalkPage({ onBack }: { onBack?: () => void }) {
         </p>
       </header>
 
+      {/* no box on screen (clean frame for recording); captions stay readable for screen readers */}
       <section className="ck-bubble-zone">
-        <div className={`ck-bubble${caption?.reply ? ' has-reply' : ''}`} aria-live="polite" key={caption?.reply || state}>
-          {state === 'thinking' ? (
-            <p className="ck-dots" aria-label="Soch raha hoon"><i /><i /><i /></p>
-          ) : caption ? (
-            <>
-              {caption.heard && <p className="ck-heard">Tune bola: “{caption.heard}”</p>}
-              {caption.reply && <p className="ck-reply">{caption.reply}</p>}
-              <p className="ck-hint ck-hint-small">{hintText(state)}</p>
-            </>
-          ) : (
-            <p className="ck-hint">{hintText(state)}</p>
-          )}
+        <div className="ck-sr-only" aria-live="polite">
+          {caption ? `${caption.heard ? `Tune bola: ${caption.heard}. ` : ''}Chikoo: ${caption.reply}` : hintText(state)}
         </div>
         {errorMsg && <div className="ck-error" role="alert">{errorMsg}</div>}
       </section>
