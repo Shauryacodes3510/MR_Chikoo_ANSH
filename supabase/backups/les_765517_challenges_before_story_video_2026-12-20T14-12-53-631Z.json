@@ -1,0 +1,508 @@
+{
+  "id": "les_765517",
+  "title": "Old Tricks, New Problem",
+  "challenges": [
+    {
+      "id": "scr_1790638765814_mqdle",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "The passage splits into two narrow tunnels. On the wall, Chikoo spots a painted mark that looks familiar.",
+        "marathi": {
+          "text": "",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioUrl": "",
+        "hinglish": {
+          "text": "The passage splits into two narrow tunnels. On the wall, Chikoo spots a painted mark that looks familiar.",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "STORY 4",
+        "quote": "“Wait... I have seen that mark before.”",
+        "heading": "Old Tricks, New Problem",
+        "mediaUrl": "https://i.postimg.cc/YSBryyTM/4d50262f-75fb-4800-9232-90d21761a729.webp",
+        "mediaType": "image",
+        "sceneType": "comic",
+        "subheading": "A Familiar Mark",
+        "contentBody": "The passage splits into two narrow tunnels. On the wall, Chikoo spots a painted mark that looks familiar.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Past information may help now."
+      },
+      "visualLessonScreen": {
+        "badge": "STORY 4",
+        "quote": "“Wait... I have seen that mark before.”",
+        "heading": "Old Tricks, New Problem",
+        "mediaUrl": "https://i.postimg.cc/YSBryyTM/4d50262f-75fb-4800-9232-90d21761a729.webp",
+        "mediaType": "image",
+        "sceneType": "comic",
+        "subheading": "A Familiar Mark",
+        "contentBody": "The passage splits into two narrow tunnels. On the wall, Chikoo spots a painted mark that looks familiar.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Past information may help now."
+      }
+    },
+    {
+      "id": "scr_1790638765815_6w23r",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "AI memory means keeping or retrieving useful information so it can help with a later task. The important part is relevance—not simply storing everything.",
+        "marathi": {
+          "text": "AI मेमरी म्हणजे काय? तर पुढच्या कामासाठी उपयुक्त माहिती साठवून ठेवणं किंवा ती शोधून काढणं. सगळंच साठवून ठेवण्यापेक्षा, फक्त गरजेची माहिती लक्षात ठेवणं हे यात सर्वात महत्त्वाचं असतं.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765517/scr_1790638765815_6w23r/mr.mp3",
+          "audioDuration": 0
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765517/scr_1790638765815_6w23r/hinglish.mp3",
+        "hinglish": {
+          "text": "AI memory means keeping or retrieving useful information so it can help with a later task. The important part is relevance—not simply storing everything.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765517/scr_1790638765815_6w23r/hinglish.mp3",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "AI LEARNING",
+        "heading": "What Is AI Memory?",
+        "mediaUrl": "https://i.postimg.cc/ydr22DWT/45671173-e7a2-4347-8050-82a1f408f79a.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "Useful Information Later",
+        "contentBody": "AI memory means keeping or retrieving useful information so it can help with a later task. The important part is relevance—not simply storing everything."
+      },
+      "visualLessonScreen": {
+        "badge": "AI LEARNING",
+        "heading": "What Is AI Memory?",
+        "mediaUrl": "https://i.postimg.cc/ydr22DWT/45671173-e7a2-4347-8050-82a1f408f79a.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "Useful Information Later",
+        "contentBody": "AI memory means keeping or retrieving useful information so it can help with a later task. The important part is relevance—not simply storing everything."
+      },
+      "explanation_marathi": "AI मेमरी म्हणजे काय? तर पुढच्या कामासाठी उपयुक्त माहिती साठवून ठेवणं किंवा ती शोधून काढणं. सगळंच साठवून ठेवण्यापेक्षा, फक्त गरजेची माहिती लक्षात ठेवणं हे यात सर्वात महत्त्वाचं असतं.",
+      "explanation_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765517/scr_1790638765815_6w23r/hinglish.mp3",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765517/scr_1790638765815_6w23r/mr.mp3"
+    },
+    {
+      "id": "scr_1790638765816_b7lx1",
+      "type": "c1_multiple_choice",
+      "options": [
+        "Use useful past information later",
+        "Forget all past information",
+        "Make random choices",
+        "Avoid all new data"
+      ],
+      "xpValue": 10,
+      "question": "What does AI memory help a system do?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Memory can help a system retrieve information that is useful for the current task.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "Use useful past information later",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "Memory can help a system retrieve information that is useful for the current task.",
+      "explanation_example": "",
+      "explanation_confused": "Choose the option that best fits the concept.",
+      "explanation_takeaway": "Memory can help a system retrieve information that is useful for the current task.",
+      "explanation_speech_script": "Memory can help a system retrieve information that is useful for the current task."
+    },
+    {
+      "id": "scr_1790638765817_xav37",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Add class notes or PDFs to a notebook → ask questions → return later to ask about the same sources. The notebook can use your saved sources as context for answers.",
+        "marathi": {
+          "text": "जेमिनी नोटबुक वापरून पहा! तुमच्या क्लासच्या नोट्स किंवा PDFs नोटबुकमध्ये जोडा, प्रश्न विचारा आणि नंतर कधीही त्याच स्रोतांबद्दल पुन्हा माहिती मिळवा. हे नोटबुक तुमच्या सेव्ह केलेल्या स्रोतांचा संदर्भ घेऊन उत्तरे देते.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765517/scr_1790638765817_xav37/mr.mp3",
+          "audioDuration": 0
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765517/scr_1790638765817_xav37/hinglish.mp3",
+        "hinglish": {
+          "text": "Add class notes or PDFs to a notebook → ask questions → return later to ask about the same sources. The notebook can use your saved sources as context for answers.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765517/scr_1790638765817_xav37/hinglish.mp3",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "TRY A TOOL",
+        "quote": "“I can keep the useful information here and use it again.”",
+        "heading": "Try Gemini Notebook",
+        "mediaUrl": "https://i.postimg.cc/1zW955fw/1200x630wa.webp",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "subheading": "Ask From Your Sources",
+        "contentBody": "Add class notes or PDFs to a notebook → ask questions → return later to ask about the same sources. The notebook can use your saved sources as context for answers.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Memory is useful when the right information returns at the right time."
+      },
+      "visualLessonScreen": {
+        "badge": "TRY A TOOL",
+        "quote": "“I can keep the useful information here and use it again.”",
+        "heading": "Try Gemini Notebook",
+        "mediaUrl": "https://i.postimg.cc/1zW955fw/1200x630wa.webp",
+        "mediaType": "image",
+        "sceneType": "textbook",
+        "subheading": "Ask From Your Sources",
+        "contentBody": "Add class notes or PDFs to a notebook → ask questions → return later to ask about the same sources. The notebook can use your saved sources as context for answers.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Memory is useful when the right information returns at the right time."
+      },
+      "explanation_marathi": "जेमिनी नोटबुक वापरून पहा! तुमच्या क्लासच्या नोट्स किंवा PDFs नोटबुकमध्ये जोडा, प्रश्न विचारा आणि नंतर कधीही त्याच स्रोतांबद्दल पुन्हा माहिती मिळवा. हे नोटबुक तुमच्या सेव्ह केलेल्या स्रोतांचा संदर्भ घेऊन उत्तरे देते.",
+      "explanation_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765517/scr_1790638765817_xav37/hinglish.mp3",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765517/scr_1790638765817_xav37/mr.mp3"
+    },
+    {
+      "id": "scr_1790638765818_zqnd8",
+      "type": "c1_multiple_choice",
+      "options": [
+        "Gemini Notebook",
+        "A stopwatch",
+        "A photo filter",
+        "A calculator"
+      ],
+      "xpValue": 10,
+      "question": "You have 3 class PDFs and want to ask questions about them later. Which tool fits?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "A source-based notebook is designed for working with saved documents and questions.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "Gemini Notebook",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "A source-based notebook is designed for working with saved documents and questions.",
+      "explanation_example": "",
+      "explanation_confused": "Choose the option that best fits the concept.",
+      "explanation_takeaway": "A source-based notebook is designed for working with saved documents and questions.",
+      "explanation_speech_script": "A source-based notebook is designed for working with saved documents and questions."
+    },
+    {
+      "id": "scr_1790638765819_0tuk1",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Chikoo remembers seeing the same symbol near the school trail. Jadoo compares the old memory with the new mark.",
+        "marathi": {
+          "text": "चीकूला आठवतं की त्याने हेच चिन्ह शाळेच्या वाटेवर पाहिलं होतं. जादू लगेच त्या जुन्या आठवणीची या नव्या चिन्हासोबत तुलना करतो.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765517/scr_1790638765819_0tuk1/mr.mp3",
+          "audioDuration": 0
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765517/scr_1790638765819_0tuk1/hinglish.mp3",
+        "hinglish": {
+          "text": "Chikoo remembers seeing the same symbol near the school trail. Jadoo compares the old memory with the new mark.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765517/scr_1790638765819_0tuk1/hinglish.mp3",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "STORY 4",
+        "quote": "“This clue came from an earlier place.”",
+        "heading": "The Faint Mark",
+        "mediaUrl": "https://i.postimg.cc/SxvTyBkB/4facffd4-0c31-412d-8df3-34bfb6f58e20.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "Remembering Helps",
+        "contentBody": "Chikoo remembers seeing the same symbol near the school trail. Jadoo compares the old memory with the new mark.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Past information can guide the current task."
+      },
+      "visualLessonScreen": {
+        "badge": "STORY 4",
+        "quote": "“This clue came from an earlier place.”",
+        "heading": "The Faint Mark",
+        "mediaUrl": "https://i.postimg.cc/SxvTyBkB/4facffd4-0c31-412d-8df3-34bfb6f58e20.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "Remembering Helps",
+        "contentBody": "Chikoo remembers seeing the same symbol near the school trail. Jadoo compares the old memory with the new mark.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Past information can guide the current task."
+      },
+      "explanation_marathi": "चीकूला आठवतं की त्याने हेच चिन्ह शाळेच्या वाटेवर पाहिलं होतं. जादू लगेच त्या जुन्या आठवणीची या नव्या चिन्हासोबत तुलना करतो.",
+      "explanation_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765517/scr_1790638765819_0tuk1/hinglish.mp3",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765517/scr_1790638765819_0tuk1/mr.mp3"
+    },
+    {
+      "id": "scr_1790638765820_hv8vo",
+      "type": "c1_multiple_choice",
+      "options": [
+        "It is relevant to the current clue",
+        "Old information is always correct",
+        "Memory replaces all new evidence",
+        "Any random detail is useful"
+      ],
+      "xpValue": 10,
+      "question": "Why could Chikoo’s earlier observation help now?",
+      "difficulty": "medium",
+      "explanation": {
+        "text": "Relevant past information can help interpret a new situation.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "It is relevant to the current clue",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "Relevant past information can help interpret a new situation.",
+      "explanation_example": "",
+      "explanation_confused": "Choose the option that best fits the concept.",
+      "explanation_takeaway": "Relevant past information can help interpret a new situation.",
+      "explanation_speech_script": "Relevant past information can help interpret a new situation."
+    },
+    {
+      "id": "scr_1790638765821_dvtbk",
+      "type": "c9_true_false",
+      "options": [
+        "True",
+        "False"
+      ],
+      "xpValue": 10,
+      "question": "AI memory means a system must remember every detail forever.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Useful memory focuses on information that can be relevant later.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "False",
+      "explanation_concept": "Useful memory focuses on information that can be relevant later.",
+      "explanation_example": "",
+      "explanation_confused": "Read the statement carefully and focus on the main concept.",
+      "explanation_takeaway": "Useful memory focuses on information that can be relevant later.",
+      "explanation_speech_script": "Useful memory focuses on information that can be relevant later."
+    },
+    {
+      "id": "scr_1790638765822_0n4qv",
+      "type": "c4_concept_matcher",
+      "pairs": [
+        {
+          "left": "Store",
+          "right": "Keep useful information"
+        },
+        {
+          "left": "Retrieve",
+          "right": "Bring relevant information back"
+        },
+        {
+          "left": "Use",
+          "right": "Apply it to the current task"
+        }
+      ],
+      "xpValue": 15,
+      "question": "Match the memory step to its role.",
+      "difficulty": "medium",
+      "explanation": {
+        "text": "A memory system is useful when relevant information can be retrieved and used.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "explanation_concept": "A memory system is useful when relevant information can be retrieved and used.",
+      "explanation_example": "",
+      "explanation_confused": "Match each term to what it does.",
+      "explanation_takeaway": "A memory system is useful when relevant information can be retrieved and used.",
+      "explanation_speech_script": "A memory system is useful when relevant information can be retrieved and used."
+    },
+    {
+      "id": "scr_1790638765823_pwk8y",
+      "type": "c2_fill_in_blank",
+      "options": [
+        "relevant",
+        "random",
+        "unrelated",
+        "empty"
+      ],
+      "xpValue": 10,
+      "question": "A useful memory system should retrieve [BLANK] information.",
+      "difficulty": "easy",
+      "explanation": "Relevant information is what can help the current task.",
+      "continueText": "Continue",
+      "correctAnswer": "relevant"
+    },
+    {
+      "id": "scr_1790638765824_3axdb",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "A simple memory workflow is: keep useful information, retrieve the relevant part, then use it for the current task.",
+        "marathi": {
+          "text": "मेमरीची एक सोपी पद्धत तीन पायऱ्यांमध्ये काम करते: महत्त्वाची माहिती लक्षात ठेवणे, गरजेचा भाग शोधून काढणे आणि चालू कामासाठी त्याचा वापर करणे.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765517/scr_1790638765824_3axdb/mr.mp3",
+          "audioDuration": 0
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765517/scr_1790638765824_3axdb/hinglish.mp3",
+        "hinglish": {
+          "text": "A simple memory workflow is: keep useful information, retrieve the relevant part, then use it for the current task.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765517/scr_1790638765824_3axdb/hinglish.mp3",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "AI WORKFLOW",
+        "heading": "Remember → Retrieve → Use",
+        "mediaUrl": "https://i.postimg.cc/qR080w6V/a0ba11ad-7c36-4a5c-9d0c-2352e49f84da.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "How Memory Helps",
+        "contentBody": "A simple memory workflow is: keep useful information, retrieve the relevant part, then use it for the current task."
+      },
+      "visualLessonScreen": {
+        "badge": "AI WORKFLOW",
+        "heading": "Remember → Retrieve → Use",
+        "mediaUrl": "https://i.postimg.cc/qR080w6V/a0ba11ad-7c36-4a5c-9d0c-2352e49f84da.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "How Memory Helps",
+        "contentBody": "A simple memory workflow is: keep useful information, retrieve the relevant part, then use it for the current task."
+      },
+      "explanation_marathi": "मेमरीची एक सोपी पद्धत तीन पायऱ्यांमध्ये काम करते: महत्त्वाची माहिती लक्षात ठेवणे, गरजेचा भाग शोधून काढणे आणि चालू कामासाठी त्याचा वापर करणे.",
+      "explanation_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765517/scr_1790638765824_3axdb/hinglish.mp3",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765517/scr_1790638765824_3axdb/mr.mp3"
+    },
+    {
+      "id": "scr_1790638765825_lcqib",
+      "type": "c6_timeline_sort",
+      "items": [
+        "Keep useful information",
+        "Retrieve relevant information",
+        "Use it in the current task"
+      ],
+      "xpValue": 10,
+      "question": "Put the memory workflow in order.",
+      "difficulty": "medium",
+      "explanation": "Memory helps when useful information is kept, retrieved, and then used.",
+      "continueText": "Continue",
+      "correctOrder": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "scr_1790638765826_6f8aq",
+      "type": "c1_multiple_choice",
+      "options": [
+        "Useful memory",
+        "Random guessing",
+        "Sensor fusion",
+        "Text-to-image"
+      ],
+      "xpValue": 10,
+      "question": "A learning app sees that you struggled with fractions last week and gives you more fraction practice today. What idea is shown?",
+      "difficulty": "hard",
+      "explanation": {
+        "text": "The app reuses relevant past information to support a later task.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "Useful memory",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "The app reuses relevant past information to support a later task.",
+      "explanation_example": "",
+      "explanation_confused": "Choose the option that best fits the concept.",
+      "explanation_takeaway": "The app reuses relevant past information to support a later task.",
+      "explanation_speech_script": "The app reuses relevant past information to support a later task."
+    },
+    {
+      "id": "scr_1790638765827_pdzb1",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Following the painted marks, they find a narrow side passage. Jadoo lights the way while Chikoo checks the wall for more signs.",
+        "marathi": {
+          "text": "",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioUrl": "",
+        "hinglish": {
+          "text": "Following the painted marks, they find a narrow side passage. Jadoo lights the way while Chikoo checks the wall for more signs.",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "STORY 4",
+        "quote": "“Good thing we kept that clue.”",
+        "heading": "The Side Passage",
+        "mediaUrl": "https://i.postimg.cc/BtWZ9Yt6/1fcbc233-a9a0-4f1b-a549-1d036375adb0.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "An Old Clue Opens a New Route",
+        "contentBody": "Following the painted marks, they find a narrow side passage. Jadoo lights the way while Chikoo checks the wall for more signs.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "The cave remembers more than they expected."
+      },
+      "visualLessonScreen": {
+        "badge": "STORY 4",
+        "quote": "“Good thing we kept that clue.”",
+        "heading": "The Side Passage",
+        "mediaUrl": "https://i.postimg.cc/BtWZ9Yt6/1fcbc233-a9a0-4f1b-a549-1d036375adb0.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "An Old Clue Opens a New Route",
+        "contentBody": "Following the painted marks, they find a narrow side passage. Jadoo lights the way while Chikoo checks the wall for more signs.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "The cave remembers more than they expected."
+      }
+    },
+    {
+      "id": "scr_1790638765828_bll7j",
+      "type": "c1_multiple_choice",
+      "options": [
+        "Retrieving the right information when it matters",
+        "Keeping every detail equally",
+        "Ignoring the current task",
+        "Using random old data"
+      ],
+      "xpValue": 10,
+      "question": "What makes memory useful instead of just storage?",
+      "difficulty": "hard",
+      "explanation": {
+        "text": "Memory becomes useful when relevant information can be brought into the current task.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "Retrieving the right information when it matters",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "Memory becomes useful when relevant information can be brought into the current task.",
+      "explanation_example": "",
+      "explanation_confused": "Choose the option that best fits the concept.",
+      "explanation_takeaway": "Memory becomes useful when relevant information can be brought into the current task.",
+      "explanation_speech_script": "Memory becomes useful when relevant information can be brought into the current task."
+    }
+  ]
+}

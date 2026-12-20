@@ -1,0 +1,506 @@
+{
+  "id": "les_765519",
+  "title": "Getting Smarter",
+  "challenges": [
+    {
+      "id": "scr_1790638766014_dsc1l",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "The tunnel ends at a wall of loose stones. Jadoo checks several rocks, but some look safe and some look unstable.",
+        "marathi": {
+          "text": "बोगदा सैल दगडांच्या एका भिंतीपाशी येऊन संपतो. जादू ते दगड काळजीपूर्वक तपासतो—काही सुरक्षित दिसतात, तर काही डळमळीत वाटतात.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765519/scr_1790638766014_dsc1l/mr.mp3",
+          "audioDuration": 0
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765519/scr_1790638766014_dsc1l/hinglish.mp3",
+        "hinglish": {
+          "text": "The tunnel ends at a wall of loose stones. Jadoo checks several rocks, but some look safe and some look unstable.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765519/scr_1790638766014_dsc1l/hinglish.mp3",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "STORY 6",
+        "quote": "“I am not completely sure about that one.”",
+        "heading": "Getting Smarter",
+        "mediaUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/chikoo-assets/generated/lesson_les_765519_screen_0_1793297929346.webp",
+        "mediaType": "image",
+        "sceneType": "comic",
+        "subheading": "A Difficult Choice",
+        "contentBody": "The tunnel ends at a wall of loose stones. Jadoo checks several rocks, but some look safe and some look unstable.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "Not every AI result is equally certain."
+      },
+      "visualLessonScreen": {
+        "badge": "STORY 6",
+        "quote": "“I am not completely sure about that one.”",
+        "heading": "Getting Smarter",
+        "mediaUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/chikoo-assets/generated/lesson_les_765519_screen_0_1793297929346.webp",
+        "mediaType": "image",
+        "sceneType": "comic",
+        "subheading": "A Difficult Choice",
+        "contentBody": "The tunnel ends at a wall of loose stones. Jadoo checks several rocks, but some look safe and some look unstable.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "Not every AI result is equally certain."
+      },
+      "explanation_marathi": "बोगदा सैल दगडांच्या एका भिंतीपाशी येऊन संपतो. जादू ते दगड काळजीपूर्वक तपासतो—काही सुरक्षित दिसतात, तर काही डळमळीत वाटतात.",
+      "explanation_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765519/scr_1790638766014_dsc1l/hinglish.mp3",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765519/scr_1790638766014_dsc1l/mr.mp3"
+    },
+    {
+      "id": "scr_1790638766015_5pn86",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "A confidence score is a number or probability-like value that shows how strongly an AI system supports a prediction. Higher confidence means stronger model belief—not a guarantee of truth.",
+        "marathi": {
+          "text": "",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioUrl": "",
+        "hinglish": {
+          "text": "A confidence score is a number or probability-like value that shows how strongly an AI system supports a prediction. Higher confidence means stronger model belief—not a guarantee of truth.",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "AI LEARNING",
+        "heading": "What Is a Confidence Score?",
+        "mediaUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/chikoo-assets/generated/lesson_les_765519_screen_1_1791376391024.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "How Certain Is the Prediction?",
+        "contentBody": "A confidence score is a number or probability-like value that shows how strongly an AI system supports a prediction. Higher confidence means stronger model belief—not a guarantee of truth."
+      },
+      "visualLessonScreen": {
+        "badge": "AI LEARNING",
+        "heading": "What Is a Confidence Score?",
+        "mediaUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/chikoo-assets/generated/lesson_les_765519_screen_1_1791376391024.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "How Certain Is the Prediction?",
+        "contentBody": "A confidence score is a number or probability-like value that shows how strongly an AI system supports a prediction. Higher confidence means stronger model belief—not a guarantee of truth."
+      }
+    },
+    {
+      "id": "scr_1790638766016_a0mul",
+      "type": "c1_multiple_choice",
+      "options": [
+        "How strongly the model supports a prediction",
+        "Whether the answer is guaranteed",
+        "How fast the computer is",
+        "How much battery is left"
+      ],
+      "xpValue": 10,
+      "question": "What does a confidence score tell us?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "A confidence score expresses the model’s strength of belief in a result.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "How strongly the model supports a prediction",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "A confidence score expresses the model’s strength of belief in a result.",
+      "explanation_example": "",
+      "explanation_confused": "Choose the option that best fits the concept.",
+      "explanation_takeaway": "A confidence score expresses the model’s strength of belief in a result.",
+      "explanation_speech_script": "A confidence score expresses the model’s strength of belief in a result."
+    },
+    {
+      "id": "scr_1790638766017_25x0s",
+      "type": "c1_multiple_choice",
+      "options": [
+        "Class A: 52%",
+        "Class A: 99%",
+        "Class A: 95%",
+        "Class A: 88%"
+      ],
+      "xpValue": 10,
+      "question": "Which sounds more uncertain?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "A lower score indicates a weaker model preference among these choices.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "Class A: 52%",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "A lower score indicates a weaker model preference among these choices.",
+      "explanation_example": "",
+      "explanation_confused": "Choose the option that best fits the concept.",
+      "explanation_takeaway": "A lower score indicates a weaker model preference among these choices.",
+      "explanation_speech_script": "A lower score indicates a weaker model preference among these choices."
+    },
+    {
+      "id": "scr_1790638766018_j14cq",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Open Teachable Machine → create two image classes → add a few examples → train → test with a new image. Watch the confidence values change as the model predicts.",
+        "marathi": {
+          "text": "",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioUrl": "",
+        "hinglish": {
+          "text": "Open Teachable Machine → create two image classes → add a few examples → train → test with a new image. Watch the confidence values change as the model predicts.",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "TRY A TOOL",
+        "quote": "“The bar moves when the model is less sure.”",
+        "heading": "Try Teachable Machine",
+        "mediaUrl": "https://i.postimg.cc/t4pK8Q20/images.png",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "See Confidence in Action",
+        "contentBody": "Open Teachable Machine → create two image classes → add a few examples → train → test with a new image. Watch the confidence values change as the model predicts.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Try a strange example and watch the scores."
+      },
+      "visualLessonScreen": {
+        "badge": "TRY A TOOL",
+        "quote": "“The bar moves when the model is less sure.”",
+        "heading": "Try Teachable Machine",
+        "mediaUrl": "https://i.postimg.cc/t4pK8Q20/images.png",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "See Confidence in Action",
+        "contentBody": "Open Teachable Machine → create two image classes → add a few examples → train → test with a new image. Watch the confidence values change as the model predicts.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Try a strange example and watch the scores."
+      }
+    },
+    {
+      "id": "scr_1790638766019_xbr6s",
+      "type": "c1_multiple_choice",
+      "options": [
+        "Which class has the stronger confidence value",
+        "Only the colour of the page",
+        "The number of browser tabs",
+        "The keyboard sound"
+      ],
+      "xpValue": 10,
+      "question": "What should you watch after testing a Teachable Machine model?",
+      "difficulty": "medium",
+      "explanation": {
+        "text": "The output shows how strongly the model supports its classes.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "Which class has the stronger confidence value",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "The output shows how strongly the model supports its classes.",
+      "explanation_example": "",
+      "explanation_confused": "Choose the option that best fits the concept.",
+      "explanation_takeaway": "The output shows how strongly the model supports its classes.",
+      "explanation_speech_script": "The output shows how strongly the model supports its classes."
+    },
+    {
+      "id": "scr_1790638766020_7obyt",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Minkuu pushes one rock. Jadoo marks it as likely safe. Another rock gets a much weaker score.",
+        "marathi": {
+          "text": "",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioUrl": "",
+        "hinglish": {
+          "text": "Minkuu pushes one rock. Jadoo marks it as likely safe. Another rock gets a much weaker score.",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "STORY 6",
+        "quote": "“This one looks safer, but I still want to test it.”",
+        "heading": "Testing the Rocks",
+        "mediaUrl": "https://i.postimg.cc/wBBSTXCw/14ce56c4-ec84-4320-bdc9-6db2dfc9a29f.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Not All Guesses Are Equal",
+        "contentBody": "Minkuu pushes one rock. Jadoo marks it as likely safe. Another rock gets a much weaker score.",
+        "quoteAuthor": "Minkuu",
+        "bottomMessage": "Confidence helps compare results."
+      },
+      "visualLessonScreen": {
+        "badge": "STORY 6",
+        "quote": "“This one looks safer, but I still want to test it.”",
+        "heading": "Testing the Rocks",
+        "mediaUrl": "https://i.postimg.cc/wBBSTXCw/14ce56c4-ec84-4320-bdc9-6db2dfc9a29f.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Not All Guesses Are Equal",
+        "contentBody": "Minkuu pushes one rock. Jadoo marks it as likely safe. Another rock gets a much weaker score.",
+        "quoteAuthor": "Minkuu",
+        "bottomMessage": "Confidence helps compare results."
+      }
+    },
+    {
+      "id": "scr_1790638766021_gx1ob",
+      "type": "c9_true_false",
+      "options": [
+        "True",
+        "False"
+      ],
+      "xpValue": 10,
+      "question": "A high confidence score guarantees that an AI answer is correct.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Confidence shows model belief, not a guarantee of truth.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "False",
+      "explanation_concept": "Confidence shows model belief, not a guarantee of truth.",
+      "explanation_example": "",
+      "explanation_confused": "Read the statement carefully and focus on the main concept.",
+      "explanation_takeaway": "Confidence shows model belief, not a guarantee of truth.",
+      "explanation_speech_script": "Confidence shows model belief, not a guarantee of truth."
+    },
+    {
+      "id": "scr_1790638766022_rfs46",
+      "type": "c4_concept_matcher",
+      "pairs": [
+        {
+          "left": "High confidence",
+          "right": "Model strongly supports the prediction"
+        },
+        {
+          "left": "Low confidence",
+          "right": "Model is less certain"
+        },
+        {
+          "left": "Confidence ≠ truth",
+          "right": "A model can still be wrong"
+        }
+      ],
+      "xpValue": 15,
+      "question": "Match the score idea to what it means.",
+      "difficulty": "medium",
+      "explanation": {
+        "text": "Confidence helps describe uncertainty, but it does not prove an answer is correct.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "explanation_concept": "Confidence helps describe uncertainty, but it does not prove an answer is correct.",
+      "explanation_example": "",
+      "explanation_confused": "Match each term to what it does.",
+      "explanation_takeaway": "Confidence helps describe uncertainty, but it does not prove an answer is correct.",
+      "explanation_speech_script": "Confidence helps describe uncertainty, but it does not prove an answer is correct."
+    },
+    {
+      "id": "scr_1790638766023_fjwva",
+      "type": "c2_fill_in_blank",
+      "options": [
+        "strongly",
+        "randomly",
+        "slowly",
+        "physically"
+      ],
+      "xpValue": 10,
+      "question": "A confidence score shows how [BLANK] the model is in a prediction.",
+      "difficulty": "easy",
+      "explanation": "Confidence describes how strongly the model supports its prediction.",
+      "continueText": "Continue",
+      "correctAnswer": "strongly"
+    },
+    {
+      "id": "scr_1790638766024_8vu21",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "A low-confidence result can be a signal to gather more information, try another input, or ask a person to check.",
+        "marathi": {
+          "text": "",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioUrl": "",
+        "hinglish": {
+          "text": "A low-confidence result can be a signal to gather more information, try another input, or ask a person to check.",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "REAL-WORLD AI",
+        "heading": "When Confidence Is Low",
+        "mediaUrl": "https://i.postimg.cc/5y8rknzy/42f56ace-29cb-4958-bc7b-0f5e80ba4ecf.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "Use Extra Care",
+        "contentBody": "A low-confidence result can be a signal to gather more information, try another input, or ask a person to check."
+      },
+      "visualLessonScreen": {
+        "badge": "REAL-WORLD AI",
+        "heading": "When Confidence Is Low",
+        "mediaUrl": "https://i.postimg.cc/5y8rknzy/42f56ace-29cb-4958-bc7b-0f5e80ba4ecf.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "Use Extra Care",
+        "contentBody": "A low-confidence result can be a signal to gather more information, try another input, or ask a person to check."
+      }
+    },
+    {
+      "id": "scr_1790638766025_3tpou",
+      "type": "c1_multiple_choice",
+      "options": [
+        "Treat it as uncertain and check again",
+        "Assume Cat is definitely correct",
+        "Delete the image",
+        "Trust it blindly"
+      ],
+      "xpValue": 10,
+      "question": "An image model gives Cat 51% and Dog 49%. What is a sensible response?",
+      "difficulty": "hard",
+      "explanation": {
+        "text": "The close scores show the model is not strongly separated between the choices.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "Treat it as uncertain and check again",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "The close scores show the model is not strongly separated between the choices.",
+      "explanation_example": "",
+      "explanation_confused": "Choose the option that best fits the concept.",
+      "explanation_takeaway": "The close scores show the model is not strongly separated between the choices.",
+      "explanation_speech_script": "The close scores show the model is not strongly separated between the choices."
+    },
+    {
+      "id": "scr_1790638766026_1xzq9",
+      "type": "c1_multiple_choice",
+      "options": [
+        "A: 96%, B: 4%",
+        "A: 51%, B: 49%",
+        "A: 53%, B: 47%",
+        "A: 55%, B: 45%"
+      ],
+      "xpValue": 10,
+      "question": "Which result shows the strongest model preference?",
+      "difficulty": "hard",
+      "explanation": {
+        "text": "The model is much more strongly supporting A in that case.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "A: 96%, B: 4%",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "The model is much more strongly supporting A in that case.",
+      "explanation_example": "",
+      "explanation_confused": "Choose the option that best fits the concept.",
+      "explanation_takeaway": "The model is much more strongly supporting A in that case.",
+      "explanation_speech_script": "The model is much more strongly supporting A in that case."
+    },
+    {
+      "id": "scr_1790638766027_7unbf",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "After checking the stones, the team clears a narrow gap. A faint breeze reaches them from the other side.",
+        "marathi": {
+          "text": "",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioUrl": "",
+        "hinglish": {
+          "text": "After checking the stones, the team clears a narrow gap. A faint breeze reaches them from the other side.",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "STORY 6",
+        "quote": "“That result gave us a safer next step.”",
+        "heading": "A Small Opening",
+        "mediaUrl": "https://i.postimg.cc/W1NyXm1v/bc08692c-9da0-4d99-b4a9-818a981854ee.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "They Find a Gap",
+        "contentBody": "After checking the stones, the team clears a narrow gap. A faint breeze reaches them from the other side.",
+        "quoteAuthor": "Minkuu",
+        "bottomMessage": "But a prediction is still a prediction."
+      },
+      "visualLessonScreen": {
+        "badge": "STORY 6",
+        "quote": "“That result gave us a safer next step.”",
+        "heading": "A Small Opening",
+        "mediaUrl": "https://i.postimg.cc/W1NyXm1v/bc08692c-9da0-4d99-b4a9-818a981854ee.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "They Find a Gap",
+        "contentBody": "After checking the stones, the team clears a narrow gap. A faint breeze reaches them from the other side.",
+        "quoteAuthor": "Minkuu",
+        "bottomMessage": "But a prediction is still a prediction."
+      }
+    },
+    {
+      "id": "scr_1790638766028_usza6",
+      "type": "c1_multiple_choice",
+      "options": [
+        "A measure of model certainty, not a promise",
+        "A guarantee of truth",
+        "A measure of battery",
+        "A score for the user"
+      ],
+      "xpValue": 10,
+      "question": "What is the best way to think about a confidence score?",
+      "difficulty": "hard",
+      "explanation": {
+        "text": "Confidence can help judge uncertainty, while important results may still need checking.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "A measure of model certainty, not a promise",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "Confidence can help judge uncertainty, while important results may still need checking.",
+      "explanation_example": "",
+      "explanation_confused": "Choose the option that best fits the concept.",
+      "explanation_takeaway": "Confidence can help judge uncertainty, while important results may still need checking.",
+      "explanation_speech_script": "Confidence can help judge uncertainty, while important results may still need checking."
+    }
+  ]
+}
