@@ -4,8 +4,9 @@
 import * as React from 'react';
 import './ChikooTalkPage.css';
 import {
-  EMOTION_HOLD_MS, MASCOT_FRAMES, MOOD_FX, POKE_MOODS, TALK_ROOM_URL, frameUrl, hintText, moodBurst,
-  muteButtonLabel, pickFrame, statusText, type BurstParticle, type MascotFrame, type PokeMood, type TalkEmotion,
+  BLINK_GROUPS, EMOTION_HOLD_MS, MASCOT_FRAMES, MOOD_FX, POKE_MOODS, TALK_ROOM_URL, blinkGroup, blinkUrl, frameUrl,
+  hintText, moodBurst, muteButtonLabel, pickFrame, statusText,
+  type BlinkPhase, type BurstParticle, type MascotFrame, type PokeMood, type TalkEmotion,
 } from '../lib/chikooTalk';
 import { useChikooTalk } from '../hooks/useChikooTalk';
 
@@ -43,7 +44,7 @@ function useReducedMotion(): boolean {
 }
 
 // flip-book pairs swap instantly (only the mouth / hand moves); everything else cross-fades
-const FLIP = new Set<MascotFrame>(['talk1', 'talk2', 'think1', 'think2']);
+const FLIP = new Set<MascotFrame>(['talk1', 'talk2', 'talk_mid', 'talk_wide', 'talk_oo', 'think1', 'think2']);
 
 // light motes floating in the lamp's cone (scene %), fixed so renders are stable
 const MOTES = [
@@ -55,7 +56,7 @@ type Burst = { id: number; parts: BurstParticle[] };
 
 export default function ChikooTalkPage({ onBack }: { onBack?: () => void }) {
   const talk = useChikooTalk();
-  const { state, micOn, mood, moodSeq, mouthOpen, caption, errorMsg, getLevels } = talk;
+  const { state, micOn, mood, moodSeq, mouthOpen, mouth, caption, errorMsg, getLevels } = talk;
   const reducedMotion = useReducedMotion();
   const [typing, setTyping] = React.useState(false);
   const [draft, setDraft] = React.useState('');
@@ -63,6 +64,8 @@ export default function ChikooTalkPage({ onBack }: { onBack?: () => void }) {
   const [emotionActive, setEmotionActive] = React.useState(false);
   const [poke, setPoke] = React.useState<PokeMood | null>(null);
   const [bursts, setBursts] = React.useState<Burst[]>([]);
+  const [blink, setBlink] = React.useState<BlinkPhase>(0);
+  const [oo, setOo] = React.useState(false);
 
   const pageRef = React.useRef<HTMLElement | null>(null);
   const sceneRef = React.useRef<HTMLDivElement | null>(null);
@@ -72,7 +75,8 @@ export default function ChikooTalkPage({ onBack }: { onBack?: () => void }) {
 
   // preload room + every frame so switching never flashes
   React.useEffect(() => {
-    for (const src of [TALK_ROOM_URL, ...MASCOT_FRAMES.map(frameUrl)]) {
+    const blinks = BLINK_GROUPS.flatMap((g) => [blinkUrl(g, 1), blinkUrl(g, 2)]);
+    for (const src of [TALK_ROOM_URL, ...MASCOT_FRAMES.map(frameUrl), ...blinks]) {
       const img = new Image();
       img.src = src;
     }
@@ -175,6 +179,35 @@ export default function ChikooTalkPage({ onBack }: { onBack?: () => void }) {
     return () => window.clearTimeout(id);
   }, [state, reducedMotion]);
 
+  // each time the mouth opens to level 2, sometimes make it a round "oo" instead (feels like real words)
+  const prevMouthRef = React.useRef(mouth);
+  React.useEffect(() => {
+    if (mouth === 2 && prevMouthRef.current < 2) setOo(Math.random() < 0.3);
+    prevMouthRef.current = mouth;
+  }, [mouth]);
+
+  // blink: open -> half -> shut -> half -> open, every 2-5.5s, sometimes a double blink
+  React.useEffect(() => {
+    if (reducedMotion) return;
+    const timers: number[] = [];
+    const at = (ms: number, fn: () => void) => timers.push(window.setTimeout(fn, ms));
+    const once = (t0: number) => {
+      at(t0, () => setBlink(1));
+      at(t0 + 45, () => setBlink(2));
+      at(t0 + 135, () => setBlink(1));
+      at(t0 + 185, () => setBlink(0));
+      return t0 + 185;
+    };
+    const schedule = () => {
+      const wait = 2000 + Math.random() * 3500;
+      let end = once(wait);
+      if (Math.random() < 0.2) end = once(end + 110);
+      at(end + 20, schedule);
+    };
+    schedule();
+    return () => timers.forEach((t) => window.clearTimeout(t));
+  }, [reducedMotion]);
+
   // M = mic on/off (not while typing)
   const { toggleMic } = talk;
   React.useEffect(() => {
@@ -191,7 +224,8 @@ export default function ChikooTalkPage({ onBack }: { onBack?: () => void }) {
   const idleNow = state === 'muted' || state === 'listening';
   const frame: MascotFrame = poke && idleNow
     ? poke
-    : pickFrame({ state, emotion: mood, emotionActive, mouthOpen, tick, reducedMotion });
+    : pickFrame({ state, emotion: mood, emotionActive, mouthOpen, mouth, oo, tick, reducedMotion });
+  const eyes = blink ? blinkGroup(frame) : null;
 
   // squash-and-stretch whenever Chikoo changes pose (not on lip-flap)
   const prevFrameRef = React.useRef<MascotFrame>(frame);
@@ -277,6 +311,16 @@ export default function ChikooTalkPage({ onBack }: { onBack?: () => void }) {
                             decoding="async"
                           />
                         ))}
+                        {BLINK_GROUPS.flatMap((g) => ([1, 2] as const).map((ph) => (
+                          <img
+                            key={`${g}-${ph}`}
+                            className={`ck-lid${eyes === g && blink === ph ? ' on' : ''}`}
+                            src={blinkUrl(g, ph)}
+                            alt=""
+                            draggable={false}
+                            decoding="async"
+                          />
+                        )))}
                       </div>
                     </div>
                   </div>

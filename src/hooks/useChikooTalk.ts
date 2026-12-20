@@ -5,8 +5,8 @@
 import * as React from 'react';
 import { supabase } from '../lib/supabase';
 import {
-  downsample, encodeWav, pcm16ToFloat, rms, talkReducer, TALK_EMOTIONS,
-  type TalkEmotion, type TalkState,
+  downsample, encodeWav, nextMouth, pcm16ToFloat, rms, talkReducer, TALK_EMOTIONS,
+  type MouthLevel, type TalkEmotion, type TalkState,
 } from '../lib/chikooTalk';
 
 const FRAME = 2048; // ScriptProcessor buffer (~43ms @48k)
@@ -33,6 +33,8 @@ export interface UseChikooTalkResult {
   mood: TalkEmotion;
   moodSeq: number;
   mouthOpen: boolean;
+  /** how open Chikoo's mouth is while he talks: 0 shut, 1 half, 2 open, 3 wide */
+  mouth: MouthLevel;
   caption: Caption | null;
   errorMsg: string | null;
   toggleMic: () => void;
@@ -64,7 +66,8 @@ export function useChikooTalk(): UseChikooTalkResult {
   const [state, dispatch] = React.useReducer(talkReducer, 'muted' as TalkState);
   const [mood, setMood] = React.useState<TalkEmotion>('neutral');
   const [moodSeq, setMoodSeq] = React.useState(0);
-  const [mouthOpen, setMouthOpen] = React.useState(false);
+  const [mouth, setMouth] = React.useState<MouthLevel>(0);
+  const mouthOpen = mouth > 0;
   const [caption, setCaption] = React.useState<Caption | null>(null);
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
 
@@ -399,20 +402,19 @@ export function useChikooTalk(): UseChikooTalkResult {
   // lip-flap from the real loudness of Chikoo's voice
   React.useEffect(() => {
     if (state !== 'speaking') {
-      setMouthOpen(false);
+      setMouth(0);
       return;
     }
     const an = outRef.current?.analyser;
     if (!an) return;
     const buf = new Float32Array(an.fftSize);
-    let open = false;
+    let level: MouthLevel = 0;
     const id = window.setInterval(() => {
       an.getFloatTimeDomainData(buf);
-      const lvl = rms(buf);
-      const next = open ? lvl > 0.03 : lvl > 0.06; // hysteresis so the mouth doesn't flicker
-      if (next !== open) {
-        open = next;
-        setMouthOpen(next);
+      const next = nextMouth(level, rms(buf)); // 0 shut .. 3 wide, with hysteresis
+      if (next !== level) {
+        level = next;
+        setMouth(next);
       }
     }, 70);
     return () => window.clearInterval(id);
@@ -438,5 +440,5 @@ export function useChikooTalk(): UseChikooTalkResult {
     ctxRef.current = null;
   }, [stopMic, stopVoice]);
 
-  return { state, micOn, mood, moodSeq, mouthOpen, caption, errorMsg, toggleMic, interrupt, sendText, getLevels };
+  return { state, micOn, mood, moodSeq, mouthOpen, mouth, caption, errorMsg, toggleMic, interrupt, sendText, getLevels };
 }

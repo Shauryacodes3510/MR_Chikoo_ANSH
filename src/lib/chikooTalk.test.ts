@@ -112,3 +112,39 @@ describe('mood effects', () => {
     for (const m of POKE_MOODS) expect(MASCOT_FRAMES as readonly string[]).toContain(m);
   });
 });
+
+import { nextMouth, blinkGroup, blinkUrl, MOUTH_FRAMES, BLINK_GROUPS } from './chikooTalk';
+
+describe('mouth shapes', () => {
+  const base = { state: 'speaking' as const, emotion: 'neutral' as const, emotionActive: false, mouthOpen: false, tick: 0, reducedMotion: false };
+  it('louder voice opens the mouth further, quiet closes it', () => {
+    expect(nextMouth(0, 0.01)).toBe(0);
+    expect(nextMouth(0, 0.05)).toBe(1);
+    expect(nextMouth(0, 0.1)).toBe(2);
+    expect(nextMouth(0, 0.3)).toBe(3);
+    expect(nextMouth(3, 0.0)).toBe(0);
+  });
+  it('does not flicker just under a boundary it came over', () => {
+    expect(nextMouth(2, 0.065)).toBe(2); // boundary 0.07, inside hysteresis
+    expect(nextMouth(2, 0.05)).toBe(1);
+  });
+  it('picks the frame for each level, oo only at level 2', () => {
+    expect(pickFrame({ ...base, mouth: 0 })).toBe('talk1');
+    expect(pickFrame({ ...base, mouth: 1 })).toBe('talk_mid');
+    expect(pickFrame({ ...base, mouth: 2 })).toBe('talk2');
+    expect(pickFrame({ ...base, mouth: 2, oo: true })).toBe('talk_oo');
+    expect(pickFrame({ ...base, mouth: 3, oo: true })).toBe('talk_wide');
+    for (const f of Object.values(MOUTH_FRAMES)) expect(MASCOT_FRAMES).toContain(f);
+  });
+});
+
+describe('blink', () => {
+  it('every talking mouth shares the talk eyes; mood poses do not blink', () => {
+    for (const f of ['talk1', 'talk2', 'talk_mid', 'talk_wide', 'talk_oo'] as const) expect(blinkGroup(f)).toBe('talk1');
+    expect(blinkGroup('idle')).toBe('idle');
+    expect(blinkGroup('listen')).toBe('listen');
+    expect(blinkGroup('laugh')).toBeNull();
+    expect(blinkUrl('idle', 2)).toBe('/mascot/talk/blink_idle_closed.webp');
+    expect(BLINK_GROUPS).toHaveLength(3);
+  });
+});

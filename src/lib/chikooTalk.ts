@@ -42,7 +42,7 @@ export function talkReducer(state: TalkState, ev: TalkEvent): TalkState {
 // All frames share one 600x800 canvas with the feet on the same line, so switching never jumps.
 // talk2 = talk1 with only the mouth opened, for lip-flap.
 export const MASCOT_FRAMES = [
-  'idle', 'listen', 'think1', 'think2', 'talk1', 'talk2',
+  'idle', 'listen', 'think1', 'think2', 'talk1', 'talk2', 'talk_mid', 'talk_wide', 'talk_oo',
   'sarcastic', 'facepalm', 'wink', 'shock', 'laugh', 'hype', 'proud', 'swag',
 ] as const;
 export type MascotFrame = (typeof MASCOT_FRAMES)[number];
@@ -58,6 +58,10 @@ export function pickFrame(o: {
   emotionActive: boolean;
   /** speaking: mouth open (from voice loudness). thinking: alternate frame. */
   mouthOpen: boolean;
+  /** speaking: how open the mouth is (0 shut, 1 half, 2 open, 3 wide). Wins over mouthOpen when given. */
+  mouth?: MouthLevel;
+  /** at mouth level 2, use the round "oo" shape instead of the open one (varies per syllable) */
+  oo?: boolean;
   tick: number;
   reducedMotion: boolean;
 }): MascotFrame {
@@ -67,7 +71,8 @@ export function pickFrame(o: {
     case 'speaking':
       if (o.emotionActive && o.emotion !== 'neutral') return o.emotion;
       if (o.reducedMotion) return 'talk1';
-      return o.mouthOpen ? 'talk2' : 'talk1';
+      if (o.mouth === undefined) return o.mouthOpen ? 'talk2' : 'talk1';
+      return MOUTH_FRAMES[o.mouth] === 'talk2' && o.oo ? 'talk_oo' : MOUTH_FRAMES[o.mouth];
     case 'listening':
       return 'listen';
     default:
@@ -77,8 +82,40 @@ export function pickFrame(o: {
 
 export const EMOTION_HOLD_MS = 1400;
 
+// ---- mouth shapes: talk_mid / talk_wide / talk_oo are talk2's mouth reshaped onto talk1 (same face) ----
+export type MouthLevel = 0 | 1 | 2 | 3;
+export const MOUTH_FRAMES: Record<MouthLevel, MascotFrame> = { 0: 'talk1', 1: 'talk_mid', 2: 'talk2', 3: 'talk_wide' };
+const MOUTH_UP = [0.035, 0.07, 0.17]; // voice loudness (RMS) to open past level 0, 1, 2
+const MOUTH_HYST = 0.01;
+/** Next mouth level for a voice loudness, with a little hysteresis so it doesn't flicker on a boundary. */
+export function nextMouth(current: MouthLevel, rmsLevel: number): MouthLevel {
+  let target = 0;
+  for (const t of MOUTH_UP) if (rmsLevel >= t) target++;
+  if (target === current) return current;
+  // only move down once clearly below the boundary we came over
+  if (target < current && rmsLevel > MOUTH_UP[current - 1] - MOUTH_HYST) return current;
+  return target as MouthLevel;
+}
+
+// ---- blink: eyes-closed overlays drawn for the faces Chikoo shows the longest ----
+export type BlinkPhase = 0 | 1 | 2; // open, half shut, shut
+const BLINK_GROUP: Partial<Record<MascotFrame, 'idle' | 'listen' | 'talk1'>> = {
+  idle: 'idle', listen: 'listen',
+  talk1: 'talk1', talk2: 'talk1', talk_mid: 'talk1', talk_wide: 'talk1', talk_oo: 'talk1', // same eyes
+};
+export const BLINK_GROUPS = ['idle', 'listen', 'talk1'] as const;
+/** Which eyes-closed overlay goes on this frame (null = this face doesn't blink, e.g. mood poses). */
+export function blinkGroup(f: MascotFrame): (typeof BLINK_GROUPS)[number] | null {
+  return BLINK_GROUP[f] ?? null;
+}
+export function blinkUrl(group: (typeof BLINK_GROUPS)[number], phase: 1 | 2): string {
+  return `/mascot/talk/blink_${group}_${phase === 1 ? 'half' : 'closed'}.webp`;
+}
+
 /** Room background for /chikoo (the old explainer room with the old mascot painted out). */
-export const TALK_ROOM_URL = '/mascot/talk/room.webp';
+export const TALK_ROOM_URL = '/mascot/talk/room_wide.webp';
+/** room_wide.webp is the 941x1672 room in the middle of a 2972x1672 (16:9) picture, extended locally. */
+export const TALK_ROOM_WIDE_RATIO = 2972 / 941;
 
 // ---- mood effects: emoji burst from Chikoo's head + a camera move ----
 export type CameraFx = 'none' | 'shake' | 'punch' | 'dip';
