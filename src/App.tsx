@@ -394,8 +394,12 @@ function AppContent() {
     };
   }, [isSchoolAccount, schoolInfo]);
 
-  // Pre-warm critical interaction chunks in idle time so "Start Lesson" encounters zero JS compilation delay
+  // Pre-warm critical interaction chunks in idle time so "Start Lesson" encounters zero JS compilation delay.
+  // Only once signed in: on the sign-up / log-in screen this was ~300 KB of lesson code competing with the
+  // screen the student is actually looking at. Signed-in users still get it before they can tap a lesson.
+  const isSignedIn = !!sessionUser;
   useEffect(() => {
+    if (!isSignedIn) return;
     const prewarmChunks = () => {
       import('./components/LessonSession');
       loadLessonTransition().catch(() => {});
@@ -411,7 +415,7 @@ function AppContent() {
         setTimeout(prewarmChunks, 1200);
       }
     }
-  }, []);
+  }, [isSignedIn]);
 
   const handleLoginSuccess = useCallback((email: string, isNewSignup?: boolean) => {
     const cleanEmail = email.toLowerCase().trim();
@@ -964,7 +968,7 @@ function AppContent() {
 
   // Background loading of next lesson: strictly runs AFTER splash is dismissed
   useEffect(() => {
-    if (!showAppSplash && curriculumLoaded && dataLoaded && adventureModules.length > 0) {
+    if (isSignedIn && !showAppSplash && curriculumLoaded && dataLoaded && adventureModules.length > 0) {
       const activeUncompleted = adventureModules
         .flatMap(m => m.lessons || [])
         .find(l => l && !completedLessons.includes(l.id));
@@ -975,7 +979,12 @@ function AppContent() {
         return () => clearTimeout(timeout);
       }
     }
-  }, [showAppSplash, curriculumLoaded, dataLoaded, completedLessons.length, adventureModules.length, prefetchNextLessonWithContent]);
+  }, [isSignedIn, showAppSplash, curriculumLoaded, dataLoaded, completedLessons.length, adventureModules.length, prefetchNextLessonWithContent]);
+
+  // Unit backgrounds etc.: after the splash, and only for a signed-in student (not on the auth screen).
+  useEffect(() => {
+    if (isSignedIn && !showAppSplash) preloadDeferredHomepageAssets();
+  }, [isSignedIn, showAppSplash]);
 
   // Synchronize Unit 2 (morning.mp3) background ambient loops
   useEffect(() => {
@@ -3963,7 +3972,6 @@ function AppContent() {
               bootMeasure('boot-to-splash-hide', 'boot:start', 'splash:hidden');
               bootSummary();
               setShowAppSplash(false);
-              preloadDeferredHomepageAssets();
             }}
           />
         )}

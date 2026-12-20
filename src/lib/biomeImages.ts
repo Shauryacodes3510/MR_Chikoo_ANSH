@@ -59,10 +59,9 @@ export function preloadAllBiomes(): Promise<void[]> {
   return Promise.all(loadPromises.map((p, i) => p.then(() => console.log(`Biome image ${i} loaded`)).catch(() => console.error(`Biome image ${i} failed`))));
 }
 
-// Immediate eager execution as soon as this module is imported in client
-if (typeof window !== 'undefined') {
-  preloadAllBiomes();
-}
+// No eager preload on import: this module is in the main bundle, so that fetched ~800 KB of unit
+// backgrounds on the sign-up / log-in screen too. The homescreen and learning path call
+// preloadNextBiomes() when they mount, i.e. once a student is actually signed in.
 
 export const PUBLIC_BIOME_FALLBACKS: Record<number, string> = {
   0: '/unit_bgs/unit1_jungle_river.webp',

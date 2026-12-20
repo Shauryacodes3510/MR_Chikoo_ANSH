@@ -37,6 +37,7 @@ import { getISTWeekStart } from "./src/lib/questConfig";
 import { logProductionError } from "./src/lib/errorUtils";
 import { createAiRateLimiter } from "./src/lib/aiRateLimit";
 import multer from "multer";
+import compression from "compression";
 import { loadBrain as loadChikooBrain } from "./server/chikoo/brain";
 import {
   askBrain as askChikooBrain,
@@ -136,6 +137,20 @@ async function startServer() {
 
   // Disable Express fingerprinting
   app.disable('x-powered-by');
+
+  // gzip text responses (JS, CSS, HTML, JSON, SVG). The main JS + CSS bundles were going out
+  // uncompressed (~1.4 MB, ~80% of it saveable). Images/audio/video are skipped by the default
+  // filter (not compressible). Streams (live voice: X-Accel-Buffering: no, and SSE) are skipped
+  // so audio chunks are not held back in the gzip buffer.
+  app.use(compression({
+    threshold: 1024,
+    filter: (req, res) => {
+      if (res.getHeader('X-Accel-Buffering') === 'no') return false;
+      const type = String(res.getHeader('Content-Type') || '');
+      if (type.includes('text/event-stream')) return false;
+      return compression.filter(req, res);
+    },
+  }));
 
   // Security Middleware: HSTS, CSP, and Vulnerability Protection Headers
   app.use((req, res, next) => {
