@@ -10564,6 +10564,18 @@ async function startServer() {
     redisTimeoutMs: 2e3,
     onRedisError: (operation, err) => logProductionError(operation, "server.app.ts", "network", err)
   });
+  let ipHashSecretCache = null;
+  function ipHashSecret() {
+    if (ipHashSecretCache) return ipHashSecretCache;
+    const secret = process.env.IP_HASH_SECRET;
+    if (secret && secret.length >= 16) return ipHashSecretCache = secret;
+    const base = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.GEMINI_API_KEY;
+    if (process.env.NODE_ENV === "production") {
+      console.warn("[security] IP_HASH_SECRET is missing or shorter than 16 chars; using a derived fallback. Set it in the environment.");
+    }
+    ipHashSecretCache = base ? crypto6.createHash("sha256").update(`chikoo-ip-hash:${base}`).digest("hex") : "chikoo-dev-fallback-secret-key-do-not-use-in-production";
+    return ipHashSecretCache;
+  }
   function getNormalizedIpHash(req) {
     const rawIp = req.ip || req.socket.remoteAddress || "unknown";
     let cleanIp = rawIp.replace(/^::ffff:/, "").trim();
@@ -10572,12 +10584,7 @@ async function startServer() {
       cleanIp = parts[parts.length - 1];
     }
     cleanIp = cleanIp.replace(/^\[(.*)\]:\d+$/, "$1");
-    const secret = process.env.IP_HASH_SECRET;
-    if (process.env.NODE_ENV === "production" && (!secret || secret.length < 16)) {
-      throw new Error("CRITICAL: IP_HASH_SECRET environment variable is missing or too short (< 16 chars) in production.");
-    }
-    const fallbackSecret = secret || "chikoo-dev-fallback-secret-key-do-not-use-in-production";
-    const hashed = crypto6.createHmac("sha256", fallbackSecret).update(cleanIp).digest("hex").substring(0, 16);
+    const hashed = crypto6.createHmac("sha256", ipHashSecret()).update(cleanIp).digest("hex").substring(0, 16);
     return hashed;
   }
   async function checkDistributedAiRateLimit(req, res, maxRequests = 30) {
