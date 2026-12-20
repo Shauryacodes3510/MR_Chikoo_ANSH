@@ -2576,15 +2576,14 @@ Each question must have exactly 4 choices and 1 correct answer string. Provide a
 
   // Uncut roast mode: gaali-wala Chikoo for the team's content videos, only on /chikoo (the Telegram bot always
   // uses the normal brain).
-  //   ON  : the internal Vercel site (built from the Deployment branch), or locally with CHIKOO_UNCUT=1.
-  //   OFF : students' site learn.mrchikoo.com (Cloud Run, main branch: not Vercel), any build of `main`,
-  //         or anywhere CHIKOO_UNCUT=0.
+  //   ON  : only locally with CHIKOO_UNCUT=1.
+  //   OFF : every hosted site. It was on for the internal Vercel site until its link leaked (20 Dec 2026).
   const chikooBuildBranch = process.env.VERCEL_GIT_COMMIT_REF || "";
-  const chikooOnInternalVercel = process.env.VERCEL === "1" && chikooBuildBranch !== "" && chikooBuildBranch !== "main";
   const chikooUncut =
-    process.env.CHIKOO_UNCUT !== "0" &&
-    chikooBuildBranch !== "main" &&
-    (chikooOnInternalVercel || process.env.CHIKOO_UNCUT === "1");
+    process.env.CHIKOO_UNCUT === "1" &&
+    process.env.VERCEL !== "1" &&
+    process.env.NODE_ENV !== "production" &&
+    chikooBuildBranch !== "main";
   const chikooUncutDir = path.join(process.cwd(), "chikoo-brain-uncut");
   if (chikooUncut) console.warn("[chikoo] UNCUT roast mode is ON for /chikoo. Brain:", chikooUncutDir, "branch:", chikooBuildBranch || "local");
   else if (process.env.CHIKOO_UNCUT === "1") console.warn("[chikoo] CHIKOO_UNCUT is set but ignored on the main branch.");

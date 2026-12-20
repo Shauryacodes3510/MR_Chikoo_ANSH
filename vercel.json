@@ -32,5 +32,17 @@
       "source": "/(.*)",
       "destination": "/index.html"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:p(chikoo|CHIKOO|Chikoo)",
+      "destination": "https://learn.mrchikoo.com",
+      "permanent": false
+    },
+    {
+      "source": "/:p(chikoo|CHIKOO|Chikoo)/",
+      "destination": "https://learn.mrchikoo.com",
+      "permanent": false
+    }
   ]
 }

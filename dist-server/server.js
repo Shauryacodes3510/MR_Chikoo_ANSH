@@ -12386,8 +12386,7 @@ Each question must have exactly 4 choices and 1 correct answer string. Provide a
     }
   });
   const chikooBuildBranch = process.env.VERCEL_GIT_COMMIT_REF || "";
-  const chikooOnInternalVercel = process.env.VERCEL === "1" && chikooBuildBranch !== "" && chikooBuildBranch !== "main";
-  const chikooUncut = process.env.CHIKOO_UNCUT !== "0" && chikooBuildBranch !== "main" && (chikooOnInternalVercel || process.env.CHIKOO_UNCUT === "1");
+  const chikooUncut = process.env.CHIKOO_UNCUT === "1" && process.env.VERCEL !== "1" && process.env.NODE_ENV !== "production" && chikooBuildBranch !== "main";
   const chikooUncutDir = path2.join(process.cwd(), "chikoo-brain-uncut");
   if (chikooUncut) console.warn("[chikoo] UNCUT roast mode is ON for /chikoo. Brain:", chikooUncutDir, "branch:", chikooBuildBranch || "local");
   else if (process.env.CHIKOO_UNCUT === "1") console.warn("[chikoo] CHIKOO_UNCUT is set but ignored on the main branch.");

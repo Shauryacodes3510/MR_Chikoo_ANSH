@@ -3753,6 +3753,11 @@ function AppContent() {
 
   // Chikoo Talk live voice page (P4 shell, gated behind feature flag for entry button)
   if (cleanPath === '/chikoo') {
+    // The internal Vercel link leaked (20 Dec 2026): /chikoo is closed there, send people to the real app.
+    if (typeof window !== 'undefined' && window.location.hostname.endsWith('.vercel.app')) {
+      window.location.replace('https://learn.mrchikoo.com');
+      return null;
+    }
     return (
       <ErrorBoundary>
         <Suspense fallback={null}>
