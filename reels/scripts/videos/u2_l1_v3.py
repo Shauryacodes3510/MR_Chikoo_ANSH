@@ -47,7 +47,7 @@ CLIPS = [
     ],
   ),
   dict(
-    img=img('u2_fixed/u2_l1_v3_04'),
+    img=img('u2_fix_model/col_l1_v3_04d'),
     dur=5.37,
     move='zoomOut',
     fadeout=True,

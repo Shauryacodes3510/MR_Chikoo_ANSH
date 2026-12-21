@@ -35,7 +35,7 @@ CLIPS = [
     ],
   ),
   dict(
-    img=img('u2_l5/u2_l5_v3_03'),
+    img=img('u2_fix_model/col_l5_v3_03b'),
     dur=4.75,
     move='pushFace',
     voice=('u2_l5_v3/02.wav', 0.20, 4.70),

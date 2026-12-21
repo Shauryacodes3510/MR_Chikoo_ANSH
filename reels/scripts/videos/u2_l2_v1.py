@@ -34,7 +34,7 @@ CLIPS = [
     ],
   ),
   dict(
-    img=img('u2_fix_dupes/u2_l2_v1_03c'),
+    img=img('u2_fix_model/col_l2_v1_03'),
     dur=4.80,
     move='pushFace',
     voice=('u2_extracted/1. The Cave.wav', 11.50, 16.30),
