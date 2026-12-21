@@ -1783,7 +1783,9 @@ function ChikooHomescreen({
 
             {(() => {
               const world2Progress = userWorldProgress.find(p => p.world_id === 'world_2' || p.world_id === 'e58dae0a-90e2-4e57-be26-234593fc00be');
-              const isWorld2Locked = !unlockAll && (selectedWorldId === 'world_2' || selectedWorldId === 'e58dae0a-90e2-4e57-be26-234593fc00be') && (!world2Progress || !world2Progress.unlocked);
+              // World 2 (Build Your Own Robot) is open to everyone now: the old Daily-Challenges gate is off.
+              const WORLD_2_GATED = false;
+              const isWorld2Locked = WORLD_2_GATED && !unlockAll && (selectedWorldId === 'world_2' || selectedWorldId === 'e58dae0a-90e2-4e57-be26-234593fc00be') && (!world2Progress || !world2Progress.unlocked);
 
               if (isWorld2Locked) {
                 // Find all World 1 module IDs to fetch required daily challenges

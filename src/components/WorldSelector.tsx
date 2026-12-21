@@ -44,8 +44,8 @@ export function WorldSelector({
 
       <div className="flex items-center gap-2.5 overflow-x-auto scrollbar-hide py-1 px-0.5">
         {worlds.map((world) => {
-          // World 1 is unlocked by default for existing and new users
-          const isWorld1 = world.world_number === 1 || world.id === 'world_1';
+          // Worlds 1 and 2 (Build Your Own Robot) are unlocked for everyone
+          const isWorld1 = world.world_number === 1 || world.world_number === 2 || world.id === 'world_1';
           const progressRecord = userWorldProgress.find(p => p.world_id === world.id);
           const isUnlocked = isWorld1 || (progressRecord ? !!progressRecord.unlocked : false);
           const isSelected = selectedWorldId === world.id;
