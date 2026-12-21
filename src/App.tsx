@@ -839,7 +839,8 @@ function AppContent() {
   // Worlds still being built have status 'draft' in the DB: only app admins see them.
   // (The DB's RLS also hides draft worlds from non-admin accounts.)
   const visibleWorlds = useMemo<World[]>(
-    () => (canBypassLocks ? worlds : worlds.filter(w => w.status !== 'draft')),
+    // 'archived' worlds (e.g. the old World 2, kept in the DB) never show in the world switcher, not even for admins.
+    () => worlds.filter(w => w.status !== 'archived' && (canBypassLocks || w.status !== 'draft')),
     [canBypassLocks, worlds]
   );
   // UI-only view of world progress: for admins every world shows as unlocked (never written to the DB).

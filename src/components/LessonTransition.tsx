@@ -115,7 +115,11 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
   // clouds) runs. It covers at once, Chikoo waits in the middle while the lesson loads, the lesson
   // mounts underneath, then it reveals. The old warp loader only shows up for errors (retry).
   const unitTheme = React.useMemo(() => getTransitionThemeForUnit(kickerInfo.unitNumber ?? null), [kickerInfo.unitNumber]);
-  const useWorldWipe = IN_LESSON_THEMED_TRANSITIONS && kickerInfo.unitNumber != null && !prefersReducedMotion;
+  // World 2 (Build Your Own Robot) lessons open straight away: no opening animation.
+  const instantOpen = /^les_w4/i.test(String(lessonId || '')) || String((initialLesson as any)?.module_id || '').startsWith('w4_');
+  const instantOpenRef = useRef(instantOpen);
+  instantOpenRef.current = instantOpen;
+  const useWorldWipe = !instantOpen && IN_LESSON_THEMED_TRANSITIONS && kickerInfo.unitNumber != null && !prefersReducedMotion;
   const [worldWipeActive, setWorldWipeActive] = useState(useWorldWipe);
   const [lessonMounted, setLessonMounted] = useState(false);
   const coveredRef = useRef(false);
@@ -333,6 +337,18 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
       //    dwell (so the level card is readable) -> 'launch' (Chikoo hops, pop + haptic)
       //    -> onReady (lesson mounts underneath) + 'reveal' (circular wipe) -> onFinished.
       loadCompleteRef.current = true;
+      if (instantOpenRef.current) {
+        if (!hasTriggeredReady.current) {
+          hasTriggeredReady.current = true;
+          onReadyRef.current?.(fullLesson);
+        }
+        if (!hasTriggeredFinish.current) {
+          hasTriggeredFinish.current = true;
+          onFinishedRef.current?.();
+          setPhase('idle');
+        }
+        return;
+      }
       if (useWorldWipeRef.current) {
         readyLessonRef.current = fullLesson;
         mountLessonIfCovered();
@@ -391,7 +407,7 @@ export const LessonTransition: React.FC<LessonTransitionProps> = ({
     };
   }, [lessonId, maxTimeoutMs, retryCount]);
 
-  if (!mounted || phase === 'idle') {
+  if (!mounted || phase === 'idle' || (instantOpen && !error)) {
     return null;
   }
 
