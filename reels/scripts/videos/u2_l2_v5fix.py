@@ -13,10 +13,10 @@ VID = 'u2_l2_v5fix'
 OUT = 'lessons/unit 2/fixed/_parts/5. See + Read + Hear_shots12.mp4'
 BED = []
 CLIPS = [
-  dict(img=img('u2_fix_model/c2_01_lv'), dur=172/30, move='zoomIn', fadein=True, voice=None, sfx=[],
+  dict(img=img('u2_fix_model/c2_01d'), dur=172/30, move='zoomIn', fadein=True, voice=None, sfx=[],
        texts=[chip('SEE + READ + HEAR', 0.2, 5.73, YELLOW)],
        caps=[('Dekhna, sunna, aur padhna...', 0.20, 3.25), ('AI sab saath mein kaise karta hai?', 3.25, 5.73)], **CAP),
-  dict(img=img('u2_fix_model/c2_02c'), dur=188/30, move='pushFace', voice=None, sfx=[],
+  dict(img=img('u2_fix_model/c2_02d'), dur=188/30, move='pushFace', voice=None, sfx=[],
        texts=[chip('COLLECT & PROCESS', 0.12, 6.27, BLUE)],
        caps=[('Multimodal AI pehle alag-alag inputs jama karta hai,', 0.12, 4.47), ('phir unhe process karta hai!', 4.47, 6.27)], **CAP),
 ]
