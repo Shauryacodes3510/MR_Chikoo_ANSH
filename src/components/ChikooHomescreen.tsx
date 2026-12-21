@@ -1665,7 +1665,10 @@ function ChikooHomescreen({
         {/* Greeting Card - Stable persistent card with smooth color transition */}
         {(() => {
           // Per-unit theme: card colours follow the unit's world (jungle, cave, forest, galaxy, ...).
-          const theme = getUnitHeaderTheme(visibleModuleIdx);
+          // A unit can pick its header colours in metadata.header_world (e.g. World 2 Unit 1 uses 'sky' = blue).
+          const headerWorld = (selectedWorldModules[visibleModuleIdx] as any)?.metadata?.header_world;
+          const headerWorldIdx = ['jungle', 'cave', 'forest', 'galaxy', 'sky', 'snow'].indexOf(headerWorld);
+          const theme = getUnitHeaderTheme(headerWorldIdx >= 0 ? headerWorldIdx : visibleModuleIdx);
           return (
         <div
           id="tour-welcome"

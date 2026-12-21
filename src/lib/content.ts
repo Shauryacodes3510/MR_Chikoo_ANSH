@@ -122,8 +122,32 @@ const DEFAULT_AI_CURRICULUM: Module[] = [];
 export const PRACTICE_CURRICULUM: Module[] = [];
 export const AI_CURRICULUM: Module[] = [];
 
+/**
+ * Bump this when units move between worlds in the DB, so every browser drops its saved
+ * copy of the worlds/units/lessons once and loads the new layout (21 Dec 2026: World 2
+ * became "Build Your Own Robot"; old saved copies kept showing the old World 2 Unit 1).
+ */
+const CURRICULUM_EPOCH = '2026-12-21-world2-robot';
+const CURRICULUM_SAVED_KEYS = [
+  'CHIKOO_AI_CURRICULUM', 'CHIKOO_PRACTICE_CURRICULUM', 'CUSTOM_MODULES', 'CUSTOM_LESSONS', 'CUSTOM_WORLDS',
+  'CHIKOO_CUSTOM_CURRICULUM_CACHE', 'CHIKOO_LIGHT_CURRICULUM_CACHE_V1', 'CHIKOO_WORLDS_V1',
+];
+function resetSavedCurriculumOnEpochChange() {
+  try {
+    if (localStorage.getItem('CHIKOO_CURRICULUM_EPOCH') === CURRICULUM_EPOCH) return;
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const k = localStorage.key(i);
+      if (k && (CURRICULUM_SAVED_KEYS.includes(k) || k.startsWith('CHIKOO_MODULE_PATH_') || k.includes('CHIKOO_WORLDS_V1') || k.includes('CHIKOO_LIGHT_CURRICULUM'))) {
+        localStorage.removeItem(k);
+      }
+    }
+    localStorage.setItem('CHIKOO_CURRICULUM_EPOCH', CURRICULUM_EPOCH);
+  } catch (_) {}
+}
+
 export function initCurriculumFromStorage() {
   if (typeof window === 'undefined') return;
+  resetSavedCurriculumOnEpochChange();
   try {
     const cachedAi = localStorage.getItem('CHIKOO_AI_CURRICULUM');
     const cachedPrac = localStorage.getItem('CHIKOO_PRACTICE_CURRICULUM');
