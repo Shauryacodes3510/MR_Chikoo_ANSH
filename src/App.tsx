@@ -4570,9 +4570,11 @@ function AppContent() {
                   )}
                   
                   <motion.img 
-                    src={avatarIcon} 
+                    src={myLeaderboardPhoto(navProfile?.avatar_url) || avatarIcon} 
                     alt="Profile" 
-                    className="w-[28px] h-[28px] object-contain rounded-full"
+                    referrerPolicy="no-referrer"
+                    onError={(e) => { const img = e.currentTarget as HTMLImageElement; if (!img.src.includes('avatar')) img.src = avatarIcon; }}
+                    className={`w-[28px] h-[28px] rounded-full ${myLeaderboardPhoto(navProfile?.avatar_url) ? 'object-cover ring-2 ring-white/80' : 'object-contain'}`}
                     animate={view === 'profile' ? { scale: 1.08, y: -0.5 } : { scale: 1, y: 0 }}
                     transition={{ type: "spring", stiffness: 400, damping: 17 }}
                   />

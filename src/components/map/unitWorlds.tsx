@@ -18,26 +18,35 @@ const cleanTitle = (t?: string | null) =>
 /** Simple divider at the start of each unit on the map: a thin line on each side and a small
  *  white pill in the middle with "UNIT N · name" (a lock instead when the unit is locked). */
 export const UnitDivider = memo(function UnitDivider({
-  unitNumber, title, locked = false,
-}: { unitNumber: number; title?: string | null; lessonCount?: number; locked?: boolean }) {
+  unitNumber, title, locked = false, themeIdx,
+}: { unitNumber: number; title?: string | null; lessonCount?: number; locked?: boolean; themeIdx?: number }) {
   const name = cleanTitle(title);
+  const th = getUnitHeaderTheme(themeIdx ?? unitNumber - 1);
   return (
-    <div className="relative z-20 w-full px-5 mt-7 mb-4 flex items-center gap-3 select-none pointer-events-none">
-      <span className="flex-1 h-[2px] rounded-full bg-white/70" />
+    <div className="relative z-20 w-full px-4 mt-7 mb-4 flex items-center gap-2.5 select-none pointer-events-none">
+      <span className="flex-1 h-[2px] rounded-full" style={{ background: 'linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.85))' }} />
       <span
-        className="max-w-[78%] flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/95 text-slate-700 shadow-[0_2px_8px_rgba(15,23,42,0.15)]"
-        style={{ opacity: locked ? 0.85 : 1 }}
+        className="max-w-[80%] flex items-center gap-2 pl-1.5 pr-3.5 py-1.5 rounded-full backdrop-blur-md"
+        style={{ background: 'rgba(15,23,42,0.62)', border: '1px solid rgba(255,255,255,0.28)', boxShadow: '0 4px 14px rgba(15,23,42,0.3)' }}
       >
-        {locked && (
-          <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 shrink-0 text-slate-400" fill="none" stroke="currentColor" strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round" aria-label="Locked">
-            <rect x="4" y="11" width="16" height="10" rx="2.5" />
-            <path d="M8 11V7.5a4 4 0 0 1 8 0V11" />
-          </svg>
-        )}
-        <span className="shrink-0 text-[11px] font-black uppercase tracking-[0.12em] text-slate-500">Unit {unitNumber}</span>
-        {name && <span className="text-[13px] font-extrabold truncate">· {name}</span>}
+        <span
+          className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-white text-[13px] font-black tabular-nums border border-white/40"
+          style={{ background: th.bg }}
+          aria-label={`Unit ${unitNumber}`}
+        >
+          {locked ? (
+            <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" aria-label="Locked">
+              <rect x="4" y="11" width="16" height="10" rx="2.5" />
+              <path d="M8 11V7.5a4 4 0 0 1 8 0V11" />
+            </svg>
+          ) : unitNumber}
+        </span>
+        <span className="min-w-0 flex flex-col leading-none text-left">
+          <span className="text-[9.5px] font-black uppercase tracking-[0.16em] text-white/65">Unit {unitNumber}</span>
+          {name && <span className="mt-[3px] text-[13.5px] font-extrabold text-white truncate">{name}</span>}
+        </span>
       </span>
-      <span className="flex-1 h-[2px] rounded-full bg-white/70" />
+      <span className="flex-1 h-[2px] rounded-full" style={{ background: 'linear-gradient(270deg, rgba(255,255,255,0), rgba(255,255,255,0.85))' }} />
     </div>
   );
 });

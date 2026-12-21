@@ -19,6 +19,7 @@ import ranksIcon from '@/leaderboard_icon.webp';
 import rewardsIcon from '@/chest1.webp';
 import questIcon from '@/Quest.webp';
 import avatarIcon from '@/avatar.webp';
+import { useProfileProgress } from '../../hooks/useProfileProgress';
 import SmoothImg from '../ui/SmoothImg';
 
 interface DesktopLeftSidebarProps {
@@ -116,6 +117,9 @@ export const DesktopLeftSidebar = memo(function DesktopLeftSidebar({
   ];
 
   const isRewardsView = view === 'rewards_store' || view === 'rewards';
+  // The student's own profile photo (Google or uploaded) wherever they appear; Chikoo if none.
+  const { profile: myProfile } = useProfileProgress();
+  const myPhoto = myProfile?.avatar_url && /^https:\/\//i.test(myProfile.avatar_url.trim()) ? myProfile.avatar_url.trim() : null;
 
   const handleNavClick = (targetView: string) => {
     soundManager.play('click');
@@ -214,9 +218,9 @@ export const DesktopLeftSidebar = memo(function DesktopLeftSidebar({
               {/* Icon */}
               <div className="relative flex-shrink-0 w-7 h-7 flex items-center justify-center">
                 <SmoothImg 
-                  src={item.icon} 
+                  src={item.viewKey === 'profile' && myPhoto ? myPhoto : item.icon} 
                   alt="" 
-                  className={`w-7 h-7 object-contain transition-transform duration-150 ${
+                  className={`w-7 h-7 ${item.viewKey === 'profile' && myPhoto ? 'object-cover rounded-full' : 'object-contain'} transition-transform duration-150 ${
                     isActive ? 'scale-110' : 'group-hover:scale-110 opacity-85 group-hover:opacity-100'
                   }`}
                 />
@@ -325,11 +329,21 @@ export const DesktopLeftSidebar = memo(function DesktopLeftSidebar({
             <div className={`relative w-9 h-9 rounded-xl border overflow-hidden flex-shrink-0 flex items-center justify-center ${
               isRewardsView ? 'bg-slate-800 border-white/10' : 'bg-sky-100 dark:bg-sky-950/60 border-sky-200 dark:border-sky-800'
             }`}>
-              <SmoothImg 
-                src="/avatar.webp" 
-                alt="Avatar" 
-                className="w-8 h-8 object-contain"
-              />
+              {myPhoto ? (
+                <img
+                  src={myPhoto}
+                  alt="Your photo"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                  onError={(e) => { const img = e.currentTarget as HTMLImageElement; img.src = '/avatar.webp'; img.className = 'w-8 h-8 object-contain'; }}
+                />
+              ) : (
+                <SmoothImg 
+                  src="/avatar.webp" 
+                  alt="Avatar" 
+                  className="w-8 h-8 object-contain"
+                />
+              )}
             </div>
             <div className="min-w-0 flex-1">
               <p className={`font-display font-black text-xs truncate leading-tight ${

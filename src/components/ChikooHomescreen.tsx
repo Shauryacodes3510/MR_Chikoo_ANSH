@@ -2049,7 +2049,7 @@ function ChikooHomescreen({
                     <div key={`module-${module.id || 'mod'}-${moduleIdx}`} data-module-index={moduleIdx} className={`w-full flex flex-col items-center ${moduleIdx === 0 ? 'mt-0' : ''}`}>
                       
                       {/* Unit divider at the start of each unit (themed to its world) */}
-                      {numLessons > 0 && <UnitDivider unitNumber={moduleIdx + 1} title={module.title} lessonCount={numLessons} locked={isModuleLocked} />}
+                      {numLessons > 0 && <UnitDivider unitNumber={moduleIdx + 1} title={module.title} lessonCount={numLessons} locked={isModuleLocked} themeIdx={(() => { const i = ['jungle', 'cave', 'forest', 'galaxy', 'sky', 'snow'].indexOf((module as any)?.metadata?.header_world); return i >= 0 ? i : undefined; })()} />}
 
                       {/* Unit Winding Path Segment */}
                       {numLessons > 0 && (

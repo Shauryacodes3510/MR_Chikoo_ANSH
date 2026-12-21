@@ -2,6 +2,7 @@ import { useMemo, useState, useEffect, useRef, memo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Crown, Flame, Sparkles, ChevronRight, Zap, ArrowUp } from 'lucide-react';
 import { UserAvatar } from './UserAvatar';
+import { leaderboardAvatar } from '../lib/leaderboardAvatar';
 import { LeaderboardEntry } from '../types';
 import { soundManager } from '../lib/sounds';
 import { useTranslation } from '../lib/translation/TranslationContext';
@@ -442,14 +443,14 @@ function Leaderboard({ leaderboardData, resetsAt }: LeaderboardProps) {
 export default memo(Leaderboard);
 
 /**
- * Real student: their own profile photo. Demo competitor (or a student without a photo):
- * their avatar icon.
+ * Real student: their own profile photo (or their chosen character if they have none).
+ * Demo competitor: a cartoon avatar, the same one per name (also used in the Arena).
  */
 function LeaderboardAvatar({ entry, className, iconClassName = 'w-5 h-5 text-white' }: {
   entry: LeaderboardEntry;
   className: string;
   iconClassName?: string;
 }) {
-  const photo = !entry.isDemo ? entry.photoUrl : undefined;
+  const photo = !entry.isDemo ? entry.photoUrl : leaderboardAvatar(entry.name);
   return <UserAvatar avatar={photo || entry.avatar || 'user'} name={entry.name} className={className} iconClassName={iconClassName} />;
 }
