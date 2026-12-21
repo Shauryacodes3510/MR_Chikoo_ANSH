@@ -1,0 +1,475 @@
+{
+  "id": "les_w4u1l2",
+  "title": "Hack the Code",
+  "challenges": [
+    {
+      "id": "w4u1l2_s01",
+      "type": "visual_lesson_screen",
+      "heading": "Code = instructions",
+      "xpValue": 5,
+      "dialogue": "",
+      "question": "",
+      "character": "Chikoo",
+      "difficulty": "easy",
+      "contentBody": "Each line does ONE job:\n\n🔤 <h1>Hi!</h1>\nthe big title\n\n🎨 color: blue\nthe title's colour\n\n🖼️ background: white\nthe page's colour",
+      "explanation": {
+        "text": "Each line does ONE job:\n\n🔤 <h1>Hi!</h1>\nthe big title\n\n🎨 color: blue\nthe title's colour\n\n🖼️ background: white\nthe page's colour",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "visualLessonScreen": {
+        "badge": "LEVEL 1 · GET IT",
+        "quote": "",
+        "heading": "Code = instructions",
+        "mediaUrl": "/w2/explain.webp",
+        "subheading": "",
+        "contentBody": "Each line does ONE job:\n\n🔤 <h1>Hi!</h1>\nthe big title\n\n🎨 color: blue\nthe title's colour\n\n🖼️ background: white\nthe page's colour",
+        "quoteAuthor": "",
+        "highlightBox": "Change a word, the page changes!",
+        "bottomMessage": ""
+      }
+    },
+    {
+      "id": "w4u1l2_s02",
+      "type": "w2_live_edit",
+      "xpValue": 10,
+      "liveEdit": {
+        "base": {
+          "css": ".card{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box}.otter{font-size:64px}.sub{color:#64748b;font-size:14px}h1{margin:8px 0}",
+          "html": "<div class=\"card\"><div class=\"otter\">🦦</div>%LINES%<p class=\"sub\">Welcome to my page</p></div>"
+        },
+        "edits": [
+          {
+            "line": 1,
+            "input": "color",
+            "label": "heading colour",
+            "token": "blue"
+          },
+          {
+            "line": 2,
+            "input": "color",
+            "label": "background colour",
+            "token": "white"
+          }
+        ],
+        "lines": [
+          {
+            "code": "<h1>Hi, I am Chikoo!</h1>",
+            "kind": "html",
+            "note": "the heading (the big title) and its words"
+          },
+          {
+            "code": "h1 { color: blue; }",
+            "kind": "css",
+            "note": "the heading's colour"
+          },
+          {
+            "code": "body { background: white; }",
+            "kind": "css",
+            "note": "the page's background colour"
+          }
+        ],
+        "levelTag": "LEVEL 1 · GET IT"
+      },
+      "question": "Repaint Chikoo's page! 🎨",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "You just edited real code! Type any colour and the page changes right away.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l2_s03",
+      "type": "w2_code_peek",
+      "xpValue": 10,
+      "codePeek": {
+        "base": {
+          "css": ".card{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box}.otter{font-size:64px}.sub{color:#64748b;font-size:14px}h1{margin:8px 0}",
+          "html": "<div class=\"card\"><div class=\"otter\">🦦</div>%LINES%<p class=\"sub\">Welcome to my page</p></div>"
+        },
+        "lines": [
+          {
+            "code": "<h1>Hi, I am Chikoo!</h1>",
+            "kind": "html",
+            "note": "the heading (the big title) and its words"
+          },
+          {
+            "code": "h1 { color: blue; }",
+            "kind": "css",
+            "note": "the heading's colour"
+          },
+          {
+            "code": "body { background: white; }",
+            "kind": "css",
+            "note": "the page's background colour"
+          }
+        ],
+        "correctLine": 2
+      },
+      "question": "Which line sets the background?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "body { background: white; } sets the page's background. The h1 line only colours the heading.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l2_s04",
+      "type": "c1_multiple_choice",
+      "options": [
+        "Makes the heading red",
+        "Makes the whole page red",
+        "Makes the heading bigger"
+      ],
+      "xpValue": 10,
+      "question": "What does this do?\nh1 { color: red; }",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "h1 = the heading, color = its text colour, red = the new colour. So the heading turns red.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "correctAnswer": "Makes the heading red"
+    },
+    {
+      "id": "w4u1l2_s05",
+      "type": "w2_live_edit",
+      "xpValue": 10,
+      "liveEdit": {
+        "base": {
+          "css": ".card{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box}.otter{font-size:64px}.sub{color:#64748b;font-size:14px}h1{margin:8px 0}",
+          "html": "<div class=\"card\"><div class=\"otter\">🦦</div>%LINES%<p class=\"sub\">Welcome to my page</p></div>"
+        },
+        "edits": [
+          {
+            "max": 20,
+            "line": 0,
+            "input": "text",
+            "label": "words",
+            "token": "Hello!"
+          },
+          {
+            "max": 80,
+            "min": 10,
+            "line": 1,
+            "input": "size",
+            "label": "size",
+            "token": "24px"
+          }
+        ],
+        "lines": [
+          {
+            "code": "<h1>Hello!</h1>",
+            "kind": "html",
+            "note": "the heading's words"
+          },
+          {
+            "code": "h1 { font-size: 24px; }",
+            "kind": "css",
+            "note": "how big the heading is"
+          }
+        ]
+      },
+      "question": "Change the words and make them BIG! 👋",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "The words live in the h1 line. The size lives in font-size. Bigger number = bigger text.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l2_s06",
+      "type": "w2_live_edit",
+      "xpValue": 10,
+      "liveEdit": {
+        "base": {
+          "css": ".card{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box}.otter{font-size:64px}.sub{color:#64748b;font-size:14px}h1{margin:8px 0}",
+          "html": "<div class=\"card\"><div class=\"otter\">🦦</div>%LINES%<p class=\"sub\">Welcome to my page</p></div>"
+        },
+        "hint": "Bigger number = bigger title. Try 60px!",
+        "edits": [
+          {
+            "max": 100,
+            "min": 5,
+            "line": 1,
+            "input": "size",
+            "label": "size",
+            "token": "5px"
+          }
+        ],
+        "goals": [
+          {
+            "min": 40,
+            "edit": 0
+          }
+        ],
+        "lines": [
+          {
+            "code": "<h1>Big News!</h1>",
+            "kind": "html",
+            "note": "the title"
+          },
+          {
+            "code": "h1 { font-size: 5px; }",
+            "kind": "css",
+            "note": "how big the title is"
+          }
+        ],
+        "goalText": "Make the title 40px or bigger",
+        "maxMisses": 2
+      },
+      "question": "Make the title HUGE! 🔠",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "font-size sets how big text is. 60px is much bigger than 5px!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l2_s07",
+      "type": "w2_code_fix",
+      "codeFix": {
+        "base": {
+          "css": ".wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;background:#e0f2fe}.face{width:150px;height:130px;border-radius:50% 50% 45% 45%;position:relative;background:#94a3b8}.eye{position:absolute;top:36px;width:40px;height:40px;border-radius:50%}.eye:first-child{left:26px}.eye:nth-child(2){right:26px}.eye i{position:absolute;width:16px;height:16px;border-radius:50%;background:#0f172a;top:12px;left:12px}.nose{position:absolute;bottom:28px;left:62px;width:26px;height:16px;border-radius:50%;background:#1e293b}h2{color:#0f172a;margin:0 0 14px}",
+          "html": "<div class=\"wrap\">%LINES%<div class=\"face\"><div class=\"eye\"><i></i></div><div class=\"eye\"><i></i></div><div class=\"nose\"></div></div></div>"
+        },
+        "goal": "Make Chikoo's eyes white",
+        "hint": "Check the spelling of the red word! It's a colour.",
+        "lines": [
+          {
+            "code": ".face { background: #3b82f6; }",
+            "kind": "css",
+            "note": "Chikoo's face colour (blue)"
+          },
+          {
+            "code": ".eye { background: whiet; }",
+            "kind": "css",
+            "note": "Chikoo's eye colour"
+          }
+        ],
+        "answers": [
+          "white",
+          "#fff",
+          "#ffffff"
+        ],
+        "badWord": "whiet",
+        "correct": ".eye { background: white; }",
+        "fixLine": 1,
+        "options": [
+          ".eye { background: white; }",
+          ".eye { background: wite; }",
+          ".eye { background: whitte; }"
+        ],
+        "levelTag": "LEVEL 2 · BUILD IT",
+        "maxMisses": 2
+      },
+      "xpValue": 15,
+      "question": "Chikoo lost his eyes! 👀 Fix the code.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Computers are very exact. whiet is not a colour, so the browser skipped it. Fix one letter and it works!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l2_s08",
+      "type": "c9_true_false",
+      "options": [
+        "True",
+        "False"
+      ],
+      "xpValue": 10,
+      "question": "One typo can break a whole line.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "True! The computer can't guess what you meant, so check spelling carefully.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "correctAnswer": "true"
+    },
+    {
+      "id": "w4u1l2_s09",
+      "type": "w2_code_fix",
+      "codeFix": {
+        "base": {
+          "js": "var score = 0; var b = document.getElementById('b'); var s = document.getElementById('s'); function show(){ s.textContent = 'Score: ' + score; }",
+          "css": ".box{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#ecfccb}.ball{font-size:60px}#s{font-size:24px;font-weight:800;color:#14532d}button{font-size:18px;padding:12px 28px;border:0;border-radius:999px;background:#16a34a;color:#fff;font-weight:800}",
+          "html": "<div class=\"box\"><div class=\"ball\">🏏</div><p id=\"s\">Score: 0</p><button id=\"b\">Hit!</button></div>"
+        },
+        "goal": "Each tap should ADD 1 to the score",
+        "hint": "+ adds, - takes away.",
+        "lines": [
+          {
+            "code": "b.onclick = () => {",
+            "kind": "js",
+            "note": "when Hit! is tapped..."
+          },
+          {
+            "code": "  score = score - 1;",
+            "kind": "js",
+            "note": "...change the score..."
+          },
+          {
+            "code": "  show(); };",
+            "kind": "js",
+            "note": "...and show the new score"
+          }
+        ],
+        "answers": [
+          "+"
+        ],
+        "badWord": "-",
+        "correct": "  score = score + 1;",
+        "fixLine": 1,
+        "options": [
+          "  score = score + 1;",
+          "  score = score - 1;"
+        ],
+        "maxMisses": 2
+      },
+      "xpValue": 15,
+      "question": "Bug! The score goes DOWN. Fix it! 🏏",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "score = score + 1 means: take the score and add 1. That's JS, the brain of the page.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l2_s10",
+      "type": "w2_live_edit",
+      "xpValue": 20,
+      "liveEdit": {
+        "base": {
+          "css": ".p{padding:48px 18px;text-align:center}p{color:#94a3b8;font-size:15px}h1{font-size:30px}",
+          "html": "<div class=\"p\">%LINES%<p>Dark mode is easy on your eyes at night.</p></div>"
+        },
+        "hint": "Black background needs white text!",
+        "edits": [
+          {
+            "line": 1,
+            "input": "color",
+            "label": "background colour",
+            "token": "white"
+          },
+          {
+            "line": 2,
+            "input": "color",
+            "label": "heading colour",
+            "token": "black"
+          }
+        ],
+        "goals": [
+          {
+            "line": 1,
+            "anyOf": [
+              "black"
+            ]
+          },
+          {
+            "line": 2,
+            "anyOf": [
+              "white"
+            ]
+          }
+        ],
+        "lines": [
+          {
+            "code": "<h1>Night Mode</h1>",
+            "kind": "html",
+            "note": "the heading"
+          },
+          {
+            "code": "body { background: white; }",
+            "kind": "css",
+            "note": "the page's background colour"
+          },
+          {
+            "code": "h1 { color: black; }",
+            "kind": "css",
+            "note": "the heading's colour"
+          }
+        ],
+        "goalText": "Background: black  ·  Heading: white",
+        "levelTag": "LEVEL 3 · CHALLENGE",
+        "maxMisses": 2
+      },
+      "question": "Night mode! 🌙\nBlack background needs white text.",
+      "difficulty": "medium",
+      "explanation": {
+        "text": "Night mode is just two colours: a dark background and light text, so you can still read it.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l2_s11",
+      "type": "c1_multiple_choice",
+      "options": [
+        "<h1>Hello!</h1>",
+        "h1 { color: red; }",
+        "body { background: pink; }"
+      ],
+      "xpValue": 10,
+      "question": "Which line changes the WORDS?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "The words are inside <h1> ... </h1>. The other two lines only change colours.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "correctAnswer": "<h1>Hello!</h1>"
+    },
+    {
+      "id": "w4u1l2_s12",
+      "type": "c4_concept_matcher",
+      "pairs": [
+        {
+          "left": "color: red",
+          "right": "The text colour"
+        },
+        {
+          "left": "font-size: 40px",
+          "right": "How big the text is"
+        },
+        {
+          "left": "background: black",
+          "right": "The page's background colour"
+        }
+      ],
+      "xpValue": 10,
+      "question": "Match the code to its job!",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Each piece has one job: colour, size or background.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l2_s13",
+      "type": "w2_robot_boot",
+      "xpValue": 10,
+      "question": "Power up Chikoo! ⚡",
+      "robotBoot": {
+        "part": "face",
+        "step": 2,
+        "total": 10,
+        "message": "My eyes can see colours now! 🎨"
+      },
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Robot Chikoo got another upgrade. Keep going to finish his face!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    }
+  ]
+}

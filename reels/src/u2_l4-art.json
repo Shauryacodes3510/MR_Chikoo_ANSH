@@ -1,0 +1,65 @@
+{
+  "outDir": "assets/u2_l4",
+  "jobs": {
+    "u2_l4_v4_01": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Dark misty cave tunnel. ONLY ONE character: Chikoo (blue otter in red hoodie with blue drawstrings, brown backpack, dark blue headphones with blue otter icon, glowing cyan Jadoo smartwatch on wrist) snapping his fingers excitedly as a glowing golden lightbulb sparkle pops above his head beside a glowing painted wall symbol."
+    },
+    "u2_l4_v4_02": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Dreamy warm flashback scene on a sunlit green Indian school trail. ONLY ONE character: Chikoo (blue otter in red hoodie with blue drawstrings, brown backpack, dark blue headphones) pointing happily at a glowing painted trail symbol on a mossy rock beside trees."
+    },
+    "u2_l4_v4_03": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Dark blue-lit cave. ONLY ONE character: Chikoo (blue otter in red hoodie, brown backpack, dark blue headphones) looking amazed at his glowing cyan Jadoo wrist smartwatch projecting two side-by-side glowing symbol holograms linked by a matching cyan line."
+    },
+    "u2_l4_v4_04": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Dark cave tunnel lit by cyan glow. ONLY ONE character: Chikoo (blue otter in red hoodie, brown backpack, dark blue headphones, glowing Jadoo wrist smartwatch) smiling proudly and pointing forward along a glowing cyan trail arrow appearing on the cave wall."
+    },
+    "u2_l4_v5_01": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright sunny lush forest AI lab clearing. ONLY ONE character: Chikoo (blue otter in red hoodie, brown backpack, dark blue headphones, glowing Jadoo wrist smartwatch) smiling energetically while holding up three fingers beside three glowing floating orbs (blue, yellow, green)."
+    },
+    "u2_l4_v5_02": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright sunlit forest lab. ONLY ONE character: Chikoo (blue otter in red hoodie, brown backpack, dark blue headphones, glowing Jadoo wrist smartwatch) happily placing glowing golden puzzle-piece clues into a sleek floating cyan holographic memory vault cube."
+    },
+    "u2_l4_v5_03": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright sunlit forest lab. ONLY ONE character: Chikoo (blue otter in red hoodie, brown backpack, dark blue headphones, glowing Jadoo wrist smartwatch) pulling one glowing golden star clue cleanly out of the cyan holographic memory vault while sparkles swirl."
+    },
+    "u2_l4_v5_04": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright sunlit forest lab. ONLY ONE character: Chikoo (blue otter in red hoodie, brown backpack, dark blue headphones, glowing Jadoo wrist smartwatch) giving a joyful thumbs-up as a glowing circular loop connects a brain icon, a magnifying glass, and a green checkmark."
+    },
+    "u2_l4_v6_01": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Dark misty cave with soft cyan light. ONLY ONE character: Chikoo (blue otter in red hoodie, brown backpack, dark blue headphones, glowing Jadoo wrist smartwatch) smiling with relief and tapping his glowing cyan Jadoo smartwatch beside a faint painted symbol on the cave wall."
+    },
+    "u2_l4_v6_02": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Dark rocky cave wall lined with faint glowing painted trail marks leading to a narrow mysterious side passage. ONLY ONE character: Chikoo (blue otter in red hoodie, brown backpack, dark blue headphones, glowing Jadoo wrist smartwatch) smiling excitedly as he spots the narrow opening."
+    },
+    "u2_l4_v6_03": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Inside the narrow rocky cave passage. ONLY ONE character: Chikoo (blue otter in red hoodie, brown backpack, dark blue headphones) shining a bright cyan beam from his glowing Jadoo wrist smartwatch onto the wall to reveal more ancient painted trail marks."
+    },
+    "u2_l4_v6_04": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Deep mysterious cave corridor lit softly by glowing blue wall symbols stretching into the distance. ONLY ONE character: Chikoo (blue otter in red hoodie, brown backpack, dark blue headphones, glowing Jadoo wrist smartwatch) looking back over his shoulder with an intrigued adventurous smile."
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+ "outDir": "assets/unit_bg_calm/raw",
+ "jobs": {
+  "u1": {
+   "ar": "2:3",
+   "base": "assets/unit_bg_calm/src_1.png",
+   "refs": [],
+   "prompt": "Redraw this mobile game map background (a lush green jungle with a gentle river) as a much calmer, simpler, minimal version for a kids learning app, where a lesson path will be drawn on top. Same world, same colours and same 2D painted style, but REMOVE almost all elements: no characters, no Chikoo, no animals, no dogs, no bus, no signs, no props, no small details or clutter. Keep only soft large shapes: gentle ground/terrain, a few soft edge elements only at the far left and right borders, and a wide open empty clear area down the middle. Soft, slightly muted, low contrast, dreamy. No text."
+  },
+  "u2": {
+   "ar": "2:3",
+   "base": "assets/unit_bg_calm/src_2.png",
+   "refs": [],
+   "prompt": "Redraw this mobile game map background (a glowing purple crystal cave) as a much calmer, simpler, minimal version for a kids learning app, where a lesson path will be drawn on top. Same world, same colours and same 2D painted style, but REMOVE almost all elements: no characters, no Chikoo, no animals, no dogs, no bus, no signs, no props, no small details or clutter. Keep only soft large shapes: gentle ground/terrain, a few soft edge elements only at the far left and right borders, and a wide open empty clear area down the middle. Soft, slightly muted, low contrast, dreamy. No text."
+  },
+  "u3": {
+   "ar": "2:3",
+   "base": "assets/unit_bg_calm/src_3.png",
+   "refs": [],
+   "prompt": "Redraw this mobile game map background (a sunny forest trail) as a much calmer, simpler, minimal version for a kids learning app, where a lesson path will be drawn on top. Same world, same colours and same 2D painted style, but REMOVE almost all elements: no characters, no Chikoo, no animals, no dogs, no bus, no signs, no props, no small details or clutter. Keep only soft large shapes: gentle ground/terrain, a few soft edge elements only at the far left and right borders, and a wide open empty clear area down the middle. Soft, slightly muted, low contrast, dreamy. No text."
+  },
+  "u4": {
+   "ar": "2:3",
+   "base": "assets/unit_bg_calm/src_4.png",
+   "refs": [],
+   "prompt": "Redraw this mobile game map background (a soft purple AI galaxy with stars) as a much calmer, simpler, minimal version for a kids learning app, where a lesson path will be drawn on top. Same world, same colours and same 2D painted style, but REMOVE almost all elements: no characters, no Chikoo, no animals, no dogs, no bus, no signs, no props, no small details or clutter. Keep only soft large shapes: gentle ground/terrain, a few soft edge elements only at the far left and right borders, and a wide open empty clear area down the middle. Soft, slightly muted, low contrast, dreamy. No text."
+  }
+ }
+}

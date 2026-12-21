@@ -2,6 +2,12 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "dist-static",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["vite", "preview", "--outDir", "dist", "--port", "4174", "--strictPort"],
+      "port": 4174
+    },
+    {
       "name": "dev",
       "runtimeExecutable": "npm",
       "runtimeArgs": [
@@ -9,6 +15,18 @@
         "dev"
       ],
       "port": 3000
+    },
+    {
+      "name": "dev-uncut",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "port": 3000,
+      "env": {
+        "CHIKOO_UNCUT": "1"
+      }
     },
     {
       "name": "prod-base",
@@ -37,6 +55,20 @@
         "--strictPort"
       ],
       "port": 4173
+    },
+    {
+      "name": "guest-demo",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "C:/Users/anshv/Hotel-Guest-Demo"
+      ],
+      "port": 8765
     },
     {
       "name": "web",

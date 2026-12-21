@@ -1,0 +1,232 @@
+{
+  "id": "les_w4u1l8",
+  "title": "Ship It! 🚀",
+  "challenges": [
+    {
+      "id": "w4u1l8_s01",
+      "type": "visual_lesson_screen",
+      "heading": "Ship it! 🚀",
+      "xpValue": 5,
+      "dialogue": "",
+      "question": "",
+      "character": "Chikoo",
+      "difficulty": "easy",
+      "contentBody": "Your apps live only on YOUR phone 📱. Your friends can't see them!\n\nTo share an app, it needs a LINK 🔗. Real coders do it like this:\n📦 GitHub = a cupboard that keeps your code safe\n🚀 Vercel = a shop that builds your app and gives it a link\n🔗 Link = your app's address. Anyone can open it!\n\nMR Chikoo is built this way too! 🦦",
+      "explanation": {
+        "text": "To share your app with the world, it needs a link. GitHub keeps the code, Vercel builds it, and the link lets anyone open it!",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "visualLessonScreen": {
+        "badge": "LEVEL 1 · GET IT",
+        "quote": "",
+        "heading": "Ship it! 🚀",
+        "mediaUrl": "/w2/explain.webp",
+        "subheading": "",
+        "contentBody": "Your apps live only on YOUR phone 📱. Your friends can't see them!\n\nTo share an app, it needs a LINK 🔗. Real coders do it like this:\n📦 GitHub = a cupboard that keeps your code safe\n🚀 Vercel = a shop that builds your app and gives it a link\n🔗 Link = your app's address. Anyone can open it!\n\nMR Chikoo is built this way too! 🦦",
+        "quoteAuthor": "",
+        "highlightBox": "📦 GitHub → 🚀 Vercel → 🔗 Link",
+        "bottomMessage": ""
+      }
+    },
+    {
+      "id": "w4u1l8_s02",
+      "type": "c7_sequence_builder",
+      "steps": [
+        {
+          "id": "t0",
+          "text": "✍️ Write the code"
+        },
+        {
+          "id": "t1",
+          "text": "📦 Save it to GitHub"
+        },
+        {
+          "id": "t2",
+          "text": "🚀 Vercel builds the app"
+        },
+        {
+          "id": "t3",
+          "text": "🔗 Share the link"
+        }
+      ],
+      "xpValue": 10,
+      "question": "How does an app get to the internet? 🌍\nPut the steps in order.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Write → Save → Build → Share. That's how every website ships, even MR Chikoo!",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "correctOrder": [
+        "t0",
+        "t1",
+        "t2",
+        "t3"
+      ]
+    },
+    {
+      "id": "w4u1l8_s03",
+      "type": "c4_concept_matcher",
+      "pairs": [
+        {
+          "left": "GitHub 📦",
+          "right": "Keeps your code safe, like a cupboard"
+        },
+        {
+          "left": "Vercel 🚀",
+          "right": "Builds your app and gives it a link"
+        },
+        {
+          "left": "Link 🔗",
+          "right": "The address anyone can open"
+        },
+        {
+          "left": "Home-screen icon 📲",
+          "right": "Opens your app like a real phone app"
+        }
+      ],
+      "xpValue": 10,
+      "question": "Who does what? Match them!",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "GitHub keeps the code, Vercel builds it, the link is its address, and the icon puts it on your phone!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l8_s04",
+      "type": "w2_project_maker",
+      "xpValue": 15,
+      "question": "Step 1 · Pick your app! 🧩\nThen fill it in.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Every builder makes something different. This app is YOURS!",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "projectMaker": {
+        "step": "pick",
+        "levelTag": "STEP 1 OF 3 · BUILD 🧩"
+      }
+    },
+    {
+      "id": "w4u1l8_s05",
+      "type": "w2_project_maker",
+      "xpValue": 15,
+      "question": "Step 2 · Design it! 🎨\nColour, font, sticker and title.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "That was CSS at work: same app, your own style!",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "projectMaker": {
+        "step": "design",
+        "levelTag": "STEP 2 OF 3 · DESIGN 🎨"
+      }
+    },
+    {
+      "id": "w4u1l8_s06",
+      "type": "w2_project_maker",
+      "xpValue": 15,
+      "question": "Step 3 · Sign your app! ✍️",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Real makers sign their work. But never share your phone number, email, address or school!",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "projectMaker": {
+        "step": "me",
+        "levelTag": "STEP 3 OF 3 · SIGN IT ✍️"
+      }
+    },
+    {
+      "id": "w4u1l8_s07",
+      "type": "w2_publish",
+      "publish": {
+        "levelTag": "LEVEL 2 · SHIP IT 🚀"
+      },
+      "xpValue": 20,
+      "question": "LAUNCH TIME! 🚀\nPublish your app to the internet!",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Your code was saved, built and given a real link. Send it to your family and friends!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l8_s08",
+      "type": "c1_multiple_choice",
+      "options": [
+        "My phone sends it to them by magic ✨",
+        "It's on the internet now, not only on my phone 🌍",
+        "They have the same phone as me 📱"
+      ],
+      "xpValue": 10,
+      "question": "Your friend in another city opens your link. 🏙️\nWhy does it work?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Your app now lives on the internet. Your phone can even be switched off, and the link still works!",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "correctAnswer": "It's on the internet now, not only on my phone 🌍"
+    },
+    {
+      "id": "w4u1l8_s09",
+      "type": "w2_publish",
+      "publish": {
+        "update": true,
+        "levelTag": "LEVEL 3 · SHIP v2 ✨"
+      },
+      "xpValue": 15,
+      "question": "Make it better! ✨\nChange one thing and ship v2.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Same link, new version! Real apps update all the time. That's why your apps keep getting new things.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l8_s10",
+      "type": "c1_multiple_choice",
+      "options": [
+        "Yes, so fans can call me 📞",
+        "Yes, but only my email 📧",
+        "No! Keep it safe 🔒"
+      ],
+      "xpValue": 10,
+      "question": "Should you put your phone number on your app? 📵",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Anyone in the world can open your link. Never share your phone number, email, address or school. Your name, age and dream are fine!",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "correctAnswer": "No! Keep it safe 🔒"
+    },
+    {
+      "id": "w4u1l8_s11",
+      "type": "w2_robot_boot",
+      "xpValue": 10,
+      "question": "Power up Chikoo! ⚡",
+      "robotBoot": {
+        "part": "face",
+        "step": 8,
+        "total": 10,
+        "message": "I'm LIVE on the internet! 🌍"
+      },
+      "difficulty": "easy",
+      "explanation": {
+        "text": "You built, designed and shipped your own app with a real link!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    }
+  ]
+}

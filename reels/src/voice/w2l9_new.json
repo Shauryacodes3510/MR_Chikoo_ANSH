@@ -1,0 +1,50 @@
+[
+ {
+  "how": "in the same warm, playful Indian accent all the way through, never switching to an American accent, quick, warm and upbeat, like a friend catching you up",
+  "say": "Pichli baar app internet pe gaya. Aaj milenge asli pro tools se!"
+ },
+ {
+  "how": "in the same warm, playful Indian accent all the way through, never switching to an American accent, clear, like introducing a team",
+  "say": "AI ki team mein do players hain. Ek baatein karta hai... ek kaam!"
+ },
+ {
+  "how": "in the same warm, playful Indian accent all the way through, never switching to an American accent, friendly",
+  "say": "Chat AI, jaise ChatGPT, Gemini, Claude. Sawaal poochho, woh samjhata hai."
+ },
+ {
+  "how": "in the same warm, playful Indian accent all the way through, never switching to an American accent, impressed, like revealing a trick",
+  "say": "Coding agent, jaise Claude Code ya Cursor. Tum prompt do, aur woh khud code likh deta hai!"
+ },
+ {
+  "how": "in the same warm, playful Indian accent all the way through, never switching to an American accent, proud, pointing at the viewer",
+  "say": "Par likhne se pehle woh poochta hai: yeh file banaun? Tum padho, phir approve. Boss tum ho!"
+ },
+ {
+  "how": "in the same warm, playful Indian accent all the way through, never switching to an American accent, clear, slow, like showing a new door",
+  "say": "Code ban gaya! Ab usse GitHub pe bhejna hai. Uske liye kholo terminal, yaani cmd: ek kaala dabba jisme command likhte hain."
+ },
+ {
+  "how": "in the same warm, playful Indian accent all the way through, never switching to an American accent, friendly, step by step",
+  "say": "Pehli baar, apne folder ko GitHub se jodo. Ek baar jud gaya, toh hamesha jud gaya!"
+ },
+ {
+  "how": "in the same warm, playful Indian accent all the way through, never switching to an American accent, excited, like pressing a big button",
+  "say": "Ab likho: git push. Matlab code GitHub ki almaari mein. Aur Vercel turant naya link bana deta hai!"
+ },
+ {
+  "how": "in the same warm, playful Indian accent all the way through, never switching to an American accent, confident, rhythmic",
+  "say": "Kuch improve karna hai? Agent ko bolo, check karo, approve, phir se git push. Yahi chakkar hai!"
+ },
+ {
+  "how": "in the same warm, playful Indian accent all the way through, never switching to an American accent, serious, like sharing a secret",
+  "say": "Aur API key? Woh ek secret password hai. Usse dot env mein rakho. Code mein kabhi nahi!"
+ },
+ {
+  "how": "in the same warm, playful Indian accent all the way through, never switching to an American accent, super encouraging, then teasing",
+  "say": "Is lesson mein, tum ek agent ke boss banoge! Agli baar: BOSS level!"
+ },
+ {
+  "how": "in the same warm, playful Indian accent all the way through, never switching to an American accent, horrified, then scolding with a laugh",
+  "say": "Arre arre arre! Boss ho ya Kumbhkaran? Padh ke yes bolo!"
+ }
+]

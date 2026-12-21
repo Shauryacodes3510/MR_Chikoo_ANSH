@@ -1,0 +1,19 @@
+{
+  "lessonId": "les_w4u1l7",
+  "screens": {
+    "w4u1l7_s01": {
+      "tag": "UNIT 1 · LESSON 7",
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_w4u1l7/story_1.mp4",
+      "title": "Bug Hunter 🐞",
+      "language": "hinglish",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_w4u1l7/story_1.jpg",
+      "sheetTitle": "Find and fix bugs",
+      "description": "Your Quiz App has bugs! Find what's broken, guess the builder, fix it and test it.",
+      "continueText": {
+        "en": "Let's build!",
+        "hi": "चलो बनाते हैं!",
+        "mr": "चला, बनवूया!"
+      }
+    }
+  }
+}

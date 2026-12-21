@@ -3,6 +3,11 @@ import { Composition } from 'remotion';
 import { Reel, layout, FPS } from './Reel';
 import type { ReelData, ReelDef } from './types';
 import { PuppetTest } from './PuppetTest';
+import { Eli5Test, ELI5_TEST_FRAMES } from './eli5/Eli5Test';
+import { W2L1Opening, W2L1_OPEN_FRAMES } from './eli5/W2L1Opening';
+import { Eli5Boy, ELI5_BOY_FRAMES } from './eli5/Eli5Boy';
+import { Eli5Hook, ELI5_HOOK_FRAMES } from './eli5/Eli5Hook';
+import { WebPreview, WEB_PREVIEW_FRAMES } from './w2web/WebPreview';
 
 import r1 from './reels/r1-lost.json';
 import t1 from '../audio/r1-lost/timing.json';
@@ -40,6 +45,11 @@ const reels: ReelData[] = [
 export const Root: React.FC = () => (
   <>
     <Composition id="puppet-test" component={PuppetTest} durationInFrames={1} fps={FPS} width={1080} height={1920} />
+    <Composition id="w2-web-preview" component={WebPreview} durationInFrames={WEB_PREVIEW_FRAMES} fps={FPS} width={1080} height={1920} />
+    <Composition id="eli5-test" component={Eli5Test} durationInFrames={ELI5_TEST_FRAMES} fps={FPS} width={1080} height={1920} />
+    <Composition id="eli5-boy" component={Eli5Boy} durationInFrames={ELI5_BOY_FRAMES} fps={FPS} width={1080} height={1920} />
+    <Composition id="eli5-hook" component={Eli5Hook} durationInFrames={ELI5_HOOK_FRAMES} fps={FPS} width={1080} height={1920} />
+    <Composition id="w2l1-opening" component={W2L1Opening} durationInFrames={W2L1_OPEN_FRAMES} fps={FPS} width={1080} height={1920} />
     {reels.map((data) => (
       <Composition
         key={data.reel.id}

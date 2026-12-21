@@ -1,0 +1,13 @@
+{
+ "outDir": "assets/u2_fix_model",
+ "jobs": {
+  "u2_l2_v2_01b": {
+   "refs": [
+    "assets/ref/fullbody.png"
+   ],
+   "base": "assets/u2_fixed/u2_l2_v2_01.jpg",
+   "prompt": "Edit the LAST image only. The blue otter is Chikoo but he is missing his headphones. Put Chikoo's dark navy over-ear headphones ON HIS HEAD exactly like the first reference: the headband rests directly on top of his head touching his fur, and the two ear cups (with the small light-blue otter logo) sit right on the sides of his head over his ears. They are normal size, NOT floating above him, NOT oversized. Do not change anything else: keep the pose, face, expression, background, objects, lighting, framing and art style exactly the same. No text.",
+   "ar": "9:16"
+  }
+ }
+}

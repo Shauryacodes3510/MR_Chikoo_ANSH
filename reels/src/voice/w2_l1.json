@@ -1,0 +1,11 @@
+[
+ {"how": "excited and warm, like a fun teacher welcoming the class", "say": "Hello builders! Main hoon Mr Chikoo. Aaj hum AI se apni pehli website banayenge!"},
+ {"how": "curious and casual, asking a friend", "say": "Tumne ChatGPT use kiya hai na? Tum likhte ho, aur woh jawab deta hai... sirf words mein."},
+ {"how": "playful, building mystery", "say": "Lekin kuch AI sirf baat nahi karte. Woh cheezein banate hain!"},
+ {"how": "excited reveal, fast and happy", "say": "Dekho! Ek prompt likha, AI ne code likha, aur ban gaya ek asli webpage!"},
+ {"how": "clear and teacher-like", "say": "Har webpage ke teen hisse hote hain. HTML matlab haddiyaan, yaani structure."},
+ {"how": "fun and light", "say": "CSS matlab kapde. Colours, size aur style!"},
+ {"how": "energetic", "say": "Aur JS matlab dimaag. Button dabao, aur kuch hota hai!"},
+ {"how": "encouraging and inviting", "say": "Ab tumhari baari! Teen chips chuno: topic, colour aur vibe. Phir Build dabao!"},
+ {"how": "proud and cheerful, wrapping up", "say": "Bas! Tumne AI se apna pehla page bana liya. Chalo, shuru karte hain!"}
+]

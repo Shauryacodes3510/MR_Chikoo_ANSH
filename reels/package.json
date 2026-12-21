@@ -12,15 +12,19 @@
   },
   "dependencies": {
     "@google/genai": "^2.32.0",
+    "@react-three/fiber": "^9.8.2",
     "@remotion/captions": "latest",
     "@remotion/cli": "latest",
     "@remotion/google-fonts": "^4.0.549",
     "@remotion/install-whisper-cpp": "latest",
     "@remotion/media-utils": "latest",
+    "@remotion/three": "^4.0.549",
+    "@types/three": "^0.187.0",
     "dotenv": "latest",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "remotion": "latest"
+    "remotion": "latest",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",

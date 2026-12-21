@@ -1,0 +1,137 @@
+{
+  "outDir": "assets/u2_l6",
+  "jobs": {
+    "u2_l6_v1_01": {
+      "ar": "9:16",
+      "model": "gemini-3.1-flash-image",
+      "refs": ["assets/ref/minkuu_chikoo_ref.jpg", "assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Keep exact character designs from the reference images. Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Dark misty cave tunnel blocked by a wall of loose boulders and rocks. Exactly two characters: Chikoo (blue otter, red hoodie with blue drawstrings, brown backpack, dark blue headphones with blue otter icon, glowing cyan Jadoo wrist smartwatch) on the left and Minkuu (small upright 2-legged orange fox with green scarf) on the right stopping in surprise."
+    },
+    "u2_l6_v1_02": {
+      "ar": "9:16",
+      "model": "gemini-3.1-flash-image",
+      "refs": ["assets/ref/minkuu_chikoo_ref.jpg", "assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Keep exact character designs from the reference images. Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Dark cave tunnel. Chikoo (blue otter, red hoodie, brown backpack, dark blue headphones) shining a cyan scan beam from his glowing Jadoo wrist smartwatch onto the wall of loose rocks, highlighting some rocks glowing green and others glowing orange/red, while Minkuu (small upright 2-legged orange fox with green scarf) watches curiously."
+    },
+    "u2_l6_v1_03": {
+      "ar": "9:16",
+      "model": "gemini-3.1-flash-image",
+      "refs": ["assets/ref/minkuu_chikoo_ref.jpg", "assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Keep exact character designs from the reference images. Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Dark cave tunnel. Close-medium shot of Chikoo (blue otter, red hoodie, brown backpack, dark blue headphones) looking thoughtfully at his glowing cyan Jadoo wrist smartwatch showing a cute uncertain face and a glowing yellow question mark, while Minkuu (small upright 2-legged orange fox with green scarf) leans in curiously."
+    },
+    "u2_l6_v1_04": {
+      "ar": "9:16",
+      "model": "gemini-3.1-flash-image",
+      "refs": ["assets/ref/minkuu_chikoo_ref.jpg", "assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Keep exact character designs from the reference images. Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Dark cave tunnel. Chikoo (blue otter, red hoodie, brown backpack, dark blue headphones, glowing cyan Jadoo smartwatch) and Minkuu (small upright 2-legged orange fox with green scarf) comparing glowing hologram bars (one tall green bar, one short yellow bar) above the blocked rock wall."
+    },
+    "u2_l6_v2_01": {
+      "ar": "9:16",
+      "refs": ["assets/ref/jadoo_chikoo_ref.jpg", "assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Keep exact character design from references. Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright sunlit lush forest clearing with soft glowing cyan AI holograms. ONLY ONE character: Chikoo (blue otter, red hoodie with blue drawstrings, brown backpack, dark blue headphones with blue otter icon, glowing cyan Jadoo smartwatch on wrist) smiling excitedly beside a glowing vertical green meter bar with sparkles."
+    },
+    "u2_l6_v2_02": {
+      "ar": "9:16",
+      "refs": ["assets/ref/jadoo_chikoo_ref.jpg", "assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Keep exact character design from references. Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright sunlit lush forest clearing. ONLY ONE character: Chikoo (blue otter, red hoodie, brown backpack, dark blue headphones, glowing cyan Jadoo smartwatch) gesturing toward three glowing floating confidence gauge bars (full green, half yellow, low orange) with no numbers or text."
+    },
+    "u2_l6_v2_03": {
+      "ar": "9:16",
+      "refs": ["assets/ref/jadoo_chikoo_ref.jpg", "assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Keep exact character design from references. Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright sunlit lush forest clearing. ONLY ONE character: Chikoo (blue otter, red hoodie, brown backpack, dark blue headphones, glowing cyan Jadoo smartwatch) raising a thoughtful paw beside a tall glowing green bar next to a tiny golden caution triangle icon."
+    },
+    "u2_l6_v2_04": {
+      "ar": "9:16",
+      "refs": ["assets/ref/jadoo_chikoo_ref.jpg", "assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Keep exact character design from references. Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright sunlit lush forest clearing. ONLY ONE character: Chikoo (blue otter, red hoodie, brown backpack, dark blue headphones, glowing cyan Jadoo smartwatch) giving a cheerful thumbs-up surrounded by glowing green and gold sparkles."
+    },
+    "u2_l6_v3_01": {
+      "ar": "9:16",
+      "refs": ["assets/ref/jadoo_chikoo_ref.jpg", "assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Keep exact character design from references. Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright sunlit lush forest clearing. ONLY ONE character: Chikoo (blue otter, red hoodie, brown backpack, dark blue headphones, glowing cyan Jadoo smartwatch) smiling playfully holding a sleek glowing tablet with floating camera and bar-meter icons."
+    },
+    "u2_l6_v3_02": {
+      "ar": "9:16",
+      "refs": ["assets/ref/jadoo_chikoo_ref.jpg", "assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Keep exact character design from references. Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright sunlit lush forest clearing. ONLY ONE character: Chikoo (blue otter, red hoodie, brown backpack, dark blue headphones, glowing cyan Jadoo smartwatch) tapping his tablet as two floating holographic photo-bucket groups hover above it: one with apple icons, one with banana icons."
+    },
+    "u2_l6_v3_03": {
+      "ar": "9:16",
+      "refs": ["assets/ref/jadoo_chikoo_ref.jpg", "assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Keep exact character design from references. Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright sunlit lush forest clearing. ONLY ONE character: Chikoo (blue otter, red hoodie, brown backpack, dark blue headphones, glowing cyan Jadoo smartwatch) watching amazed as glowing colorful horizontal confidence slider bars slide back and forth above his tablet."
+    },
+    "u2_l6_v3_04": {
+      "ar": "9:16",
+      "refs": ["assets/ref/jadoo_chikoo_ref.jpg", "assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Keep exact character design from references. Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright sunlit lush forest clearing. ONLY ONE character: Chikoo (blue otter, red hoodie, brown backpack, dark blue headphones, glowing cyan Jadoo smartwatch) laughing playfully holding up a silly half-apple half-star mystery icon while the floating gauge bar wobbles."
+    },
+    "u2_l6_v4_01": {
+      "ar": "9:16",
+      "model": "gemini-3.1-flash-image",
+      "refs": ["assets/ref/minkuu_chikoo_ref.jpg", "assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Keep exact character designs from the reference images. Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Dark misty cave tunnel blocked by loose boulders. Exactly two characters: Minkuu (small upright 2-legged orange fox with green scarf) carefully pushing one medium boulder with both paws, while Chikoo (blue otter, red hoodie, brown backpack, dark blue headphones, glowing cyan Jadoo wrist smartwatch) watches attentively ready to help."
+    },
+    "u2_l6_v4_02": {
+      "ar": "9:16",
+      "model": "gemini-3.1-flash-image",
+      "refs": ["assets/ref/minkuu_chikoo_ref.jpg", "assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Keep exact character designs from the reference images. Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Dark misty cave tunnel. Exactly two characters: Minkuu (small upright 2-legged orange fox with green scarf) patting a sturdy rock with a determined cautious smile, while Chikoo (blue otter, red hoodie, brown backpack, dark blue headphones, glowing cyan Jadoo wrist smartwatch) nods approvingly beside him."
+    },
+    "u2_l6_v4_03": {
+      "ar": "9:16",
+      "model": "gemini-3.1-flash-image",
+      "refs": ["assets/ref/minkuu_chikoo_ref.jpg", "assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Keep exact character designs from the reference images. Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Dark cave tunnel. Chikoo (blue otter, red hoodie, brown backpack, dark blue headphones) shining his glowing Jadoo wrist smartwatch projection across two rocks: the left rock shows a glowing full green checkmark meter, the right rock shows a short flickering orange warning meter. Minkuu (small upright 2-legged orange fox with green scarf) watches closely."
+    },
+    "u2_l6_v4_04": {
+      "ar": "9:16",
+      "model": "gemini-3.1-flash-image",
+      "refs": ["assets/ref/minkuu_chikoo_ref.jpg", "assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Keep exact character designs from the reference images. Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Dark cave tunnel. Exactly two characters: Chikoo (blue otter, red hoodie, brown backpack, dark blue headphones, glowing cyan Jadoo wrist smartwatch) and Minkuu (small upright 2-legged orange fox with green scarf) smiling proudly side by side comparing glowing confidence meter holograms."
+    },
+    "u2_l6_v5_01": {
+      "ar": "9:16",
+      "refs": ["assets/ref/jadoo_chikoo_ref.jpg", "assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Keep exact character design from references. Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright sunlit lush forest clearing. ONLY ONE character: Chikoo (blue otter, red hoodie, brown backpack, dark blue headphones, glowing cyan Jadoo smartwatch) tilting his head thoughtfully beside a glowing low orange meter bar and question mark."
+    },
+    "u2_l6_v5_02": {
+      "ar": "9:16",
+      "refs": ["assets/ref/jadoo_chikoo_ref.jpg", "assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Keep exact character design from references. Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright sunlit lush forest clearing. ONLY ONE character: Chikoo (blue otter, red hoodie, brown backpack, dark blue headphones, glowing cyan Jadoo smartwatch) raising a cautious paw beside a soft glowing amber warning shield icon."
+    },
+    "u2_l6_v5_03": {
+      "ar": "9:16",
+      "refs": ["assets/ref/jadoo_chikoo_ref.jpg", "assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Keep exact character design from references. Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright sunlit lush forest clearing. ONLY ONE character: Chikoo (blue otter, red hoodie, brown backpack, dark blue headphones, glowing cyan Jadoo smartwatch) gesturing toward three helpful glowing icons: a magnifying glass, a camera, and a friendly smiling teacher/person silhouette."
+    },
+    "u2_l6_v5_04": {
+      "ar": "9:16",
+      "refs": ["assets/ref/jadoo_chikoo_ref.jpg", "assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Keep exact character design from references. Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright sunlit lush forest clearing. ONLY ONE character: Chikoo (blue otter, red hoodie, brown backpack, dark blue headphones, glowing cyan Jadoo smartwatch) giving a confident reassuring thumbs-up beside a glowing double-check shield icon."
+    },
+    "u2_l6_v6_01": {
+      "ar": "9:16",
+      "model": "gemini-3.1-flash-image",
+      "refs": ["assets/ref/minkuu_chikoo_ref.jpg", "assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Keep exact character designs from the reference images. Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Dark rocky cave wall with loose boulders cleared away to reveal a narrow glowing gap opening. Exactly two characters: Chikoo (blue otter, red hoodie, brown backpack, dark blue headphones, glowing cyan Jadoo wrist smartwatch) and Minkuu (small upright 2-legged orange fox with green scarf) cheering excitedly."
+    },
+    "u2_l6_v6_02": {
+      "ar": "9:16",
+      "model": "gemini-3.1-flash-image",
+      "refs": ["assets/ref/minkuu_chikoo_ref.jpg", "assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Keep exact character designs from the reference images. Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Dark cave tunnel beside the narrow cleared gap. Exactly two characters: Minkuu (small upright 2-legged orange fox with green scarf) smiling happily giving a high-five to Chikoo (blue otter, red hoodie, brown backpack, dark blue headphones, glowing cyan Jadoo wrist smartwatch)."
+    },
+    "u2_l6_v6_03": {
+      "ar": "9:16",
+      "model": "gemini-3.1-flash-image",
+      "refs": ["assets/ref/minkuu_chikoo_ref.jpg", "assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Keep exact character designs from the reference images. Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Dark cave tunnel beside the narrow rocky gap opening. Swirling cool glowing cyan breeze ribbons drift through the gap past Chikoo (blue otter, red hoodie, brown backpack, dark blue headphones, glowing cyan Jadoo wrist smartwatch) and Minkuu (small upright 2-legged orange fox with green scarf)."
+    },
+    "u2_l6_v6_04": {
+      "ar": "9:16",
+      "model": "gemini-3.1-flash-image",
+      "refs": ["assets/ref/minkuu_chikoo_ref.jpg", "assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Keep exact character designs from the reference images. Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Dark cave tunnel opening into a wider chamber beyond the narrow gap. Exactly two characters: Chikoo (blue otter, red hoodie, brown backpack, dark blue headphones, glowing cyan Jadoo wrist smartwatch) and Minkuu (small upright 2-legged orange fox with green scarf) peeking thoughtfully forward into the glowing chamber beyond."
+    }
+  }
+}

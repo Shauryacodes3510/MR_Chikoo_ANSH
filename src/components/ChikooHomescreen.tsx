@@ -2064,6 +2064,26 @@ function ChikooHomescreen({
                         />
                       )}
 
+                      {/* A unit still being built (metadata.comingSoon, no lessons yet): a locked "Coming Soon" card */}
+                      {numLessons === 0 && module.metadata?.comingSoon && (
+                        <div className="w-full max-w-md mx-auto my-6 px-4">
+                          <div className="flex items-center gap-4 p-5 rounded-3xl border-2 border-dashed border-slate-300 bg-white/85 backdrop-blur-md shadow-sm">
+                            <div className="w-14 h-14 shrink-0 rounded-2xl bg-slate-200 text-slate-500 flex items-center justify-center">
+                              <Lock size={24} className="stroke-[2.5]" />
+                            </div>
+                            <div className="min-w-0">
+                              <div className="text-[11px] font-black uppercase tracking-wider text-slate-400">
+                                {t('home.unit', 'Unit')} {moduleIdx + 1}
+                              </div>
+                              <div className="text-base font-black text-slate-800 truncate">{module.title}</div>
+                              <span className="inline-block mt-1 text-[10px] font-black px-2 py-0.5 rounded-md bg-amber-400 text-amber-950 uppercase tracking-wider">
+                                {t('home.coming_soon', 'Coming Soon')}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+
                     </div>
                   );
                 })}

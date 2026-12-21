@@ -1,0 +1,367 @@
+{
+  "id": "les_w4u1l7",
+  "title": "Bug Hunter 🐞",
+  "challenges": [
+    {
+      "id": "w4u1l7_s01",
+      "type": "visual_lesson_screen",
+      "heading": "Bug Hunter 🐞",
+      "xpValue": 5,
+      "dialogue": "",
+      "question": "",
+      "character": "Chikoo",
+      "difficulty": "easy",
+      "contentBody": "Uh oh! Your Quiz App has bugs 🐞. A bug is a mistake in the code. Every coder makes them!\n\nThere are 3 kinds of break:\n😶 Something is missing → HTML 🦴\n🎨 It looks wrong → CSS 👕\n💤 A button does nothing → JS 🧠",
+      "explanation": {
+        "text": "Uh oh! Your Quiz App has bugs 🐞. A bug is a mistake in the code. Every coder makes them!\n\nThere are 3 kinds of break:\n😶 Something is missing → HTML 🦴\n🎨 It looks wrong → CSS 👕\n💤 A button does nothing → JS 🧠",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "visualLessonScreen": {
+        "badge": "LEVEL 1 · GET IT",
+        "quote": "",
+        "heading": "Bug Hunter 🐞",
+        "mediaUrl": "/w2/think.webp",
+        "subheading": "",
+        "contentBody": "Uh oh! Your Quiz App has bugs 🐞. A bug is a mistake in the code. Every coder makes them!\n\nThere are 3 kinds of break:\n😶 Something is missing → HTML 🦴\n🎨 It looks wrong → CSS 👕\n💤 A button does nothing → JS 🧠",
+        "quoteAuthor": "",
+        "highlightBox": "Look 👀 → Guess the builder 🤔 → Fix 🔨 → Test 👆",
+        "bottomMessage": ""
+      }
+    },
+    {
+      "id": "w4u1l7_s02",
+      "type": "c4_concept_matcher",
+      "pairs": [
+        {
+          "left": "😶 No Start button on the screen",
+          "right": "HTML 🦴"
+        },
+        {
+          "left": "🎨 Button is grey, not orange",
+          "right": "CSS 👕"
+        },
+        {
+          "left": "💤 Tap Start, nothing happens",
+          "right": "JS 🧠"
+        },
+        {
+          "left": "📒 The quiz shows the wrong question",
+          "right": "JSON 📒"
+        }
+      ],
+      "xpValue": 10,
+      "question": "Something is broken! Which builder do you check?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Missing = HTML. Looks wrong = CSS. Does nothing = JS. Wrong data = JSON. Guess the builder, and you know where to look!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l7_s03",
+      "type": "w2_code_fix",
+      "codeFix": {
+        "base": {
+          "css": "body{background:#fef3c7}.app{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:10px;box-sizing:border-box}h1{font-size:26px;color:#92400e;margin:0}.q{font-size:20px;font-weight:800;color:#78350f;margin:0 0 6px}button{padding:12px 26px;border:0;border-radius:999px;color:#fff;font-weight:800;font-size:18px;margin:4px}#msg{font-size:24px;font-weight:900;color:#92400e;margin:4px 0 0}button{background:#f97316;box-shadow:0 4px 0 #c2410c}",
+          "html": "<div class=\"app\">%LINES%</div>"
+        },
+        "goal": "Show a real Start button",
+        "hint": "Look at the end of the line. How is button spelled there?",
+        "lines": [
+          {
+            "code": "<h1>Chikoo Quiz 🦦</h1>",
+            "kind": "html",
+            "note": "the app's title"
+          },
+          {
+            "code": "<buton id=\"start\">Start Quiz</button>",
+            "kind": "html",
+            "note": "the Start button… or is it?"
+          }
+        ],
+        "answers": [
+          "button"
+        ],
+        "badWord": "buton",
+        "correct": "<button id=\"start\">Start Quiz</button>",
+        "fixLine": 1,
+        "options": [],
+        "levelTag": "BUG 1 OF 3 · 😶 MISSING",
+        "maxMisses": 2
+      },
+      "xpValue": 15,
+      "question": "Bug 1 · HTML 🦴\nThe Start button is gone!",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "The browser doesn't know <buton>, so it showed plain text. One letter fixed it! Missing things = HTML.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l7_s04",
+      "type": "w2_code_fix",
+      "codeFix": {
+        "base": {
+          "css": "body{background:#fef3c7}.app{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:10px;box-sizing:border-box}h1{font-size:26px;color:#92400e;margin:0}.q{font-size:20px;font-weight:800;color:#78350f;margin:0 0 6px}button{padding:12px 26px;border:0;border-radius:999px;color:#fff;font-weight:800;font-size:18px;margin:4px}#msg{font-size:24px;font-weight:900;color:#92400e;margin:4px 0 0}",
+          "html": "<div class=\"app\"><h1>Chikoo Quiz 🦦</h1><button id=\"start\">Start Quiz</button></div>"
+        },
+        "goal": "Make the Start button orange",
+        "hint": "The browser only knows real colour words. Check the spelling!",
+        "lines": [
+          {
+            "code": "h1 { color: #92400e; }",
+            "kind": "css",
+            "note": "the title's colour"
+          },
+          {
+            "code": "button { background: orang; }",
+            "kind": "css",
+            "note": "the button's colour"
+          }
+        ],
+        "answers": [
+          "orange"
+        ],
+        "badWord": "orang",
+        "correct": "button { background: orange; }",
+        "fixLine": 1,
+        "options": [],
+        "levelTag": "BUG 2 OF 3 · 🎨 LOOKS WRONG",
+        "maxMisses": 2
+      },
+      "xpValue": 15,
+      "question": "Bug 2 · CSS 👕\nThe button is grey, not orange!",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "The browser skips a colour it doesn't know, so the button stayed grey. Looks wrong = CSS.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l7_s05",
+      "type": "w2_code_fix",
+      "codeFix": {
+        "base": {
+          "css": "body{background:#fef3c7}.app{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:10px;box-sizing:border-box}h1{font-size:26px;color:#92400e;margin:0}.q{font-size:20px;font-weight:800;color:#78350f;margin:0 0 6px}button{padding:12px 26px;border:0;border-radius:999px;color:#fff;font-weight:800;font-size:18px;margin:4px}#msg{font-size:24px;font-weight:900;color:#92400e;margin:4px 0 0}button{background:#f97316;box-shadow:0 4px 0 #c2410c}",
+          "html": "<div class=\"app\"><h1>Chikoo Quiz 🦦</h1><button id=\"start\">Start Quiz</button><div id=\"card\" style=\"display:none\"><p class=\"q\">%MYQ%</p><button id=\"right\">%MYA%</button><button id=\"wrong\">%MYW%</button><p id=\"msg\">⭐ 0</p></div></div>"
+        },
+        "goal": "Tap Start → your question appears",
+        "hint": "on + click. Is a letter missing?",
+        "lines": [
+          {
+            "code": "function show() {",
+            "kind": "js",
+            "note": "a job called show…"
+          },
+          {
+            "code": "  card.style.display = \"block\"; }",
+            "kind": "js",
+            "note": "…it shows your question"
+          },
+          {
+            "code": "start.onclik = show;",
+            "kind": "js",
+            "note": "when Start is tapped, do the show job"
+          }
+        ],
+        "answers": [
+          "onclick"
+        ],
+        "badWord": "onclik",
+        "correct": "start.onclick = show;",
+        "fixLine": 2,
+        "options": [],
+        "levelTag": "BUG 3 OF 3 · 💤 DOES NOTHING",
+        "maxMisses": 2
+      },
+      "xpValue": 15,
+      "question": "Bug 3 · JS 🧠\nTap Start… nothing happens!",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "onclik is not a real event, so the tap was ignored. onclick works! Does nothing = JS. Tap Start in the phone!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l7_s06",
+      "type": "c1_multiple_choice",
+      "options": [
+        "It's broken 😡",
+        "Fix my app pls",
+        "When I tap Start, nothing happens. My code: start.onclik = show;"
+      ],
+      "xpValue": 10,
+      "question": "Your Start button is dead 💤. You ask the AI for help.\nWhich message helps it fix the bug fastest?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "A good bug report = what you did + what happened + your code. Then the AI (or a friend) can find the bug fast!",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "correctAnswer": "When I tap Start, nothing happens. My code: start.onclik = show;"
+    },
+    {
+      "id": "w4u1l7_s07",
+      "type": "w2_live_edit",
+      "xpValue": 15,
+      "liveEdit": {
+        "base": {
+          "css": "body{background:#fef3c7}.app{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:10px;box-sizing:border-box}h1{font-size:26px;color:#92400e;margin:0}.q{font-size:20px;font-weight:800;color:#78350f;margin:0 0 6px}button{padding:12px 26px;border:0;border-radius:999px;color:#fff;font-weight:800;font-size:18px;margin:4px}#msg{font-size:24px;font-weight:900;color:#92400e;margin:4px 0 0}button{background:#f97316;box-shadow:0 4px 0 #c2410c}.card{flex-shrink:0;background:#fff;border-radius:18px;padding:14px;box-sizing:border-box;box-shadow:0 6px 0 #fcd34d}",
+          "html": "<div class=\"app\"><div class=\"card\"><p class=\"q\">%MYQ%</p><button id=\"right\">%MYA%</button><button id=\"wrong\">%MYW%</button></div></div>"
+        },
+        "hint": "This phone is small! Tap 600px and try 200px.",
+        "edits": [
+          {
+            "max": 700,
+            "min": 40,
+            "line": 0,
+            "input": "size",
+            "label": "width",
+            "token": "600px"
+          }
+        ],
+        "goals": [
+          {
+            "max": 200,
+            "min": 120,
+            "edit": 0
+          }
+        ],
+        "lines": [
+          {
+            "code": ".card { width: 600px; }",
+            "kind": "css",
+            "note": "how wide your question card is"
+          }
+        ],
+        "goalText": "Make the card fit the phone (200px or less)",
+        "levelTag": "📱 PHONE-SIZE BUG",
+        "maxMisses": 2
+      },
+      "question": "Your question card is too BIG for the phone! 📱",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "600px is wider than a phone, so the card got cut off. Phones are small: always test your app on a phone screen!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l7_s08",
+      "type": "w2_bug_hunt",
+      "bugHunt": {
+        "base": {
+          "css": "body{background:#fef3c7}.app{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:10px;box-sizing:border-box}h1{font-size:26px;color:#92400e;margin:0}.q{font-size:20px;font-weight:800;color:#78350f;margin:0 0 6px}button{padding:12px 26px;border:0;border-radius:999px;color:#fff;font-weight:800;font-size:18px;margin:4px}#msg{font-size:24px;font-weight:900;color:#92400e;margin:4px 0 0}",
+          "html": "<div class=\"app\">%LINES%<div id=\"card\" style=\"display:none\"><p class=\"q\">%MYQ%</p><button id=\"right\">%MYA%</button><button id=\"wrong\">%MYW%</button><p id=\"msg\">⭐ 0</p></div></div>"
+        },
+        "bugs": [
+          {
+            "bad": "buttn",
+            "hint": "Look at the end of the line. How is button spelled there?",
+            "line": 1,
+            "answers": [
+              "button"
+            ]
+          },
+          {
+            "bad": "ornage",
+            "hint": "A fruit and a colour! Check the order of the letters.",
+            "line": 3,
+            "answers": [
+              "orange"
+            ]
+          },
+          {
+            "bad": "blok",
+            "hint": "display: ___ shows a box. Is a letter missing?",
+            "line": 5,
+            "answers": [
+              "block"
+            ]
+          }
+        ],
+        "goal": "Find and fix 3 bugs. Then tap Start in the phone!",
+        "time": 60,
+        "lines": [
+          {
+            "code": "<h1>Chikoo Quiz 🦦</h1>",
+            "kind": "html"
+          },
+          {
+            "code": "<buttn id=\"start\">Start Quiz</button>",
+            "kind": "html"
+          },
+          {
+            "code": "h1 { color: #92400e; }",
+            "kind": "css"
+          },
+          {
+            "code": "button { background: ornage; }",
+            "kind": "css"
+          },
+          {
+            "code": "function show() {",
+            "kind": "js"
+          },
+          {
+            "code": "  card.style.display = \"blok\"; }",
+            "kind": "js"
+          },
+          {
+            "code": "start.onclick = show;",
+            "kind": "js"
+          }
+        ],
+        "levelTag": "LEVEL 3 · BUG HUNT 🐞"
+      },
+      "xpValue": 20,
+      "question": "BUG HUNT! 🐞⏱\nFind 3 hidden bugs in 60 seconds!",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "You found a HTML bug, a CSS bug and a JS bug. Look → Guess the builder → Fix → Test. That's how real coders hunt bugs!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l7_s09",
+      "type": "c9_true_false",
+      "options": [
+        "True",
+        "False"
+      ],
+      "xpValue": 10,
+      "question": "Even pro coders make bugs every day.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "True! Every coder makes bugs. Great coders are just great bug hunters 🐞🔍",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "correctAnswer": "true"
+    },
+    {
+      "id": "w4u1l7_s10",
+      "type": "w2_robot_boot",
+      "xpValue": 10,
+      "question": "Power up Chikoo! ⚡",
+      "robotBoot": {
+        "part": "face",
+        "step": 7,
+        "total": 10,
+        "message": "Bugs can't stop me now! 🐞🔨"
+      },
+      "difficulty": "easy",
+      "explanation": {
+        "text": "You're a Bug Hunter now! Robot Chikoo got another upgrade.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    }
+  ]
+}

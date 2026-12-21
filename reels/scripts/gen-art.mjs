@@ -18,7 +18,7 @@ async function draw(name, j) {
   const parts = [...(j.refs || []).map(img)];
   if (j.base) parts.push(img(j.base));
   parts.push({ text: j.prompt });
-  const models = j.model ? [j.model] : ['gemini-3.1-flash-image', 'gemini-3-pro-image'];
+  const models = j.model ? [j.model] : ['gemini-3.1-flash-lite-image'];  // cheapest image model only (Ansh, 17 Dec 2026). Old: gemini-3.1-flash-image, gemini-3-pro-image
   for (const model of models) for (let a = 0; a < 2; a++) {
     try {
       const res = await ai.models.generateContent({ model, contents: [{ role: 'user', parts }],

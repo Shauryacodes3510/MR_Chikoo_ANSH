@@ -1,0 +1,21 @@
+{
+ "outDir": "assets/u2_fix_model",
+ "jobs": {
+  "u2_l1_v1_03b": {
+   "base": "assets/u2_fixed/u2_l1_v1_03.jpg",
+   "prompt": "Edit the LAST image only. The blue otter is Chikoo but his body is drawn too TALL and long. Redraw him with Chikoo's exact proportions from the first reference: short and chubby, big round head about as tall as his body, short stubby legs, small round ears. He wears his RED hoodie with drawstrings and front pocket, his navy backpack, and dark navy over-ear headphones with the small light-blue otter logo on the ear cups. He is also missing his red hoodie here, so add it. Keep his worried expression with both paws pressed on his headphones, listening. Keep him centered in the same spot. Keep the dark forest, the glowing sound waves, moon and lighting exactly the same. No text.",
+   "refs": [
+    "assets/ref/fullbody.png"
+   ],
+   "ar": "9:16"
+  },
+  "u2_l1_v1_05b": {
+   "base": "assets/u2_fix_model/u2_l1_v1_05.jpg",
+   "prompt": "Edit the LAST image only. The blue otter is Chikoo but his body is drawn too TALL and long. Redraw him with Chikoo's exact proportions from the first reference: short and chubby, big round head about as tall as his body, short stubby legs, small round ears. He wears his RED hoodie with drawstrings and front pocket, his navy backpack, and dark navy over-ear headphones with the small light-blue otter logo on the ear cups. Keep his happy face and pose pointing at the sparkles with one paw, standing on the forest path in the same spot. Keep the forest, sparkles, lighting and art style exactly the same. No text.",
+   "refs": [
+    "assets/ref/fullbody.png"
+   ],
+   "ar": "9:16"
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+  "outDir": "assets/u2_fix_dupes",
+  "jobs": {
+    "u2_l1_v4_03c": {
+      "refs": ["assets/ref/minkuu_chikoo_ref.jpg"],
+      "base": "assets/u2_fix_dupes/u2_l1_v4_03.jpg",
+      "prompt": "Edit the LAST image only. The orange fox on the right sits like a real animal on four legs. Redraw him as Minkuu exactly like the fox in the first reference: a cartoon character who sits upright on the log like a person, back straight, two front paws resting on his lap, hind legs hanging down, cream chest, big fluffy tail, GREEN scarf. Same spot, same size, smiling. Do not change anything else: keep the blue otter with headphones, the log, forest, glowing bubbles, lighting and art style exactly the same. No text."
+    },
+    "u2_l2_v1_03c": {
+      "refs": ["assets/ref/minkuu_chikoo_ref.jpg"],
+      "base": "assets/u2_fix_dupes/u2_l2_v1_03.jpg",
+      "prompt": "Edit the LAST image only. The orange fox on the right stands on four legs like a real animal. Redraw him as Minkuu exactly like the fox in the first reference: a cartoon character standing UPRIGHT on his two hind legs like a person, front paws as hands near his chest, cream chest, big fluffy tail, GREEN scarf, looking up curiously. Same spot, about the same height as the otter's shoulder. Do not change anything else: keep the blue otter with headphones, the floating ear, hand and eye icons, the cave, lighting and art style exactly the same. No text."
+    },
+    "u2_l2_v4_03c": {
+      "refs": ["assets/ref/minkuu_chikoo_ref.jpg"],
+      "base": "assets/u2_fix_dupes/u2_l2_v4_03b.jpg",
+      "prompt": "Edit the LAST image only. The orange fox on the right walks on four legs like a real animal. Redraw him as Minkuu exactly like the fox in the first reference: a cartoon character standing UPRIGHT on his two hind legs like a person at the edge of the puddle, leaning forward a little to look into the water, front paws as hands, cream chest, big fluffy tail, GREEN scarf. Update his reflection in the puddle to match. Do not change anything else: keep the blue otter with headphones, the flying robot fairy and its light beam, the puddle, the cave, lighting and art style exactly the same. No text."
+    }
+  }
+}

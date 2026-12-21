@@ -1,0 +1,22 @@
+{
+  "outDir": "assets/arena_duel/raw",
+  "jobs": {
+    "chikoo_ready": {
+      "ar": "1:1",
+      "refs": [
+        "assets/promo/poses/present.png",
+        "assets/promo/frames/_detail.png",
+        "assets/lesson3/l3s1_minkuu.jpg"
+      ],
+      "prompt": "These images show our mascot CHIKOO (the blue otter). Draw the SAME character exactly: same 2D cartoon style, royal-blue otter fur, cream muzzle, red hoodie with dark drawstrings, black headphones with glowing cyan ear cups and small blue otter logo, brown backpack straps, same face and proportions. Do not redesign him. New pose: a friendly quiz-battle challenge pose, shown from the waist up, body turned three-quarters to the RIGHT side of the image, BOTH arms clearly visible with full paws: one fist raised up near his chin and the other fist punched forward (boxer-style ready stance), a confident playful competitive grin, eyebrows slightly determined, sparkly eyes. Cute and kid-friendly, not aggressive. The bottom of the image is cut straight at his waist. Centred on a perfectly flat uniform pure magenta background (#FF00FF) with no gradient, no shadow, no magenta tint on the character. No text."
+    },
+    "minkuu_ready": {
+      "ar": "1:1",
+      "refs": [
+        "assets/lesson3/l3s1_minkuu.jpg",
+        "assets/story2/s02_friends.jpg"
+      ],
+      "prompt": "These images show MINKUU, the orange fox friend with a cream chest, white-tipped bushy tail and a green scarf (next to the blue otter Chikoo). Draw ONLY Minkuu, the SAME character exactly: same 2D cartoon style, orange fur, cream muzzle and chest, big brown eyes, pointy ears with dark tips, green scarf, same face and proportions. Do not redesign him and do not draw Chikoo. New pose: a friendly quiz-battle challenge pose, shown from the waist up, body turned three-quarters to the LEFT side of the image, BOTH arms clearly visible with full paws: one paw raised in a fist near his chin and the other paw punched forward in a fist (boxer-style ready stance), a confident playful competitive smirk, one ear perked, tail curling up behind his shoulder. Cute and kid-friendly, not aggressive. The bottom of the image is cut straight at his waist. Centred on a perfectly flat uniform pure magenta background (#FF00FF) with no gradient, no shadow, no magenta tint on the character. No text."
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "outDir": "assets/u2_fix_dupes",
+  "jobs": {
+    "u2_l1_v4_03": {
+      "refs": ["assets/ref/fullbody.png", "assets/ref/minkuu_ref.webp"],
+      "base": "assets/u2_fixed/u2_l1_v4_03.jpg",
+      "prompt": "Edit the LAST image only. It wrongly shows two copies of the blue otter. Keep the LEFT otter (frowning, hand on chin) as Chikoo, exactly like the first reference, and give him his dark blue over-ear headphones. Replace the RIGHT smiling otter with Minkuu the orange fox from the second reference (teal scarf), sitting on the same log, smiling. Exactly ONE otter and ONE fox in the picture. Keep the forest, log, lighting, art style, and the three glowing bubbles (torch, sound, crossed-out hoodie) exactly as they are. No text."
+    },
+    "u2_l2_v1_02": {
+      "refs": ["assets/ref/fullbody.png", "assets/ref/minkuu_ref.webp", "assets/ref/jadoo_ref.webp"],
+      "base": "assets/u2_fixed/u2_l2_v1_02.jpg",
+      "prompt": "Edit the LAST image only. It wrongly shows three blue otters. Keep the LEFT otter as Chikoo exactly like the first reference and give him his dark blue over-ear headphones. Replace the RIGHT otter with Minkuu the orange fox from the second reference (teal scarf), standing in the same spot. Replace the glowing floating ghost otter in the middle with Jadoo, the small glowing robot fairy from the third reference, hovering and giving soft light. Exactly ONE otter, ONE fox and ONE small robot fairy. Keep the dark cave, water drips, pool, lighting and art style the same. No text."
+    },
+    "u2_l2_v1_03": {
+      "refs": ["assets/ref/fullbody.png", "assets/ref/minkuu_ref.webp"],
+      "base": "assets/u2_fixed/u2_l2_v1_03.jpg",
+      "prompt": "Edit the LAST image only. It wrongly shows two blue otters. Keep the big LEFT otter (squinting, hand on chin) as Chikoo exactly like the first reference and give him his dark blue over-ear headphones. Replace the smaller RIGHT otter with Minkuu the orange fox from the second reference (teal scarf), looking up curiously. Exactly ONE otter and ONE fox. Keep the cave, the floating glowing ear, hand and eye icons, lighting and art style the same. No text."
+    },
+    "u2_l2_v1_04": {
+      "refs": ["assets/ref/fullbody.png", "assets/ref/minkuu_ref.webp"],
+      "base": "assets/u2_fixed/u2_l2_v1_04.jpg",
+      "prompt": "Edit the LAST image only. It wrongly shows two blue otters. Keep the LEFT otter (pointing up, smiling) as Chikoo exactly like the first reference and give him his dark blue over-ear headphones. Replace the RIGHT otter with Minkuu the orange fox from the second reference (teal scarf), thinking with a paw on chin. Exactly ONE otter and ONE fox. Keep the glowing robot fairy and the glowing network of clue icons above them, the cave, crystals, lighting and art style the same. No text."
+    },
+    "u2_l2_v4_02": {
+      "refs": ["assets/ref/fullbody.png", "assets/ref/minkuu_ref.webp"],
+      "base": "assets/u2_fixed/u2_l2_v4_02.jpg",
+      "prompt": "Edit the LAST image only. It wrongly shows two blue otters. Keep the big otter touching the sparkling crystal wall as Chikoo exactly like the first reference and give him his dark blue over-ear headphones. Replace the small otter on the right rock with Minkuu the orange fox from the second reference (teal scarf), watching happily. Exactly ONE otter and ONE fox. Keep the cave, crystals, sparkles, water, lighting and art style the same. No text."
+    },
+    "u2_l2_v4_03": {
+      "refs": ["assets/ref/fullbody.png", "assets/ref/minkuu_ref.webp"],
+      "base": "assets/u2_fixed/u2_l2_v4_03.jpg",
+      "prompt": "Edit the LAST image only. It wrongly shows three blue otters around a puddle. Keep the MIDDLE otter as Chikoo exactly like the first reference and give him his dark blue over-ear headphones. Replace the RIGHT otter with Minkuu the orange fox from the second reference (teal scarf), leaning to look into the puddle. Remove the LEFT otter completely and fill that spot with mossy cave rocks. Update the reflections in the puddle to match: one otter, one fox and the robot fairy. Exactly ONE otter and ONE fox. Keep the flying robot fairy with its light beam, the cave, lighting and art style the same. No text."
+    },
+    "u2_l2_v4_04": {
+      "refs": ["assets/ref/fullbody.png", "assets/ref/minkuu_ref.webp"],
+      "base": "assets/u2_fixed/u2_l2_v4_04.jpg",
+      "prompt": "Edit the LAST image only. It wrongly shows three blue otters. Keep the big LEFT otter (thinking, paw on chin) as Chikoo exactly like the first reference and give him his dark blue over-ear headphones. Replace the two small otters on the right with ONE Minkuu, the orange fox from the second reference (teal scarf), walking up happily. Exactly ONE otter and ONE fox. Keep the warm cave, the glowing ear, hand and eye icons, crystals, water, lighting and art style the same. No text."
+    },
+    "u2_l5_v3_02": {
+      "refs": [],
+      "base": "assets/u2_fix_src/u2_l5_v3_02_inner.png",
+      "prompt": "Extend this square picture into a tall 9:16 vertical picture. Keep everything in it exactly the same (the blue otter with headphones, red hoodie and brown backpack, the chat bubbles, the forest) and only add more of the same sunny forest above (tree canopy, light) and below (grass, flowers, path). The otter stays fully visible and appears only once. No borders, no blur bands, no text."
+    }
+  }
+}

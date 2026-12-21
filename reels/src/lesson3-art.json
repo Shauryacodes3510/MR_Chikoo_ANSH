@@ -1,0 +1,60 @@
+{
+  "outDir": "assets/lesson3",
+  "jobs": {
+    "l3s1_minkuu": {
+      "ar": "9:16",
+      "refs": ["assets/scenes/_ref_frame2.png", "assets/scenes/_ref_auth_mascot.png", "assets/story2/s02_friends.jpg"],
+      "prompt": "The character is CHIKOO, exactly as in the reference images: a cute cartoon blue otter with bright royal-blue fur, a cream muzzle and cream belly, big glossy dark eyes with white highlights, a small black nose, white whiskers, a fluffy tuft of hair on top, round ears and a thick blue otter tail. He wears a red hoodie with dark drawstrings, black over-ear headphones whose ear cups show a small blue otter logo, and a brown school backpack. Keep his face, colours, outfit and proportions identical to the reference.\n\nScene: Chikoo happily hugging and high-fiving his cute cartoon orange-fox friend Minkuu (wearing a green scarf) who just stepped out from behind mossy jungle trees, while Chikoo's glowing cyan smartwatch shines on his wrist; lower third of the frame is open ground.\n\nPolished kids' animated-film illustration, soft painterly shading, vibrant colours, cinematic lighting and composition, depth of field. Vertical 9:16 frame, painted edge to edge. Absolutely no text, letters, numbers, logos or watermarks."
+    },
+    "l3s1_jungle_clues": {
+      "ar": "9:16",
+      "refs": ["assets/scenes/_ref_frame2.png", "assets/scenes/_ref_auth_mascot.png", "assets/scenes/lost_closeup.jpg"],
+      "prompt": "The character is CHIKOO, exactly as in the reference images: a cute cartoon blue otter with bright royal-blue fur, a cream muzzle and cream belly, big glossy dark eyes with white highlights, a small black nose, white whiskers, a fluffy tuft of hair on top, round ears and a thick blue otter tail. He wears a red hoodie with dark drawstrings, black over-ear headphones whose ear cups show a small blue otter logo, and a brown school backpack. Keep his face, colours, outfit and proportions identical to the reference.\n\nScene: Chikoo pointing excitedly across a misty jungle clearing showing a rushing river, muddy footprints on the trail, and glowing cyan data sparkles rising toward his smartwatch; lower third of the frame is open ground.\n\nPolished kids' animated-film illustration, soft painterly shading, vibrant colours, cinematic lighting and composition, depth of field. Vertical 9:16 frame, painted edge to edge. Absolutely no text, letters, numbers, logos or watermarks."
+    },
+    "l3c1_mic": {
+      "ar": "9:16",
+      "refs": ["assets/scenes/_ref_frame2.png", "assets/scenes/_ref_auth_mascot.png", "assets/scenes/lost_closeup.jpg"],
+      "prompt": "The character is CHIKOO, exactly as in the reference images: a cute cartoon blue otter with bright royal-blue fur, a cream muzzle and cream belly, big glossy dark eyes with white highlights, a small black nose, white whiskers, a fluffy tuft of hair on top, round ears and a thick blue otter tail. He wears a red hoodie with dark drawstrings, black over-ear headphones whose ear cups show a small blue otter logo, and a brown school backpack. Keep his face, colours, outfit and proportions identical to the reference.\n\nScene: Chikoo sitting in a bright cozy room speaking cheerfully into a smartphone held up near his mouth, while glowing blue sound waves float out of his voice toward the screen; lower third of the frame is open ground.\n\nPolished kids' animated-film illustration, soft painterly shading, vibrant colours, cinematic lighting and composition, depth of field. Vertical 9:16 frame, painted edge to edge. Absolutely no text, letters, numbers, logos or watermarks."
+    },
+    "l3s2_scan_river": {
+      "ar": "9:16",
+      "refs": ["assets/scenes/_ref_frame2.png", "assets/scenes/_ref_auth_mascot.png", "assets/scenes/lost_closeup.jpg"],
+      "prompt": "The character is CHIKOO, exactly as in the reference images: a cute cartoon blue otter with bright royal-blue fur, a cream muzzle and cream belly, big glossy dark eyes with white highlights, a small black nose, white whiskers, a fluffy tuft of hair on top, round ears and a thick blue otter tail. He wears a red hoodie with dark drawstrings, black over-ear headphones whose ear cups show a small blue otter logo, and a brown school backpack. Keep his face, colours, outfit and proportions identical to the reference.\n\nScene: Chikoo crouching by a sparkling jungle river and muddy trail, holding out his glowing cyan smartwatch as a soft blue holographic scanning beam sweeps across rocks and footprints; lower third of the frame is open ground.\n\nPolished kids' animated-film illustration, soft painterly shading, vibrant colours, cinematic lighting and composition, depth of field. Vertical 9:16 frame, painted edge to edge. Absolutely no text, letters, numbers, logos or watermarks."
+    },
+    "l3s2_river": {
+      "ar": "1:1",
+      "refs": ["assets/scenes/clue_rock.jpg"],
+      "prompt": "Scene: A clear sparkling jungle river flowing over smooth mossy stones in soft misty light, lush ferns on the bank.\n\nPolished kids' animated-film illustration, soft painterly shading, vibrant colours, cinematic lighting and composition, depth of field. Square 1:1 frame, painted edge to edge, subject centred. Absolutely no text, letters, numbers, logos or watermarks."
+    },
+    "l3s2_footprints": {
+      "ar": "1:1",
+      "refs": ["assets/scenes/clue_rock.jpg"],
+      "prompt": "Scene: Clear muddy animal and shoe footprints on a wet jungle path surrounded by green leaves and small puddles.\n\nPolished kids' animated-film illustration, soft painterly shading, vibrant colours, cinematic lighting and composition, depth of field. Square 1:1 frame, painted edge to edge, subject centred. Absolutely no text, letters, numbers, logos or watermarks."
+    },
+    "l3c2_junk": {
+      "ar": "9:16",
+      "refs": ["assets/scenes/_ref_frame2.png", "assets/scenes/_ref_auth_mascot.png", "assets/scenes/lost_closeup.jpg"],
+      "prompt": "The character is CHIKOO, exactly as in the reference images: a cute cartoon blue otter with bright royal-blue fur, a cream muzzle and cream belly, big glossy dark eyes with white highlights, a small black nose, white whiskers, a fluffy tuft of hair on top, round ears and a thick blue otter tail. He wears a red hoodie with dark drawstrings, black over-ear headphones whose ear cups show a small blue otter logo, and a brown school backpack. Keep his face, colours, outfit and proportions identical to the reference.\n\nScene: Chikoo looking overwhelmed and dizzy while silly random floating objects like a rubber duck, a slice of pizza, a sock, and a toy ball swirl around his head in confusion; lower third of the frame is open ground.\n\nPolished kids' animated-film illustration, soft painterly shading, vibrant colours, cinematic lighting and composition, depth of field. Vertical 9:16 frame, painted edge to edge. Absolutely no text, letters, numbers, logos or watermarks."
+    },
+    "l3c2_clean": {
+      "ar": "9:16",
+      "refs": ["assets/scenes/_ref_frame2.png", "assets/scenes/_ref_auth_mascot.png", "assets/scenes/lost_closeup.jpg"],
+      "prompt": "The character is CHIKOO, exactly as in the reference images: a cute cartoon blue otter with bright royal-blue fur, a cream muzzle and cream belly, big glossy dark eyes with white highlights, a small black nose, white whiskers, a fluffy tuft of hair on top, round ears and a thick blue otter tail. He wears a red hoodie with dark drawstrings, black over-ear headphones whose ear cups show a small blue otter logo, and a brown school backpack. Keep his face, colours, outfit and proportions identical to the reference.\n\nScene: Chikoo smiling confidently with a thumbs-up, looking at three neat glowing holographic clue icons (a compass, a footprint, and a map pin) floating calmly in front of him; lower third of the frame is open ground.\n\nPolished kids' animated-film illustration, soft painterly shading, vibrant colours, cinematic lighting and composition, depth of field. Vertical 9:16 frame, painted edge to edge. Absolutely no text, letters, numbers, logos or watermarks."
+    },
+    "l3s3_bluemark": {
+      "ar": "9:16",
+      "refs": ["assets/scenes/_ref_frame2.png", "assets/scenes/_ref_auth_mascot.png", "assets/scenes/lost_closeup.jpg"],
+      "prompt": "The character is CHIKOO, exactly as in the reference images: a cute cartoon blue otter with bright royal-blue fur, a cream muzzle and cream belly, big glossy dark eyes with white highlights, a small black nose, white whiskers, a fluffy tuft of hair on top, round ears and a thick blue otter tail. He wears a red hoodie with dark drawstrings, black over-ear headphones whose ear cups show a small blue otter logo, and a brown school backpack. Keep his face, colours, outfit and proportions identical to the reference.\n\nScene: Close-up of Chikoo looking shocked and wide-eyed at the glowing cyan smartwatch on his wrist, which projects a mysterious bright glowing blue spiral mark in the air above the screen in the misty jungle.\n\nPolished kids' animated-film illustration, soft painterly shading, vibrant colours, cinematic lighting and composition, depth of field. Vertical 9:16 frame, painted edge to edge. Absolutely no text, letters, numbers, logos or watermarks."
+    },
+    "l3s3_mark_zoom": {
+      "ar": "9:16",
+      "refs": ["assets/scenes/clue_rock.jpg"],
+      "prompt": "Scene: Extreme close-up of a glowing cyan smartwatch screen in a misty dark jungle projecting a mysterious bright neon-blue geometric symbol floating in the air with tiny glowing particles.\n\nPolished kids' animated-film illustration, soft painterly shading, vibrant colours, cinematic lighting and composition, depth of field. Vertical 9:16 frame, painted edge to edge. Absolutely no text, letters, numbers, logos or watermarks."
+    },
+    "l3c3_plan": {
+      "ar": "9:16",
+      "refs": ["assets/scenes/_ref_frame2.png", "assets/scenes/_ref_auth_mascot.png", "assets/scenes/lost_closeup.jpg"],
+      "prompt": "The character is CHIKOO, exactly as in the reference images: a cute cartoon blue otter with bright royal-blue fur, a cream muzzle and cream belly, big glossy dark eyes with white highlights, a small black nose, white whiskers, a fluffy tuft of hair on top, round ears and a thick blue otter tail. He wears a red hoodie with dark drawstrings, black over-ear headphones whose ear cups show a small blue otter logo, and a brown school backpack. Keep his face, colours, outfit and proportions identical to the reference.\n\nScene: Chikoo and his cute cartoon orange-fox friend Minkuu (wearing a green scarf) standing together in the sunlit jungle clearing, looking cheerfully at a glowing cyan holographic step-by-step path map projected from Chikoo's smartwatch; lower third of the frame is open ground.\n\nPolished kids' animated-film illustration, soft painterly shading, vibrant colours, cinematic lighting and composition, depth of field. Vertical 9:16 frame, painted edge to edge. Absolutely no text, letters, numbers, logos or watermarks."
+    }
+  }
+}

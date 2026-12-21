@@ -1,0 +1,196 @@
+{
+  "id": "les_w4u1l4",
+  "title": "Design Studio",
+  "challenges": [
+    {
+      "id": "w4u1l4_s01",
+      "type": "visual_lesson_screen",
+      "heading": "Design first, build second ✏️",
+      "xpValue": 5,
+      "dialogue": "",
+      "question": "",
+      "character": "Chikoo",
+      "difficulty": "easy",
+      "contentBody": "Before the AI builds your app, YOU design it:\n\n1️⃣ 🎨 A logo\n2️⃣ 🧩 Plan the screens\n3️⃣ ✏️ Draw a mockup\n\nA mockup = a drawing of one screen.\nNext lesson, you give it to the AI!",
+      "explanation": {
+        "text": "Before the AI builds your app, YOU design it:\n\n1️⃣ 🎨 A logo\n2️⃣ 🧩 Plan the screens\n3️⃣ ✏️ Draw a mockup\n\nA mockup = a drawing of one screen.\nNext lesson, you give it to the AI!",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "visualLessonScreen": {
+        "badge": "LEVEL 1 · GET IT",
+        "quote": "",
+        "heading": "Design first, build second ✏️",
+        "mediaUrl": "/w2/explain.webp",
+        "subheading": "",
+        "contentBody": "Before the AI builds your app, YOU design it:\n\n1️⃣ 🎨 A logo\n2️⃣ 🧩 Plan the screens\n3️⃣ ✏️ Draw a mockup\n\nA mockup = a drawing of one screen.\nNext lesson, you give it to the AI!",
+        "quoteAuthor": "",
+        "highlightBox": "Logo → Screens → Mockup",
+        "bottomMessage": ""
+      }
+    },
+    {
+      "id": "w4u1l4_s02",
+      "type": "w2_logo_maker",
+      "xpValue": 15,
+      "question": "Step 1: Make your app's logo! 🎨",
+      "logoMaker": {
+        "mode": "free",
+        "levelTag": "LEVEL 1 · GET IT"
+      },
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Your choices wrote an image prompt, and the AI drew a logo and a matching avatar from it.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l4_s03",
+      "type": "w2_logo_maker",
+      "xpValue": 15,
+      "question": "Copy this logo! 🦦",
+      "logoMaker": {
+        "mode": "match",
+        "target": {
+          "color": "purple",
+          "style": "pixel",
+          "subject": "otter"
+        },
+        "levelTag": "LEVEL 2 · BUILD IT",
+        "maxTries": 3
+      },
+      "difficulty": "easy",
+      "explanation": {
+        "text": "It was a purple, pixel-art otter. Changing any one word in a prompt changes the picture.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l4_s04",
+      "type": "c4_concept_matcher",
+      "pairs": [
+        {
+          "left": "Logo",
+          "right": "Your app's symbol"
+        },
+        {
+          "left": "Mockup",
+          "right": "A drawing of a screen"
+        },
+        {
+          "left": "Avatar",
+          "right": "Your profile picture"
+        }
+      ],
+      "xpValue": 10,
+      "question": "Match the words!",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Logo = symbol, Mockup = drawing of a screen, Avatar = profile picture.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l4_s05",
+      "type": "c7_sequence_builder",
+      "steps": [
+        {
+          "id": "t0",
+          "text": "🏠 Home"
+        },
+        {
+          "id": "t1",
+          "text": "❓ Questions"
+        },
+        {
+          "id": "t2",
+          "text": "🏆 Your score"
+        }
+      ],
+      "xpValue": 10,
+      "question": "Step 2: Plan the screens! 🧩\nPut them in order.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "First you open the app, then you answer, then you see your score!",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "correctOrder": [
+        "t0",
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "id": "w4u1l4_s06",
+      "type": "w2_mockup_draw",
+      "xpValue": 20,
+      "question": "Step 3: Draw your Home screen ✏️",
+      "difficulty": "easy",
+      "mockupDraw": {
+        "levelTag": "LEVEL 3 · CREATE"
+      },
+      "explanation": {
+        "text": "That's your mockup! Next lesson, you send it to the AI and it builds the real screen.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l4_s07",
+      "type": "w2_spot_problems",
+      "xpValue": 20,
+      "question": "Check this mockup for mistakes! 🔎",
+      "difficulty": "medium",
+      "explanation": {
+        "text": "Good design is easy to read, easy to tap and easy on the eyes.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "spotProblems": {
+        "css": "html,body{overflow:hidden}body{background:#fde047;margin:0;font-family:system-ui}.top{background:#f0abfc;color:#a3e635;padding:11px;font-size:22px;font-family:'Comic Sans MS',cursive;text-align:center;font-weight:900}.q{padding:9px 14px;font-size:8px;color:#ca8a04}.opt{margin:6px 14px;padding:8px 12px;border-radius:10px;background:#fff;font-size:15px;font-weight:700;color:#1e293b}.go{margin:12px 14px;padding:11px;text-align:center;border-radius:10px;background:#fde047;color:#fcd34d;font-weight:800;font-size:17px;border:1px solid #fcd34d}",
+        "html": "<div class=\"top\" data-problem=\"clash\">QUIZ TIME!!!</div><div class=\"q\" data-problem=\"tiny\">Question 1: Which planet is called the red planet? Read carefully before you pick an answer.</div><div class=\"opt\">Mars</div><div class=\"opt\">Venus</div><div class=\"opt\">Jupiter</div><div class=\"go\" data-problem=\"hidden\">Next →</div>",
+        "levelTag": "LEVEL 3 · CHALLENGE",
+        "problems": [
+          {
+            "id": "tiny",
+            "fix": "Make the question at least 16px",
+            "label": "Tiny text"
+          },
+          {
+            "id": "hidden",
+            "fix": "Give the button a strong colour that stands out",
+            "label": "Invisible button"
+          },
+          {
+            "id": "clash",
+            "fix": "Use 2–3 colours that go well together",
+            "label": "Clashing colours"
+          }
+        ],
+        "maxMisses": 5
+      }
+    },
+    {
+      "id": "w4u1l4_s08",
+      "type": "w2_robot_boot",
+      "xpValue": 10,
+      "question": "Power up Chikoo! ⚡",
+      "robotBoot": {
+        "part": "face",
+        "step": 4,
+        "total": 10,
+        "message": "I have my own logo now! ✨"
+      },
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Robot Chikoo got another upgrade. Keep going to finish his face!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    }
+  ]
+}

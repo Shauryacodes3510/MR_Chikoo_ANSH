@@ -1,0 +1,19 @@
+{
+  "lessonId": "les_w4u1l2",
+  "screens": {
+    "w4u1l2_s01": {
+      "tag": "UNIT 1 · LESSON 2",
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_w4u1l2/story_1.mp4",
+      "title": "Hack the Code",
+      "language": "hinglish",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_w4u1l2/story_1.jpg",
+      "sheetTitle": "Read and change real code",
+      "description": "Read and change real lines of code, and fix the red ones.",
+      "continueText": {
+        "en": "Let's build!",
+        "hi": "चलो बनाते हैं!",
+        "mr": "चला, बनवूया!"
+      }
+    }
+  }
+}

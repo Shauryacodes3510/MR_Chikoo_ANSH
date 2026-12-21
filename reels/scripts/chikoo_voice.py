@@ -17,7 +17,7 @@ import base64, json, os, re, subprocess, sys, time, urllib.request, urllib.error
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 VOICE = 'Puck'
-MODELS = ['gemini-3.1-flash-tts-preview', 'gemini-3.8-flash-tts']
+MODELS = ['gemini-3.1-flash-tts-preview']   # Chikoo's real Hindi voice. The lite TTS (gemini-3.8-flash-lite-tts) sounded foreign and can't take directions, so don't use it (Ansh, 17 Dec 2026)
 
 
 def api_key():
@@ -96,7 +96,8 @@ def gen(vid, force=False, only=None):
         if os.path.exists(wav) and not force:
             model = 'cached'
         else:
-            model = tts(f"Say this {ln['how']}, in Hinglish: {ln['say']}", wav)
+            prompt = ln['say'] if any('lite' in m for m in MODELS) else f"Say this {ln['how']}, in Hinglish: {ln['say']}"   # lite TTS reads directions aloud, so send only the words
+            model = tts(prompt, wav)
         sp, total = spans(wav)
         words = len(ln['say'].split())
         warn = '   <-- TOO LONG: TTS may have read the direction aloud, listen and re-make' if total > words * 0.55 + 2.5 else ''

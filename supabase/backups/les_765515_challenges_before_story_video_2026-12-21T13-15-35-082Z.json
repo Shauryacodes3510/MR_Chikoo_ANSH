@@ -1,0 +1,602 @@
+{
+  "id": "les_765515",
+  "title": "The Cave",
+  "challenges": [
+    {
+      "id": "scr_1790638765614_wpsou",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "storyVideo": {
+        "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765515/story_1_v3.mp4",
+        "language": "hinglish",
+        "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765515/story_1.jpg"
+      },
+      "explanation": {
+        "text": "The rain pounds the rocks. We squeeze into a cave, and a small rockslide blocks the entrance. It is dark, but I can hear water nearby.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "STORY 2",
+        "quote": "“I can barely see. We need more than one kind of clue.”",
+        "heading": "The Cave",
+        "mediaUrl": "https://i.postimg.cc/4yGkzLgX/U2-L2-IG-1.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "Trapped Inside",
+        "contentBody": "The rain pounds the rocks. We squeeze into a cave, and a small rockslide blocks the entrance. It is dark, but I can hear water nearby.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Jadoo starts combining what they can sense."
+      },
+      "audioNarrations": {
+        "en": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765515/scr_1790638765614_wpsou/en.mp3",
+          "hash": "-5hv1uo",
+          "text": "Heavy rain pounds the rocks as they squeeze into a cave. Suddenly, a small rockslide blocks the entrance! It is dark inside, but water trickles nearby.",
+          "status": "ready",
+          "voiceId": "Aoede",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "updatedAt": "2026-10-06T11:56:54.627Z",
+          "errorMessage": null
+        },
+        "mr": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765515/scr_1790638765614_wpsou/mr.mp3",
+          "hash": "m7qhxu",
+          "text": "दगडांवर जोरदार पाऊस कोसळत असताना ते एका गुहेत शिरतात. अचानक दरड कोसळून प्रवेशद्वार बंद होतं! आत अंधार आहे, पण जवळच वाहणाऱ्या पाण्याचा आवाज ऐकू येतोय.",
+          "status": "ready",
+          "voiceId": "Aoede",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "updatedAt": "2026-10-06T11:57:11.659Z",
+          "errorMessage": null
+        },
+        "english": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765515/scr_1790638765614_wpsou/en.mp3",
+          "hash": "-5hv1uo",
+          "text": "Heavy rain pounds the rocks as they squeeze into a cave. Suddenly, a small rockslide blocks the entrance! It is dark inside, but water trickles nearby.",
+          "status": "ready",
+          "voiceId": "Aoede",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "updatedAt": "2026-10-06T11:56:54.627Z",
+          "errorMessage": null
+        },
+        "marathi": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765515/scr_1790638765614_wpsou/mr.mp3",
+          "hash": "m7qhxu",
+          "text": "दगडांवर जोरदार पाऊस कोसळत असताना ते एका गुहेत शिरतात. अचानक दरड कोसळून प्रवेशद्वार बंद होतं! आत अंधार आहे, पण जवळच वाहणाऱ्या पाण्याचा आवाज ऐकू येतोय.",
+          "status": "ready",
+          "voiceId": "Aoede",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "updatedAt": "2026-10-06T11:57:11.659Z",
+          "errorMessage": null
+        },
+        "hinglish": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765515/scr_1790638765614_wpsou/hinglish.mp3",
+          "hash": "qf2cbr",
+          "text": "Chattano par tez baarish gir rahi hai aur wo ek cave mein chale jaate hain. Tabhi patthar girne se entrance block ho jaata hai! Andhera hai, lekin paas hi paani ki aawaaz aa rahi hai.",
+          "status": "ready",
+          "voiceId": "Aoede",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "updatedAt": "2026-10-06T11:57:02.780Z",
+          "errorMessage": null
+        }
+      },
+      "visualLessonScreen": {
+        "badge": "STORY 2",
+        "quote": "“I can barely see. We need more than one kind of clue.”",
+        "heading": "The Cave",
+        "mediaUrl": "https://i.postimg.cc/4yGkzLgX/U2-L2-IG-1.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "Trapped Inside",
+        "contentBody": "The rain pounds the rocks. We squeeze into a cave, and a small rockslide blocks the entrance. It is dark, but I can hear water nearby.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Jadoo starts combining what they can sense."
+      }
+    },
+    {
+      "id": "scr_1790638765615_9ipc7",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "storyVideo": {
+        "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765515/concept_1_v2.mp4",
+        "language": "hinglish",
+        "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765515/concept_1.jpg"
+      },
+      "explanation": {
+        "text": "Multimodal AI can work with more than one type of information, such as text, images, audio, or video. Different inputs can give a fuller picture.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "AI LEARNING",
+        "heading": "What Is Multimodal AI?",
+        "mediaUrl": "https://i.postimg.cc/Rhm5csBS/U2-L2-IG-2.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "Many Kinds of Input",
+        "contentBody": "Multimodal AI can work with more than one type of information, such as text, images, audio, or video. Different inputs can give a fuller picture."
+      },
+      "audioNarrations": {
+        "en": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765515/scr_1790638765615_9ipc7/en.mp3",
+          "hash": "bl0zu5",
+          "text": "Multimodal AI works with more than one type of information, like text, images, audio, or video. Together, these different inputs give a much fuller picture.",
+          "status": "ready",
+          "voiceId": "Aoede",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "updatedAt": "2026-10-06T11:59:31.378Z",
+          "errorMessage": null
+        },
+        "mr": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765515/scr_1790638765615_9ipc7/mr.mp3",
+          "hash": "h7kjc0",
+          "text": "मल्टीमोडल AI एकापेक्षा जास्त प्रकारच्या माहितीवर काम करू शकतं, जसं की टेक्स्ट, इमेजेस, ऑडिओ किंवा व्हिडिओ. हे वेगवेगळे इनपुट्स मिळून एक संपूर्ण चित्र उभं करतात.",
+          "status": "ready",
+          "voiceId": "Aoede",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "updatedAt": "2026-10-06T11:59:48.720Z",
+          "errorMessage": null
+        },
+        "english": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765515/scr_1790638765615_9ipc7/en.mp3",
+          "hash": "bl0zu5",
+          "text": "Multimodal AI works with more than one type of information, like text, images, audio, or video. Together, these different inputs give a much fuller picture.",
+          "status": "ready",
+          "voiceId": "Aoede",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "updatedAt": "2026-10-06T11:59:31.378Z",
+          "errorMessage": null
+        },
+        "marathi": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765515/scr_1790638765615_9ipc7/mr.mp3",
+          "hash": "h7kjc0",
+          "text": "मल्टीमोडल AI एकापेक्षा जास्त प्रकारच्या माहितीवर काम करू शकतं, जसं की टेक्स्ट, इमेजेस, ऑडिओ किंवा व्हिडिओ. हे वेगवेगळे इनपुट्स मिळून एक संपूर्ण चित्र उभं करतात.",
+          "status": "ready",
+          "voiceId": "Aoede",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "updatedAt": "2026-10-06T11:59:48.720Z",
+          "errorMessage": null
+        },
+        "hinglish": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765515/scr_1790638765615_9ipc7/hinglish.mp3",
+          "hash": "-s5snzl",
+          "text": "Multimodal AI ek se zyada tarah ki information par kaam kar sakta hai, jaise text, images, audio ya video. Yeh alag-alag inputs milkar ek poori picture dete hain.",
+          "status": "ready",
+          "voiceId": "Aoede",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "updatedAt": "2026-10-06T11:59:39.447Z",
+          "errorMessage": null
+        }
+      },
+      "visualLessonScreen": {
+        "badge": "AI LEARNING",
+        "heading": "What Is Multimodal AI?",
+        "mediaUrl": "https://i.postimg.cc/Rhm5csBS/U2-L2-IG-2.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "Many Kinds of Input",
+        "contentBody": "Multimodal AI can work with more than one type of information, such as text, images, audio, or video. Different inputs can give a fuller picture."
+      }
+    },
+    {
+      "id": "scr_1790638765616_7uyh9",
+      "type": "c1_multiple_choice",
+      "options": [
+        "Working with more than one type of input",
+        "Using no data",
+        "Using only text",
+        "Using only pictures"
+      ],
+      "xpValue": 10,
+      "question": "What does multimodal AI mean?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Multimodal means using multiple kinds of input in a task.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "Working with more than one type of input",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "Multimodal means using multiple kinds of input in a task.",
+      "explanation_example": "",
+      "explanation_confused": "Choose the option that best fits the concept.",
+      "explanation_takeaway": "Multimodal means using multiple kinds of input in a task.",
+      "explanation_speech_script": "Multimodal means using multiple kinds of input in a task."
+    },
+    {
+      "id": "scr_1790638765617_44cmd",
+      "type": "c1_multiple_choice",
+      "options": [
+        "Yes, because it uses an image and text",
+        "No, because there is no map",
+        "No, because images cannot be used",
+        "Yes, but only if the cave is bright"
+      ],
+      "xpValue": 10,
+      "question": "Jadoo has a cave photo and a written question. Is that multimodal?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "An image plus text are two different input types.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "Yes, because it uses an image and text",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "An image plus text are two different input types.",
+      "explanation_example": "",
+      "explanation_confused": "Choose the option that best fits the concept.",
+      "explanation_takeaway": "An image plus text are two different input types.",
+      "explanation_speech_script": "An image plus text are two different input types."
+    },
+    {
+      "id": "scr_1790638765618_52n8d",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "storyVideo": {
+        "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765515/tool_1_v2.mp4",
+        "language": "hinglish",
+        "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765515/tool_1.jpg"
+      },
+      "explanation": {
+        "text": "Open ChatGPT → upload a photo → ask a question about it. Example: “What objects can you see?” You are combining an image with text.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "TRY A TOOL",
+        "quote": "“I can show the picture and ask about it.”",
+        "heading": "Try ChatGPT",
+        "mediaUrl": "https://i.postimg.cc/vDRscqSh/e6bd6d3fe2e8d907ce7a1b5ea81b3750.jpg",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "Photo + Question",
+        "contentBody": "Open ChatGPT → upload a photo → ask a question about it. Example: “What objects can you see?” You are combining an image with text.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Two inputs. One task."
+      },
+      "visualLessonScreen": {
+        "badge": "TRY A TOOL",
+        "quote": "“I can show the picture and ask about it.”",
+        "heading": "Try ChatGPT",
+        "mediaUrl": "https://i.postimg.cc/vDRscqSh/e6bd6d3fe2e8d907ce7a1b5ea81b3750.jpg",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "Photo + Question",
+        "contentBody": "Open ChatGPT → upload a photo → ask a question about it. Example: “What objects can you see?” You are combining an image with text.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Two inputs. One task."
+      }
+    },
+    {
+      "id": "scr_1790638765619_nlkbj",
+      "type": "c1_multiple_choice",
+      "options": [
+        "Upload a photo and ask a question",
+        "Type a word into a calculator",
+        "Set a plain alarm",
+        "Turn on a torch"
+      ],
+      "xpValue": 10,
+      "question": "Which action is a simple multimodal task?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "The AI receives both visual and written input.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "Upload a photo and ask a question",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "The AI receives both visual and written input.",
+      "explanation_example": "",
+      "explanation_confused": "Choose the option that best fits the concept.",
+      "explanation_takeaway": "The AI receives both visual and written input.",
+      "explanation_speech_script": "The AI receives both visual and written input."
+    },
+    {
+      "id": "scr_1790638765620_jhin4",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "storyVideo": {
+        "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765515/story_2_v3.mp4",
+        "language": "hinglish",
+        "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765515/story_2.jpg"
+      },
+      "explanation": {
+        "text": "Minkuu hears dripping. Chikoo feels the wall is wet and cool. Jadoo sees a faint reflection on the floor.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "STORY 2",
+        "quote": "“We are getting three different clues.”",
+        "heading": "Water in the Dark",
+        "mediaUrl": "https://i.postimg.cc/kGC3x1mX/U2-L2-IG-3.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Different Clues",
+        "contentBody": "Minkuu hears dripping. Chikoo feels the wall is wet and cool. Jadoo sees a faint reflection on the floor.",
+        "quoteAuthor": "Minkuu",
+        "bottomMessage": "Can one kind of input explain everything?"
+      },
+      "visualLessonScreen": {
+        "badge": "STORY 2",
+        "quote": "“We are getting three different clues.”",
+        "heading": "Water in the Dark",
+        "mediaUrl": "https://i.postimg.cc/kGC3x1mX/U2-L2-IG-3.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Different Clues",
+        "contentBody": "Minkuu hears dripping. Chikoo feels the wall is wet and cool. Jadoo sees a faint reflection on the floor.",
+        "quoteAuthor": "Minkuu",
+        "bottomMessage": "Can one kind of input explain everything?"
+      }
+    },
+    {
+      "id": "scr_1790638765621_evclh",
+      "type": "c1_multiple_choice",
+      "options": [
+        "Different inputs can add different information",
+        "It removes the need for data",
+        "It guarantees the answer",
+        "It only needs a camera"
+      ],
+      "xpValue": 10,
+      "question": "Why can multimodal AI be useful in a dark cave?",
+      "difficulty": "medium",
+      "explanation": {
+        "text": "Different input types can contribute different clues.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "Different inputs can add different information",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "Different input types can contribute different clues.",
+      "explanation_example": "",
+      "explanation_confused": "Choose the option that best fits the concept.",
+      "explanation_takeaway": "Different input types can contribute different clues.",
+      "explanation_speech_script": "Different input types can contribute different clues."
+    },
+    {
+      "id": "scr_1790638765622_f0649",
+      "type": "c9_true_false",
+      "options": [
+        "True",
+        "False"
+      ],
+      "xpValue": 10,
+      "question": "Multimodal AI means an AI system can use only pictures.",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Multimodal AI can use several input types, not only images.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "False",
+      "explanation_concept": "Multimodal AI can use several input types, not only images.",
+      "explanation_example": "",
+      "explanation_confused": "Read the statement carefully and focus on the main concept.",
+      "explanation_takeaway": "Multimodal AI can use several input types, not only images.",
+      "explanation_speech_script": "Multimodal AI can use several input types, not only images."
+    },
+    {
+      "id": "scr_1790638765623_r65d8",
+      "type": "c4_concept_matcher",
+      "pairs": [
+        {
+          "left": "Image",
+          "right": "Photo of a rock"
+        },
+        {
+          "left": "Audio",
+          "right": "Sound of dripping water"
+        },
+        {
+          "left": "Text",
+          "right": "“What is this?”"
+        },
+        {
+          "left": "Video",
+          "right": "Moving scene"
+        }
+      ],
+      "xpValue": 15,
+      "question": "Match the input type to an example.",
+      "difficulty": "medium",
+      "explanation": {
+        "text": "Each input type carries information in a different form.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "explanation_concept": "Each input type carries information in a different form.",
+      "explanation_example": "",
+      "explanation_confused": "Match each term to what it does.",
+      "explanation_takeaway": "Each input type carries information in a different form.",
+      "explanation_speech_script": "Each input type carries information in a different form."
+    },
+    {
+      "id": "scr_1790638765624_05ghx",
+      "type": "c2_fill_in_blank",
+      "options": [
+        "multimodal",
+        "single-mode",
+        "random",
+        "offline"
+      ],
+      "xpValue": 10,
+      "question": "Image + text is an example of [BLANK] AI.",
+      "difficulty": "easy",
+      "explanation": "Multimodal AI works with more than one kind of input.",
+      "continueText": "Continue",
+      "correctAnswer": "multimodal"
+    },
+    {
+      "id": "scr_1790638765625_6i21r",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "storyVideo": {
+        "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765515/concept_2.mp4",
+        "language": "hinglish",
+        "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765515/concept_2.jpg"
+      },
+      "explanation": {
+        "text": "A multimodal workflow can collect different inputs, process them, combine useful information, and produce a result.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "AI WORKFLOW",
+        "heading": "See + Read + Hear",
+        "mediaUrl": "https://i.postimg.cc/wMz8hfpj/U2-L2-IG-4.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "Combine Inputs",
+        "contentBody": "A multimodal workflow can collect different inputs, process them, combine useful information, and produce a result."
+      },
+      "visualLessonScreen": {
+        "badge": "AI WORKFLOW",
+        "heading": "See + Read + Hear",
+        "mediaUrl": "https://i.postimg.cc/wMz8hfpj/U2-L2-IG-4.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "Combine Inputs",
+        "contentBody": "A multimodal workflow can collect different inputs, process them, combine useful information, and produce a result."
+      }
+    },
+    {
+      "id": "scr_1790638765626_ce5mi",
+      "type": "c6_timeline_sort",
+      "items": [
+        "Collect different inputs",
+        "Process the inputs",
+        "Combine useful information",
+        "Produce a result"
+      ],
+      "xpValue": 10,
+      "question": "Put this multimodal workflow in order.",
+      "difficulty": "medium",
+      "explanation": "The system first receives inputs, then processes and combines useful information before producing a result.",
+      "continueText": "Continue",
+      "correctOrder": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "scr_1790638765627_j28pg",
+      "type": "c1_multiple_choice",
+      "options": [
+        "It uses an image and a written question",
+        "It uses only text",
+        "It uses only audio",
+        "It uses no input"
+      ],
+      "xpValue": 10,
+      "question": "A student uploads a science diagram and asks, “Explain this label.” Why is this multimodal?",
+      "difficulty": "hard",
+      "explanation": {
+        "text": "The picture and the written question are different input types.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "It uses an image and a written question",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "The picture and the written question are different input types.",
+      "explanation_example": "",
+      "explanation_confused": "Choose the option that best fits the concept.",
+      "explanation_takeaway": "The picture and the written question are different input types.",
+      "explanation_speech_script": "The picture and the written question are different input types."
+    },
+    {
+      "id": "scr_1790638765628_h8xj6",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "storyVideo": {
+        "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765515/story_3.mp4",
+        "language": "hinglish",
+        "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765515/story_3.jpg"
+      },
+      "explanation": {
+        "text": "The combined clues point to a narrow side passage. Jadoo lights the floor. A cool breeze moves through the opening.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "STORY 2",
+        "quote": "“The clues agree.”",
+        "heading": "A Side Passage",
+        "mediaUrl": "https://i.postimg.cc/5yJdw7Vt/U2-L2-IG-5.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Another Way",
+        "contentBody": "The combined clues point to a narrow side passage. Jadoo lights the floor. A cool breeze moves through the opening.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "They move deeper into the cave."
+      },
+      "visualLessonScreen": {
+        "badge": "STORY 2",
+        "quote": "“The clues agree.”",
+        "heading": "A Side Passage",
+        "mediaUrl": "https://i.postimg.cc/5yJdw7Vt/U2-L2-IG-5.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Another Way",
+        "contentBody": "The combined clues point to a narrow side passage. Jadoo lights the floor. A cool breeze moves through the opening.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "They move deeper into the cave."
+      }
+    },
+    {
+      "id": "scr_1790638765629_7nrmf",
+      "type": "c1_multiple_choice",
+      "options": [
+        "It can give the system a fuller picture",
+        "It always gives a perfect answer",
+        "It makes all data unnecessary",
+        "It works only with cameras"
+      ],
+      "xpValue": 10,
+      "question": "What is the main advantage of multimodal input?",
+      "difficulty": "hard",
+      "explanation": {
+        "text": "Different input types can provide complementary information.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "It can give the system a fuller picture",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "Different input types can provide complementary information.",
+      "explanation_example": "",
+      "explanation_confused": "Choose the option that best fits the concept.",
+      "explanation_takeaway": "Different input types can provide complementary information.",
+      "explanation_speech_script": "Different input types can provide complementary information."
+    }
+  ]
+}

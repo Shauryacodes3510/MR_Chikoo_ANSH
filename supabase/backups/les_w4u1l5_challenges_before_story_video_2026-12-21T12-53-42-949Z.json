@@ -1,0 +1,251 @@
+{
+  "id": "les_w4u1l5",
+  "title": "Mockup to Real",
+  "challenges": [
+    {
+      "id": "w4u1l5_s01",
+      "type": "visual_lesson_screen",
+      "heading": "Your mockup → a real app 🤖",
+      "xpValue": 5,
+      "dialogue": "",
+      "question": "",
+      "character": "Chikoo",
+      "difficulty": "easy",
+      "contentBody": "1️⃣ 📎 Attach your mockup\n2️⃣ 💬 Tell the AI what to build\n3️⃣ ⚡ The AI builds the page\n4️⃣ 🔧 Fix what looks different",
+      "explanation": {
+        "text": "1️⃣ 📎 Attach your mockup\n2️⃣ 💬 Tell the AI what to build\n3️⃣ ⚡ The AI builds the page\n4️⃣ 🔧 Fix what looks different",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "visualLessonScreen": {
+        "badge": "LEVEL 1 · GET IT",
+        "quote": "",
+        "heading": "Your mockup → a real app 🤖",
+        "mediaUrl": "/w2/explain.webp",
+        "subheading": "",
+        "contentBody": "1️⃣ 📎 Attach your mockup\n2️⃣ 💬 Tell the AI what to build\n3️⃣ ⚡ The AI builds the page\n4️⃣ 🔧 Fix what looks different",
+        "quoteAuthor": "",
+        "highlightBox": "The AI copies your drawing!",
+        "bottomMessage": ""
+      }
+    },
+    {
+      "id": "w4u1l5_s02",
+      "type": "w2_mockup_send",
+      "xpValue": 20,
+      "question": "Send your mockup to the AI! 📎",
+      "difficulty": "easy",
+      "mockupSend": {
+        "levelTag": "LEVEL 2 · BUILD IT"
+      },
+      "explanation": {
+        "text": "Mockup + a clear message = the AI builds exactly your screen.",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    },
+    {
+      "id": "w4u1l5_s03",
+      "type": "w2_mockup_match",
+      "xpValue": 15,
+      "question": "Oops! The AI got 2 things wrong.\nFix them! 🔧",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Look at your mockup, then say EXACTLY what to change. \"Make it better\" makes the AI guess.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "mockupMatch": {
+        "mode": "fix",
+        "fixes": [
+          {
+            "text": "Make the header big",
+            "change": {
+              "headerSize": "big"
+            }
+          },
+          {
+            "text": "Change only the colour to purple",
+            "change": {
+              "accent": "purple"
+            }
+          },
+          {
+            "why": "Too vague! Say exactly what to change.",
+            "text": "Make it look nicer",
+            "change": null
+          },
+          {
+            "why": "The design has round buttons.",
+            "text": "Make the buttons square",
+            "change": {
+              "buttonShape": "square"
+            }
+          }
+        ],
+        "start": {
+          "dark": true,
+          "emoji": "🚀",
+          "title": "Space Club",
+          "accent": "blue",
+          "layout": "list",
+          "buttonText": "Join now",
+          "headerSize": "small",
+          "buttonShape": "round"
+        },
+        "target": {
+          "dark": true,
+          "emoji": "🚀",
+          "title": "Space Club",
+          "accent": "purple",
+          "layout": "list",
+          "buttonText": "Join now",
+          "headerSize": "big",
+          "buttonShape": "round"
+        },
+        "useMine": true,
+        "maxMisses": 2
+      }
+    },
+    {
+      "id": "w4u1l5_s04",
+      "type": "c1_multiple_choice",
+      "options": [
+        "Make the header bigger",
+        "Make it better"
+      ],
+      "xpValue": 10,
+      "question": "Which prompt is clearer?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "\"Better\" makes the AI guess. \"Header bigger\" says exactly what to change.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "correctAnswer": "Make the header bigger"
+    },
+    {
+      "id": "w4u1l5_s05",
+      "type": "w2_mockup_match",
+      "xpValue": 20,
+      "question": "Boss level: 3 differences! 🔥",
+      "difficulty": "medium",
+      "explanation": {
+        "text": "Grid, round buttons, light background: three exact prompts, three fixes.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "mockupMatch": {
+        "mode": "fix",
+        "fixes": [
+          {
+            "text": "Show the items in a 2-column grid",
+            "change": {
+              "layout": "grid"
+            }
+          },
+          {
+            "text": "Make the buttons round",
+            "change": {
+              "buttonShape": "round"
+            }
+          },
+          {
+            "text": "Use a light background",
+            "change": {
+              "dark": false
+            }
+          },
+          {
+            "why": "Too vague! Which part? Say exactly what to change.",
+            "text": "Fix the design",
+            "change": null
+          },
+          {
+            "why": "The design has a small header.",
+            "text": "Make the header big",
+            "change": {
+              "headerSize": "big"
+            }
+          }
+        ],
+        "start": {
+          "dark": true,
+          "emoji": "☕",
+          "title": "Chai Cafe",
+          "accent": "orange",
+          "layout": "list",
+          "buttonText": "Order",
+          "headerSize": "small",
+          "buttonShape": "square"
+        },
+        "target": {
+          "dark": false,
+          "emoji": "☕",
+          "title": "Chai Cafe",
+          "accent": "orange",
+          "layout": "grid",
+          "buttonText": "Order",
+          "headerSize": "small",
+          "buttonShape": "round"
+        },
+        "levelTag": "LEVEL 3 · CHALLENGE",
+        "maxMisses": 2
+      }
+    },
+    {
+      "id": "w4u1l5_s06",
+      "type": "c7_sequence_builder",
+      "steps": [
+        {
+          "id": "t0",
+          "text": "✏️ Draw a mockup"
+        },
+        {
+          "id": "t1",
+          "text": "📎 Send the mockup to the AI"
+        },
+        {
+          "id": "t2",
+          "text": "⚡ The AI builds the page"
+        },
+        {
+          "id": "t3",
+          "text": "🔧 Fix what doesn't match"
+        }
+      ],
+      "xpValue": 10,
+      "question": "Put the steps in order!",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Draw → Send → Build → Fix. That's how pros build apps with AI!",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "correctOrder": [
+        "t0",
+        "t1",
+        "t2",
+        "t3"
+      ]
+    },
+    {
+      "id": "w4u1l5_s07",
+      "type": "w2_robot_boot",
+      "xpValue": 10,
+      "question": "Power up Chikoo! ⚡",
+      "robotBoot": {
+        "part": "face",
+        "step": 5,
+        "total": 10,
+        "message": "My face looks just like the design! 😎"
+      },
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Robot Chikoo got another upgrade. Keep going to finish his face!",
+        "audioUrl": "",
+        "audioDuration": 0
+      }
+    }
+  ]
+}

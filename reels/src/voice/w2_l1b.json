@@ -1,0 +1,14 @@
+[
+ {"how": "fast, excited hook, like revealing a magic trick", "say": "Socho, sirf ek line likho... aur poori website ban jaaye! Aaj yahi seekhenge!"},
+ {"how": "casual, a little teasing", "say": "ChatGPT ko bolo, webpage bana do... toh woh bas samjhata hai. Sirf words mein!"},
+ {"how": "dramatic build-up then excited", "say": "Lekin builder AI baatein nahi karta. Woh seedha bana deta hai!"},
+ {"how": "excited, fast, step by step", "say": "Prompt gaya, AI ne code likha... aur dekho, code se page ban gaya!"},
+ {"how": "clear teacher voice, curious", "say": "Pehla hissa, HTML. Yeh page ka dhaancha hai, jaise ghar ki deewarein."},
+ {"how": "clear, counting on fingers", "say": "HTML batata hai page mein kya hoga: ek heading, ek photo, aur ek button."},
+ {"how": "fun and playful", "say": "Doosra, CSS. Yeh page ko kapde pehnata hai: colour, size aur style!"},
+ {"how": "excited, showing magic", "say": "Colour blue likho, heading neeli! Size bada likho, photo badi!"},
+ {"how": "energetic", "say": "Teesra, JS. Yeh page ka dimaag hai. Button dabao, toh kuch hota hai!"},
+ {"how": "playful, giving examples", "say": "Click karo toh Chikoo hello bole, ya score badh jaaye!"},
+ {"how": "encouraging, inviting", "say": "Ab tumhari baari! Is lesson mein tum chips se apna page banaoge, aur code bhi hack karoge!"},
+ {"how": "big cheerful finish", "say": "Chalo, apna pehla AI page banate hain!"}
+]

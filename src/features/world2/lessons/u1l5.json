@@ -10,6 +10,20 @@
     {
       "id": "w4u1l5_s01",
       "type": "visual_lesson_screen",
+      "storyVideo": {
+        "tag": "UNIT 1 · LESSON 5",
+        "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_w4u1l5/story_1.mp4",
+        "title": "Mockup to Real",
+        "language": "hinglish",
+        "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_w4u1l5/story_1.jpg",
+        "sheetTitle": "Mockup to real app",
+        "description": "Send your mockup to the AI, then fix what looks different.",
+        "continueText": {
+          "en": "Let's build!",
+          "hi": "चलो बनाते हैं!",
+          "mr": "चला, बनवूया!"
+        }
+      },
       "xpValue": 5,
       "difficulty": "easy",
       "question": "",

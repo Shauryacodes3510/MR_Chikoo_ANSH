@@ -1,0 +1,596 @@
+{
+  "id": "les_765518",
+  "title": "Sounds from Outside",
+  "challenges": [
+    {
+      "id": "scr_1790638765914_vizzc",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "storyVideo": {
+        "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765518/story_1.mp4",
+        "language": "hinglish",
+        "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765518/story_1.jpg"
+      },
+      "explanation": {
+        "text": "A low tapping sound travels through the tunnel. Minkuu stops and listens again. The sound is faint—but it is not random.",
+        "marathi": {
+          "text": "",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioUrl": "",
+        "hinglish": {
+          "text": "A low tapping sound travels through the tunnel. Minkuu stops and listens again. The sound is faint—but it is not random.",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "STORY 5",
+        "quote": "“I need to know what is happening around that sound.”",
+        "heading": "Sounds from Outside",
+        "mediaUrl": "https://i.postimg.cc/g0cZTJCP/d96e98e2-6077-4247-a4f9-5530efa4f26c.webp",
+        "mediaType": "image",
+        "sceneType": "comic",
+        "subheading": "A Changing Sound",
+        "contentBody": "A low tapping sound travels through the tunnel. Minkuu stops and listens again. The sound is faint—but it is not random.",
+        "quoteAuthor": "Minkuu",
+        "bottomMessage": "A clue makes more sense with context."
+      },
+      "visualLessonScreen": {
+        "badge": "STORY 5",
+        "quote": "“I need to know what is happening around that sound.”",
+        "heading": "Sounds from Outside",
+        "mediaUrl": "https://i.postimg.cc/g0cZTJCP/d96e98e2-6077-4247-a4f9-5530efa4f26c.webp",
+        "mediaType": "image",
+        "sceneType": "comic",
+        "subheading": "A Changing Sound",
+        "contentBody": "A low tapping sound travels through the tunnel. Minkuu stops and listens again. The sound is faint—but it is not random.",
+        "quoteAuthor": "Minkuu",
+        "bottomMessage": "A clue makes more sense with context."
+      }
+    },
+    {
+      "id": "scr_1790638765915_4erug",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "storyVideo": {
+        "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765518/concept_1.mp4",
+        "language": "hinglish",
+        "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765518/concept_1.jpg"
+      },
+      "explanation": {
+        "text": "Context is the surrounding information that helps an AI interpret a word, message, image, or event correctly. The same clue can mean different things in different contexts.",
+        "marathi": {
+          "text": "",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioUrl": "",
+        "hinglish": {
+          "text": "Context is the surrounding information that helps an AI interpret a word, message, image, or event correctly. The same clue can mean different things in different contexts.",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "AI LEARNING",
+        "heading": "What Is Context?",
+        "mediaUrl": "https://i.postimg.cc/kXrtdw0k/5a8879db-b875-4f2d-b692-7ec6e3703600.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "The Information Around It",
+        "contentBody": "Context is the surrounding information that helps an AI interpret a word, message, image, or event correctly. The same clue can mean different things in different contexts."
+      },
+      "visualLessonScreen": {
+        "badge": "AI LEARNING",
+        "heading": "What Is Context?",
+        "mediaUrl": "https://i.postimg.cc/kXrtdw0k/5a8879db-b875-4f2d-b692-7ec6e3703600.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "The Information Around It",
+        "contentBody": "Context is the surrounding information that helps an AI interpret a word, message, image, or event correctly. The same clue can mean different things in different contexts."
+      }
+    },
+    {
+      "id": "scr_1790638765916_3zyg9",
+      "type": "c1_multiple_choice",
+      "options": [
+        "Surrounding information that helps interpretation",
+        "A random extra detail",
+        "A battery level",
+        "A final answer"
+      ],
+      "xpValue": 10,
+      "question": "What is context?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Context gives the system information around the clue so it can interpret it better.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "Surrounding information that helps interpretation",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "Context gives the system information around the clue so it can interpret it better.",
+      "explanation_example": "",
+      "explanation_confused": "Choose the option that best fits the concept.",
+      "explanation_takeaway": "Context gives the system information around the clue so it can interpret it better.",
+      "explanation_speech_script": "Context gives the system information around the clue so it can interpret it better."
+    },
+    {
+      "id": "scr_1790638765917_cg9v3",
+      "type": "c1_multiple_choice",
+      "options": [
+        "The earlier conversation",
+        "The phone colour",
+        "The battery icon",
+        "The screen brightness"
+      ],
+      "xpValue": 10,
+      "question": "“He went there.” What can help an AI understand what “there” means?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "Earlier conversation provides context for the word “there”.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "The earlier conversation",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "Earlier conversation provides context for the word “there”.",
+      "explanation_example": "",
+      "explanation_confused": "Choose the option that best fits the concept.",
+      "explanation_takeaway": "Earlier conversation provides context for the word “there”.",
+      "explanation_speech_script": "Earlier conversation provides context for the word “there”."
+    },
+    {
+      "id": "scr_1790638765918_eocmd",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "storyVideo": {
+        "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765518/tool_1_v2.mp4",
+        "language": "hinglish",
+        "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765518/tool_1.jpg"
+      },
+      "explanation": {
+        "text": "Ask ChatGPT a question → ask a follow-up using “it”, “that”, or “there” → see how earlier messages help the response make sense.",
+        "marathi": {
+          "text": "",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioUrl": "",
+        "hinglish": {
+          "text": "Ask ChatGPT a question → ask a follow-up using “it”, “that”, or “there” → see how earlier messages help the response make sense.",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "TRY A TOOL",
+        "quote": "“The second question makes sense because of the first one.”",
+        "heading": "Try ChatGPT",
+        "mediaUrl": "https://i.postimg.cc/rpbwNwcg/OIP.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "Use Conversation Context",
+        "contentBody": "Ask ChatGPT a question → ask a follow-up using “it”, “that”, or “there” → see how earlier messages help the response make sense.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Context connects the pieces."
+      },
+      "visualLessonScreen": {
+        "badge": "TRY A TOOL",
+        "quote": "“The second question makes sense because of the first one.”",
+        "heading": "Try ChatGPT",
+        "mediaUrl": "https://i.postimg.cc/rpbwNwcg/OIP.webp",
+        "mediaType": "image",
+        "sceneType": "hero",
+        "subheading": "Use Conversation Context",
+        "contentBody": "Ask ChatGPT a question → ask a follow-up using “it”, “that”, or “there” → see how earlier messages help the response make sense.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Context connects the pieces."
+      }
+    },
+    {
+      "id": "scr_1790638765919_856xd",
+      "type": "c1_multiple_choice",
+      "options": [
+        "The earlier question",
+        "Your wallpaper",
+        "Your ringtone",
+        "The phone case"
+      ],
+      "xpValue": 10,
+      "question": "You ask, “What is the capital of Japan?” Then say, “Why is it famous?” What helps AI understand “it”?",
+      "difficulty": "easy",
+      "explanation": {
+        "text": "The earlier message provides the context for “it”.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "The earlier question",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "The earlier message provides the context for “it”.",
+      "explanation_example": "",
+      "explanation_confused": "Choose the option that best fits the concept.",
+      "explanation_takeaway": "The earlier message provides the context for “it”.",
+      "explanation_speech_script": "The earlier message provides the context for “it”."
+    },
+    {
+      "id": "scr_1790638765920_oir5d",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "storyVideo": {
+        "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765518/story_2.mp4",
+        "language": "hinglish",
+        "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765518/story_2.jpg"
+      },
+      "explanation": {
+        "text": "The tapping returns, slower and louder. Chikoo thinks it could be footsteps, but Jadoo reminds him that the meaning depends on what else they know.",
+        "marathi": {
+          "text": "तो टकटक आवाज पुन्हा येतो, यावेळी हळू आणि मोठा. चीकूला वाटतं की ही पावलांची चाहूल असू शकते, पण जादू त्याला आठवण करून देतो की खरा अर्थ इतर माहितीवर अवलंबून असतो.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765518/scr_1790638765920_oir5d/mr.mp3",
+          "audioDuration": 0
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765518/scr_1790638765920_oir5d/hinglish.mp3",
+        "hinglish": {
+          "text": "The tapping returns, slower and louder. Chikoo thinks it could be footsteps, but Jadoo reminds him that the meaning depends on what else they know.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765518/scr_1790638765920_oir5d/hinglish.mp3",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "STORY 5",
+        "quote": "“The sound alone is not enough.”",
+        "heading": "The Rhythm Returns",
+        "mediaUrl": "https://i.postimg.cc/g0cZTJCP/d96e98e2-6077-4247-a4f9-5530efa4f26c.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Same Sound, New Meaning",
+        "contentBody": "The tapping returns, slower and louder. Chikoo thinks it could be footsteps, but Jadoo reminds him that the meaning depends on what else they know.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "Look at the surrounding clues."
+      },
+      "visualLessonScreen": {
+        "badge": "STORY 5",
+        "quote": "“The sound alone is not enough.”",
+        "heading": "The Rhythm Returns",
+        "mediaUrl": "https://i.postimg.cc/g0cZTJCP/d96e98e2-6077-4247-a4f9-5530efa4f26c.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Same Sound, New Meaning",
+        "contentBody": "The tapping returns, slower and louder. Chikoo thinks it could be footsteps, but Jadoo reminds him that the meaning depends on what else they know.",
+        "quoteAuthor": "Jadoo",
+        "bottomMessage": "Look at the surrounding clues."
+      },
+      "explanation_marathi": "तो टकटक आवाज पुन्हा येतो, यावेळी हळू आणि मोठा. चीकूला वाटतं की ही पावलांची चाहूल असू शकते, पण जादू त्याला आठवण करून देतो की खरा अर्थ इतर माहितीवर अवलंबून असतो.",
+      "explanation_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765518/scr_1790638765920_oir5d/hinglish.mp3",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765518/scr_1790638765920_oir5d/mr.mp3"
+    },
+    {
+      "id": "scr_1790638765921_gn98x",
+      "type": "c9_true_false",
+      "options": [
+        "True",
+        "False"
+      ],
+      "xpValue": 10,
+      "question": "The same signal can mean different things in different contexts.",
+      "difficulty": "medium",
+      "explanation": {
+        "text": "Context can change how a system interprets the same clue.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "True",
+      "explanation_concept": "Context can change how a system interprets the same clue.",
+      "explanation_example": "",
+      "explanation_confused": "Read the statement carefully and focus on the main concept.",
+      "explanation_takeaway": "Context can change how a system interprets the same clue.",
+      "explanation_speech_script": "Context can change how a system interprets the same clue."
+    },
+    {
+      "id": "scr_1790638765922_qvr6x",
+      "type": "c4_concept_matcher",
+      "pairs": [
+        {
+          "left": "“There”",
+          "right": "Earlier location in the conversation"
+        },
+        {
+          "left": "“He”",
+          "right": "Earlier person being discussed"
+        },
+        {
+          "left": "Tapping sound",
+          "right": "Nearby movement, water, or other clues"
+        }
+      ],
+      "xpValue": 15,
+      "question": "Match the clue with the context that helps it make sense.",
+      "difficulty": "medium",
+      "explanation": {
+        "text": "Context connects a clue to the information around it.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "explanation_concept": "Context connects a clue to the information around it.",
+      "explanation_example": "",
+      "explanation_confused": "Match each term to what it does.",
+      "explanation_takeaway": "Context connects a clue to the information around it.",
+      "explanation_speech_script": "Context connects a clue to the information around it."
+    },
+    {
+      "id": "scr_1790638765923_cz64o",
+      "type": "c2_fill_in_blank",
+      "options": [
+        "surrounding",
+        "random",
+        "missing",
+        "unrelated"
+      ],
+      "xpValue": 10,
+      "question": "Context gives the AI [BLANK] information around a clue.",
+      "difficulty": "easy",
+      "explanation": "Context is the surrounding information that helps interpretation.",
+      "continueText": "Continue",
+      "correctAnswer": "surrounding"
+    },
+    {
+      "id": "scr_1790638765924_5o4ow",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "storyVideo": {
+        "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765518/concept_2.mp4",
+        "language": "hinglish",
+        "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765518/concept_2.jpg"
+      },
+      "explanation": {
+        "text": "“Java” could mean a place or a programming language. The surrounding words and task tell the system which meaning is more likely.",
+        "marathi": {
+          "text": "",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioUrl": "",
+        "hinglish": {
+          "text": "“Java” could mean a place or a programming language. The surrounding words and task tell the system which meaning is more likely.",
+          "audioUrl": "",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "AI IN ACTION",
+        "heading": "Why Context Matters",
+        "mediaUrl": "https://i.postimg.cc/BbhStShK/f523069e-40f1-42a4-93d3-99fee54b5952.png",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Same Words, Different Meaning",
+        "contentBody": "“Java” could mean a place or a programming language. The surrounding words and task tell the system which meaning is more likely."
+      },
+      "audioNarrations": {
+        "en": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765518/scr_1790638765924_5o4ow/en.mp3",
+          "hash": "-62r7z8",
+          "text": "Context matters! A word like \"Java\" could mean a place or a programming language. The surrounding words help the system decide which meaning fits best.",
+          "status": "ready",
+          "voiceId": "Puck",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "updatedAt": "2026-10-29T18:24:59.656Z",
+          "errorMessage": null
+        },
+        "hi": {
+          "id": "96baef0c-f7ef-4b2f-b037-c60a911b6d0f",
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765518/scr_1790638765914_vizzc/hinglish.mp3",
+          "hash": "cmipzu",
+          "text": "Tunnel se ek dheemi tapping ki aawaaz aati hai. Minkuu rukta hai aur dhyaan se sunta hai. Aawaaz halki zaroor hai, par random nahi hai.",
+          "status": "ready",
+          "voiceId": "Puck",
+          "language": "hinglish",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "lesson_id": "les_765518",
+          "screen_id": "scr_1790638765914_vizzc",
+          "updatedAt": "2026-10-29T16:48:54.621+00:00",
+          "errorMessage": null
+        },
+        "mr": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765518/scr_1790638765924_5o4ow/mr.mp3",
+          "hash": "qkrl7k",
+          "text": "संदर्भ खूप महत्त्वाचा असतो! \"Java\" म्हणजे एखादं ठिकाण असू शकतं किंवा प्रोग्रामिंग लँग्वेज. आजूबाजूचे शब्द सिस्टमला योग्य अर्थ ओळखायला मदत करतात.",
+          "status": "ready",
+          "voiceId": "Puck",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "updatedAt": "2026-10-29T18:25:15.263Z",
+          "errorMessage": null
+        },
+        "english": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765518/scr_1790638765924_5o4ow/en.mp3",
+          "hash": "-62r7z8",
+          "text": "Context matters! A word like \"Java\" could mean a place or a programming language. The surrounding words help the system decide which meaning fits best.",
+          "status": "ready",
+          "voiceId": "Puck",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "updatedAt": "2026-10-29T18:24:59.656Z",
+          "errorMessage": null
+        },
+        "marathi": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765518/scr_1790638765924_5o4ow/mr.mp3",
+          "hash": "qkrl7k",
+          "text": "संदर्भ खूप महत्त्वाचा असतो! \"Java\" म्हणजे एखादं ठिकाण असू शकतं किंवा प्रोग्रामिंग लँग्वेज. आजूबाजूचे शब्द सिस्टमला योग्य अर्थ ओळखायला मदत करतात.",
+          "status": "ready",
+          "voiceId": "Puck",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "updatedAt": "2026-10-29T18:25:15.263Z",
+          "errorMessage": null
+        },
+        "hinglish": {
+          "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765518/scr_1790638765924_5o4ow/hinglish.mp3",
+          "hash": "-w54s5f",
+          "text": "Context bohot zaroori hota hai! \"Java\" kisi jagah ka naam bhi ho sakta hai ya ek programming language. Aas-paas ke shabd system ko sahi matlab chunne mein madad karte hain.",
+          "status": "ready",
+          "voiceId": "Puck",
+          "ttsModel": "gemini-3.1-flash-tts-preview",
+          "updatedAt": "2026-10-29T18:25:07.045Z",
+          "errorMessage": null
+        }
+      },
+      "visualLessonScreen": {
+        "badge": "AI IN ACTION",
+        "heading": "Why Context Matters",
+        "mediaUrl": "https://i.postimg.cc/BbhStShK/f523069e-40f1-42a4-93d3-99fee54b5952.png",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "Same Words, Different Meaning",
+        "contentBody": "“Java” could mean a place or a programming language. The surrounding words and task tell the system which meaning is more likely."
+      }
+    },
+    {
+      "id": "scr_1790638765925_0mlw7",
+      "type": "c1_multiple_choice",
+      "options": [
+        "“write code” + “laptop”",
+        "The time of day",
+        "The phone colour",
+        "The weather"
+      ],
+      "xpValue": 10,
+      "question": "“I opened Java on my laptop to write code.” What context tells you Java is a programming language?",
+      "difficulty": "hard",
+      "explanation": {
+        "text": "Those surrounding words point to the software meaning of Java.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "“write code” + “laptop”",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "Those surrounding words point to the software meaning of Java.",
+      "explanation_example": "",
+      "explanation_confused": "Choose the option that best fits the concept.",
+      "explanation_takeaway": "Those surrounding words point to the software meaning of Java.",
+      "explanation_speech_script": "Those surrounding words point to the software meaning of Java."
+    },
+    {
+      "id": "scr_1790638765926_7jmqg",
+      "type": "c3_sentence_builder",
+      "options": [
+        "understand",
+        "a clue",
+        "using",
+        "surrounding",
+        "information"
+      ],
+      "xpValue": 10,
+      "question": "Build the idea: Context helps AI...",
+      "difficulty": "hard",
+      "explanation": "Build the sentence that correctly explains the concept.",
+      "continueText": "Continue",
+      "correctAnswer": "understand a clue using surrounding information"
+    },
+    {
+      "id": "scr_1790638765927_fl5qj",
+      "type": "content_screen",
+      "xpValue": 10,
+      "question": "",
+      "difficulty": "easy",
+      "storyVideo": {
+        "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765518/story_3.mp4",
+        "language": "hinglish",
+        "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_765518/story_3.jpg"
+      },
+      "explanation": {
+        "text": "The rhythm sounds more like footsteps now, but Chikoo waits. The sound is only one clue. The tunnel, the wind, and the direction all matter too.",
+        "marathi": {
+          "text": "हा ताल आता पावलांच्या आवाजासारखा वाटतोय, पण चीकू थांबतो. आवाज हा फक्त एक पुरावा आहे—बोगदा, वारा आणि दिशा या सगळ्या गोष्टीही तितक्याच महत्त्वाच्या आहेत.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765518/scr_1790638765927_fl5qj/mr.mp3",
+          "audioDuration": 0
+        },
+        "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765518/scr_1790638765927_fl5qj/hinglish.mp3",
+        "hinglish": {
+          "text": "The rhythm sounds more like footsteps now, but Chikoo waits. The sound is only one clue. The tunnel, the wind, and the direction all matter too.",
+          "audioUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765518/scr_1790638765927_fl5qj/hinglish.mp3",
+          "audioDuration": 0
+        },
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "contentScreen": {
+        "badge": "STORY 5",
+        "quote": "“Maybe someone is outside... but let’s check.”",
+        "heading": "Footsteps?",
+        "mediaUrl": "https://i.postimg.cc/26kNvpLd/877b8e14-cade-475b-b683-f19deea90527.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "A Careful Guess",
+        "contentBody": "The rhythm sounds more like footsteps now, but Chikoo waits. The sound is only one clue. The tunnel, the wind, and the direction all matter too.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Context turns a clue into a more useful clue."
+      },
+      "visualLessonScreen": {
+        "badge": "STORY 5",
+        "quote": "“Maybe someone is outside... but let’s check.”",
+        "heading": "Footsteps?",
+        "mediaUrl": "https://i.postimg.cc/26kNvpLd/877b8e14-cade-475b-b683-f19deea90527.webp",
+        "mediaType": "image",
+        "sceneType": "cinematic",
+        "subheading": "A Careful Guess",
+        "contentBody": "The rhythm sounds more like footsteps now, but Chikoo waits. The sound is only one clue. The tunnel, the wind, and the direction all matter too.",
+        "quoteAuthor": "Chikoo",
+        "bottomMessage": "Context turns a clue into a more useful clue."
+      },
+      "explanation_marathi": "हा ताल आता पावलांच्या आवाजासारखा वाटतोय, पण चीकू थांबतो. आवाज हा फक्त एक पुरावा आहे—बोगदा, वारा आणि दिशा या सगळ्या गोष्टीही तितक्याच महत्त्वाच्या आहेत.",
+      "explanation_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765518/scr_1790638765927_fl5qj/hinglish.mp3",
+      "explanation_marathi_audio_url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/story_audio/les_765518/scr_1790638765927_fl5qj/mr.mp3"
+    },
+    {
+      "id": "scr_1790638765928_c6y8u",
+      "type": "c1_multiple_choice",
+      "options": [
+        "He wants to interpret the sound using more context",
+        "He ignores the sound",
+        "He already knows the answer",
+        "He does not need clues"
+      ],
+      "xpValue": 10,
+      "question": "Why does Chikoo wait instead of immediately running forward?",
+      "difficulty": "hard",
+      "explanation": {
+        "text": "He uses surrounding information before acting.",
+        "audioUrl": "",
+        "audioDuration": 0
+      },
+      "continueText": "Continue",
+      "correctAnswer": "He wants to interpret the sound using more context",
+      "mascotMessage": "Exactly! 🎉",
+      "explanation_concept": "He uses surrounding information before acting.",
+      "explanation_example": "",
+      "explanation_confused": "Choose the option that best fits the concept.",
+      "explanation_takeaway": "He uses surrounding information before acting.",
+      "explanation_speech_script": "He uses surrounding information before acting."
+    }
+  ]
+}

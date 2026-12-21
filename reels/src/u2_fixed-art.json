@@ -1,0 +1,255 @@
+{
+  "outDir": "assets/u2_fixed",
+  "jobs": {
+    "u2_l1_v1_01": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Nighttime forest trail, Chikoo (blue otter in red hoodie with blue drawstrings, brown backpack, dark blue headphones with blue otter earcup icon) holding a glowing flashlight, peering through dark trees where warm orange torchlights flicker in the distance."
+    },
+    "u2_l1_v1_02": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Same nighttime forest trail, Chikoo smiling hopefully and pointing toward a warm glowing campsite with orange torchlights visible through the trees."
+    },
+    "u2_l1_v1_03": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Chikoo in the dark forest cupping one paw to his headphone ear with a puzzled worried expression, faint glowing cyan sound-wave ripples coming from distant trees."
+    },
+    "u2_l1_v1_04": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Chikoo leaning forward like a mini detective holding a glowing magnifying glass, looking closely at shadowy silhouettes of people around distant torches."
+    },
+    "u2_l1_v1_05": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Chikoo looking directly at the viewer on the forest path, pointing encouragingly forward with glowing golden sparkles floating around him."
+    },
+    "u2_l1_v2_01": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright sunny kids AI lab, Chikoo smiling excitedly while holding up a glowing cyan puzzle-piece clue icon."
+    },
+    "u2_l1_v2_02": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright AI lab, Chikoo standing beside a glowing hologram screen showing a blue digital brain as a single glowing golden orb floats into it."
+    },
+    "u2_l1_v2_03": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Chikoo with arms open in the sunny lab, three glowing holographic bubbles floating above him: a red map pin icon, a smiling sun with thermometer icon, and a little car on a road icon."
+    },
+    "u2_l1_v2_04": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Chikoo pointing happily at a large glowing tablet showing a bright green navigation path lighting up on a stylized map."
+    },
+    "u2_l1_v2_05": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Chikoo giving a cheerful thumbs-up in the sunny AI lab surrounded by cyan and gold sparkles."
+    },
+    "u2_l1_v3_01": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Sunny classroom/lab, Chikoo smiling excitedly and holding up a smartphone with a glowing camera-lens icon on the screen."
+    },
+    "u2_l1_v3_02": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Chikoo pointing his smartphone camera at an unusual colorful tropical potted plant on a wooden table, glowing cyan scan brackets framing the plant."
+    },
+    "u2_l1_v3_03": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Close-up of Chikoo looking amazed as holographic magnifying-glass and photo-match icons float out of his smartphone screen in the sunny lab."
+    },
+    "u2_l1_v3_04": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Chikoo with one paw on his chin thinking curiously beside a glowing golden sparkle orb in the sunny lab."
+    },
+    "u2_l1_v4_01": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Nighttime forest, Chikoo standing beside his small orange fox friend Minkuu (wearing a teal scarf), Minkuu pointing ahead toward distant orange campfire lights."
+    },
+    "u2_l1_v4_02": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Chikoo and Minkuu (small orange fox with teal scarf) peeking from behind forest bushes, seeing adult village guides and travelers in cloaks around a campfire."
+    },
+    "u2_l1_v4_03": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Chikoo thinking intently in the nighttime forest with Minkuu beside him, three floating glowing clue bubbles above them: a torch icon, a soundwave icon, and a crossed-out shirt icon."
+    },
+    "u2_l1_v4_04": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Chikoo holding a magnifying glass and looking thoughtfully at Minkuu (orange fox with teal scarf) in the misty forest with distant torchlights behind them."
+    },
+    "u2_l1_v5_01": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright futuristic AI lab, Chikoo smiling with arms raised as 5 colorful glowing signal orbs (blue, gold, green, orange, cyan) orbit around him."
+    },
+    "u2_l1_v5_02": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Chikoo gesturing happily toward three floating glowing app bubbles: a magnifying glass icon, a music note icon, and a map-route icon."
+    },
+    "u2_l1_v5_03": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Glowing rainbow data streams flowing from floating signal icons into a luminous cyan AI brain hologram beside Chikoo."
+    },
+    "u2_l1_v5_04": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Chikoo giving a confident thumbs-up beside a large glowing green checkmark hologram in the bright lab."
+    },
+    "u2_l1_v6_01": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Heavy rain pouring in the dark forest, Chikoo and his small orange fox friend Minkuu (teal scarf) running hurriedly as distant torchlight figures vanish into the trees."
+    },
+    "u2_l1_v6_02": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Heavy rain in the forest, Chikoo, Minkuu (orange fox with teal scarf), and a cute little floating glowing robot-fairy companion named Jadoo pointing toward a rocky cave entrance for shelter."
+    },
+    "u2_l1_v6_03": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Inside the dry rocky cave mouth while rain pours outside, Chikoo and Minkuu look closely at the small floating glowing robot-fairy Jadoo's screen where a faint blue circular signal pulses."
+    },
+    "u2_l1_v6_04": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Chikoo, Minkuu (orange fox with teal scarf), and the small floating glowing robot-fairy Jadoo standing at the entrance of a deep mysterious dark cave tunnel glowing faintly blue inside."
+    },
+    "u2_l2_v1_01": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Rain pouring outside as Chikoo, Minkuu (small orange fox with teal scarf), and cute floating glowing robot-fairy Jadoo squeeze into a dark rocky cave as boulders tumble and block the entrance."
+    },
+    "u2_l2_v1_02": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Deep inside the dark blue-lit cave, Chikoo and Minkuu walking carefully while Jadoo floats beside them casting soft cyan light; water droplets drip from stalactites."
+    },
+    "u2_l2_v1_03": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Chikoo squinting in the dim cave looking puzzled, with floating glowing icons of an ear, a hand, and an eye beside him while Minkuu looks up."
+    },
+    "u2_l2_v1_04": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Cute floating glowing robot-fairy Jadoo projecting a bright cyan holographic web connecting clue icons in front of Chikoo and Minkuu in the dark cave."
+    },
+    "u2_l2_v2_01": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright sunny kids AI lab, Chikoo smiling excitedly while pointing at four colorful glowing spheres orbiting together."
+    },
+    "u2_l2_v2_02": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Chikoo standing beside a glowing cyan holographic AI brain surrounded by colorful swirling input rings in the bright lab."
+    },
+    "u2_l2_v2_03": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Chikoo in the sunny lab with arms open below four glowing circular icons: a document page, a picture frame, a soundwave, and a video play icon."
+    },
+    "u2_l2_v2_04": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Colorful glowing streams from four different icons merging into one crystal-clear glowing holographic picture beside a smiling Chikoo."
+    },
+    "u2_l2_v3_01": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Sunny classroom/lab, Chikoo holding a smartphone with glowing camera and chat-bubble icons floating above it."
+    },
+    "u2_l2_v3_02": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Chikoo tapping a smartphone in the lab as a photo of a backpack and water bottle pops up in a glowing chat bubble."
+    },
+    "u2_l2_v3_03": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Chikoo using a glowing tablet on a desk with a holographic photo thumbnail and a glowing question-mark speech bubble."
+    },
+    "u2_l2_v3_04": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Chikoo smiling and holding up two fingers in a V sign as a photo icon and a chat icon merge into a glowing gold star."
+    },
+    "u2_l2_v4_01": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Inside the dark blue cave, Minkuu (small orange fox with teal scarf) perking his ears toward glowing cyan sound-wave ripples from dripping water."
+    },
+    "u2_l2_v4_02": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Inside the dark cave, Chikoo pressing his paw against the damp glistening rock wall with icy-blue water sparkles while Minkuu watches."
+    },
+    "u2_l2_v4_03": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Floating glowing robot-fairy Jadoo shining a soft cyan light beam onto a shimmering puddle reflection on the cave floor as Chikoo and Minkuu look down in wonder."
+    },
+    "u2_l2_v4_04": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Chikoo in the cave raising a paw thoughtfully below three glowing icons (ear, water-drop hand, eye) while Minkuu and Jadoo look on."
+    },
+    "u2_l2_v5_01": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright AI lab, Chikoo smiling with arms wide open beneath three glowing icons: an eye, an open book, and an ear with soundwaves."
+    },
+    "u2_l2_v5_02": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Chikoo standing beside a sleek futuristic AI processor panel as streams of eye, book, and ear icons flow into it."
+    },
+    "u2_l2_v5_03": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Chikoo gesturing toward a glowing holographic sphere where colorful puzzle pieces lock together seamlessly."
+    },
+    "u2_l2_v5_04": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Chikoo giving a cheerful thumbs-up in the bright lab as a sparkling diamond-like holographic result shines above him."
+    },
+    "u2_l2_v6_01": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Inside the cave, floating glowing robot-fairy Jadoo beaming excitedly as sound, water, and light icons converge into a glowing green arrow pointing toward a rock wall."
+    },
+    "u2_l2_v6_02": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Chikoo, Minkuu (orange fox with teal scarf), and Jadoo discovering a narrow hidden side passage opening in the cave wall illuminated by Jadoo's light."
+    },
+    "u2_l2_v6_03": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Jadoo illuminating the cave floor while swirling cool cyan breeze ribbons drift out of the narrow side passage past Chikoo and Minkuu."
+    },
+    "u2_l2_v6_04": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Chikoo, Minkuu, and Jadoo stepping determinately into the glowing mysterious side passage leading deeper into the cave."
+    }
+  }
+}

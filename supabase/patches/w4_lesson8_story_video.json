@@ -1,0 +1,19 @@
+{
+  "lessonId": "les_w4u1l8",
+  "screens": {
+    "w4u1l8_s01": {
+      "tag": "UNIT 1 · LESSON 8",
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_w4u1l8/story_1.mp4",
+      "title": "Ship It! 🚀",
+      "language": "hinglish",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_w4u1l8/story_1.jpg",
+      "sheetTitle": "Put your app online",
+      "description": "Build YOUR own app, design it, sign it and publish it to the internet with a real link!",
+      "continueText": {
+        "en": "Let's build!",
+        "hi": "चलो बनाते हैं!",
+        "mr": "चला, बनवूया!"
+      }
+    }
+  }
+}

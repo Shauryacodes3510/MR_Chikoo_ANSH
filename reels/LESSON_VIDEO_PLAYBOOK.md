@@ -104,7 +104,7 @@ script  ->  art jobs  ->  images  ->  voice lines  ->  graphics  ->  spec  ->  r
 
 ## 4. Art: how images are made
 
-- **Model:** `gen-art.mjs` calls `gemini-3-pro-image`, falling back to `gemini-3.1-flash-image`. Don't change the models.
+- **Model:** `gen-art.mjs` now uses only the cheapest image model, `gemini-3.1-flash-lite-image` (changed 17 Dec 2026 to save cost; the old models were `gemini-3.1-flash-image` and `gemini-3-pro-image`). A job can still set `"model"` to use a different one.
 - **Format:** vertical **9:16** for scenes. Use square **1:1** only for small objects that go inside cards. No text or letters in any image.
 - **Job format** (`src/lesson<N>-art.json`):
 

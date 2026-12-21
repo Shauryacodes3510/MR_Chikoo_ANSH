@@ -1,0 +1,151 @@
+{
+ "outDir": "assets/u2_fix_model",
+ "jobs": {
+  "u2_l1_v2_05": {
+   "refs": [
+    "assets/ref/fullbody.png"
+   ],
+   "base": "assets/u2_fixed/u2_l1_v2_05.jpg",
+   "prompt": "Edit the LAST image only. The blue otter is Chikoo but he is missing his headphones. Add Chikoo's dark navy over-ear headphones with the small light-blue otter logo on each ear cup, worn on his head with the band over the top of his head, exactly like the first reference. Do not change anything else: keep the pose, face, expression, background, objects, lighting, framing and art style exactly the same. No text.",
+   "ar": "9:16"
+  },
+  "u2_l1_v1_04": {
+   "refs": [
+    "assets/ref/fullbody.png"
+   ],
+   "base": "assets/u2_fixed/u2_l1_v1_04.jpg",
+   "prompt": "Edit the LAST image only. The blue otter is Chikoo but he is missing his headphones. Add Chikoo's dark navy over-ear headphones with the small light-blue otter logo on each ear cup, worn on his head with the band over the top of his head, exactly like the first reference. Do not change anything else: keep the pose, face, expression, background, objects, lighting, framing and art style exactly the same. No text.",
+   "ar": "9:16"
+  },
+  "u2_l1_v1_05": {
+   "refs": [
+    "assets/ref/fullbody.png"
+   ],
+   "base": "assets/u2_fixed/u2_l1_v1_05.jpg",
+   "prompt": "Edit the LAST image only. The blue otter is Chikoo but he is missing his headphones. Add Chikoo's dark navy over-ear headphones with the small light-blue otter logo on each ear cup, worn on his head with the band over the top of his head, exactly like the first reference. Do not change anything else: keep the pose, face, expression, background, objects, lighting, framing and art style exactly the same. No text.",
+   "ar": "9:16"
+  },
+  "u2_l1_v4_02": {
+   "refs": [
+    "assets/ref/fullbody.png"
+   ],
+   "base": "assets/u2_fixed/u2_l1_v4_02.jpg",
+   "prompt": "Edit the LAST image only. The blue otter is Chikoo but he is missing his headphones. Add Chikoo's dark navy over-ear headphones with the small light-blue otter logo on each ear cup, worn on his head with the band over the top of his head, exactly like the first reference. Do not change anything else: keep the pose, face, expression, background, objects, lighting, framing and art style exactly the same. No text.",
+   "ar": "9:16"
+  },
+  "u2_l1_v3_03": {
+   "refs": [
+    "assets/ref/fullbody.png"
+   ],
+   "base": "assets/u2_fixed/u2_l1_v3_03.jpg",
+   "prompt": "Edit the LAST image only. The blue otter is Chikoo but he is missing his headphones. Add Chikoo's dark navy over-ear headphones with the small light-blue otter logo on each ear cup, worn on his head with the band over the top of his head, exactly like the first reference. Do not change anything else: keep the pose, face, expression, background, objects, lighting, framing and art style exactly the same. No text.",
+   "ar": "9:16"
+  },
+  "u2_l2_v2_01": {
+   "refs": [
+    "assets/ref/fullbody.png"
+   ],
+   "base": "assets/u2_fixed/u2_l2_v2_01.jpg",
+   "prompt": "Edit the LAST image only. The blue otter is Chikoo but he is missing his headphones. Add Chikoo's dark navy over-ear headphones with the small light-blue otter logo on each ear cup, worn on his head with the band over the top of his head, exactly like the first reference. Do not change anything else: keep the pose, face, expression, background, objects, lighting, framing and art style exactly the same. No text.",
+   "ar": "9:16"
+  },
+  "u2_l2_v2_02": {
+   "refs": [
+    "assets/ref/fullbody.png"
+   ],
+   "base": "assets/u2_fixed/u2_l2_v2_02.jpg",
+   "prompt": "Edit the LAST image only. The blue otter is Chikoo but he is missing his headphones. Add Chikoo's dark navy over-ear headphones with the small light-blue otter logo on each ear cup, worn on his head with the band over the top of his head, exactly like the first reference. Do not change anything else: keep the pose, face, expression, background, objects, lighting, framing and art style exactly the same. No text.",
+   "ar": "9:16"
+  },
+  "u2_l2_v2_03": {
+   "refs": [
+    "assets/ref/fullbody.png"
+   ],
+   "base": "assets/u2_fixed/u2_l2_v2_03.jpg",
+   "prompt": "Edit the LAST image only. The blue otter is Chikoo but he is missing his headphones. Add Chikoo's dark navy over-ear headphones with the small light-blue otter logo on each ear cup, worn on his head with the band over the top of his head, exactly like the first reference. Do not change anything else: keep the pose, face, expression, background, objects, lighting, framing and art style exactly the same. No text.",
+   "ar": "9:16"
+  },
+  "u2_l2_v2_04": {
+   "refs": [
+    "assets/ref/fullbody.png"
+   ],
+   "base": "assets/u2_fixed/u2_l2_v2_04.jpg",
+   "prompt": "Edit the LAST image only. The blue otter is Chikoo but he is missing his headphones. Add Chikoo's dark navy over-ear headphones with the small light-blue otter logo on each ear cup, worn on his head with the band over the top of his head, exactly like the first reference. Do not change anything else: keep the pose, face, expression, background, objects, lighting, framing and art style exactly the same. No text.",
+   "ar": "9:16"
+  },
+  "u2_l2_v1_01": {
+   "refs": [
+    "assets/ref/fullbody.png"
+   ],
+   "base": "assets/u2_fixed/u2_l2_v1_01.jpg",
+   "prompt": "Edit the LAST image only. The blue otter is Chikoo but he is missing his headphones. Add Chikoo's dark navy over-ear headphones with the small light-blue otter logo on each ear cup, worn on his head with the band over the top of his head, exactly like the first reference. Do not change anything else: keep the pose, face, expression, background, objects, lighting, framing and art style exactly the same. No text.",
+   "ar": "9:16"
+  },
+  "u2_l2_v3_02": {
+   "refs": [
+    "assets/ref/fullbody.png"
+   ],
+   "base": "assets/u2_fixed/u2_l2_v3_02.jpg",
+   "prompt": "Edit the LAST image only. The blue otter is Chikoo but he is missing his headphones. Add Chikoo's dark navy over-ear headphones with the small light-blue otter logo on each ear cup, worn on his head with the band over the top of his head, exactly like the first reference. Do not change anything else: keep the pose, face, expression, background, objects, lighting, framing and art style exactly the same. No text.",
+   "ar": "9:16"
+  },
+  "u2_l2_v3_03": {
+   "refs": [
+    "assets/ref/fullbody.png"
+   ],
+   "base": "assets/u2_fixed/u2_l2_v3_03.jpg",
+   "prompt": "Edit the LAST image only. The blue otter is Chikoo but he is missing his headphones. Add Chikoo's dark navy over-ear headphones with the small light-blue otter logo on each ear cup, worn on his head with the band over the top of his head, exactly like the first reference. Do not change anything else: keep the pose, face, expression, background, objects, lighting, framing and art style exactly the same. No text.",
+   "ar": "9:16"
+  },
+  "u2_l1_v6_04": {
+   "refs": [
+    "assets/ref/fullbody.png"
+   ],
+   "base": "assets/u2_fixed/u2_l1_v6_04.jpg",
+   "prompt": "Edit the LAST image only. The blue otter is Chikoo but he is missing his headphones. Add Chikoo's dark navy over-ear headphones with the small light-blue otter logo on each ear cup, worn on his head with the band over the top of his head, exactly like the first reference. Do not change anything else: keep the pose, face, expression, background, objects, lighting, framing and art style exactly the same. No text.",
+   "ar": "9:16"
+  },
+  "u2_l1_v4_04": {
+   "refs": [
+    "assets/ref/fullbody.png",
+    "assets/ref/minkuu_chikoo_ref.jpg"
+   ],
+   "base": "assets/u2_fixed/u2_l1_v4_04.jpg",
+   "prompt": "Edit the LAST image only. The blue otter is Chikoo but he is missing his headphones. Add Chikoo's dark navy over-ear headphones with the small light-blue otter logo on each ear cup, worn on his head with the band over the top of his head, exactly like the first reference. Also, the orange fox sits on the ground like a dog. Redraw the orange fox as Minkuu exactly like the fox in the second reference: a cartoon character standing UPRIGHT on his two hind legs like a person, front paws used as hands, cream chest, big fluffy white-tipped tail, GREEN scarf. He stands beside the otter in the same spot, smiling, looking at the magnifying glass. Do not change anything else: keep the pose, face, expression, background, objects, lighting, framing and art style exactly the same. No text.",
+   "ar": "9:16"
+  },
+  "u2_l1_v6_01": {
+   "refs": [
+    "assets/ref/fullbody.png",
+    "assets/ref/minkuu_chikoo_ref.jpg"
+   ],
+   "base": "assets/u2_fixed/u2_l1_v6_01.jpg",
+   "prompt": "Edit the LAST image only. The orange fox on the right runs on four legs like a real animal. Redraw the orange fox as Minkuu exactly like the fox in the second reference: a cartoon character standing UPRIGHT on his two hind legs like a person, front paws used as hands, cream chest, big fluffy white-tipped tail, GREEN scarf. He runs upright on two legs beside the otter through the rain, in the same spot and size. Keep the blue otter with headphones exactly as he is. Do not change anything else: keep the pose, face, expression, background, objects, lighting, framing and art style exactly the same. No text.",
+   "ar": "9:16"
+  },
+  "u2_l2_v4_01": {
+   "refs": [
+    "assets/ref/minkuu_chikoo_ref.jpg"
+   ],
+   "base": "assets/u2_fixed/u2_l2_v4_01.jpg",
+   "prompt": "Edit the LAST image only. The fox here looks like a realistic wild fox walking on four legs. Redraw him as Minkuu exactly like the fox in the first reference: a cute cartoon character in the same bright cartoon style, standing UPRIGHT on his two hind legs at the water's edge, leaning forward and cupping one paw to his big ear, listening to a water drop, cream chest, big fluffy white-tipped tail, GREEN scarf. Keep the glowing blue ripple puddle, the falling drop, the dark cave and lighting exactly the same. No text.",
+   "ar": "9:16"
+  },
+  "u2_l2_v3_04": {
+   "refs": [
+    "assets/ref/fullbody.png"
+   ],
+   "base": "assets/u2_fixed/u2_l2_v3_04.jpg",
+   "prompt": "Edit the LAST image only. The blue otter is Chikoo but he is missing his clothes and headphones. Dress him exactly like the first reference: a RED hoodie with drawstrings and front pocket, his brown backpack straps on his shoulders, and dark navy over-ear headphones with the small light-blue otter logo on the ear cups worn on his head. Do not change anything else: keep the pose, face, expression, background, objects, lighting, framing and art style exactly the same. No text.",
+   "ar": "9:16"
+  },
+  "u2_l5_v6_04": {
+   "refs": [
+    "assets/ref/fullbody.png"
+   ],
+   "base": "assets/u2_l5/u2_l5_v6_04.jpg",
+   "prompt": "Edit the LAST image only. The blue otter on the right has pointed cat-like ears sticking up. Change them to Chikoo's small ROUND otter ears exactly like the first reference, keeping his dark navy headphones with the otter logo on his head. Keep the fox Minkuu exactly as he is. Do not change anything else: keep the pose, face, expression, background, objects, lighting, framing and art style exactly the same. No text.",
+   "ar": "9:16"
+  }
+ }
+}

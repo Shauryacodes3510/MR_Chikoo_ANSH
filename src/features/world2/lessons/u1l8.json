@@ -10,6 +10,20 @@
     {
       "id": "w4u1l8_s01",
       "type": "visual_lesson_screen",
+      "storyVideo": {
+        "tag": "UNIT 1 · LESSON 8",
+        "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_w4u1l8/story_1.mp4",
+        "title": "Ship It! 🚀",
+        "language": "hinglish",
+        "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_w4u1l8/story_1.jpg",
+        "sheetTitle": "Put your app online",
+        "description": "Build YOUR own app, design it, sign it and publish it to the internet with a real link!",
+        "continueText": {
+          "en": "Let's build!",
+          "hi": "चलो बनाते हैं!",
+          "mr": "चला, बनवूया!"
+        }
+      },
       "xpValue": 5,
       "difficulty": "easy",
       "question": "",
@@ -41,12 +55,29 @@
       "difficulty": "easy",
       "question": "How does an app get to the internet? 🌍\nPut the steps in order.",
       "steps": [
-        { "id": "t0", "text": "✍️ Write the code" },
-        { "id": "t1", "text": "📦 Save it to GitHub" },
-        { "id": "t2", "text": "🚀 Vercel builds the app" },
-        { "id": "t3", "text": "🔗 Share the link" }
+        {
+          "id": "t0",
+          "text": "✍️ Write the code"
+        },
+        {
+          "id": "t1",
+          "text": "📦 Save it to GitHub"
+        },
+        {
+          "id": "t2",
+          "text": "🚀 Vercel builds the app"
+        },
+        {
+          "id": "t3",
+          "text": "🔗 Share the link"
+        }
       ],
-      "correctOrder": ["t0", "t1", "t2", "t3"],
+      "correctOrder": [
+        "t0",
+        "t1",
+        "t2",
+        "t3"
+      ],
       "explanation": {
         "text": "Write → Save → Build → Share. That's how every website ships, even MR Chikoo!",
         "audioUrl": "",
@@ -60,10 +91,22 @@
       "difficulty": "easy",
       "question": "Who does what? Match them!",
       "pairs": [
-        { "left": "GitHub 📦", "right": "Keeps your code safe, like a cupboard" },
-        { "left": "Vercel 🚀", "right": "Builds your app and gives it a link" },
-        { "left": "Link 🔗", "right": "The address anyone can open" },
-        { "left": "Home-screen icon 📲", "right": "Opens your app like a real phone app" }
+        {
+          "left": "GitHub 📦",
+          "right": "Keeps your code safe, like a cupboard"
+        },
+        {
+          "left": "Vercel 🚀",
+          "right": "Builds your app and gives it a link"
+        },
+        {
+          "left": "Link 🔗",
+          "right": "The address anyone can open"
+        },
+        {
+          "left": "Home-screen icon 📲",
+          "right": "Opens your app like a real phone app"
+        }
       ],
       "explanation": {
         "text": "GitHub keeps the code, Vercel builds it, the link is its address, and the icon puts it on your phone!",

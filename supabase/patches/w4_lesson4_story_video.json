@@ -1,0 +1,19 @@
+{
+  "lessonId": "les_w4u1l4",
+  "screens": {
+    "w4u1l4_s01": {
+      "tag": "UNIT 1 · LESSON 4",
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_w4u1l4/story_1.mp4",
+      "title": "Design Studio",
+      "language": "hinglish",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_w4u1l4/story_1.jpg",
+      "sheetTitle": "Design your own app",
+      "description": "Design your app: a logo, the screens and your own mockup.",
+      "continueText": {
+        "en": "Let's build!",
+        "hi": "चलो बनाते हैं!",
+        "mr": "चला, बनवूया!"
+      }
+    }
+  }
+}

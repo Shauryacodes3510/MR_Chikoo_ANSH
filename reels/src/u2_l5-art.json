@@ -1,0 +1,65 @@
+{
+  "outDir": "assets/u2_l5",
+  "jobs": {
+    "u2_l5_v2_01": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright sunlit lush forest clearing with soft glowing cyan AI holograms. ONLY ONE character: Chikoo (blue otter in red hoodie with blue drawstrings, brown backpack, dark blue headphones with blue otter icon, glowing cyan Jadoo smartwatch on wrist) smiling excitedly beside a glowing central golden orb surrounded by orbiting cyan clue rings."
+    },
+    "u2_l5_v2_02": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright sunlit forest clearing. ONLY ONE character: Chikoo (blue otter in red hoodie, brown backpack, dark blue headphones, glowing cyan Jadoo smartwatch on wrist) opening his arms beside glowing floating icons of a speech bubble, a photo frame, and a musical note orbiting a glowing question orb."
+    },
+    "u2_l5_v2_03": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright sunlit forest clearing. ONLY ONE character: Chikoo (blue otter in red hoodie, brown backpack, dark blue headphones, glowing cyan Jadoo smartwatch) laughing playfully pointing at two contrasting holographic frames: a sunny beach umbrella on the left and a snowy pine mountain on the right."
+    },
+    "u2_l5_v2_04": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright sunlit forest clearing. ONLY ONE character: Chikoo (blue otter in red hoodie, brown backpack, dark blue headphones, glowing cyan Jadoo smartwatch) giving a confident thumbs-up as glowing cyan puzzle pieces form a complete halo around a smiling AI brain hologram."
+    },
+    "u2_l5_v3_01": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright sunlit forest clearing. ONLY ONE character: Chikoo (blue otter in red hoodie, brown backpack, dark blue headphones, glowing cyan Jadoo smartwatch) smiling playfully holding a sleek glowing tablet with floating connected chat bubbles above it."
+    },
+    "u2_l5_v3_02": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright sunlit forest clearing. ONLY ONE character: Chikoo (blue otter in red hoodie, brown backpack, dark blue headphones, glowing cyan Jadoo smartwatch) tapping a glowing chat tablet as a second speech bubble glows right below the first, linked by a bright golden arrow."
+    },
+    "u2_l5_v3_03": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright sunlit forest clearing. ONLY ONE character: Chikoo (blue otter in red hoodie, brown backpack, dark blue headphones, glowing cyan Jadoo smartwatch) looking amazed as a glowing golden lightbulb pops out where two chat bubbles connect."
+    },
+    "u2_l5_v3_04": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright sunlit forest clearing. ONLY ONE character: Chikoo (blue otter in red hoodie, brown backpack, dark blue headphones, glowing cyan Jadoo smartwatch) smiling warmly as glowing puzzle pieces snap neatly together into a bright green checkmark."
+    },
+    "u2_l5_v5_01": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright sunlit forest clearing. ONLY ONE character: Chikoo (blue otter in red hoodie, brown backpack, dark blue headphones, glowing cyan Jadoo smartwatch) tilting his head curiously beside a glowing golden question mark and a coffee-cup sparkle orb."
+    },
+    "u2_l5_v5_02": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright sunlit forest clearing. ONLY ONE character: Chikoo (blue otter in red hoodie, brown backpack, dark blue headphones, glowing cyan Jadoo smartwatch) shrugging playfully between two glowing hologram bubbles: a tropical green volcano island map pin on the left, and a glowing laptop with colorful code blocks on the right."
+    },
+    "u2_l5_v5_03": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright sunlit forest clearing. ONLY ONE character: Chikoo (blue otter in red hoodie, brown backpack, dark blue headphones, glowing cyan Jadoo smartwatch) pointing happily as glowing cyan arrows highlight the right hologram bubble beside his Jadoo smartwatch."
+    },
+    "u2_l5_v5_04": {
+      "ar": "9:16",
+      "refs": ["assets/ref/fullbody.png", "assets/ref/jadoo_ref.webp"],
+      "prompt": "Vibrant 2D-3D Pixar-style kids storybook illustration, zero text. Bright sunlit forest clearing. ONLY ONE character: Chikoo (blue otter in red hoodie, brown backpack, dark blue headphones, glowing cyan Jadoo smartwatch) giving a cheerful thumbs-up surrounded by glowing cyan and gold sparkles."
+    }
+  }
+}

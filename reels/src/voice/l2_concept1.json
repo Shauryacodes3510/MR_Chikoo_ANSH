@@ -1,0 +1,18 @@
+[
+ {
+  "how": "curious, asking a fun question",
+  "say": "Par Jadoo kaam kaise karti hai? Apne AI Model se!"
+ },
+ {
+  "how": "clear and friendly, explaining",
+  "say": "AI model ek trained system hai, jo bahut saare examples se patterns seekhta hai!"
+ },
+ {
+  "how": "excited reveal",
+  "say": "Phir naya input aane par wahi seekha hua pattern use karta hai!"
+ },
+ {
+  "how": "confident and cheerful",
+  "say": "Toh yaad rakho: Examples se seekhne wala dimaag... AI Model!"
+ }
+]

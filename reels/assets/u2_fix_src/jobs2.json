@@ -1,0 +1,15 @@
+{
+  "outDir": "assets/u2_fix_dupes",
+  "jobs": {
+    "u2_l2_v4_02b": {
+      "refs": ["assets/ref/minkuu_ref.webp"],
+      "base": "assets/u2_fix_dupes/u2_l2_v4_02.jpg",
+      "prompt": "Edit the LAST image only. The small character on the right rock is wrong: it has a fox head on a blue otter body wearing a red hoodie and a backpack. Redraw it as Minkuu, a complete orange fox exactly like the first reference: orange fur body, cream chest, orange legs, big fluffy orange tail with white tip, teal scarf, NO hoodie, NO backpack, NO blue fur. Same spot, same size, smiling. Do not change anything else: keep the big blue otter with headphones, red hoodie and backpack touching the crystal wall, the cave, sparkles, lighting and art style exactly the same. No text."
+    },
+    "u2_l2_v4_03b": {
+      "refs": [],
+      "base": "assets/u2_fix_dupes/u2_l2_v4_03.jpg",
+      "prompt": "Edit this image only in the puddle. The reflections in the water are wrong: they show an extra blue otter face on the left that is not in the scene. Fix the water so it reflects only what stands above it: the one blue otter in the middle, the one orange fox on the right, and the glowing robot fairy. Remove the extra left otter reflection and show dark water and rock reflections there instead. Keep everything above the puddle exactly the same. No text."
+    }
+  }
+}

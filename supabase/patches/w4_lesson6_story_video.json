@@ -1,0 +1,19 @@
+{
+  "lessonId": "les_w4u1l6",
+  "screens": {
+    "w4u1l6_s01": {
+      "tag": "UNIT 1 · LESSON 6",
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_w4u1l6/story_1.mp4",
+      "title": "Make It Alive",
+      "language": "hinglish",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_w4u1l6/story_1.jpg",
+      "sheetTitle": "Bring the app to life",
+      "description": "Build a real Quiz App with HTML, CSS, JSON and JS. Write your own question and play it!",
+      "continueText": {
+        "en": "Let's build!",
+        "hi": "चलो बनाते हैं!",
+        "mr": "चला, बनवूया!"
+      }
+    }
+  }
+}

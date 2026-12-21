@@ -1,0 +1,19 @@
+{
+  "lessonId": "les_w4u1l9",
+  "screens": {
+    "w4u1l9_s01": {
+      "tag": "UNIT 1 · LESSON 9",
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_w4u1l9/story_1.mp4",
+      "title": "Meet the Real Tools 🤖",
+      "language": "hinglish",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_w4u1l9/story_1.jpg",
+      "sheetTitle": "Meet the real tools",
+      "description": "Chat AI vs coding agents! Boss an agent, ship with GitHub and Vercel, and catch the dangerous steps.",
+      "continueText": {
+        "en": "Let's build!",
+        "hi": "चलो बनाते हैं!",
+        "mr": "चला, बनवूया!"
+      }
+    }
+  }
+}

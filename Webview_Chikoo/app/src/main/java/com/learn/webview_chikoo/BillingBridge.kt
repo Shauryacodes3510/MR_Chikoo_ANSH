@@ -34,8 +34,15 @@ import org.json.JSONObject
  */
 class BillingBridge(
     private val activity: Activity,
-    private val webView: WebView,
+    webView: WebView,
 ) : PurchasesUpdatedListener {
+
+    /** The live WebView. MainActivity swaps in a new one after a page crash (main thread only). */
+    private var webView: WebView? = webView
+
+    fun attach(newWebView: WebView?) {
+        webView = newWebView
+    }
 
     companion object {
         const val JS_NAME = "ChikooBilling"
@@ -231,7 +238,7 @@ class BillingBridge(
 
     /** Must run on the main thread (reads webView.url). */
     private fun pageIsAllowed(): Boolean {
-        val ok = isAllowedUrl(webView.url)
+        val ok = isAllowedUrl(webView?.url)
         if (!ok) Log.w(TAG, "bridge call ignored: page is not $ALLOWED_HOST")
         return ok
     }
@@ -251,7 +258,7 @@ class BillingBridge(
                 orderId?.let { put("orderId", it) }
                 message?.let { put("message", it) }
             }
-            webView.evaluateJavascript(
+            webView?.evaluateJavascript(
                 "window.onChikooPurchase && window.onChikooPurchase($json);",
                 null,
             )

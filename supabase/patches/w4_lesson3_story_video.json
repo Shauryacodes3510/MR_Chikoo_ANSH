@@ -1,0 +1,19 @@
+{
+  "lessonId": "les_w4u1l3",
+  "screens": {
+    "w4u1l3_s01": {
+      "tag": "UNIT 1 · LESSON 3",
+      "url": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_w4u1l3/story_1.mp4",
+      "title": "Prompt Like a Pro",
+      "language": "hinglish",
+      "posterUrl": "https://wopyfbcvkingofvooett.supabase.co/storage/v1/object/public/lesson_videos/les_w4u1l3/story_1.jpg",
+      "sheetTitle": "The 5-part prompt",
+      "description": "The 5-part prompt that gets you the page you imagined.",
+      "continueText": {
+        "en": "Let's build!",
+        "hi": "चलो बनाते हैं!",
+        "mr": "चला, बनवूया!"
+      }
+    }
+  }
+}
