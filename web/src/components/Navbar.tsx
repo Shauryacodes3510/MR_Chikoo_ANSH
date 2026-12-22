@@ -31,12 +31,12 @@ export default function Navbar({ campaign = "home" }: NavbarProps) {
         <Link href="/" className="flex items-center gap-2.5 group">
           <div className="w-10 h-10 relative">
             <Image
-              src="/assets/chikoo-logo.webp"
+              src="/assets/mr-chikoo-logo.webp"
               alt="Mr Chikoo logo"
               width={40}
               height={40}
               priority
-              className="w-10 h-10 rounded-full object-contain transition-transform group-hover:scale-105"
+              className="w-10 h-10 rounded-[11px] object-contain transition-transform group-hover:scale-105"
             />
           </div>
           <span className="text-2xl font-black tracking-tight text-slate-900">

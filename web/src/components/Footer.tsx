@@ -42,11 +42,11 @@ export default function Footer({ campaign = "home" }: FooterProps) {
           <div className="flex flex-col items-start lg:col-span-1">
             <Link href="/" className="flex items-center gap-2.5 mb-6">
               <Image
-                src="/assets/chikoo-logo.webp"
+                src="/assets/mr-chikoo-logo.webp"
                 alt="Mr Chikoo logo"
                 width={40}
                 height={40}
-                className="w-10 h-10 rounded-full object-contain"
+                className="w-10 h-10 rounded-[11px] object-contain"
               />
               <span className="text-2xl font-black text-[#1E3A8A] tracking-tight">
                 {BRAND.name}

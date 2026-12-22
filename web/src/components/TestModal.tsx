@@ -506,11 +506,11 @@ export default function TestModal({
 
                 <div className="flex items-center justify-center gap-2 mb-2">
                   <Image
-                    src="/assets/chikoo-logo.webp"
+                    src="/assets/mr-chikoo-logo.webp"
                     alt=""
                     width={28}
                     height={28}
-                    className="w-7 h-7 rounded-full"
+                    className="w-7 h-7 rounded-lg"
                   />
                   <span className="text-lg font-black tracking-tight text-[#1E3A8A]">
                     Chikoo

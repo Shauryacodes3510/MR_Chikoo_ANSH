@@ -59,7 +59,7 @@ export default function OpengraphImage() {
             width={88}
             height={88}
             alt=""
-            style={{ borderRadius: 999, background: "#ffffff", marginRight: 22 }}
+            style={{ borderRadius: 24, border: "4px solid white", marginRight: 22 }}
           />
           <div style={{ fontSize: 36, color: "#BFDBFE" }}>mrchikoo.com</div>
         </div>

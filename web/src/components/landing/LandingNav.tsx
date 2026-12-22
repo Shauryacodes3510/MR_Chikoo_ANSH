@@ -34,7 +34,7 @@ export default function LandingNav() {
       <div className="flex h-14 items-center justify-between px-[4.5%] md:h-20 md:px-[5%]">
         <Link href="/" className="flex items-center gap-2 md:gap-3" aria-label="Mr Chikoo home">
           <Image
-            src="/landing/hero/chikoo-logo.webp"
+            src="/assets/mr-chikoo-logo.webp"
             alt=""
             width={56}
             height={56}

@@ -24,11 +24,11 @@ export default function HomeNav() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-2xl border border-white bg-white/90 px-3 py-2 shadow-[0_8px_24px_-12px_rgba(30,64,175,0.35)] backdrop-blur-md sm:px-5">
         <Link href="/" className="flex min-w-0 items-center gap-2.5" aria-label="Mr Chikoo home">
           <img
-            src="/assets/chikoo-logo.webp"
+            src="/assets/mr-chikoo-logo.webp"
             alt="Mr Chikoo logo"
             width={40}
             height={40}
-            className="h-10 w-10 shrink-0 rounded-full"
+            className="h-10 w-10 shrink-0 rounded-[11px]"
           />
           <span className="min-w-0 leading-tight">
             <span className="block font-heading text-lg font-extrabold text-[#0F1E4A]">Mr Chikoo</span>

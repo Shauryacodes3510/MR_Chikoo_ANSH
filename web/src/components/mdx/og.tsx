@@ -63,7 +63,7 @@ export function renderOgImage({ title, eyebrow }: { title: string; eyebrow: stri
               width={64}
               height={64}
               alt=""
-              style={{ borderRadius: 999, background: "white", marginRight: 18 }}
+              style={{ borderRadius: 18, border: "3px solid white", marginRight: 18 }}
             />
             Mr Chikoo
           </div>

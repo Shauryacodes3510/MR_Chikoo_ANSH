@@ -37,7 +37,7 @@ export default function LandingFooter() {
             <Link href="/" aria-label="Mr Chikoo home" className="group flex w-fit items-center gap-2.5 md:gap-3">
               {/* eslint-disable-next-line @next/next/no-img-element -- small, already optimised WebP */}
               <img
-                src="/landing/hero/chikoo-logo.webp"
+                src="/assets/mr-chikoo-logo.webp"
                 alt=""
                 width={256}
                 height={256}

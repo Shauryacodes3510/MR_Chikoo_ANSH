@@ -165,7 +165,7 @@ export function CertificateCard({ className = "" }: { className?: string }) {
     >
       <div className="relative rounded-[14px] border-2 border-[#F5C542] bg-white/90 px-4 pb-4 pt-3 text-center">
         <div className="flex items-center justify-center gap-1.5">
-          <img src="/assets/chikoo-logo.webp" alt="" width={18} height={18} className="h-[18px] w-[18px] rounded-full" />
+          <img src="/assets/mr-chikoo-logo.webp" alt="" width={18} height={18} className="h-[18px] w-[18px] rounded-[5px]" />
           <span className="text-[11px] font-black text-[#1E3A8A]">Mr Chikoo</span>
         </div>
         <div className="mx-auto mt-1.5 inline-block rounded-full bg-[#FDE68A] px-2.5 py-0.5 text-[8px] font-extrabold uppercase tracking-[0.18em] text-[#8A5A00]">
