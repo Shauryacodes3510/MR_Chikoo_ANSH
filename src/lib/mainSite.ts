@@ -69,6 +69,9 @@ export function goToMainSite(pathWithQuery: string): void {
   window.location.assign(`${MAIN_SITE_ORIGIN}${pathWithQuery}`);
 }
 
+/** The website's home page. `?home` shows it to logged-in students too (web/src/middleware.ts). */
+export const WEBSITE_HOME_URL = `${MAIN_SITE_ORIGIN}/?home`;
+
 /**
  * Run once at startup: a web visitor opening learn.mrchikoo.com/signup, /login or /test
  * is moved to mrchikoo.com (keeps utm/ref/name params). Returns true if redirecting.

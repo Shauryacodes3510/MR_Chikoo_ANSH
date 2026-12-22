@@ -41,7 +41,7 @@ export const LANDING_FAQS: (Faq & { id?: string })[] = [
   {
     id: "prizes",
     q: "What prizes can I win?",
-    a: "Depending on the active competition, prizes may include laptops, iPads, boAt headphones and AI subscriptions such as ChatGPT, Claude and Gamma. Prize availability, eligibility and subscription conditions may vary. Check the current competition rules for details.",
+    a: "Depending on the active competition, prizes may include MacBooks, iPads, boAt headphones and AI subscriptions such as ChatGPT, Claude and Gamma. Prize availability, eligibility and subscription conditions may vary. Check the current competition rules for details.",
   },
   {
     // TODO: link to the official Prize Rules page here once it exists.

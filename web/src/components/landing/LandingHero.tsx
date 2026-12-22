@@ -26,7 +26,7 @@ export default function LandingHero() {
         <source media="(min-width: 768px)" srcSet="/landing/hero/hero-desktop.webp" />
         <img
           src="/landing/hero/hero-mobile.webp"
-          alt="Chikoo the blue otter cheering behind the prizes: a laptop, boAt headphones, an iPad, and Claude, ChatGPT and Gamma subscriptions"
+          alt="Chikoo the blue otter cheering behind the prizes: a MacBook, boAt headphones, an iPad, and Claude, ChatGPT and Gamma subscriptions"
           fetchPriority="high"
           className="absolute inset-x-0 bottom-0 h-auto w-full max-w-none md:h-full md:object-cover md:object-[100%_30%]"
         />
@@ -34,22 +34,20 @@ export default function LandingHero() {
       {/* Phones: the banner's clouds melt into the white section below. */}
       <div className="absolute inset-x-0 bottom-0 h-[13vw] bg-gradient-to-b from-white/0 to-white md:hidden" />
 
-      <div className="relative px-[8%] pb-[99vw] pt-12 text-center md:absolute md:bottom-[9cqh] md:left-[max(5cqw,50cqw-92cqh)] md:top-0 md:flex md:flex-col md:items-start md:justify-center md:p-0 md:text-left md:[--fs:min(13.2cqh,15cqw-15.7cqh)]">
+      <div className="relative px-6 pb-[96vw] pt-11 text-center md:absolute md:bottom-[9cqh] md:left-[max(5cqw,50cqw-92cqh)] md:top-0 md:flex md:flex-col md:items-start md:justify-center md:p-0 md:text-left md:[--fs:min(13.2cqh,15cqw-15.7cqh)]">
         <p className="relative mb-[calc(var(--fs)*0.2)] hidden w-fit rounded-full bg-[#FFDB4D] px-[1.8em] py-[0.55em] text-[max(11px,calc(var(--fs)*0.23))] font-extrabold leading-none tracking-[0.01em] md:block">
           AI ADVENTURE GAME
           <Sparks className="absolute left-[calc(100%+0.4em)] top-[-0.9em] w-[2.1em]" />
         </p>
 
         <h1 className="text-[clamp(34px,10.6vw,60px)] font-extrabold leading-[1.13] tracking-[-0.045em] [-webkit-text-stroke:0.022em_currentColor] [paint-order:stroke_fill] [word-spacing:-0.1em] md:text-[length:var(--fs)] md:leading-[1.1]">
-          Play for a <br className="hidden md:block" />
-          chance <br className="md:hidden" />
-          to{" "}
+          Learn AI the <br />
           <span className="relative inline-block text-[#0030DF]">
-            win<span className="md:hidden"> big.</span>
+            fun way.
             <svg
               viewBox="0 0 240 18"
               preserveAspectRatio="none"
-              className="absolute -bottom-[0.1em] left-[3%] h-[0.17em] w-[80%] md:left-0 md:w-full"
+              className="absolute -bottom-[0.2em] left-0 h-[0.17em] w-full"
               fill="none"
               stroke="#FAC814"
               strokeWidth={10}
@@ -78,23 +76,13 @@ export default function LandingHero() {
               <path d="M3 12h18M14 5l7 7-7 7" />
             </svg>
           </a>
-
-          <p className="mt-3 text-[clamp(13px,3.7vw,20px)] font-medium md:mt-[calc(var(--fs)*0.12)] md:text-[max(12px,calc(var(--fs)*0.21))] md:leading-[1.65]">
-            <span className="md:hidden">Free entry</span>
-            <span className="hidden md:inline">Free game entry · No purchase required</span>
-            <span className="mx-2.5 md:hidden" aria-hidden="true">•</span>
-            <br className="hidden md:block" />
-            <a href="#prize-rules" className="underline decoration-1 underline-offset-4 md:text-[#0030DF] md:underline-offset-2">
-              View prize rules
-            </a>
-          </p>
         </div>
       </div>
 
       {/* Desktop: prize names on the front of the podium (its centre is 57.6% of the height from the right). */}
       <div className="absolute bottom-[4.6cqh] right-[57.6cqh] hidden translate-x-1/2 whitespace-nowrap text-center text-white md:block">
         <p className="relative text-[4.1cqh] font-extrabold leading-tight tracking-[-0.01em]">
-          Laptop · iPad · boAt headphones
+          MacBook · iPad · boAt headphones
           <Sparks className="absolute right-[calc(100%+0.7em)] top-0 w-[0.95em] -scale-x-100" />
           <Sparks className="absolute left-[calc(100%+0.7em)] top-0 w-[0.95em]" />
         </p>

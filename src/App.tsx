@@ -83,6 +83,7 @@ import { CookieCollectProvider, useCookieCollect } from './components/ui/CookieC
 const AnimationsPlayground = lazy(() => import('./components/AnimationsPlayground'));
 import { AuthProvider, useAuth } from './components/AuthProvider';
 import { isLearnHostWeb, goToMainSite, isMainHostWeb, goToLearnApp } from './lib/mainSite';
+import GoToWebsite from './components/GoToWebsite';
 import { setSharedLoggedIn } from './lib/sharedLoginCookie';
 import { hasStoredAuthSession } from './lib/authStorage';
 import { SessionProvider, useSession } from './components/SessionProvider';
@@ -3681,6 +3682,12 @@ function AppContent() {
   const inAndroidApp = isAndroidApp();
   const isLandingRoute = cleanPath === '/landing' || cleanPath === '/home';
   const shouldShowLandingPage = !inAndroidApp && (isLandingRoute || (cleanPath === '/' && !hasLocalUserCache));
+
+  // Live sites: the landing page is the website (web/), never the old in-app copy below, which now only
+  // shows on localhost and the internal preview. On learn, the two-hosts effect above moves logged-out visitors.
+  if (shouldShowLandingPage && (isMainHostWeb() || isLearnHostWeb())) {
+    return <GoToWebsite ready={isMainHostWeb() || (!isRestoringSession && !!sessionUser)} />;
+  }
 
   if (shouldShowLandingPage) {
     return (
