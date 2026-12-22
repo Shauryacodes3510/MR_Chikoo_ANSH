@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useRef, memo, useCallback } from 'react';
+import { useState, useMemo, useEffect, useLayoutEffect, useRef, memo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Module, Lesson } from '../lib/content';
 import { soundManager } from '../lib/sounds';
@@ -7,11 +7,10 @@ import ChestIcon from './ui/ChestIcon';
 import Chest3D from './ui/Chest3D';
 import FrozenLockedNode from './FrozenLockedNode';
 import EnvironmentalLockedCard from './EnvironmentalLockedCard';
-import ExternalEnvironmentLessonNode from './EnvironmentLessonNode';
-import AutoRevisionPathNode, { type ChestBiome } from './AutoRevisionPathNode';
+import AutoRevisionPathNode from './AutoRevisionPathNode';
 import { buildAutoPathNodes, getAutoNodeState } from '../lib/autoRevisionNodes';
 import { DAILY_CHALLENGES, getRequiredWorld1DailyChallenges } from '../lib/dailyChallenges';
-import { NotebookPen, Bookmark, Lock, Check, X, Star, Zap, Award, Sparkles, Trophy, ChevronRight, HelpCircle, Play, ArrowLeft, ArrowRight, ChevronDown, ChevronUp, Flame, User, Plus } from 'lucide-react';
+import { NotebookPen, Bookmark, Check, X, Star, Zap, Award, Sparkles, Trophy, ChevronRight, HelpCircle, Play, ArrowLeft, ArrowRight, ChevronDown, ChevronUp, Flame, User, Plus } from 'lucide-react';
 import { AVATARS } from '../constants';
 import ConfettiEffect from './ConfettiEffect';
 import SpaceQuestsList from './SpaceQuestsList';
@@ -20,9 +19,15 @@ import { WorldSelector } from './WorldSelector';
 import { useTranslation } from '../lib/translation/TranslationContext';
 import { biomeChannel } from '../lib/biomeChannel';
 // @ts-ignore
-import { UnitDivider, getUnitHeaderTheme } from './map/unitWorlds';
+import { getUnitHeaderTheme } from './map/unitWorlds';
+import UnitDivider from './map/UnitDivider';
+import { getUnitDividerTheme, type UnitStatus } from '../lib/unitThemes';
 import ChikooEntryButton from './ChikooEntryButton';
-import { getBiomeImage, getBiomeImagesArray, getModuleBiomeImage, preloadNextBiomes, PUBLIC_BIOME_FALLBACKS, getUnitChikooImage, ALL_BIOME_IMAGES } from '../lib/biomeImages';
+import { getUnitChikooImage } from '../lib/biomeImages';
+import { getUnitBackground, getUnitLessonColor, MAP_BASE_COLOR, type ChikooBand } from '../lib/unitBackgrounds';
+import { UnitBackgrounds, type UnitBox } from './map/UnitBackgrounds';
+import MapLessonNode from './map/MapLessonNode';
+import { getNodeOffsets, getNodeY, getPathD, getPathHeight, COMING_SOON_TEASER, DIVIDER_MARGIN, FIRST_DIVIDER_MARGIN_TOP, UNIT_DIVIDER_HEIGHT } from './map/mapLayout';
 import { prefetchLesson, whenIdle } from '../lib/lessonPrefetch';
 import { getActiveLessonIdx } from '../lib/lessonProgress';
 import TopStatusBar from './TopStatusBar';
@@ -168,14 +173,6 @@ const TypewriterText = memo(function TypewriterText({ text, speed = 35, delay = 
   );
 });
 
-const BIOME_COLORS = [
-  { r: 120, g: 160, b: 60, a: 0.4 },  // Unit 1: jungle river (green)
-  { r: 120, g: 80, b: 50, a: 0.4 },   // Unit 2: crystal cave (warm brown)
-  { r: 150, g: 150, b: 50, a: 0.4 },  // Unit 3: sunny forest trail (olive)
-  { r: 60, g: 40, b: 150, a: 0.4 },   // Unit 4: AI galaxy (purple)
-  { r: 224, g: 231, b: 255, a: 0.4 }  // Space (Purple / Indigo)
-];
-
 const getLessonIconEmoji = (moduleIdx: number, title: string) => {
   const lowerTitle = title.toLowerCase();
   if (lowerTitle.includes('code') || lowerTitle.includes('program') || lowerTitle.includes('loop')) return '⚡';
@@ -187,38 +184,6 @@ const getLessonIconEmoji = (moduleIdx: number, title: string) => {
   // Fallback on module index:
   const emojis = ['❄️', '🌱', '📐', '🐙', '🚀'];
   return emojis[moduleIdx % emojis.length] || '📝';
-};
-
-/**
- * Picks the treasure-chest decoration theme for a unit so the chest matches its biome background.
- * 1) explicit module metadata (`chest_theme` / `biome`), 2) keywords in the unit title,
- * 3) the biome artwork the unit actually shows, 4) the default biome order (by index).
- */
-const getUnitChestBiome = (module: Module | undefined, moduleIdx: number): ChestBiome => {
-  const valid: ChestBiome[] = ['snow', 'jungle', 'space', 'rocks', 'default'];
-  const meta = (module as any)?.metadata;
-  const metaTheme = typeof meta === 'object' && meta ? (meta.chest_theme || meta.biome) : undefined;
-  if (typeof metaTheme === 'string' && valid.includes(metaTheme as ChestBiome)) return metaTheme as ChestBiome;
-
-  const title = `${module?.title || ''}`.toLowerCase();
-  if (/\b(snow\w*|ice|icy|frost\w*|winter|glacier\w*|arctic|freez\w*)\b/.test(title)) return 'snow';
-  if (/\b(space|stars?|planets?|galax\w*|cosmic|orbit\w*|rockets?|moon)\b/.test(title)) return 'space';
-  if (/\b(jungle|forest\w*|plants?|leaf|leaves|garden\w*|trees?|bush\w*|nature)\b/.test(title)) return 'jungle';
-  if (/\b(rocks?|rocky|stones?|desert|canyon|caves?|mountains?)\b/.test(title)) return 'rocks';
-
-  const img = getModuleBiomeImage(module, moduleIdx);
-  if (img.includes('unit1_jungle_river') || img.includes('unit3_forest_trail')) return 'jungle';
-  if (img.includes('unit2_cave')) return 'rocks';
-  if (img.includes('unit4_ai_galaxy')) return 'space';
-  if (img.includes('intro_bg') || img.includes('bg1.webp') || img.includes('unit6_bg_image')) return 'snow';
-  if (img.includes('unit2-bg-image')) return 'jungle';
-  if (img.includes('Sunny-Forest-Trail')) return 'rocks';
-  if (img.includes('ab144f31')) return 'space';
-  if (img.includes('e3b04314')) return 'default';
-
-  // Same order as ALL_BIOME_IMAGES: jungle river, cave, forest trail, space, sky castles, teal snow.
-  const byIndex: ChestBiome[] = ['jungle', 'rocks', 'jungle', 'space', 'default', 'snow'];
-  return byIndex[Math.abs(moduleIdx) % byIndex.length];
 };
 
 const getContrastBadgeClass =(badgeBg: string) => {
@@ -239,117 +204,6 @@ const getContrastBadgeClass =(badgeBg: string) => {
     .replace('border-blue-500/30', 'border-blue-200/50')
     .replace('border-amber-500/30', 'border-amber-200/50');
 };
-
-interface LazyBiomeBackgroundProps {
-  idx: number;
-  layout: { top: number; height: number };
-  modulesCount: number;
-  customImage?: string;
-}
-
-/** Overlap between stacked copies of a biome image, as a % of the column width (~20-25% of the art's height). */
-const BIOME_TILE_OVERLAP = 45;
-/** Fade-in through the top 20% of a stacked copy (always fits inside the overlap for 1.7-2.2 tall art). */
-const BIOME_TILE_FADE = 'linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 20%)';
-
-/** Scene art (public/unit_bgs, 2:3) overlaps ~9% of its height, fading in across that whole strip. */
-const SCENE_TILE_OVERLAP = 14;
-const SCENE_TILE_FADE = 'linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 9%)';
-
-const LazyBiomeBackground = memo(function LazyBiomeBackground({
-  idx,
-  layout,
-  modulesCount,
-  customImage,
-}: LazyBiomeBackgroundProps) {
-  const img = customImage || getBiomeImage(idx);
-  if (!img) return null;
-
-  // Overlapping blending regions so biomes blend seamlessly into each other
-  const baseTop = layout.top;
-  const baseHeight = layout.height;
-  const blendHeight = 100;
-  const isFirst = idx === 0;
-  const isLast = idx === modulesCount - 1;
-
-  // Unit 1 (idx === 0) starts from the very top of the world container (top: 0) so the entire upper area is fully covered
-  const top = isFirst ? 0 : Math.max(0, baseTop - blendHeight);
-  const bottom = isLast ? undefined : baseTop + baseHeight + blendHeight;
-  const height = isLast ? undefined : Math.max(140, (bottom ?? 0) - top);
-
-  // How many width-fitted copies of the art are needed to fill this unit's box (extra copies are
-  // clipped by overflow-hidden). Conservative: assumes a narrow 320px column and a squat 1.7:1 art.
-  const MIN_COL_W = 320;
-  const isSceneArt = img.includes('/unit_bgs/');
-  const copyH = MIN_COL_W * (isSceneArt ? 1.45 : 1.7);
-  const stepH = copyH - MIN_COL_W * ((isSceneArt ? SCENE_TILE_OVERLAP : BIOME_TILE_OVERLAP) / 100);
-  const boxH = height ?? baseHeight + blendHeight + 400;
-  const copies = Math.min(6, 1 + Math.ceil(Math.max(0, boxH - copyH) / stepH));
-
-  // Vertical mask gradient for cross-fading edges between adjacent biomes
-  let maskGradient = 'none';
-  if (idx > 0 && idx < modulesCount - 1) {
-    maskGradient = `linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,1) ${blendHeight}px, rgba(0,0,0,1) calc(100% - ${blendHeight}px), rgba(0,0,0,0) 100%)`;
-  } else if (idx > 0) {
-    maskGradient = `linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,1) ${blendHeight}px)`;
-  } else if (idx < modulesCount - 1) {
-    maskGradient = `linear-gradient(to bottom, rgba(0,0,0,1) calc(100% - ${blendHeight}px), rgba(0,0,0,0) 100%)`;
-  }
-
-  return (
-    <div
-      className="absolute left-0 right-0 overflow-hidden pointer-events-none select-none z-0 opacity-65"
-      style={{
-        top: `${top}px`,
-        ...(isLast ? { bottom: 0 } : { height: `${height}px` }),
-        maskImage: maskGradient,
-        WebkitMaskImage: maskGradient,
-        contain: 'paint'
-      }}
-    >
-      {/*
-        Sized by WIDTH (w-full / h-auto) so the whole width of the portrait (~369x800) artwork is
-        always visible at its natural scale. `object-cover` on this tall, narrow box used to scale
-        the art up by height, zooming in and cropping the sides (characters, scenery).
-        When the unit is taller than one copy of the art, extra copies are stacked below; each one
-        overlaps the previous by BIOME_TILE_OVERLAP (a % of the width, since vertical margins in %
-        resolve against the width) and fades in through its top edge, so there's no hard seam.
-      */}
-      <div className="flex flex-col w-full">
-        {Array.from({ length: copies }, (_, copyIdx) => (
-          <img
-            key={copyIdx}
-            src={img}
-            alt={copyIdx === 0 ? `Unit ${idx + 1} Biome` : ''}
-            aria-hidden={copyIdx === 0 ? undefined : true}
-            className="block w-full h-auto shrink-0 opacity-95 pointer-events-none select-none"
-            decoding="async"
-            loading="eager"
-            draggable={false}
-            style={{
-              transform: 'translateZ(0)',
-              ...(copyIdx > 0
-                ? {
-                    // Scene art (Chikoo in opposite corners) only overlaps a thin path strip so the
-                    // next copy never fades over the Chikoo near the bottom of the previous one.
-                    marginTop: `-${isSceneArt ? SCENE_TILE_OVERLAP : BIOME_TILE_OVERLAP}%`,
-                    maskImage: isSceneArt ? SCENE_TILE_FADE : BIOME_TILE_FADE,
-                    WebkitMaskImage: isSceneArt ? SCENE_TILE_FADE : BIOME_TILE_FADE,
-                  }
-                : null),
-            }}
-            onError={(e) => {
-              const fallback = PUBLIC_BIOME_FALLBACKS[idx % 6] || ALL_BIOME_IMAGES[idx % 6] || '/bg_image.webp';
-              if (e.currentTarget.src !== fallback) {
-                e.currentTarget.src = fallback;
-              }
-            }}
-          />
-        ))}
-      </div>
-    </div>
-  );
-});
 
 interface UnitTheme {
   border: string;
@@ -414,36 +268,6 @@ const UNIT_THEMES: UnitTheme[] = [
     dividerGradient: "via-amber-500/35",
   },
 ];
-
-const generatePathD = (count: number, yCoords: number[], moduleIdx: number = 0) => {
-  let pathD = "";
-  if (moduleIdx === 0) {
-    const startOffset = yCoords[0] || 8;
-    // Start exactly beneath the wooden post at y = 8, and make a curvy path to the first lesson node at y = startOffset
-    pathD = `M 150 8 C 190 ${8 + (startOffset - 8) * 0.35}, 110 ${8 + (startOffset - 8) * 0.65}, 150 ${startOffset}`;
-  } else {
-    const startPt = {
-      x: 150 + 70 * Math.sin(0),
-      y: yCoords[0] || 95
-    };
-    pathD = `M ${startPt.x} ${startPt.y}`;
-  }
-  
-  for (let i = 0; i < count - 1; i++) {
-    const angle0 = (i * Math.PI) / 2;
-    const angle1 = ((i + 1) * Math.PI) / 2;
-    const x0 = 150 + 70 * Math.sin(angle0);
-    const y0 = yCoords[i];
-    const x1 = 150 + 70 * Math.sin(angle1);
-    const y1 = yCoords[i + 1];
-    
-    const currentGap = y1 - y0;
-    const halfGapI = currentGap / 2;
-    
-    pathD += ` C ${x0} ${y0 + halfGapI}, ${x1} ${y1 - halfGapI}, ${x1} ${y1}`;
-  }
-  return pathD;
-};
 
 const getBiomeTheme = (biomeIdx: number, state: 'active' | 'completed' | 'locked') => {
   const actualBiomeIdx = biomeIdx % 5;
@@ -718,64 +542,12 @@ const renderParticles = (biomeIdx: number, isActive: boolean, isHovered: boolean
   }
 };
 
-interface EnvironmentLessonNodeProps {
-  lesson: Lesson;
-  moduleIdx: number;
-  lessonIdx: number;
-  globalIdx: number;
-  isLessonCompleted: boolean;
-  isActiveLesson: boolean;
-  isLocked: boolean;
-  bookmarkedLessons: string[];
-  onLessonSelect: (lessonId: string) => void;
-  shakeNodeIndex: number | null;
-  setShakeNodeIndex: (idx: number | null) => void;
-  resolvedActiveIdx: number;
-  customChestUrl?: string;
-}
+/** A unit still being built: flagged in its metadata and without lessons. */
+const isComingSoonUnit = (module: Module) => !module.lessons?.length && !!(module as any).metadata?.comingSoon;
 
-const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
-  lesson,
-  moduleIdx,
-  lessonIdx,
-  globalIdx,
-  isLessonCompleted,
-  isActiveLesson,
-  isLocked,
-  bookmarkedLessons,
-  onLessonSelect,
-  shakeNodeIndex,
-  setShakeNodeIndex,
-  resolvedActiveIdx,
-  customChestUrl,
-}: EnvironmentLessonNodeProps) {
-  const isShaking = shakeNodeIndex === globalIdx;
-  return (
-    <div className={isShaking ? 'animate-shake' : ''}>
-      <ExternalEnvironmentLessonNode
-        biomeIdx={moduleIdx}
-        state={isLocked ? 'locked' : isLessonCompleted ? 'completed' : 'active'}
-        size="md"
-        isChest={lesson.isChest}
-        isChallenge={lesson.isChallenge}
-        isBonus={lesson.isBonus}
-        bookmarked={bookmarkedLessons.includes(lesson.id)}
-        difficulty={lesson.difficulty}
-        chestIconUrl={customChestUrl || (lesson as any).chest_image_url || (lesson as any).chestImageUrl || (lesson as any).chest_icon_url || (lesson as any).chestIconUrl}
-        onClick={() => {
-          if (isLocked) {
-            soundManager.play('pop');
-            setShakeNodeIndex(globalIdx);
-            setTimeout(() => setShakeNodeIndex(null), 500);
-          } else {
-            soundManager.play('click');
-            onLessonSelect(lesson.id);
-          }
-        }}
-      />
-    </div>
-  );
-});
+const NO_BANDS: ReadonlyArray<ChikooBand> = [];
+/** Space under the last unit: the section's pb-6 plus the map's pb-28. */
+const MAP_BOTTOM_SPACE = 136;
 
 interface HomeWindingSectionProps {
   module: Module;
@@ -785,7 +557,12 @@ interface HomeWindingSectionProps {
   resolvedActiveIdx: number;
   bookmarkedLessons: string[];
   puzzlePacks: PuzzlePack[];
-  isMobile: boolean;
+  mapWidth: number;
+  /** The unit's background box and where its Chikoo stands, so no button covers him. */
+  boxHeight: number;
+  pathTop: number;
+  chikooBands: ReadonlyArray<ChikooBand>;
+  chikooClear: number;
   onLessonSelect: (lessonId: string) => void;
   shakeNodeIndex: number | null;
   setShakeNodeIndex: (idx: number | null) => void;
@@ -800,7 +577,11 @@ const HomeWindingSection = memo(function HomeWindingSection({
   resolvedActiveIdx,
   bookmarkedLessons,
   puzzlePacks,
-  isMobile,
+  mapWidth,
+  boxHeight,
+  pathTop,
+  chikooBands,
+  chikooClear,
   onLessonSelect,
   shakeNodeIndex,
   setShakeNodeIndex,
@@ -810,90 +591,35 @@ const HomeWindingSection = memo(function HomeWindingSection({
   // order as before; units with admin-configured adventure nodes get their lessons only).
   const pathItems = useMemo(() => buildAutoPathNodes(module), [module]);
   const completedSet = useMemo(() => new Set(completedLessons), [completedLessons]);
-  const chestBiome = useMemo(() => getUnitChestBiome(module, moduleIdx), [module, moduleIdx]);
+  const lessonColor = getUnitLessonColor(moduleIdx);
 
   const numLessons = pathItems.length; // path slots (lessons + revision nodes)
-  const START_OFFSET = moduleIdx === 0 ? 55 : 45;
-  const VERTICAL_GAP = isMobile ? 73 : 93;
-  // A revision node carries a small label under it, so give the next slot a little more room.
-  const AFTER_REVISION_EXTRA = 26;
-
-  const lessonYCoords = useMemo(() => {
-    const coords: number[] = [];
-    let currentY = START_OFFSET;
-    coords.push(currentY);
-    for (let i = 1; i < numLessons; i++) {
-      const prev = pathItems[i - 1];
-      const cur = pathItems[i];
-      let gap = VERTICAL_GAP;
-      if (prev?.kind !== 'lesson') {
-        gap += AFTER_REVISION_EXTRA;
-        // Leave room for the "START NOW" bubble when the lesson below a revision node is the current one.
-        if (cur?.kind === 'lesson' && startIdx + cur.lessonIdx === resolvedActiveIdx) gap += 18;
-      }
-      currentY += gap;
-      coords.push(currentY);
-    }
-    return coords;
-  }, [numLessons, pathItems, START_OFFSET, VERTICAL_GAP, startIdx, resolvedActiveIdx]);
-
-  const pathD = useMemo(() => {
-    if (numLessons === 0) return "";
-    const startX = 150 + 55 * Math.sin(0);
-    let d = `M ${startX} ${lessonYCoords[0]}`;
-    for (let i = 0; i < numLessons - 1; i++) {
-      const angle0 = (i * Math.PI) / 2;
-      const angle1 = ((i + 1) * Math.PI) / 2;
-      const x0 = 150 + 55 * Math.sin(angle0);
-      const y0 = lessonYCoords[i];
-      const x1 = 150 + 55 * Math.sin(angle1);
-      const y1 = lessonYCoords[i + 1];
-      
-      const currentGap = y1 - y0;
-      const halfGapI = currentGap / 2;
-      
-      d += ` C ${x0} ${y0 + halfGapI}, ${x1} ${y1 - halfGapI}, ${x1} ${y1}`;
-    }
-    return d;
-  }, [numLessons, lessonYCoords]);
-
-  const totalHeight = useMemo(() => {
-    return numLessons > 0 ? lessonYCoords[numLessons - 1] + 55 : 70;
-  }, [numLessons, lessonYCoords]);
+  const offsets = useMemo(
+    () => getNodeOffsets(numLessons, mapWidth, { height: boxHeight, pathTop, bands: chikooBands, clear: chikooClear }),
+    [numLessons, mapWidth, boxHeight, pathTop, chikooBands, chikooClear]
+  );
+  const pathD = useMemo(() => getPathD(offsets), [offsets]);
 
   return (
     <div 
-      className="relative w-[300px] mx-auto overflow-visible select-none pb-2"
-      style={{ 
-        height: `${totalHeight}px`, 
-        contain: 'layout paint'
-      }}
+      className="relative w-full overflow-visible select-none"
+      style={{ height: `${getPathHeight(numLessons)}px` }}
     >
-      {/* Subtle, thin dashed path line to visually reinforce the zig-zag progression rhythm */}
+      {/* Dotted path between the buttons, drawn from the map's centre line */}
       {pathD && (
-        <svg 
-          className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-visible"
+        <svg
+          className="absolute top-0 left-1/2 w-px h-full pointer-events-none overflow-visible"
           style={{ zIndex: 1 }}
+          aria-hidden
         >
-          <path 
-            d={pathD} 
-            style={{ 
-              strokeDasharray: '6 6', 
-              stroke: 'rgba(148, 163, 184, 0.85)', 
-              strokeWidth: 2.2, 
-              strokeLinecap: 'round', 
-              fill: 'none'
-            }}
-          />
+          <path d={pathD} fill="none" stroke="#fff" strokeOpacity={0.4} strokeWidth={3} strokeLinecap="round" strokeDasharray="0.1 10" />
         </svg>
       )}
 
       {/* Lesson Nodes & Label Cards perfectly aligned to coordinates */}
       {pathItems.map((item, slotIdx) => {
-        // Smooth flowing S-curve so the eye naturally follows progression
-        const angle = (slotIdx * Math.PI) / 2;
-        const x = 150 + 55 * Math.sin(angle);
-        const y = lessonYCoords[slotIdx];
+        const left = `calc(50% + ${offsets[slotIdx]}px)`;
+        const y = getNodeY(slotIdx);
 
         if (item.kind !== 'lesson') {
           // The "START NOW" bubble of the lesson right below would cover this node's label.
@@ -906,7 +632,7 @@ const HomeWindingSection = memo(function HomeWindingSection({
               key={`auto-${item.id}-${slotIdx}`}
               style={{
                 position: 'absolute',
-                left: `${x}px`,
+                left,
                 top: `${y}px`,
                 transform: 'translate(-50%, -50%)',
                 zIndex: 30,
@@ -922,7 +648,6 @@ const HomeWindingSection = memo(function HomeWindingSection({
                 lessonsCovered={item.coveredLessonIds.length}
                 onOpen={onLessonSelect}
                 showLabel={!nextIsActiveLesson}
-                biome={chestBiome}
               />
             </div>
           );
@@ -949,7 +674,7 @@ const HomeWindingSection = memo(function HomeWindingSection({
               onPointerDown={isLocked ? undefined : () => prefetchLesson(lesson)}
               style={{
                 position: 'absolute',
-                left: `${x}px`,
+                left,
                 top: `${y}px`,
                 transform: 'translate(-50%, -50%)',
                 zIndex: isActiveLesson ? 50 : 20,
@@ -958,51 +683,34 @@ const HomeWindingSection = memo(function HomeWindingSection({
               {/* Current Lesson Floating Speech Bubble Pointer */}
               {isActiveLesson && !isLessonCompleted && !isLocked && (
                 <div
-                  className="absolute bottom-[48px] sm:bottom-[52px] left-1/2 -translate-x-1/2 whitespace-nowrap z-50 pointer-events-none flex flex-col items-center animate-float-bubble"
+                  className="absolute bottom-[calc(100%+7px)] left-1/2 -translate-x-1/2 whitespace-nowrap z-50 pointer-events-none px-3 py-1.5 rounded-full bg-white font-display font-black text-slate-900 uppercase text-[11px] tracking-wider leading-none"
                 >
-                  <div 
-                    className="relative px-3.5 py-1.5 rounded-2xl flex items-center gap-1.5 border border-emerald-400/70 backdrop-blur-md"
-                    style={{
-                      background: 'linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(236, 253, 245, 0.94))',
-                      boxShadow: '0 8px 20px rgba(16, 185, 129, 0.22), inset 0 1px 2px rgba(255, 255, 255, 0.95)',
-                    }}
-                  >
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping inline-block shrink-0" />
-                    <span className="font-display font-black text-emerald-800 uppercase text-[11px] sm:text-[12px] tracking-wider block text-center leading-none">
-                      START NOW
-                    </span>
-                    {/* Tail pointer of speech bubble */}
-                    <div 
-                      className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rotate-45 border-r border-b border-emerald-400/70"
-                      style={{
-                        background: 'rgba(236, 253, 245, 0.94)',
-                      }}
-                    />
-                  </div>
-
-                  {/* Subtle pointer indicator connecting bubble to lesson node */}
-                  <div
-                    className="mt-1 text-emerald-600 text-[10px] font-black leading-none opacity-80"
-                  >
-                    ▼
-                  </div>
+                  START NOW
+                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rotate-45 bg-white" />
                 </div>
               )}
-              <EnvironmentLessonNode
-                lesson={lesson}
-                moduleIdx={moduleIdx}
-                lessonIdx={lessonIdx}
-                globalIdx={globalIdx}
-                isLessonCompleted={isLessonCompleted}
-                isActiveLesson={isActiveLesson}
-                isLocked={isLocked}
-                bookmarkedLessons={bookmarkedLessons}
-                onLessonSelect={onLessonSelect}
-                shakeNodeIndex={shakeNodeIndex}
-                setShakeNodeIndex={setShakeNodeIndex}
-                resolvedActiveIdx={resolvedActiveIdx}
-                customChestUrl={customChestUrl}
-              />
+              <div className={shakeNodeIndex === globalIdx ? 'animate-shake' : ''}>
+                <MapLessonNode
+                  state={isLessonCompleted ? 'completed' : isLocked ? 'locked' : isActiveLesson ? 'current' : 'unlocked'}
+                  color={lessonColor}
+                  title={lesson.title}
+                  isChest={lesson.isChest}
+                  isChallenge={lesson.isChallenge}
+                  isBonus={lesson.isBonus}
+                  bookmarked={bookmarkedLessons.includes(lesson.id)}
+                  chestIconUrl={customChestUrl || (lesson as any).chest_image_url || (lesson as any).chestImageUrl || (lesson as any).chest_icon_url || (lesson as any).chestIconUrl}
+                  onClick={() => {
+                    if (isLocked) {
+                      soundManager.play('pop');
+                      setShakeNodeIndex(globalIdx);
+                      setTimeout(() => setShakeNodeIndex(null), 500);
+                    } else {
+                      soundManager.play('click');
+                      onLessonSelect(lesson.id);
+                    }
+                  }}
+                />
+              </div>
             </div>
           </div>
         );
@@ -1138,14 +846,6 @@ function ChikooHomescreen({
     return Math.max(0, idx);
   }, [modules, completedLessons]);
 
-  // Smart preloading: prefetch next biome background silently when idle (3s delay)
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      preloadNextBiomes();
-    }, 3000);
-    return () => clearTimeout(timer);
-  }, []);
-
   // Background prefetch of the current ("START NOW") lesson: its full content (shared promise cache
   // in curriculumLoader), first-screen images + narration, and the LessonSession chunk, so the tap
   // opens it almost instantly. Runs in idle time once the path is on screen.
@@ -1227,6 +927,11 @@ function ChikooHomescreen({
   }, [currentActiveModuleIdx]);
   const [isDossierCollapsed, setIsDossierCollapsed] = useState(false);
   const [visibleModuleIdx, setVisibleModuleIdx] = useState<number>(0);
+  /** Always the current state value, so the scroll handler can skip same-value updates. */
+  const visibleModuleIdxRef = useRef(0);
+  useEffect(() => {
+    visibleModuleIdxRef.current = visibleModuleIdx;
+  }, [visibleModuleIdx]);
   const [isHomeNotesOpen, setIsHomeNotesOpen] = useState(false);
   const visibleUnitNotes = useMemo(
     () => findUnitNotes(selectedWorldModules[visibleModuleIdx]),
@@ -1368,21 +1073,17 @@ function ChikooHomescreen({
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const cachedOffsetsRef = useRef<{ index: number; top: number; height: number }[]>([]);
   const bgContainerRef = useRef<HTMLDivElement>(null);
-  const blendedColorRef = useRef<string>('rgba(224, 242, 254, 0.4)');
+  const lastOpacitiesKeyRef = useRef('');
+  const [mapWidth, setMapWidth] = useState(() => Math.min(window.innerWidth, 430));
 
   const computeInitialLayouts = useCallback((mods: Module[]) => {
-    let accTop = isMobile ? 196 : 248;
-    const verticalGap = isMobile ? 73 : 93;
+    let accTop = isMobile ? 158 : 190;
     return mods.map((m, mIdx) => {
-      const startOffset = mIdx === 0 ? 55 : 45;
       // Path slots = lessons + auto revision nodes (re-measured from the DOM right after mount)
-      const numLessons = buildAutoPathNodes(m).length;
-      const windingH = numLessons > 0 ? (startOffset + (numLessons - 1) * verticalGap + 55) : 70;
-      const separatorH = 0;
-      const totalH = separatorH + windingH + 8;
+      const height = UNIT_DIVIDER_HEIGHT + getPathHeight(buildAutoPathNodes(m).length);
       const top = accTop;
-      accTop += totalH;
-      return { index: mIdx, top, height: totalH };
+      accTop += height + 8;
+      return { index: mIdx, top, height };
     });
   }, [isMobile]);
 
@@ -1417,36 +1118,72 @@ function ChikooHomescreen({
 
     offsets.sort((a, b) => a.index - b.index);
     if (offsets.length > 0) {
-      setUnitLayouts(offsets);
+      const isSame = (prev: typeof offsets) => prev.length === offsets.length
+        && prev.every((p, i) => p.top === offsets[i].top && p.height === offsets[i].height);
+      setUnitLayouts(prev => (isSame(prev) ? prev : offsets));
     }
+    setMapWidth(el.clientWidth);
     return offsets;
   }, []);
 
+  // Measured before the first paint, so backgrounds and buttons never jump into place.
+  useLayoutEffect(() => {
+    cachedOffsetsRef.current = measureModuleOffsets();
+  }, [selectedWorldModules, isMobile, measureModuleOffsets]);
+
+  // One background box per unit. Each runs down to the start of the next unit, so there are no gaps.
+  const unitBoxes = useMemo<Array<UnitBox & { pathTop: number }>>(() => selectedWorldModules.map((mod, idx) => {
+    const layout = unitLayouts[idx] || { top: 0, height: 600 };
+    const top = idx === 0 ? 0 : layout.top;
+    const next = unitLayouts[idx + 1];
+    const bottom = next ? next.top : layout.top + layout.height + MAP_BOTTOM_SPACE;
+    const height = Math.max(200, bottom - top);
+    const slots = buildAutoPathNodes(mod).length;
+    return {
+      key: `${mod?.id || 'mod'}-${idx}`,
+      top,
+      height,
+      art: getUnitBackground(mod, idx, mapWidth, height),
+      fadeOut: !next && isComingSoonUnit(mod),
+      pathTop: layout.top - top + layout.height - getPathHeight(slots),
+    };
+  }), [selectedWorldModules, unitLayouts, mapWidth]);
+
+  // Lesson nodes are the main scroll cost, so units that are off
+  // screen skip rendering (content-visibility). Every unit is drawn once first, so the browser remembers
+  // its real height and the scroll length and measured unit offsets stay exact.
+  // Keyed on content, not array identity, so an ordinary re-render never restarts it. New units (another
+  // world, more lessons) start fully drawn: a skipped unit would be measured with the old unit's height.
+  const unitsKey = selectedWorldModules.map(m => `${m.id}:${(m.lessons || []).length}`).join('|');
+  const [drawnUnitsKey, setDrawnUnitsKey] = useState('');
+  const skipOffscreenUnits = drawnUnitsKey === unitsKey;
   useEffect(() => {
-    setUnitLayouts(computeInitialLayouts(selectedWorldModules));
-    const timer = setTimeout(() => {
-      cachedOffsetsRef.current = measureModuleOffsets();
-    }, 60);
+    const timer = setTimeout(() => setDrawnUnitsKey(unitsKey), 600);
     return () => clearTimeout(timer);
-  }, [selectedWorldModules, computeInitialLayouts, measureModuleOffsets]);
+  }, [unitsKey]);
 
   useEffect(() => {
-    if (!scrollContainerRef.current) return;
+    const el = scrollContainerRef.current;
+    if (!el) return;
     const ro = new ResizeObserver(() => {
       cachedOffsetsRef.current = measureModuleOffsets();
     });
-    ro.observe(scrollContainerRef.current);
+    ro.observe(el);
+    // Also when a unit itself grows or shrinks (e.g. a long title wraps once the font is in).
+    el.querySelectorAll('[data-module-index]').forEach(unit => ro.observe(unit));
     return () => ro.disconnect();
-  }, [measureModuleOffsets]);
+  }, [measureModuleOffsets, unitsKey]);
 
   useEffect(() => {
-    let rafId: number | null = null;
+    let timerId: number | null = null;
 
+    // Which unit is on screen + ambient sound volumes. A few times a second is plenty for both, so this
+    // stays out of the way of the scroll frames themselves.
     const handleScroll = () => {
-      if (rafId !== null) return;
+      if (timerId !== null) return;
 
-      rafId = requestAnimationFrame(() => {
-        rafId = null;
+      timerId = window.setTimeout(() => {
+        timerId = null;
         if (!scrollContainerRef.current) return;
         const el = scrollContainerRef.current;
         const st = el.scrollTop;
@@ -1486,7 +1223,10 @@ function ChikooHomescreen({
           }
         }
 
-        setVisibleModuleIdx((prev) => (prev !== activeIndex ? activeIndex : prev));
+        // Only touch state when the unit really changes: a same-value update can still re-render the map.
+        if (visibleModuleIdxRef.current !== activeIndex) {
+          setVisibleModuleIdx(activeIndex);
+        }
 
         const opacities = new Array(N).fill(0);
         if (inTransition) {
@@ -1516,23 +1256,12 @@ function ChikooHomescreen({
           soundManager.updateUnit3Ambient(true, u3Proximity);
         }
 
-        const currentBiomeColor = BIOME_COLORS[activeIndex % BIOME_COLORS.length] || BIOME_COLORS[0];
-        const nextBiomeColor = BIOME_COLORS[(activeIndex + 1) % BIOME_COLORS.length] || BIOME_COLORS[0];
-
-        const r = Math.round(currentBiomeColor.r * (1 - transitionRatio) + nextBiomeColor.r * transitionRatio);
-        const g = Math.round(currentBiomeColor.g * (1 - transitionRatio) + nextBiomeColor.g * transitionRatio);
-        const b = Math.round(currentBiomeColor.b * (1 - transitionRatio) + nextBiomeColor.b * transitionRatio);
-        const a = (currentBiomeColor.a * (1 - transitionRatio) + nextBiomeColor.a * transitionRatio).toFixed(2);
-
-        const newColor = `rgba(${r}, ${g}, ${b}, ${a})`;
-        if (newColor !== blendedColorRef.current) {
-          blendedColorRef.current = newColor;
-          if (bgContainerRef.current) {
-            bgContainerRef.current.style.backgroundColor = newColor;
-          }
-          biomeChannel.emit(opacities, newColor);
+        const opacitiesKey = opacities.join();
+        if (opacitiesKey !== lastOpacitiesKeyRef.current) {
+          lastOpacitiesKeyRef.current = opacitiesKey;
+          biomeChannel.emit(opacities);
         }
-      });
+      }, 100);
     };
 
     const handleResize = () => {
@@ -1548,7 +1277,7 @@ function ChikooHomescreen({
       handleScroll();
     }
     return () => {
-      if (rafId !== null) cancelAnimationFrame(rafId);
+      if (timerId !== null) window.clearTimeout(timerId);
       if (el) el.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);
     };
@@ -1674,9 +1403,7 @@ function ChikooHomescreen({
           id="tour-welcome"
           className="w-[calc(100%-20px)] max-w-lg rounded-[20px] flex items-stretch select-none overflow-visible min-h-[80px] mt-[68px] mx-auto relative group transition-all duration-300 pointer-events-auto"
           style={{
-            background: theme.bg,
-            backdropFilter: 'blur(28px) saturate(160%)',
-            WebkitBackdropFilter: 'blur(28px) saturate(160%)',
+            background: `${theme.bg}, ${MAP_BASE_COLOR}`, // solid, so the path never shows through
             border: theme.border,
             boxShadow: theme.shadow,
           }}
@@ -1756,29 +1483,9 @@ function ChikooHomescreen({
         <div className="relative min-h-full w-full pb-28 pt-[158px] sm:pt-[190px] isolate">
           {/* DYNAMIC BIOME BACKGROUND SYSTEM */}
           {/* Independent solid world backdrop layer: ensures 100% identical artwork in both light & dark themes */}
-          <div className="absolute inset-0 bg-white dark:bg-[#191919] pointer-events-none -z-10" />
-          <div 
-            ref={bgContainerRef}
-            className="absolute inset-0 pointer-events-none z-0 overflow-hidden"
-            style={{ 
-              backgroundColor: blendedColorRef.current,
-              transition: 'background-color 0.5s ease-out',
-            }}
-          >
-            {/* Seamless, per-unit positioned biome backgrounds */}
-            {selectedWorldModules.map((mod, idx) => {
-              const layout = unitLayouts[idx] || { index: idx, top: idx === 0 ? 0 : (isMobile ? 196 : 248) + 600 * idx, height: 600 };
-              const customImg = (mod as any)?.metadata?.background_image || (mod as any)?.background_image || (mod as any)?.bg_image || getModuleBiomeImage(mod, idx);
-              return (
-                <LazyBiomeBackground
-                  key={`biome-bg-${mod?.id || 'mod'}-${idx}`}
-                  idx={idx}
-                  layout={layout}
-                  modulesCount={selectedWorldModules.length}
-                  customImage={customImg}
-                />
-              );
-            })}
+          <div className="absolute inset-0 pointer-events-none -z-10" style={{ backgroundColor: MAP_BASE_COLOR }} />
+          <div ref={bgContainerRef} className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden">
+            <UnitBackgrounds boxes={unitBoxes} />
           </div>
 
           {/* Dynamic Learning Path Section - Given More Breathing Room */}
@@ -2044,12 +1751,28 @@ function ChikooHomescreen({
                   const globalLessonIdx = firstLesson ? flatLessons.findIndex(al => al.id === firstLesson.id) : -1;
                   const moduleHasProgress = (module.lessons || []).some(l => completedLessons.includes(l.id));
                   const isModuleLocked = !unlockAll && globalLessonIdx > 0 && globalLessonIdx > resolvedActiveIdx && !moduleHasProgress;
+                  const isComingSoon = isComingSoonUnit(module);
+                  const unitStatus: UnitStatus = isComingSoon ? 'coming_soon'
+                    : isModuleLocked ? 'locked'
+                    : numLessons > 0 && module.lessons.every(l => completedLessons.includes(l.id)) ? 'completed'
+                    : 'available';
 
                   return (
-                    <div key={`module-${module.id || 'mod'}-${moduleIdx}`} data-module-index={moduleIdx} className={`w-full flex flex-col items-center ${moduleIdx === 0 ? 'mt-0' : ''}`}>
+                    <div key={`module-${module.id || 'mod'}-${moduleIdx}`} data-module-index={moduleIdx} className={`w-full flex flex-col items-center ${moduleIdx === 0 ? 'mt-0' : ''}`} style={{ contentVisibility: skipOffscreenUnits ? 'auto' : 'visible', containIntrinsicSize: `auto ${unitLayouts[moduleIdx]?.height || 1000}px` }}>
                       
                       {/* Unit divider at the start of each unit (themed to its world) */}
-                      {numLessons > 0 && <UnitDivider unitNumber={moduleIdx + 1} title={module.title} lessonCount={numLessons} locked={isModuleLocked} themeIdx={(() => { const i = ['jungle', 'cave', 'forest', 'galaxy', 'sky', 'snow'].indexOf((module as any)?.metadata?.header_world); return i >= 0 ? i : undefined; })()} />}
+                      {(numLessons > 0 || isComingSoon) && (
+                        <div className="w-full" style={{ paddingTop: moduleIdx === 0 ? FIRST_DIVIDER_MARGIN_TOP : DIVIDER_MARGIN, paddingBottom: DIVIDER_MARGIN }}>
+                          <UnitDivider
+                            unitNumber={moduleIdx + 1}
+                            title={module.title}
+                            status={unitStatus}
+                            theme={getUnitDividerTheme(selectedWorldId, moduleIdx)}
+                            unitLabel={t('home.unit', 'Unit')}
+                            comingSoonLabel={t('home.coming_soon', 'Coming Soon')}
+                          />
+                        </div>
+                      )}
 
                       {/* Unit Winding Path Segment */}
                       {numLessons > 0 && (
@@ -2061,7 +1784,11 @@ function ChikooHomescreen({
                           resolvedActiveIdx={resolvedActiveIdx}
                           bookmarkedLessons={bookmarkedLessons}
                           puzzlePacks={puzzlePacks}
-                          isMobile={isMobile}
+                          mapWidth={mapWidth}
+                          boxHeight={unitBoxes[moduleIdx]?.height || 1}
+                          pathTop={unitBoxes[moduleIdx]?.pathTop || 0}
+                          chikooBands={unitBoxes[moduleIdx]?.art.bands || NO_BANDS}
+                          chikooClear={unitBoxes[moduleIdx]?.art.clear ?? 0}
                           onLessonSelect={onLessonSelect}
                           shakeNodeIndex={shakeNodeIndex}
                           setShakeNodeIndex={setShakeNodeIndex}
@@ -2069,26 +1796,10 @@ function ChikooHomescreen({
                         />
                       )}
 
-                      {/* A unit still being built (metadata.comingSoon, no lessons yet): a locked "Coming Soon" card */}
-                      {numLessons === 0 && module.metadata?.comingSoon && (
-                        <div className="w-full max-w-md mx-auto my-6 px-4">
-                          <div className="flex items-center gap-4 p-5 rounded-3xl border-2 border-dashed border-slate-300 bg-white/85 backdrop-blur-md shadow-sm">
-                            <div className="w-14 h-14 shrink-0 rounded-2xl bg-slate-200 text-slate-500 flex items-center justify-center">
-                              <Lock size={24} className="stroke-[2.5]" />
-                            </div>
-                            <div className="min-w-0">
-                              <div className="text-[11px] font-black uppercase tracking-wider text-slate-400">
-                                {t('home.unit', 'Unit')} {moduleIdx + 1}
-                              </div>
-                              <div className="text-base font-black text-slate-800 truncate">{module.title}</div>
-                              <span className="inline-block mt-1 text-[10px] font-black px-2 py-0.5 rounded-md bg-amber-400 text-amber-950 uppercase tracking-wider">
-                                {t('home.coming_soon', 'Coming Soon')}
-                              </span>
-                            </div>
-                          </div>
-                        </div>
+                      {/* Coming soon: only a strip of the unit's background, no lessons. The last unit already has the map's bottom space. */}
+                      {isComingSoon && (
+                        <div style={{ height: COMING_SOON_TEASER - DIVIDER_MARGIN - (moduleIdx === selectedWorldModules.length - 1 ? MAP_BOTTOM_SPACE : 0) }} />
                       )}
-
                     </div>
                   );
                 })}

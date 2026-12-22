@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chikoo-cache-v6';
+const CACHE_NAME = 'chikoo-cache-v7';
 
 // Assets to cache immediately on service worker installation
 const PRECACHE_ASSETS = [
@@ -20,6 +20,11 @@ const PRECACHE_ASSETS = [
   '/unit4_bg_image.webp',
   '/unit5_bg_image.webp'
 ];
+
+// A missing file is answered with index.html and status 200. Caching that under an image's URL would
+// leave the image broken, so only real files are kept.
+const isRealAsset = (response) =>
+  !!response && response.status === 200 && !(response.headers.get('content-type') || '').includes('text/html');
 
 // Install Event
 self.addEventListener('install', (event) => {
@@ -140,7 +145,7 @@ self.addEventListener('fetch', (event) => {
       if (cachedResponse) {
         // Fetch in the background to update the cache
         fetch(event.request).then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
+          if (isRealAsset(networkResponse)) {
             caches.open(CACHE_NAME).then((cache) => {
               cache.put(event.request, networkResponse);
             });
@@ -153,7 +158,7 @@ self.addEventListener('fetch', (event) => {
 
       // Fall back to network
       return fetch(event.request).then((networkResponse) => {
-        if (!networkResponse || networkResponse.status !== 200 || networkResponse.type !== 'basic') {
+        if (!isRealAsset(networkResponse) || networkResponse.type !== 'basic') {
           return networkResponse;
         }
 

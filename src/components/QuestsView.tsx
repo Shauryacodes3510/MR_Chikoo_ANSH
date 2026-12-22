@@ -266,7 +266,7 @@ function QuestsView({
         )}
         {!ready && !claimed && onNavigateTab && (
           <button
-            onClick={() => { soundManager.play('click'); onNavigateTab(q.icon === 'practice' ? 'practice' : 'learn'); }}
+            onClick={() => { soundManager.play('click'); onNavigateTab(q.icon === 'practice' ? 'practice' : 'home'); }}
             className="text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 underline text-left cursor-pointer"
           >
             {q.icon === 'practice' ? 'Go to Practice Arena →' : 'Go to Lessons →'}

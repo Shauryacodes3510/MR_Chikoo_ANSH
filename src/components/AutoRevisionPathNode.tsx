@@ -9,8 +9,8 @@ import goldenChestImg from '@/chest1.webp';
 export type ChestBiome = 'snow' | 'jungle' | 'space' | 'rocks' | 'default';
 
 // Chest art is 384x322; the SVG decorations below are drawn in the same coordinate space.
-const CHEST_W = 74;
-const CHEST_H = Math.round((CHEST_W * 322) / 384); // 62
+const CHEST_W = 64;
+const CHEST_H = Math.round((CHEST_W * 322) / 384);
 
 const CHEST_TINT: Record<ChestBiome, { color: string; opacity: number } | null> = {
   snow: { color: '#bae6fd', opacity: 0.38 },
@@ -18,14 +18,6 @@ const CHEST_TINT: Record<ChestBiome, { color: string; opacity: number } | null> 
   space: { color: '#6366f1', opacity: 0.24 },
   rocks: { color: '#78716c', opacity: 0.2 },
   default: null,
-};
-
-const CHEST_GLOW: Record<ChestBiome, { ping: string; halo: string }> = {
-  snow: { ping: 'bg-sky-300/40', halo: 'bg-sky-200/60' },
-  jungle: { ping: 'bg-emerald-400/35', halo: 'bg-lime-300/45' },
-  space: { ping: 'bg-cyan-400/35', halo: 'bg-violet-400/45' },
-  rocks: { ping: 'bg-amber-400/30', halo: 'bg-stone-300/50' },
-  default: { ping: 'bg-amber-400/35', halo: 'bg-amber-300/50' },
 };
 
 /** Little 4-point sparkle, centred on (x, y). */
@@ -195,23 +187,21 @@ function ChestDecorations({ biome }: { biome: ChestBiome }) {
 }
 
 /** Golden chest art + biome texture (tint masked to the chest silhouette) + decorations. */
-function ThemedChest({ biome, isLocked, isDone }: { biome: ChestBiome; isLocked: boolean; isDone: boolean }) {
+function ThemedChest({ biome }: { biome: ChestBiome }) {
   const tint = CHEST_TINT[biome];
   const imgFilter =
     biome === 'space'
       ? 'drop-shadow(0 0 2px rgba(34,211,238,0.95)) drop-shadow(0 0 5px rgba(168,85,247,0.8))'
-      : 'drop-shadow(0 2px 1.5px rgba(0,0,0,0.25))';
+      : undefined;
   return (
     <div className="relative flex items-end justify-center" style={{ width: CHEST_W + 4, height: CHEST_H + 8 }}>
       {/* Soft ground shadow (no pedestal) */}
       <span
-        className="absolute left-1/2 -translate-x-1/2 bottom-[1px] rounded-[50%] bg-black/25 blur-[2px] pointer-events-none"
+        className="absolute left-1/2 -translate-x-1/2 bottom-[1px] rounded-[50%] bg-black/25 pointer-events-none"
         style={{ width: CHEST_W * 0.82, height: 10 }}
       />
       <div
-        className={`relative transition-[filter,opacity] duration-300 ${
-          isLocked ? 'grayscale opacity-60' : isDone ? 'opacity-90 saturate-[0.8]' : ''
-        }`}
+        className="relative"
         style={{ width: CHEST_W, height: CHEST_H, marginBottom: 4 }}
       >
         <img
@@ -255,8 +245,8 @@ interface AutoRevisionPathNodeProps {
 
 /**
  * Path node for the automatic revision stops: a purple "bolt" Challenge Pack and a golden
- * Treasure Chest. Locked nodes shake and show a hint; an unlocked node pulses (with a pop when it
- * unlocks while on screen); a done node shows a check.
+ * Treasure Chest. Locked nodes shake and show a hint; an unlocked node pops when it
+ * unlocks while on screen; a done node shows a check.
  */
 const AutoRevisionPathNode = memo(function AutoRevisionPathNode({
   type,
@@ -290,7 +280,6 @@ const AutoRevisionPathNode = memo(function AutoRevisionPathNode({
   const isChest = type === 'treasure';
   const isLocked = state === 'locked';
   const isDone = state === 'done';
-  const isOpen = state === 'unlocked';
 
   const handleClick = () => {
     if (isLocked) {
@@ -317,20 +306,6 @@ const AutoRevisionPathNode = memo(function AutoRevisionPathNode({
       data-auto-revision-node={type}
       data-auto-revision-state={state}
     >
-      {/* Attention ring for an unlocked node */}
-      {isOpen && (
-        <span
-          className={`absolute rounded-full pointer-events-none animate-ping ${isChest ? CHEST_GLOW[biome].ping : 'bg-violet-500/30'}`}
-          style={{ width: 64, height: 64, animationDuration: '1.8s' }}
-        />
-      )}
-      {isOpen && (
-        <span
-          className={`absolute rounded-full blur-xl pointer-events-none ${isChest ? CHEST_GLOW[biome].halo : 'bg-fuchsia-400/40'}`}
-          style={{ width: isChest ? 78 : 84, height: isChest ? 78 : 84 }}
-        />
-      )}
-
       <motion.button
         type="button"
         aria-label={`${label}${isLocked ? ' (locked)' : isDone ? ' (done)' : ''}`}
@@ -339,57 +314,31 @@ const AutoRevisionPathNode = memo(function AutoRevisionPathNode({
         animate={
           justUnlocked
             ? { scale: [1, 1.35, 0.92, 1.08, 1], rotate: [0, -8, 8, -4, 0] }
-            : isOpen
-              ? { y: [0, -4, 0] }
-              : { scale: 1, y: 0 }
+            : { scale: 1, rotate: 0 }
         }
         transition={
           justUnlocked
             ? { duration: 0.9, ease: 'easeOut' }
-            : isOpen
-              ? { duration: 2.2, repeat: Infinity, ease: 'easeInOut' }
-              : { duration: 0.2 }
+            : { duration: 0.2 }
         }
         whileTap={{ scale: 0.92 }}
         className="relative cursor-pointer outline-none"
         style={{ WebkitTapHighlightColor: 'transparent' }}
       >
         {isChest ? (
-          <ThemedChest biome={biome} isLocked={isLocked} isDone={isDone} />
+          <ThemedChest biome={biome} />
         ) : (
-          <div className="relative w-16 h-16">
-            {/* 3D base */}
-            <div
-              className={`absolute inset-0 rounded-full translate-y-[5px] ${
-                isLocked ? 'bg-slate-400' : isDone ? 'bg-violet-800/80' : 'bg-violet-800'
-              }`}
-            />
-            <div
-              className={`relative w-full h-full rounded-full border-2 flex items-center justify-center overflow-hidden rotate-0 ${
-                isLocked
-                  ? 'bg-gradient-to-b from-slate-200 to-slate-300 border-white'
-                  : isDone
-                    ? 'bg-gradient-to-b from-violet-400 to-purple-600 border-violet-200'
-                    : 'bg-gradient-to-b from-fuchsia-400 via-violet-500 to-purple-700 border-white'
-              }`}
-              style={{
-                boxShadow: isLocked
-                  ? 'inset 0 2px 4px rgba(255,255,255,0.8)'
-                  : '0 8px 20px rgba(124,58,237,0.35), inset 0 2px 6px rgba(255,255,255,0.55)',
-              }}
-            >
-              {isOpen && (
-                <div
-                  className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/40 to-transparent -skew-x-12 pointer-events-none"
-                  style={{ animation: 'env-shimmer-sweep 3.5s ease-in-out infinite' }}
-                />
-              )}
-              <Zap
-                className={`relative w-8 h-8 stroke-[2.5px] ${
-                  isLocked ? 'text-slate-400 fill-slate-400/40' : 'text-white fill-yellow-300 drop-shadow-[0_2px_3px_rgba(76,29,149,0.6)]'
-                }`}
-              />
-            </div>
+          <div
+            className="flex items-center justify-center rounded-full"
+            style={{
+              width: 62,
+              height: 62,
+              backgroundColor: '#8B3DFF',
+              border: '3px solid rgba(255,255,255,0.9)',
+              boxShadow: 'inset 0 -5px 0 rgba(0,0,0,0.16)',
+            }}
+          >
+            <Zap className="w-7 h-7 text-white fill-white stroke-[2.5px]" />
           </div>
         )}
 
@@ -410,7 +359,7 @@ const AutoRevisionPathNode = memo(function AutoRevisionPathNode({
       {showLabel && <span
         className={`absolute top-[calc(100%+4px)] left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-[1px] rounded-full text-[9px] font-black uppercase tracking-wider pointer-events-none ${
           isLocked
-            ? 'bg-white/80 text-slate-400 border border-slate-200'
+            ? 'bg-white/85 text-slate-500 border border-slate-200'
             : isChest
               ? 'bg-amber-100 text-amber-700 border border-amber-300'
               : 'bg-violet-100 text-violet-700 border border-violet-300'

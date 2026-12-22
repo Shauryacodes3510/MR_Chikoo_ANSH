@@ -35,7 +35,6 @@ const ProfileConsistencyChart = lazy(() => import('./components/ProfileConsisten
 const LessonStudyHub = lazy(() => import('./components/LessonStudyHub'));
 const AssessmentHub = lazy(() => import('./components/AssessmentHub'));
 const CurriculumStudio = lazy(() => import('./components/CurriculumStudio'));
-const Snowfall = lazy(() => import('./components/Snowfall'));
 const CelebrationOverlay = lazy(() => import('./components/CelebrationOverlay'));
 const Leaderboard = lazy(() => import('./components/Leaderboard'));
 const QuestsView = lazy(() => import('./components/QuestsView'));
@@ -3396,7 +3395,11 @@ function AppContent() {
               onClaimGems={handleClaimGems}
               onClaimChest={handleClaimDailyChest}
               onQuestDetailsToggle={setIsQuestDetailsOpen}
-              onNavigateTab={(tab) => setView(tab as any)}
+              onNavigateTab={(tab) => {
+                // "Go to Lessons" skips the map: opening animation, then the student's next lesson.
+                if (tab === 'home' && homeCurrentLessonId) handleLessonSelect(homeCurrentLessonId);
+                else setView(tab as any);
+              }}
             />
           </motion.div>
         );
@@ -4082,7 +4085,6 @@ function AppContent() {
                   <ConfettiEffect active={showGlobalConfetti} onComplete={hideGlobalConfetti} />
                 </Suspense>
               )}
-              {view === 'home' && <Snowfall />}
               
               <motion.div 
                 className="flex-1 flex flex-col overflow-hidden relative w-full h-full"

@@ -25,7 +25,9 @@ import { InteractiveChestTapClaim } from './InteractiveChestTapClaim';
 import { LessonLaunchpadStage } from './ui/LessonLaunchpadStage';
 import { LessonWarpLoaderDemo } from './ui/LessonWarpLoader';
 import { soundManager } from '../lib/sounds';
-import { UnitDivider, getUnitHeaderTheme } from './map/unitWorlds';
+import { getUnitHeaderTheme } from './map/unitWorlds';
+import UnitDivider from './map/UnitDivider';
+import { getUnitDividerTheme } from '../lib/unitThemes';
 import ThemedTransition from './transitions/ThemedTransition';
 import W2LessonPreview from '../features/world2/W2LessonPreview';
 import {
@@ -444,7 +446,7 @@ export const AnimationsPlayground: React.FC<AnimationsPlaygroundProps> = ({
                       <div className={`w-[2px] ${th.divider}`} />
                       <div className={`w-[56px] grid place-items-center text-[9px] font-black uppercase ${th.notes}`}>Notes</div>
                     </div>
-                    <div className="absolute left-0 right-0 bottom-3"><UnitDivider unitNumber={u.n} title={u.t} lessonCount={8} locked={u.n === 4} /></div>
+                    <div className="absolute left-0 right-0 bottom-3"><UnitDivider unitNumber={u.n} title={u.t} status={u.n === 4 ? 'locked' : 'available'} theme={getUnitDividerTheme(null, u.n - 1)} /></div>
                   </div>
                 );
               })}
