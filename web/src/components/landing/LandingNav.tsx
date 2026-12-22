@@ -8,7 +8,7 @@ import { playUrl } from "@/lib/site";
 
 const SECTION_LINKS = [
   { href: "#how", label: "How it works" },
-  { href: "#gifts", label: "Rewards" },
+  { href: "#prizes", label: "Rewards" },
   { href: "#faq", label: "FAQ" },
 ];
 
@@ -34,12 +34,12 @@ export default function LandingNav() {
       <div className="flex h-14 items-center justify-between px-[4.5%] md:h-20 md:px-[5%]">
         <Link href="/" className="flex items-center gap-2 md:gap-3" aria-label="Mr Chikoo home">
           <Image
-            src="/landing/hero/chikoo-head.webp"
+            src="/landing/hero/chikoo-logo.webp"
             alt=""
             width={56}
             height={56}
             priority
-            className="h-9 w-9 object-contain md:h-14 md:w-14"
+            className="h-9 w-9 rounded-[10px] md:h-[52px] md:w-[52px] md:rounded-[14px]"
           />
           <span className="whitespace-nowrap text-lg font-extrabold tracking-[-0.03em] min-[360px]:text-xl md:text-[28px]">Mr Chikoo</span>
         </Link>

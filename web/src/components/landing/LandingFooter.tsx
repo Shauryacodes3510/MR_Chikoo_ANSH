@@ -37,12 +37,12 @@ export default function LandingFooter() {
             <Link href="/" aria-label="Mr Chikoo home" className="group flex w-fit items-center gap-2.5 md:gap-3">
               {/* eslint-disable-next-line @next/next/no-img-element -- small, already optimised WebP */}
               <img
-                src="/landing/practice/chikoo-logo.webp"
+                src="/landing/hero/chikoo-logo.webp"
                 alt=""
-                width={324}
-                height={320}
+                width={256}
+                height={256}
                 loading="lazy"
-                className="h-auto w-[70px] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105 motion-reduce:transition-none md:w-[100px]"
+                className="h-auto w-[56px] rounded-[15px] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105 motion-reduce:transition-none md:w-[84px] md:rounded-[22px]"
               />
               <span>
                 <span className="relative block w-fit text-[24px] font-extrabold leading-tight tracking-[-0.03em] [-webkit-text-stroke:0.02em_currentColor] md:text-[34px]">

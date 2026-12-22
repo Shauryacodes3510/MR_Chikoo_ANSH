@@ -3,16 +3,12 @@ import LandingNav from "@/components/landing/LandingNav";
 import LandingHero from "@/components/landing/LandingHero";
 import HowToPlay from "@/components/landing/HowToPlay";
 import InsideTheGame from "@/components/landing/InsideTheGame";
-import ZonesSection from "@/components/ZonesSection";
-import FeaturesSection from "@/components/FeaturesSection";
-import SocialProof from "@/components/SocialProof";
 import TryQuestion from "@/components/landing/TryQuestion";
 import LandingFAQ from "@/components/landing/LandingFAQ";
 import ReadyToPlay from "@/components/landing/ReadyToPlay";
 import LandingFooter from "@/components/landing/LandingFooter";
 import JsonLd from "@/components/JsonLd";
 import AuthHashForward from "@/components/AuthHashForward";
-import { HomeProvider, HomeGifts } from "@/components/HomeClient";
 import { LANDING_FAQS } from "@/data/landingFaqs";
 import { buildMetadata } from "@/lib/seo";
 import { BRAND, PLAY_URL, SITE_URL } from "@/lib/site";
@@ -52,28 +48,22 @@ const faqSchema = {
 };
 
 // Server component: all copy is rendered into the initial HTML.
-// Interactive bits (test modal, name preview) are client islands from
-// HomeClient.tsx; every CTA is a plain link.
+// Interactive bits (menu, carousel, practice question, FAQ) are client components;
+// every CTA is a plain link.
 export default function Home() {
   return (
     <main className="flex min-h-screen flex-col bg-[#FAFAFA] selection:bg-blue-600/20">
       <JsonLd data={[appSchema, faqSchema]} />
       {/* Supabase sent the student back to "/" with their session in the URL -> hand it to the app. */}
       <AuthHashForward />
-      <HomeProvider>
-        <LandingNav />
-        <LandingHero />
-        <HowToPlay />
-        <InsideTheGame />
-        <TryQuestion />
-        <HomeGifts />
-        <ZonesSection />
-        <FeaturesSection />
-        <SocialProof />
-        <LandingFAQ />
-        <ReadyToPlay />
-        <LandingFooter />
-      </HomeProvider>
+      <LandingNav />
+      <LandingHero />
+      <HowToPlay />
+      <InsideTheGame />
+      <TryQuestion />
+      <LandingFAQ />
+      <ReadyToPlay />
+      <LandingFooter />
     </main>
   );
 }

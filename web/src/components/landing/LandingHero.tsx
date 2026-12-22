@@ -18,7 +18,7 @@ export default function LandingHero() {
   return (
     <section
       id="home"
-      className="relative mt-14 overflow-hidden bg-[#8DD6FD] font-rounded text-[#040C3E] md:mt-20 md:h-[min(56.25vw,max(480px,calc(100svh-80px)))] md:[container-type:size]"
+      className="relative mt-14 overflow-hidden bg-[#8DD6FD] font-rounded text-[#040C3E] md:mt-20 md:h-[min(56.25vw,max(480px,40vw,calc(100svh-80px)))] md:[container-type:size]"
     >
       <picture>
         <source media="(min-width: 768px) and (min-aspect-ratio: 41/20)" srcSet="/landing/hero/hero-desktop-ultrawide.webp" />
@@ -34,13 +34,13 @@ export default function LandingHero() {
       {/* Phones: the banner's clouds melt into the white section below. */}
       <div className="absolute inset-x-0 bottom-0 h-[13vw] bg-gradient-to-b from-white/0 to-white md:hidden" />
 
-      <div className="relative px-[8%] pb-[99vw] pt-12 text-center md:absolute md:left-[5cqw] md:top-[12.5cqh] md:p-0 md:text-left">
-        <p className="relative mb-[2.6cqh] ml-[5cqw] hidden w-fit rounded-full bg-[#FFDB4D] px-[1.8em] py-[0.55em] text-[max(11px,2.9cqh)] font-extrabold leading-none tracking-[0.01em] md:block">
+      <div className="relative px-[8%] pb-[99vw] pt-12 text-center md:absolute md:bottom-[9cqh] md:left-[max(5cqw,50cqw-92cqh)] md:top-0 md:flex md:flex-col md:items-start md:justify-center md:p-0 md:text-left md:[--fs:min(13.2cqh,15cqw-15.7cqh)]">
+        <p className="relative mb-[calc(var(--fs)*0.2)] hidden w-fit rounded-full bg-[#FFDB4D] px-[1.8em] py-[0.55em] text-[max(11px,calc(var(--fs)*0.23))] font-extrabold leading-none tracking-[0.01em] md:block">
           AI ADVENTURE GAME
           <Sparks className="absolute left-[calc(100%+0.4em)] top-[-0.9em] w-[2.1em]" />
         </p>
 
-        <h1 className="text-[clamp(34px,10.6vw,60px)] font-extrabold leading-[1.13] tracking-[-0.045em] [-webkit-text-stroke:0.022em_currentColor] [paint-order:stroke_fill] [word-spacing:-0.1em] md:text-[min(11.6cqh,6.4cqw)] md:leading-[1.1]">
+        <h1 className="text-[clamp(34px,10.6vw,60px)] font-extrabold leading-[1.13] tracking-[-0.045em] [-webkit-text-stroke:0.022em_currentColor] [paint-order:stroke_fill] [word-spacing:-0.1em] md:text-[length:var(--fs)] md:leading-[1.1]">
           Play for a <br className="hidden md:block" />
           chance <br className="md:hidden" />
           to{" "}
@@ -61,17 +61,17 @@ export default function LandingHero() {
           </span>
         </h1>
 
-        <p className="mt-5 text-[clamp(15px,4.35vw,24px)] font-medium leading-[1.45] md:mt-[4cqh] md:text-[max(13px,4cqh)] md:leading-[1.32]">
+        <p className="mt-5 text-[clamp(15px,4.35vw,24px)] font-medium leading-[1.45] md:mt-[calc(var(--fs)*0.3)] md:text-[max(13px,calc(var(--fs)*0.33))] md:leading-[1.32]">
           Take the free AI test to enter.
           <br />
           <span className="md:hidden">Play the game to compete for prizes.</span>
           <span className="hidden md:inline">Win prizes by playing the game.</span>
         </p>
 
-        <div className="md:w-fit md:text-center">
+        <div className="md:w-fit">
           <a
             href={signupUrl({ medium: "home-test", campaign: "home" })}
-            className="mx-auto mt-6 flex h-[clamp(44px,10.8vw,64px)] max-w-md items-center justify-center gap-2 rounded-[18px] bg-[#0030DF] text-[clamp(17px,5.2vw,28px)] font-extrabold whitespace-nowrap text-white transition hover:bg-[#0026B3] active:scale-[0.98] md:mt-[4.4cqh] md:h-[max(40px,9.6cqh)] md:max-w-none md:rounded-full md:px-[1.7em] md:text-[max(15px,4.1cqh)]"
+            className="mx-auto mt-6 flex h-[clamp(44px,10.8vw,64px)] max-w-md items-center justify-center gap-2 rounded-[18px] bg-[#0030DF] text-[clamp(17px,5.2vw,28px)] font-extrabold whitespace-nowrap text-white transition hover:bg-[#0026B3] active:scale-[0.98] md:mx-0 md:mt-[calc(var(--fs)*0.32)] md:w-fit md:h-[max(40px,calc(var(--fs)*0.76))] md:max-w-none md:rounded-full md:px-[1.7em] md:text-[max(15px,calc(var(--fs)*0.34))]"
           >
             <span data-cta-label>Take the free test</span>
             <svg viewBox="0 0 24 24" className="h-[0.95em] w-[0.95em]" fill="none" stroke="currentColor" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -79,7 +79,7 @@ export default function LandingHero() {
             </svg>
           </a>
 
-          <p className="mt-3 text-[clamp(13px,3.7vw,20px)] font-medium md:mt-[1.6cqh] md:text-[max(11px,2.6cqh)] md:leading-[1.65]">
+          <p className="mt-3 text-[clamp(13px,3.7vw,20px)] font-medium md:mt-[calc(var(--fs)*0.12)] md:text-[max(12px,calc(var(--fs)*0.21))] md:leading-[1.65]">
             <span className="md:hidden">Free entry</span>
             <span className="hidden md:inline">Free game entry · No purchase required</span>
             <span className="mx-2.5 md:hidden" aria-hidden="true">•</span>

@@ -1,6 +1,7 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { LANDING_FAQS } from "@/data/landingFaqs";
 import HeadingAccent from "./HeadingAccent";
 import Icon from "./icons";
@@ -11,6 +12,7 @@ const MOBILE_COUNT = 6;
 export default function LandingFAQ() {
   const [active, setActive] = useState<number | null>(0);
   const [showAll, setShowAll] = useState(false);
+  const [jumped, setJumped] = useState(false);
   const moreRef = useRef<HTMLButtonElement>(null);
   const topBefore = useRef<number | null>(null);
 
@@ -20,6 +22,36 @@ export default function LandingFAQ() {
     window.scrollBy({ top: moreRef.current.getBoundingClientRect().top - topBefore.current, behavior: "instant" });
     topBefore.current = null;
   }, [showAll]);
+
+  // Links such as "#prizes" open their question. The answers switch without animation, so the
+  // browser scrolls to the final position.
+  useEffect(() => {
+    const openFor = (hash: string) => {
+      const i = LANDING_FAQS.findIndex((f) => f.id && `#${f.id}` === hash);
+      if (i < 0) return false;
+      flushSync(() => {
+        setJumped(true);
+        setActive(i);
+        if (i >= MOBILE_COUNT) setShowAll(true);
+      });
+      return true;
+    };
+    const onClick = (e: MouseEvent) => {
+      const link = (e.target as Element).closest?.('a[href^="#"]');
+      if (link) openFor(link.getAttribute("href")!);
+    };
+    const onHash = () => {
+      if (openFor(location.hash)) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    };
+    const first = requestAnimationFrame(onHash);
+    document.addEventListener("click", onClick);
+    window.addEventListener("hashchange", onHash);
+    return () => {
+      cancelAnimationFrame(first);
+      document.removeEventListener("click", onClick);
+      window.removeEventListener("hashchange", onHash);
+    };
+  }, []);
 
   const toggleAll = () => {
     if (showAll) {
@@ -54,14 +86,17 @@ export default function LandingFAQ() {
             {LANDING_FAQS.map((item, i) => {
               const open = i === active;
               return (
-                <div key={item.q} className={`border-b border-[#DCEAF8] last:border-b-0 ${i >= MOBILE_COUNT && !showAll ? "max-md:hidden" : ""}`}>
+                <div key={item.q} id={item.id} className={`scroll-mt-[30vh] border-b border-[#DCEAF8] last:border-b-0 ${i >= MOBILE_COUNT && !showAll ? "max-md:hidden" : ""}`}>
                   <h3>
                     <button
                       type="button"
                       id={`faq-q-${i}`}
                       aria-expanded={open}
                       aria-controls={`faq-a-${i}`}
-                      onClick={() => setActive(open ? null : i)}
+                      onClick={() => {
+                        setJumped(false);
+                        setActive(open ? null : i);
+                      }}
                       className={`flex min-h-12 w-full cursor-pointer items-center justify-between gap-4 px-3.5 py-[13px] text-left text-[14px] font-bold leading-snug transition-colors hover:text-[#1755FF] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#1554F6] md:min-h-[52px] md:px-5 md:py-[15px] md:text-[16px] ${
                         open ? "text-[#1755FF]" : "text-[#101D42]"
                       }`}
@@ -76,7 +111,7 @@ export default function LandingFAQ() {
                     role="region"
                     aria-labelledby={`faq-q-${i}`}
                     inert={!open}
-                    className={`grid transition-[grid-template-rows] duration-[220ms] ease-out motion-reduce:transition-none ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+                    className={`grid ${jumped ? "" : "transition-[grid-template-rows] duration-[220ms] ease-out motion-reduce:transition-none"} ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
                   >
                     <p className="min-h-0 overflow-hidden px-3.5 text-[14px] font-medium leading-normal text-[#475569] md:px-5 md:text-[15px] md:leading-[1.6]">
                       <span className="block pb-3.5 md:pb-4">{item.a}</span>

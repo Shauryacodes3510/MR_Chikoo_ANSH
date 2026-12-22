@@ -4,11 +4,12 @@ import type { Faq } from "./faqs";
 const level = (name: string) => CERT.levels.find((l) => l.name === name)!.minPercent;
 
 /**
- * FAQ on the landing page. Rendered by <LandingFAQ /> and printed as FAQPage JSON-LD in app/page.tsx.
+ * FAQ on the landing page. An `id` makes a question linkable: "#prizes" scrolls to it and opens it.
+ * Rendered by <LandingFAQ /> and printed as FAQPage JSON-LD in app/page.tsx.
  * (HOME_FAQS in ./faqs still feeds the /faq page.)
  * The certificate answers follow what the app does: any score can buy it, there is no pass mark.
  */
-export const LANDING_FAQS: Faq[] = [
+export const LANDING_FAQS: (Faq & { id?: string })[] = [
   {
     q: "Is the AI test free?",
     a: "Yes! The AI test is completely free. You can also enter the Mr Chikoo game for free after completing the test.",
@@ -38,11 +39,13 @@ export const LANDING_FAQS: Faq[] = [
     a: "Participate in eligible in-game competitions and challenges. Winners are selected according to the published rules of each competition. Completing the test or purchasing a certificate does not guarantee a prize.",
   },
   {
+    id: "prizes",
     q: "What prizes can I win?",
     a: "Depending on the active competition, prizes may include laptops, iPads, boAt headphones and AI subscriptions such as ChatGPT, Claude and Gamma. Prize availability, eligibility and subscription conditions may vary. Check the current competition rules for details.",
   },
   {
     // TODO: link to the official Prize Rules page here once it exists.
+    id: "prize-rules",
     q: "Where can I find the prize rules?",
     a: "Competition details will be published before entries open.",
   },
