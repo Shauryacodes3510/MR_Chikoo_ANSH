@@ -3,6 +3,7 @@
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-quicksand), ui-sans-serif, system-ui, sans-serif;
+  --font-rounded: var(--font-mplus-rounded), var(--font-quicksand), ui-sans-serif, system-ui, sans-serif;
 
   --color-chikoo-blue: #3B82F6;
   --color-chikoo-dark: #1E293B;

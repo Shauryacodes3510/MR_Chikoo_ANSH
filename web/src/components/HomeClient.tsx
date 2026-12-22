@@ -9,16 +9,11 @@
  * onboarding and the real test happen.
  */
 
-import Hero from "@/components/Hero";
 import GiftsMarquee from "@/components/GiftsMarquee";
 import { signupUrl } from "@/lib/cta";
 
 export function HomeProvider({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
-}
-
-export function HomeHero() {
-  return <Hero />;
 }
 
 export function HomeGifts() {

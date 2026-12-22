@@ -1,0 +1,24 @@
+.chikoo { transform: translateX(-50%); transform-origin: bottom center; }
+
+/* Pointing at the band makes Chikoo jump and the confetti pop, once per visit of the pointer. */
+@media (hover: hover) {
+  .band:hover .chikoo { animation: jump 600ms ease-out; }
+  .band:hover .confetti { animation: burst 700ms ease-out both; }
+  .band:hover .strokes { animation: flash 600ms ease-out; }
+}
+
+/* The feet stay below the edge of the band, so only stretch and shift a little. */
+@keyframes jump {
+  25% { transform: translateX(-50%) scale(1.04, 0.95); }
+  55% { transform: translateX(-50%) scale(0.98, 1.06); }
+  80% { transform: translateX(-50%) scale(1.01, 0.99); }
+}
+
+@keyframes burst {
+  from { transform: scale(0) rotate(-120deg); }
+  60% { transform: scale(1.5) rotate(20deg); }
+}
+
+@keyframes flash {
+  40% { opacity: 0.2; }
+}

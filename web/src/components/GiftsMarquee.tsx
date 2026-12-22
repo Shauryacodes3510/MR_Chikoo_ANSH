@@ -342,7 +342,7 @@ export default function GiftsMarquee({ onOpenTest }: GiftsMarqueeProps) {
         >
           Start the Free Test
         </button>
-        <p className="text-[11px] text-slate-500 mt-6 leading-relaxed">
+        <p id="prize-rules" className="scroll-mt-[50vh] text-[11px] text-slate-500 mt-6 leading-relaxed">
           *T&amp;C apply. Rewards are given only after you learn with Mr Chikoo and clear
           the AI test as per score criteria, subject to eligibility and availability.
           Images are indicative. Chikoo reserves the right to modify or withdraw offers.

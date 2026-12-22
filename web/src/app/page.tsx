@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
-import Navbar from "@/components/Navbar";
-import HowItWorks from "@/components/HowItWorks";
+import LandingNav from "@/components/landing/LandingNav";
+import LandingHero from "@/components/landing/LandingHero";
+import HowToPlay from "@/components/landing/HowToPlay";
+import InsideTheGame from "@/components/landing/InsideTheGame";
 import ZonesSection from "@/components/ZonesSection";
 import FeaturesSection from "@/components/FeaturesSection";
 import SocialProof from "@/components/SocialProof";
-import FAQSection from "@/components/FAQSection";
-import BottomCTA from "@/components/BottomCTA";
-import Footer from "@/components/Footer";
+import TryQuestion from "@/components/landing/TryQuestion";
+import LandingFAQ from "@/components/landing/LandingFAQ";
+import ReadyToPlay from "@/components/landing/ReadyToPlay";
+import LandingFooter from "@/components/landing/LandingFooter";
 import JsonLd from "@/components/JsonLd";
 import AuthHashForward from "@/components/AuthHashForward";
-import { HomeProvider, HomeHero, HomeGifts } from "@/components/HomeClient";
-import { HOME_FAQS } from "@/data/faqs";
+import { HomeProvider, HomeGifts } from "@/components/HomeClient";
+import { LANDING_FAQS } from "@/data/landingFaqs";
 import { buildMetadata } from "@/lib/seo";
 import { BRAND, PLAY_URL, SITE_URL } from "@/lib/site";
 
@@ -41,7 +44,7 @@ const appSchema = {
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: HOME_FAQS.map((f) => ({
+  mainEntity: LANDING_FAQS.map((f) => ({
     "@type": "Question",
     name: f.q,
     acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -58,16 +61,18 @@ export default function Home() {
       {/* Supabase sent the student back to "/" with their session in the URL -> hand it to the app. */}
       <AuthHashForward />
       <HomeProvider>
-        <Navbar campaign="home" />
-        <HomeHero />
+        <LandingNav />
+        <LandingHero />
+        <HowToPlay />
+        <InsideTheGame />
+        <TryQuestion />
         <HomeGifts />
-        <HowItWorks />
         <ZonesSection />
         <FeaturesSection />
         <SocialProof />
-        <FAQSection />
-        <BottomCTA />
-        <Footer campaign="home" />
+        <LandingFAQ />
+        <ReadyToPlay />
+        <LandingFooter />
       </HomeProvider>
     </main>
   );

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Quicksand, Dancing_Script } from "next/font/google";
+import { Inter, Quicksand, Dancing_Script, M_PLUS_Rounded_1c } from "next/font/google";
 import "./globals.css";
 import IconSprite from "@/components/IconSprite";
 import JsonLd from "@/components/JsonLd";
@@ -22,6 +22,13 @@ const quicksand = Quicksand({
 const dancingScript = Dancing_Script({
   variable: "--font-dancing",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const rounded = M_PLUS_Rounded_1c({
+  variable: "--font-mplus-rounded",
+  subsets: ["latin"],
+  weight: ["500", "700", "800"],
   display: "swap",
 });
 
@@ -64,7 +71,7 @@ export default function RootLayout({
   return (
     <html
       lang="en-IN"
-      className={`${inter.variable} ${quicksand.variable} ${dancingScript.variable} h-full antialiased`}
+      className={`${inter.variable} ${quicksand.variable} ${dancingScript.variable} ${rounded.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans text-slate-800 bg-[#FAFAFA]">
         <IconSprite />

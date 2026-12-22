@@ -1,0 +1,24 @@
+/* Animations end on the normal style, so with reduced motion (no animations) everything is simply shown. */
+.pop { animation: pop 250ms ease-out; }
+.shake { animation: shake 200ms ease-in-out; }
+.feedback { animation: feedback 200ms ease-out; }
+.cheer { animation: cheer 450ms ease-out; }
+
+@keyframes pop {
+  from { transform: scale(0); }
+  70% { transform: scale(1.2); }
+}
+
+@keyframes shake {
+  25% { transform: translateX(-3px); }
+  50% { transform: translateX(3px); }
+  75% { transform: translateX(-2px); }
+}
+
+@keyframes feedback {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+@keyframes cheer {
+  40% { transform: translateY(-6px) scale(1.04); }
+}
