@@ -4,6 +4,7 @@
  * A unit's box is much taller than the 2:3 art on phones and wider on desktop, so each scene is
  * exported in several aspect ratios (public/unit_bgs/v2). Only the plain areas were extended, so
  * Chikoo and the props keep their shape. The version closest to the box is the only one loaded.
+ * The tall phone versions (public/unit_bgs/v3) also have extra scenery in those extended areas.
  */
 export const MAP_BASE_COLOR = '#10131C';
 
@@ -19,6 +20,9 @@ const VARIANTS = [
   { tag: 'r370', ratio: 3.7 },
   { tag: 'r420', ratio: 4.2 },
 ] as const;
+
+/** From this height / width on, a box is a phone's. */
+const TALL_RATIO = 2.25;
 
 /** Where Chikoo stands: side of the map, then top and bottom as a fraction of the box height. */
 export type ChikooBand = readonly ['L' | 'R', number, number];
@@ -180,7 +184,7 @@ export function getUnitBackground(module: any, unitIdx: number, width: number, h
   });
   const scene = SCENES[key];
   return {
-    src: `/unit_bgs/v2/${key}_${VARIANTS[best].tag}.webp`,
+    src: `/unit_bgs/${VARIANTS[best].ratio >= TALL_RATIO ? 'v3' : 'v2'}/${key}_${VARIANTS[best].tag}.webp`,
     opacity: scene.opacity,
     top: mixHex(MAP_BASE_COLOR, scene.top, scene.opacity),
     bottom: mixHex(MAP_BASE_COLOR, scene.bottom, scene.opacity),
