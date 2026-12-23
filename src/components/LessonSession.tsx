@@ -1352,7 +1352,7 @@ export default function LessonSession({
   const isW2SelfCheck = isW2Question && W2_SELF_CHECK_TYPES.includes(currentChallenge.type);
   const w2RightAnswer = isW2Question && isChecked && !isCorrect ? correctAnswerFor(currentChallenge) : null;
 
-  // World 2: the footer is the last thing in the scroll area. Tell the kid when there is more below.
+  // World 2: a soft fade and a small arrow above the footer while there is more below.
   const updateMoreBelow = useCallback(() => {
     const el = questionScrollRef.current;
     setMoreBelow(!!el && el.scrollHeight - el.scrollTop - el.clientHeight > 28);
@@ -1367,15 +1367,6 @@ export default function LessonSession({
     Array.from(el.children).forEach(child => ro.observe(child));
     return () => ro.disconnect();
   }, [isW2Question, currentIndex, isSessionFinished, updateMoreBelow]);
-  // After the answer: bring the result (and the right answer) into view.
-  useEffect(() => {
-    if (!isW2Question || !isChecked) return;
-    const t = window.setTimeout(() => {
-      const el = questionScrollRef.current;
-      el?.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
-    }, 250);
-    return () => window.clearTimeout(t);
-  }, [isW2Question, isChecked, currentIndex]);
 
   const renderExercise = () => {
     switch (currentChallenge.type) {
@@ -2450,7 +2441,7 @@ export default function LessonSession({
     );
   }
 
-  // Footer / feedback sheet. World 2 questions put it at the end of the scroll area, others pin it to the bottom.
+  // Footer / feedback sheet, always pinned to the bottom.
   const footer = (
       <div className={`relative z-10 p-4 sm:p-6 border-t-2 transition-all duration-300 ${
         isReadingChallenge(currentChallenge)
@@ -2534,7 +2525,7 @@ export default function LessonSession({
           {w2RightAnswer && (
             <div className="rounded-2xl border-2 border-emerald-400 bg-emerald-50 px-3.5 py-3 text-left dark:border-emerald-600 dark:bg-emerald-950/60">
               <p className="mb-1 text-xs font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300">✅ Right answer</p>
-              <ol className="space-y-1">
+              <ol className="max-h-32 space-y-1 overflow-y-auto">
                 {w2RightAnswer.lines.map((line, i) => (
                   <li key={i} className={`flex items-start gap-2 text-sm font-bold leading-snug text-slate-800 dark:text-emerald-50 ${w2RightAnswer.code ? 'font-mono break-all' : ''}`}>
                     {w2RightAnswer.ordered && (
@@ -2603,13 +2594,6 @@ export default function LessonSession({
             <div className="flex items-center gap-3 w-full">
               <button
                 disabled={isTransitioning}
-                onClick={() => handleContinue(true)}
-                className="py-4 px-6 rounded-2xl text-base font-extrabold uppercase tracking-wider text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-all cursor-pointer disabled:opacity-50"
-              >
-                Skip
-              </button>
-              <button
-                disabled={isTransitioning}
                 onClick={() => { haptic('tap'); handleContinue(true); }}
                 className="btn-3d flex-1 py-4 text-xl uppercase tracking-wider btn-3d-blue cursor-pointer disabled:opacity-50 disabled:pointer-events-none rounded-2xl shadow-[0_6px_0_#1899d6] active:translate-y-1 active:shadow-[0_2px_0_#1899d6] text-white"
               >
@@ -2618,20 +2602,11 @@ export default function LessonSession({
             </div>
           ) : (
             <div className="flex items-center gap-3 w-full">
-              {(isReplayLevel || canSkip || currentIndex < highestReachedIndex) && (
-                <button
-                  type="button"
-                  disabled={isTransitioning}
-                  onClick={() => (canSkip && currentIndex >= highestReachedIndex ? handleSkipQuestion() : handleGoToNext())}
-                  className="py-4 px-4 rounded-2xl text-sm font-extrabold uppercase tracking-wider text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer disabled:opacity-50 shrink-0"
-                  title="Skip to next screen"
-                >
-                  Skip ➔
-                </button>
-              )}
               {isW2SelfCheck && !isChecked ? (
-                // These screens check themselves: one button (theirs), or none when the kid taps a choice.
-                w2Slot && (
+                // These screens check themselves: one button (theirs), or a short tip when the kid taps a choice.
+                !w2Slot ? (
+                  <p className="flex min-h-[60px] flex-1 items-center justify-center text-center text-base font-extrabold text-slate-400 dark:text-slate-500">👆 Tap on the screen to play</p>
+                ) : (
                   <button
                     type="button"
                     onClick={() => w2Slot.press()}
@@ -2820,8 +2795,8 @@ export default function LessonSession({
 
         {/* Next Button */}
         <button
-          onClick={handleGoToNext}
-          disabled={!canGoNext || isTransitioning}
+          onClick={canSkip && !isReplayLevel && currentIndex >= highestReachedIndex ? handleSkipQuestion : handleGoToNext}
+          disabled={!(canGoNext || canSkip) || isTransitioning}
           className="p-2 sm:p-2.5 rounded-2xl transition-all cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 disabled:opacity-25 disabled:pointer-events-none"
           title="Next Question"
         >
@@ -3016,35 +2991,37 @@ export default function LessonSession({
         </AnimatePresence>
         </W2FooterContext.Provider>
         </div>
-        {isW2Question && footer}
       </div>
 
-      {/* World 2: "there is more below" (goes away at the end, where the button is) */}
-      <AnimatePresence>
-        {isW2Question && moreBelow && isQuestionTypingComplete && (
-          <motion.div
-            key="more-below"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex h-24 items-end justify-center bg-gradient-to-t from-slate-50 via-slate-50/80 to-transparent pb-3 dark:from-[#141720] dark:via-[#141720]/80"
-          >
-            <button
-              type="button"
-              onClick={() => {
-                const el = questionScrollRef.current;
-                el?.scrollBy({ top: el.clientHeight * 0.7, behavior: 'smooth' });
-              }}
-              className="pointer-events-auto flex min-h-[40px] items-center gap-1.5 rounded-full bg-violet-600 px-4 text-[13px] font-black text-white shadow-lg cursor-pointer motion-safe:animate-bounce"
+      {/* World 2: there is more below the footer's edge (goes away at the end) */}
+      <div className="relative z-20 h-0">
+        <AnimatePresence>
+          {isW2Question && moreBelow && isQuestionTypingComplete && (
+            <motion.div
+              key="more-below"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="pointer-events-none absolute inset-x-0 bottom-0 flex h-14 items-end justify-center bg-gradient-to-t from-slate-50 to-transparent pb-1.5 dark:from-[#141720]"
             >
-              Scroll down <ChevronDown className="h-4 w-4" strokeWidth={3} />
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              <button
+                type="button"
+                aria-label="See more below"
+                onClick={() => {
+                  const el = questionScrollRef.current;
+                  el?.scrollBy({ top: el.clientHeight * 0.7, behavior: 'smooth' });
+                }}
+                className="pointer-events-auto flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 shadow-md cursor-pointer dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200"
+              >
+                <ChevronDown className="h-5 w-5 motion-safe:animate-pulse" strokeWidth={3} />
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
 
-      {!isW2Question && footer}
+      {footer}
 
       {/* Lesson FX layers: flying XP tokens + combo edge glow */}
       <XpFlyLayer tokens={xpTokens} onArrive={handleXpArrive} />
