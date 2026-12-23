@@ -14,6 +14,7 @@ import streakIcon from '@/streak.webp';
 import introBg from '@/intro_bg.webp';
 import chikooSneak from '@/Aibo_sneak.webp';
 import chestImg from '@/Chest.webp';
+import { preloadRememberedMapPictures } from './mapPictures';
 
 export const CRITICAL_HOMEPAGE_IMAGE_URLS: string[] = [
   homeIcon,
@@ -27,14 +28,7 @@ export const CRITICAL_HOMEPAGE_IMAGE_URLS: string[] = [
   streakIcon,
   introBg,
   chikooSneak,
-  chestImg,
-  '/bg_image.webp'
-];
-
-export const DEFERRED_HOMEPAGE_IMAGE_URLS: string[] = [
-  'https://i.postimg.cc/8C36gk1q/e4eafdae-c092-4272-8f8a-6b03d9b903dc.webp',
-  'https://i.postimg.cc/L8Pd3Nqp/Chat-GPT-Image-Oct-29-2026-07-42-16-PM.webp',
-  'https://i.postimg.cc/PJq70M2d/d587b002-b4a4-4c52-93e3-60833f99df16.webp'
+  chestImg
 ];
 
 // In-memory cache of already decoded image URLs to avoid duplicate fetches
@@ -127,6 +121,8 @@ export async function preloadCriticalHomepageAssets(
     onProgress?.(pct);
   };
 
+  preloadRememberedMapPictures();
+
   // 1. Kick off font readiness check
   const fontPromise = preloadFonts(800).then(updateProgress);
 
@@ -147,21 +143,4 @@ export async function preloadCriticalHomepageAssets(
   ]);
 
   onProgress?.(100);
-}
-
-/**
- * Preloads deferred unit backgrounds and secondary assets during browser idle time after splash hides.
- */
-export function preloadDeferredHomepageAssets(): void {
-  const run = () => {
-    void Promise.allSettled(
-      DEFERRED_HOMEPAGE_IMAGE_URLS.map((url) => preloadImage(url, 3000))
-    );
-  };
-
-  if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
-    (window as any).requestIdleCallback(run, { timeout: 2500 });
-  } else {
-    setTimeout(run, 1000);
-  }
 }

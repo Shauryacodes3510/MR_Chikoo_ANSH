@@ -131,7 +131,7 @@ import { rewardService } from './lib/rewardService';
 import { getISTDateString, isSameISTDay } from './lib/questConfig';
 import { getRewardsAsync } from './lib/rewardsStore';
 import { preloadNextLesson } from './lib/lessonPreloader';
-import { preloadCriticalHomepageAssets, preloadDeferredHomepageAssets } from './lib/homepagePreloader';
+import { preloadCriticalHomepageAssets } from './lib/homepagePreloader';
 import { 
   getStoredCompletedLessonIds, 
   saveStoredCompletedLessonsBatch, 
@@ -981,11 +981,6 @@ function AppContent() {
       }
     }
   }, [isSignedIn, showAppSplash, curriculumLoaded, dataLoaded, completedLessons.length, adventureModules.length, prefetchNextLessonWithContent]);
-
-  // Unit backgrounds etc.: after the splash, and only for a signed-in student (not on the auth screen).
-  useEffect(() => {
-    if (isSignedIn && !showAppSplash) preloadDeferredHomepageAssets();
-  }, [isSignedIn, showAppSplash]);
 
   // Synchronize Unit 2 (morning.mp3) background ambient loops
   useEffect(() => {
@@ -4343,6 +4338,7 @@ function AppContent() {
                   })()}
                   isLessonCompletedBefore={completedLessons.some(id => String(id).toLowerCase() === String(activeLesson?.id || '').toLowerCase())}
                   onRefillEnergy={() => setShowEnergyRefillModal(true)}
+                  canSkip={canBypassLocks}
                   energy={energy}
                   nextEnergyIn={nextEnergyIn}
                 />

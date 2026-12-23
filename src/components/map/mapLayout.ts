@@ -5,12 +5,11 @@ export const NODE_GAP = 100;
 /** Room above the first button (fits its "START NOW" bubble) and below the last one's label. */
 const PATH_TOP = 68;
 const PATH_BOTTOM = 62;
-/** Space above and below the unit divider (less above the first one: the header card is right there). */
+/** Space between two units (the first one starts right under the header card). */
+export const UNIT_GAP = 48;
+/** Space above and below the "Coming soon" label. */
 export const DIVIDER_MARGIN = 40;
-export const FIRST_DIVIDER_MARGIN_TOP = 20;
-/** Divider with its margins. Only a first guess: the real height is measured on mount. */
-export const UNIT_DIVIDER_HEIGHT = 60 + DIVIDER_MARGIN * 2;
-/** How much of a coming-soon unit's background shows below its divider. */
+/** How much of a coming-soon unit's background shows below its label. */
 export const COMING_SOON_TEASER = 240;
 /** Buttons never sit further than this share of the map's width from its centre. */
 const MAX_OFFSET_RATIO = 0.12;

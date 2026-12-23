@@ -4,7 +4,8 @@
  * A unit's box is much taller than the 2:3 art on phones and wider on desktop, so each scene is
  * exported in several aspect ratios (public/unit_bgs/v2). Only the plain areas were extended, so
  * Chikoo and the props keep their shape. The version closest to the box is the only one loaded.
- * The tall phone versions (public/unit_bgs/v3) also have extra scenery in those extended areas.
+ * Tall phone boxes: World 1 has one detailed picture per unit, made for this shape (public/unit_bgs/v5);
+ * World 2 uses these scenes with extra scenery in the extended areas (public/unit_bgs/v3).
  */
 export const MAP_BASE_COLOR = '#10131C';
 
@@ -23,9 +24,20 @@ const VARIANTS = [
 
 /** From this height / width on, a box is a phone's. */
 const TALL_RATIO = 2.25;
+const FIRST_TALL = VARIANTS.findIndex(v => v.ratio >= TALL_RATIO);
 
 /** Where Chikoo stands: side of the map, then top and bottom as a fraction of the box height. */
 export type ChikooBand = readonly ['L' | 'R', number, number];
+
+/** Detailed World 1 art for the tall phone boxes (public/unit_bgs/v5). */
+interface TallScene {
+  opacity: number;
+  top: string;
+  bottom: string;
+  clear: number;
+  /** Same order as the tall VARIANTS. */
+  bands: ReadonlyArray<ReadonlyArray<ChikooBand>>;
+}
 
 interface UnitScene {
   opacity: number;
@@ -36,6 +48,7 @@ interface UnitScene {
   clear: number;
   /** Chikoo's position in each variant (same order as VARIANTS). */
   bands: ReadonlyArray<ReadonlyArray<ChikooBand>>;
+  tall?: TallScene;
 }
 
 const SCENES: Record<string, UnitScene> = {
@@ -55,6 +68,19 @@ const SCENES: Record<string, UnitScene> = {
       [['L', 0.737, 0.808]],
       [['L', 0.76, 0.823]],
     ],
+    tall: {
+      opacity: 0.85,
+      top: '#777a27',
+      bottom: '#7d7025',
+      clear: 0.22,
+      bands: [
+        [['L', 0.18, 0.328], ['R', 0.607, 0.714]],
+        [['L', 0.075, 0.189], ['R', 0.38, 0.462], ['L', 0.772, 0.885]],
+        [['L', 0.083, 0.187], ['R', 0.372, 0.446], ['L', 0.773, 0.877]],
+        [['L', 0.11, 0.2], ['R', 0.37, 0.435], ['L', 0.76, 0.85]],
+        [['L', 0.116, 0.196], ['R', 0.36, 0.418], ['L', 0.762, 0.841]],
+      ],
+    },
   },
   crystal_cave: {
     clear: 0.12,
@@ -72,6 +98,19 @@ const SCENES: Record<string, UnitScene> = {
       [['R', 0.733, 0.82]],
       [['R', 0.759, 0.836]],
     ],
+    tall: {
+      opacity: 0.85,
+      top: '#4d312a',
+      bottom: '#512e4d',
+      clear: 0.22,
+      bands: [
+        [['R', 0.185, 0.304], ['L', 0.64, 0.774]],
+        [['R', 0.079, 0.17], ['L', 0.368, 0.472], ['R', 0.732, 0.82]],
+        [['R', 0.087, 0.17], ['L', 0.378, 0.472], ['R', 0.743, 0.824]],
+        [['R', 0.113, 0.185], ['L', 0.39, 0.472], ['R', 0.74, 0.81]],
+        [['R', 0.119, 0.183], ['L', 0.398, 0.47], ['R', 0.752, 0.814]],
+      ],
+    },
   },
   forest_trail: {
     clear: 0.2,
@@ -89,6 +128,19 @@ const SCENES: Record<string, UnitScene> = {
       [['L', 0.549, 0.626]],
       [['L', 0.559, 0.628]],
     ],
+    tall: {
+      opacity: 0.85,
+      top: '#706e1b',
+      bottom: '#ab8539',
+      clear: 0.22,
+      bands: [
+        [['L', 0.213, 0.331], ['R', 0.631, 0.721]],
+        [['L', 0.096, 0.187], ['R', 0.369, 0.438], ['L', 0.777, 0.872], ['R', 0.775, 0.857]],
+        [['L', 0.105, 0.188], ['R', 0.375, 0.438], ['L', 0.779, 0.865], ['R', 0.776, 0.851]],
+        [['L', 0.13, 0.202], ['R', 0.385, 0.44], ['L', 0.765, 0.84], ['R', 0.763, 0.828]],
+        [['L', 0.135, 0.2], ['R', 0.39, 0.439], ['L', 0.767, 0.833], ['R', 0.765, 0.823]],
+      ],
+    },
   },
   ai_galaxy: {
     clear: 0.1,
@@ -106,6 +158,19 @@ const SCENES: Record<string, UnitScene> = {
       [['R', 0.536, 0.609]],
       [['R', 0.555, 0.619]],
     ],
+    tall: {
+      opacity: 0.85,
+      top: '#251a7c',
+      bottom: '#5c3ca9',
+      clear: 0.22,
+      bands: [
+        [['L', 0.189, 0.337], ['R', 0.64, 0.787]],
+        [['L', 0.102, 0.216], ['R', 0.385, 0.499], ['L', 0.715, 0.817]],
+        [['L', 0.1, 0.204], ['R', 0.386, 0.489], ['L', 0.705, 0.797]],
+        [['L', 0.115, 0.205], ['R', 0.39, 0.48], ['L', 0.685, 0.765]],
+        [['L', 0.104, 0.184], ['R', 0.385, 0.465], ['L', 0.671, 0.742]],
+      ],
+    },
   },
   robot_face: {
     clear: 0.18,
@@ -182,13 +247,15 @@ export function getUnitBackground(module: any, unitIdx: number, width: number, h
   VARIANTS.forEach((v, i) => {
     if (Math.abs(Math.log(v.ratio / boxRatio)) < Math.abs(Math.log(VARIANTS[best].ratio / boxRatio))) best = i;
   });
-  const scene = SCENES[key];
+  const isTall = best >= FIRST_TALL;
+  const tall = isTall ? SCENES[key].tall : undefined;
+  const scene = tall ?? SCENES[key];
   return {
-    src: `/unit_bgs/${VARIANTS[best].ratio >= TALL_RATIO ? 'v3' : 'v2'}/${key}_${VARIANTS[best].tag}.webp`,
+    src: `/unit_bgs/${tall ? 'v5' : isTall ? 'v3' : 'v2'}/${key}_${VARIANTS[best].tag}.webp`,
     opacity: scene.opacity,
     top: mixHex(MAP_BASE_COLOR, scene.top, scene.opacity),
     bottom: mixHex(MAP_BASE_COLOR, scene.bottom, scene.opacity),
-    bands: scene.bands[best],
+    bands: scene.bands[tall ? best - FIRST_TALL : best],
     clear: scene.clear,
     drawHeight: boxRatio < 0.8 ? Math.round(width * VARIANTS[best].ratio) : undefined,
   };

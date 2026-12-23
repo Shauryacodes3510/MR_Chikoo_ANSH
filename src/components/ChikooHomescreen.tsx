@@ -21,13 +21,14 @@ import { biomeChannel } from '../lib/biomeChannel';
 // @ts-ignore
 import { getUnitHeaderTheme } from './map/unitWorlds';
 import UnitDivider from './map/UnitDivider';
-import { getUnitDividerTheme, type UnitStatus } from '../lib/unitThemes';
+import { getUnitDividerTheme } from '../lib/unitThemes';
 import ChikooEntryButton from './ChikooEntryButton';
 import { getUnitChikooImage } from '../lib/biomeImages';
 import { getUnitBackground, getUnitLessonColor, MAP_BASE_COLOR, type ChikooBand } from '../lib/unitBackgrounds';
 import { UnitBackgrounds, type UnitBox } from './map/UnitBackgrounds';
+import { useMapPictures } from './map/useMapPictures';
 import MapLessonNode from './map/MapLessonNode';
-import { getNodeOffsets, getNodeY, getPathD, getPathHeight, COMING_SOON_TEASER, DIVIDER_MARGIN, FIRST_DIVIDER_MARGIN_TOP, UNIT_DIVIDER_HEIGHT } from './map/mapLayout';
+import { getNodeOffsets, getNodeY, getPathD, getPathHeight, COMING_SOON_TEASER, DIVIDER_MARGIN, UNIT_GAP } from './map/mapLayout';
 import { prefetchLesson, whenIdle } from '../lib/lessonPrefetch';
 import { getActiveLessonIdx } from '../lib/lessonProgress';
 import TopStatusBar from './TopStatusBar';
@@ -1080,7 +1081,7 @@ function ChikooHomescreen({
     let accTop = isMobile ? 158 : 190;
     return mods.map((m, mIdx) => {
       // Path slots = lessons + auto revision nodes (re-measured from the DOM right after mount)
-      const height = UNIT_DIVIDER_HEIGHT + getPathHeight(buildAutoPathNodes(m).length);
+      const height = (mIdx === 0 ? 0 : UNIT_GAP) + getPathHeight(buildAutoPathNodes(m).length);
       const top = accTop;
       accTop += height + 8;
       return { index: mIdx, top, height };
@@ -1148,6 +1149,31 @@ function ChikooHomescreen({
       pathTop: layout.top - top + layout.height - getPathHeight(slots),
     };
   }), [selectedWorldModules, unitLayouts, mapWidth]);
+
+  // Pictures of the other worlds, from estimated heights: downloaded last, so switching worlds is instant too.
+  const otherWorldPictures = useMemo(() => {
+    const shown = new Set(selectedWorldModules);
+    const byWorld = new Map<string, Module[]>();
+    modules.filter(m => !shown.has(m)).forEach(m => {
+      const id = m.world_id || '';
+      byWorld.set(id, [...(byWorld.get(id) || []), m]);
+    });
+    return [...byWorld.values()].flatMap(mods => {
+      const sorted = [...mods].sort((a, b) => (a.sort_order ?? a.order ?? 0) - (b.sort_order ?? b.order ?? 0));
+      const layouts = computeInitialLayouts(sorted);
+      return sorted.map((mod, idx) => {
+        const top = idx === 0 ? 0 : layouts[idx].top;
+        const bottom = layouts[idx + 1]?.top ?? layouts[idx].top + layouts[idx].height + MAP_BOTTOM_SPACE;
+        return getUnitBackground(mod, idx, mapWidth, bottom - top).src;
+      });
+    });
+  }, [modules, selectedWorldModules, computeInitialLayouts, mapWidth]);
+
+  const activeUnitIdx = useMemo(() => {
+    const flat = selectedWorldModules.flatMap((m, unit) => (m.lessons || []).map(l => ({ ...l, unit })));
+    return flat[getActiveLessonIdx(flat, completedLessons)]?.unit ?? 0;
+  }, [selectedWorldModules, completedLessons]);
+  const isMapCovered = useMapPictures(unitBoxes, activeUnitIdx, otherWorldPictures);
 
   // Lesson nodes are the main scroll cost, so units that are off
   // screen skip rendering (content-visibility). Every unit is drawn once first, so the browser remembers
@@ -1469,6 +1495,14 @@ function ChikooHomescreen({
         />
       )}
 
+      {/* Until the pictures are in, so the map never appears without them */}
+      {isMapCovered && (
+        <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-4" style={{ backgroundColor: MAP_BASE_COLOR }} role="status">
+          <div className="h-10 w-10 rounded-full border-4 border-white/20 border-t-white animate-spin" />
+          <p className="text-sm font-extrabold text-white/80">Loading your map...</p>
+        </div>
+      )}
+
       <div 
         ref={scrollContainerRef}
         className="flex-1 overflow-y-auto overflow-x-hidden scrollbar-hide bg-transparent text-slate-800 font-body-md relative z-10 w-full h-full smooth-scroll-container"
@@ -1746,27 +1780,20 @@ function ChikooHomescreen({
                   const numLessons = module.lessons?.length || 0;
                   const startOffset = moduleIdx === 0 ? 8 : 0;
 
-                  // A module is locked if its first lesson is locked
-                  const firstLesson = module.lessons?.[0];
-                  const globalLessonIdx = firstLesson ? flatLessons.findIndex(al => al.id === firstLesson.id) : -1;
-                  const moduleHasProgress = (module.lessons || []).some(l => completedLessons.includes(l.id));
-                  const isModuleLocked = !unlockAll && globalLessonIdx > 0 && globalLessonIdx > resolvedActiveIdx && !moduleHasProgress;
                   const isComingSoon = isComingSoonUnit(module);
-                  const unitStatus: UnitStatus = isComingSoon ? 'coming_soon'
-                    : isModuleLocked ? 'locked'
-                    : numLessons > 0 && module.lessons.every(l => completedLessons.includes(l.id)) ? 'completed'
-                    : 'available';
 
                   return (
                     <div key={`module-${module.id || 'mod'}-${moduleIdx}`} data-module-index={moduleIdx} className={`w-full flex flex-col items-center ${moduleIdx === 0 ? 'mt-0' : ''}`} style={{ contentVisibility: skipOffscreenUnits ? 'auto' : 'visible', containIntrinsicSize: `auto ${unitLayouts[moduleIdx]?.height || 1000}px` }}>
                       
-                      {/* Unit divider at the start of each unit (themed to its world) */}
-                      {(numLessons > 0 || isComingSoon) && (
-                        <div className="w-full" style={{ paddingTop: moduleIdx === 0 ? FIRST_DIVIDER_MARGIN_TOP : DIVIDER_MARGIN, paddingBottom: DIVIDER_MARGIN }}>
+                      {numLessons > 0 && moduleIdx > 0 && <div style={{ height: UNIT_GAP }} />}
+
+                      {/* Only a coming-soon unit has a label: the header card names the others. */}
+                      {isComingSoon && (
+                        <div className="w-full" style={{ paddingTop: DIVIDER_MARGIN, paddingBottom: DIVIDER_MARGIN }}>
                           <UnitDivider
                             unitNumber={moduleIdx + 1}
                             title={module.title}
-                            status={unitStatus}
+                            status="coming_soon"
                             theme={getUnitDividerTheme(selectedWorldId, moduleIdx)}
                             unitLabel={t('home.unit', 'Unit')}
                             comingSoonLabel={t('home.coming_soon', 'Coming Soon')}
