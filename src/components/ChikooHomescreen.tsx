@@ -24,10 +24,10 @@ import UnitDivider from './map/UnitDivider';
 import { getUnitDividerTheme } from '../lib/unitThemes';
 import ChikooEntryButton from './ChikooEntryButton';
 import { getUnitChikooImage } from '../lib/biomeImages';
-import { getUnitBackground, getUnitLessonColor, MAP_BASE_COLOR, type ChikooBand } from '../lib/unitBackgrounds';
+import { getUnitBackground, MAP_BASE_COLOR, type ChikooBand } from '../lib/unitBackgrounds';
 import { UnitBackgrounds, type UnitBox } from './map/UnitBackgrounds';
 import { useMapPictures } from './map/useMapPictures';
-import MapLessonNode from './map/MapLessonNode';
+import EnvironmentLessonNode from './EnvironmentLessonNode';
 import { getNodeOffsets, getNodeY, getPathD, getPathHeight, COMING_SOON_TEASER, DIVIDER_MARGIN, UNIT_GAP } from './map/mapLayout';
 import { prefetchLesson, whenIdle } from '../lib/lessonPrefetch';
 import { getActiveLessonIdx } from '../lib/lessonProgress';
@@ -592,7 +592,8 @@ const HomeWindingSection = memo(function HomeWindingSection({
   // order as before; units with admin-configured adventure nodes get their lessons only).
   const pathItems = useMemo(() => buildAutoPathNodes(module), [module]);
   const completedSet = useMemo(() => new Set(completedLessons), [completedLessons]);
-  const lessonColor = getUnitLessonColor(moduleIdx);
+  // The 3D button reports one tap more than once (tap + click): act on the first only.
+  const lastTapRef = useRef(0);
 
   const numLessons = pathItems.length; // path slots (lessons + revision nodes)
   const offsets = useMemo(
@@ -691,16 +692,20 @@ const HomeWindingSection = memo(function HomeWindingSection({
                 </div>
               )}
               <div className={shakeNodeIndex === globalIdx ? 'animate-shake' : ''}>
-                <MapLessonNode
-                  state={isLessonCompleted ? 'completed' : isLocked ? 'locked' : isActiveLesson ? 'current' : 'unlocked'}
-                  color={lessonColor}
-                  title={lesson.title}
+                <EnvironmentLessonNode
+                  biomeIdx={moduleIdx}
+                  size="md"
+                  state={isLocked ? 'locked' : isLessonCompleted ? 'completed' : 'active'}
+                  difficulty={lesson.difficulty}
                   isChest={lesson.isChest}
                   isChallenge={lesson.isChallenge}
                   isBonus={lesson.isBonus}
                   bookmarked={bookmarkedLessons.includes(lesson.id)}
                   chestIconUrl={customChestUrl || (lesson as any).chest_image_url || (lesson as any).chestImageUrl || (lesson as any).chest_icon_url || (lesson as any).chestIconUrl}
                   onClick={() => {
+                    const now = Date.now();
+                    if (now - lastTapRef.current < 400) return;
+                    lastTapRef.current = now;
                     if (isLocked) {
                       soundManager.play('pop');
                       setShakeNodeIndex(globalIdx);

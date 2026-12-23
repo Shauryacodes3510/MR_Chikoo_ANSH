@@ -328,17 +328,33 @@ const AutoRevisionPathNode = memo(function AutoRevisionPathNode({
         {isChest ? (
           <ThemedChest biome={biome} />
         ) : (
-          <div
-            className="flex items-center justify-center rounded-full"
-            style={{
-              width: 62,
-              height: 62,
-              backgroundColor: '#8B3DFF',
-              border: '3px solid rgba(255,255,255,0.9)',
-              boxShadow: 'inset 0 -5px 0 rgba(0,0,0,0.16)',
-            }}
-          >
-            <Zap className="w-7 h-7 text-white fill-white stroke-[2.5px]" />
+          <div className="relative w-16 h-16">
+            {/* 3D base */}
+            <div
+              className={`absolute inset-0 rounded-full translate-y-[5px] ${
+                isLocked ? 'bg-slate-400' : isDone ? 'bg-violet-800/80' : 'bg-violet-800'
+              }`}
+            />
+            <div
+              className={`relative w-full h-full rounded-full border-2 flex items-center justify-center overflow-hidden ${
+                isLocked
+                  ? 'bg-gradient-to-b from-slate-200 to-slate-300 border-white'
+                  : isDone
+                    ? 'bg-gradient-to-b from-violet-400 to-purple-600 border-violet-200'
+                    : 'bg-gradient-to-b from-fuchsia-400 via-violet-500 to-purple-700 border-white'
+              }`}
+              style={{
+                boxShadow: isLocked
+                  ? 'inset 0 2px 4px rgba(255,255,255,0.8)'
+                  : '0 8px 20px rgba(124,58,237,0.35), inset 0 2px 6px rgba(255,255,255,0.55)',
+              }}
+            >
+              <Zap
+                className={`relative w-8 h-8 stroke-[2.5px] ${
+                  isLocked ? 'text-slate-400 fill-slate-400/40' : 'text-white fill-yellow-300 drop-shadow-[0_2px_3px_rgba(76,29,149,0.6)]'
+                }`}
+              />
+            </div>
           </div>
         )}
 

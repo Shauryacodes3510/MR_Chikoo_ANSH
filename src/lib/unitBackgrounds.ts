@@ -31,6 +31,8 @@ export type ChikooBand = readonly ['L' | 'R', number, number];
 
 /** Detailed World 1 art for the tall phone boxes (public/unit_bgs/v5). */
 interface TallScene {
+  /** Folder in public/unit_bgs, if not v5. A changed picture gets a new one: phones keep old files for a day. */
+  folder?: string;
   opacity: number;
   top: string;
   bottom: string;
@@ -131,14 +133,15 @@ const SCENES: Record<string, UnitScene> = {
     tall: {
       opacity: 0.85,
       top: '#706e1b',
-      bottom: '#ab8539',
+      bottom: '#907730',
+      folder: 'v6',
       clear: 0.22,
       bands: [
-        [['L', 0.213, 0.331], ['R', 0.631, 0.721]],
-        [['L', 0.096, 0.187], ['R', 0.369, 0.438], ['L', 0.777, 0.872], ['R', 0.775, 0.857]],
-        [['L', 0.105, 0.188], ['R', 0.375, 0.438], ['L', 0.779, 0.865], ['R', 0.776, 0.851]],
-        [['L', 0.13, 0.202], ['R', 0.385, 0.44], ['L', 0.765, 0.84], ['R', 0.763, 0.828]],
-        [['L', 0.135, 0.2], ['R', 0.39, 0.439], ['L', 0.767, 0.833], ['R', 0.765, 0.823]],
+        [['L', 0.234, 0.353], ['R', 0.669, 0.76]],
+        [['L', 0.09, 0.181], ['R', 0.377, 0.446], ['R', 0.574, 0.655], ['L', 0.786, 0.881], ['R', 0.784, 0.866]],
+        [['L', 0.102, 0.184], ['R', 0.379, 0.442], ['R', 0.579, 0.652], ['L', 0.783, 0.869], ['R', 0.781, 0.856]],
+        [['L', 0.13, 0.202], ['R', 0.385, 0.44], ['R', 0.578, 0.642], ['L', 0.765, 0.84], ['R', 0.763, 0.828]],
+        [['L', 0.14, 0.204], ['R', 0.385, 0.435], ['R', 0.582, 0.639], ['L', 0.761, 0.828], ['R', 0.759, 0.817]],
       ],
     },
   },
@@ -251,7 +254,7 @@ export function getUnitBackground(module: any, unitIdx: number, width: number, h
   const tall = isTall ? SCENES[key].tall : undefined;
   const scene = tall ?? SCENES[key];
   return {
-    src: `/unit_bgs/${tall ? 'v5' : isTall ? 'v3' : 'v2'}/${key}_${VARIANTS[best].tag}.webp`,
+    src: `/unit_bgs/${tall ? tall.folder ?? 'v5' : isTall ? 'v3' : 'v2'}/${key}_${VARIANTS[best].tag}.webp`,
     opacity: scene.opacity,
     top: mixHex(MAP_BASE_COLOR, scene.top, scene.opacity),
     bottom: mixHex(MAP_BASE_COLOR, scene.bottom, scene.opacity),
