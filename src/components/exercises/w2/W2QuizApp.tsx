@@ -5,6 +5,7 @@ import { soundManager } from '../../../lib/sounds';
 import { haptic } from '../../../lib/haptics';
 import { W2LevelTag } from './W2Parts';
 import { loadMyQuiz, saveMyQuiz, type MyQuiz } from '../../../features/world2/myQuiz';
+import { useW2FooterAction } from './w2Footer';
 
 /**
  * World 2 Quiz App (type `w2_quiz_app`, config key `quizApp`), Lesson 1.6 "Make It Alive".
@@ -62,6 +63,13 @@ function QuizJson({ config, isChecked, onSelect }: { config?: W2QuizAppConfig; i
     onSelect(true);
   };
 
+  useW2FooterAction(locked ? null : {
+    label: '💾 Save to my app',
+    onPress: save,
+    disabled: !ready,
+    hint: FIELDS.every(f => ok(f.key)) ? null : 'Fill all 3 white boxes.',
+  });
+
   const show = (k: Field, fallback: string) => q[k].trim() || fallback;
 
   return (
@@ -107,16 +115,7 @@ function QuizJson({ config, isChecked, onSelect }: { config?: W2QuizAppConfig; i
         </div>
       </div>
 
-      <motion.button
-        type="button"
-        whileTap={ready && !locked ? { scale: 0.96 } : {}}
-        onClick={save}
-        disabled={!ready || locked}
-        className={`mt-3 min-h-[48px] w-full rounded-2xl text-[15px] font-black ${saved ? 'bg-emerald-500 text-white' : ready ? 'bg-violet-600 text-white shadow-[0_4px_0_#4c1d95]' : 'bg-slate-200 text-slate-400 dark:bg-slate-700 dark:text-slate-500'}`}
-      >
-        {saved ? 'Saved in your app! 📒✅' : '💾 Save to my app'}
-      </motion.button>
-      {!saved && !ready && <p className="mt-1 text-center text-[11.5px] font-bold text-slate-500 dark:text-slate-400">Fill all 3 white boxes.</p>}
+      {saved && <p className="mt-3 text-center text-[14px] font-black text-emerald-600 dark:text-emerald-400">Saved in your app! 📒✅</p>}
     </div>
   );
 }
@@ -155,6 +154,11 @@ function QuizPlay({ config, isChecked, onSelect }: { config: W2QuizAppConfig; is
     soundManager.play('cheer');
     onSelect(true);
   };
+
+  // Start stays inside the drawn phone: it is part of the kid's own app.
+  useW2FooterAction(phase === 'q' && picked && !isChecked
+    ? { label: i + 1 < questions.length ? 'Next ➜' : 'Finish 🏁', onPress: next }
+    : null);
 
   const q = questions[i];
 
@@ -199,13 +203,7 @@ function QuizPlay({ config, isChecked, onSelect }: { config: W2QuizAppConfig; is
                 })}
               </div>
               {picked && (
-                <>
-                  <p className="text-[13px] font-black text-amber-900">{picked === q.answer ? 'Right! +10 ⭐' : `Oops! It's ${q.answer}`}</p>
-                  <motion.button type="button" whileTap={{ scale: 0.95 }} onClick={next}
-                    className="mx-auto min-h-[40px] rounded-full bg-violet-600 px-6 text-[14px] font-black text-white shadow-[0_3px_0_#4c1d95]">
-                    {i + 1 < questions.length ? 'Next ➜' : 'Finish 🏁'}
-                  </motion.button>
-                </>
+                <p className="text-[13px] font-black text-amber-900">{picked === q.answer ? 'Right! +10 ⭐' : `Oops! It's ${q.answer}`}</p>
               )}
             </div>
           )}

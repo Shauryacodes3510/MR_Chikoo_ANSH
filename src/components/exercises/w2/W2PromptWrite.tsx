@@ -6,6 +6,7 @@ import { soundManager } from '../../../lib/sounds';
 import { haptic } from '../../../lib/haptics';
 import { supabase } from '../../../lib/supabase';
 import { W2LevelTag } from './W2Parts';
+import { useW2FooterAction } from './w2Footer';
 
 /**
  * World 2 "write your own prompt" screen (type `w2_prompt_write`, config key `promptWrite`).
@@ -116,6 +117,12 @@ export default function W2PromptWrite({ config, isChecked, onSelect }: { config?
 
   useEffect(() => { if (isChecked) done.current = true; }, [isChecked]);
 
+  useW2FooterAction(
+    locked || busy ? null
+      : selfCheck ? { label: '⭐ Count my stars', onPress: countSelf }
+      : { label: rating ? '⭐ Rate again' : '⭐ Rate my prompt', onPress: rate, disabled: !canRate, hint: canRate ? null : 'Write your prompt first.' },
+  );
+
   return (
     <div className="mx-auto w-full max-w-[400px] select-none">
       <W2LevelTag text={config?.levelTag} />
@@ -171,10 +178,6 @@ export default function W2PromptWrite({ config, isChecked, onSelect }: { config?
                 </motion.button>
               ))}
             </div>
-            <motion.button type="button" whileTap={{ scale: 0.96 }} onClick={countSelf}
-              className="mt-2 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-[15px] font-black text-white shadow-[0_4px_0_#9a3412]">
-              <Star className="h-5 w-5" /> Count my stars
-            </motion.button>
           </motion.div>
         ) : rating ? (
           <motion.div key={`r-${rounds}`} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
@@ -193,32 +196,17 @@ export default function W2PromptWrite({ config, isChecked, onSelect }: { config?
           </motion.div>
         ) : null}
 
-      {!locked && !selfCheck && (
-        <div className="mt-3 flex gap-2">
-          <motion.button
-            type="button"
-            whileTap={{ scale: 0.95 }}
-            onClick={rate}
-            disabled={!canRate}
-            className={`flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-2xl text-[15px] font-black transition-colors ${
-              canRate ? 'bg-gradient-to-r from-amber-400 to-orange-500 text-white shadow-[0_4px_0_#9a3412]' : 'bg-white/10 text-slate-500'
-            }`}
-          >
-            <Star className="h-5 w-5" /> {rating ? 'Rate again' : 'Rate my prompt'}
-          </motion.button>
-          {rating && (
-            <motion.button
-              type="button"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => { soundManager.play('correct'); finish(); }}
-              className="min-h-[46px] rounded-2xl bg-emerald-500 px-4 text-[15px] font-black text-white shadow-[0_4px_0_#065f46]"
-            >
-              Done ✓
-            </motion.button>
-          )}
-        </div>
+      {!locked && !busy && !selfCheck && rating && (
+        <motion.button
+          type="button"
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          whileTap={{ scale: 0.95 }}
+          onClick={() => { soundManager.play('correct'); finish(); }}
+          className="mx-auto mt-3 block min-h-[38px] rounded-xl bg-emerald-500/15 px-4 text-[13px] font-black text-emerald-600 ring-1 ring-emerald-500/50 dark:text-emerald-300"
+        >
+          Done ✓
+        </motion.button>
       )}
     </div>
   );

@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Paperclip, SendHorizontal } from 'lucide-react';
+import { Paperclip } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { soundManager } from '../../../lib/sounds';
 import { haptic } from '../../../lib/haptics';
 import { DEFAULT_MOCKUP, loadMyMockup } from '../../../features/world2/myMockup';
 import { renderMockDoc } from './W2MockupMatch';
 import { W2LevelTag, W2Phone } from './W2Parts';
+import { useW2FooterAction } from './w2Footer';
 
 /**
  * World 2 "Send your mockup to the AI" screen (type `w2_mockup_send`, config key `mockupSend`).
@@ -87,6 +88,16 @@ export default function W2MockupSend({ config, isChecked, onSelect }: {
     }, 700 + 3 * 750);
   };
 
+  useW2FooterAction(
+    locked
+      ? null
+      : phase === 'attach'
+      ? { label: '📎 Attach your mockup', onPress: attach }
+      : phase === 'ready'
+      ? { label: 'Send to AI ➤', onPress: send }
+      : null,
+  );
+
   return (
     <div className="mx-auto w-full max-w-[400px] select-none">
       <W2LevelTag text={config?.levelTag} />
@@ -141,10 +152,7 @@ export default function W2MockupSend({ config, isChecked, onSelect }: {
         </div>
 
         {phase === 'attach' && (
-          <motion.button type="button" whileTap={{ scale: 0.96 }} onClick={attach} disabled={locked}
-            className="mt-1 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-violet-600 text-[15px] font-black text-white shadow-[0_4px_0_#4c1d95]">
-            <Paperclip className="h-5 w-5" /> Attach your mockup
-          </motion.button>
+          <p className="py-1 text-center text-[12.5px] font-bold text-slate-300">💬 Your chat with the AI. First, attach your mockup!</p>
         )}
 
         {phase === 'write' && (
@@ -166,13 +174,6 @@ export default function W2MockupSend({ config, isChecked, onSelect }: {
             </div>
             {why && <p className="mt-1.5 text-[12.5px] font-bold text-amber-300">💡 {why}</p>}
           </div>
-        )}
-
-        {phase === 'ready' && (
-          <motion.button type="button" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} whileTap={{ scale: 0.96 }} onClick={send}
-            className="mt-2 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 text-[15px] font-black text-white shadow-[0_4px_0_#065f46]">
-            Send to AI <SendHorizontal className="h-5 w-5" />
-          </motion.button>
         )}
       </div>
     </div>

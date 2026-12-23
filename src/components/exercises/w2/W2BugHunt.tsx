@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Bug, CheckCircle2, Lightbulb, Play, RotateCcw, Search, Timer } from 'lucide-react';
+import { Bug, Lightbulb, Search, Timer } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { soundManager } from '../../../lib/sounds';
 import { haptic } from '../../../lib/haptics';
 import { liveDoc, swapToken, type LiveBase, type LiveLine } from '../../../features/world2/liveCode';
+import { useW2FooterAction } from './w2Footer';
 import { KIND_STYLE, W2LevelTag, W2Phone } from './W2Parts';
 
 /**
@@ -204,7 +205,7 @@ export default function W2BugHunt({ config, isChecked, onSelect }: Props) {
       soundManager.play('pop');
       haptic('correct');
       setBugState(s => s.map((x, k) => (k === bi ? 'found' : x)));
-      setChikoo({ img: 'wow', text: `Bug found! 🐞 Now type the fix for “${bugs[bi].bad}”.` });
+      setChikoo({ img: 'wow', text: `Bug found! 🐞 Type the fix for “${bugs[bi].bad}”, then press Enter ⏎` });
     } else {
       soundManager.play('click');
       haptic('tap');
@@ -246,6 +247,16 @@ export default function W2BugHunt({ config, isChecked, onSelect }: Props) {
       setChikoo({ img: 'thumbs', text: `Squashed! 🔨 ${left} more ${left === 1 ? 'bug' : 'bugs'} to go. Test it in the phone!` });
     }
   };
+
+  useW2FooterAction(
+    !config || isChecked || done.current
+      ? null
+      : phase === 'ready' || phase === 'lost'
+      ? { label: phase === 'ready' ? '🔍 Start the hunt' : '🔁 Try again', onPress: startRun }
+      : phase === 'hunt' && active !== null
+      ? { label: '🔨 Fix it', onPress: submitFix, disabled: !draft.trim() }
+      : null,
+  );
 
   if (!config) return null;
 
@@ -466,17 +477,6 @@ export default function W2BugHunt({ config, isChecked, onSelect }: Props) {
                       </span>
                     )}
                   </motion.p>
-                  <motion.button
-                    type="button"
-                    whileTap={draft.trim() ? { scale: 0.93 } : undefined}
-                    onClick={submitFix}
-                    disabled={!draft.trim()}
-                    className={`flex min-h-[36px] shrink-0 items-center gap-1 rounded-xl px-3 text-[13px] font-black text-white transition-all ${
-                      draft.trim() ? 'bg-gradient-to-br from-emerald-500 to-green-600 shadow-[0_3px_0_#166534]' : 'cursor-not-allowed bg-slate-600 opacity-60'
-                    }`}
-                  >
-                    <CheckCircle2 className="h-4 w-4" /> Fix
-                  </motion.button>
                 </div>
               </motion.div>
             )}
@@ -504,15 +504,6 @@ export default function W2BugHunt({ config, isChecked, onSelect }: Props) {
               ) : (
                 <p className="text-[14px] font-black leading-snug text-white drop-shadow">⏰ Time up! New run, fresh clock.</p>
               )}
-              <motion.button
-                type="button"
-                whileTap={{ scale: 0.95 }}
-                onClick={startRun}
-                className="flex min-h-[44px] items-center gap-2 rounded-2xl bg-gradient-to-br from-violet-600 to-fuchsia-500 px-5 text-[15px] font-black text-white shadow-[0_4px_0_#4c1d95]"
-              >
-                {phase === 'ready' ? <Play className="h-4 w-4 fill-current" /> : <RotateCcw className="h-4 w-4" />}
-                {phase === 'ready' ? 'Start the hunt' : 'Try again'}
-              </motion.button>
               {phase === 'lost' && (
                 <p className="text-[11px] font-bold text-white/80">Last try! Run {lostRuns + 1} of {MAX_RUNS}</p>
               )}

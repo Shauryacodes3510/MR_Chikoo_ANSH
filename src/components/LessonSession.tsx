@@ -4,7 +4,7 @@ import { haptic } from '../lib/haptics';
 import ProgressSparks from './lesson-fx/ProgressSparks';
 import XpFlyLayer, { type XpFlyToken } from './lesson-fx/XpFlyLayer';
 import ComboEdgeGlow, { type ComboMilestone } from './lesson-fx/ComboEdgeGlow';
-import { X, CheckCircle2, AlertCircle, Star, Trophy, Zap, Flame, Music, Volume2, Loader2, ChevronLeft, ChevronRight, Lightbulb, RotateCcw, Play, Clapperboard, Sparkles, CircleHelp, Cookie } from 'lucide-react';
+import { X, CheckCircle2, AlertCircle, Star, Trophy, Zap, Flame, Music, Volume2, Loader2, ChevronLeft, ChevronRight, ChevronDown, Lightbulb, RotateCcw, Play, Clapperboard, Sparkles, CircleHelp, Cookie } from 'lucide-react';
 import { QuitLessonConfirmationModal } from './QuitLessonConfirmationModal';
 import { 
   Lesson, 
@@ -117,6 +117,8 @@ import W2ProjectMaker from './exercises/w2/W2ProjectMaker';
 import W2Publish from './exercises/w2/W2Publish';
 import W2AgentSim from './exercises/w2/W2AgentSim';
 import W2HomeBuilder from './exercises/w2/W2HomeBuilder';
+import { W2FooterContext, type W2FooterSlot } from './exercises/w2/w2Footer';
+import { correctAnswerFor } from '../features/world2/correctAnswer';
 /** World 2 screens: each reports `true` (or false) itself once the kid finishes it. */
 const W2_SELF_CHECK_TYPES = ['w2_page_builder', 'w2_layer_reveal', 'w2_code_peek', 'w2_robot_boot', 'w2_code_fix', 'w2_live_edit', 'w2_prompt_ladder', 'w2_prompt_fix', 'w2_logo_maker', 'w2_spot_problems', 'w2_mockup_match', 'w2_prompt_write', 'w2_mockup_draw', 'w2_mockup_send', 'w2_tap_game', 'w2_quiz_app', 'w2_bug_hunt', 'w2_project_maker', 'w2_publish', 'w2_agent_sim', 'w2_home_builder'];
 import { generateAdaptiveSession, UserPerformance } from '../lib/sessionGenerator';
@@ -165,7 +167,12 @@ interface LessonSessionProps {
   energy?: number;
   nextEnergyIn?: number | null;
   onRetryLesson?: () => void;
+  /** App admins: skip videos, questions or the whole lesson. */
+  canSkip?: boolean;
 }
+
+/** Challenge and guardian lessons need this share of right answers. An admin's skip counts as a pass. */
+const PASS_ACCURACY = 0.6;
 
 const POSITIVE_PHRASES = ['Bravo!', 'Correct!', 'Kudos!', 'Brilliant!', 'Amazing!', 'Spot On!', 'Keep it up!'];
 
@@ -275,7 +282,8 @@ export default function LessonSession({
   isLessonCompletedBefore,
   energy = 25,
   nextEnergyIn = null,
-  onRetryLesson
+  onRetryLesson,
+  canSkip = false
 }: LessonSessionProps) {
   // Generate challenges once when the session starts to prevent re-shuffling on every render
   const [adaptiveChallenges] = useState(() => {
@@ -378,6 +386,10 @@ export default function LessonSession({
   const progressBarRef = useRef<HTMLDivElement>(null);
   const xpChipRef = useRef<HTMLSpanElement>(null);
   const feedbackPanelRef = useRef<HTMLDivElement>(null);
+  // World 2: the screen's own main button ("Fix it", "Run"…) sits in the footer instead of "Check answer".
+  const [w2Slot, setW2Slot] = useState<W2FooterSlot | null>(null);
+  const questionScrollRef = useRef<HTMLDivElement>(null);
+  const [moreBelow, setMoreBelow] = useState(false);
   const progressBarControls = useAnimationControls();
   const prevProgressRef = useRef(0);
   const [shineKey, setShineKey] = useState(0);
@@ -467,6 +479,7 @@ export default function LessonSession({
   const [showRapidFireWarning, setShowRapidFireWarning] = useState(false);
   const [hasStartedRapidFire, setHasStartedRapidFire] = useState(false);
   const [isSessionFinished, setIsSessionFinished] = useState(false);
+  const [adminSkipped, setAdminSkipped] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const pendingIndexRef = useRef<number | null>(null);
   const [userRating, setUserRating] = useState<number | null>(null);
@@ -699,7 +712,8 @@ export default function LessonSession({
       // Filter only real interactive question challenges for score/accuracy (exclude slides & reading explainers)
       const interactiveQuestions = adaptiveChallenges.filter(c => !isReadingChallenge(c));
       const totalQuestionCount = interactiveQuestions.length > 0 ? interactiveQuestions.length : adaptiveChallenges.length;
-      const finalAccuracy = totalQuestionCount > 0 ? Math.min(1, correctCount / totalQuestionCount) : 1;
+      const answeredAccuracy = totalQuestionCount > 0 ? Math.min(1, correctCount / totalQuestionCount) : 1;
+      const finalAccuracy = adminSkipped ? Math.max(PASS_ACCURACY, answeredAccuracy) : answeredAccuracy;
       const accuracyPct = isNaN(finalAccuracy) ? 100 : Math.round(finalAccuracy * 100);
       const isChallengeOrGuardian = lesson.isChallenge || lesson.isBonus;
       const didPass = !isChallengeOrGuardian || finalAccuracy >= 0.6;
@@ -917,6 +931,20 @@ export default function LessonSession({
       enterFullscreen();
     }
   }, [isChecked, isTransitioning, currentIndex, adaptiveChallenges, correctCount, onComplete, xpEarned, maxSessionStreak, highestReachedIndex, switchToIndex]);
+
+  const handleSkipQuestion = useCallback(() => {
+    if (isTransitioning) return;
+    if (!isChecked) setAdminSkipped(true);
+    handleContinue(true);
+  }, [isTransitioning, isChecked, handleContinue]);
+
+  const handleSkipLesson = useCallback(() => {
+    if (isTransitioning) return;
+    setShowQuitConfirm(false);
+    setShowExplanation(false);
+    setAdminSkipped(true);
+    setIsSessionFinished(true);
+  }, [isTransitioning]);
 
   useEffect(() => {
     setProgress(((currentIndex + 1) / adaptiveChallenges.length) * 100);
@@ -1319,6 +1347,35 @@ export default function LessonSession({
        handleCheck(option);
     }
   }, [isChecked, currentChallenge, handleCheck]);
+
+  const isW2Question = String(lesson?.id || '').startsWith('les_w4') && !!currentChallenge && !isReadingChallenge(currentChallenge);
+  const isW2SelfCheck = isW2Question && W2_SELF_CHECK_TYPES.includes(currentChallenge.type);
+  const w2RightAnswer = isW2Question && isChecked && !isCorrect ? correctAnswerFor(currentChallenge) : null;
+
+  // World 2: the footer is the last thing in the scroll area. Tell the kid when there is more below.
+  const updateMoreBelow = useCallback(() => {
+    const el = questionScrollRef.current;
+    setMoreBelow(!!el && el.scrollHeight - el.scrollTop - el.clientHeight > 28);
+  }, []);
+  useEffect(() => {
+    const el = questionScrollRef.current;
+    if (!isW2Question || !el) { setMoreBelow(false); return; }
+    el.scrollTop = 0;
+    updateMoreBelow();
+    const ro = new ResizeObserver(updateMoreBelow);
+    ro.observe(el);
+    Array.from(el.children).forEach(child => ro.observe(child));
+    return () => ro.disconnect();
+  }, [isW2Question, currentIndex, isSessionFinished, updateMoreBelow]);
+  // After the answer: bring the result (and the right answer) into view.
+  useEffect(() => {
+    if (!isW2Question || !isChecked) return;
+    const t = window.setTimeout(() => {
+      const el = questionScrollRef.current;
+      el?.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+    }, 250);
+    return () => window.clearTimeout(t);
+  }, [isW2Question, isChecked, currentIndex]);
 
   const renderExercise = () => {
     switch (currentChallenge.type) {
@@ -2027,7 +2084,8 @@ export default function LessonSession({
   if (isSessionFinished) {
     const interactiveQuestions = adaptiveChallenges.filter(c => !isReadingChallenge(c));
     const totalQuestionCount = interactiveQuestions.length > 0 ? interactiveQuestions.length : adaptiveChallenges.length;
-    const finalAccuracy = totalQuestionCount > 0 ? Math.min(1, correctCount / totalQuestionCount) : 1;
+    const answeredAccuracy = totalQuestionCount > 0 ? Math.min(1, correctCount / totalQuestionCount) : 1;
+    const finalAccuracy = adminSkipped ? Math.max(PASS_ACCURACY, answeredAccuracy) : answeredAccuracy;
     const isChallengeOrGuardian = lesson.isChallenge || lesson.isBonus;
     const requiredAccuracy = isChallengeOrGuardian ? 0.6 : 0;
     const didPass = !isChallengeOrGuardian || finalAccuracy >= 0.6;
@@ -2045,7 +2103,7 @@ export default function LessonSession({
         earnedCookies={displayCookies || Number(lesson.xpReward || (lesson as any).xp_reward || 100)}
         earnedXp={Number(lesson.xpReward || (lesson as any).xp_reward || 100)}
         streak={maxSessionStreak || 1}
-        requiredAccuracy={0.6}
+        requiredAccuracy={adminSkipped ? 0 : PASS_ACCURACY}
         userRating={userRating}
         onRatingChange={(rating) => setUserRating(rating)}
         isSubmitting={isCompleting}
@@ -2221,6 +2279,15 @@ export default function LessonSession({
           >
             <Play className="w-5 h-5 fill-current" /> {previewVideo ? 'Watch & start' : 'Start'}
           </motion.button>
+          {canSkip && (
+            <button
+              type="button"
+              onClick={handleSkipLesson}
+              className="mt-3 w-full py-2 text-sm font-display font-black text-white/70 hover:text-white transition-colors cursor-pointer"
+            >
+              Skip whole lesson (admin) ➔
+            </button>
+          )}
         </div>
       </div>
     );
@@ -2249,6 +2316,7 @@ export default function LessonSession({
           continueLabel={getVideoContinueLabel(currentStoryVideo, language)}
           alreadyWatched={currentIndex < highestReachedIndex}
           isLessonCompletedBefore={completedBeforeSession}
+          canSkip={canSkip}
           concept={lessonConcept}
           nextIsQuestion={!!nextChallenge && !isReadingChallenge(nextChallenge)}
           progress={progress}
@@ -2271,6 +2339,7 @@ export default function LessonSession({
           totalQuestions={adaptiveChallenges.length}
           onResume={() => setShowQuitConfirm(false)}
           onQuit={handleConfirmQuit}
+          onSkipLesson={canSkip ? handleSkipLesson : undefined}
         />
       </div>
     );
@@ -2375,10 +2444,230 @@ export default function LessonSession({
           totalQuestions={adaptiveChallenges.length}
           onResume={() => setShowQuitConfirm(false)}
           onQuit={handleConfirmQuit}
+          onSkipLesson={canSkip ? handleSkipLesson : undefined}
         />
       </div>
     );
   }
+
+  // Footer / feedback sheet. World 2 questions put it at the end of the scroll area, others pin it to the bottom.
+  const footer = (
+      <div className={`relative z-10 p-4 sm:p-6 border-t-2 transition-all duration-300 ${
+        isReadingChallenge(currentChallenge)
+          ? 'shadow-lg bg-white dark:bg-[#242424] border-slate-100 dark:border-slate-800'
+          : !isChecked 
+            ? 'shadow-lg bg-white dark:bg-[#242424] border-slate-100 dark:border-slate-800'
+            : isCorrect 
+              ? 'shadow-lg ' + 'bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50 dark:from-emerald-950/70 dark:via-teal-950/60 dark:to-emerald-950/70 border-emerald-200 dark:border-emerald-800/80' 
+              : 'shadow-lg ' + 'bg-gradient-to-r from-amber-50 via-rose-50 to-orange-50 dark:from-rose-950/70 dark:via-orange-950/60 dark:to-rose-950/70 border-rose-200 dark:border-rose-800/80'
+      }`}>
+        <div className="max-w-2xl mx-auto flex flex-col gap-4">
+          {isChecked && currentChallenge && !isReadingChallenge(currentChallenge) && (
+            <motion.div 
+              ref={feedbackPanelRef}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+              className="flex items-center justify-between gap-4"
+            >
+              <div className="flex items-center gap-3.5">
+                <motion.div
+                  initial={{ scale: 0.6, rotate: 0 }}
+                  animate={isCorrect ? { scale: [0.6, 1.12, 1] } : { scale: [0.6, 1, 1], rotate: [0, 0, -8, 8, -4, 0] }}
+                  transition={{ duration: isCorrect ? 0.45 : 0.6, ease: 'easeOut' }}
+                  className={`w-12 h-12 rounded-2xl flex items-center justify-center shadow-sm shrink-0 ${
+                  isCorrect ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'
+                }`}>
+                  {isCorrect ? (
+                    <CheckCircle2 className="w-7 h-7 stroke-[2.5]" />
+                  ) : (
+                    <AlertCircle className="w-7 h-7 stroke-[2.5]" />
+                  )}
+                </motion.div>
+                <div>
+                  <h4 className={`font-display font-black text-xl leading-tight ${isCorrect ? 'text-emerald-800 dark:text-emerald-300' : 'text-rose-800 dark:text-rose-300'}`}>
+                    {isCorrect ? (
+                      currentChallenge.type === 'step_debugger' ? "Let's Go! 🚀" : 
+                      currentChallenge.type === 'open_response' ? "Brilliant Insight! 💡" : 
+                      'Awesome Job! 🎉'
+                    ) : 'Good Try! 🌱'}
+                  </h4>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-bold mt-0.5">
+                    {isCorrect ? "You're mastering this concept!" : "Mistakes are just learning in disguise!"}
+                  </p>
+                  {isCorrect && (lastXpGain > 0 || sessionStreak >= 2) && (
+                    <div className="mt-1.5 flex items-center gap-1.5">
+                      {lastXpGain > 0 && (
+                        <motion.span
+                          ref={xpChipRef}
+                          initial={{ opacity: 0, y: 6, scale: 0.85 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          transition={{ delay: 0.15, type: 'spring', stiffness: 300, damping: 20 }}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/80 dark:bg-emerald-900/50 border border-emerald-200 dark:border-emerald-700 text-[11px] font-black text-emerald-700 dark:text-emerald-300"
+                        >
+                          <Zap className="w-3 h-3 fill-current" /> +{lastXpGain} XP
+                        </motion.span>
+                      )}
+                      <ComboFlameBadge streak={sessionStreak} />
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Explain button if available */}
+              <button 
+                onClick={() => {
+                  setShowExplanation(true);
+                  soundManager.play('click');
+                }}
+                className={`hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer shadow-sm ${
+                  isCorrect 
+                    ? 'bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 hover:bg-emerald-200 border border-emerald-300 dark:border-emerald-700' 
+                    : 'bg-white dark:bg-[#303030] text-slate-800 dark:text-white hover:bg-slate-50 dark:hover:bg-[#2e3e5c] border-2 border-slate-200 dark:border-slate-700'
+                }`}
+              >
+                <span>💡 Explain</span>
+              </button>
+            </motion.div>
+          )}
+
+          {w2RightAnswer && (
+            <div className="rounded-2xl border-2 border-emerald-400 bg-emerald-50 px-3.5 py-3 text-left dark:border-emerald-600 dark:bg-emerald-950/60">
+              <p className="mb-1 text-xs font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300">✅ Right answer</p>
+              <ol className="space-y-1">
+                {w2RightAnswer.lines.map((line, i) => (
+                  <li key={i} className={`flex items-start gap-2 text-sm font-bold leading-snug text-slate-800 dark:text-emerald-50 ${w2RightAnswer.code ? 'font-mono break-all' : ''}`}>
+                    {w2RightAnswer.ordered && (
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-[11px] font-black text-white">{i + 1}</span>
+                    )}
+                    <span className="min-w-0">{line}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+
+          {w2Slot?.hint && !isChecked && (
+            <p className="-mb-1 text-center text-[13px] font-bold leading-snug text-slate-500 dark:text-slate-400">{w2Slot.hint}</p>
+          )}
+
+          <motion.div
+            key={`footer-${currentChallenge?.id ?? currentIndex}`}
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={reduceMotion ? { duration: 0.15 } : { delay: 0.22, type: 'spring', stiffness: 380, damping: 30 }}
+            className="w-full"
+          >
+          {currentIndex < highestReachedIndex && !(isW2SelfCheck && !isChecked && w2Slot) ? (
+            <div className="flex flex-col sm:flex-row gap-3 w-full">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowExplanation(true);
+                  soundManager.play('click');
+                }}
+                className="btn-3d flex-1 py-4 text-base sm:text-lg font-black uppercase tracking-wider bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border-2 border-amber-300 dark:border-amber-700/60 hover:bg-amber-100 shadow-[0_6px_0_#d97706] active:translate-y-1 active:shadow-[0_2px_0_#d97706] cursor-pointer rounded-2xl flex items-center justify-center gap-2"
+              >
+                <Lightbulb className="w-5 h-5 text-amber-600 dark:text-amber-400" />
+                <span>💡 EXPLORE EXPLANATION</span>
+              </button>
+              <button
+                type="button"
+                disabled={isTransitioning}
+                onClick={() => { haptic('tap'); handleGoToNext(); }}
+                className="btn-3d flex-1 py-4 text-base sm:text-lg font-black uppercase tracking-wider btn-3d-blue cursor-pointer disabled:opacity-50 disabled:pointer-events-none rounded-2xl shadow-[0_6px_0_#1899d6] active:translate-y-1 active:shadow-[0_2px_0_#1899d6] text-white flex items-center justify-center gap-2"
+              >
+                <span>{currentIndex + 1 === highestReachedIndex ? 'RESUME LEVEL 🚀' : 'NEXT SCREEN ➔'}</span>
+              </button>
+            </div>
+          ) : isChecked && !isCorrect && !isReadingChallenge(currentChallenge) ? (
+            <div className="flex flex-col sm:flex-row gap-3 w-full">
+              <button
+                onClick={() => {
+                  setShowExplanation(true);
+                  soundManager.play('click');
+                }}
+                className="btn-3d flex-1 py-4 text-base sm:text-lg font-black uppercase tracking-wider bg-white dark:bg-[#303030] text-slate-800 dark:text-white border-2 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-[#2e3e5c] shadow-[0_6px_0_#E2E8F0] dark:shadow-[0_6px_0_#0f1422] active:translate-y-1 active:shadow-[0_2px_0_#E2E8F0] dark:active:shadow-[0_2px_0_#0f1422] cursor-pointer rounded-2xl flex items-center justify-center gap-2"
+              >
+                <span>💡 ASK CHIKOO WHY</span>
+              </button>
+              <button
+                disabled={isTransitioning}
+                onClick={() => { haptic('tap'); handleContinue(); }}
+                className="btn-3d flex-1 py-4 text-base sm:text-lg font-black uppercase tracking-wider btn-3d-red cursor-pointer disabled:opacity-50 disabled:pointer-events-none rounded-2xl shadow-[0_6px_0_#c2410c] active:translate-y-1 active:shadow-[0_2px_0_#c2410c] text-white"
+              >
+                <span>CONTINUE</span>
+              </button>
+            </div>
+          ) : isReadingChallenge(currentChallenge) ? (
+            <div className="flex items-center gap-3 w-full">
+              <button
+                disabled={isTransitioning}
+                onClick={() => handleContinue(true)}
+                className="py-4 px-6 rounded-2xl text-base font-extrabold uppercase tracking-wider text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-all cursor-pointer disabled:opacity-50"
+              >
+                Skip
+              </button>
+              <button
+                disabled={isTransitioning}
+                onClick={() => { haptic('tap'); handleContinue(true); }}
+                className="btn-3d flex-1 py-4 text-xl uppercase tracking-wider btn-3d-blue cursor-pointer disabled:opacity-50 disabled:pointer-events-none rounded-2xl shadow-[0_6px_0_#1899d6] active:translate-y-1 active:shadow-[0_2px_0_#1899d6] text-white"
+              >
+                <span>CONTINUE</span>
+              </button>
+            </div>
+          ) : (
+            <div className="flex items-center gap-3 w-full">
+              {(isReplayLevel || canSkip || currentIndex < highestReachedIndex) && (
+                <button
+                  type="button"
+                  disabled={isTransitioning}
+                  onClick={() => (canSkip && currentIndex >= highestReachedIndex ? handleSkipQuestion() : handleGoToNext())}
+                  className="py-4 px-4 rounded-2xl text-sm font-extrabold uppercase tracking-wider text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer disabled:opacity-50 shrink-0"
+                  title="Skip to next screen"
+                >
+                  Skip ➔
+                </button>
+              )}
+              {isW2SelfCheck && !isChecked ? (
+                // These screens check themselves: one button (theirs), or none when the kid taps a choice.
+                w2Slot && (
+                  <button
+                    type="button"
+                    onClick={() => w2Slot.press()}
+                    disabled={isTransitioning || w2Slot.disabled}
+                    className={`btn-3d flex-1 py-4.5 text-xl font-display font-black tracking-wide cursor-pointer rounded-2xl transition-all disabled:opacity-50 disabled:pointer-events-none ${
+                      w2Slot.disabled
+                        ? 'bg-slate-200 dark:bg-slate-700 text-slate-400 shadow-[0_6px_0_#CBD5E1] dark:shadow-[0_6px_0_#1f1e1c]'
+                        : 'btn-3d-green shadow-[0_6px_0_#059669] active:translate-y-1 active:shadow-[0_2px_0_#059669] text-white'
+                    }`}
+                  >
+                    {w2Slot.label}
+                  </button>
+                )
+              ) : (
+              <button
+                onClick={() => { haptic('tap'); if (isChecked) handleContinue(); else handleCheck(); }}
+                disabled={isTransitioning || !isQuestionTypingComplete || (selectedOption === null && !['spot_the_ai', 'rapid_fire'].includes(currentChallenge?.type))}
+                className={`btn-3d flex-1 py-4.5 text-xl font-display font-black uppercase tracking-wider cursor-pointer rounded-2xl transition-all disabled:opacity-50 disabled:pointer-events-none ${
+                  (selectedOption === null && !['spot_the_ai', 'rapid_fire'].includes(currentChallenge?.type)) || !isQuestionTypingComplete
+                    ? 'bg-slate-200 dark:bg-slate-700 text-slate-400 shadow-[0_6px_0_#CBD5E1] dark:shadow-[0_6px_0_#1f1e1c]' 
+                    : isChecked 
+                      ? isCorrect 
+                        ? 'btn-3d-green shadow-[0_6px_0_#059669] active:translate-y-1 active:shadow-[0_2px_0_#059669] text-white' 
+                        : 'btn-3d-red shadow-[0_6px_0_#c2410c] active:translate-y-1 active:shadow-[0_2px_0_#c2410c] text-white'
+                      : 'btn-3d-blue shadow-[0_6px_0_#1899d6] active:translate-y-1 active:shadow-[0_2px_0_#1899d6] text-white'
+                }`}
+              >
+                {isChecked ? 'CONTINUE ➔' : 'CHECK ANSWER'}
+              </button>
+              )}
+            </div>
+          )}
+          </motion.div>
+        </div>
+      </div>
+  );
 
   return (
     <div 
@@ -2579,7 +2868,13 @@ export default function LessonSession({
       </div>
 
       {/* Content */}
-      <div className="relative z-10 flex-1 overflow-y-auto scrollbar-hide px-4 py-6 max-w-2xl mx-auto w-full flex flex-col">
+      <div
+        ref={questionScrollRef}
+        onScroll={isW2Question ? updateMoreBelow : undefined}
+        className={`relative z-10 flex-1 overflow-y-auto scrollbar-hide w-full flex flex-col ${isW2Question ? '' : 'px-4 py-6 max-w-2xl mx-auto'}`}
+      >
+        <div className={isW2Question ? 'flex-1 shrink-0 flex flex-col w-full max-w-2xl mx-auto px-4 pt-3 pb-4' : 'contents'}>
+        <W2FooterContext.Provider value={setW2Slot}>
         <AnimatePresence mode="wait">
           {currentChallenge ? (
             <motion.div
@@ -2588,11 +2883,11 @@ export default function LessonSession({
               initial="initial"
               animate="animate"
               exit="exit"
-              className="flex-1 shrink-0 flex flex-col space-y-6 sm:space-y-8 will-change-transform pb-8"
+              className={`flex-1 shrink-0 flex flex-col will-change-transform ${isW2Question ? 'space-y-3 pb-2' : 'space-y-6 sm:space-y-8 pb-8'}`}
             >
               {/* Only show default question header if NOT on a reading / storytelling content screen */}
               {!isReadingChallenge(currentChallenge) && (
-                <motion.div variants={cardItemVariants} className="w-full max-w-xl mx-auto flex flex-row items-center justify-start gap-3 sm:gap-4 mb-5 select-none text-left">
+                <motion.div variants={cardItemVariants} className={`w-full max-w-xl mx-auto flex flex-row items-center justify-start gap-3 sm:gap-4 ${isW2Question ? 'mb-1' : 'mb-5'} select-none text-left`}>
                   {/* Left Side Playful Chikoo Mascot (Mini Transparent Mascot) */}
                   <motion.div 
                     initial={{ scale: 0.8, x: -12, opacity: 0 }}
@@ -2613,7 +2908,7 @@ export default function LessonSession({
                       rotate: screenAudio.isPlaying ? { duration: 0.9, repeat: Infinity, ease: "easeInOut" } : { duration: 0.2 }
                     }}
                     data-speaking={screenAudio.isPlaying ? 'true' : undefined}
-                    className="w-32 h-32 sm:w-40 sm:h-40 shrink-0 relative flex items-center justify-center filter drop-shadow-md"
+                    className={`${isW2Question ? 'w-24 h-24' : 'w-32 h-32 sm:w-40 sm:h-40'} shrink-0 relative flex items-center justify-center filter drop-shadow-md`}
                   >
                     <img 
                       key={questionUnit ? `${questionUnit}-${feedback || 'ask'}` : 'wave'}
@@ -2634,7 +2929,7 @@ export default function LessonSession({
                     initial={{ opacity: 0, x: 12, scale: 0.95 }}
                     animate={{ opacity: 1, x: 0, scale: 1 }}
                     transition={{ duration: 0.22, ease: "easeOut" }}
-                    className="flex-1 bg-sky-50/95 dark:bg-[#1d273b] border-2 border-sky-200 dark:border-sky-500/35 rounded-[1.75rem] p-5 sm:p-6 shadow-sm relative text-left min-h-[6rem] flex flex-col justify-center"
+                    className={`flex-1 bg-sky-50/95 dark:bg-[#1d273b] border-2 border-sky-200 dark:border-sky-500/35 rounded-[1.75rem] ${isW2Question ? 'px-4 py-3 min-h-[4.5rem]' : 'p-5 sm:p-6 min-h-[6rem]'} shadow-sm relative text-left flex flex-col justify-center`}
                   >
                     {/* Speech bubble tail pointing LEFT to Chikoo */}
                     <div className="absolute -left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 bg-sky-50/95 dark:bg-[#1d273b] border-b-2 border-l-2 border-sky-200 dark:border-sky-500/35 transform rotate-45" />
@@ -2719,186 +3014,37 @@ export default function LessonSession({
             </div>
           )}
         </AnimatePresence>
-      </div>
-
-      {/* Footer / Feedback Bottom Sheet */}
-      <div className={`relative z-10 p-4 sm:p-6 border-t-2 transition-all duration-300 ${
-        isReadingChallenge(currentChallenge)
-          ? 'shadow-lg bg-white dark:bg-[#242424] border-slate-100 dark:border-slate-800'
-          : !isChecked 
-            ? 'shadow-lg bg-white dark:bg-[#242424] border-slate-100 dark:border-slate-800'
-            : isCorrect 
-              ? 'shadow-lg ' + 'bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50 dark:from-emerald-950/70 dark:via-teal-950/60 dark:to-emerald-950/70 border-emerald-200 dark:border-emerald-800/80' 
-              : 'shadow-lg ' + 'bg-gradient-to-r from-amber-50 via-rose-50 to-orange-50 dark:from-rose-950/70 dark:via-orange-950/60 dark:to-rose-950/70 border-rose-200 dark:border-rose-800/80'
-      }`}>
-        <div className="max-w-2xl mx-auto flex flex-col gap-4">
-          {isChecked && currentChallenge && !isReadingChallenge(currentChallenge) && (
-            <motion.div 
-              ref={feedbackPanelRef}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-              className="flex items-center justify-between gap-4"
-            >
-              <div className="flex items-center gap-3.5">
-                <motion.div
-                  initial={{ scale: 0.6, rotate: 0 }}
-                  animate={isCorrect ? { scale: [0.6, 1.12, 1] } : { scale: [0.6, 1, 1], rotate: [0, 0, -8, 8, -4, 0] }}
-                  transition={{ duration: isCorrect ? 0.45 : 0.6, ease: 'easeOut' }}
-                  className={`w-12 h-12 rounded-2xl flex items-center justify-center shadow-sm shrink-0 ${
-                  isCorrect ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'
-                }`}>
-                  {isCorrect ? (
-                    <CheckCircle2 className="w-7 h-7 stroke-[2.5]" />
-                  ) : (
-                    <AlertCircle className="w-7 h-7 stroke-[2.5]" />
-                  )}
-                </motion.div>
-                <div>
-                  <h4 className={`font-display font-black text-xl leading-tight ${isCorrect ? 'text-emerald-800 dark:text-emerald-300' : 'text-rose-800 dark:text-rose-300'}`}>
-                    {isCorrect ? (
-                      currentChallenge.type === 'step_debugger' ? "Let's Go! 🚀" : 
-                      currentChallenge.type === 'open_response' ? "Brilliant Insight! 💡" : 
-                      'Awesome Job! 🎉'
-                    ) : 'Good Try! 🌱'}
-                  </h4>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-bold mt-0.5">
-                    {isCorrect ? "You're mastering this concept!" : "Mistakes are just learning in disguise!"}
-                  </p>
-                  {isCorrect && (lastXpGain > 0 || sessionStreak >= 2) && (
-                    <div className="mt-1.5 flex items-center gap-1.5">
-                      {lastXpGain > 0 && (
-                        <motion.span
-                          ref={xpChipRef}
-                          initial={{ opacity: 0, y: 6, scale: 0.85 }}
-                          animate={{ opacity: 1, y: 0, scale: 1 }}
-                          transition={{ delay: 0.15, type: 'spring', stiffness: 300, damping: 20 }}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/80 dark:bg-emerald-900/50 border border-emerald-200 dark:border-emerald-700 text-[11px] font-black text-emerald-700 dark:text-emerald-300"
-                        >
-                          <Zap className="w-3 h-3 fill-current" /> +{lastXpGain} XP
-                        </motion.span>
-                      )}
-                      <ComboFlameBadge streak={sessionStreak} />
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Explain button if available */}
-              <button 
-                onClick={() => {
-                  setShowExplanation(true);
-                  soundManager.play('click');
-                }}
-                className={`hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer shadow-sm ${
-                  isCorrect 
-                    ? 'bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 hover:bg-emerald-200 border border-emerald-300 dark:border-emerald-700' 
-                    : 'bg-white dark:bg-[#303030] text-slate-800 dark:text-white hover:bg-slate-50 dark:hover:bg-[#2e3e5c] border-2 border-slate-200 dark:border-slate-700'
-                }`}
-              >
-                <span>💡 Explain</span>
-              </button>
-            </motion.div>
-          )}
-
-          <motion.div
-            key={`footer-${currentChallenge?.id ?? currentIndex}`}
-            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={reduceMotion ? { duration: 0.15 } : { delay: 0.22, type: 'spring', stiffness: 380, damping: 30 }}
-            className="w-full"
-          >
-          {currentIndex < highestReachedIndex ? (
-            <div className="flex flex-col sm:flex-row gap-3 w-full">
-              <button
-                type="button"
-                onClick={() => {
-                  setShowExplanation(true);
-                  soundManager.play('click');
-                }}
-                className="btn-3d flex-1 py-4 text-base sm:text-lg font-black uppercase tracking-wider bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border-2 border-amber-300 dark:border-amber-700/60 hover:bg-amber-100 shadow-[0_6px_0_#d97706] active:translate-y-1 active:shadow-[0_2px_0_#d97706] cursor-pointer rounded-2xl flex items-center justify-center gap-2"
-              >
-                <Lightbulb className="w-5 h-5 text-amber-600 dark:text-amber-400" />
-                <span>💡 EXPLORE EXPLANATION</span>
-              </button>
-              <button
-                type="button"
-                disabled={isTransitioning}
-                onClick={() => { haptic('tap'); handleGoToNext(); }}
-                className="btn-3d flex-1 py-4 text-base sm:text-lg font-black uppercase tracking-wider btn-3d-blue cursor-pointer disabled:opacity-50 disabled:pointer-events-none rounded-2xl shadow-[0_6px_0_#1899d6] active:translate-y-1 active:shadow-[0_2px_0_#1899d6] text-white flex items-center justify-center gap-2"
-              >
-                <span>{currentIndex + 1 === highestReachedIndex ? 'RESUME LEVEL 🚀' : 'NEXT SCREEN ➔'}</span>
-              </button>
-            </div>
-          ) : isChecked && !isCorrect && !isReadingChallenge(currentChallenge) ? (
-            <div className="flex flex-col sm:flex-row gap-3 w-full">
-              <button
-                onClick={() => {
-                  setShowExplanation(true);
-                  soundManager.play('click');
-                }}
-                className="btn-3d flex-1 py-4 text-base sm:text-lg font-black uppercase tracking-wider bg-white dark:bg-[#303030] text-slate-800 dark:text-white border-2 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-[#2e3e5c] shadow-[0_6px_0_#E2E8F0] dark:shadow-[0_6px_0_#0f1422] active:translate-y-1 active:shadow-[0_2px_0_#E2E8F0] dark:active:shadow-[0_2px_0_#0f1422] cursor-pointer rounded-2xl flex items-center justify-center gap-2"
-              >
-                <span>💡 ASK CHIKOO WHY</span>
-              </button>
-              <button
-                disabled={isTransitioning}
-                onClick={() => { haptic('tap'); handleContinue(); }}
-                className="btn-3d flex-1 py-4 text-base sm:text-lg font-black uppercase tracking-wider btn-3d-red cursor-pointer disabled:opacity-50 disabled:pointer-events-none rounded-2xl shadow-[0_6px_0_#c2410c] active:translate-y-1 active:shadow-[0_2px_0_#c2410c] text-white"
-              >
-                <span>CONTINUE</span>
-              </button>
-            </div>
-          ) : isReadingChallenge(currentChallenge) ? (
-            <div className="flex items-center gap-3 w-full">
-              <button
-                disabled={isTransitioning}
-                onClick={() => handleContinue(true)}
-                className="py-4 px-6 rounded-2xl text-base font-extrabold uppercase tracking-wider text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-all cursor-pointer disabled:opacity-50"
-              >
-                Skip
-              </button>
-              <button
-                disabled={isTransitioning}
-                onClick={() => { haptic('tap'); handleContinue(true); }}
-                className="btn-3d flex-1 py-4 text-xl uppercase tracking-wider btn-3d-blue cursor-pointer disabled:opacity-50 disabled:pointer-events-none rounded-2xl shadow-[0_6px_0_#1899d6] active:translate-y-1 active:shadow-[0_2px_0_#1899d6] text-white"
-              >
-                <span>CONTINUE</span>
-              </button>
-            </div>
-          ) : (
-            <div className="flex items-center gap-3 w-full">
-              {isReplayLevel && (
-                <button
-                  type="button"
-                  disabled={isTransitioning}
-                  onClick={() => handleGoToNext()}
-                  className="py-4 px-4 rounded-2xl text-sm font-extrabold uppercase tracking-wider text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer disabled:opacity-50 shrink-0"
-                  title="Skip to next screen"
-                >
-                  Skip ➔
-                </button>
-              )}
-              <button
-                onClick={() => { haptic('tap'); if (isChecked) handleContinue(); else handleCheck(); }}
-                disabled={isTransitioning || !isQuestionTypingComplete || (selectedOption === null && !['spot_the_ai', 'rapid_fire'].includes(currentChallenge?.type))}
-                className={`btn-3d flex-1 py-4.5 text-xl font-display font-black uppercase tracking-wider cursor-pointer rounded-2xl transition-all disabled:opacity-50 disabled:pointer-events-none ${
-                  (selectedOption === null && !['spot_the_ai', 'rapid_fire'].includes(currentChallenge?.type)) || !isQuestionTypingComplete
-                    ? 'bg-slate-200 dark:bg-slate-700 text-slate-400 shadow-[0_6px_0_#CBD5E1] dark:shadow-[0_6px_0_#1f1e1c]' 
-                    : isChecked 
-                      ? isCorrect 
-                        ? 'btn-3d-green shadow-[0_6px_0_#059669] active:translate-y-1 active:shadow-[0_2px_0_#059669] text-white' 
-                        : 'btn-3d-red shadow-[0_6px_0_#c2410c] active:translate-y-1 active:shadow-[0_2px_0_#c2410c] text-white'
-                      : 'btn-3d-blue shadow-[0_6px_0_#1899d6] active:translate-y-1 active:shadow-[0_2px_0_#1899d6] text-white'
-                }`}
-              >
-                {isChecked ? 'CONTINUE ➔' : 'CHECK ANSWER'}
-              </button>
-            </div>
-          )}
-          </motion.div>
+        </W2FooterContext.Provider>
         </div>
+        {isW2Question && footer}
       </div>
+
+      {/* World 2: "there is more below" (goes away at the end, where the button is) */}
+      <AnimatePresence>
+        {isW2Question && moreBelow && isQuestionTypingComplete && (
+          <motion.div
+            key="more-below"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex h-24 items-end justify-center bg-gradient-to-t from-slate-50 via-slate-50/80 to-transparent pb-3 dark:from-[#141720] dark:via-[#141720]/80"
+          >
+            <button
+              type="button"
+              onClick={() => {
+                const el = questionScrollRef.current;
+                el?.scrollBy({ top: el.clientHeight * 0.7, behavior: 'smooth' });
+              }}
+              className="pointer-events-auto flex min-h-[40px] items-center gap-1.5 rounded-full bg-violet-600 px-4 text-[13px] font-black text-white shadow-lg cursor-pointer motion-safe:animate-bounce"
+            >
+              Scroll down <ChevronDown className="h-4 w-4" strokeWidth={3} />
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {!isW2Question && footer}
 
       {/* Lesson FX layers: flying XP tokens + combo edge glow */}
       <XpFlyLayer tokens={xpTokens} onArrive={handleXpArrive} />
@@ -2911,6 +3057,7 @@ export default function LessonSession({
         totalQuestions={adaptiveChallenges.length}
         onResume={() => setShowQuitConfirm(false)}
         onQuit={handleConfirmQuit}
+        onSkipLesson={canSkip ? handleSkipLesson : undefined}
       />
     </div>
   );

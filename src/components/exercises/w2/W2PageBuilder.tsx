@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Lock, RotateCcw, Sparkles, Wand2 } from 'lucide-react';
+import { Lock, Sparkles } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { soundManager } from '../../../lib/sounds';
 import { haptic } from '../../../lib/haptics';
@@ -10,6 +10,7 @@ import {
   type W2Choice, type W2Color, type W2Stage, type W2Topic, type W2Vibe,
 } from '../../../features/world2/pageKit';
 import { W2CodePanel, W2LayerTracker, W2LevelTag, W2Phone } from './W2Parts';
+import { useW2FooterAction } from './w2Footer';
 
 /**
  * World 2 "Build with AI" screen (screen type `w2_page_builder`).
@@ -132,6 +133,22 @@ export default function W2PageBuilder({ config, isChecked, onSelect }: Props) {
     setTyped(0);
   };
 
+  const canRetry = mode === 'match' && phase === 'done' && !isChecked && tries < maxTries && !!miss;
+  useW2FooterAction(
+    isChecked
+      ? null
+      : phase === 'pick'
+      ? {
+          label: mode === 'remix' ? '✨ Remix it' : '✨ Build it',
+          onPress: build,
+          disabled: !canBuild,
+          hint: remixBlocked ? 'Pick a different vibe to remix it!' : !choice ? (mode === 'remix' ? 'Pick a new vibe first.' : 'Pick a topic, a colour and a vibe.') : null,
+        }
+      : canRetry
+      ? { label: '🔁 Try again', onPress: retry }
+      : null,
+  );
+
   const accent = choice ? colorOf(choice.color).hex : '#7c3aed';
   const matched = mode === 'match' && phase === 'done' && target && choice && sameChoice(choice, target);
 
@@ -195,19 +212,6 @@ export default function W2PageBuilder({ config, isChecked, onSelect }: Props) {
               ))}
             </Row>
             {miss && <p className="text-center text-[12.5px] font-extrabold text-rose-500">{miss}</p>}
-            {remixBlocked && <p className="text-center text-[12px] font-bold text-amber-600">Pick a different vibe to remix it!</p>}
-            <motion.button
-              type="button"
-              whileTap={canBuild ? { scale: 0.96 } : undefined}
-              onClick={build}
-              disabled={!canBuild}
-              className={`flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-base font-black text-white transition-all ${
-                canBuild ? 'shadow-[0_5px_0_rgba(0,0,0,.25)]' : 'cursor-not-allowed opacity-40'
-              }`}
-              style={{ background: canBuild ? `linear-gradient(135deg, ${accent}, #7c3aed)` : '#94a3b8' }}
-            >
-              <Wand2 className="h-5 w-5" /> {mode === 'remix' ? 'Remix it' : 'Build it'}
-            </motion.button>
           </motion.div>
         ) : (
           <motion.div key="build" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="space-y-2">
@@ -234,10 +238,10 @@ export default function W2PageBuilder({ config, isChecked, onSelect }: Props) {
                     {mode === 'match' && !matched ? (
                       <>
                         <p className="text-[12.5px] font-extrabold leading-snug text-rose-500">{miss}</p>
-                        {!isChecked && (
-                          <button type="button" onClick={retry} className="mt-2 inline-flex items-center gap-1.5 rounded-xl bg-violet-600 px-3.5 py-2 text-sm font-black text-white shadow">
-                            <RotateCcw className="h-4 w-4" /> Try again
-                          </button>
+                        {tries >= maxTries && target && (
+                          <p className="mt-1.5 rounded-xl bg-emerald-50 px-2 py-1.5 text-[12px] font-extrabold leading-snug text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-200">
+                            ✅ Right answer: {W2_TOPICS.find(t => t.id === target.topic)?.label}, {W2_COLORS.find(x => x.id === target.color)?.label}, {W2_VIBES.find(v => v.id === target.vibe)?.label}
+                          </p>
                         )}
                       </>
                     ) : (

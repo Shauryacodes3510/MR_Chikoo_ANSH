@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Paintbrush, RotateCcw, Sparkles } from 'lucide-react';
+import { RotateCcw, Sparkles } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { soundManager } from '../../../lib/sounds';
 import { haptic } from '../../../lib/haptics';
 import { W2_COLORS, colorOf, type W2Color } from '../../../features/world2/pageKit';
 import type { LogoStyle, LogoSubject, W2LogoMakerConfig } from '../../../features/world2/w2Types';
 import { W2LevelTag } from './W2Parts';
+import { useW2FooterAction } from './w2Footer';
 
 /**
  * World 2 "Logo Maker" screen (screen type `w2_logo_maker`).
@@ -270,6 +271,16 @@ export default function W2LogoMaker({ config, isChecked, onSelect }: {
     setPhase('pick');
   };
 
+  useW2FooterAction(
+    locked
+      ? null
+      : phase === 'pick'
+      ? { label: '🖌️ Generate', onPress: generate, disabled: !canGenerate, hint: ready ? null : 'Pick a subject, a style and a colour.' }
+      : phase === 'done' && mode === 'match'
+      ? { label: '🔁 Try again', onPress: again }
+      : null,
+  );
+
   const hex = color ? colorOf(color).hex : '#7c3aed';
 
   return (
@@ -332,16 +343,6 @@ export default function W2LogoMaker({ config, isChecked, onSelect }: {
               ))}
             </Row>
             {msg && <p className="text-center text-[12.5px] font-extrabold text-rose-500">{msg}</p>}
-            <motion.button
-              type="button"
-              whileTap={canGenerate ? { scale: 0.96 } : undefined}
-              onClick={generate}
-              disabled={!canGenerate}
-              className={`flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-base font-black text-white transition-all ${canGenerate ? 'shadow-[0_5px_0_rgba(0,0,0,.25)]' : 'cursor-not-allowed opacity-40'}`}
-              style={{ background: canGenerate ? `linear-gradient(135deg, ${hex}, #7c3aed)` : '#94a3b8' }}
-            >
-              <Paintbrush className="h-5 w-5" /> Generate
-            </motion.button>
           </motion.div>
         )}
 
@@ -377,9 +378,14 @@ export default function W2LogoMaker({ config, isChecked, onSelect }: {
             <p className={`text-center text-[13px] font-extrabold ${mode === 'match' && result !== 'pass' ? 'text-rose-500' : 'text-slate-700 dark:text-slate-200'}`}>
               {mode === 'free' ? 'Your logo is ready! Same prompt, two sizes.' : msg}
             </p>
-            {!isChecked && result !== 'fail' && !(mode === 'match' && result === 'pass') && (
+            {result === 'fail' && target && targetSubject && (
+              <p className="rounded-xl bg-emerald-50 px-3 py-1.5 text-center text-[12.5px] font-extrabold leading-snug text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-200">
+                ✅ Right answer: {targetSubject.emoji} {targetSubject.label}, {STYLES.find(s => s.id === target.style)?.label}, {W2_COLORS.find(c => c.id === target.color)?.label}
+              </p>
+            )}
+            {mode === 'free' && !isChecked && (
               <button type="button" onClick={again} className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-violet-600 px-4 py-2 text-sm font-black text-white shadow">
-                <RotateCcw className="h-4 w-4" /> {mode === 'free' ? 'Make another' : 'Try again'}
+                <RotateCcw className="h-4 w-4" /> Make another
               </button>
             )}
           </motion.div>

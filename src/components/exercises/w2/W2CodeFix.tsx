@@ -7,6 +7,7 @@ import { haptic } from '../../../lib/haptics';
 import { liveDoc, swapToken, type LiveLine } from '../../../features/world2/liveCode';
 import type { W2CodeFixConfig } from '../../../features/world2/w2Types';
 import { KIND_STYLE, W2LevelTag, W2Phone } from './W2Parts';
+import { useW2FooterAction } from './w2Footer';
 
 /**
  * World 2 "Red -> Green" fixer (screen type `w2_code_fix`, config key `codeFix`).
@@ -54,14 +55,13 @@ export default function W2CodeFix({ config, isChecked, onSelect }: Props) {
   const [draft, setDraft] = useState('');
   const [lastTyped, setLastTyped] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  useEffect(() => { if (typing) inputRef.current?.focus(); }, [typing]);
+  // A wrong try shakes (and remounts) the line, so the box takes the focus back.
+  useEffect(() => { if (typing) inputRef.current?.focus(); }, [typing, shakeKey]);
 
   useEffect(() => () => timers.current.forEach(t => window.clearTimeout(t)), []);
 
   const lines = useMemo(() => lines0.map((l, i) => (i === fixLine ? { ...l, code: current } : l)), [lines0, fixLine, current]);
   const doc = useMemo(() => (config ? liveDoc(config.base, lines) : ''), [config, lines]);
-
-  if (!config) return null;
 
   const locked = isChecked || done.current;
 
@@ -72,8 +72,8 @@ export default function W2CodeFix({ config, isChecked, onSelect }: Props) {
     const v = draft.trim();
     const ok = answers.some(a => norm(a) === norm(v));
     setLastTyped(ok ? answers[0] : v);
-    setTyping(false);
-    judge(swapToken(lines0[fixLine].code, config.badWord!, ok ? answers[0] : v), ok);
+    if (ok || misses + 1 > maxMisses) setTyping(false);
+    judge(swapToken(lines0[fixLine].code, config!.badWord!, ok ? answers[0] : v), ok);
   };
 
   const pick = (opt: string) => judge(opt, opt.trim() === correct.trim());
@@ -104,7 +104,7 @@ export default function W2CodeFix({ config, isChecked, onSelect }: Props) {
       // Let the kid see the wrong page for a moment, then show the real fix.
       timers.current.push(
         window.setTimeout(() => {
-          setCurrent(typed ? swapToken(lines0[fixLine].code, config.badWord!, answers[0]) : correct);
+          setCurrent(typed ? swapToken(lines0[fixLine].code, config!.badWord!, answers[0]) : correct);
           if (typed) setLastTyped(answers[0]);
           setRenderKey(k => k + 1);
         }, 900),
@@ -114,6 +114,12 @@ export default function W2CodeFix({ config, isChecked, onSelect }: Props) {
       setStatus('wrong');
     }
   };
+
+  // The lesson footer shows the one "Fix it" button.
+  const canFix = typing && !!draft.trim() && norm(draft) !== norm(lastTyped ?? config?.badWord ?? '');
+  useW2FooterAction(typed && !locked ? { label: '🔧 Fix it', onPress: submitTyped, disabled: !canFix } : null);
+
+  if (!config) return null;
 
   const green = status === 'fixed' || (status === 'failed' && current === correct);
   const red = !green;
@@ -171,7 +177,7 @@ export default function W2CodeFix({ config, isChecked, onSelect }: Props) {
                             ref={inputRef}
                             value={draft}
                             onChange={e => setDraft(e.target.value.slice(0, 20))}
-                            onKeyDown={e => { if (e.key === 'Enter') submitTyped(); }}
+                            onKeyDown={e => { if (e.key === 'Enter' && canFix) submitTyped(); }}
                             placeholder={config.badWord || '____'}
                             onFocus={e => { const el = e.currentTarget; const n = el.value.length; el.setSelectionRange(n, n); }}
                             autoCapitalize="off"
@@ -183,7 +189,7 @@ export default function W2CodeFix({ config, isChecked, onSelect }: Props) {
                         ) : (
                           <motion.button
                             type="button"
-                            onClick={() => { if (locked) return; soundManager.play('click'); haptic('tap'); setDraft(lastTyped ?? config.badWord ?? ''); setTyping(true); }}
+                            onClick={() => { if (locked) return; soundManager.play('click'); haptic('tap'); setDraft(lastTyped ?? (/^\?+$/.test(config.badWord ?? '') ? '' : config.badWord ?? '')); setTyping(true); }}
                             animate={{ boxShadow: ['0 0 0 0 rgba(248,113,113,0)', '0 0 0 4px rgba(248,113,113,.45)', '0 0 0 0 rgba(248,113,113,0)'] }}
                             transition={{ duration: 1.4, repeat: Infinity }}
                             className="mx-0.5 inline-block min-h-[26px] min-w-[36px] rounded-md bg-red-500 px-1.5 py-[3px] text-center text-[12.5px] font-bold text-white underline decoration-white/70 decoration-wavy underline-offset-[3px]"
@@ -246,22 +252,13 @@ export default function W2CodeFix({ config, isChecked, onSelect }: Props) {
             {status === 'fixed' ? 'Fixed!' : status === 'failed' ? 'The right fix' : typed ? 'Fix it yourself' : 'Pick the fix'}
           </p>
           {typed && !locked && (
-            <>
-              <p className="rounded-xl bg-amber-400/15 px-2 py-1.5 text-[12px] font-extrabold leading-snug text-amber-800 ring-1 ring-amber-400/50 dark:text-amber-200">
-                {typing ? <>⌨️ <span className="font-mono">{config.badWord}</span> has a mistake. Fix the spelling, then tap Fix it.</> : '👆 Tap the red word in the code.'}
-              </p>
-              <motion.button
-                type="button"
-                whileTap={typing && draft.trim() ? { scale: 0.95 } : undefined}
-                onClick={submitTyped}
-                disabled={!typing || !draft.trim()}
-                className={`flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-2xl text-[15px] font-black text-white transition-all ${
-                  typing && draft.trim() ? 'bg-gradient-to-br from-emerald-500 to-green-600 shadow-[0_4px_0_#166534]' : 'cursor-not-allowed bg-slate-400 opacity-50 dark:bg-slate-600'
-                }`}
-              >
-                <CheckCircle2 className="h-4 w-4" /> Fix it
-              </motion.button>
-            </>
+            <p className="rounded-xl bg-amber-400/15 px-2 py-1.5 text-[12px] font-extrabold leading-snug text-amber-800 ring-1 ring-amber-400/50 dark:text-amber-200">
+              {!typing
+                ? '👆 Tap the red word in the code.'
+                : /^\?+$/.test(config.badWord ?? '')
+                ? '⌨️ Type the missing word in the white box.'
+                : <>⌨️ <span className="font-mono">{lastTyped ?? config.badWord}</span> is wrong. Fix it in the white box.</>}
+            </p>
           )}
           {!typed && options.map(opt => {
             const isRight = opt.trim() === correct.trim();

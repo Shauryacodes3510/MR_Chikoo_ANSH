@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Play, LogOut } from 'lucide-react';
+import { Play, LogOut, SkipForward } from 'lucide-react';
 import { soundManager } from '../lib/sounds';
 
 interface QuitLessonConfirmationModalProps {
@@ -9,6 +9,8 @@ interface QuitLessonConfirmationModalProps {
   totalQuestions: number;
   onResume: () => void;
   onQuit: () => void;
+  /** App admins only: finish the lesson right away. */
+  onSkipLesson?: () => void;
 }
 
 export const QuitLessonConfirmationModal: React.FC<QuitLessonConfirmationModalProps> = ({
@@ -16,7 +18,8 @@ export const QuitLessonConfirmationModal: React.FC<QuitLessonConfirmationModalPr
   currentQuestionIndex,
   totalQuestions,
   onResume,
-  onQuit
+  onQuit,
+  onSkipLesson
 }) => {
   if (!isOpen) return null;
 
@@ -105,6 +108,20 @@ export const QuitLessonConfirmationModal: React.FC<QuitLessonConfirmationModalPr
                 <LogOut size={17} />
                 <span>Quit lesson</span>
               </button>
+
+              {onSkipLesson && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundManager.play('click');
+                    onSkipLesson();
+                  }}
+                  className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-violet-100 py-3 font-display text-base font-black text-violet-700 transition-colors hover:bg-violet-200 active:scale-[0.98]"
+                >
+                  <SkipForward size={17} />
+                  <span>Skip whole lesson (admin)</span>
+                </button>
+              )}
             </div>
           </div>
         </motion.div>

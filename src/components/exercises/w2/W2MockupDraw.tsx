@@ -9,6 +9,7 @@ import type { MockSpec } from '../../../features/world2/w2Types';
 import { DEFAULT_MOCKUP, saveMyMockup } from '../../../features/world2/myMockup';
 import { renderMockDoc } from './W2MockupMatch';
 import { W2LevelTag, W2Phone } from './W2Parts';
+import { useW2FooterAction } from './w2Footer';
 
 /**
  * World 2 "Draw your mockup" screen (type `w2_mockup_draw`, config key `mockupDraw`).
@@ -102,6 +103,10 @@ export default function W2MockupDraw({ config, isChecked, onSelect }: {
     onSelect(true);
   };
 
+  useW2FooterAction(
+    locked ? null : { label: '✅ Save my mockup', onPress: save, disabled: !allPicked, hint: allPicked ? null : 'Pick one for each step.' },
+  );
+
   const cur = STEPS[step];
 
   return (
@@ -169,19 +174,6 @@ export default function W2MockupDraw({ config, isChecked, onSelect }: {
               );
             })}
           </motion.div>
-
-          {allPicked && (
-            <motion.button
-              type="button"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              whileTap={{ scale: 0.96 }}
-              onClick={save}
-              className="mt-3 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-2xl bg-emerald-500 text-[15px] font-black text-white shadow-[0_4px_0_#065f46]"
-            >
-              <Check className="h-5 w-5" strokeWidth={3} /> Save my mockup
-            </motion.button>
-          )}
         </>
       )}
     </div>

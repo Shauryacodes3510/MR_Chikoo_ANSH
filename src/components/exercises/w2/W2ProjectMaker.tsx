@@ -12,6 +12,7 @@ import {
 } from '../../../features/world2/projectKit';
 import { loadMyProject, saveProjectOnly, startProject } from '../../../features/world2/myProject';
 import { loadMyQuiz } from '../../../features/world2/myQuiz';
+import { useW2FooterAction } from './w2Footer';
 
 /**
  * World 2 Lesson 1.8 "Ship It!" project maker (type `w2_project_maker`, config key `projectMaker`).
@@ -88,6 +89,13 @@ export default function W2ProjectMaker({ config, isChecked, onSelect }: {
     onSelect(true);
   };
 
+  useW2FooterAction(!project || (step === 'pick' && picking) || locked ? null : {
+    label: step === 'me' ? '✍️ Sign my app' : step === 'design' ? '🎨 Done designing' : '✅ Done',
+    onPress: finish,
+    disabled: !ready,
+    hint: problem,
+  });
+
   const say = CHIKOO_SAYS[step];
 
   return (
@@ -131,20 +139,6 @@ export default function W2ProjectMaker({ config, isChecked, onSelect }: {
 
           {pii && <p className="mt-2 rounded-xl bg-rose-50 px-3 py-2 text-center text-[12.5px] font-extrabold text-rose-600 ring-1 ring-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:ring-rose-900">{pii}</p>}
 
-          <motion.button
-            type="button"
-            whileTap={ready && !locked ? { scale: 0.96 } : {}}
-            onClick={finish}
-            disabled={!ready || locked}
-            className={`mt-3 min-h-[50px] w-full rounded-2xl text-[16px] font-black ${
-              done || isChecked ? 'bg-emerald-500 text-white' : ready ? 'bg-violet-600 text-white shadow-[0_4px_0_#4c1d95]' : 'bg-slate-200 text-slate-400 dark:bg-slate-700 dark:text-slate-500'
-            }`}
-          >
-            {done || isChecked ? 'Saved! ✅' : step === 'me' ? '✍️ Sign my app' : step === 'design' ? '🎨 Done designing' : '✅ Done'}
-          </motion.button>
-          {!done && !isChecked && problem && (
-            <p className="mt-1 text-center text-[12px] font-bold text-slate-500 dark:text-slate-400">{problem}</p>
-          )}
         </>
       )}
     </div>

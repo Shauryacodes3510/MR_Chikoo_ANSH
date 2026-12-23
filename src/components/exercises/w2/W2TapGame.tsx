@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Play } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { soundManager } from '../../../lib/sounds';
 import { haptic } from '../../../lib/haptics';
+import { useW2FooterAction } from './w2Footer';
 import { KIND_STYLE, W2LevelTag } from './W2Parts';
 
 /**
@@ -50,12 +50,14 @@ export default function W2TapGame({ config, isChecked, onSelect }: {
   const timers = useRef<number[]>([]);
   const tick = useRef<number | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const editingRef = useRef<Key | null>(null); // so Enter followed by blur saves only once
+  editingRef.current = editing;
 
   useEffect(() => () => {
     timers.current.forEach(t => window.clearTimeout(t));
     if (tick.current) window.clearInterval(tick.current);
   }, []);
-  useEffect(() => { if (editing) inputRef.current?.focus(); }, [editing]);
+  useEffect(() => { if (editing) { inputRef.current?.focus(); inputRef.current?.select(); } }, [editing]);
 
   const locked = isChecked || phase === 'playing';
 
@@ -65,25 +67,30 @@ export default function W2TapGame({ config, isChecked, onSelect }: {
     if (locked) return;
     soundManager.play('click');
     haptic('tap');
-    setDraft('');
+    setDraft(String(vals[k]));
     setErr(null);
-    setEditing(e => (e === k ? null : k));
+    setEditing(k);
   };
 
-  const saveEdit = () => {
-    if (!editing) return;
-    const { min, max } = LIMITS[editing];
+  /** Save the number being typed. Returns the numbers to play with, or null when it is not valid. */
+  const saveEdit = (): Record<Key, number> | null => {
+    const k = editingRef.current;
+    if (!k) return vals;
+    const { min, max } = LIMITS[k];
     const n = Number(draft.trim());
     if (!/^\d{1,3}$/.test(draft.trim()) || n < min || n > max) {
       setErr(`Type a number from ${min} to ${max}.`);
       soundManager.play('incorrect');
       haptic('wrong');
-      return;
+      return null;
     }
-    soundManager.play('pop');
-    setVals(v => ({ ...v, [editing]: n }));
+    editingRef.current = null;
+    const next = { ...vals, [k]: n };
+    if (n !== vals[k]) soundManager.play('pop');
+    setVals(next);
     setEditing(null);
     setErr(null);
+    return next;
   };
 
   const end = () => {
@@ -107,15 +114,16 @@ export default function W2TapGame({ config, isChecked, onSelect }: {
 
   const start = () => {
     if (locked) return;
-    setEditing(null);
+    const v = saveEdit();
+    if (!v) return;
     soundManager.play('whoosh');
     haptic('tap');
     scoreRef.current = 0;
     setScore(0);
     setPops([]);
     jump();
-    const endAt = Date.now() + vals.time * 1000;
-    setLeft(vals.time);
+    const endAt = Date.now() + v.time * 1000;
+    setLeft(v.time);
     setPhase('playing');
     let lastJump = Date.now();
     tick.current = window.setInterval(() => {
@@ -142,6 +150,12 @@ export default function W2TapGame({ config, isChecked, onSelect }: {
 
   const st = KIND_STYLE.js;
 
+  useW2FooterAction(
+    !isChecked && (phase === 'ready' || phase === 'over')
+      ? { label: phase === 'ready' ? '▶ Play' : '▶ Play again', onPress: start }
+      : null,
+  );
+
   return (
     <div className="mx-auto w-full max-w-[400px] select-none">
       <W2LevelTag text={config?.levelTag} />
@@ -154,47 +168,39 @@ export default function W2TapGame({ config, isChecked, onSelect }: {
               <span className={`shrink-0 rounded px-1 text-[9px] font-black ${st.pill}`}>{st.label}</span>
               <span className={`min-w-0 flex-1 ${st.text}`}>
                 let {k} ={' '}
-                <motion.button
-                  type="button"
-                  onClick={() => openEdit(k)}
-                  disabled={locked}
-                  animate={!locked && games > 0 && editing !== k ? { boxShadow: ['0 0 0 0 rgba(253,224,71,0)', '0 0 0 4px rgba(253,224,71,.35)', '0 0 0 0 rgba(253,224,71,0)'] } : {}}
-                  transition={{ duration: 1.4, repeat: Infinity }}
-                  className={`mx-0.5 inline-block min-h-[30px] min-w-[40px] rounded-lg bg-yellow-300/20 px-2 py-0.5 text-center text-[15px] font-bold text-yellow-100 underline decoration-yellow-300 decoration-dashed decoration-2 underline-offset-[3px] ${editing === k ? 'ring-2 ring-yellow-300' : ''}`}
-                >
-                  {vals[k]}
-                </motion.button>
+                {editing === k ? (
+                  <input
+                    ref={inputRef}
+                    value={draft}
+                    onChange={e => { setDraft(e.target.value.slice(0, 3)); setErr(null); }}
+                    onKeyDown={e => { if (e.key === 'Enter') saveEdit(); }}
+                    onBlur={() => saveEdit()}
+                    inputMode="numeric"
+                    autoComplete="off"
+                    aria-label={`New number for ${k}`}
+                    className={`mx-0.5 inline-block min-h-[30px] rounded-md border-2 bg-white px-1 py-0 text-center font-mono text-[15px] font-bold text-slate-900 outline-none ${err ? 'border-rose-400' : 'border-white'}`}
+                    style={{ width: `${Math.max(5, draft.length + 2)}ch` }}
+                  />
+                ) : (
+                  <motion.button
+                    type="button"
+                    onClick={() => openEdit(k)}
+                    disabled={locked}
+                    animate={!locked && games > 0 ? { boxShadow: ['0 0 0 0 rgba(253,224,71,0)', '0 0 0 4px rgba(253,224,71,.35)', '0 0 0 0 rgba(253,224,71,0)'] } : {}}
+                    transition={{ duration: 1.4, repeat: Infinity }}
+                    className={`mx-0.5 inline-block min-h-[30px] min-w-[40px] rounded-lg bg-yellow-300/20 px-2 py-0.5 text-center text-[15px] font-bold text-yellow-100 underline decoration-yellow-300 decoration-dashed decoration-2 underline-offset-[3px]`}
+                  >
+                    {vals[k]}
+                  </motion.button>
+                )}
                 ;
               </span>
             </div>
             <p className="ml-[34px] mt-0.5 font-sans text-[10.5px] font-bold leading-tight text-slate-400">↳ {LIMITS[k].note}</p>
+            {editing === k && err && <p className="ml-[34px] mt-0.5 font-sans text-[11.5px] font-bold leading-tight text-rose-400">{err}</p>}
           </div>
         ))}
       </div>
-
-      <AnimatePresence initial={false}>
-        {editing && (
-          <motion.div key={editing} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden">
-            <div className="mt-1.5 flex items-center gap-1.5">
-              <span className={`shrink-0 rounded-lg px-2 py-1 text-[11px] font-black ${st.pill}`}>{editing}:</span>
-              <input
-                ref={inputRef}
-                value={draft}
-                onChange={e => { setDraft(e.target.value.slice(0, 3)); setErr(null); }}
-                onKeyDown={e => { if (e.key === 'Enter') saveEdit(); }}
-                inputMode="numeric"
-                placeholder={`${LIMITS[editing].min} to ${LIMITS[editing].max}`}
-                className={`min-h-[40px] min-w-0 flex-1 rounded-xl border-2 bg-white px-2.5 font-mono text-[14px] font-bold text-slate-900 outline-none placeholder:font-sans placeholder:text-slate-400 ${err ? 'border-rose-400' : 'border-violet-400'}`}
-              />
-              <motion.button type="button" whileTap={{ scale: 0.92 }} onClick={saveEdit}
-                className="min-h-[40px] shrink-0 rounded-xl bg-violet-600 px-3 text-[15px] font-black text-white shadow-[0_3px_0_#4c1d95]">
-                ✓
-              </motion.button>
-            </div>
-            {err && <p className="mt-1 text-[11.5px] font-bold text-rose-500">{err}</p>}
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* Score bar */}
       <div className="mt-2 flex items-center justify-between px-1 text-[13px] font-black">
@@ -239,12 +245,6 @@ export default function W2TapGame({ config, isChecked, onSelect }: {
               <p className="text-[12.5px] font-bold leading-snug text-white/90">
                 {games >= 1 ? 'Psst… change the numbers in the code 😉' : ''}
               </p>
-            )}
-            {!isChecked && phase !== 'won' && (
-              <motion.button type="button" whileTap={{ scale: 0.95 }} onClick={start}
-                className="mt-1 flex min-h-[44px] items-center gap-2 rounded-2xl bg-white px-5 text-[15px] font-black text-violet-700 shadow-[0_4px_0_rgba(0,0,0,.2)]">
-                <Play className="h-4 w-4 fill-current" /> {phase === 'ready' ? 'Play' : 'Play again'}
-              </motion.button>
             )}
           </div>
         )}

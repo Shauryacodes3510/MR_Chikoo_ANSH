@@ -11,6 +11,7 @@ import {
   type W2HomeSection, type W2ProjectData,
 } from '../../../features/world2/projectKit';
 import { HOME_KEY, loadMyProject, saveProjectOnly, startHome } from '../../../features/world2/myProject';
+import { useW2FooterAction } from './w2Footer';
 
 /**
  * World 2 Lesson 1.10 BOSS "Chikoo's Home" (type `w2_home_builder`, config key `homeBuilder`).
@@ -109,6 +110,12 @@ function MakeStep({ step, levelTag, isChecked, onSelect }: {
   const last = at === cards.length - 1;
   const go = (d: number) => { setIdx(i => Math.max(0, Math.min(cards.length - 1, i + d))); soundManager.play('click'); };
 
+  useW2FooterAction(
+    locked ? null
+      : !last ? { label: 'Next →', onPress: () => { if (card.done) go(1); }, disabled: !card.done, hint: card.done ? null : card.need }
+      : { label: step === 'plan' ? '📝 Plan done!' : '🏗️ Build done!', onPress: finish, disabled: !ready, hint: problem },
+  );
+
   return (
     <div className="mx-auto w-full max-w-[400px]">
       <W2LevelTag text={levelTag} />
@@ -136,31 +143,11 @@ function MakeStep({ step, levelTag, isChecked, onSelect }: {
         </motion.div>
       </AnimatePresence>
 
-      <div className="mt-3 flex gap-2">
-        {at > 0 && (
-          <button type="button" onClick={() => go(-1)} className="min-h-[52px] rounded-2xl bg-slate-200 px-4 text-[15px] font-black text-slate-600 dark:bg-slate-700 dark:text-slate-200">←</button>
-        )}
-        {!last ? (
-          <motion.button type="button" whileTap={card.done ? { scale: 0.96 } : {}} onClick={() => card.done && go(1)} disabled={!card.done}
-            className={`min-h-[52px] flex-1 rounded-2xl text-[16px] font-black ${card.done ? 'bg-blue-600 text-white shadow-[0_4px_0_#1e3a8a]' : 'bg-slate-200 text-slate-400 dark:bg-slate-700 dark:text-slate-500'}`}>
-            Next →
-          </motion.button>
-        ) : (
-          <motion.button
-            type="button"
-            whileTap={ready && !locked ? { scale: 0.96 } : {}}
-            onClick={finish}
-            disabled={!ready || locked}
-            className={`min-h-[52px] flex-1 rounded-2xl text-[16px] font-black ${
-              done || isChecked ? 'bg-emerald-500 text-white' : ready ? 'bg-gradient-to-r from-blue-600 to-red-500 text-white shadow-[0_4px_0_#1e3a8a]' : 'bg-slate-200 text-slate-400 dark:bg-slate-700 dark:text-slate-500'
-            }`}
-          >
-            {done || isChecked ? 'Saved! ✅' : step === 'plan' ? '📝 Plan done!' : '🏗️ Build done!'}
-          </motion.button>
-        )}
-      </div>
-      {!done && !isChecked && (last ? problem : !card.done && card.need) && (
-        <p className="mt-1 text-center text-[12px] font-bold text-slate-500 dark:text-slate-400">{last ? problem : card.need}</p>
+      {(at > 0 || (locked && !last)) && (
+        <div className="mt-2 flex justify-between text-[13px] font-black text-slate-500 dark:text-slate-300">
+          {at > 0 ? <button type="button" onClick={() => go(-1)} className="min-h-[36px] px-2">← Back</button> : <span />}
+          {locked && !last && <button type="button" onClick={() => go(1)} className="min-h-[36px] px-2">Next →</button>}
+        </div>
       )}
     </div>
   );
@@ -508,6 +495,8 @@ function BadgeStep({ levelTag, isChecked, onSelect }: { levelTag?: string; isChe
     timers.current.push(window.setTimeout(() => onSelect(true), 900));
   };
 
+  useW2FooterAction(claimed || isChecked ? null : { label: '🏆 Claim my Builder badge', onPress: claim });
+
   return (
     <div className="mx-auto flex w-full max-w-[400px] flex-col items-center select-none">
       <W2LevelTag text={levelTag} />
@@ -561,24 +550,12 @@ function BadgeStep({ levelTag, isChecked, onSelect }: { levelTag?: string; isChe
         </div>
       </div>
 
-      <div className="mt-3 h-[60px] w-full">
-        <AnimatePresence mode="wait">
-          {!claimed ? (
-            <motion.button key="claim" type="button" onClick={claim}
-              exit={{ opacity: 0, scale: 0.9 }}
-              animate={{ scale: [1, 1.05, 1] }}
-              transition={{ type: 'tween', duration: 1.1, repeat: Infinity }}
-              className="min-h-[56px] w-full rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-[18px] font-black text-white shadow-[0_5px_0_#b45309]">
-              🏆 Claim my Builder badge
-            </motion.button>
-          ) : (
-            <motion.p key="ok" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-              className="text-center text-[16px] font-black text-emerald-600 dark:text-emerald-400">
-              Badge claimed! You're a real Builder 🦦💙
-            </motion.p>
-          )}
-        </AnimatePresence>
-      </div>
+      {claimed && (
+        <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+          className="mt-3 text-center text-[16px] font-black text-emerald-600 dark:text-emerald-400">
+          Badge claimed! You're a real Builder 🦦💙
+        </motion.p>
+      )}
     </div>
   );
 }

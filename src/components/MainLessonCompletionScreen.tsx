@@ -499,7 +499,7 @@ export const MainLessonCompletionScreen: React.FC<MainLessonCompletionScreenProp
 
   // Score & Performance derived values (60% threshold rule)
   const accuracyPercent = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 100;
-  const isHighPerformance = accuracyPercent >= 60;
+  const isHighPerformance = accuracyPercent >= Math.round(requiredAccuracy * 100);
   const didPass = isHighPerformance;
 
   // Local interactive rating state (delightful client-side animation without writing to DB)

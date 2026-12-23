@@ -7,6 +7,7 @@ import { haptic } from '../../../lib/haptics';
 import { W2_COLORS, colorOf } from '../../../features/world2/pageKit';
 import type { MockSpec, W2MockupMatchConfig } from '../../../features/world2/w2Types';
 import { W2LevelTag, W2Phone } from './W2Parts';
+import { useW2FooterAction } from './w2Footer';
 import { fixRoundFromMine, loadMyMockup } from '../../../features/world2/myMockup';
 
 /**
@@ -215,6 +216,8 @@ export default function W2MockupMatch({ config: rawConfig, isChecked, onSelect }
     if (remaining === 0) later(() => finish(true), 450);
   };
 
+  useW2FooterAction(target && mode === 'build' && !building && !isChecked && !result ? { label: '🔨 Build from design', onPress: build } : null);
+
   if (!target) return null;
 
   return (
@@ -269,18 +272,7 @@ export default function W2MockupMatch({ config: rawConfig, isChecked, onSelect }
         </div>
       </div>
 
-      {mode === 'build' ? (
-        <motion.button
-          type="button"
-          whileTap={!building && !isChecked ? { scale: 0.96 } : undefined}
-          onClick={build}
-          disabled={building || isChecked}
-          className={`mt-4 flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-base font-black text-white ${building || isChecked ? 'opacity-50' : 'shadow-[0_5px_0_rgba(0,0,0,.25)]'}`}
-          style={{ background: `linear-gradient(135deg, ${colorOf(target.accent).hex}, #7c3aed)` }}
-        >
-          <Hammer className="h-5 w-5" /> {result === 'pass' ? 'Built!' : building ? 'Building…' : 'Build from design'}
-        </motion.button>
-      ) : (
+      {mode === 'fix' && (
         <>
           <div className="mt-2.5 flex items-center justify-between px-1">
             <span className={`rounded-full px-3 py-1 text-[12px] font-black text-white shadow ${left === 0 ? 'bg-emerald-500' : 'bg-violet-600'}`}>

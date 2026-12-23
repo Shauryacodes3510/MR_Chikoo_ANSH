@@ -12,6 +12,7 @@ import {
   type W2ProjectData,
 } from '../../../features/world2/projectKit';
 import { loadMyProject, saveMyProject, type MyProjectDraft } from '../../../features/world2/myProject';
+import { useW2FooterAction } from './w2Footer';
 
 /**
  * World 2 Lesson 1.8 "Ship It!" publish screen (type `w2_publish`, config key `publish`).
@@ -180,6 +181,16 @@ export default function W2Publish({ config, isChecked, onSelect }: { config?: W2
     }, 2400);
   };
 
+  const hasProject = !!draft && !!project;
+  const launchLabel = phase === 'error' ? '🔁 Try again' : isUpdate ? `🚀 Ship v${(draft?.version ?? 1) + 1}` : '🚀 PUBLISH!';
+  useW2FooterAction(
+    isChecked ? null
+      : !hasProject ? { label: 'Keep going ➜', onPress: finishOnce }
+      : phase === 'ready' || phase === 'error'
+      ? { label: launchLabel, onPress: launch, disabled: !canLaunch, hint: isUpdate && !changed ? 'Change the title or the colour first.' : null }
+      : null,
+  );
+
   /* ---------- no project ---------- */
   if (!draft || !project) {
     return (
@@ -188,10 +199,6 @@ export default function W2Publish({ config, isChecked, onSelect }: { config?: W2
         <img src="/w2/think.webp" alt="Chikoo" className="mx-auto h-24 w-24 object-contain" />
         <p className="mt-2 text-[16px] font-black text-slate-800 dark:text-slate-100">Hmm, I can't find your app! 🤔</p>
         <p className="mt-1 text-[13px] font-bold text-slate-500 dark:text-slate-400">Build it in the steps before this one. You can keep going for now.</p>
-        <button type="button" disabled={sent.current} onClick={finishOnce}
-          className="mt-3 min-h-[46px] w-full rounded-2xl bg-violet-600 text-[15px] font-black text-white shadow-[0_4px_0_#4c1d95] disabled:opacity-50">
-          Keep going ➜
-        </button>
       </div>
     );
   }
@@ -253,20 +260,13 @@ export default function W2Publish({ config, isChecked, onSelect }: { config?: W2
               </div>
             )}
 
-            <motion.button
-              type="button"
-              onClick={launch}
-              disabled={!canLaunch}
-              whileTap={canLaunch ? { scale: 0.95 } : {}}
-              animate={canLaunch ? { scale: [1, 1.03, 1] } : {}}
-              transition={{ repeat: Infinity, duration: 1.4 }}
-              className={`min-h-[58px] w-full rounded-2xl text-[19px] font-black tracking-wide ${
-                canLaunch ? 'bg-gradient-to-r from-orange-500 via-pink-500 to-violet-600 text-white shadow-[0_5px_0_#6d28d9]' : 'bg-slate-200 text-slate-400 dark:bg-slate-700 dark:text-slate-500'
-              }`}
-            >
-              {phase === 'error' ? '🔁 Try again' : isUpdate ? `🚀 Ship v${(draft.version ?? 1) + 1}` : '🚀 PUBLISH!'}
-            </motion.button>
-            {isUpdate && !changed && <p className="mt-1 text-center text-[12px] font-bold text-slate-500 dark:text-slate-400">Change the title or the colour first.</p>}
+            {/* Already answered (after an error, or on replay): the footer shows Continue, so launching again lives here. */}
+            {isChecked && canLaunch && (
+              <button type="button" onClick={launch}
+                className="mx-auto flex min-h-[40px] items-center justify-center rounded-xl bg-violet-600 px-5 text-[14px] font-black text-white shadow-[0_3px_0_#4c1d95]">
+                {launchLabel}
+              </button>
+            )}
           </motion.div>
         )}
 

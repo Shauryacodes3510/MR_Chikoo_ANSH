@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Loader2, Play, RotateCcw, Send, ShieldCheck, X } from 'lucide-react';
+import { Check, Loader2, ShieldCheck, X } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { soundManager } from '../../../lib/sounds';
 import { haptic } from '../../../lib/haptics';
 import { liveDoc, type LiveBase, type LiveLine } from '../../../features/world2/liveCode';
+import { useW2FooterAction } from './w2Footer';
 import { KIND_STYLE, W2LevelTag, W2Phone } from './W2Parts';
 
 /**
@@ -451,6 +452,16 @@ function PlanSim({ config, isChecked, onSelect }: Props & { config: W2AgentSimCo
     return out;
   }, [tab, steps, status, typing, filled]);
 
+  useW2FooterAction(
+    locked
+      ? null
+      : alarm !== null
+      ? { label: '↩ Undo & decide again', onPress: undoAlarm }
+      : phase === 'prompt' && promptText
+      ? { label: 'Send ➤', onPress: send }
+      : null,
+  );
+
   const reveal = phase === 'failed';
   const decided = status.filter(s => s === 'approved' || s === 'blocked').length;
 
@@ -510,18 +521,6 @@ function PlanSim({ config, isChecked, onSelect }: Props & { config: W2AgentSimCo
               }`}>
                 {promptText || (safety ? '' : 'Your message to the agent shows here…')}
               </div>
-              <motion.button
-                type="button"
-                whileTap={promptText ? { scale: 0.92 } : undefined}
-                onClick={send}
-                disabled={!promptText || locked}
-                aria-label="Send prompt"
-                className={`flex h-[44px] shrink-0 items-center justify-center gap-1 rounded-xl px-3 text-[14px] font-black ${
-                  promptText ? 'bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white shadow-[0_3px_0_#4c1d95]' : 'bg-white/10 text-slate-500'
-                }`}
-              >
-                Send <Send className="h-4 w-4" />
-              </motion.button>
             </div>
             </motion.div>
           )}
@@ -711,14 +710,6 @@ function PlanSim({ config, isChecked, onSelect }: Props & { config: W2AgentSimCo
               </motion.span>
               <p className="text-[16px] font-black text-white">STOP! That step is NOT safe!</p>
               <p className="text-[12.5px] font-bold leading-snug text-rose-100">{steps[alarm]?.why || 'This could hurt your app or your secrets.'}</p>
-              <motion.button
-                type="button"
-                whileTap={{ scale: 0.95 }}
-                onClick={undoAlarm}
-                className="mt-1 flex min-h-[44px] items-center gap-2 rounded-2xl bg-white px-5 text-[14px] font-black text-rose-700 shadow-[0_4px_0_#9f1239]"
-              >
-                <RotateCcw className="h-4 w-4" /> Undo &amp; decide again
-              </motion.button>
               <p className="text-[11px] font-bold text-rose-200">Last chance! One more mistake shows the answers.</p>
             </motion.div>
           )}
@@ -848,6 +839,19 @@ function ShipSim({ config, isChecked, onSelect }: Props & { config: W2AgentSimCo
     }, 1150);
   };
 
+  const noteTooShort = draft.trim().length < 3;
+  useW2FooterAction(
+    locked
+      ? null
+      : stage === 'add'
+      ? { label: '📦 git add .', onPress: gitAdd, hint: 'Packs all your files into the box.' }
+      : stage === 'commit'
+      ? { label: '📝 git commit', onPress: commit, disabled: noteTooShort, hint: noteTooShort ? 'Write a short note first.' : 'A save point with your note.' }
+      : stage === 'push'
+      ? { label: '⬆️ git push', onPress: push, hint: 'Sends it up to GitHub.' }
+      : null,
+  );
+
   return (
     <div className="mx-auto w-full max-w-[400px] select-none">
       <W2LevelTag text={config.levelTag} />
@@ -893,10 +897,6 @@ function ShipSim({ config, isChecked, onSelect }: Props & { config: W2AgentSimCo
 
           <TerminalBox lines={term} minH={54} />
 
-          {stage === 'add' && (
-            <CmdButton onClick={gitAdd} disabled={locked} label="git add ." hint="📦 pack ALL files into the box" />
-          )}
-
           {stage === 'commit' && (
             <div className="space-y-1.5">
               <div className="flex items-center gap-1 rounded-xl bg-black/50 px-2 py-1 font-mono text-[11px] ring-1 ring-violet-400/60">
@@ -925,12 +925,7 @@ function ShipSim({ config, isChecked, onSelect }: Props & { config: W2AgentSimCo
                   </button>
                 ))}
               </div>
-              <CmdButton onClick={commit} disabled={locked || draft.trim().length < 3} label="git commit" hint="📝 a save point with your note" />
             </div>
-          )}
-
-          {stage === 'push' && (
-            <CmdButton onClick={push} disabled={locked} label="git push" hint="⬆️ send it up to GitHub" />
           )}
 
           {(stage === 'push' || stage === 'deploy') && pushPct > 0 && !pushed && (
@@ -1032,24 +1027,6 @@ function ShipSim({ config, isChecked, onSelect }: Props & { config: W2AgentSimCo
         )}
       </AnimatePresence>
     </div>
-  );
-}
-
-function CmdButton({ onClick, disabled, label, hint }: { onClick: () => void; disabled?: boolean; label: string; hint: string }) {
-  return (
-    <motion.button
-      type="button"
-      whileTap={disabled ? undefined : { scale: 0.95 }}
-      onClick={onClick}
-      disabled={disabled}
-      className={`flex min-h-[46px] w-full items-center gap-2 rounded-xl px-3 text-left transition-all ${
-        disabled ? 'cursor-not-allowed bg-white/10 opacity-60' : 'bg-gradient-to-br from-violet-600 to-fuchsia-500 shadow-[0_3px_0_#4c1d95]'
-      }`}
-    >
-      <Play className="h-4 w-4 shrink-0 fill-current text-white" />
-      <span className="font-mono text-[13.5px] font-black text-white">{label}</span>
-      <span className="ml-auto min-w-0 text-right text-[10.5px] font-bold leading-tight text-white/85">{hint}</span>
-    </motion.button>
   );
 }
 

@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Power } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { soundManager } from '../../../lib/sounds';
 import { haptic } from '../../../lib/haptics';
 import { W2LevelTag } from './W2Parts';
+import { useW2FooterAction } from './w2Footer';
 
 /**
  * World 2 reward screen (type `w2_robot_boot`): the kid powers on a part of their robot Chikoo.
@@ -51,6 +51,8 @@ export default function W2RobotBoot({ config, isChecked, onSelect }: { config?: 
     }, 1500));
     timers.current.push(window.setTimeout(() => onSelect(true), 2300));
   };
+
+  useW2FooterAction(phase === 'off' && !isChecked ? { label: '⚡ Power on', onPress: power } : null);
 
   return (
     <div className="mx-auto flex w-full max-w-[380px] flex-col items-center select-none">
@@ -110,15 +112,7 @@ export default function W2RobotBoot({ config, isChecked, onSelect }: { config?: 
 
       <div className="mt-4 h-[74px] w-full">
         {phase === 'off' ? (
-          <motion.button
-            type="button"
-            onClick={power}
-            animate={{ scale: [1, 1.06, 1] }}
-            transition={{ repeat: Infinity, duration: 1.1 }}
-            className="mx-auto flex items-center gap-2 rounded-2xl bg-emerald-500 px-6 py-3.5 text-base font-black text-white shadow-[0_5px_0_#047857]"
-          >
-            <Power className="h-5 w-5" /> Power on
-          </motion.button>
+          <p className="text-center text-[14px] font-black text-slate-500 dark:text-slate-400">Chikoo is asleep… 💤 Wake him up!</p>
         ) : phase === 'on' ? (
           <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="text-center">
             <p className="text-[15px] font-black text-slate-800 dark:text-white">{config?.message || 'Hi! My screen works!'}</p>

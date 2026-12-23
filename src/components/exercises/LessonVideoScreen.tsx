@@ -25,6 +25,8 @@ interface LessonVideoScreenProps {
   alreadyWatched?: boolean;
   /** The kid finished this lesson in an earlier session: Continue unlocked and free seeking. */
   isLessonCompletedBefore?: boolean;
+  /** App admin: can skip the video and seek freely on the first watch. */
+  canSkip?: boolean;
   /** The AI idea this lesson teaches, shown in the bottom sheet (from Unit Quick Notes). */
   concept?: { term: string; line: string; eg?: string } | null;
   /** The screen after this one is a question: shows a "Question coming next!" chip near the end. */
@@ -78,6 +80,7 @@ export default function LessonVideoScreen({
   continueLabel,
   alreadyWatched = false,
   isLessonCompletedBefore = false,
+  canSkip = false,
   concept = null,
   nextIsQuestion = false,
   progress = 0,
@@ -129,7 +132,8 @@ export default function LessonVideoScreen({
   const onFailRef = useRef(onFail);
   onFailRef.current = onFail;
 
-  const continueUnlocked = isLessonCompletedBefore || alreadyWatched || hasFinished;
+  const isWatched = isLessonCompletedBefore || alreadyWatched || hasFinished;
+  const continueUnlocked = isWatched || canSkip;
   const freeSeek = continueUnlocked;
   const freeSeekRef = useRef(freeSeek);
   freeSeekRef.current = freeSeek;
@@ -660,8 +664,8 @@ export default function LessonVideoScreen({
             <div ref={continueFillRef} className="absolute inset-y-0 left-0 bg-emerald-400/25" style={{ width: '0%' }} />
           )}
           <span className="relative inline-flex items-center gap-2">
-            {continueUnlocked ? <Sparkles className="w-5 h-5" /> : <Play className="w-5 h-5 fill-current" />}
-            {continueUnlocked ? continueLabel : 'Watch to continue'}
+            {isWatched ? <Sparkles className="w-5 h-5" /> : <Play className="w-5 h-5 fill-current" />}
+            {isWatched ? continueLabel : canSkip ? 'Skip video ➔' : 'Watch to continue'}
           </span>
         </motion.button>
       </div>

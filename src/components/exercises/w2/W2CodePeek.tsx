@@ -48,11 +48,18 @@ export default function W2CodePeek({ config, isChecked, onSelect }: { config?: W
     if (tapState[tapped] === 'wrong') lines.forEach((_, i) => { if (isRight(i)) tapState[i] = 'right'; });
   }
 
+  // Coming back to an answered screen: still show which line is right.
+  if (tapped === null && isChecked) lines.forEach((_, i) => { if (isRight(i)) tapState[i] = 'right'; });
+  const missed = tapped !== null && !isRight(tapped);
+
   return (
     <div className="mx-auto w-full max-w-[400px]">
       <W2LevelTag text={config?.levelTag} />
       <p className="mb-1.5 text-center text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">Your page's code</p>
       <W2CodePanel lines={lines} hideKinds={tapped === null && !isChecked} onTapLine={tapped === null && !isChecked ? tap : undefined} tapState={tapState} />
+      {missed && (
+        <p className="mt-1.5 text-center text-[12.5px] font-extrabold text-emerald-600 dark:text-emerald-300">✅ The green line is the right answer.</p>
+      )}
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="mt-3">
         <W2Phone doc={config?.base && config?.lines?.length ? liveDoc(config.base, config.lines) : buildPageDoc(page, 'js')} width={130} height={196} scale={0.6} />
       </motion.div>
