@@ -1352,7 +1352,7 @@ export default function LessonSession({
   const isW2SelfCheck = isW2Question && W2_SELF_CHECK_TYPES.includes(currentChallenge.type);
   const w2RightAnswer = isW2Question && isChecked && !isCorrect ? correctAnswerFor(currentChallenge) : null;
 
-  // World 2: a soft fade and a small arrow above the footer while there is more below.
+  // World 2: a soft fade and a small arrow while there is more below (the button is at the end).
   const updateMoreBelow = useCallback(() => {
     const el = questionScrollRef.current;
     setMoreBelow(!!el && el.scrollHeight - el.scrollTop - el.clientHeight > 28);
@@ -1367,6 +1367,15 @@ export default function LessonSession({
     Array.from(el.children).forEach(child => ro.observe(child));
     return () => ro.disconnect();
   }, [isW2Question, currentIndex, isSessionFinished, updateMoreBelow]);
+  // After the answer: bring the result (and the right answer) into view.
+  useEffect(() => {
+    if (!isW2Question || !isChecked) return;
+    const t = window.setTimeout(() => {
+      const el = questionScrollRef.current;
+      el?.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+    }, 250);
+    return () => window.clearTimeout(t);
+  }, [isW2Question, isChecked, currentIndex]);
 
   const renderExercise = () => {
     switch (currentChallenge.type) {
@@ -2441,7 +2450,7 @@ export default function LessonSession({
     );
   }
 
-  // Footer / feedback sheet, always pinned to the bottom.
+  // Footer / feedback sheet. World 2 questions put it at the end of the scroll area, others pin it to the bottom.
   const footer = (
       <div className={`relative z-10 p-4 sm:p-6 border-t-2 transition-all duration-300 ${
         isReadingChallenge(currentChallenge)
@@ -2991,9 +3000,10 @@ export default function LessonSession({
         </AnimatePresence>
         </W2FooterContext.Provider>
         </div>
+        {isW2Question && footer}
       </div>
 
-      {/* World 2: there is more below the footer's edge (goes away at the end) */}
+      {/* World 2: there is more below (goes away at the end, where the button is) */}
       <div className="relative z-20 h-0">
         <AnimatePresence>
           {isW2Question && moreBelow && isQuestionTypingComplete && (
@@ -3021,7 +3031,7 @@ export default function LessonSession({
         </AnimatePresence>
       </div>
 
-      {footer}
+      {!isW2Question && footer}
 
       {/* Lesson FX layers: flying XP tokens + combo edge glow */}
       <XpFlyLayer tokens={xpTokens} onArrive={handleXpArrive} />
