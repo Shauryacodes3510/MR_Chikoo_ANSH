@@ -13,8 +13,25 @@ export interface UnitBox {
 const BLEND_HEIGHT = 56;
 const MAX_RETRIES = 3;
 
+const requested = new Set<string>();
+
+/** Downloads a picture into the browser's cache. It is not decoded until it is drawn, so it costs almost no memory. */
+function downloadEarly(src: string) {
+  if (requested.has(src)) return;
+  requested.add(src);
+  const img = new Image();
+  img.fetchPriority = 'low';
+  img.onerror = () => requested.delete(src);
+  img.src = src;
+}
+
+interface UnitBackgroundProps extends Omit<UnitBox, 'key'> {
+  /** The next unit's picture, downloaded once this unit's own picture is ready. */
+  nextSrc?: string;
+}
+
 /** One unit's illustration, drawn once. Loaded when the unit is within a screen of the viewport. */
-const UnitBackground = memo(function UnitBackground({ top, height, art, fadeOut }: Omit<UnitBox, 'key'>) {
+const UnitBackground = memo(function UnitBackground({ top, height, art, fadeOut, nextSrc }: UnitBackgroundProps) {
   const boxRef = useRef<HTMLDivElement>(null);
   const [isNear, setIsNear] = useState(false);
   const [loadedSrc, setLoadedSrc] = useState('');
@@ -48,6 +65,11 @@ const UnitBackground = memo(function UnitBackground({ top, height, art, fadeOut 
     io.observe(box);
     return () => io.disconnect();
   }, []);
+
+  const isReady = isNear && loadedSrc === art.src;
+  useEffect(() => {
+    if (isReady && nextSrc) downloadEarly(nextSrc);
+  }, [isReady, nextSrc]);
 
   return (
     <div
@@ -88,7 +110,7 @@ const UnitBackground = memo(function UnitBackground({ top, height, art, fadeOut 
 export const UnitBackgrounds = memo(function UnitBackgrounds({ boxes }: { boxes: UnitBox[] }) {
   return (
     <>
-      {boxes.map(({ key, ...box }) => <UnitBackground key={key} {...box} />)}
+      {boxes.map(({ key, ...box }, i) => <UnitBackground key={key} {...box} nextSrc={boxes[i + 1]?.art.src} />)}
       {boxes.slice(1).map((box, i) => {
         const middle = mixHex(boxes[i].art.bottom, box.art.top, 0.5);
         return (
