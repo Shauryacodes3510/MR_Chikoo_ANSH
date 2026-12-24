@@ -24,7 +24,7 @@ function download(src: string, priority: 'high' | 'low'): Promise<HTMLImageEleme
     // Decoded before it counts as ready, so the first draw has nothing left to wait for.
     img.onload = () => {
       const done = () => resolve(img);
-      if (priority === 'high' && typeof img.decode === 'function') img.decode().then(done, done);
+      if (typeof img.decode === 'function') img.decode().then(done, done);
       else done();
     };
     img.onerror = () => reject(new Error(`Map picture failed: ${src}`));

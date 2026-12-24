@@ -1166,10 +1166,10 @@ function ChikooHomescreen({
     return [...byWorld.values()].flatMap(mods => {
       const sorted = [...mods].sort((a, b) => (a.sort_order ?? a.order ?? 0) - (b.sort_order ?? b.order ?? 0));
       const layouts = computeInitialLayouts(sorted);
-      return sorted.map((mod, idx) => {
+      return sorted.flatMap((mod, idx) => {
         const top = idx === 0 ? 0 : layouts[idx].top;
         const bottom = layouts[idx + 1]?.top ?? layouts[idx].top + layouts[idx].height + MAP_BOTTOM_SPACE;
-        return getUnitBackground(mod, idx, mapWidth, bottom - top).src;
+        return getUnitBackground(mod, idx, mapWidth, bottom - top).srcs;
       });
     });
   }, [modules, selectedWorldModules, computeInitialLayouts, mapWidth]);
@@ -1180,18 +1180,10 @@ function ChikooHomescreen({
   }, [selectedWorldModules, completedLessons]);
   const isMapCovered = useMapPictures(unitBoxes, activeUnitIdx, otherWorldPictures);
 
-  // Lesson nodes are the main scroll cost, so units that are off
-  // screen skip rendering (content-visibility). Every unit is drawn once first, so the browser remembers
-  // its real height and the scroll length and measured unit offsets stay exact.
-  // Keyed on content, not array identity, so an ordinary re-render never restarts it. New units (another
-  // world, more lessons) start fully drawn: a skipped unit would be measured with the old unit's height.
+  // Every unit stays drawn: skipping the ones off screen (content-visibility) made their lesson buttons
+  // appear late on phones when scrolling fast.
+  // Keyed on content, not array identity, so an ordinary re-render never restarts the observer below.
   const unitsKey = selectedWorldModules.map(m => `${m.id}:${(m.lessons || []).length}`).join('|');
-  const [drawnUnitsKey, setDrawnUnitsKey] = useState('');
-  const skipOffscreenUnits = drawnUnitsKey === unitsKey;
-  useEffect(() => {
-    const timer = setTimeout(() => setDrawnUnitsKey(unitsKey), 600);
-    return () => clearTimeout(timer);
-  }, [unitsKey]);
 
   useEffect(() => {
     const el = scrollContainerRef.current;
@@ -1788,7 +1780,7 @@ function ChikooHomescreen({
                   const isComingSoon = isComingSoonUnit(module);
 
                   return (
-                    <div key={`module-${module.id || 'mod'}-${moduleIdx}`} data-module-index={moduleIdx} className={`w-full flex flex-col items-center ${moduleIdx === 0 ? 'mt-0' : ''}`} style={{ contentVisibility: skipOffscreenUnits ? 'auto' : 'visible', containIntrinsicSize: `auto ${unitLayouts[moduleIdx]?.height || 1000}px` }}>
+                    <div key={`module-${module.id || 'mod'}-${moduleIdx}`} data-module-index={moduleIdx} className={`w-full flex flex-col items-center ${moduleIdx === 0 ? 'mt-0' : ''}`}>
                       
                       {numLessons > 0 && moduleIdx > 0 && <div style={{ height: UNIT_GAP }} />}
 

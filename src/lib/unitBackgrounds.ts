@@ -4,9 +4,11 @@
  * A unit's box is much taller than the 2:3 art on phones and wider on desktop, so each scene is
  * exported in several aspect ratios (public/unit_bgs/v2). Only the plain areas were extended, so
  * Chikoo and the props keep their shape. The version closest to the box is the only one loaded.
- * Tall phone boxes: World 1 has one detailed picture per unit, made for this shape (public/unit_bgs/v7)
- * (a changed picture needs a new folder name: phones keep the old files for a day);
- * World 2 uses these scenes with extra scenery in the extended areas (public/unit_bgs/v3).
+ * Tall phone boxes have their own pictures (sources: public/unit_bgs/v7 for World 1, v3 for World 2),
+ * served from public/unit_bgs/v8 as TALL_PARTS strips each, with the opacity already mixed into
+ * MAP_BASE_COLOR. Phones decode a small strip quickly and can keep it in memory; the whole picture was
+ * decoded again and again while scrolling. A changed picture needs a new folder name: phones keep the
+ * old files for a day.
  */
 export const MAP_BASE_COLOR = '#10131C';
 
@@ -25,12 +27,15 @@ const VARIANTS = [
 
 /** From this height / width on, a box is a phone's. */
 const TALL_RATIO = 2.25;
+const TALL_PARTS = 4;
+/** Every part but the last also holds this share of the whole picture's height from the next part. */
+export const PART_OVERLAP = 0.01;
 const FIRST_TALL = VARIANTS.findIndex(v => v.ratio >= TALL_RATIO);
 
 /** Where Chikoo stands: side of the map, then top and bottom as a fraction of the box height. */
 export type ChikooBand = readonly ['L' | 'R', number, number];
 
-/** Detailed World 1 art for the tall phone boxes (public/unit_bgs/v7). */
+/** Detailed World 1 art for the tall phone boxes. */
 interface TallScene {
   opacity: number;
   top: string;
@@ -220,7 +225,8 @@ const LESSON_COLORS = ['#00D6AC', '#FF4081', '#FFAE00', '#FF4545'];
 export const getUnitLessonColor = (unitIdx: number): string => LESSON_COLORS[unitIdx % LESSON_COLORS.length];
 
 export interface UnitBackgroundArt {
-  src: string;
+  /** The picture's files, from top to bottom (see PART_OVERLAP). */
+  srcs: string[];
   opacity: number;
   top: string;
   bottom: string;
@@ -241,7 +247,7 @@ export function getUnitBackground(module: any, unitIdx: number, width: number, h
   const key = UNIT_SCENES[module?.id] || (custom ? undefined : SCENE_ORDER[unitIdx % SCENE_ORDER.length]);
   if (!key) {
     // An admin-set image without v2 exports: shown as it is.
-    return { src: custom, opacity: 0.75, top: MAP_BASE_COLOR, bottom: MAP_BASE_COLOR, bands: [], clear: 0 };
+    return { srcs: [custom], opacity: 0.75, top: MAP_BASE_COLOR, bottom: MAP_BASE_COLOR, bands: [], clear: 0 };
   }
   const boxRatio = height / Math.max(1, width);
   let best = 0;
@@ -251,9 +257,12 @@ export function getUnitBackground(module: any, unitIdx: number, width: number, h
   const isTall = best >= FIRST_TALL;
   const tall = isTall ? SCENES[key].tall : undefined;
   const scene = tall ?? SCENES[key];
+  const name = `${key}_${VARIANTS[best].tag}`;
   return {
-    src: `/unit_bgs/${tall ? 'v7' : isTall ? 'v3' : 'v2'}/${key}_${VARIANTS[best].tag}.webp`,
-    opacity: scene.opacity,
+    srcs: isTall
+      ? Array.from({ length: TALL_PARTS }, (_, i) => `/unit_bgs/v8/${name}_${i + 1}.webp`)
+      : [`/unit_bgs/v2/${name}.webp`],
+    opacity: isTall ? 1 : scene.opacity,
     top: mixHex(MAP_BASE_COLOR, scene.top, scene.opacity),
     bottom: mixHex(MAP_BASE_COLOR, scene.bottom, scene.opacity),
     bands: scene.bands[tall ? best - FIRST_TALL : best],

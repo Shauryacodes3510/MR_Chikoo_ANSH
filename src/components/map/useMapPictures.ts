@@ -12,8 +12,8 @@ const MAX_WAIT_MS = 5000;
 export function useMapPictures(boxes: UnitBox[], activeUnitIdx: number, otherWorlds: string[]): boolean {
   const worldKey = boxes.map(b => b.key).join('|');
   const [openedKey, setOpenedKey] = useState('');
-  const srcs = boxes.map(b => b.art.src);
-  const needed = srcs.slice(0, activeUnitIdx + 1);
+  const srcs = boxes.flatMap(b => b.art.srcs);
+  const needed = boxes.slice(0, activeUnitIdx + 1).flatMap(b => b.art.srcs);
   const isReady = useSyncExternalStore(onMapPictureReady, () => needed.every(isMapPictureReady));
 
   const srcsKey = srcs.join('|');
@@ -24,7 +24,7 @@ export function useMapPictures(boxes: UnitBox[], activeUnitIdx: number, otherWor
     // After the measured sizes are in, so a picture for the wrong size is never downloaded.
     const timer = setTimeout(async () => {
       const all = [...new Set(srcsKey.split('|'))];
-      const first = [...new Set([srcs[0], srcs[activeUnitIdx]])].filter(Boolean);
+      const first = [...new Set([boxes[0], boxes[activeUnitIdx]].flatMap(b => b?.art.srcs ?? []))];
       rememberMapPictures(first, all.filter(src => !first.includes(src)));
       first.forEach(src => { void loadMapPicture(src, 'high'); });
       await Promise.all(all.map(src => loadMapPicture(src)));
