@@ -15,3 +15,12 @@
 -keepclassmembers class com.learn.webview_chikoo.BillingBridge {
     @android.webkit.JavascriptInterface <methods>;
 }
+
+# window.ChikooGoogleAuth (Google sign-in bridge): keep the @JavascriptInterface methods
+-keepclassmembers class com.learn.webview_chikoo.GoogleSignInBridge {
+    @android.webkit.JavascriptInterface <methods>;
+}
+
+# Credential Manager finds its Google Play provider by class name
+-if class androidx.credentials.CredentialManager
+-keep class androidx.credentials.playservices.** { *; }

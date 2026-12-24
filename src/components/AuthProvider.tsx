@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { supabase, isSupabaseConfigured, clearUserSessionData } from '../lib/supabase';
+import { forgetNativeGoogleAccount } from '../lib/nativeGoogleSignIn';
 import { progressService } from '../lib/progressService';
 import { schoolService } from '../lib/schoolService';
 import { setSharedLoggedIn } from '../lib/sharedLoginCookie';
@@ -184,6 +185,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (isSupabaseConfigured && supabase) {
       try {
         await supabase.auth.signOut();
+        forgetNativeGoogleAccount();
       } catch (err) {
         console.error('Error signing out of Supabase:', err);
       }

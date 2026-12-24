@@ -26,6 +26,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var container: FrameLayout
     private var webView: WebView? = null
     private var billingBridge: BillingBridge? = null
+    private var googleBridge: GoogleSignInBridge? = null
 
     // Page-crash loop guard: stop reloading if the page keeps crashing.
     private val crashTimes = ArrayDeque<Long>()
@@ -93,6 +94,11 @@ class MainActivity : AppCompatActivity() {
         val bridge = billingBridge ?: BillingBridge(this, wv).also { billingBridge = it }
         bridge.attach(wv)
         wv.addJavascriptInterface(bridge, BillingBridge.JS_NAME)
+
+        // window.ChikooGoogleAuth: Google sign-in with the phone's account chooser
+        val google = googleBridge ?: GoogleSignInBridge(this, wv).also { googleBridge = it }
+        google.attach(wv)
+        wv.addJavascriptInterface(google, GoogleSignInBridge.JS_NAME)
 
         wv.loadUrl(url)
     }
@@ -170,6 +176,7 @@ class MainActivity : AppCompatActivity() {
         if (webView === wv) {
             webView = null
             billingBridge?.attach(null)
+            googleBridge?.attach(null)
         }
         try {
             (wv.parent as? ViewGroup)?.removeView(wv)
@@ -198,6 +205,8 @@ class MainActivity : AppCompatActivity() {
     override fun onDestroy() {
         billingBridge?.destroy()
         billingBridge = null
+        googleBridge?.destroy()
+        googleBridge = null
         destroyWebView(webView)
         super.onDestroy()
     }

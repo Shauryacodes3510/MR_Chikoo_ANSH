@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { soundManager } from '../lib/sounds';
 import { isAndroidApp } from '../lib/appPlatform';
+import { hasNativeGoogleSignIn, requestNativeGoogleSignIn } from '../lib/nativeGoogleSignIn';
 import { authCallbackUrl } from '../lib/mainSite';
 import { applySignupAttribution, getSignupNameHint } from '../lib/signupAttribution';
 import { 
@@ -73,6 +74,8 @@ interface AuthScreenProps {
 export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMode, onBackToLanding }: AuthScreenProps) {
   // Android app: email + password only (no Google sign-in, no way back to the landing page)
   const [inAndroidApp] = useState(isAndroidApp);
+  // Older app versions have no Google sign-in of their own, so the button stays hidden there.
+  const [showGoogle] = useState(() => !isAndroidApp() || hasNativeGoogleSignIn());
   // Mode can be: 'signup' (email signup entry), 'login' (email login entry), 'onboarding' (onboarding steps)
   const [flowMode, setFlowMode] = useState<'signup' | 'login' | 'onboarding'>(() => {
     if (onboardingEmail) return 'onboarding';
@@ -417,13 +420,49 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
     setIsLoading(false);
   };
 
+  const signInWithPhoneGoogleAccount = async (client: NonNullable<typeof supabase>) => {
+    setErrorMsg('');
+    setIsLoading(true);
+    let message = 'Google sign-in did not work. Please try again or use email and password.';
+    try {
+      const result = await requestNativeGoogleSignIn();
+      if (result.status === 'cancelled') {
+        setIsLoading(false);
+        return;
+      }
+      if (result.status === 'success') {
+        const { error } = await client.auth.signInWithIdToken({
+          provider: 'google',
+          token: result.idToken,
+          nonce: result.nonce,
+        });
+        if (!error) {
+          // Same path as the web login: the app opens fresh and restores the saved session.
+          window.location.replace(authCallbackUrl());
+          return;
+        }
+        console.error('[Google Sign-In Error]:', error.message);
+      } else if (result.reason === 'no_account') {
+        message = 'Add a Google account in your phone settings, or use email and password.';
+      }
+    } catch (err: any) {
+      console.error('[Google Sign-In Exception]:', err?.message || err);
+    }
+    setErrorMsg(message);
+    soundManager.play('incorrect');
+    setIsLoading(false);
+  };
+
   const handleGoogleSignIn = async () => {
     soundManager.play('pop');
-    // Never inside the Android app (Google blocks OAuth in WebViews); the button is hidden there too.
-    if (inAndroidApp) return;
     if (!isSupabaseConfigured || !supabase) {
       setErrorMsg('Google sign-in is not available right now. Please use email and password.');
       soundManager.play('incorrect');
+      return;
+    }
+    // Google blocks the redirect login in WebViews: the Android app uses the phone's account chooser.
+    if (inAndroidApp) {
+      await signInWithPhoneGoogleAccount(supabase);
       return;
     }
     try {
@@ -753,7 +792,7 @@ export default function AuthScreen({ onLoginSuccess, onboardingEmail, initialMod
                   </button>
                 </div>
 
-                {!inAndroidApp && (<>
+                {showGoogle && (<>
                 {/* CLEAN OR DIVIDER */}
                 <div className="relative py-1 flex items-center justify-center">
                   <div className="absolute inset-0 flex items-center">
