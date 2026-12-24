@@ -695,6 +695,7 @@ const HomeWindingSection = memo(function HomeWindingSection({
                 <EnvironmentLessonNode
                   biomeIdx={moduleIdx}
                   size="md"
+                  animated={isActiveLesson}
                   state={isLocked ? 'locked' : isLessonCompleted ? 'completed' : 'active'}
                   difficulty={lesson.difficulty}
                   isChest={lesson.isChest}
@@ -1029,16 +1030,24 @@ function ChikooHomescreen({
     setChikooStage('slide-in');
   }, []);
 
-  // Smoothly center active progression naturally in the viewport on desktop and mobile load
+  // Center the current lesson when the map opens and when the student moves on to a new lesson. Keyed on the
+  // lesson itself: the list of finished lessons is rebuilt on every sync, and that used to pull the map away.
+  const currentLessonKey = useMemo(() => {
+    const flat = selectedWorldModules.flatMap(m => m.lessons || []);
+    return flat[getActiveLessonIdx(flat, completedLessons)]?.id;
+  }, [selectedWorldModules, completedLessons]);
+  const lastTouchRef = useRef(0);
   useEffect(() => {
     const timer = setTimeout(() => {
+      // Never move the map under the student's finger.
+      if (Date.now() - lastTouchRef.current < 4000) return;
       const activeNode = document.querySelector('[data-lesson-active="true"]') || document.getElementById('tour-current-lesson');
       if (activeNode) {
         activeNode.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     }, 400);
     return () => clearTimeout(timer);
-  }, [completedLessons]);
+  }, [currentLessonKey]);
 
   const [popupAnchorRect, setPopupAnchorRect] = useState<DOMRect | null>(null);
   const [shakeNodeIndex, setShakeNodeIndex] = useState<number | null>(null);
@@ -1502,6 +1511,9 @@ function ChikooHomescreen({
 
       <div 
         ref={scrollContainerRef}
+        onTouchStart={() => { lastTouchRef.current = Date.now(); }}
+        onTouchEnd={() => { lastTouchRef.current = Date.now(); }}
+        onWheel={() => { lastTouchRef.current = Date.now(); }}
         className="flex-1 overflow-y-auto overflow-x-hidden scrollbar-hide bg-transparent text-slate-800 font-body-md relative z-10 w-full h-full smooth-scroll-container"
         style={{
           WebkitOverflowScrolling: 'touch',

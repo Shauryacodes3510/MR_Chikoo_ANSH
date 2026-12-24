@@ -1,5 +1,5 @@
-import { useState, useEffect, memo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { memo } from 'react';
+import { motion } from 'framer-motion';
 import { Sparkles, Trophy, Check, Play, Bookmark, Leaf, Lock, Puzzle, Flag, BookOpen, Gift, Zap, Star, HelpCircle, Bot, Crown } from 'lucide-react';
 import { soundManager } from '../lib/sounds';
 import chestImg from '@/Chest.webp';
@@ -21,6 +21,29 @@ interface EnvironmentLessonNodeProps {
   selectedDifficulty?: string;
   chestIconUrl?: string;
   chest_icon_url?: string;
+  /** False = same look, standing still. The map moves only the current lesson: dozens of looping buttons made it lag. */
+  animated?: boolean;
+}
+
+/**
+ * Soft light around a button: the falloff of a blurred disc, painted as a gradient. A real CSS blur has to be
+ * worked out again for every piece of the map that scrolls in, so on phones the buttons came in late.
+ */
+const GLOWS = {
+  soft: { inset: 'calc(-1.25rem - 26px)', falloff: [1, 1, 0.99, 0.96, 0.87, 0.72, 0.5, 0.28, 0.13, 0.04, 0] },
+  wide: { inset: 'calc(-1rem - 53px)', falloff: [0.76, 0.73, 0.66, 0.55, 0.42, 0.29, 0.18, 0.1, 0.05, 0.02, 0] },
+  halo: { inset: 'calc(-2rem - 88px)', falloff: [0.6, 0.58, 0.51, 0.42, 0.32, 0.22, 0.14, 0.08, 0.04, 0.02, 0] },
+};
+
+function Glow({ kind, rgb, alpha, pulse }: { kind: keyof typeof GLOWS; rgb: string; alpha: number; pulse?: boolean }) {
+  const { inset, falloff } = GLOWS[kind];
+  const stops = falloff.map((f, i) => `rgba(${rgb},${(f * alpha).toFixed(3)}) ${i * 10}%`).join(',');
+  return (
+    <div
+      className={`absolute -z-10 pointer-events-none ${pulse ? 'animate-pulse' : ''}`}
+      style={{ inset, background: `radial-gradient(closest-side,${stops})` }}
+    />
+  );
 }
 
 const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
@@ -39,9 +62,11 @@ const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
   difficulty = 'All',
   selectedDifficulty = 'All',
   chestIconUrl,
-  chest_icon_url
+  chest_icon_url,
+  animated = true
 }: EnvironmentLessonNodeProps) {
-  const [isHovered, setIsHovered] = useState(false);
+  /** An endless animation, only on a button that may move. */
+  const run = (animation: string) => (animated ? animation : undefined);
 
   const isSpaceBiome = biomeIdx === 3;
   const currentBiome = biomeIdx % 3; // 0: Snow Valley, 1: Emerald Forest, 2: Alpine Mountains
@@ -70,7 +95,7 @@ const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
             src={currentChestImg} 
             alt="Chest" 
             onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/Chest.webp'; }}
-            className={`w-10 h-10 object-contain drop-shadow-[0_2.5px_5px_rgba(0,0,0,0.25)] ${state === 'locked' ? 'opacity-40 grayscale' : 'animate-bounce'}`}
+            className={`w-10 h-10 object-contain drop-shadow-[0_2.5px_5px_rgba(0,0,0,0.25)] ${state === 'locked' ? 'opacity-40 grayscale' : animated ? 'animate-bounce' : ''}`}
             style={{ animationDuration: state === 'locked' ? '0s' : '3.5s' }}
             referrerPolicy="no-referrer"
           />
@@ -174,7 +199,7 @@ const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
             animate={{ scale: 1 }}
             className="absolute -top-1 -right-1 z-30 w-6 h-6 bg-pink-500 rounded-full border-2 border-white flex items-center justify-center shadow-lg"
           >
-            <Bookmark size={11} className="text-white fill-current animate-pulse" />
+            <Bookmark size={11} className="text-white fill-current" />
           </motion.div>
         )}
       </div>
@@ -185,23 +210,20 @@ const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
     const isCompleted = state === 'completed';
     return (
       <div className={`relative flex items-center justify-center select-none ${className}`}>
-        {/* Dynamic Keyframes for Custom Premium Effects */}
 
         <motion.div
-          onHoverStart={() => setIsHovered(true)}
-          onHoverEnd={() => setIsHovered(false)}
           onTap={handlePress}
           onClick={handlePress}
-          className={`relative rounded-full flex items-center justify-center ${sizeClasses[size]} ${state === 'active' ? 'animate-env-breathe-slow' : ''}`}
+          className={`relative rounded-full flex items-center justify-center ${sizeClasses[size]} ${state === 'active' && animated ? 'animate-env-breathe-slow' : ''}`}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.96 }}
         >
           {isCompleted ? (
             <>
               {/* Clean golden completion glow */}
-              <div className="absolute -inset-4 bg-amber-400/25 rounded-full blur-xl -z-10 pointer-events-none" />
+              <Glow kind="wide" rgb="251,191,36" alpha={0.25} />
               <div className="absolute -inset-2.5 rounded-full border border-amber-300/40 pointer-events-none" />
-              <div className="absolute inset-x-0 bottom-0 h-full rounded-full bg-slate-300/40 translate-y-[6px] blur-[1px] -z-20 pointer-events-none" />
+              <div className="absolute inset-x-0 bottom-0 h-full rounded-full bg-slate-300/40 translate-y-[6px] -z-20 pointer-events-none" />
               <div className="absolute inset-0 rounded-full translate-y-[5px] -z-10 transition-colors duration-300 bg-amber-700" />
               <button
                 onClick={onClick ? handlePress : undefined}
@@ -218,40 +240,42 @@ const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
                   Keep active state design (strike icon + golden yellow color + energetic aura) even when locked */}
               {/* Soft Rotating Energy Ring */}
               <div 
-                className="absolute -inset-4 rounded-full border-2 border-amber-400/50 border-dashed pointer-events-none animate-env-rotate-clockwise"
+                className={`absolute -inset-4 rounded-full border-2 border-amber-400/50 border-dashed pointer-events-none ${animated ? 'animate-env-rotate-clockwise' : ''}`}
               />
               <div 
-                className="absolute -inset-6 rounded-full border border-amber-300/30 pointer-events-none animate-env-rotate-counter"
+                className={`absolute -inset-6 rounded-full border border-amber-300/30 pointer-events-none ${animated ? 'animate-env-rotate-counter' : ''}`}
               />
               {/* Soft breathing background glow */}
-              <div className="absolute -inset-8 bg-amber-400/25 rounded-full blur-2xl -z-10 pointer-events-none animate-pulse" />
+              <Glow kind="halo" rgb="251,191,36" alpha={0.25} pulse={animated} />
               {/* Orbiting particles - GPU CSS accelerated */}
-              <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-                <div 
-                  className="absolute w-1.5 h-1.5 bg-amber-200 rounded-full shadow-xs"
-                  style={{ animation: 'cosmic-orbit-1 6s linear infinite' }}
-                />
-                <div 
-                  className="absolute w-1 h-1 bg-white rounded-full shadow-xs"
-                  style={{ animation: 'cosmic-orbit-2 8s linear infinite' }}
-                />
-              </div>
+              {animated && (
+                <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
+                  <div 
+                    className="absolute w-1.5 h-1.5 bg-amber-200 rounded-full shadow-xs"
+                    style={{ animation: 'cosmic-orbit-1 6s linear infinite' }}
+                  />
+                  <div 
+                    className="absolute w-1 h-1 bg-white rounded-full shadow-xs"
+                    style={{ animation: 'cosmic-orbit-2 8s linear infinite' }}
+                  />
+                </div>
+              )}
 
               {/* Base Container Button Structure with 3D physical checkpoint style */}
-              <div className="absolute inset-x-0 bottom-0 h-full rounded-full bg-slate-300/40 translate-y-[6px] blur-[1px] -z-20 pointer-events-none" />
+              <div className="absolute inset-x-0 bottom-0 h-full rounded-full bg-slate-300/40 translate-y-[6px] -z-20 pointer-events-none" />
               <div className="absolute inset-0 rounded-full translate-y-[5px] -z-10 transition-colors duration-300 bg-amber-700" />
               <button
                 onClick={onClick ? handlePress : undefined}
                 className="w-full h-full rounded-full flex items-center justify-center cursor-pointer transition-all duration-150 relative overflow-hidden border-2 active:translate-y-[4px] border-white bg-gradient-to-b from-amber-300 via-amber-400 to-yellow-500 text-white shadow-[0_8px_24px_rgba(245,158,11,0.4),inset_0_2px_6px_rgba(255,255,255,0.7)]"
               >
                 {/* Shimmer sweep */}
-                <div 
-                  className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/35 to-transparent -skew-x-20 pointer-events-none"
+                {animated && <div 
+                  className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/35 to-transparent pointer-events-none"
                   style={{
-                    animation: 'env-shimmer-sweep 4s ease-in-out infinite',
+                    animation: 'env-shimmer-slide 4s ease-in-out infinite backwards',
                     animationDelay: '1.5s'
                   }}
-                />
+                />}
 
                 {/* Inner Content Icon: Strike (Zap) */}
                 <span className="relative z-10 flex items-center justify-center">
@@ -269,7 +293,7 @@ const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
             animate={{ scale: 1 }}
             className="absolute -top-1 -right-1 z-30 w-6 h-6 bg-pink-500 rounded-full border-2 border-white flex items-center justify-center shadow-lg"
           >
-            <Bookmark size={11} className="text-white fill-current animate-pulse" />
+            <Bookmark size={11} className="text-white fill-current" />
           </motion.div>
         )}
       </div>
@@ -278,79 +302,17 @@ const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
 
   return (
     <div className={`relative flex items-center justify-center select-none ${className}`}>
-      {/* Dynamic Keyframes for Custom Premium Effects */}
-      <style>{`
-        @keyframes env-rotate-clockwise {
-          0% { transform: rotate(0deg); }
-          100% { transform: rotate(360deg); }
-        }
-        @keyframes env-rotate-counter {
-          0% { transform: rotate(360deg); }
-          100% { transform: rotate(0deg); }
-        }
-        @keyframes env-breathe-slow {
-          0%, 100% { transform: scale(1); filter: brightness(1); }
-          50% { transform: scale(1.04); filter: brightness(1.08); }
-        }
-        @keyframes env-leaf-sway {
-          0%, 100% { transform: rotate(-6deg); }
-          50% { transform: rotate(6deg); }
-        }
-        @keyframes env-butterfly-flight {
-          0%, 100% { transform: translate(0, 0) scaleX(1); opacity: 0.8; }
-          25% { transform: translate(25px, -15px) scaleX(-1); opacity: 0.9; }
-          50% { transform: translate(10px, 20px) scaleX(1); opacity: 0.7; }
-          75% { transform: translate(-20px, -10px) scaleX(-1); opacity: 0.9; }
-        }
-        @keyframes env-feather-drift {
-          0%, 100% { transform: translate(-10px, -20px) rotate(-15deg); opacity: 0; }
-          10% { opacity: 0.8; }
-          50% { transform: translate(15px, 10px) rotate(15deg); opacity: 0.7; }
-          90% { opacity: 0.8; }
-          100% { transform: translate(-10px, 30px) rotate(-10deg); opacity: 0; }
-        }
-        @keyframes env-shimmer-sweep {
-          0% { left: -150%; }
-          100% { left: 150%; }
-        }
-        @keyframes env-waterfall-mist {
-          0%, 100% { opacity: 0.3; transform: scaleY(0.9) translateY(0); }
-          50% { opacity: 0.65; transform: scaleY(1.1) translateY(4px); }
-        }
-        @keyframes cosmic-halo-rotate {
-          0% { transform: rotate(0deg); }
-          100% { transform: rotate(360deg); }
-        }
-        @keyframes cosmic-breathe {
-          0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.45)); }
-          50% { transform: scale(1.04); filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.75)); }
-        }
-        @keyframes cosmic-sparkle {
-          0%, 100% { opacity: 0.3; transform: scale(0.7); }
-          50% { opacity: 1; transform: scale(1.15); }
-        }
-        @keyframes cosmic-orbit-1 {
-          0% { transform: rotate(0deg) translateX(36px) rotate(0deg); }
-          100% { transform: rotate(360deg) translateX(36px) rotate(-360deg); }
-        }
-        @keyframes cosmic-orbit-2 {
-          0% { transform: rotate(180deg) translateX(42px) rotate(-180deg); }
-          100% { transform: rotate(540deg) translateX(42px) rotate(-540deg); }
-        }
-      `}</style>
 
       {/* -----------------------------------------------------------------
           UNIT 1 — SNOW VALLEY (currentBiome === 0)
           ----------------------------------------------------------------- */}
       {!isSpaceBiome && currentBiome === 0 && (
         <motion.div
-          onHoverStart={() => setIsHovered(true)}
-          onHoverEnd={() => setIsHovered(false)}
           onTap={handlePress}
           onClick={handlePress}
           className={`relative rounded-full flex items-center justify-center ${sizeClasses[size]}`}
           style={{
-            animation: state === 'active' ? 'env-breathe-slow 3.5s ease-in-out infinite' : 'none'
+            animation: state === 'active' && animated ? 'env-breathe-slow 3.5s ease-in-out infinite' : 'none'
           }}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.96 }}
@@ -361,25 +323,27 @@ const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
               {/* Soft Rotating Energy Ring */}
               <div 
                 className="absolute -inset-4 rounded-full border-2 border-sky-400/40 border-dashed pointer-events-none"
-                style={{ animation: 'env-rotate-clockwise 22s linear infinite' }}
+                style={{ animation: run('env-rotate-clockwise 22s linear infinite') }}
               />
               <div 
                 className="absolute -inset-6 rounded-full border border-sky-300/20 pointer-events-none"
-                style={{ animation: 'env-rotate-counter 30s linear infinite' }}
+                style={{ animation: run('env-rotate-counter 30s linear infinite') }}
               />
               {/* Soft breathing background glow */}
-              <div className="absolute -inset-8 bg-sky-400/25 rounded-full blur-2xl -z-10 pointer-events-none animate-pulse" />
+              <Glow kind="halo" rgb="56,189,248" alpha={0.25} pulse={animated} />
               {/* Orbiting snow particles - GPU CSS accelerated */}
-              <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-                <div 
-                  className="absolute w-1.5 h-1.5 bg-white rounded-full shadow-xs"
-                  style={{ animation: 'cosmic-orbit-1 7s linear infinite' }}
-                />
-                <div 
-                  className="absolute w-1 h-1 bg-sky-200 rounded-full shadow-xs"
-                  style={{ animation: 'cosmic-orbit-2 9s linear infinite' }}
-                />
-              </div>
+              {animated && (
+                <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
+                  <div 
+                    className="absolute w-1.5 h-1.5 bg-white rounded-full shadow-xs"
+                    style={{ animation: 'cosmic-orbit-1 7s linear infinite' }}
+                  />
+                  <div 
+                    className="absolute w-1 h-1 bg-sky-200 rounded-full shadow-xs"
+                    style={{ animation: 'cosmic-orbit-2 9s linear infinite' }}
+                  />
+                </div>
+              )}
             </>
           )}
 
@@ -387,7 +351,7 @@ const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
           {state === 'locked' && (
             <>
               {/* Winter fog wrapper & frost background */}
-              <div className="absolute -inset-5 bg-white/10 rounded-full blur-md -z-10 pointer-events-none" />
+              <Glow kind="soft" rgb="255,255,255" alpha={0.1} />
               {/* Static clean outer frost ring */}
               <div className="absolute -inset-3 rounded-full border border-white/25 pointer-events-none" />
             </>
@@ -397,12 +361,12 @@ const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
           {state === 'completed' && (
             <>
               {/* Clean completion glow */}
-              <div className="absolute -inset-4 bg-emerald-400/10 rounded-full blur-xl -z-10 pointer-events-none" />
+              <Glow kind="wide" rgb="52,211,153" alpha={0.1} />
             </>
           )}
 
           {/* Base Container Button Structure with 3D physical checkpoint style */}
-          <div className="absolute inset-x-0 bottom-0 h-full rounded-full bg-slate-300/40 dark:bg-slate-800/40 translate-y-[6px] blur-[1px] -z-20 pointer-events-none" />
+          <div className="absolute inset-x-0 bottom-0 h-full rounded-full bg-slate-300/40 dark:bg-slate-800/40 translate-y-[6px] -z-20 pointer-events-none" />
           <div className={`absolute inset-0 rounded-full translate-y-[5px] -z-10 transition-colors duration-300 ${
             state === 'completed'
               ? 'bg-emerald-600'
@@ -421,11 +385,11 @@ const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
             }`}
           >
             {/* Ice Shimmer effect for Active only */}
-            {state === 'active' && (
+            {state === 'active' && animated && (
               <div 
-                className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/35 to-transparent -skew-x-20 pointer-events-none"
+                className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/35 to-transparent pointer-events-none"
                 style={{
-                  animation: 'env-shimmer-sweep 4s ease-in-out infinite',
+                  animation: 'env-shimmer-slide 4s ease-in-out infinite backwards',
                   animationDelay: '1.5s'
                 }}
               />
@@ -458,13 +422,11 @@ const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
           ----------------------------------------------------------------- */}
       {actualBiomeIdx === 1 && (
         <motion.div
-          onHoverStart={() => setIsHovered(true)}
-          onHoverEnd={() => setIsHovered(false)}
           onTap={handlePress}
           onClick={handlePress}
           className={`relative rounded-full flex items-center justify-center ${sizeClasses[size]}`}
           style={{
-            animation: state === 'active' ? 'env-breathe-slow 3.8s ease-in-out infinite' : 'none'
+            animation: state === 'active' && animated ? 'env-breathe-slow 3.8s ease-in-out infinite' : 'none'
           }}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.96 }}
@@ -475,34 +437,36 @@ const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
               {/* Soft Rotating Cherry Ring */}
               <div 
                 className="absolute -inset-4 rounded-full border border-pink-400/35 pointer-events-none"
-                style={{ animation: 'env-rotate-clockwise 26s linear infinite' }}
+                style={{ animation: run('env-rotate-clockwise 26s linear infinite') }}
               />
               <div 
                 className="absolute -inset-6 rounded-full border border-pink-300/15 pointer-events-none"
-                style={{ animation: 'env-rotate-counter 32s linear infinite' }}
+                style={{ animation: run('env-rotate-counter 32s linear infinite') }}
               />
               {/* Glowing blossom energy ring */}
-              <div className="absolute -inset-8 bg-pink-500/15 rounded-full blur-2xl -z-10 pointer-events-none" />
+              <Glow kind="halo" rgb="236,72,153" alpha={0.15} />
               {/* Orbiting glowing cherry blossoms - GPU CSS accelerated */}
-              <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-                <div 
-                  className="absolute text-[11px] select-none"
-                  style={{ animation: 'cosmic-orbit-1 7s linear infinite' }}
-                >
-                  🌸
+              {animated && (
+                <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
+                  <div 
+                    className="absolute text-[11px] select-none"
+                    style={{ animation: 'cosmic-orbit-1 7s linear infinite' }}
+                  >
+                    🌸
+                  </div>
+                  <div 
+                    className="absolute w-1 h-1 bg-pink-200 rounded-full shadow-[0_0_4px_#ec4899]"
+                    style={{ animation: 'cosmic-orbit-2 9s linear infinite' }}
+                  />
                 </div>
-                <div 
-                  className="absolute w-1 h-1 bg-pink-200 rounded-full shadow-[0_0_4px_#ec4899]"
-                  style={{ animation: 'cosmic-orbit-2 9s linear infinite' }}
-                />
-              </div>
+              )}
             </>
           )}
 
           {/* Locked Specific Elements */}
           {state === 'locked' && (
             <>
-              <div className="absolute -inset-5 bg-pink-950/5 rounded-full blur-md -z-10 pointer-events-none" />
+              <Glow kind="soft" rgb="80,7,36" alpha={0.05} />
               <div className="absolute inset-[-4px] pointer-events-none z-20">
                 <svg viewBox="0 0 100 100" fill="none" className="w-full h-full overflow-visible">
                   <path
@@ -531,7 +495,7 @@ const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
           )}
 
           {/* Base Container Button Structure with 3D physical checkpoint style */}
-          <div className="absolute inset-x-0 bottom-0 h-full rounded-full bg-pink-950/20 translate-y-[6px] blur-[1px] -z-20 pointer-events-none" />
+          <div className="absolute inset-x-0 bottom-0 h-full rounded-full bg-pink-950/20 translate-y-[6px] -z-20 pointer-events-none" />
           <div className={`absolute inset-0 rounded-full translate-y-[5px] -z-10 transition-colors duration-300 ${
             state === 'completed'
               ? 'bg-emerald-700'
@@ -549,11 +513,11 @@ const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
                   : 'border-pink-950/60 bg-gradient-to-b from-pink-900/40 to-pink-950/50 text-pink-700/60 shadow-[inset_0_2px_4px_rgba(0,0,0,0.15)]'
             }`}
           >
-            {state === 'active' && (
+            {state === 'active' && animated && (
               <div 
-                className="absolute inset-y-0 w-2/3 bg-gradient-to-r from-transparent via-pink-200/20 to-transparent -skew-x-12 pointer-events-none"
+                className="absolute inset-y-0 left-0 w-2/3 bg-gradient-to-r from-transparent via-pink-200/20 to-transparent pointer-events-none"
                 style={{
-                  animation: 'env-shimmer-sweep 5s ease-in-out infinite'
+                  animation: 'env-shimmer-slide 5s ease-in-out infinite backwards'
                 }}
               />
             )}
@@ -569,13 +533,11 @@ const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
           ----------------------------------------------------------------- */}
       {actualBiomeIdx === 2 && (
         <motion.div
-          onHoverStart={() => setIsHovered(true)}
-          onHoverEnd={() => setIsHovered(false)}
           onTap={handlePress}
           onClick={handlePress}
           className={`relative rounded-full flex items-center justify-center ${sizeClasses[size]}`}
           style={{
-            animation: state === 'active' ? 'env-breathe-slow 3.6s ease-in-out infinite' : 'none'
+            animation: state === 'active' && animated ? 'env-breathe-slow 3.6s ease-in-out infinite' : 'none'
           }}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.96 }}
@@ -585,29 +547,31 @@ const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
             <>
               <div 
                 className="absolute -inset-4 rounded-full border border-yellow-400/35 pointer-events-none"
-                style={{ animation: 'env-rotate-clockwise 24s linear infinite' }}
+                style={{ animation: run('env-rotate-clockwise 24s linear infinite') }}
               />
               <div 
                 className="absolute -inset-6 rounded-full border border-amber-300/15 pointer-events-none"
-                style={{ animation: 'env-rotate-counter 28s linear infinite' }}
+                style={{ animation: run('env-rotate-counter 28s linear infinite') }}
               />
-              <div className="absolute -inset-8 bg-amber-500/15 rounded-full blur-2xl -z-10 pointer-events-none animate-pulse" />
+              <Glow kind="halo" rgb="245,158,11" alpha={0.15} pulse={animated} />
               {/* Orbiting glowing dust - GPU CSS accelerated */}
-              <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-                <div 
-                  className="absolute text-[10px] select-none"
-                  style={{ animation: 'cosmic-orbit-1 7s linear infinite' }}
-                >
-                  🌵
+              {animated && (
+                <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
+                  <div 
+                    className="absolute text-[10px] select-none"
+                    style={{ animation: 'cosmic-orbit-1 7s linear infinite' }}
+                  >
+                    🌵
+                  </div>
                 </div>
-              </div>
+              )}
             </>
           )}
 
           {/* Locked Specific Elements */}
           {state === 'locked' && (
             <>
-              <div className="absolute -inset-5 bg-amber-950/5 rounded-full blur-md -z-10 pointer-events-none" />
+              <Glow kind="soft" rgb="69,26,3" alpha={0.05} />
               <div className="absolute inset-[-4px] pointer-events-none z-20 opacity-60">
                 <svg viewBox="0 0 100 100" fill="none" className="w-full h-full">
                   <polygon points="50,15 75,30 70,52 50,38" fill="rgba(251,191,36,0.1)" stroke="rgba(251,191,36,0.3)" strokeWidth="0.8" />
@@ -620,12 +584,12 @@ const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
           {/* Completed Specific Elements */}
           {state === 'completed' && (
             <>
-              <div className="absolute -inset-4 bg-amber-900/5 rounded-full blur-xl -z-10 pointer-events-none" />
+              <Glow kind="wide" rgb="120,53,15" alpha={0.05} />
             </>
           )}
 
           {/* Base Container Button Structure with 3D physical checkpoint style */}
-          <div className="absolute inset-x-0 bottom-0 h-full rounded-full bg-amber-950/25 translate-y-[6px] blur-[1px] -z-20 pointer-events-none" />
+          <div className="absolute inset-x-0 bottom-0 h-full rounded-full bg-amber-950/25 translate-y-[6px] -z-20 pointer-events-none" />
           <div className={`absolute inset-0 rounded-full translate-y-[5px] -z-10 transition-colors duration-300 ${
             state === 'completed'
               ? 'bg-emerald-600'
@@ -643,11 +607,11 @@ const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
                   : 'border-yellow-900/60 bg-gradient-to-b from-yellow-900/40 to-yellow-950/50 text-yellow-700/60 shadow-[inset_0_2px_4px_rgba(0,0,0,0.15)]'
             }`}
           >
-            {state === 'active' && (
+            {state === 'active' && animated && (
               <div 
-                className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-25 pointer-events-none"
+                className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none"
                 style={{
-                  animation: 'env-shimmer-sweep 4.5s ease-in-out infinite'
+                  animation: 'env-shimmer-slide 4.5s ease-in-out infinite backwards'
                 }}
               />
             )}
@@ -663,13 +627,11 @@ const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
           ----------------------------------------------------------------- */}
       {actualBiomeIdx === 3 && (
         <motion.div
-          onHoverStart={() => setIsHovered(true)}
-          onHoverEnd={() => setIsHovered(false)}
           onTap={handlePress}
           onClick={handlePress}
           className={`relative rounded-full flex items-center justify-center ${sizeClasses[size]}`}
           style={{
-            animation: state === 'active' ? 'env-breathe-slow 3.4s ease-in-out infinite' : 'none'
+            animation: state === 'active' && animated ? 'env-breathe-slow 3.4s ease-in-out infinite' : 'none'
           }}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.96 }}
@@ -679,39 +641,41 @@ const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
             <>
               <div 
                 className="absolute -inset-4 rounded-full border border-red-500/30 border-dashed pointer-events-none"
-                style={{ animation: 'env-rotate-clockwise 18s linear infinite' }}
+                style={{ animation: run('env-rotate-clockwise 18s linear infinite') }}
               />
               <div 
                 className="absolute -inset-6 rounded-full border border-orange-500/15 pointer-events-none"
-                style={{ animation: 'env-rotate-counter 24s linear infinite' }}
+                style={{ animation: run('env-rotate-counter 24s linear infinite') }}
               />
-              <div className="absolute -inset-8 bg-red-600/20 rounded-full blur-2xl -z-10 pointer-events-none animate-pulse" />
+              <Glow kind="halo" rgb="220,38,38" alpha={0.2} pulse={animated} />
               {/* Hot ash sparks - GPU CSS accelerated */}
-              <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-                <div 
-                  className="absolute w-1.5 h-1.5 bg-orange-400 rounded-full shadow-[0_0_6px_#ea580c]"
-                  style={{ animation: 'cosmic-orbit-1 6s linear infinite' }}
-                />
-              </div>
+              {animated && (
+                <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
+                  <div 
+                    className="absolute w-1.5 h-1.5 bg-orange-400 rounded-full shadow-[0_0_6px_#ea580c]"
+                    style={{ animation: 'cosmic-orbit-1 6s linear infinite' }}
+                  />
+                </div>
+              )}
             </>
           )}
 
           {/* Locked Specific Elements */}
           {state === 'locked' && (
             <>
-              <div className="absolute -inset-4 bg-red-950/10 rounded-full blur-xl -z-10 pointer-events-none" />
+              <Glow kind="wide" rgb="69,10,10" alpha={0.1} />
             </>
           )}
 
           {/* Completed Specific Elements */}
           {state === 'completed' && (
             <>
-              <div className="absolute -inset-4 bg-red-500/10 rounded-full blur-xl -z-10 pointer-events-none shadow-[0_0_12px_rgba(239,68,68,0.2)]" />
+              <Glow kind="wide" rgb="239,68,68" alpha={0.1} />
             </>
           )}
 
           {/* Base Container Button Structure with 3D physical checkpoint style */}
-          <div className="absolute inset-x-0 bottom-0 h-full rounded-full bg-stone-950/60 translate-y-[6px] blur-[1px] -z-20 pointer-events-none" />
+          <div className="absolute inset-x-0 bottom-0 h-full rounded-full bg-stone-950/60 translate-y-[6px] -z-20 pointer-events-none" />
           <div className={`absolute inset-0 rounded-full translate-y-[5px] -z-10 transition-colors duration-300 ${
             state === 'completed'
               ? 'bg-emerald-600'
@@ -729,11 +693,11 @@ const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
                   : 'border-stone-850 bg-gradient-to-tr from-stone-900 via-stone-850 to-stone-900 text-stone-600 shadow-[inset_0_2px_4px_rgba(0,0,0,0.4)]'
             }`}
           >
-            {state === 'active' && (
+            {state === 'active' && animated && (
               <div 
-                className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-red-400/20 to-transparent -skew-x-25 pointer-events-none"
+                className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-red-400/20 to-transparent pointer-events-none"
                 style={{
-                  animation: 'env-shimmer-sweep 4.5s ease-in-out infinite'
+                  animation: 'env-shimmer-slide 4.5s ease-in-out infinite backwards'
                 }}
               />
             )}
@@ -749,13 +713,11 @@ const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
           ----------------------------------------------------------------- */}
       {actualBiomeIdx === 4 && (
         <motion.div
-          onHoverStart={() => setIsHovered(true)}
-          onHoverEnd={() => setIsHovered(false)}
           onTap={handlePress}
           onClick={handlePress}
           className={`relative rounded-full flex items-center justify-center ${sizeClasses[size]}`}
           style={{
-            animation: state === 'active' ? 'cosmic-breathe 4s ease-in-out infinite' : 'none'
+            animation: state === 'active' && animated ? 'cosmic-breathe 4s ease-in-out infinite' : 'none'
           }}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.96 }}
@@ -765,31 +727,33 @@ const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
             <>
               <div 
                 className="absolute -inset-4 rounded-full border border-purple-400/30 border-dashed pointer-events-none"
-                style={{ animation: 'cosmic-halo-rotate 16s linear infinite' }}
+                style={{ animation: run('cosmic-halo-rotate 16s linear infinite') }}
               />
               <div 
                 className="absolute -inset-5 rounded-full border border-cyan-400/15 pointer-events-none"
-                style={{ animation: 'env-rotate-counter 24s linear infinite' }}
+                style={{ animation: run('env-rotate-counter 24s linear infinite') }}
               />
-              <div className="absolute -inset-8 bg-purple-500/20 rounded-full blur-2xl -z-10 pointer-events-none" />
+              <Glow kind="halo" rgb="168,85,247" alpha={0.2} />
               {/* Orbiting sparkles */}
-              <div className="absolute inset-0 pointer-events-none">
-                <div 
-                  className="absolute w-1.5 h-1.5 bg-cyan-300 rounded-full blur-[0.5px]" 
-                  style={{ animation: 'cosmic-orbit-1 6s linear infinite' }} 
-                />
-                <div 
-                  className="absolute w-1 h-1 bg-purple-300 rounded-full blur-[0.5px]" 
-                  style={{ animation: 'cosmic-orbit-2 8s linear infinite' }} 
-                />
-              </div>
+              {animated && (
+                <div className="absolute inset-0 pointer-events-none">
+                  <div 
+                    className="absolute w-1.5 h-1.5 bg-cyan-300 rounded-full blur-[0.5px]" 
+                    style={{ animation: 'cosmic-orbit-1 6s linear infinite' }} 
+                  />
+                  <div 
+                    className="absolute w-1 h-1 bg-purple-300 rounded-full blur-[0.5px]" 
+                    style={{ animation: 'cosmic-orbit-2 8s linear infinite' }} 
+                  />
+                </div>
+              )}
             </>
           )}
 
           {/* Locked Specific Elements */}
           {state === 'locked' && (
             <>
-              <div className="absolute -inset-4 bg-indigo-500/10 rounded-full blur-xl -z-10 pointer-events-none" />
+              <Glow kind="wide" rgb="99,102,241" alpha={0.1} />
             </>
           )}
 
@@ -797,15 +761,15 @@ const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
           {state === 'completed' && (
             <>
               <div className="absolute -inset-2.5 rounded-full border border-purple-400/20 pointer-events-none" />
-              <div className="absolute -inset-4 bg-purple-500/10 rounded-full blur-xl -z-10 pointer-events-none shadow-[0_0_16px_rgba(168,85,247,0.35)]" />
-              <div className="absolute -top-1.5 -right-1.5 z-20 pointer-events-none" style={{ animation: 'cosmic-sparkle 7s ease-in-out infinite' }}>
+              <Glow kind="wide" rgb="168,85,247" alpha={0.1} />
+              <div className="absolute -top-1.5 -right-1.5 z-20 pointer-events-none" style={{ animation: run('cosmic-sparkle 7s ease-in-out infinite') }}>
                 <Sparkles className="w-4 h-4 text-purple-300" />
               </div>
             </>
           )}
 
           {/* Base Container Button Structure with 3D physical checkpoint style */}
-          <div className="absolute inset-x-0 bottom-0 h-full rounded-full bg-indigo-950/50 translate-y-[6px] blur-[1px] -z-20 pointer-events-none" />
+          <div className="absolute inset-x-0 bottom-0 h-full rounded-full bg-indigo-950/50 translate-y-[6px] -z-20 pointer-events-none" />
           <div className={`absolute inset-0 rounded-full translate-y-[5px] -z-10 transition-colors duration-300 ${
             state === 'completed'
               ? 'bg-emerald-600'
@@ -823,11 +787,11 @@ const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
                   : 'border-indigo-900/50 bg-gradient-to-tr from-indigo-950/40 via-slate-900/40 to-indigo-950/30 text-indigo-500/40 shadow-[inset_0_2px_4px_rgba(0,0,0,0.25)]'
             }`}
           >
-            {state === 'active' && (
+            {state === 'active' && animated && (
               <div 
-                className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-25 pointer-events-none"
+                className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none"
                 style={{
-                  animation: 'env-shimmer-sweep 4.5s ease-in-out infinite'
+                  animation: 'env-shimmer-slide 4.5s ease-in-out infinite backwards'
                 }}
               />
             )}
@@ -845,7 +809,7 @@ const EnvironmentLessonNode = memo(function EnvironmentLessonNode({
           animate={{ scale: 1 }}
           className="absolute -top-1 -right-1 z-30 w-6 h-6 bg-pink-500 rounded-full border-2 border-white flex items-center justify-center shadow-lg"
         >
-          <Bookmark size={11} className="text-white fill-current animate-pulse" />
+          <Bookmark size={11} className="text-white fill-current" />
         </motion.div>
       )}
 

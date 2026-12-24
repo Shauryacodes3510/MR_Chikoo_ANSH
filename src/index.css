@@ -139,8 +139,33 @@
   100% { transform: rotate(0deg); }
 }
 @keyframes env-breathe-slow {
-  0%, 100% { transform: scale(1); filter: brightness(1); }
-  50% { transform: scale(1.04); filter: brightness(1.08); }
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+/* The lesson buttons' shine. Slides with transform: moving `left` makes the page lay out again every frame. */
+@keyframes env-shimmer-slide {
+  0% { transform: translateX(-300%) skewX(-20deg); }
+  100% { transform: translateX(300%) skewX(-20deg); }
+}
+@keyframes cosmic-halo-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes cosmic-breathe {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.45)); }
+  50% { transform: scale(1.04); filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.75)); }
+}
+@keyframes cosmic-sparkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.7); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+@keyframes cosmic-orbit-1 {
+  0% { transform: rotate(0deg) translateX(36px) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(36px) rotate(-360deg); }
+}
+@keyframes cosmic-orbit-2 {
+  0% { transform: rotate(180deg) translateX(42px) rotate(-180deg); }
+  100% { transform: rotate(540deg) translateX(42px) rotate(-540deg); }
 }
 @keyframes env-shimmer-sweep {
   0% { left: -150%; }
