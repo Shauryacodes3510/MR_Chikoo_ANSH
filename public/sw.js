@@ -126,7 +126,8 @@ self.addEventListener('fetch', (event) => {
   // index.html pointing to JS bundles that no longer exist (blank page after deploy).
   if (event.request.mode === 'navigate') {
     event.respondWith(
-      fetch(event.request)
+      // 'no-cache': always check with the server, never open a page the browser kept from an earlier version.
+      fetch(event.request, { cache: 'no-cache' })
         .then((networkResponse) => {
           if (networkResponse && networkResponse.status === 200) {
             const copy = networkResponse.clone();

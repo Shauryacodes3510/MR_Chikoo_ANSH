@@ -5456,6 +5456,9 @@ Return your response as a JSON object with a single "messages" field which is an
         if (filePath.includes(`${path.sep}assets${path.sep}`)) {
           // Hashed assets in dist/assets can be safely cached immutably for 1 year
           res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+        } else if (filePath.endsWith('.html') || path.basename(filePath) === 'sw.js') {
+          // Asked for again on every open (a cheap 304 when unchanged): a kept page hides new versions of the app
+          res.setHeader('Cache-Control', 'no-cache');
         } else {
           res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=3600');
         }
@@ -5483,7 +5486,7 @@ Return your response as a JSON object with a single "messages" field which is an
         const template = fs.readFileSync(indexPath, 'utf-8');
         const finalHtml = injectSeoIntoHtml(template, seo);
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
-        res.setHeader('Cache-Control', seo.noindex ? 'no-store' : 'public, max-age=3600, stale-while-revalidate=86400');
+        res.setHeader('Cache-Control', seo.noindex ? 'no-store' : 'no-cache');
         return res.send(finalHtml);
       }
       res.sendFile(indexPath);

@@ -26,6 +26,7 @@ import ChikooEntryButton from './ChikooEntryButton';
 import { getUnitChikooImage } from '../lib/biomeImages';
 import { getUnitBackground, MAP_BASE_COLOR, type ChikooBand } from '../lib/unitBackgrounds';
 import { UnitBackgrounds, type UnitBox } from './map/UnitBackgrounds';
+import type { ButtonCopy } from './map/buttonCopies';
 import { useMapPictures } from './map/useMapPictures';
 import EnvironmentLessonNode from './EnvironmentLessonNode';
 import { getNodeOffsets, getNodeY, getPathD, getPathHeight, COMING_SOON_TEASER, DIVIDER_MARGIN, UNIT_GAP } from './map/mapLayout';
@@ -1183,6 +1184,31 @@ function ChikooHomescreen({
     });
   }, [modules, selectedWorldModules, computeInitialLayouts, mapWidth]);
 
+  // The same buttons as the units below, copied into the pictures so a fast fling never shows a bare path.
+  const picturedBoxes = useMemo<UnitBox[]>(() => {
+    const done = new Set(completedLessons);
+    const activeIdx = getActiveLessonIdx(selectedWorldModules.flatMap(m => m.lessons || []), completedLessons);
+    let startIdx = 0;
+    return unitBoxes.map(({ pathTop, ...box }, unit) => {
+      const mod = selectedWorldModules[unit];
+      const items = buildAutoPathNodes(mod);
+      const offsets = getNodeOffsets(items.length, mapWidth, { height: box.height, pathTop, bands: box.art.bands, clear: box.art.clear });
+      const buttons = items.flatMap<ButtonCopy>((item, slot) => {
+        const at = { biome: unit, x: offsets[slot], y: pathTop + getNodeY(slot) };
+        if (item.kind !== 'lesson') {
+          const s = getAutoNodeState(item, done);
+          return [{ ...at, kind: item.kind, state: s === 'done' ? 'done' : s === 'unlocked' || unlockAll ? 'open' : 'locked' }];
+        }
+        if (item.lesson.isChest) return []; // its picture comes from the admin panel
+        const isDone = done.has(item.lesson.id);
+        const isLocked = !unlockAll && !isDone && startIdx + item.lessonIdx > activeIdx;
+        return [{ ...at, kind: item.lesson.isChallenge ? 'lessonChallenge' : 'lesson', state: isDone ? 'done' : isLocked ? 'locked' : 'open' }];
+      });
+      startIdx += mod?.lessons?.length || 0;
+      return { ...box, buttons };
+    });
+  }, [unitBoxes, selectedWorldModules, completedLessons, mapWidth, unlockAll]);
+
   const activeUnitIdx = useMemo(() => {
     const flat = selectedWorldModules.flatMap((m, unit) => (m.lessons || []).map(l => ({ ...l, unit })));
     return flat[getActiveLessonIdx(flat, completedLessons)]?.unit ?? 0;
@@ -1528,7 +1554,7 @@ function ChikooHomescreen({
           {/* Independent solid world backdrop layer: ensures 100% identical artwork in both light & dark themes */}
           <div className="absolute inset-0 pointer-events-none -z-10" style={{ backgroundColor: MAP_BASE_COLOR }} />
           <div ref={bgContainerRef} className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden">
-            <UnitBackgrounds boxes={unitBoxes} />
+            <UnitBackgrounds boxes={picturedBoxes} />
           </div>
 
           {/* Dynamic Learning Path Section - Given More Breathing Room */}

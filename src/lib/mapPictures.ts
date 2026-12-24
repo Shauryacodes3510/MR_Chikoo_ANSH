@@ -11,6 +11,7 @@ const pending = new Map<string, Promise<void>>();
 const listeners = new Set<() => void>();
 
 export const isMapPictureReady = (src: string): boolean => ready.has(src);
+export const getMapPicture = (src: string): HTMLImageElement | undefined => ready.get(src);
 
 export function onMapPictureReady(listener: () => void): () => void {
   listeners.add(listener);
