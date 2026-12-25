@@ -1,6 +1,6 @@
 import { createContext, useContext, useMemo, useState, ReactNode } from 'react';
 
-type ViewType = 'home' | 'leaderboard' | 'quests' | 'profile' | 'challenges' | 'practice' | 'rewards_store' | 'knowledge-arena' | 'arena';
+type ViewType = 'home' | 'leaderboard' | 'quests' | 'profile' | 'challenges' | 'practice' | 'rewards_store' | 'knowledge-arena' | 'arena' | 'planner';
 
 interface NavigationContextType {
   view: ViewType;

@@ -13,8 +13,12 @@
     "build:api": "esbuild server.vercel.ts --bundle --platform=node --packages=external --format=esm --outfile=api/index.js"
   },
   "dependencies": {
+    "@fontsource/baloo-2": "^6.0.0",
     "@fontsource/dancing-script": "^5.3.0",
+    "@fontsource/kalam": "^6.0.0",
     "@fontsource/nunito": "^5.3.0",
+    "@fontsource/rozha-one": "^6.0.0",
+    "@fontsource/yatra-one": "^6.0.0",
     "@google/genai": "^2.32.0",
     "@supabase/supabase-js": "^2.108.2",
     "@tailwindcss/vite": "^4.1.14",

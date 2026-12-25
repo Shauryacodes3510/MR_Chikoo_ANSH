@@ -4,6 +4,7 @@ import LandingHero from "@/components/landing/LandingHero";
 import HowToPlay from "@/components/landing/HowToPlay";
 import InsideTheGame from "@/components/landing/InsideTheGame";
 import TryQuestion from "@/components/landing/TryQuestion";
+import PlannerSection from "@/components/landing/PlannerSection";
 import LandingFAQ from "@/components/landing/LandingFAQ";
 import ReadyToPlay from "@/components/landing/ReadyToPlay";
 import LandingFooter from "@/components/landing/LandingFooter";
@@ -61,6 +62,7 @@ export default function Home() {
       <HowToPlay />
       <InsideTheGame />
       <TryQuestion />
+      <PlannerSection />
       <LandingFAQ />
       <ReadyToPlay />
       <LandingFooter />

@@ -72,21 +72,24 @@ export interface DeletionStep {
 export async function deleteUserAccount(client: any, userId: string, email: string): Promise<{ ok: boolean; steps: DeletionStep[] }> {
   const steps: DeletionStep[] = [];
 
-  // 1. Certificate / profile photo in Storage: avatars/<uid>/...
-  try {
-    const bucket = client.storage.from('avatars');
-    const { data: files, error: listErr } = await bucket.list(userId, { limit: 100 });
-    if (listErr && !String(listErr.message || '').toLowerCase().includes('not found')) {
-      steps.push({ step: 'storage:list', ok: false, error: listErr.message });
-    } else if (Array.isArray(files) && files.length > 0) {
-      const paths = files.map((f: any) => `${userId}/${f.name}`);
-      const { error: rmErr } = await bucket.remove(paths);
-      steps.push({ step: 'storage:remove', ok: !rmErr, error: rmErr?.message });
-    } else {
-      steps.push({ step: 'storage', ok: true });
+  // 1. Files in Storage: avatars/<uid>/... (certificate / profile photo) and planner-photos/<uid>/... (planner goals)
+  for (const name of ['avatars', 'planner-photos']) {
+    const label = name === 'avatars' ? 'storage' : `storage:${name}`;
+    try {
+      const bucket = client.storage.from(name);
+      const { data: files, error: listErr } = await bucket.list(userId, { limit: 100 });
+      if (listErr && !String(listErr.message || '').toLowerCase().includes('not found')) {
+        steps.push({ step: `${label}:list`, ok: false, error: listErr.message });
+      } else if (Array.isArray(files) && files.length > 0) {
+        const paths = files.map((f: any) => `${userId}/${f.name}`);
+        const { error: rmErr } = await bucket.remove(paths);
+        steps.push({ step: `${label}:remove`, ok: !rmErr, error: rmErr?.message });
+      } else {
+        steps.push({ step: label, ok: true });
+      }
+    } catch (err: any) {
+      steps.push({ step: label, ok: false, error: err?.message || String(err) });
     }
-  } catch (err: any) {
-    steps.push({ step: 'storage', ok: false, error: err?.message || String(err) });
   }
 
   // 2. Rows without a cascade

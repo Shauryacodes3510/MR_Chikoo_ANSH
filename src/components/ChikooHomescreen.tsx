@@ -10,7 +10,8 @@ import EnvironmentalLockedCard from './EnvironmentalLockedCard';
 import AutoRevisionPathNode from './AutoRevisionPathNode';
 import { buildAutoPathNodes, getAutoNodeState } from '../lib/autoRevisionNodes';
 import { DAILY_CHALLENGES, getRequiredWorld1DailyChallenges } from '../lib/dailyChallenges';
-import { NotebookPen, Bookmark, Check, X, Star, Zap, Award, Sparkles, Trophy, ChevronRight, HelpCircle, Play, ArrowLeft, ArrowRight, ChevronDown, ChevronUp, Flame, User, Plus } from 'lucide-react';
+import { NotebookPen, Bookmark, Check, X, Star, Zap, Award, Sparkles, Trophy, ChevronRight, HelpCircle, Play, ArrowLeft, ArrowRight, ChevronDown, ChevronUp, Flame, User, Plus, Target } from 'lucide-react';
+import { PLANNER_ENABLED } from '../lib/features';
 import { AVATARS } from '../constants';
 import ConfettiEffect from './ConfettiEffect';
 import SpaceQuestsList from './SpaceQuestsList';
@@ -739,7 +740,7 @@ interface ChikooHomescreenProps {
   onToggleBookmark: (lessonId: string) => void;
   onLessonSelect: (lessonId: string) => void;
   currentLessonId?: string;
-  setView: (view: 'home' | 'leaderboard' | 'quests' | 'profile' | 'challenges' | 'practice' | 'rewards_store') => void;
+  setView: (view: 'home' | 'leaderboard' | 'quests' | 'profile' | 'challenges' | 'practice' | 'rewards_store' | 'planner') => void;
   modules: Module[];
   isAdmin?: boolean;
   /** App admins: every world, unit and lesson is open. */
@@ -1512,6 +1513,19 @@ function ChikooHomescreen({
         </div>
           );
         })()}
+        {(PLANNER_ENABLED || isAdmin) && (
+          <button
+            type="button"
+            onClick={() => {
+              soundManager.play('click');
+              setView('planner');
+            }}
+            className="pointer-events-auto mt-2 mr-3 self-end h-11 pl-3 pr-4 rounded-2xl bg-[#8B35E8] text-white font-display font-black text-sm flex items-center gap-2 shadow-[0_4px_0_#6420ad] active:translate-y-[3px] active:shadow-none transition-transform"
+          >
+            <Target size={20} strokeWidth={2.6} aria-hidden />
+            {t('My 2027')}
+          </button>
+        )}
       </div>
 
       <div className="px-4 pt-2 flex justify-end empty:hidden">

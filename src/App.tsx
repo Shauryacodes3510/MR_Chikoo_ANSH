@@ -58,6 +58,7 @@ const CertificatePaywallScreen = lazy(() => import('./components/certificate/Cer
 const InvitePage = lazy(() => import('./features/invite/InvitePage'));
 const StaffDashboardPage = lazy(() => import('./features/hierarchy/StaffDashboardPage'));
 const ChikooTalkPage = lazy(() => import('./components/ChikooTalkPage'));
+const PlannerApp = lazy(() => import('./features/planner/PlannerApp'));
 const ShowcasePage = lazy(() => import('./features/showcase/ShowcasePage'));
 import { inviteTokenFromPath, readPendingInviteToken } from './features/invite/pendingInvite';
 // Desktop side panels are hidden below `lg` (the phone column), so load them only on wide screens.
@@ -605,14 +606,24 @@ function AppContent() {
   // open the profile, where the "Unlock Verified Certificate · ₹9" button is.
   // The ref keeps the student on mrchikoo.com (no hand-off to learn) while they pay.
   const stayOnMainForCertificateRef = useRef(false);
+  // Same for the planner's offer, off sale for now (/app?open=planner-offer): stays here until the student leaves the planner.
+  const stayOnMainForPlannerRef = useRef(false);
+  const [plannerOfferOpen, setPlannerOfferOpen] = useState(false);
   useEffect(() => {
     if (isRestoringSession || !sessionUser) return;
     try {
       const params = new URLSearchParams(window.location.search);
-      if (params.get('open') !== 'certificate') return;
+      const open = params.get('open');
+      if (open !== 'certificate' && open !== 'planner-offer') return;
       params.delete('open');
       const qs = params.toString();
       window.history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}`);
+      if (open === 'planner-offer') {
+        stayOnMainForPlannerRef.current = true;
+        setPlannerOfferOpen(true);
+        setView('planner');
+        return;
+      }
       stayOnMainForCertificateRef.current = true;
       setView('profile');
     } catch {
@@ -3498,6 +3509,19 @@ function AppContent() {
             )}
           </motion.div>
         );
+      case 'planner':
+        return (
+          <div key="planner-view" className="h-full">
+            <PlannerApp
+              initialOffer={plannerOfferOpen}
+              onExit={() => {
+                stayOnMainForPlannerRef.current = false;
+                setPlannerOfferOpen(false);
+                setView('home');
+              }}
+            />
+          </div>
+        );
       default:
         return <div key="coming-soon-view" className="pt-24 text-center text-gray-400 font-display font-bold">Coming Soon!</div>;
     }
@@ -3582,7 +3606,8 @@ function AppContent() {
       // localStorage, so a local-only marker here would get the student bounced straight back.
       if (!isOnboardingConfirmedOnServer) return;
       if (showAITest || showWelcomeCinematic) return; // test / certificate step still open
-      if (params.get('open') === 'certificate') return;
+      if (params.get('open') === 'certificate' || params.get('open') === 'planner-offer') return;
+      if (stayOnMainForPlannerRef.current) return; // paying for the planner here
       if (stayOnMainForCertificateRef.current && view === 'profile') return; // paying for the certificate here
       if (!hasStoredAuthSession()) return;
       goToLearnApp();
@@ -3928,6 +3953,8 @@ function AppContent() {
       !showAITest &&
       !showWelcomeCinematic &&
       new URLSearchParams(window.location.search).get('open') !== 'certificate' &&
+      new URLSearchParams(window.location.search).get('open') !== 'planner-offer' &&
+      !stayOnMainForPlannerRef.current &&
       !(stayOnMainForCertificateRef.current && view === 'profile') &&
       hasStoredAuthSession();
     if (isHandingOffToLearnApp) {
@@ -4159,7 +4186,7 @@ function AppContent() {
             </motion.div>
           )}
         </AnimatePresence>
-        {isDbAdmin && view !== 'home' && (
+        {isDbAdmin && view !== 'home' && view !== 'planner' && (
           <button
             onClick={() => {
               soundManager.play('complete');
@@ -4171,7 +4198,7 @@ function AppContent() {
             Creator Mode
           </button>
         )}
-        {!isInBattleRecap && !activeLesson && !isPracticeActivityActive && !activeCelebration && !isQuestDetailsOpen && view !== 'arena' && view !== 'knowledge-arena' && view !== 'profile' && (view as string) !== 'rewards_store' && (view as string) !== 'rewards' && (() => {
+        {!isInBattleRecap && !activeLesson && !isPracticeActivityActive && !activeCelebration && !isQuestDetailsOpen && view !== 'arena' && view !== 'knowledge-arena' && view !== 'profile' && view !== 'planner' && (view as string) !== 'rewards_store' && (view as string) !== 'rewards' && (() => {
           const activeRank = getRankFromTrophies(trophies);
           return (
             <Header 
@@ -4369,7 +4396,7 @@ function AppContent() {
 
         {/* Standard Bottom Navigation Bar (Mobile / Tablet Only) */}
         <div style={{ bottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))' }} className={`fixed left-4 right-4 sm:left-auto sm:right-auto sm:w-[360px] sm:mx-auto z-[399] transition-all duration-300 ${
-          isInBattleRecap || activeLesson || isPracticeActivityActive || activeCelebration || isQuestDetailsOpen || ((view === 'arena' || view === 'knowledge-arena' || view === 'practice') && arenaInMatch) ? 'translate-y-20 opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'
+          isInBattleRecap || activeLesson || isPracticeActivityActive || activeCelebration || isQuestDetailsOpen || view === 'planner' || ((view === 'arena' || view === 'knowledge-arena' || view === 'practice') && arenaInMatch) ? 'translate-y-20 opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'
         } pointer-events-none lg:hidden`}>
           {(() => {
             const isRewardsView = (view as string) === 'rewards_store' || (view as string) === 'rewards';

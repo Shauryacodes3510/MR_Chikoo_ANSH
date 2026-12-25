@@ -51,7 +51,7 @@ export default function PrivacyPolicyPage({ onLaunchApp }: PrivacyPolicyPageProp
             At Chikoo, we are committed to providing a safe, transparent, and educational environment for students and learners. This Privacy Policy details how we collect, store, protect, and handle your data.
           </p>
           <div className="mt-4 text-xs text-slate-500 font-mono">
-            Last updated: December 9, 2026 • Version 1.3
+            Last updated: December 26, 2026 • Version 1.4
           </div>
         </div>
 
@@ -73,6 +73,8 @@ export default function PrivacyPolicyPage({ onLaunchApp }: PrivacyPolicyPageProp
               <li><strong className="text-white">Purchases:</strong> for the paid certificate we store an order record (amount, status, date and the payment reference). In the Android app the payment is handled by Google Play; on the website by Razorpay. We never see or store your card, UPI or bank details.</li>
               <li><strong className="text-white">AI tutor chat:</strong> the questions you type to Chikoo's AI tutor and the answers. These messages are sent to Google's Gemini API to create the answer. We do not save the chat on our servers.</li>
               <li><strong className="text-white">AI voice tutor (/chikoo):</strong> when you use the optional voice tutor (<code className="text-sky-300">/chikoo</code>), microphone audio is transmitted securely to Google Gemini for real-time speech understanding and spoken response generation. Raw audio is processed ephemerally and discarded immediately after each turn (not stored on MR Chikoo servers), and voice transcripts are not persisted by default.</li>
+              <li><strong className="text-white">Planner:</strong> if you use the planner, we store your goals, your answers about them (level, minutes a day, days and what you have tried), your roadmap and tasks, and any goal photo you add. Goal photos are private. To adjust the plan and choose weekly tasks, the goal and these answers are sent to Google's Gemini API, without your name, email, photo or user ID. An AI-made plan can be wrong, so check it with an adult when needed.</li>
+              <li><strong className="text-white">Planner group (only if you join):</strong> other members can see your display name, profile picture, goals and main step, board, streak, this week's tasks planned and done, rank and finished steps. They never see your email, phone, school, class, age or answers. Goals marked "Only me" stay hidden, and leaving the group hides your profile. If someone reports a profile, we store the report and our team reviews it.</li>
               <li><strong className="text-white">AI reports:</strong> if you report an AI answer, we store the answer, the question you asked, the reason you picked and any note you add, linked to your account.</li>
               <li><strong className="text-white">School and free test (run by our team):</strong> when our team runs a Chikoo test at a school, we store the student's name, class, school name, a parent's WhatsApp number, the score and whether the parent agreed.</li>
               <li><strong className="text-white">School accounts:</strong> if a school adds you, your school and class are linked to your profile.</li>
@@ -121,7 +123,7 @@ export default function PrivacyPolicyPage({ onLaunchApp }: PrivacyPolicyPageProp
             <p className="mb-4">We share data only with the service providers we need to run Chikoo:</p>
             <ul className="list-disc pl-6 space-y-2 text-slate-300">
               <li><strong className="text-white">Supabase:</strong> stores the database, photos and login accounts.</li>
-              <li><strong className="text-white">Google (Gemini API):</strong> receives the messages you type in the AI tutor chat, with the lesson title, to generate answers. When you use the optional <code className="text-sky-300">/chikoo</code> voice tutor, microphone audio is also transmitted securely to Google Gemini for real-time speech understanding and spoken response generation; raw audio is processed ephemerally and discarded immediately after the turn (not stored on MR Chikoo servers), and voice transcripts are not persisted by default. We do not add your name or email to these requests, but anything you type or say yourself is sent.</li>
+              <li><strong className="text-white">Google (Gemini API):</strong> receives the messages you type in the AI tutor chat, with the lesson title, to generate answers. For the planner it receives your goal and your answers about it. When you use the optional <code className="text-sky-300">/chikoo</code> voice tutor, microphone audio is also transmitted securely to Google Gemini for real-time speech understanding and spoken response generation; raw audio is processed ephemerally and discarded immediately after the turn (not stored on MR Chikoo servers), and voice transcripts are not persisted by default. We do not add your name or email to these requests, but anything you type or say yourself is sent.</li>
               <li><strong className="text-white">Google (sign-in, website only):</strong> if you choose "Continue with Google" on the website.</li>
               <li><strong className="text-white">Google Play:</strong> processes certificate purchases in the Android app.</li>
               <li><strong className="text-white">Razorpay:</strong> processes certificate payments on the website and receives your email for the payment receipt.</li>
@@ -139,7 +141,7 @@ export default function PrivacyPolicyPage({ onLaunchApp }: PrivacyPolicyPageProp
               Data sent between your device and Chikoo is encrypted in transit (HTTPS).
             </p>
             <p className="mb-3">
-              We keep your account data and learning records while your account is active. When you delete your account, we delete your profile, progress, certificate, photo, purchase records stored by us and AI reports. Google Play and Razorpay keep their own payment records under their own policies.
+              We keep your account data and learning records while your account is active. When you delete your account, we delete your profile, progress, certificate, photo, planner, purchase records stored by us and AI reports. Google Play and Razorpay keep their own payment records under their own policies.
             </p>
           </section>
 

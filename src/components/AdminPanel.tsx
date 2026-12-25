@@ -30,6 +30,7 @@ import StudentIntelligence from '../features/admin/components/StudentIntelligenc
 import SchoolsManagement from '../features/admin/components/SchoolsManagement';
 import { HierarchyExplorer } from '../features/admin/hierarchy';
 import SchoolTestsPanel from '../features/admin/components/SchoolTestsPanel';
+import PlannerReportsPanel from '../features/admin/components/PlannerReportsPanel';
 import { OutlineMap, MobileStudioNav, CurriculumStudio, useCurriculumStudio, useScreenForm } from '../features/admin/curriculum';
 import { CopilotPanel } from '../features/admin/curriculum/copilot';
 import { 
@@ -2025,7 +2026,7 @@ export default function AdminPanel({ onClose, currentUserEmail, isDbAdmin, onPro
   };
   
   // Tab within the workspace
-  const [activeTab, setActiveTab] = useState<'manage' | 'worlds' | 'lessons' | 'modules' | 'challenges' | 'curriculum-json' | 'ai-generator' | 'ai-copilot' | 'practice-arena' | 'celebrations' | 'users-list' | 'rewards-manager' | 'student-intelligence' | 'organizations' | 'schools' | 'school-tests' | 'bulk-narrations' | 'explanation-audio-manager'>('manage');
+  const [activeTab, setActiveTab] = useState<'manage' | 'worlds' | 'lessons' | 'modules' | 'challenges' | 'curriculum-json' | 'ai-generator' | 'ai-copilot' | 'practice-arena' | 'celebrations' | 'users-list' | 'rewards-manager' | 'student-intelligence' | 'organizations' | 'schools' | 'school-tests' | 'planner-reports' | 'bulk-narrations' | 'explanation-audio-manager'>('manage');
   const [mobileNavTab, setMobileNavTab] = useState<'home' | 'lessons' | 'create' | 'analytics' | 'settings'>('home');
   const [screenEditorTab, setScreenEditorTab] = useState<'content' | 'config' | 'mascot' | 'simulator'>('content');
   const [showMobileProfileDrawer, setShowMobileProfileDrawer] = useState(false);
@@ -4546,7 +4547,7 @@ export default function AdminPanel({ onClose, currentUserEmail, isDbAdmin, onPro
               {mobileNavTab === 'home' && 'Chikoo Studio'}
               {mobileNavTab === 'lessons' && (selectedLessonId ? (currentSelectedLessonObj?.title || 'Lesson Editor') : (selectedModuleId ? (currentSelectedModuleObj?.title || 'Unit View') : 'Curriculum Studio'))}
               {mobileNavTab === 'create' && (activeTab === 'ai-copilot' ? 'AI Copilot' : 'AI Co-Creator')}
-              {mobileNavTab === 'analytics' && (activeTab === 'student-intelligence' ? 'Intelligence Hub' : activeTab === 'organizations' ? 'Organizations' : activeTab === 'schools' ? 'Schools Hub' : activeTab === 'school-tests' ? 'School Tests' : 'Student Accounts')}
+              {mobileNavTab === 'analytics' && (activeTab === 'student-intelligence' ? 'Intelligence Hub' : activeTab === 'organizations' ? 'Organizations' : activeTab === 'schools' ? 'Schools Hub' : activeTab === 'school-tests' ? 'School Tests' : activeTab === 'planner-reports' ? 'Planner Reports' : 'Student Accounts')}
               {mobileNavTab === 'settings' && (activeTab === 'practice-arena' ? 'Practice Arena' : activeTab === 'celebrations' ? 'Celebration Center' : activeTab === 'curriculum-json' ? 'Curriculum JSON' : 'Rewards Store')}
             </h1>
           </div>
@@ -4802,6 +4803,22 @@ export default function AdminPanel({ onClose, currentUserEmail, isDbAdmin, onPro
             >
               <Building2 size={16} className={activeTab === 'school-tests' ? 'text-indigo-600' : 'text-slate-400'} />
               <span className="truncate flex-1 text-left">School Tests</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                soundManager.play('click');
+                setActiveTab('planner-reports');
+              }}
+              className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-bold transition-all ${
+                activeTab === 'planner-reports'
+                  ? 'bg-indigo-50 text-indigo-700 font-extrabold shadow-3xs'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+              }`}
+            >
+              <AlertCircle size={16} className={activeTab === 'planner-reports' ? 'text-indigo-600' : 'text-slate-400'} />
+              <span className="truncate flex-1 text-left">Planner Reports</span>
             </button>
           </div>
 
@@ -5180,6 +5197,21 @@ export default function AdminPanel({ onClose, currentUserEmail, isDbAdmin, onPro
                 >
                   <Building2 size={13} />
                   <span>School Tests</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundManager.play('click');
+                    setActiveTab('planner-reports');
+                    setMobileViewMode('editor');
+                  }}
+                  className={`px-3 py-1.5 text-xs font-bold rounded-xl transition-all whitespace-nowrap shrink-0 flex items-center gap-1 ${
+                    activeTab === 'planner-reports' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-700 hover:text-slate-950'
+                  }`}
+                >
+                  <AlertCircle size={13} />
+                  <span>Planner Reports</span>
                 </button>
               </div>
             )}
@@ -5696,6 +5728,14 @@ export default function AdminPanel({ onClose, currentUserEmail, isDbAdmin, onPro
             <div className="space-y-6 animate-fade-in animate-duration-200">
               <SchoolTestsPanel
                 onNotification={(msg, type) => triggerNotification(msg, type === 'error' ? 'error' : 'success')}
+              />
+            </div>
+          )}
+
+          {activeTab === 'planner-reports' && (
+            <div className="space-y-6 animate-fade-in animate-duration-200">
+              <PlannerReportsPanel
+                onNotification={(msg, type) => triggerNotification(msg, type)}
               />
             </div>
           )}
@@ -7630,7 +7670,7 @@ export default function AdminPanel({ onClose, currentUserEmail, isDbAdmin, onPro
             type="button"
             onClick={() => {
               setMobileNavTab('analytics');
-              if (activeTab !== 'student-intelligence' && activeTab !== 'users-list' && activeTab !== 'schools' && activeTab !== 'school-tests') {
+              if (activeTab !== 'student-intelligence' && activeTab !== 'users-list' && activeTab !== 'schools' && activeTab !== 'school-tests' && activeTab !== 'planner-reports') {
                 setActiveTab('student-intelligence');
               }
               setMobileViewMode('editor');

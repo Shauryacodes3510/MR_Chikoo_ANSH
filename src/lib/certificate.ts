@@ -237,7 +237,7 @@ export interface PaymentResult {
 
 const RAZORPAY_SCRIPT = 'https://checkout.razorpay.com/v1/checkout.js';
 
-function loadRazorpayScript(): Promise<boolean> {
+export function loadRazorpayScript(): Promise<boolean> {
   return new Promise((resolve) => {
     if (typeof window === 'undefined') return resolve(false);
     if ((window as any).Razorpay) return resolve(true);
@@ -254,7 +254,7 @@ function loadRazorpayScript(): Promise<boolean> {
   });
 }
 
-async function getAccessToken(): Promise<string | null> {
+export async function getAccessToken(): Promise<string | null> {
   if (!isSupabaseConfigured || !supabase) return null;
   try {
     const { data: { session } } = await supabase.auth.getSession();

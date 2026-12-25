@@ -4,6 +4,7 @@ import { registerGooglePlayRoutes } from "./server_google_play";
 import { registerAccountRoutes } from "./server_account";
 import { registerInvitationRoutes } from "./server_invitations";
 import { registerW2Routes } from "./server_w2";
+import { registerPlannerRoutes } from "./server_planner";
 import crypto from "crypto";
 import path from "path";
 import fs from "fs";
@@ -482,6 +483,9 @@ async function startServer() {
 
   // World 2: AI prompt rating + Lesson 1.8 published projects (/p/:slug, showcase, admin review; see server_w2.ts)
   registerW2Routes(app, checkAiRateLimitAndAuth, { getSupabase: getSupabaseServer, isAdmin, ipHash: getNormalizedIpHash });
+
+  // Mr.Chikoo Planner (see server_planner.ts, docs/CHIKOO_PLANNER.md)
+  registerPlannerRoutes(app, { getSupabase: getSupabaseServer, isAdmin });
 
   // Admin route protection middleware
   app.use("/api/admin", async (req, res, next) => {

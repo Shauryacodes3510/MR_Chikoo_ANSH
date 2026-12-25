@@ -166,6 +166,7 @@ export const NARRATION_LANGUAGES: { code: NarrationLanguage; name: string; nativ
 export const CORE_UI_DICTIONARY: Record<string, Record<string, string>> = {
   en: {},
   hi: {
+    "My 2027": "मेरा 2027",
     "Home": "होम",
     "Practice": "अभ्यास",
     "Quests": "मिशन",
@@ -237,6 +238,7 @@ export const CORE_UI_DICTIONARY: Record<string, Record<string, string>> = {
     "Back": "वापस"
   },
   mr: {
+    "My 2027": "माझं 2027",
     "Home": "होम",
     "Practice": "सराव",
     "Quests": "मोहीम",

@@ -36,11 +36,11 @@
   "redirects": [
     {
       "source": "/",
-      "destination": "https://learn.mrchikoo.com/",
+      "destination": "/app",
       "permanent": false
     },
     {
-      "source": "/:path*",
+      "source": "/((?!app$|login$|signup$|api/|.*\\.).+)",
       "destination": "https://learn.mrchikoo.com/",
       "permanent": false
     }
