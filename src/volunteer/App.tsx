@@ -9,6 +9,7 @@ import Home from './screens/Home';
 import History from './screens/History';
 import Ranks from './screens/Ranks';
 import Profile from './screens/Profile';
+import Details from './screens/Details';
 import DailyTarget from './screens/DailyTarget';
 import Collect from './screens/Collect';
 import Qr from './screens/Qr';
@@ -49,9 +50,11 @@ const TABS = [['/', 'Home', House], ['/history', 'History', Clock3], ['/ranks', 
 
 function Screens() {
   const { pathname } = useLocation();
-  const { toastText } = useApp();
+  const { toastText, data } = useApp();
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
   if (pathname.startsWith('/admin')) return <Suspense fallback={<Skeleton className="m-6 h-96" />}><Admin /></Suspense>;
+  // null = the database has no number for this volunteer yet
+  if (data?.me.role === 'volunteer' && data.me.phone === null) return <Phone><Details /></Phone>;
   const tab = TABS.some(([to]) => to === pathname);
   return (
     <Phone>

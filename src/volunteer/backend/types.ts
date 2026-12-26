@@ -7,7 +7,7 @@ export interface Donation {
 }
 export interface Achievement { code: string; title: string; unlocked: boolean }
 export interface Dashboard {
-  me: { id: string; code: string; name: string; avatar_url: string | null; role: 'volunteer' | 'admin' };
+  me: { id: string; code: string; name: string; avatar_url: string | null; role: 'volunteer' | 'admin'; email: string; phone: string | null };
   campaign: { id: string; name: string; status: 'active' | 'paused' | 'ended'; target_paise: number; raised_paise: number };
   today: { date: string; raised_paise: number; target_paise: number | null };
   totals: { raised_paise: number; count: number };
@@ -58,13 +58,14 @@ const TEXT: Record<string, string> = {
   signed_out: 'Please sign in again.',
   bad_login: 'Wrong email or password. Please try again.',
   google_failed: 'Google sign-in did not work. Please try again, or use email and password.',
-  not_volunteer: 'This account is not an approved volunteer. Please contact your coordinator.',
+  not_volunteer: 'This account is not active. Please contact the Mr Chikoo team.',
   not_admin: 'Only administrators can do this.',
   campaign_paused: 'The campaign is paused right now. Please try again later.',
   in_progress: 'Your QR code is being created. Please wait a moment.',
   too_many: 'Too many attempts. Please wait a few minutes.',
   bad_amount: 'Please enter a whole amount from ₹1 to ₹1,00,000.',
   bad_phone: 'Please enter a 10-digit Indian mobile number, or leave it empty.',
+  phone_needed: 'Please enter your 10-digit mobile number.',
   payments_off: 'UPI collection is not switched on yet. Please contact your coordinator.',
   razorpay_down: 'The payment service is not answering. Please try again.',
   razorpay_refused: 'A QR code could not be created. Please contact your coordinator.',

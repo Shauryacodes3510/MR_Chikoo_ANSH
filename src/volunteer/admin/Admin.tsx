@@ -187,6 +187,21 @@ function Chart({ points, unit }: { points: Point[]; unit: 'day' | 'week' | 'mont
 interface PersonRow { id: string; code: string; name: string; email: string; phone: string | null; role: string; is_active: boolean; raised_paise: number; count: number; cash_waiting: number }
 type Added = { email: string; ok: boolean; code?: string; password?: string | null; error?: string };
 
+/** The number is stored as 10 Indian digits. */
+function Contact({ email, phone }: { email: string; phone: string | null }) {
+  const link = '-my-1 inline-flex min-h-10 items-center font-bold text-brand';
+  return (
+    <>
+      {phone ? (
+        <span className="flex flex-wrap items-center gap-x-4"><span className="w-full">{phone}</span>
+          <a className={link} href={`tel:+91${phone}`}>Call</a>
+          <a className={link} href={`https://wa.me/91${phone}`} target="_blank" rel="noreferrer">WhatsApp</a></span>
+      ) : <span className="block text-soft">No number yet</span>}
+      <a className="text-soft underline" href={`mailto:${email}`}>{email}</a>
+    </>
+  );
+}
+
 function Volunteers() {
   const { backend, data } = useApp();
   const [search, setSearch] = useState('');
@@ -199,8 +214,8 @@ function Volunteers() {
       <input type="search" aria-label="Search volunteers" placeholder="Search name, ID, email or phone" value={search} onChange={(e) => { setSearch(e.target.value); setOffset(0); }} className={cx(inputClass, 'mb-2 w-full sm:max-w-sm')} />
       {!value ? (error ? <Problem error={error} onRetry={load} /> : <Skeleton className="h-64" />) : value.rows.length === 0 ? <Empty>No volunteers found.</Empty> : (
         <Table head={['ID', 'Name', 'Contact', 'Raised', 'Donations', 'Cash awaiting', '']} rows={value.rows.map((v) => ({ key: v.id, cells: [
-          v.code, <span className={cx('font-bold', !v.is_active && 'text-soft')}>{v.name}{v.role === 'admin' && ' (admin)'}{!v.is_active && ' (deactivated)'}</span>,
-          <span className="text-soft">{v.email}{v.phone && <><br />{v.phone}</>}</span>, <b>{inr(v.raised_paise)}</b>, v.count, v.cash_waiting ? inr(v.cash_waiting) : '',
+          <span className="whitespace-nowrap">{v.code}</span>, <span className={cx('font-bold', !v.is_active && 'text-soft')}>{v.name}{v.role === 'admin' && ' (admin)'}{!v.is_active && ' (deactivated)'}</span>,
+          <Contact email={v.email} phone={v.phone} />, <b>{inr(v.raised_paise)}</b>, v.count, v.cash_waiting ? inr(v.cash_waiting) : '',
           v.id !== data?.me.id && <Small kind="text" className="-my-2 px-2" disabled={busy} onClick={() => run(async () => { await backend.rpc('volunteer_admin_set_active', { p_volunteer: v.id, p_active: !v.is_active }); await load(); }, v.is_active ? `${v.name} can no longer sign in` : `${v.name} can sign in again`)}>{v.is_active ? 'Deactivate' : 'Activate'}</Small>,
         ] }))} />
       )}

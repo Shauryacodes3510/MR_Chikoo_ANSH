@@ -39,6 +39,42 @@ describe('cash', () => {
   });
 });
 
+describe('contact details', () => {
+  const save = (user: string, p_name: string, p_phone: string) => w.rpc(user, 'volunteer_save_details', { p_name, p_phone });
+
+  it('a volunteer saves their own name and number, and an admin sees them', async () => {
+    expect((await w.home(w.rahul)).me).toMatchObject({ phone: null, email: 'rahul@test.local' });
+    await save(w.rahul, ' Rahul  Verma ', '+91 91234 56789');
+    expect((await w.home(w.rahul)).me).toMatchObject({ name: 'Rahul Verma', phone: '9123456789' });
+    const { rows } = await w.rpc(w.admin, 'volunteer_admin_people', { p_search: '9123456789' });
+    expect(rows).toMatchObject([{ name: 'Rahul Verma', phone: '9123456789' }]);
+    expect((await w.home(w.akshat)).me).toMatchObject({ name: 'Akshat Kumar', phone: '9876543210' });
+  });
+
+  it('anyone who signs in becomes a volunteer once, and can collect; a deactivated person stays out', async () => {
+    const neha = (await w.db.pg.query<any>(`INSERT INTO auth.users (email, raw_user_meta_data) VALUES ('Neha@test.local', '{"full_name": "Neha Sharma"}') RETURNING id`)).rows[0].id;
+    expect((await w.start(neha, { mode: 'open' })).status).toBe(403);
+    const first = (await w.home(neha)).me;
+    expect(first).toMatchObject({ code: 'MCV-004', name: 'Neha Sharma', email: 'neha@test.local', role: 'volunteer', phone: null });
+    expect((await w.home(neha)).me.id).toBe(first.id);
+    await save(neha, 'Neha Sharma', '9123456789');
+    expect((await w.start(neha, { mode: 'open' })).status).toBe(200);
+    await w.rpc(w.admin, 'volunteer_admin_set_active', { p_volunteer: first.id, p_active: false });
+    await expect(w.home(neha)).rejects.toThrow('not_volunteer');
+    expect((await w.one('SELECT count(*)::int AS n FROM volunteer_profiles')).n).toBe(4);
+  });
+
+  it('refuses a missing name or number, and never shows a number to other volunteers or in the log', async () => {
+    for (const bad of ['', '12345', '1234567890', 'abc']) await expect(save(w.rahul, 'Rahul', bad)).rejects.toThrow('phone_needed');
+    await expect(save(w.rahul, ' ', '9123456789')).rejects.toThrow('bad_name');
+    await save(w.rahul, 'Rahul', '9123456789');
+    await expect(w.rpc(w.akshat, 'volunteer_admin_people')).rejects.toThrow('not_admin');
+    expect(JSON.stringify(await w.rpc(w.akshat, 'volunteer_leaderboard'))).not.toContain('9123456789');
+    expect(JSON.stringify(await w.rpc(w.admin, 'volunteer_admin_audit'))).not.toContain('9123456789');
+    await expect(w.db.as('anon', null, "SELECT volunteer_save_details('x', '9123456789')")).rejects.toThrow('permission denied');
+  });
+});
+
 describe('daily target', () => {
   it('starts again at midnight in India and never touches the lifetime total', async () => {
     const midnight = `(((now() AT TIME ZONE 'Asia/Kolkata')::date)::timestamp AT TIME ZONE 'Asia/Kolkata')`;
@@ -145,9 +181,8 @@ describe('what a browser cannot do', () => {
     }
   });
 
-  it('get in without an active volunteer account', async () => {
-    const stranger = await w.db.addLogin('student@test.local');
-    await expect(w.home(stranger)).rejects.toThrow('not_volunteer');
+  it('get in without a login, or with a deactivated account', async () => {
+    await expect(w.home(crypto.randomUUID())).rejects.toThrow('not_volunteer');
     await w.rpc(w.admin, 'volunteer_admin_set_active', { p_volunteer: w.akshatId, p_active: false });
     await expect(w.home(w.akshat)).rejects.toThrow('not_volunteer');
     expect((await w.start(w.akshat, { mode: 'open' })).status).toBe(403);
@@ -199,11 +234,12 @@ describe('admin', () => {
     expect((await w.rpc(w.admin, 'volunteer_admin_cash')).waiting[0]).toMatchObject({ code: 'MCV-003', total_paise: 30000 });
   });
 
-  it('lets Mr Chikoo admins in as admins, and nobody else', async () => {
+  it('lets Mr Chikoo admins in as admins, and everybody else as a volunteer', async () => {
     const boss = await w.db.addLogin('boss@test.local');
     const student = await w.db.addLogin('student@test.local');
     await w.db.pg.query('INSERT INTO public.profiles (id, is_admin) VALUES ($1, true), ($2, false), ($3, true)', [boss, student, w.rahul]);
-    await expect(w.home(student)).rejects.toThrow('not_volunteer');
+    expect((await w.home(student)).me).toMatchObject({ name: 'student', role: 'volunteer', phone: null });
+    await expect(w.rpc(student, 'volunteer_admin_overview')).rejects.toThrow('not_admin');
     expect((await w.home(boss)).me).toMatchObject({ name: 'boss', role: 'admin' });
     expect((await w.home(boss)).me.role).toBe('admin');
     await w.rpc(boss, 'volunteer_admin_overview');

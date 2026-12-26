@@ -2,6 +2,7 @@
 // Nothing leaves the phone and no money can move. main.tsx never loads this file in a live build.
 import { PGlite } from '@electric-sql/pglite';
 import migration from '../../../supabase/migrations/20261227_volunteers.sql?raw';
+import details from '../../../supabase/migrations/20261228_volunteer_details.sql?raw';
 import { FakeRazorpay, LocalDb, localApi } from '../local/localBackend';
 import { AppError, KNOWN_CODES, type Backend, type LiveEvent } from './types';
 
@@ -57,7 +58,7 @@ async function seed(db: LocalDb) {
 
 export async function demoBackend(): Promise<Backend> {
   const db = new LocalDb(await PGlite.create());
-  await db.migrate(migration);
+  await db.migrate(migration + details);
   await seed(db);
   const razorpay = new FakeRazorpay();
   const local = localApi(db, razorpay);
@@ -92,7 +93,11 @@ export async function demoBackend(): Promise<Backend> {
         sessionStorage.setItem(USER_KEY, user);
         authListeners.forEach((l) => l('in'));
       },
-      async google() { await this.signIn('akshat@demo.local', ''); },
+      /** A new person, to try joining. */
+      async google() {
+        await db.pg.query(`INSERT INTO auth.users (email, raw_user_meta_data) VALUES ('neha@demo.local', '{"full_name": "Neha Sharma"}') ON CONFLICT DO NOTHING`);
+        await this.signIn('neha@demo.local', '');
+      },
       async signOut() { user = null; sessionStorage.removeItem(USER_KEY); authListeners.forEach((l) => l('out')); },
       async sendReset() {},
       async setPassword() {},
