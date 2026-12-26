@@ -1,5 +1,6 @@
 import type { GoalType } from '../plannerTypes';
 import { clamp01 } from './boardTypes';
+import { artFocus, artKey, artOf } from './goalArt';
 import type { BoardLayout } from './layout';
 import type { PhotoMap } from './photos';
 import { drawScene } from './scenes';
@@ -13,63 +14,55 @@ export const STILL_TIME = 2.35;
 /** Pass as `intro` when the entrance is over. */
 export const INTRO_DONE = 99;
 
+/** Chikoo waves from the corner of the last picture. 600 x 800, 100px of air on top. */
+export const CHIKOO_URL = '/mascot/talk/hype.webp';
+
 /** 0..1 with a small overshoot. */
 export const pop = (x: number): number => {
   const k = clamp01(x);
   return k === 0 ? 0 : 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2;
 };
 
-/** One dream, centred on 0,0. Colour is full below the wave line and soft above it. */
+/** One dream, centred on 0,0. Full colour below the line, grey above it: the picture fills up from the bottom. */
 export function drawPicture(
-  c: Ctx, type: GoalType, w: number, h: number, t: number, level: number, photo?: HTMLImageElement | null, captionH = 0
+  c: Ctx, type: GoalType, w: number, h: number, t: number, level: number, photo?: HTMLImageElement | null, captionH = 0, title = ''
 ): void {
   const X = -w / 2;
   const Y = -h / 2;
   const p = clamp01(level);
+  const key = artKey(type, title);
+  const art = photo ? null : artOf(key);
   c.save();
   if (photo) {
     const z = max(w / photo.naturalWidth, h / photo.naturalHeight) * (1.06 + sin(t * 0.5) * 0.05);
     const pw = photo.naturalWidth * z;
     const ph = photo.naturalHeight * z;
     c.drawImage(photo, -pw / 2 + sin(t * 0.4) * w * 0.015, -ph / 2, pw, ph);
+  } else if (art === 'loading') {
+    c.fillStyle = '#cfd8ee';
+    c.fillRect(X, Y, w, h);
+  } else if (art && art !== 'failed') {
+    // Fills the tile above the caption. A wide tile keeps the part that matters.
+    const box = max(1, h - captionH);
+    const z = max(w / art.naturalWidth, box / art.naturalHeight) * (1.025 + sin(t * 0.5) * 0.02);
+    const aw = art.naturalWidth * z;
+    const ah = art.naturalHeight * z;
+    c.drawImage(art, -aw / 2, Y - (ah - box) * artFocus(key), aw, ah);
   } else {
-    const free = h - captionH * 0.6;
-    const z = max(w, free) / 100;
-    c.translate(0, -captionH * 0.3);
+    // Always the whole height, so nothing is cut off. A wide tile shows more to the left and right.
+    const z = max(1, h - captionH) / 100;
+    c.translate(0, -captionH / 2);
     c.scale(z, z);
-    c.translate(-50, -50 - (w > free * 1.15 ? 6 * (1 - free / w) : 0));
-    drawScene(c, type, t);
+    c.translate(-50, -50);
+    drawScene(c, type, t, title, w / z / 2);
   }
   c.restore();
   if (p >= 0.999) return;
 
-  const N = 18;
-  const usable = h - captionH;
-  const lineY = Y + usable * (1 - p);
-  const started = p > 0.001;
-  const wave = (x: number) => lineY + (started ? sin(x * 7 + t * 2.6) * h * 0.016 + sin(x * 13 - t * 3.3) * h * 0.009 : captionH + 5);
   c.save();
-  c.beginPath();
-  c.moveTo(X - 3, Y - 3);
-  c.lineTo(X + w + 3, Y - 3);
-  for (let i = N; i >= 0; i--) c.lineTo(X + (w * i) / N + (i === N ? 3 : i === 0 ? -3 : 0), wave(i / N));
-  c.closePath();
-  // Not a dead grey: some colour stays, under a light lilac veil.
   c.globalCompositeOperation = 'saturation';
-  c.globalAlpha = 0.45;
   c.fillStyle = '#808080';
-  c.fill();
-  c.globalCompositeOperation = 'source-over';
-  c.globalAlpha = 1;
-  c.fillStyle = 'rgba(243,236,255,0.46)';
-  c.fill();
-  if (started) {
-    c.beginPath();
-    for (let i = 0; i <= N; i++) c.lineTo(X + (w * i) / N, wave(i / N));
-    c.strokeStyle = '#fff';
-    c.lineWidth = max(1.5, min(w, h) * 0.014);
-    c.stroke();
-  }
+  c.fillRect(X - 3, Y - 3, w + 6, (h - captionH) * (1 - p) + 3);
   c.restore();
 }
 
@@ -110,28 +103,7 @@ function drawBackground(c: Ctx, L: BoardLayout, t: number) {
   const { w, h, u, style, styleId } = L;
   c.fillStyle = style.bg;
   c.fillRect(0, 0, w, h);
-  if (styleId === 'chikoo') {
-    const blobs: [string, number, number, number][] = [
-      ['#9b4df0', 4, 0.06, 26], ['#7a26d6', 98, 0.2, 30], ['#a35cf5', 92, 0.66, 24], ['#7a26d6', 2, 0.84, 34],
-    ];
-    blobs.forEach(([fill, x, y, r], i) => dot(c, fill, (x + sin(t * 0.6 + i) * 3) * u, (y + sin(t * 0.8 + i * 2) * 0.012) * h, r * u));
-    // Soft light rays turn slowly behind the word.
-    c.fillStyle = 'rgba(255,255,255,0.07)';
-    c.beginPath();
-    for (let i = 0; i < 12; i++) {
-      const a = (i * PI) / 6 + t * 0.09;
-      const q = h * 1.2;
-      c.moveTo(w / 2, h * 0.14);
-      c.lineTo(w / 2 + cos(a) * q, h * 0.14 + sin(a) * q);
-      c.lineTo(w / 2 + cos(a + PI / 12) * q, h * 0.14 + sin(a + PI / 12) * q);
-    }
-    c.fill();
-    for (let i = 0; i < 14; i++) {
-      c.globalAlpha = 0.35 + 0.3 * sin(t * 2 + i * 1.7);
-      dot(c, i % 3 ? '#ffffff' : '#ffd84a', (i % 2 ? 84 + ((i * 7.3) % 15) : 1 + ((i * 5.7) % 15)) * u, (((i * 23.7 + 3) % 100) * h) / 100, u * (0.45 + (i % 3) * 0.2));
-    }
-    c.globalAlpha = 1;
-  } else if (styleId === 'poster') {
+  if (styleId === 'poster') {
     c.fillStyle = '#ff4a86';
     c.beginPath();
     for (let i = 0; i < 12; i++) {
@@ -209,12 +181,136 @@ export interface PaintOptions {
   photos?: PhotoMap;
   /** Seconds since the board appeared, for the entrance. */
   intro?: number;
-  /** Small "42%" badge on each picture that has started. */
+  /** "42% overall" on each picture. */
   badges?: boolean;
 }
 
+/** "42% overall" in the corner of a picture. */
+function percentPill(c: Ctx, L: BoardLayout, level: number, x: number, y: number, room: number) {
+  const { u } = L;
+  const words = L.labels.overall.replace('{percent}', String(Math.round(clamp01(level) * 100)));
+  let size = u * 3.7;
+  c.font = plainFont(900, size);
+  const wide = c.measureText(words).width;
+  size *= min(1, (room - u * 4.4) / wide);
+  c.font = plainFont(900, size);
+  c.beginPath();
+  roundedPath(c, x, y, min(wide, room - u * 4.4) + u * 4.4, u * 6.8, u * 3.4);
+  c.fillStyle = 'rgba(14,14,19,0.82)';
+  c.fill();
+  c.fillStyle = '#ffffff';
+  c.textAlign = 'left';
+  c.fillText(words, x + u * 2.2, y + u * 3.4 + size * 0.35);
+  c.textAlign = 'center';
+}
+
+/** Today's sticker. Green with a tick once every task is done. */
+function sticker(c: Ctx, L: BoardLayout, x: number, y: number, k: number) {
+  const { u, labels } = L;
+  if (!labels.progress || k <= 0) return;
+  const r = u * 4.5;
+  const dotW = u * 7;
+  c.save();
+  c.translate(x, y);
+  c.scale(k, k);
+  let size = u * 4.2;
+  c.font = plainFont(900, size);
+  const room = L.w - x - u * 4.5 - dotW - u * 3.6;
+  const wide = c.measureText(labels.progress).width;
+  size *= min(1, room / wide);
+  c.font = plainFont(900, size);
+  c.beginPath();
+  roundedPath(c, 0, -r, dotW + min(wide, room) + u * 3.6, r * 2, r);
+  c.fillStyle = labels.allDone ? '#0f3d2f' : '#26232f';
+  c.fill();
+  const mid = u * 4.4;
+  if (labels.allDone) {
+    dot(c, '#4ade9f', mid, 0, u * 2.1);
+    c.strokeStyle = '#0f3d2f';
+  } else c.strokeStyle = '#b07cff';
+  c.lineWidth = u * 0.7;
+  c.lineCap = c.lineJoin = 'round';
+  c.beginPath();
+  if (labels.allDone) {
+    c.moveTo(mid - u, 0);
+    c.lineTo(mid - u * 0.25, u * 0.8);
+    c.lineTo(mid + u, -u * 0.75);
+  } else c.arc(mid, 0, u * 1.75, 0, 7);
+  c.stroke();
+  c.fillStyle = labels.allDone ? '#a7f3d0' : '#ffffff';
+  c.textAlign = 'left';
+  c.fillText(labels.progress, dotW + u * 0.6, size * 0.35);
+  c.restore();
+}
+
+/** Chikoo's own look: grey turns to colour from the bottom of every picture. */
+function paintClean(c: Ctx, L: BoardLayout, t: number, { levels, photos, intro = INTRO_DONE, badges }: PaintOptions): void {
+  const { u, w, style: s } = L;
+  c.fillStyle = s.bg;
+  c.fillRect(0, 0, w, L.h);
+  c.textBaseline = 'alphabetic';
+  c.textAlign = 'left';
+  const left = u * 4.5;
+  c.globalAlpha = clamp01(intro * 2.5);
+  c.font = styleFont(s, L.word.size);
+  c.fillStyle = s.word;
+  c.fillText(L.word.lines[0], left, L.word.y);
+  c.font = styleFont(s, L.heading.size);
+  c.fillStyle = s.ink;
+  c.fillText(L.heading.lines[0], left, L.heading.y);
+  c.globalAlpha = 1;
+  if (L.stickerY !== null) sticker(c, L, left, L.stickerY, pop((intro - 0.35) * 2));
+
+  L.tiles.forEach((q, n) => {
+    const k = pop((intro - 0.55 - n * 0.17) * 1.8);
+    if (k <= 0) return;
+    const level = levels[n] ?? 0;
+    c.save();
+    c.translate(q.x + q.w / 2, q.y + q.h / 2);
+    c.scale(k, k);
+    const X = -q.w / 2;
+    const Y = -q.h / 2;
+    c.save();
+    c.beginPath();
+    roundedPath(c, X, Y, q.w, q.h, u * 3.6);
+    c.clip();
+    const photo = q.goal.photoUrl ? photos?.get(q.goal.photoUrl) : null;
+    drawPicture(c, q.goal.type, q.w, q.h, t + n * 1.7, level, photo, 0, q.goal.title);
+    c.restore();
+    if (badges) percentPill(c, L, level, X + u * 2.4, Y + u * 2.4, q.w - u * 4.8);
+    c.fillStyle = s.capInk;
+    c.font = styleFont(s, q.caption.size);
+    c.textAlign = 'left';
+    q.caption.lines.forEach((line, i) => c.fillText(line, X, Y + q.h + u * 2 + q.caption.size * (0.95 + i * 1.28)));
+    c.restore();
+  });
+
+  const last = L.tiles[L.tiles.length - 1];
+  const chikoo = photos?.get(CHIKOO_URL);
+  const up = clamp01((intro - 1.5) * 2);
+  if (last && chikoo && up > 0) {
+    const size = min(u * 23, last.h * 0.55);
+    const foot = last.y + last.h;
+    // He leans in from behind the bottom edge.
+    c.save();
+    c.beginPath();
+    c.rect(0, 0, w, foot);
+    c.clip();
+    c.translate(w - size * 0.4, foot + size * 0.36 + (1 - up) * size);
+    c.rotate(-0.06 + sin(t * 2.2) * 0.025);
+    c.drawImage(chikoo, -size / 2, -size * (4 / 3), size, size * (4 / 3));
+    c.restore();
+  }
+  c.textAlign = 'center';
+  c.fillStyle = 'rgba(255,255,255,0.62)';
+  c.font = plainFont(800, u * 3);
+  c.fillText(L.labels.footer, w / 2, L.footerY, w * 0.92);
+}
+
 /** Draws the whole board in layout pixels. */
-export function paintBoard(c: Ctx, L: BoardLayout, t: number, { levels, photos, intro = INTRO_DONE, badges }: PaintOptions): void {
+export function paintBoard(c: Ctx, L: BoardLayout, t: number, options: PaintOptions): void {
+  if (L.style.clean) return paintClean(c, L, t, options);
+  const { levels, photos, intro = INTRO_DONE, badges } = options;
   const { u, w, style: s } = L;
   drawBackground(c, L, t);
   c.textAlign = 'center';
@@ -279,7 +375,7 @@ export function paintBoard(c: Ctx, L: BoardLayout, t: number, { levels, photos, 
     c.rect(X - 1, Y - 1, bw + 2, bh - capH + 2);
     c.clip();
     const photo = q.goal.photoUrl ? photos?.get(q.goal.photoUrl) : null;
-    drawPicture(c, q.goal.type, bw, bh, t + n * 1.7, levels[n] ?? 0, photo, capH);
+    drawPicture(c, q.goal.type, bw, bh, t + n * 1.7, levels[n] ?? 0, photo, capH, q.goal.title);
     // A slow shine across the picture.
     const g = ((t * 0.45 + n * 0.13) % 2.6) - 0.4;
     if (g < 1.4 && intro !== INTRO_DONE) {
@@ -300,14 +396,9 @@ export function paintBoard(c: Ctx, L: BoardLayout, t: number, { levels, photos, 
     q.caption.lines.forEach((line, i) => c.fillText(line, 0, Y + bh - capH + u * 1.1 + lineH * (i + (tall ? 0.76 : 0.8))));
     c.restore();
 
-    const percent = Math.round(clamp01(levels[n] ?? 0) * 100);
-    if (badges && percent > 0) {
-      const r = u * 5;
-      const by = s.arch ? Y + bh - capH - r * 1.3 : Y + r * 1.35;
-      dot(c, '#ffffff', X + bw - r * 1.35, by, r);
-      c.fillStyle = '#6a1fc0';
-      c.font = plainFont(900, u * 3.4);
-      c.fillText(`${percent}%`, X + bw - r * 1.35, by + u * 1.2);
+    if (badges) {
+      if (s.arch) percentPill(c, L, levels[n] ?? 0, X + u * 2, Y + bh - capH - u * 8.6, bw - u * 4);
+      else percentPill(c, L, levels[n] ?? 0, X + u * 2.2, Y + u * (s.tilt ? 3 : 2.2), bw - u * 4.4);
     }
     if (s.tilt) {
       c.fillStyle = ['#ff7ab3dd', '#ffe14add', '#5ff0c8dd'][n % 3];

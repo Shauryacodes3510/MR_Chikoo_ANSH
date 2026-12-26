@@ -5,8 +5,8 @@ import { ProfileFullScreenSheet } from '../../../components/profile/ProfileOverl
 import { isAndroidApp } from '../../../lib/appPlatform';
 import { copyText, downloadBlob, shareFile } from '../../../lib/certificateShare';
 import { useTranslation } from '../../../lib/translation/TranslationContext';
-import { safeFirstName, type BoardGoal, type BoardLabels } from '../board/boardTypes';
-import { boardHeading } from '../board/VisionBoard';
+import type { BoardGoal, BoardLabels } from '../board/boardTypes';
+import { boardWords } from '../board/boardWords';
 import { a4PdfBlob, canMakeVideo, storyBlob, videoBlob, wallpaperBlob, type BoardExportInput } from '../board/exports';
 import { CONTEST, buildStoryCaption, contestOpen, istToday } from '../contest';
 
@@ -18,6 +18,8 @@ export interface StorySheetProps {
   firstName: string;
   word: string;
   tasksDone: number;
+  todayDone: number;
+  todayTotal: number;
   paid: boolean;
   onNeedAccess: () => void;
 }
@@ -44,7 +46,7 @@ export default function StorySheet({ open, onClose, ...rest }: StorySheetProps) 
 }
 
 /** Mounted only while the sheet is open, so nothing is drawn before that. */
-function StoryBody({ onClose, goals, styleId, firstName, word, tasksDone, paid, onNeedAccess }: Omit<StorySheetProps, 'open'>) {
+function StoryBody({ onClose, goals, styleId, firstName, word, tasksDone, todayDone, todayTotal, paid, onNeedAccess }: Omit<StorySheetProps, 'open'>) {
   const { t } = useTranslation();
   const [story, setStory] = useState<{ blob: Blob; url: string } | null>(null);
   const [failed, setFailed] = useState(false);
@@ -58,15 +60,12 @@ function StoryBody({ onClose, goals, styleId, firstName, word, tasksDone, paid, 
   const filming = useRef<AbortController | null>(null);
 
   const input = useMemo<BoardExportInput>(() => {
-    const name = safeFirstName(firstName);
     const labels: BoardLabels = {
-      heading: boardHeading(t, name, word),
-      word,
-      footer: t('Made with Mr.Chikoo'),
       progress: tasksDone > 1 ? t('{count} tasks done', { count: tasksDone }) : tasksDone === 1 ? t('First task done') : t('My plan is ready'),
+      ...boardWords(t, firstName, word, { done: todayDone, total: todayTotal }),
     };
     return { goals, styleId, firstName, tasksDone, labels };
-  }, [goals, styleId, firstName, word, tasksDone, t]);
+  }, [goals, styleId, firstName, word, tasksDone, todayDone, todayTotal, t]);
   // Parents often pass a new array with the same goals: don't draw the story again for that.
   const inputKey = JSON.stringify(input);
   const caption = buildStoryCaption({ tasksDone }, t);

@@ -9,7 +9,8 @@ export const GOAL_TYPES = [
 ] as const;
 export type GoalType = (typeof GOAL_TYPES)[number];
 export type GoalLevel = 'beginner' | 'tried' | 'doing';
-export type DailyMinutes = 10 | 20 | 30 | 60;
+/** 5 to 600, in blocks of 5. */
+export type DailyMinutes = number;
 export type GoalStatus = 'active' | 'paused' | 'done';
 
 /**
@@ -25,6 +26,10 @@ export const PAID_MAX_GOALS = 3;
 /** After the free days a free user still gets this many template tasks a week, so the ranking stays fair. */
 export const FREE_WEEKLY_TASKS = 3;
 export const MAX_TASKS_PER_DAY = 3;
+/** The furthest deadline: about 5 years. */
+export const DEADLINE_MAX_DAYS = 1826;
+/** A plan never holds more than 3 a day, but someone who is done may ask for more, up to this many. */
+export const MAX_TASKS_WITH_EXTRA = 5;
 
 /* ── Templates (written by hand, one file per goal) ───────────────────────── */
 export interface PlannerTemplateTask {
@@ -72,6 +77,8 @@ export interface PlannerTask {
 export interface PlannerGoal {
   id: string; type: GoalType; title: string; level: GoalLevel; minutes: DailyMinutes; days: number[];
   status: GoalStatus; onlyMe: boolean; photoUrl: string | null;
+  /** The day it should be reached, or null. */
+  deadline: string | null;
   partsDone: number; partsTotal: number;
   /** How much of the current part is done, 0 to 1. Only on the home reply. */
   partShare?: number;
@@ -116,13 +123,20 @@ export interface PlannerHome {
   group: { joined: boolean; rank: number | null; members: number; cheersToday: number };
   totals: { tasksDone: number; partsDone: number; stepsDone: number };
 }
-/** POST /api/planner/goals -> { success, goalId }. */
+/** POST /api/planner/goals -> { success, goalId, tight }. tight: the whole path does not fit before the deadline. */
 export interface CreateGoalBody {
   type: GoalType; title: string; level: GoalLevel; minutes: DailyMinutes; days: number[]; tried: string; onlyMe?: boolean;
+  deadline?: string | null;
+  /** An active goal that is paused in the same moment, so the new one gets its place. */
+  replaceGoalId?: string;
+  /** The wish this dream came from: it leaves the wishlist. */
+  wishId?: string;
 }
+/** A dream for later. GET /api/planner/wishes -> { wishes }, newest first. POST { type, title } -> { wish }. */
+export interface PlannerWish { id: string; type: GoalType; title: string }
 /** PATCH /api/planner/goals/:id -> { success }. photo: a JPEG data URL (max 900px, about 600 KB), null removes it. */
 export interface UpdateGoalBody {
-  title?: string; status?: 'active' | 'paused'; onlyMe?: boolean; minutes?: DailyMinutes; days?: number[]; photo?: string | null;
+  title?: string; status?: GoalStatus; onlyMe?: boolean; minutes?: DailyMinutes; days?: number[]; photo?: string | null; deadline?: string | null;
 }
 /** PATCH /api/planner/settings { boardStyle?, boardWord? } -> { success } */
 export const BOARD_WORD_MAX = 14;
@@ -146,11 +160,38 @@ export interface PlannerKeepsakes {
 /** POST /api/planner/wins { text } -> { success, win }; POST /api/planner/wins/:id/delete -> { success }
  *  POST /api/planner/letter { text, seal } -> { success }; POST /api/planner/letter/unseal -> { success } */
 
+/* Notes about a task, and the diary. Only the person sees them: never in the group or the story. */
+export const NOTE_TITLE_MAX = 80;
+export const NOTE_BODY_MAX = 4000;
+export const TAKEAWAY_MAX = 500;
+export type NoteKind = 'task' | 'diary';
+export interface PlannerNote {
+  id: string; kind: NoteKind; day: string; title: string;
+  /** Task notes: one line per point. */
+  body: string;
+  takeaway: string;
+  /** Diary only: 1 (bad day) to 5 (great day). */
+  mood: number | null;
+  saved: boolean;
+  taskId: string | null;
+  goalId: string | null; goalTitle: string | null; goalType: GoalType | null;
+  photoUrl: string | null;
+}
+/** GET /api/planner/notes?month=YYYY-MM or ?q=words or ?saved=1 -> { success, notes }, newest day first.
+ *  POST /api/planner/notes -> { success, note }; PATCH /api/planner/notes/:id -> { success, note }
+ *  POST /api/planner/notes/:id/delete -> { success } */
+export interface NoteBody {
+  title?: string; body?: string; takeaway?: string; mood?: number | null; saved?: boolean;
+  /** A JPEG data URL. null removes it. */
+  photo?: string | null;
+}
+export type CreateNoteBody = NoteBody & { kind: NoteKind; taskId?: string; day?: string };
+
 export interface RoadmapPart {
   id: string; title: string; doneWhen: string; month: string; status: 'todo' | 'done';
   tasksDone: number; tasksTotal: number;
   /** Planned or finished tasks only: later tasks are never listed. */
-  tasks: { id: string; title: string; day: string; status: 'todo' | 'done' }[];
+  tasks: { id: string; title: string; day: string; status: 'todo' | 'done'; minutes: number }[];
 }
 /** GET /api/planner/steps/:goalId */
 export interface PlannerRoadmap {
@@ -175,7 +216,9 @@ export interface TaskActionResult {
   offerSmaller: boolean;
   streak: number;
 }
-/** POST /api/planner/more -> { success, task }: "One more?" pulls the next task forward to today. */
+/** POST /api/planner/more -> { success, task }: "One more?" pulls the next task forward to today.
+ *  With { goalId, taskId? } it stays inside one goal, also while other goals still have tasks today. */
+export interface MoreBody { goalId?: string; taskId?: string }
 
 export interface GroupMember {
   userId: string; name: string; avatarId: string | null; avatarUrl: string | null;
@@ -183,13 +226,15 @@ export interface GroupMember {
   planned: number; done: number;
   /** null below 3 planned tasks this week. */
   rank: number | null; isMe: boolean;
+  /** I cheered for this person today. */
+  cheered: boolean;
 }
 /** GET /api/planner/group?goal=startup -> 403 code 'not_member' unless joined. */
 export interface PlannerGroup { success: true; weekStart: string; members: GroupMember[] }
 /** GET /api/planner/group/:userId */
 export interface MemberProfile {
   success: true; member: GroupMember; boardStyle: string;
-  goals: { type: GoalType; title: string; partsDone: number; partsTotal: number; currentStep: string | null }[];
+  goals: { type: GoalType; title: string; partsDone: number; partsTotal: number; partShare: number; currentStep: string | null }[];
   stepsDone: number; cheeredToday: boolean;
 }
 /** POST /api/planner/group/join { adult: boolean, parentOk: boolean }; /leave; /cheer { userId }; /report { userId, reason } */

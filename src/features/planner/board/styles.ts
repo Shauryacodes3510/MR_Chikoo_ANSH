@@ -16,6 +16,8 @@ export interface BoardStyle {
   arch?: boolean;
   /** Tilted photo prints with tape. */
   tilt?: boolean;
+  /** Dark page, words on the left, captions below the pictures, Chikoo in the corner. */
+  clean?: boolean;
 }
 
 const NUNITO = 'Nunito';
@@ -27,7 +29,7 @@ const KALAM = 'Kalam';
 const FALLBACK = 'Nunito,"Noto Sans Devanagari","Nirmala UI","Kohinoor Devanagari",sans-serif';
 
 const STYLES: Record<string, BoardStyle> = {
-  chikoo: { bg: '#8B35E8', ink: '#ffffff', word: '#ffd84a', caps: ['#ffffff'], capInk: '#3b0f73', frame: '#ffffff', font: NUNITO, weight: 900, radius: 0.09 },
+  chikoo: { bg: '#0E0E13', ink: '#ffffff', word: '#b07cff', caps: ['#ffffff'], capInk: '#ffffff', frame: '#ffffff', font: NUNITO, weight: 900, radius: 0.09, clean: true },
   poster: { bg: '#f2125f', ink: '#fff6cf', word: '#ffd21f', caps: ['#ffd21f', '#19e0cc', '#fff6cf'], capInk: '#2b0620', frame: '#fff6cf', font: ROZHA, weight: 400, radius: 0.04 },
   mela: { bg: '#ff6a0d', ink: '#fff8dc', word: '#fff8dc', caps: ['#5a1fd1', '#e4005c', '#007f79'], capInk: '#ffffff', frame: '#ffd21f', font: YATRA, weight: 400, radius: 0.12 },
   monsoon: { bg: '#00756f', ink: '#eaffef', word: '#ffe14a', caps: ['#ff8152', '#c9f24b', '#ffe14a'], capInk: '#04302e', frame: '#eaffef', font: YATRA, weight: 400, radius: 0.5, arch: true },

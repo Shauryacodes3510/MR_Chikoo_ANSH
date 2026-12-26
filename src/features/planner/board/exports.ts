@@ -1,8 +1,9 @@
 import { clamp01, defaultLabels, type BoardGoal, type BoardLabels } from './boardTypes';
 import { releaseCanvas } from './canvasLoop';
 import { loadBoardFonts } from './fonts';
+import { loadArt } from './goalArt';
 import { layoutBoard } from './layout';
-import { STILL_TIME, paintBoard } from './paint';
+import { CHIKOO_URL, STILL_TIME, paintBoard } from './paint';
 import { jpegToA4Pdf } from './pdf';
 import { loadPhotos, type PhotoMap } from './photos';
 
@@ -45,8 +46,8 @@ const boardLabels = (input: BoardExportInput, progress?: boolean): BoardLabels =
 
 async function shoot(input: BoardExportInput, shot: Shot): Promise<Blob> {
   const [photos] = await Promise.all([
-    shot.photos ? loadPhotos(input.goals.map((g) => g.photoUrl)) : Promise.resolve<PhotoMap>(new Map()),
-    loadBoardFonts(input.styleId),
+    loadPhotos([CHIKOO_URL, ...(shot.photos ? input.goals.map((g) => g.photoUrl) : [])]),
+    loadBoardFonts(input.styleId), loadArt(input.goals),
   ]);
   const layout = layoutBoard({ ...input, labels: boardLabels(input, shot.progress), w: shot.w, h: shot.h, top: shot.top, bottom: shot.bottom });
   const levels = input.goals.map((g) => clamp01(g.level));
@@ -63,7 +64,7 @@ async function shoot(input: BoardExportInput, shot: Shot): Promise<Blob> {
     return await draw(photos);
   } catch (err) {
     // A photo that blocks the export: use the drawn pictures.
-    if (!photos.size) throw err;
+    if (!shot.photos) throw err;
     return draw(new Map());
   }
 }
@@ -107,7 +108,7 @@ export async function videoBlob(
 ): Promise<Blob | null> {
   const mime = videoType();
   if (!mime) return null;
-  const [photos] = await Promise.all([loadPhotos(input.goals.map((g) => g.photoUrl)), loadBoardFonts(input.styleId)]);
+  const [photos] = await Promise.all([loadPhotos([CHIKOO_URL, ...input.goals.map((g) => g.photoUrl)]), loadBoardFonts(input.styleId), loadArt(input.goals)]);
   if (opts.signal?.aborted) return null;
   return (await film(input, photos, mime, opts)) ?? (photos.size && !opts.signal?.aborted && !document.hidden ? film(input, new Map(), mime, opts) : null);
 }
@@ -118,10 +119,10 @@ async function film(
   const [canvas, c] = makeCanvas(720, 1280);
   let stream: MediaStream | null = null;
   try {
-    const layout = layoutBoard({ ...input, labels: boardLabels(input), w: 720, h: 1280, top: 0.08, bottom: 0.1 });
+    const layout = layoutBoard({ ...input, labels: boardLabels(input, true), w: 720, h: 1280, top: 0.08, bottom: 0.1 });
     const targets = input.goals.map((g) => clamp01(g.level));
     const levels = targets.map(() => 0);
-    paintBoard(c, layout, 0, { levels, photos, intro: 0 });
+    paintBoard(c, layout, 0, { levels, photos, intro: 0, badges: true });
     stream = canvas.captureStream(30);
     const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6e6 });
     const chunks: Blob[] = [];
@@ -157,7 +158,7 @@ async function film(
         targets.forEach((to, i) => {
           if (time > 1.2 + i * 0.17) levels[i] += (to - levels[i]) * Math.min(1, dt * 1.6);
         });
-        paintBoard(c, layout, time, { levels, photos, intro: time });
+        paintBoard(c, layout, time, { levels, photos, intro: time, badges: true });
         onProgress?.(time / VIDEO_SECONDS);
       };
       raf = requestAnimationFrame(frame);

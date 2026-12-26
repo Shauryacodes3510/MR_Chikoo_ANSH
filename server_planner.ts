@@ -10,14 +10,14 @@
 import type { Express, Request, Response } from 'express';
 import { GoogleGenAI } from '@google/genai';
 import {
-  BOARD_WORD_MAX, GOAL_TYPES, LETTER_MAX, LETTER_OPENS, MAX_TASKS_PER_DAY, PLANNER_SELLING, WINS_MAX, WIN_MAX,
+  BOARD_WORD_MAX, DEADLINE_MAX_DAYS, GOAL_TYPES, NOTE_BODY_MAX, NOTE_TITLE_MAX, TAKEAWAY_MAX, LETTER_MAX, LETTER_OPENS, MAX_TASKS_PER_DAY, MAX_TASKS_WITH_EXTRA, PLANNER_SELLING, WINS_MAX, WIN_MAX,
   type AdminPlannerReport, type DailyMinutes, type GoalLevel, type GoalStatus, type GoalType, type GroupMember,
-  type MemberProfile, type PlannerError, type PlannerGoal, type PlannerGroup, type PlannerHome, type PlannerKeepsakes, type PlannerRoadmap,
+  type MemberProfile, type PlannerError, type PlannerGoal, type PlannerGroup, type PlannerHome, type PlannerKeepsakes, type PlannerNote, type PlannerRoadmap,
   type PlannerTask, type PlannerTemplate, type ReportReason, type TaskActionResult,
 } from './src/features/planner/plannerTypes';
-import { addDays, istToday, mondayOf, weekday } from './src/features/planner/lib/dates';
+import { activeDaysBetween, addDays, istToday, mondayOf, monthStart, weekday } from './src/features/planner/lib/dates';
 import {
-  BACK_PREFIX, PLAN_DAYS, SMALL_MINUTES, accessFor, buildRoadmap, isAway, lastFreeDay, makeRoom, nextActiveDay, partIsDone, partShare,
+  BACK_PREFIX, MAX_PACE, PLAN_DAYS, SMALL_MINUTES, accessFor, buildRoadmap, finishDay, isAway, lastFreeDay, makeRoom, nextActiveDay, partIsDone, partShare,
   planTasks, rankMembers, settleOverdue, taskQueue, toNewTask,
   type EnginePart, type EngineTask, type KeyRow, type NewTask, type PlanWindow, type RoadmapEdits,
 } from './src/features/planner/lib/engine';
@@ -25,6 +25,7 @@ import {
   readRoadmapReply, readWeekReply, roadmapRequest, weekRequest, type AiGenerate, type AiRequest,
 } from './src/features/planner/lib/aiPlan';
 import { CARE_MESSAGE, needsCare, plannerPersonalInfo, unsafeForTemplate } from './src/features/planner/lib/textChecks';
+import { MAX_MINUTES, MIN_MINUTES } from './src/features/planner/lib/timeSplit';
 import { TEMPLATES } from './src/features/planner/templates';
 import { examTemplate } from './src/features/planner/templates/exams';
 
@@ -47,7 +48,10 @@ const NOT_SELLING = '2026-01-01T00:00:00Z';
 const PHOTO_BUCKET = 'planner-photos';
 const PHOTO_MAX_BYTES = 700 * 1024;
 const PHOTO_URL_SECONDS = 3600;
-const MAX_GOALS_EVER = 20;
+const MAX_GOALS_EVER = 60;
+/** People see no limit. This only stops a script from filling the table. */
+const MAX_WISHES = 500;
+const MAX_NOTES = 3000;
 const AI_MONTH_CAP = 6;
 const AI_TIMEOUT_MS = 8000;
 /** planner_weeks.created_at set to this = "days, minutes or status changed: plan the rest of this week again". */
@@ -57,7 +61,8 @@ const REASONS: readonly ReportReason[] = ['contact_info', 'rude', 'unsafe', 'oth
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const TASK_COLS = 'id, goal_id, part_id, template_key, day, title, how, minutes, small_title, is_small, count_target, count_done, status, moves, done_day, created_at';
-const GOAL_COLS = 'id, type, title, level, minutes, days, status, only_me, photo_path, created_at';
+/** Every column: deadline came later (20261226_planner_deadline.sql), and the planner must open without it too. */
+const GOAL_COLS = '*';
 
 /* ── Errors ───────────────────────────────────────────────────────────────── */
 
@@ -131,14 +136,24 @@ function privateText(value: unknown, max: number): string {
 }
 
 function checkedMinutes(v: unknown): DailyMinutes {
-  if (v !== 10 && v !== 20 && v !== 30 && v !== 60) throw bad('Please pick your minutes.');
-  return v;
+  if (!Number.isInteger(v) || (v as number) < MIN_MINUTES || (v as number) > MAX_MINUTES || (v as number) % 5) throw bad('Please pick your minutes.');
+  return v as number;
 }
 
 function checkedDays(v: unknown): number[] {
   if (!Array.isArray(v) || v.length < 1 || v.length > 7 || new Set(v).size !== v.length
     || !v.every((d) => Number.isInteger(d) && d >= 1 && d <= 7)) throw bad('Please pick your days.');
   return [...v].sort((a, b) => a - b);
+}
+
+/** A day after today, at most about 5 years away. null = no deadline. */
+function checkedDeadline(v: unknown, today: string): string | null {
+  if (v === undefined || v === null) return null;
+  if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) throw bad('Please pick a date.');
+  const real = new Date(`${v}T00:00:00Z`);
+  if (Number.isNaN(real.getTime()) || real.toISOString().slice(0, 10) !== v) throw bad('Please pick a date.');
+  if (v <= today || v > addDays(today, DEADLINE_MAX_DAYS)) throw bad('Please pick a day after today, up to 5 years away.');
+  return v;
 }
 
 function checkedBool(v: unknown): boolean {
@@ -214,7 +229,7 @@ const httpsUrl = (v: unknown): string | null => {
 
 const isGoalType = (v: unknown): v is GoalType => GOAL_TYPES.includes(v as GoalType);
 
-function toMember(row: any, me: string): GroupMember {
+function toMember(row: any, me: string, cheered = false): GroupMember {
   const title = typeof row.goal_title === 'string' && !plannerPersonalInfo(row.goal_title) ? row.goal_title : null;
   return {
     userId: String(row.user_id),
@@ -228,6 +243,7 @@ function toMember(row: any, me: string): GroupMember {
     done: Number(row.done) || 0,
     rank: row.rank === null || row.rank === undefined ? null : Number(row.rank),
     isMe: row.user_id === me,
+    cheered,
   };
 }
 
@@ -253,6 +269,7 @@ const geminiGenerate: AiGenerate = async ({ system, prompt, schema }) => {
 interface GoalRow {
   id: string; type: GoalType; title: string; level: GoalLevel; minutes: DailyMinutes; days: number[];
   status: GoalStatus; only_me: boolean; photo_path: string | null; created_at: string;
+  deadline?: string | null;
 }
 interface TaskRow extends EngineTask {
   part_id: string | null; title: string; how: string[]; small_title: string; is_small: boolean;
@@ -440,7 +457,7 @@ export function registerPlannerRoutes(app: Express, deps: PlannerRouteDeps) {
       for (const goal of goals) {
         const today = tasks.filter((t) => t.day === c.today && t.status !== 'returned' && s.active.some((g) => g.id === t.goal_id));
         for (const t of today.filter((x) => x.goal_id === goal.id && x.status === 'todo')) {
-          if (today.length > MAX_TASKS_PER_DAY) {
+          if (today.length > (s.active.some((g) => g.deadline) ? MAX_TASKS_WITH_EXTRA : MAX_TASKS_PER_DAY)) {
             await returnTasks(c, [t.id]);
             t.status = 'returned';
           } else if (t.minutes > goal.minutes) {
@@ -476,7 +493,9 @@ export function registerPlannerRoutes(app: Express, deps: PlannerRouteDeps) {
     const { parts, rows } = await loadQueue(c, windows.map((w) => w.goal as GoalRow));
     const active = new Set(s.active.map((g) => g.id));
     return planTasks({
-      windows, parts, rows, tasks: tasks.filter((t) => active.has(t.goal_id)), rhythm: rhythmOf,
+      windows, parts, rows, 
+      // What was done today for a dream that has stopped since still fills the day.
+      tasks: tasks.filter((t) => active.has(t.goal_id) || (t.status === 'done' && t.done_day === c.today)), rhythm: rhythmOf,
       paid: !!s.paidAt, startedOn: s.user?.started_on ?? c.today,
     });
   }
@@ -535,13 +554,13 @@ export function registerPlannerRoutes(app: Express, deps: PlannerRouteDeps) {
   }
 
   /** How much of each active goal's current part is done, so every finished task adds colour. */
-  async function partShares(c: Ctx, goals: GoalRow[], o: { steps: StepRow[]; parts: PartRow[] }): Promise<Map<string, number>> {
+  async function partShares(c: Ctx, goals: { id: string }[], o: { steps: StepRow[]; parts: PartRow[] }, uid = c.uid): Promise<Map<string, number>> {
     const current = goals.flatMap((g) => progress(g.id, o).part ?? []);
     if (!current.length) return new Map();
     const ids = current.map((p) => p.id);
     const [parts, rows] = await Promise.all([
       must(c.sb.from('planner_parts').select('id, goal_id, tasks').in('id', ids)),
-      must(c.sb.from('planner_tasks').select('part_id, template_key, status').eq('user_id', c.uid).eq('status', 'done').in('part_id', ids)),
+      must(c.sb.from('planner_tasks').select('part_id, template_key, status').eq('user_id', uid).eq('status', 'done').in('part_id', ids)),
     ]);
     return new Map(parts.map((p: any) => [p.goal_id, partShare(p, rows.filter((r: any) => r.part_id === p.id))]));
   }
@@ -560,7 +579,7 @@ export function registerPlannerRoutes(app: Express, deps: PlannerRouteDeps) {
     }
     return {
       id: g.id, type: g.type, title: g.title, level: g.level, minutes: g.minutes, days: g.days, status: g.status,
-      onlyMe: g.only_me, photoUrl, partsDone: p.partsDone, partsTotal: p.partsTotal,
+      onlyMe: g.only_me, deadline: g.deadline ?? null, photoUrl, partsDone: p.partsDone, partsTotal: p.partsTotal,
       currentStep: p.step?.title ?? null, currentPart: p.part?.title ?? null,
     };
   }
@@ -688,7 +707,7 @@ export function registerPlannerRoutes(app: Express, deps: PlannerRouteDeps) {
     const goal = await myGoal(c, c.req.params.goalId);
     const [o, rows] = await Promise.all([
       outline(c.sb, [goal.id], true),
-      allRows(() => c.sb.from('planner_tasks').select('id, part_id, title, day, status')
+      allRows(() => c.sb.from('planner_tasks').select('id, part_id, title, day, status, minutes')
         .eq('user_id', c.uid).eq('goal_id', goal.id).neq('status', 'returned').order('id')),
     ]);
     rows.sort((a, b) => a.day.localeCompare(b.day));
@@ -706,7 +725,7 @@ export function registerPlannerRoutes(app: Express, deps: PlannerRouteDeps) {
             return {
               id: p.id, title: p.title, doneWhen: p.done_when, month: p.month, status: p.status,
               tasksDone: tasks.filter((t) => t.status === 'done').length, tasksTotal: p.tasks?.length ?? 0,
-              tasks: tasks.map((t) => ({ id: t.id, title: t.title, day: t.day, status: t.status })),
+              tasks: tasks.map((t) => ({ id: t.id, title: t.title, day: t.day, status: t.status, minutes: t.minutes })),
             };
           }),
         };
@@ -717,8 +736,27 @@ export function registerPlannerRoutes(app: Express, deps: PlannerRouteDeps) {
   /* ── Goals ───────────────────────────────────────────────────────────── */
 
   const limitReached = (paid: boolean) => paid
-    ? new Fail(403, 'goal_limit', 'You can have 3 active goals. Pause one to start another.')
+    ? new Fail(403, 'goal_limit', 'You can have 3 active goals. Pause or replace one to start another.')
     : new Fail(403, 'needs_access', 'The free planner has 1 active goal.');
+
+  /** A new deadline: the open sub parts move to the months they belong in now. */
+  async function respread(c: Ctx, goal: GoalRow) {
+    const parts = (await must(c.sb.from('planner_parts').select('id, position, month, status, tasks').eq('goal_id', goal.id).order('position')))
+      .filter((p: any) => p.status === 'todo');
+    const all = parts.reduce((sum: number, p: any) => sum + p.tasks.length, 0);
+    let count = 0;
+    await Promise.all(parts.map((p: any) => {
+      count += p.tasks.length;
+      const month = monthStart(finishDay(count, all, { days: goal.days, today: c.today, deadline: goal.deadline }));
+      return month === p.month ? null : must(c.sb.from('planner_parts').update({ month }).eq('id', p.id).eq('goal_id', goal.id));
+    }));
+  }
+
+  /** A goal that was paused, replaced or finished: its coming days are free again. */
+  async function stopGoal(c: Ctx, goal: GoalRow) {
+    await clearAhead(c, [goal], await recentTasks(c)); // stopped weeks must not count against them
+    await must(c.sb.from('planner_weeks').update({ created_at: DIRTY }).eq('goal_id', goal.id).gte('end_day', c.today));
+  }
 
   route('post', '/api/planner/goals', async (c) => {
     const b = c.req.body ?? {};
@@ -731,25 +769,42 @@ export function registerPlannerRoutes(app: Express, deps: PlannerRouteDeps) {
     const minutes = checkedMinutes(b.minutes);
     const days = checkedDays(b.days);
     const onlyMe = b.onlyMe === undefined ? false : checkedBool(b.onlyMe);
+    const deadline = checkedDeadline(b.deadline, c.today);
+    for (const id of [b.replaceGoalId, b.wishId]) if (id !== undefined && (typeof id !== 'string' || !UUID_RE.test(id))) throw bad();
 
     const [paidAt, goals] = await Promise.all([paidSince(c), myGoals(c)]);
     const max = accessFor(!!paidAt, null, c.today).maxGoals;
-    if (goals.filter((g) => g.status === 'active').length >= max) throw limitReached(!!paidAt); // before spending an AI call
+    // Already paused = this is a second try after a lost answer.
+    const leaving = goals.find((g) => g.id === b.replaceGoalId && g.status === 'active');
+    if (goals.filter((g) => g.status === 'active' && g !== leaving).length >= max) throw limitReached(!!paidAt); // before spending an AI call
     if (goals.length >= MAX_GOALS_EVER) throw new Fail(403, 'goal_limit', 'You have made a lot of goals. Please use one you already have.');
 
     const template = templateFor(type, title);
-    const edits = await askAi<RoadmapEdits>(c, 'roadmap', () => roadmapRequest(template, { title, level, minutes, days, tried }),
+    const edits = await askAi<RoadmapEdits>(c, 'roadmap', () => roadmapRequest(template, { title, level, minutes, days, tried, deadline }),
       (raw) => readRoadmapReply(raw, template, level));
+    const setStatus = (status: string) => must(c.sb.from('planner_goals')
+      .update({ status, updated_at: new Date(now()).toISOString() }).eq('id', leaving!.id).eq('user_id', c.uid));
+    if (leaving) await setStatus('paused');
+    const steps = buildRoadmap(template, { level, days, today: c.today, deadline, edits });
     const { data, error } = await c.sb.rpc('planner_create_goal', {
       p_user: c.uid, p_today: c.today, p_max_active: max,
       p_goal: { type, title, level, minutes, days, tried, only_me: onlyMe },
-      p_steps: buildRoadmap(template, { level, days, today: c.today, edits }),
+      p_steps: steps,
     });
     if (error) {
+      if (leaving) await setStatus('active');
       if (String(error.message).includes('goal_limit')) throw limitReached(!!paidAt);
       throw error;
     }
-    return { goalId: data as string };
+    if (leaving) await stopGoal(c, leaving);
+    if (b.wishId) await c.sb.from('planner_wishes').delete().eq('id', b.wishId).eq('user_id', c.uid); // the goal is saved: a problem here must not hide that
+    if (deadline) {
+      const { error: late } = await c.sb.from('planner_goals').update({ deadline }).eq('id', data).eq('user_id', c.uid);
+      if (late) console.error('[planner] deadline not saved:', late.code || 'unknown'); // the goal itself is saved
+    }
+    const count = steps.reduce((sum, x) => sum + x.parts.reduce((n, p) => n + p.tasks.length, 0), 0);
+    const perDay = Math.min(MAX_PACE, Math.max(1, Math.floor(minutes / 15)));
+    return { goalId: data as string, tight: !!deadline && count > perDay * activeDaysBetween(days, c.today, deadline) };
   });
 
   route('patch', '/api/planner/goals/:id', async (c) => {
@@ -760,8 +815,9 @@ export function registerPlannerRoutes(app: Express, deps: PlannerRouteDeps) {
     if (b.onlyMe !== undefined) change.only_me = checkedBool(b.onlyMe);
     if (b.minutes !== undefined) change.minutes = checkedMinutes(b.minutes);
     if (b.days !== undefined) change.days = checkedDays(b.days);
+    if (b.deadline !== undefined) change.deadline = checkedDeadline(b.deadline, c.today);
     if (b.status !== undefined) {
-      if (b.status !== 'active' && b.status !== 'paused') throw bad();
+      if (!['active', 'paused', 'done'].includes(b.status)) throw bad();
       change.status = b.status;
     }
     const photo = b.photo === undefined || b.photo === null ? null : checkedPhoto(b.photo);
@@ -793,14 +849,40 @@ export function registerPlannerRoutes(app: Express, deps: PlannerRouteDeps) {
       throw limitReached(!!paidAt);
     }
 
-    const pausing = change.status === 'paused' && goal.status === 'active';
+    const stopping = change.status !== undefined && change.status !== 'active' && goal.status === 'active';
     const newTimes = (change.minutes !== undefined && change.minutes !== goal.minutes)
-      || (change.days !== undefined && String(change.days) !== String(goal.days));
-    if (pausing || resuming || newTimes) {
-      if (pausing) await clearAhead(c, [goal], await recentTasks(c)); // paused weeks must not count against them
-      // The next home load plans the rest of this week again.
-      await must(c.sb.from('planner_weeks').update({ created_at: DIRTY }).eq('goal_id', goal.id).gte('end_day', c.today));
-    }
+      || (change.days !== undefined && String(change.days) !== String(goal.days))
+      || (change.deadline !== undefined && change.deadline !== (goal.deadline ?? null));
+    if (change.deadline !== undefined) await respread(c, { ...goal, ...change } as GoalRow);
+    if (stopping) await stopGoal(c, goal);
+    // The next home load plans the rest of this week again.
+    else if (resuming || newTimes) await must(c.sb.from('planner_weeks').update({ created_at: DIRTY }).eq('goal_id', goal.id).gte('end_day', c.today));
+    return {};
+  });
+
+  /* ── Wishlist: dreams for later ──────────────────────────────────────── */
+
+  const WISH_COLS = 'id, type, title';
+  const myWishes = (c: Ctx): Promise<any[]> =>
+    allRows(() => c.sb.from('planner_wishes').select(WISH_COLS).eq('user_id', c.uid).order('created_at', { ascending: false }).order('id'));
+
+  route('get', '/api/planner/wishes', async (c) => ({ wishes: await myWishes(c) }));
+
+  route('post', '/api/planner/wishes', async (c) => {
+    const { type, title: words } = c.req.body ?? {};
+    if (!isGoalType(type)) throw bad('Please pick a goal.');
+    const title = checkedText(words, 60, true);
+    const wishes = await myWishes(c);
+    const same = wishes.find((w) => w.title === title);
+    if (same) return { wish: same };
+    if (wishes.length >= MAX_WISHES) throw bad('That is a lot of wishes! Take one out to add a new one.');
+    const [wish] = await must(c.sb.from('planner_wishes').insert([{ user_id: c.uid, type, title }]).select(WISH_COLS));
+    return { wish };
+  });
+
+  route('post', '/api/planner/wishes/:id/delete', async (c) => {
+    if (!UUID_RE.test(c.req.params.id)) throw notFound();
+    await must(c.sb.from('planner_wishes').delete().eq('id', c.req.params.id).eq('user_id', c.uid));
     return {};
   });
 
@@ -872,6 +954,129 @@ export function registerPlannerRoutes(app: Express, deps: PlannerRouteDeps) {
 
   route('post', '/api/planner/letter/unseal', async (c) => {
     await must(c.sb.from('planner_users').update({ letter_sealed_at: null }).eq('user_id', c.uid));
+    return {};
+  });
+
+  /* ── Task notes and the diary: only for the person ───────────────────── */
+
+  const noteOf = async (c: Ctx, id: string): Promise<any> => {
+    const row = UUID_RE.test(id) && await must(c.sb.from('planner_notes').select('*').eq('id', id).eq('user_id', c.uid).maybeSingle());
+    if (!row) throw notFound('We could not find that note.');
+    return row;
+  };
+
+  async function toNotes(c: Ctx, rows: any[]): Promise<PlannerNote[]> {
+    if (!rows.length) return [];
+    const goals = new Map((await myGoals(c)).map((g) => [g.id, g]));
+    const bucket = c.sb.storage.from(PHOTO_BUCKET);
+    const sign = async (path: string | null): Promise<string | null> =>
+      path ? (await bucket.createSignedUrl(path, PHOTO_URL_SECONDS).catch(() => null))?.data?.signedUrl ?? null : null;
+    return Promise.all(rows.map(async (n) => {
+      const goal = n.goal_id ? goals.get(n.goal_id) : undefined;
+      return {
+        id: n.id, kind: n.kind, day: n.day, title: n.title, body: n.body, takeaway: n.takeaway, mood: n.mood ?? null, saved: !!n.saved,
+        taskId: n.task_id ?? null, goalId: goal?.id ?? null, goalTitle: goal?.title ?? null, goalType: goal?.type ?? null, photoUrl: await sign(n.photo_path),
+      };
+    }));
+  }
+
+  /** The fields that were sent, checked. */
+  function noteFields(b: any): Record<string, any> {
+    const out: Record<string, any> = {};
+    if (b.title !== undefined) out.title = privateText(b.title, NOTE_TITLE_MAX).replace(/\n+/g, ' ');
+    if (b.body !== undefined) out.body = privateText(b.body, NOTE_BODY_MAX);
+    if (b.takeaway !== undefined) out.takeaway = privateText(b.takeaway, TAKEAWAY_MAX);
+    if (b.saved !== undefined) out.saved = checkedBool(b.saved);
+    if (b.mood !== undefined) {
+      if (b.mood !== null && !(Number.isInteger(b.mood) && b.mood >= 1 && b.mood <= 5)) throw bad();
+      out.mood = b.mood;
+    }
+    return out;
+  }
+  const isEmptyNote = (n: any) => !n.title && !n.body && !n.takeaway && !n.mood && !n.photo_path;
+
+  async function storeNotePhoto(c: Ctx, id: string, photo: Buffer): Promise<string> {
+    const path = `${c.uid}/note-${id}.jpg`;
+    const { error } = await c.sb.storage.from(PHOTO_BUCKET).upload(path, photo, { contentType: 'image/jpeg', upsert: true });
+    if (error) {
+      console.error('[planner] note photo failed:', error?.statusCode || error?.name || 'unknown');
+      throw new Fail(503, 'unavailable', 'We could not save the photo. Please try again.');
+    }
+    return path;
+  }
+  async function dropPhoto(c: Ctx, path: string) {
+    const { error } = await c.sb.storage.from(PHOTO_BUCKET).remove([path]);
+    if (error) throw new Fail(503, 'unavailable', 'We could not remove the photo. Please try again.');
+  }
+
+  route('get', '/api/planner/notes', async (c) => {
+    const { month, q, saved } = c.req.query;
+    const mine = () => c.sb.from('planner_notes').select('*').eq('user_id', c.uid);
+    const newest = (rows: any[]) => rows.sort((a, b) => b.day.localeCompare(a.day) || String(b.created_at).localeCompare(String(a.created_at)));
+    if (typeof q === 'string' && q.trim()) {
+      const words = cleanText(q.slice(0, 80)).toLocaleLowerCase();
+      const rows = await allRows(() => mine().order('id'));
+      return { notes: await toNotes(c, newest(rows.filter((n) => `${n.title}\n${n.body}\n${n.takeaway}`.toLocaleLowerCase().includes(words))).slice(0, 100)) };
+    }
+    if (saved === '1') return { notes: await toNotes(c, newest(await allRows(() => mine().eq('saved', true).order('id'))).slice(0, 200)) };
+    if (typeof month !== 'string' || !/^20\d\d-(0[1-9]|1[0-2])$/.test(month)) throw bad();
+    const last = addDays(monthStart(addDays(`${month}-01`, 32)), -1);
+    return { notes: await toNotes(c, newest(await allRows(() => mine().gte('day', `${month}-01`).lte('day', last).order('id')))) };
+  });
+
+  route('post', '/api/planner/notes', async (c) => {
+    const b = c.req.body ?? {};
+    if (b.kind !== 'task' && b.kind !== 'diary') throw bad();
+    const fields = noteFields(b);
+    const photo = b.photo ? checkedPhoto(b.photo) : null;
+    const task = b.kind === 'task' ? await myTask(c, String(b.taskId ?? '')) : null;
+    let day = c.today;
+    if (b.day !== undefined) {
+      if (typeof b.day !== 'string' || !/^20\d\d-\d\d-\d\d$/.test(b.day) || addDays(b.day, 0) !== b.day || b.day > c.today) throw bad('Please pick today or a day before it.');
+      day = b.day;
+    }
+    if (isEmptyNote(fields) && !photo) throw bad('Write something first.');
+    await letterRow(c); // only people who use the planner
+    const { count, error } = await c.sb.from('planner_notes').select('id', { count: 'exact', head: true }).eq('user_id', c.uid);
+    if (error) throw error;
+    if ((count ?? 0) >= MAX_NOTES) throw bad('Your journal is full. Delete an old note to add a new one.');
+    let [row] = await must(c.sb.from('planner_notes').insert([{
+      title: '', body: '', takeaway: '', ...fields, user_id: c.uid, kind: b.kind, day, goal_id: task?.goal_id ?? null, task_id: task?.id ?? null,
+    }]).select('*'));
+    if (photo) {
+      try {
+        const photo_path = await storeNotePhoto(c, row.id, photo);
+        [row] = await must(c.sb.from('planner_notes').update({ photo_path }).eq('id', row.id).eq('user_id', c.uid).select('*'));
+      } catch (err) {
+        // The person is told it was not saved, so nothing may stay behind to appear twice.
+        await must(c.sb.from('planner_notes').delete().eq('id', row.id).eq('user_id', c.uid));
+        throw err;
+      }
+    }
+    return { note: (await toNotes(c, [row]))[0] };
+  });
+
+  route('patch', '/api/planner/notes/:id', async (c) => {
+    const old = await noteOf(c, c.req.params.id);
+    const b = c.req.body ?? {};
+    const change = noteFields(b);
+    const photo = b.photo ? checkedPhoto(b.photo) : null;
+    if (!Object.keys(change).length && b.photo === undefined) throw bad();
+    if (isEmptyNote({ ...old, ...change, ...(b.photo !== undefined ? { photo_path: photo && 'new' } : {}) })) throw bad('Write something first.');
+    if (photo) change.photo_path = await storeNotePhoto(c, old.id, photo);
+    else if (b.photo === null && old.photo_path) {
+      await dropPhoto(c, old.photo_path);
+      change.photo_path = null;
+    }
+    const [row] = await must(c.sb.from('planner_notes').update({ ...change, updated_at: new Date(now()).toISOString() })
+      .eq('id', old.id).eq('user_id', c.uid).select('*'));
+    return { note: (await toNotes(c, [row]))[0] };
+  });
+
+  route('post', '/api/planner/notes/:id/delete', async (c) => {
+    const old = await noteOf(c, c.req.params.id);
+    if (old.photo_path) await dropPhoto(c, old.photo_path);
+    await must(c.sb.from('planner_notes').delete().eq('id', old.id).eq('user_id', c.uid));
     return {};
   });
 
@@ -979,22 +1184,29 @@ export function registerPlannerRoutes(app: Express, deps: PlannerRouteDeps) {
   route('post', '/api/planner/more', async (c) => {
     const s = await refresh(c);
     if (!s.user || !s.active.length) throw bad('Pick a goal first.');
-    const goalOf = new Map(s.active.map((g) => [g.id, g]));
-    const live = s.tasks.filter((t) => t.status !== 'returned' && goalOf.has(t.goal_id));
+    // From the Steps page: only this goal, and this very task when one is picked.
+    const { goalId, taskId } = c.req.body ?? {};
+    const goals = goalId === undefined ? s.active : s.active.filter((g) => g.id === goalId);
+    if (!goals.length) throw bad('This goal is paused.');
+    const goalOf = new Map(goals.map((g) => [g.id, g]));
+    const live = s.tasks.filter((t) => t.status !== 'returned' && goalOf.has(t.goal_id) && (taskId === undefined || t.id === taskId));
     const reply = async (t: TaskRow) => ({ task: await taskReply(c, t, goalOf.get(t.goal_id)!) });
     const open = live.find((t) => t.status === 'todo' && t.day === c.today);
     if (open) return reply(open); // nothing to add yet, or a second tap
     const today = s.tasks.filter((t) => t.status === 'done' && t.done_day === c.today);
-    if (today.length >= MAX_TASKS_PER_DAY) throw bad('3 tasks in a day is plenty. See you tomorrow!');
+    if (today.length >= MAX_TASKS_WITH_EXTRA) throw bad('5 tasks in a day is plenty. See you tomorrow!');
+    const waiting = s.tasks.filter((t) => t.status === 'todo' && t.day === c.today && s.active.some((g) => g.id === t.goal_id));
+    if (today.length + waiting.length >= MAX_TASKS_WITH_EXTRA) throw bad('Today is full. Finish the tasks in Today first.');
 
     const planned = live.find((t) => t.status === 'todo' && t.day > c.today);
     if (planned) {
       await updateOpen(c, planned.id, planned.day, { day: c.today });
       return reply(await myTask(c, planned.id));
     }
+    if (taskId !== undefined) throw notFound('We could not find that task.');
     if (!s.paidAt && c.today > lastFreeDay(s.user.started_on)) throw new Fail(403, 'needs_access', 'New tasks every week come with the full planner.');
     const doneToday = (g: GoalRow) => today.filter((t) => t.goal_id === g.id).length;
-    const goal = [...s.active].sort((a, b) => doneToday(a) - doneToday(b))[0];
+    const goal = [...goals].sort((a, b) => doneToday(a) - doneToday(b))[0];
     const { parts, rows } = await loadQueue(c, [goal]);
     const item = taskQueue(goal, parts, rows, rhythmOf(goal.type, goal))();
     if (!item) throw notFound('There is nothing left to add today.');
@@ -1007,7 +1219,12 @@ export function registerPlannerRoutes(app: Express, deps: PlannerRouteDeps) {
     await mustBeMember(c);
     const filter = c.req.query.goal;
     if (filter !== undefined && !isGoalType(filter)) throw bad();
-    let members = (await groupRows(c.sb, c.today)).map((r) => toMember(r, c.uid));
+    const [rows, cheers] = await Promise.all([
+      groupRows(c.sb, c.today),
+      must(c.sb.from('planner_cheers').select('to_user').eq('from_user', c.uid).eq('day', c.today)),
+    ]);
+    const cheered = new Set(cheers.map((x: any) => x.to_user));
+    let members = rows.map((r) => toMember(r, c.uid, cheered.has(r.user_id)));
     if (filter) {
       members = rankMembers(members.filter((m) => m.goalTypes.includes(filter as GoalType)))
         // goalTitle belongs to the first goal: don't show another goal's title under this filter.
@@ -1028,12 +1245,14 @@ export function registerPlannerRoutes(app: Express, deps: PlannerRouteDeps) {
       must(c.sb.from('planner_cheers').select('day').eq('from_user', c.uid).eq('to_user', id).eq('day', c.today).maybeSingle()),
     ]);
     const o = await outline(c.sb, goals.map((g: any) => g.id));
+    // The same percent the person sees on their own board.
+    const shares = await partShares(c, goals.filter((g: any) => g.status === 'active'), o, id);
     return {
-      member: toMember(row, c.uid),
+      member: toMember(row, c.uid, !!cheer),
       boardStyle: user?.board_style ?? 'chikoo',
       goals: goals.filter((g: any) => g.status === 'active').map((g: any) => {
         const p = progress(g.id, o);
-        return { type: g.type, title: plannerPersonalInfo(g.title) ? 'My goal' : g.title, partsDone: p.partsDone, partsTotal: p.partsTotal, currentStep: p.step?.title ?? null };
+        return { type: g.type, title: plannerPersonalInfo(g.title) ? 'My goal' : g.title, partsDone: p.partsDone, partsTotal: p.partsTotal, partShare: shares.get(g.id) ?? 0, currentStep: p.step?.title ?? null };
       }),
       stepsDone: stepsFinished(o),
       cheeredToday: !!cheer,

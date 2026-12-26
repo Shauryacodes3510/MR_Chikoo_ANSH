@@ -3,10 +3,10 @@
  * Rows use the column names of supabase/migrations/20261226_planner.sql.
  */
 import {
-  FREE_DAYS, FREE_MAX_GOALS, FREE_WEEKLY_TASKS, MAX_TASKS_PER_DAY, PAID_MAX_GOALS,
+  FREE_DAYS, FREE_MAX_GOALS, FREE_WEEKLY_TASKS, MAX_TASKS_PER_DAY, MAX_TASKS_WITH_EXTRA, PAID_MAX_GOALS,
   type GoalLevel, type GoalType, type PlannerAccess, type PlannerTemplate, type PlannerTemplateTask,
 } from '../plannerTypes';
-import { addDays, daysBetween, mondayOf, monthStart, weekday } from './dates';
+import { activeDaysBetween, addDays, daysBetween, mondayOf, monthStart, weekday } from './dates';
 
 export const PLAN_DAYS = 7;
 export const AWAY_DAYS = 7;
@@ -15,7 +15,7 @@ export const SMALL_MINUTES = 5;
 export const BACK_PREFIX = 'back:';
 const RHYTHM_PREFIX = 'rhythm:';
 
-export interface EngineGoal { id: string; type: GoalType; level: GoalLevel; minutes: number; days: number[]; title?: string }
+export interface EngineGoal { id: string; type: GoalType; level: GoalLevel; minutes: number; days: number[]; title?: string; deadline?: string | null }
 export interface EnginePart { id: string; goal_id: string; position: number; tasks: PlannerTemplateTask[] }
 export interface KeyRow { goal_id: string; template_key: string; status: 'todo' | 'done' | 'returned' }
 export interface EngineTask extends KeyRow { id: string; day: string; minutes: number; moves: number }
@@ -57,12 +57,29 @@ export const lastFreeDay = (startedOn: string): string => addDays(startedOn, FRE
 
 /* ── Roadmap ──────────────────────────────────────────────────────────────── */
 
+/** The day task number `count` of `all` should be done: one per active day, or faster when a deadline is closer than that. */
+export function finishDay(count: number, all: number, opts: { days: number[]; today: string; deadline?: string | null }): string {
+  const easy = Math.ceil((count * 7) / opts.days.length) - 1;
+  if (!opts.deadline || opts.deadline < opts.today || all <= activeDaysBetween(opts.days, opts.today, opts.deadline)) return addDays(opts.today, easy);
+  return addDays(opts.today, Math.ceil((count * (daysBetween(opts.today, opts.deadline) + 1)) / all) - 1);
+}
+
+/** Most tasks one goal gets on a day, however close its deadline is. */
+export const MAX_PACE = 3;
+/** Tasks a goal needs on each active day to be ready in time. 1 without a deadline or after it. */
+export function paceFor(goal: Pick<EngineGoal, 'days' | 'deadline'>, tasksLeft: number, from: string): number {
+  if (!goal.deadline || goal.deadline < from) return 1;
+  return Math.min(MAX_PACE, Math.max(1, Math.ceil(tasksLeft / Math.max(1, activeDaysBetween(goal.days, from, goal.deadline)))));
+}
+
 /** The person's copy of the template: only their level's tasks, each part in the month it should be finished. */
 export function buildRoadmap(
   template: PlannerTemplate,
-  opts: { level: GoalLevel; days: number[]; today: string; edits?: RoadmapEdits | null },
+  opts: { level: GoalLevel; days: number[]; today: string; deadline?: string | null; edits?: RoadmapEdits | null },
 ): NewStep[] {
   const skip = new Set(opts.edits?.skip ?? []);
+  const all = template.steps.flatMap((s) => s.parts).filter((p) => !skip.has(p.key))
+    .reduce((sum, p) => sum + tasksForLevel(p.tasks, opts.level).length, 0);
   let count = 0;
   const steps: NewStep[] = [];
   for (const step of template.steps) {
@@ -72,10 +89,9 @@ export function buildRoadmap(
       if (skip.has(part.key) || tasks.length === 0) continue; // an empty part could never be finished
       count += tasks.length;
       const text = opts.edits?.text[part.key];
-      const finish = addDays(opts.today, Math.ceil((count * 7) / opts.days.length) - 1); // one task per active day
       parts.push({
         key: part.key, title: text?.title ?? part.title, done_when: text?.doneWhen ?? part.doneWhen,
-        month: monthStart(finish), tasks,
+        month: monthStart(finishDay(count, all, opts)), tasks,
       });
     }
     if (parts.length) steps.push({ key: step.key, title: step.title, parts });
@@ -139,7 +155,8 @@ function spread<T>(list: T[], k: number): T[] {
 }
 
 /**
- * One task per goal on each of its active days that has none yet, never above 3 a day in total.
+ * One task per goal on each of its active days, never above 3 a day in total. A goal with a close deadline gets more
+ * on the same day, while its minutes allow it and the day stays at 5 or less.
  * `tasks` = everything already on those days; `rows` = every row ever made for these goals (for the queue).
  */
 export function planTasks(input: {
@@ -151,30 +168,68 @@ export function planTasks(input: {
   const live = tasks.filter((t) => t.status !== 'returned');
   const perDay = new Map<string, number>();
   for (const t of live) perDay.set(t.day, (perDay.get(t.day) ?? 0) + 1);
-  const out: NewTask[] = [];
+  const add = (day: string, n = 1) => perDay.set(day, (perDay.get(day) ?? 0) + n);
 
-  for (const { goal, start, end, from } of windows) {
+  // First every goal gets its one task a day, so a hurried goal never takes another goal's place.
+  let given = 0;
+  const plans = windows.map(({ goal, start, end, from }) => {
     const free: string[] = [];
     const later: string[] = [];
+    const hurry: string[] = [];
     // A brand new goal gets its first task right away, even when today is a rest day.
     const isNew = !rows.some((r) => r.goal_id === goal.id);
     for (let day = from; day <= end; day = addDays(day, 1)) {
       if (!goal.days.includes(weekday(day)) && !(isNew && day === from)) continue;
+      hurry.push(day);
       if ((perDay.get(day) ?? 0) >= MAX_TASKS_PER_DAY) continue;
       if (live.some((t) => t.goal_id === goal.id && t.day === day)) continue;
       (paid || day <= freeEnd ? free : later).push(day);
     }
     if (later.length) {
       // After the free days: 3 tasks in these 7 days for the person, whatever they already had included.
-      const had = [...tasks, ...out].filter((t) => t.day > freeEnd && t.day >= start && t.day <= end).length;
-      free.push(...spread(later, FREE_WEEKLY_TASKS - had));
+      const had = tasks.filter((t) => t.day > freeEnd && t.day >= start && t.day <= end).length + given;
+      const some = spread(later, FREE_WEEKLY_TASKS - had);
+      given += some.length;
+      free.push(...some);
     }
+    for (const day of free) add(day);
+    return { goal, from, hurry, slots: new Map(free.map((day) => [day, 1])) };
+  });
+
+  // Then the goals that would not be ready in time get more, in turns.
+  const paces = plans.map(({ goal, from }) => {
+    const used = new Set(rows.filter((r) => r.goal_id === goal.id && r.status !== 'returned').map((r) => baseKey(r.template_key)));
+    const left = parts.filter((p) => p.goal_id === goal.id).reduce((sum, p) => sum + p.tasks.filter((t) => !used.has(t.key)).length, 0);
+    return paid ? paceFor(goal, left, from) : 1;
+  });
+  for (let round = 2; round <= MAX_PACE; round++) {
+    plans.forEach(({ goal, hurry, slots }, i) => {
+      if (paces[i] < round) return;
+      for (const day of hurry) {
+        if (goal.deadline && day > goal.deadline) continue;
+        const has = live.filter((t) => t.goal_id === goal.id && t.day === day).length + (slots.get(day) ?? 0);
+        if (has >= round || (perDay.get(day) ?? 0) >= MAX_TASKS_WITH_EXTRA) continue;
+        slots.set(day, (slots.get(day) ?? 0) + 1);
+        add(day);
+      }
+    });
+  }
+
+  const out: NewTask[] = [];
+  for (const { goal, slots } of plans) {
     const next = taskQueue(goal, parts, rows, input.rhythm(goal.type, goal));
-    for (const day of free) {
-      const item = next();
-      if (!item) break;
-      out.push(toNewTask(goal, item, day));
-      perDay.set(day, (perDay.get(day) ?? 0) + 1);
+    let held: QueueItem | null = null;
+    for (const day of [...slots.keys()].sort()) {
+      let minutes = live.filter((t) => t.goal_id === goal.id && t.day === day).reduce((sum, t) => sum + t.minutes, 0);
+      for (let n = slots.get(day)!; n > 0; n--) {
+        const item = held ?? next();
+        held = null;
+        if (!item) break;
+        const task = toNewTask(goal, item, day);
+        if (minutes > 0 && minutes + task.minutes > goal.minutes) { held = item; break; } // no time left that day
+        out.push(task);
+        minutes += task.minutes;
+      }
     }
   }
   return out;
@@ -199,8 +254,10 @@ export function makeRoom(goal: EngineGoal, task: EngineTask, day: string, tasks:
   let there = tasks.filter((t) => t.id !== task.id && t.day === day && t.status !== 'returned');
   const out: string[] = [];
   const drop = (t: EngineTask) => { out.push(t.id); there = there.filter((x) => x.id !== t.id); };
+  // A day that a deadline made fuller stays as full, never fuller.
+  const cap = Math.max(MAX_TASKS_PER_DAY, there.length);
   const minutes = () => there.filter((t) => t.goal_id === goal.id).reduce((sum, t) => sum + t.minutes, 0);
-  while (minutes() + task.minutes > goal.minutes || there.length >= MAX_TASKS_PER_DAY) {
+  while (minutes() + task.minutes > goal.minutes || there.length >= cap) {
     const open = there.filter((t) => t.status === 'todo');
     const rival = open.find((t) => t.goal_id === goal.id)
       // Only the total is too high: take one from a goal that has two that day.

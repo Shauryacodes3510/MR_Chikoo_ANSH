@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   ArrowLeft, Award, BookCheck, Camera, ChevronRight, Crown, EyeOff, Flame, Image as ImageIcon, Loader2, Lock, Mountain,
-  Palette, Pause, Pencil, Play, Plus, Rocket, Star, Target, Trash2, Users, Volume2, VolumeX, Zap, type LucideIcon,
+  Palette, Pause, Pencil, Play, Plus, Rocket, Star, Target, Repeat, Trash2, Trophy, Users, Volume2, VolumeX, Zap, Settings as SettingsIcon, type LucideIcon,
 } from 'lucide-react';
 import { BadgeMedal, CARD, MUTED } from '../../../components/profile/ProfileUi';
 import { soundManager } from '../../../lib/sounds';
@@ -9,54 +9,23 @@ import { haptic } from '../../../lib/haptics';
 import { useTranslation } from '../../../lib/translation/TranslationContext';
 import GoalPicture from '../board/GoalPicture';
 import Keepsakes from '../components/Keepsakes';
+import { MyAvatar } from '../components/PageHead';
+import Wishlist from '../components/Wishlist';
 import { PlannerDialog, canOfferPlan } from '../components/OfferSheet';
-import { BTN_MAIN, BTN_SOFT, Bar, FOCUS, GREEN_TEXT, PURPLE_TEXT, formatDay, goalTypeName } from '../components/Roadmap';
+import { BTN_MAIN, BTN_SOFT, Bar, FOCUS, GREEN_TEXT, PURPLE_TEXT, formatDay } from '../components/Roadmap';
 import { PlannerApiError, plannerApi } from '../lib/api';
+import { shrinkPhoto } from '../lib/photo';
 import { usePlanner } from '../lib/PlannerContext';
 import { playMoment, plannerSoundsOn, setPlannerSounds } from '../lib/plannerSounds';
+import DeadlinePicker, { useDeadlineText } from '../components/DeadlinePicker';
+import TimeStepper from '../components/TimeStepper';
+import { MIN_MINUTES } from '../lib/timeSplit';
 import { PLANNER_SELLING, goalLevel, type DailyMinutes, type PlannerGoal, type UpdateGoalBody } from '../plannerTypes';
-import Group from './Group';
 
 const messageOf = (e: unknown) => (e instanceof Error && e.message ? e.message : 'Something went wrong. Please try again.');
 const share = goalLevel;
 const MINUTES: DailyMinutes[] = [10, 20, 30, 60];
 const TITLE_MAX = 60;
-
-/* ── Photo ───────────────────────────────────────────────────────────────── */
-
-const MAX_BYTES = 600 * 1024;
-const MAX_SIDE = 900;
-
-/** Draws the photo again as a small JPEG. The new picture has no location or camera data. */
-async function shrinkPhoto(file: File): Promise<string> {
-  const url = URL.createObjectURL(file);
-  try {
-    const img = new Image();
-    img.src = url;
-    await img.decode();
-    let side = MAX_SIDE;
-    for (let round = 0; round < 4; round += 1) {
-      const k = Math.min(1, side / Math.max(img.naturalWidth, img.naturalHeight));
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.max(1, Math.round(img.naturalWidth * k));
-      canvas.height = Math.max(1, Math.round(img.naturalHeight * k));
-      const ctx = canvas.getContext('2d');
-      if (!ctx) throw new Error('no canvas');
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      for (const quality of [0.85, 0.75, 0.62, 0.5]) {
-        const data = canvas.toDataURL('image/jpeg', quality);
-        // The whole data URL counts, so the server's limit fits either way of measuring.
-        if (data.startsWith('data:image/jpeg') && data.length <= MAX_BYTES) return data;
-      }
-      side = Math.round(side * 0.75);
-    }
-    throw new Error('too big');
-  } finally {
-    URL.revokeObjectURL(url);
-  }
-}
 
 /* ── Edit one goal ───────────────────────────────────────────────────────── */
 
@@ -83,15 +52,17 @@ function Switch({ on, onChange, label, text, icon: Icon = EyeOff }: { on: boolea
 
 function GoalForm({ goal, onClose, onBusy }: { goal: PlannerGoal; onClose: () => void; onBusy: (v: boolean) => void }) {
   const { t, language } = useTranslation();
-  const { reload, notify, openOffer, home } = usePlanner();
+  const { reload, notify, openOffer, home, startDream, finishDream } = usePlanner();
+  const [sure, setSure] = useState(false);
   const [title, setTitle] = useState(goal.title);
   const [minutes, setMinutes] = useState(goal.minutes);
   const [days, setDays] = useState(goal.days);
+  const [deadline, setDeadline] = useState(goal.deadline);
   const [onlyMe, setOnlyMe] = useState(goal.onlyMe);
   /** undefined = not changed, null = remove. */
   const [photo, setPhoto] = useState<string | null | undefined>(undefined);
   const [reading, setReading] = useState(false);
-  const [busy, setBusy] = useState<'save' | 'status' | null>(null);
+  const [busy, setBusy] = useState<'save' | 'status' | 'done' | null>(null);
   const [error, setError] = useState('');
   const [limit, setLimit] = useState(false);
   const file = useRef<HTMLInputElement>(null);
@@ -107,11 +78,20 @@ function GoalForm({ goal, onClose, onBusy }: { goal: PlannerGoal; onClose: () =>
   if (clean !== goal.title) patch.title = clean;
   if (minutes !== goal.minutes) patch.minutes = minutes;
   if (sorted.join() !== [...goal.days].sort((a, b) => a - b).join()) patch.days = sorted;
+  if (deadline !== goal.deadline) patch.deadline = deadline;
   if (onlyMe !== goal.onlyMe) patch.onlyMe = onlyMe;
   if (photo !== undefined) patch.photo = photo;
   const changed = Object.keys(patch).length > 0;
   const shownPhoto = photo === undefined ? goal.photoUrl : photo;
 
+  const finish = async () => {
+    setBusy('done');
+    onBusy(true);
+    const ok = await finishDream(goal);
+    onBusy(false);
+    setBusy(null);
+    if (ok) onClose();
+  };
   const send = async (kind: 'save' | 'status', body: UpdateGoalBody, done: string) => {
     if (busy) return;
     setBusy(kind);
@@ -153,7 +133,7 @@ function GoalForm({ goal, onClose, onBusy }: { goal: PlannerGoal; onClose: () =>
     <div className="space-y-5 pb-2">
       <div className="flex items-center gap-4">
         <span aria-hidden className="w-[96px] h-[96px] shrink-0 rounded-2xl overflow-hidden">
-          <GoalPicture type={goal.type} level={share(goal)} photoUrl={shownPhoto ?? undefined} size={96} />
+          <GoalPicture type={goal.type} title={goal.title} level={share(goal)} photoUrl={shownPhoto ?? undefined} size={96} />
         </span>
         <div className="min-w-0 flex-1 space-y-2">
           <input
@@ -189,12 +169,18 @@ function GoalForm({ goal, onClose, onBusy }: { goal: PlannerGoal; onClose: () =>
       </label>
 
       <fieldset>
+        <legend className="mb-1.5 text-[14px] font-bold">{t('By when do you want it?')}</legend>
+        <DeadlinePicker value={deadline} today={home.today} onChange={setDeadline} />
+      </fieldset>
+
+      <fieldset>
         <legend className="mb-1.5 text-[14px] font-bold">{t('Minutes a day')}</legend>
         <div className="grid grid-cols-4 gap-2">
           {MINUTES.map((m) => (
             <button key={m} type="button" aria-pressed={minutes === m} aria-label={t('{count} minutes', { count: m })} onClick={() => { haptic('tap'); setMinutes(m); }} className={chip(minutes === m)}>{m}</button>
           ))}
         </div>
+        <div className="mt-2"><TimeStepper value={minutes} min={MIN_MINUTES} onChange={setMinutes} /></div>
       </fieldset>
 
       <fieldset>
@@ -232,17 +218,33 @@ function GoalForm({ goal, onClose, onBusy }: { goal: PlannerGoal; onClose: () =>
         >
           {busy === 'save' && <Loader2 size={18} className="animate-spin" aria-hidden />} {t('Save')}
         </button>
-        {goal.status !== 'done' && (
-          <button
+        <button
             type="button"
             className={BTN_SOFT}
             disabled={!!busy || reading}
-            onClick={() => void send('status', { status: goal.status === 'paused' ? 'active' : 'paused' }, goal.status === 'paused' ? t('Welcome back to this goal') : t('Goal paused. Your progress is safe.'))}
+            onClick={() => void send('status', { status: goal.status === 'active' ? 'paused' : 'active' }, goal.status !== 'active' ? t('Welcome back to this goal') : t('Goal paused. Your progress is safe.'))}
           >
-            {busy === 'status' ? <Loader2 size={18} className="animate-spin" aria-hidden /> : goal.status === 'paused' ? <Play size={17} aria-hidden /> : <Pause size={17} aria-hidden />}
-            {goal.status === 'paused' ? t('Start this goal again') : t('Pause this goal')}
+            {busy === 'status' ? <Loader2 size={18} className="animate-spin" aria-hidden /> : goal.status !== 'active' ? <Play size={17} aria-hidden /> : <Pause size={17} aria-hidden />}
+            {goal.status !== 'active' ? t('Start this goal again') : t('Pause this goal')}
+        </button>
+        {goal.status === 'active' && (
+          <button type="button" className={BTN_SOFT} disabled={!!busy || reading} onClick={() => { onClose(); startDream({ replace: goal.id }); }}>
+            <Repeat size={17} aria-hidden /> {t('Replace with another dream')}
           </button>
         )}
+        {goal.status !== 'done' && (sure ? (
+          <div className="rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 p-3.5 text-center">
+            <p className="text-[14.5px] font-bold leading-snug">{t('Did you really reach it? No new tasks come for it after this.')}</p>
+            <div className="mt-3 grid grid-cols-2 gap-2.5">
+              <button type="button" className={BTN_SOFT} disabled={!!busy} onClick={() => setSure(false)}>{t('Not yet')}</button>
+              <button type="button" className={BTN_MAIN} disabled={!!busy} onClick={() => void finish()}>{busy === 'done' && <Loader2 size={18} className="animate-spin" aria-hidden />} {t('Yes!')}</button>
+            </div>
+          </div>
+        ) : (
+          <button type="button" className={BTN_SOFT} disabled={!!busy || reading} onClick={() => { haptic('tap'); setSure(true); }}>
+            <Trophy size={17} className="text-amber-500" aria-hidden /> {t('I reached this dream')}
+          </button>
+        ))}
       </div>
     </div>
   );
@@ -255,6 +257,7 @@ type BadgeDef = { id: string; icon: LucideIcon; name: string; now: number; goal:
 function Badges() {
   const { t } = useTranslation();
   const { home } = usePlanner();
+  const [all, setAll] = useState(false);
   const { tasksDone, partsDone, stepsDone } = home.totals;
   const badges: BadgeDef[] = [
     { id: 'b1', icon: Rocket, name: t('First task'), now: tasksDone, goal: 1 },
@@ -267,26 +270,29 @@ function Badges() {
     { id: 'b8', icon: Crown, name: t('5 main steps'), now: stepsDone, goal: 5 },
   ];
   const earned = badges.filter((b) => b.now >= b.goal).length;
+  const medal = (b: BadgeDef, size: number, count: boolean) => {
+    const has = b.now >= b.goal;
+    return (
+      <li key={b.id} className="min-w-0 flex flex-col items-center text-center">
+        <span className="relative">
+          <BadgeMedal badge={b} earned={has} size={size} />
+          {!has && <span aria-hidden className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 text-slate-600 dark:text-slate-200"><Lock size={15} strokeWidth={3} className="fill-white dark:fill-[#242424]" /></span>}
+        </span>
+        <span className="mt-1.5 text-[13px] font-bold leading-tight break-words">{b.name}</span>
+        {count ? <span className={`mt-0.5 text-[13px] font-semibold tabular-nums ${has ? GREEN_TEXT : MUTED}`}>{has ? t('Earned') : `${b.now}/${b.goal}`}</span> : has && <span className="sr-only">{t('Earned')}</span>}
+      </li>
+    );
+  };
   return (
-    <section>
-      <div className="mb-2.5 flex items-baseline justify-between gap-2">
+    <section className={`${CARD} p-4`}>
+      <button type="button" onClick={() => { soundManager.play('click'); setAll(true); }} className={`-my-1.5 w-full min-h-[44px] flex items-center justify-between gap-2 rounded-xl cursor-pointer ${FOCUS}`}>
         <h2 className="font-display font-black text-[18px]">{t('Badges')}</h2>
-        <span className={`text-[12.5px] font-bold tabular-nums ${MUTED}`}>{t('{done} of {total}', { done: earned, total: badges.length })}</span>
-      </div>
-      <ul className={`${CARD} px-2 py-4 grid grid-cols-4 gap-x-1 gap-y-4`}>
-        {badges.map((b) => {
-          const has = b.now >= b.goal;
-          return (
-            <li key={b.id} className="min-w-0 flex flex-col items-center text-center">
-              <BadgeMedal badge={b} earned={has} size={58} />
-              <span className="mt-1 text-[11.5px] font-bold leading-tight break-words">{b.name}</span>
-              <span className={`mt-0.5 text-[11px] font-semibold tabular-nums ${has ? GREEN_TEXT : MUTED}`}>
-                {has ? t('Earned') : `${b.now}/${b.goal}`}
-              </span>
-            </li>
-          );
-        })}
-      </ul>
+        <span className="flex items-center gap-1 text-[14.5px] font-bold tabular-nums">{t('{done} of {total}', { done: earned, total: badges.length })} <ChevronRight size={20} aria-hidden /></span>
+      </button>
+      <ul className="mt-2.5 grid grid-cols-4 gap-x-1">{badges.slice(0, 4).map((b) => medal(b, 62, false))}</ul>
+      <PlannerDialog open={all} onClose={() => setAll(false)} title={t('Badges')}>
+        <ul className="pb-4 grid grid-cols-3 gap-x-2 gap-y-5">{badges.map((b) => medal(b, 78, true))}</ul>
+      </PlannerDialog>
     </section>
   );
 }
@@ -299,164 +305,187 @@ function RowButton({ icon, title, text, onClick }: { icon: ReactNode; title: str
       <span aria-hidden className="shrink-0">{icon}</span>
       <span className="min-w-0 flex-1">
         <span className="block font-display font-extrabold text-[15px] leading-tight">{title}</span>
-        {text && <span className={`block mt-0.5 text-[12.5px] font-semibold leading-snug ${MUTED}`}>{text}</span>}
+        {text && <span className={`block mt-0.5 text-[13px] font-semibold leading-snug ${MUTED}`}>{text}</span>}
       </span>
       <ChevronRight size={17} className={`shrink-0 ${MUTED}`} aria-hidden />
     </button>
   );
 }
 
-function BigTile({ icon, title, text, colors, onClick }: { icon: ReactNode; title: string; text: string; colors: [string, string, string]; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={() => { soundManager.play('click'); haptic('tap'); onClick(); }}
-      className={`min-h-[124px] rounded-3xl p-3.5 flex flex-col items-start text-left text-white cursor-pointer active:translate-y-1 active:!shadow-none transition-all ${FOCUS}`}
-      style={{ background: `linear-gradient(150deg, ${colors[0]}, ${colors[1]})`, boxShadow: `0 5px 0 ${colors[2]}` }}
-    >
-      <span className="w-11 h-11 rounded-2xl bg-white/20 flex items-center justify-center">{icon}</span>
-      <span className="mt-auto pt-2 block font-display font-black text-[17px] leading-tight">{title}</span>
-      <span className="mt-0.5 block text-[13px] font-semibold leading-snug">{text}</span>
-    </button>
-  );
-}
+const LINE = 'border-t border-[#E8ECF3] dark:border-white/12';
 
-export default function Me({ openGroup = false }: { openGroup?: boolean }) {
+function Overview() {
   const { t, language } = useTranslation();
-  const { home, openSetup, openOffer, openBoard, exit } = usePlanner();
-  const [editing, setEditing] = useState<PlannerGoal | null>(null);
-  const [editOpen, setEditOpen] = useState(false);
-  const [editBusy, setEditBusy] = useState(false);
-  const [groupOpen, setGroupOpen] = useState(openGroup);
-  const [sounds, setSounds] = useState(plannerSoundsOn);
-  const { access, group, totals } = home;
-  const active = home.goals.filter((g) => g.status === 'active').length;
-  const full = active >= access.maxGoals;
+  const { home, openBoard, openGroup } = usePlanner();
+  const { group, totals } = home;
   const weekDone = home.week.reduce((sum, d) => sum + d.done, 0);
-
   const stats = [
     { value: totals.tasksDone, label: t('Tasks done') },
-    { value: totals.partsDone, label: t('Sub parts done') },
-    { value: totals.stepsDone, label: t('Main steps done') },
+    { value: totals.partsDone, label: t('Parts done') },
+    { value: totals.stepsDone, label: t('Steps done') },
   ];
-
+  const door = (Icon: LucideIcon, title: string, text: string, onClick: () => void) => (
+    <button type="button" onClick={() => { soundManager.play('click'); haptic('tap'); onClick(); }} className={`w-full min-h-[56px] py-2 flex items-center gap-4 text-left cursor-pointer rounded-xl ${FOCUS}`}>
+      <Icon size={25} className={`shrink-0 ${PURPLE_TEXT}`} aria-hidden />
+      <span className="flex-1 min-w-0 font-display font-extrabold text-[17px]">{title}</span>
+      {text && <span className="max-w-[50%] text-right text-[14px] font-semibold leading-tight">{text}</span>}
+      <ChevronRight size={21} className="shrink-0" aria-hidden />
+    </button>
+  );
   return (
-    <div className="space-y-6 font-sans">
-      <header>
-        <h1 className="text-[26px] font-display font-black tracking-tight">{t('Me')}</h1>
-        <p className={`text-[14px] font-semibold ${MUTED}`}>{t('Look what you did, {name}.', { name: home.firstName })}</p>
-      </header>
-
-      {/* the two big doors */}
-      <div className="grid grid-cols-2 gap-3">
-        <BigTile icon={<Palette size={26} aria-hidden />} title={t('My board')} text={t('Look, word and share')} colors={['#7A28D3', '#8B35E8', '#5B1BA0']} onClick={openBoard} />
-        <BigTile
-          icon={<Users size={26} aria-hidden />}
-          title={t('Community')}
-          text={!group.joined ? t('Meet other dreamers') : group.rank ? t('You are number {rank} this week', { rank: group.rank }) : t('Finish tasks to get your place')}
-          colors={['#0369A1', '#075985', '#0C4A6E']}
-          onClick={() => setGroupOpen(true)}
-        />
-      </div>
-
-      {/* progress */}
-      <section aria-label={t('My progress')} className={`${CARD} p-4`}>
-        <dl className="grid grid-cols-3 gap-2 text-center">
+    <div className="space-y-4">
+      <section aria-labelledby="planner-progress" className={`${CARD} p-4`}>
+        <h2 id="planner-progress" className="font-display font-black text-[18px]">{t('My progress')}</h2>
+        <dl className="mt-3 grid grid-cols-3 gap-2 text-center">
           {stats.map((s) => (
             <div key={s.label} className="flex flex-col">
-              <dd className="font-display font-black text-[26px] leading-none tabular-nums">{s.value}</dd>
-              <dt className={`order-last mt-1.5 text-[12px] font-semibold leading-tight ${MUTED}`}>{s.label}</dt>
+              <dd className="font-display font-black text-[28px] leading-none tabular-nums">{s.value}</dd>
+              <dt className={`order-last mt-1.5 text-[14px] font-semibold leading-tight ${MUTED}`}>{s.label}</dt>
             </div>
           ))}
         </dl>
-        <div className="mt-4 pt-4 border-t border-[#E8ECF3] dark:border-slate-700/60">
-          <div className="flex items-center justify-between gap-2 text-[13px] font-bold">
-            <span>{t('Last 7 days: {count} tasks', { count: weekDone })}</span>
-            <span className="flex items-center gap-1 text-amber-700 dark:text-amber-400">
-              <Flame size={16} aria-hidden /> {home.streak === 1 ? t('1 day streak') : t('{count} day streak', { count: home.streak })}
-            </span>
+        <div className={`mt-4 pt-4 ${LINE}`}>
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="font-display font-extrabold text-[16px]">{t('Last 7 days')}</h3>
+            <span className="flex items-center gap-1.5 font-display font-extrabold text-[15.5px] text-amber-700 dark:text-amber-400"><Flame size={18} aria-hidden /> {weekDone === 1 ? t('1 task') : t('{count} tasks', { count: weekDone })}</span>
           </div>
           <ul className="mt-3 grid grid-cols-7 gap-1.5">
             {home.week.map((d) => {
               const pct = d.planned > 0 ? Math.min(1, d.done / d.planned) : d.done > 0 ? 1 : 0;
               return (
-                <li key={d.day} className="flex flex-col items-center gap-1">
-                  <span aria-hidden className="relative w-full max-w-7 h-12 rounded-lg bg-slate-100 dark:bg-[#333] overflow-hidden">
+                <li key={d.day} className="flex flex-col items-center gap-1.5">
+                  <span aria-hidden className="relative w-full max-w-7 h-12 rounded-lg bg-slate-200 dark:bg-[#3a3a3e] overflow-hidden">
                     <span className="absolute inset-x-0 bottom-0 rounded-lg bg-[#10b981]" style={{ height: `${pct * 100}%` }} />
                   </span>
-                  <span aria-hidden className={`text-[11px] font-bold ${d.day === home.today ? PURPLE_TEXT : MUTED}`}>{formatDay(d.day, language, { weekday: 'narrow' })}</span>
-                  <span className="sr-only">
-                    {formatDay(d.day, language, { weekday: 'long' })}: {t('{done} of {total} tasks done', { done: d.done, total: d.planned })}
-                  </span>
+                  <span aria-hidden className={`text-[13px] font-bold ${d.day === home.today ? PURPLE_TEXT : MUTED}`}>{formatDay(d.day, language, { weekday: 'narrow' })}</span>
+                  <span className="sr-only">{formatDay(d.day, language, { weekday: 'long' })}: {t('{done} of {total} tasks done', { done: d.done, total: d.planned })}</span>
                 </li>
               );
             })}
           </ul>
         </div>
       </section>
-
-      <Badges />
-
-      {/* goals */}
-      <section>
-        <h2 className="mb-2.5 font-display font-black text-[18px]">{t('My goals')}</h2>
-        <ul className="space-y-3">
-          {home.goals.map((g) => (
-            <li key={g.id}>
-              <button
-                type="button"
-                aria-label={t('Change {goal}', { goal: g.title })}
-                onClick={() => { soundManager.play('click'); setEditing(g); setEditOpen(true); }}
-                className={`${CARD} w-full p-3 flex items-center gap-3 text-left cursor-pointer active:scale-[0.99] transition ${FOCUS}`}
-              >
-                <span aria-hidden className={`w-[64px] h-[64px] shrink-0 rounded-2xl overflow-hidden ${g.status === 'paused' ? 'opacity-60' : ''}`}>
-                  <GoalPicture type={g.type} level={share(g)} photoUrl={g.photoUrl ?? undefined} size={64} still />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-display font-extrabold text-[15px] leading-tight break-words">{g.title}</span>
-                  <span className={`mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] font-semibold ${MUTED}`}>
-                    <span>{goalTypeName(t, g.type)}</span>
-                    {g.status === 'paused' && <span className="px-1.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 font-bold">{t('Paused')}</span>}
-                    {g.status === 'done' && <span className="px-1.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-bold">{t('Finished')}</span>}
-                    {g.onlyMe && <span className="flex items-center gap-1"><EyeOff size={12} aria-hidden /> {t('Only me')}</span>}
-                  </span>
-                  <span className="mt-2 block"><Bar value={share(g)} /></span>
-                </span>
-                <Pencil size={16} className={`shrink-0 ${MUTED}`} aria-hidden />
-              </button>
-            </li>
-          ))}
-        </ul>
-        {!full ? (
-          <button type="button" className={`${BTN_SOFT} mt-3`} onClick={openSetup}><Plus size={18} aria-hidden /> {home.goals.length ? t('Add another goal') : t('Pick a goal')}</button>
-        ) : access.paid ? (
-          <p className={`mt-3 text-[13px] font-semibold leading-snug ${MUTED}`}>{t('You have {count} active goals, and that is the most at one time. Pause one to start another.', { count: active })}</p>
-        ) : (
-          <>
-            <button type="button" className={`${BTN_SOFT} mt-3`} onClick={openOffer}><Lock size={16} aria-hidden /> {t('Add another goal')}</button>
-            <p className={`mt-2.5 text-[12.5px] font-semibold leading-snug ${MUTED}`}>{t('The free plan has one active goal. More goals are part of the full plan.')}</p>
-          </>
-        )}
+      <section className={`${CARD} px-4 py-1`}>
+        {door(Palette, t('My board'), '', openBoard)}
+        <div className={LINE}>{door(Users, t('Community'), !group.joined ? t('Join') : group.rank ? t('#{rank} this week', { rank: group.rank }) : t('Not ranked yet'), openGroup)}</div>
       </section>
+      <Badges />
+    </div>
+  );
+}
 
-      {home.goals.length > 0 && <Keepsakes />}
+function Goals({ onEdit }: { onEdit: (g: PlannerGoal) => void }) {
+  const { t } = useTranslation();
+  const due = useDeadlineText();
+  const { home, openSetup, openOffer } = usePlanner();
+  const { access } = home;
+  const active = home.goals.filter((g) => g.status === 'active');
+  const rest = home.goals.filter((g) => g.status !== 'active');
+  const full = active.length >= access.maxGoals;
+  const row = (g: PlannerGoal) => (
+    <li key={g.id} className={LINE}>
+      <button type="button" aria-label={t('Change {goal}', { goal: g.title })} onClick={() => { soundManager.play('click'); onEdit(g); }} className={`w-full py-3 flex items-center gap-3.5 text-left cursor-pointer rounded-xl active:scale-[0.99] transition ${FOCUS}`}>
+        <span aria-hidden className={`shrink-0 ${g.status === 'paused' ? 'opacity-60' : ''}`}><GoalPicture type={g.type} title={g.title} level={1} photoUrl={g.photoUrl} size={76} still /></span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-display font-extrabold text-[16.5px] leading-tight break-words">{g.title}</span>
+          <span className={`mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] font-semibold ${MUTED}`}>
+            {g.status === 'active' && <span className={PURPLE_TEXT}>{g.deadline ? due.left(g.deadline, home.today) : t('No date')}</span>}
+            {g.status === 'paused' && <span className="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 text-[13px] font-bold">{t('Paused')}</span>}
+            {g.status === 'done' && <span className="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 text-[13px] font-bold">{t('Finished')}</span>}
+            {g.onlyMe && <span className="flex items-center gap-1 text-[13px]"><EyeOff size={13} aria-hidden /> {t('Only me')}</span>}
+          </span>
+          <span className="mt-2 block"><Bar value={share(g)} /></span>
+        </span>
+        <Pencil size={20} className="shrink-0" aria-hidden />
+      </button>
+    </li>
+  );
+  return (
+    <div className="space-y-4">
+      <section className={`${CARD} px-4 pt-3.5 pb-1`}>
+        <div className="mb-3 flex items-baseline justify-between gap-2">
+          <h2 className="font-display font-black text-[18px]">{t('Active dreams')}</h2>
+          <span className="text-[15px] font-bold tabular-nums">{active.length}/{access.maxGoals}</span>
+        </div>
+        {active.length ? <ul>{active.map(row)}</ul> : <p className={`py-3 text-[14.5px] font-semibold ${LINE} ${MUTED}`}>{t('No dream is running')}</p>}
+      </section>
+      {!full ? (
+        <button type="button" className={BTN_SOFT} onClick={openSetup}><Plus size={18} aria-hidden /> {home.goals.length ? t('Add another goal') : t('Pick a goal')}</button>
+      ) : access.paid ? (
+        <button type="button" className={BTN_SOFT} onClick={openSetup}><Repeat size={18} aria-hidden /> {t('Replace a dream')}</button>
+      ) : (
+        <>
+          <button type="button" className={BTN_SOFT} onClick={openOffer}><Lock size={16} aria-hidden /> {t('Add another goal')}</button>
+          <p className={`!mt-2.5 text-[13px] font-semibold leading-snug ${MUTED}`}>{t('The free plan has one active goal. More goals are part of the full plan.')}</p>
+        </>
+      )}
+      {rest.length > 0 && (
+        <section className={`${CARD} px-4 pt-3.5 pb-1`}>
+          <h2 className="mb-3 font-display font-black text-[18px]">{t('Paused and finished')}</h2>
+          <ul>{rest.map(row)}</ul>
+        </section>
+      )}
+      <Wishlist />
+    </div>
+  );
+}
 
-      <section className="space-y-3">
+function Settings({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { t } = useTranslation();
+  const { home: { access }, openOffer, exit } = usePlanner();
+  const [sounds, setSounds] = useState(plannerSoundsOn);
+  return (
+    <PlannerDialog open={open} onClose={onClose} title={t('Settings')}>
+      <div className="space-y-3 pb-4">
         {!PLANNER_SELLING ? null : access.paid ? (
-          <p className={`${CARD} px-4 py-3.5 flex items-center gap-3 font-display font-extrabold text-[14.5px]`}>
-            <Award size={22} className="shrink-0 text-amber-500" aria-hidden /> {t('Your full plan is open for good')}
-          </p>
+          <p className={`${CARD} px-4 py-3.5 flex items-center gap-3 font-display font-extrabold text-[14.5px]`}><Award size={22} className="shrink-0 text-amber-500" aria-hidden /> {t('Your full plan is open for good')}</p>
         ) : canOfferPlan() && (
-          <RowButton icon={<ImageIcon size={22} className="text-amber-500" />} title={t('See the full plan')} text={t('More goals, new tasks every week and all looks')} onClick={openOffer} />
+          <RowButton icon={<ImageIcon size={22} className="text-amber-500" />} title={t('See the full plan')} text={t('More goals, new tasks every week and all looks')} onClick={() => { onClose(); openOffer(); }} />
         )}
         <Switch icon={sounds ? Volume2 : VolumeX} on={sounds} onChange={(v) => { setPlannerSounds(v); setSounds(v); if (v) playMoment('part'); }} label={t('Planner sounds')} text={t('Small sounds for dreams, tasks and wins.')} />
         <RowButton icon={<ArrowLeft size={22} className={MUTED} />} title={t('Back to the Mr.Chikoo app')} onClick={exit} />
-      </section>
+      </div>
+    </PlannerDialog>
+  );
+}
+
+type View = 'overview' | 'goals' | 'journal';
+
+export default function Me() {
+  const { t } = useTranslation();
+  const { home } = usePlanner();
+  const [view, setView] = useState<View>('overview');
+  const [editing, setEditing] = useState<PlannerGoal | null>(null);
+  const [editOpen, setEditOpen] = useState(false);
+  const [editBusy, setEditBusy] = useState(false);
+  const [settings, setSettings] = useState(false);
+  const views: [View, string][] = [['overview', t('Overview')], ['goals', t('Goals')], ['journal', t('Journal')]];
+  return (
+    <div className="space-y-4 font-sans">
+      <header>
+        <div className="flex items-center justify-between">
+          <h1 className="text-[28px] font-display font-black tracking-tight leading-tight">{t('Me')}</h1>
+          <button type="button" aria-label={t('Settings')} onClick={() => { soundManager.play('click'); setSettings(true); }} className={`w-11 h-11 -mr-2 rounded-full flex items-center justify-center cursor-pointer active:scale-90 transition ${PURPLE_TEXT} ${FOCUS}`}><SettingsIcon size={27} aria-hidden /></button>
+        </div>
+        <div className="mt-2 flex items-center gap-4">
+          <MyAvatar size={88} />
+          <div className="min-w-0">
+            <p className="font-display font-black text-[23px] leading-tight break-words">{home.firstName}</p>
+            <p className="mt-1 flex items-center gap-1.5 font-display font-extrabold text-[16px] text-amber-700 dark:text-amber-400"><Flame size={20} className="fill-current" aria-hidden /> {home.streak === 1 ? t('1 day streak') : t('{count} day streak', { count: home.streak })}</p>
+          </div>
+        </div>
+      </header>
+      <div role="group" aria-label={t('Me')} className="p-1 rounded-2xl border border-[#E8ECF3] dark:border-white/15 bg-white dark:bg-[#242424] grid grid-cols-3">
+        {views.map(([id, label]) => (
+          <button key={id} type="button" aria-pressed={view === id} onClick={() => { soundManager.play('click'); haptic('tap'); setView(id); }} className={`min-h-[44px] px-1 rounded-xl font-display font-extrabold text-[15.5px] cursor-pointer transition-colors ${FOCUS} ${view === id ? 'bg-[#8B35E8] text-white' : ''}`}>{label}</button>
+        ))}
+      </div>
+      {view === 'overview' ? <Overview /> : view === 'goals' ? <Goals onEdit={(g) => { setEditing(g); setEditOpen(true); }} /> : <Keepsakes />}
 
       <PlannerDialog open={editOpen} onClose={() => setEditOpen(false)} title={t('Change goal')} locked={editBusy}>
         {editing && <GoalForm key={editing.id} goal={editing} onClose={() => setEditOpen(false)} onBusy={setEditBusy} />}
       </PlannerDialog>
-      <Group open={groupOpen} onClose={() => setGroupOpen(false)} />
+      <Settings open={settings} onClose={() => setSettings(false)} />
     </div>
   );
 }

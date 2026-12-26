@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Lock, Mail, Plus, RotateCcw, Shuffle, Trash2 } from 'lucide-react';
+import { ChevronRight, Loader2, Lock, Mail, NotebookPen, Plus, RotateCcw, Shuffle, Trash2 } from 'lucide-react';
 import { CARD, MUTED } from '../../../components/profile/ProfileUi';
 import { useTranslation } from '../../../lib/translation/TranslationContext';
 import { haptic } from '../../../lib/haptics';
@@ -10,7 +10,8 @@ import { usePlanner } from '../lib/PlannerContext';
 import { playMoment } from '../lib/plannerSounds';
 import { CARE_MESSAGE } from '../lib/textChecks';
 import { LETTER_MAX, LETTER_OPENS, WIN_MAX, type PlannerKeepsakes, type PlannerWin } from '../plannerTypes';
-import { BTN_MAIN, BTN_SOFT, FOCUS, PURPLE_TEXT } from './Roadmap';
+import { PlannerDialog } from './OfferSheet';
+import { BTN_MAIN, BTN_SOFT, FOCUS, PURPLE_TEXT, formatDay } from './Roadmap';
 
 const H2 = 'mb-2.5 font-display font-black text-[18px]';
 const FIELD = 'w-full rounded-2xl border-2 border-[#E8ECF3] dark:border-slate-700 bg-white dark:bg-[#1d1d1d] px-4 text-[16px] placeholder:text-slate-400 focus:outline-none focus:border-[#8B35E8]';
@@ -62,10 +63,59 @@ function YearDots({ days }: { days: string[] }) {
   );
 }
 
-function Jar({ count, dropping }: { count: number; dropping: boolean }) {
+/** One line and a plus. */
+function AddLine({ value, max, label, add, busy, always = false, onChange, onAdd }: {
+  value: string; max: number; label: string; add: string; busy: boolean;
+  /** The plus also works with nothing written. */
+  always?: boolean; onChange: (v: string) => void; onAdd: () => void;
+}) {
+  const ready = always || !!value.trim();
+  return (
+    <form className="mt-3 flex gap-2.5" onSubmit={(e) => { e.preventDefault(); if (ready && !busy) onAdd(); }}>
+      <input value={value} maxLength={max} onChange={(e) => onChange(e.target.value)} aria-label={label} placeholder={label} autoComplete="off" className={`${FIELD} flex-1 min-w-0 h-[52px]`} />
+      <button type="submit" aria-label={add} disabled={busy || !ready} className={`w-[52px] h-[52px] shrink-0 rounded-2xl bg-[#8B35E8] text-white flex items-center justify-center cursor-pointer active:scale-95 transition disabled:opacity-50 disabled:cursor-default ${FOCUS}`}>
+        {busy ? <Loader2 size={21} className="animate-spin" aria-hidden /> : <Plus size={24} strokeWidth={2.75} aria-hidden />}
+      </button>
+    </form>
+  );
+}
+
+/** A quick line for today's diary. The plus alone opens the big page. */
+function QuickNote() {
+  const { t } = useTranslation();
+  const { home, notify, openJournal, writeDiary } = usePlanner();
+  const [text, setText] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<Error | null>(null);
+  const add = async () => {
+    if (!text.trim()) { haptic('tap'); writeDiary(); return; }
+    setBusy(true);
+    setError(null);
+    try {
+      await plannerApi.addNote({ kind: 'diary', day: home.today, body: text.trim() });
+      setText('');
+      playMoment('task');
+      haptic('correct');
+      notify(t('Saved in your journal.'));
+    } catch (e) { setError(e as Error); } finally { setBusy(false); }
+  };
+  return (
+    <section className={`${CARD} p-4`}>
+      <div className="flex items-center gap-3">
+        <NotebookPen size={26} className={`shrink-0 ${PURPLE_TEXT}`} aria-hidden />
+        <h2 className="flex-1 min-w-0 font-display font-black text-[18px]">{t('My journal')}</h2>
+        <button type="button" onClick={() => { haptic('tap'); openJournal(); }} className={`-my-2 -mr-1.5 min-h-[44px] pl-2 flex items-center gap-1 rounded-xl font-display font-extrabold text-[14.5px] cursor-pointer ${FOCUS}`}>{t('View all')} <ChevronRight size={19} aria-hidden /></button>
+      </div>
+      <AddLine value={text} max={1000} label={t('Write a note...')} add={t('Add to my journal')} busy={busy} always onChange={(v) => { setText(v); setError(null); }} onAdd={() => void add()} />
+      <Problem error={error} />
+    </section>
+  );
+}
+
+function Jar({ count, dropping, width = 'w-[128px]' }: { count: number; dropping: boolean; width?: string }) {
   const shown = Math.min(count, 42);
   return (
-    <svg viewBox="0 0 160 190" className="w-[128px] shrink-0" aria-hidden>
+    <svg viewBox="0 0 160 190" className={`${width} shrink-0`} aria-hidden>
       <rect x="10" y="26" width="140" height="158" rx="28" className="fill-sky-100 dark:fill-sky-400/15" />
       {Array.from({ length: shown }, (_, i) => {
         const row = Math.floor(i / 6);
@@ -97,6 +147,7 @@ function WinsJar({ first }: { first: PlannerWin[] }) {
   const [error, setError] = useState<Error | null>(null);
   const [drops, setDrops] = useState(0);
   const [drawn, setDrawn] = useState<PlannerWin | null>(null);
+  const [open, setOpen] = useState(false);
 
   const guard = async (job: () => Promise<void>) => {
     if (busy) return;
@@ -126,12 +177,22 @@ function WinsJar({ first }: { first: PlannerWin[] }) {
     setDrawn(next);
   };
 
+  const said = wins.length === 1 ? t('1 win inside. Read it on a hard day.') : t('{count} wins inside. Read one on a hard day.', { count: wins.length });
   return (
-    <section>
-      <h2 className={H2}>{t('My wins jar')}</h2>
-      <div className={`${CARD} p-4`}>
-        <div className="flex items-center gap-4">
-          <Jar key={drops} count={wins.length} dropping={drops > 0 && !isPerfLite()} />
+    <section className={`${CARD} p-4`}>
+      <button type="button" disabled={!wins.length} onClick={() => { haptic('tap'); setOpen(true); }} className={`w-full flex items-center gap-3.5 text-left rounded-xl enabled:cursor-pointer ${FOCUS}`}>
+        <Jar key={drops} count={wins.length} dropping={drops > 0 && !isPerfLite()} width="w-[46px]" />
+        <span className="flex-1 min-w-0">
+          <span className="block font-display font-black text-[18px]">{t('Small wins')}</span>
+          <span className={`block text-[13.5px] font-semibold leading-snug ${MUTED}`}>{wins.length ? said : t('Empty for now. Your first win can be tiny.')}</span>
+        </span>
+        {wins.length > 0 && <ChevronRight size={20} className={`shrink-0 ${MUTED}`} aria-hidden />}
+      </button>
+      <AddLine value={text} max={WIN_MAX} label={t('What went well today?')} add={t('Drop it in the jar')} busy={busy} onChange={(v) => { setText(v); setError(null); }} onAdd={() => void add()} />
+      {!open && <Problem error={error} />}
+      <PlannerDialog open={open && wins.length > 0} onClose={() => { setOpen(false); setDrawn(null); }} title={t('Small wins')}>
+        <div className="pb-4 flex items-center gap-4">
+          <Jar count={wins.length} dropping={false} />
           <div className="flex-1 min-w-0" aria-live="polite">
             {drawn ? (
               <>
@@ -142,7 +203,7 @@ function WinsJar({ first }: { first: PlannerWin[] }) {
               </>
             ) : (
               <p className={`text-[14px] font-semibold leading-snug ${MUTED}`}>
-                {wins.length === 0 ? t('Empty for now. Your first win can be tiny.') : wins.length === 1 ? t('1 win inside. Read it on a hard day.') : t('{count} wins inside. Read one on a hard day.', { count: wins.length })}
+                {said}
               </p>
             )}
             {wins.length > 0 && (
@@ -152,22 +213,16 @@ function WinsJar({ first }: { first: PlannerWin[] }) {
             )}
           </div>
         </div>
-        <form className="mt-4 flex gap-2" onSubmit={(e) => { e.preventDefault(); if (text.trim()) void add(); }}>
-          <input value={text} maxLength={WIN_MAX} onChange={(e) => { setText(e.target.value); setError(null); }} aria-label={t('What went well?')} placeholder={t('What went well?')} autoComplete="off" className={`${FIELD} flex-1 min-w-0 h-12`} />
-          <button type="submit" aria-label={t('Drop it in the jar')} disabled={busy || !text.trim()} className={`w-12 h-12 shrink-0 rounded-2xl bg-[#8B35E8] text-white flex items-center justify-center cursor-pointer disabled:opacity-40 ${FOCUS}`}>
-            <Plus size={22} strokeWidth={3} aria-hidden />
-          </button>
-        </form>
         <Problem error={error} />
-        <p className={`mt-2.5 text-[12px] font-semibold ${MUTED}`}>{t('Only you can see this.')}</p>
-      </div>
+      </PlannerDialog>
     </section>
   );
 }
 
 function Letter({ first }: { first: PlannerKeepsakes['letter'] }) {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const { home, notify } = usePlanner();
+  const [shown, setShown] = useState(false);
   const [sealed, setSealed] = useState(first.sealed);
   const [text, setText] = useState(first.text ?? '');
   const [saved, setSaved] = useState(first.text ?? '');
@@ -204,8 +259,16 @@ function Letter({ first }: { first: PlannerKeepsakes['letter'] }) {
 
   return (
     <section>
-      <h2 className={H2}>{t('A letter to you, on 31 December 2027')}</h2>
-      <div className={`${CARD} p-4`}>
+      <button type="button" onClick={() => { haptic('tap'); setShown(true); }} className={`${CARD} w-full min-h-[76px] px-4 py-3 flex items-center gap-4 text-left cursor-pointer active:scale-[0.99] transition ${FOCUS}`}>
+        {sealed ? <Lock size={26} className={`shrink-0 ${PURPLE_TEXT}`} aria-hidden /> : <Mail size={26} className={`shrink-0 ${PURPLE_TEXT}`} aria-hidden />}
+        <span className="flex-1 min-w-0">
+          <span className="block font-display font-black text-[17px] leading-tight">{t('Letter to my future self')}</span>
+          <span className={`mt-0.5 block text-[14px] font-semibold ${MUTED}`}>{t('Opens {date}', { date: formatDay(LETTER_OPENS, language, { day: 'numeric', month: 'short', year: 'numeric' }) })}</span>
+        </span>
+        <ChevronRight size={21} className="shrink-0" aria-hidden />
+      </button>
+      <PlannerDialog open={shown} onClose={() => { setShown(false); setSure(false); }} title={t('A letter to you, on 31 December 2027')} locked={busy}>
+        <div className="pb-4">
         {sealed ? (
           <div className="text-center">
             <span className="mx-auto w-16 h-16 rounded-2xl bg-[#8B35E8] text-white flex items-center justify-center"><Lock size={28} aria-hidden /></span>
@@ -238,12 +301,13 @@ function Letter({ first }: { first: PlannerKeepsakes['letter'] }) {
         )}
         <Problem error={error} />
         <p className={`mt-3 text-[12px] font-semibold ${MUTED}`}>{t('Only you can see this.')}</p>
-      </div>
+        </div>
+      </PlannerDialog>
     </section>
   );
 }
 
-/** Things that belong only to the person. Loaded when the Me tab opens. */
+/** Things that belong only to the person. The Journal page inside Me. */
 export default function Keepsakes() {
   const { t } = useTranslation();
   const [data, setData] = useState<PlannerKeepsakes | null>(null);
@@ -264,15 +328,14 @@ export default function Keepsakes() {
     return () => { alive.current = false; };
   }, [load]);
 
-  if (failed) {
-    return <button type="button" className={BTN_SOFT} onClick={() => void load()}><RotateCcw size={17} aria-hidden /> {t('Load my jar and letter again')}</button>;
-  }
-  if (!data) return <div className={`${CARD} h-48 ${isPerfLite() ? '' : 'animate-pulse'}`} aria-hidden />;
   return (
-    <>
-      <YearDots days={data.yearDays} />
-      <WinsJar first={data.wins} />
-      <Letter first={data.letter} />
-    </>
+    <div className="space-y-4">
+      <QuickNote />
+      {failed ? <button type="button" className={BTN_SOFT} onClick={() => void load()}><RotateCcw size={17} aria-hidden /> {t('Load my jar and letter again')}</button>
+        : !data ? <div className={`${CARD} h-48 ${isPerfLite() ? '' : 'animate-pulse'}`} aria-hidden />
+          : <><WinsJar first={data.wins} /><Letter first={data.letter} /></>}
+      <p className={`px-2 flex items-center gap-2.5 text-[14px] font-semibold ${MUTED}`}><Lock size={18} className="shrink-0" aria-hidden /> {t('Only you can see these entries.')}</p>
+      {data && <YearDots days={data.yearDays} />}
+    </div>
   );
 }

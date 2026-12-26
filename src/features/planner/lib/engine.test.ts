@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { PlannerTemplate, PlannerTemplateTask } from '../plannerTypes';
 import {
-  accessFor, buildRoadmap, isAway, makeRoom, nextActiveDay, partIsDone, planTasks, rankMembers, settleOverdue, taskQueue, toNewTask,
+  accessFor, buildRoadmap, finishDay, paceFor, isAway, makeRoom, nextActiveDay, partIsDone, planTasks, rankMembers, settleOverdue, taskQueue, toNewTask,
   type EngineGoal, type EnginePart, type EngineTask, type KeyRow,
 } from './engine';
 import { addDays, weekday } from './dates';
@@ -52,6 +52,39 @@ describe('roadmap', () => {
     const out = buildRoadmap(template, { level: 'doing', days: [1], today: MON, edits: { skip: ['p1'], text: { p2: { title: 'New', doneWhen: 'Ok' } } } });
     expect(out[0].parts.map((p) => [p.key, p.title, p.done_when])).toEqual([['p2', 'New', 'Ok']]);
     expect(out[1].parts).toHaveLength(1);
+  });
+});
+
+describe('deadlines', () => {
+  const many = (id: string, n: number): EnginePart[] => [{ id: `${id}-p`, goal_id: id, position: 0, tasks: Array.from({ length: n }, (_, i) => task(`${id}-t${String(i).padStart(2, '0')}`)) }];
+  const perDay = (out: ReturnType<typeof planTasks>) => out.reduce<Record<string, number>>((m, t) => ({ ...m, [t.day]: (m[t.day] ?? 0) + 1 }), {});
+  const all = [1, 2, 3, 4, 5, 6, 7];
+  const win = (over: object) => ({ goal: { ...goal(), days: all, minutes: 120, ...over }, start: MON, end: addDays(MON, 6), from: MON });
+
+  it('asks for more a day only when the date needs it, never more than 3', () => {
+    const g = { days: all, deadline: addDays(MON, 9) };
+    expect([paceFor(g, 10, MON), paceFor(g, 11, MON), paceFor(g, 500, MON), paceFor({ days: all }, 500, MON), paceFor(g, 500, addDays(MON, 20))]).toEqual([1, 2, 3, 1, 1]);
+  });
+  it('plans in order, two a day, and stops the extra ones at the deadline', () => {
+    const out = plan({ windows: [win({ deadline: addDays(MON, 3) })], parts: many('g1', 8) });
+    expect(out.slice(0, 8).map((t) => t.template_key)).toEqual(Array.from({ length: 8 }, (_, i) => `g1-t0${i}`));
+    expect(perDay(out)[MON]).toBe(2);
+    expect(perDay(out)[addDays(MON, 4)]).toBe(1);
+  });
+  it('fits the minutes the person has', () => {
+    const out = plan({ windows: [win({ deadline: addDays(MON, 3), minutes: 20 })], parts: many('g1', 30) });
+    expect(Math.max(...Object.values(perDay(out)))).toBe(1);
+  });
+  it('three hurried goals share 5 a day and each keeps its own task', () => {
+    const ids = ['a', 'b', 'c'];
+    const out = plan({ windows: ids.map((id) => win({ id, deadline: addDays(MON, 5) })), parts: ids.flatMap((id) => many(id, 60)) });
+    for (const [day, n] of Object.entries(perDay(out))) expect(n, day).toBe(day <= addDays(MON, 5) ? 5 : 3);
+    for (const id of ids) expect(new Set(out.filter((t) => t.goal_id === id).map((t) => t.day)).size).toBe(7);
+  });
+  it('the path is squeezed to end by the date, and an easy date changes nothing', () => {
+    const end = addDays(MON, 30);
+    expect(finishDay(60, 60, { days: [1, 2, 3], today: MON, deadline: end })).toBe(end);
+    expect(finishDay(5, 5, { days: all, today: MON, deadline: end })).toBe(finishDay(5, 5, { days: all, today: MON }));
   });
 });
 

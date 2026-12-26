@@ -3,6 +3,7 @@ import { GOAL_TYPES } from '../plannerTypes';
 import { CONTEST, buildStoryCaption, contestOpen, istToday } from '../contest';
 import { BOARD_STYLES, clamp01, defaultLabels, safeFirstName, type BoardGoal } from './boardTypes';
 import { ROWS, boardHeight, fitText, layoutBoard, type Measure } from './layout';
+import { boardWords } from './boardWords';
 import { pop } from './paint';
 import { jpegToA4Pdf } from './pdf';
 import { getStyle, resolveStyleId } from './styles';
@@ -26,20 +27,36 @@ describe('board layout', () => {
     for (const style of BOARD_STYLES)
       for (let n = 1; n <= 6; n++)
         for (const { progress, ...size } of sizes) {
-          const h = size.h || boardHeight(size.w, n);
+          const h = size.h || boardHeight(size.w, n, style.id, !!progress);
           const L = layoutBoard({ goals: goals(n), styleId: style.id, labels: { ...defaultLabels('Asha'), progress }, ...size, h, measure });
           expect(L.tiles).toHaveLength(n);
           L.tiles.forEach((a, i) => {
             expect(a.x).toBeGreaterThanOrEqual(0);
             expect(a.x + a.w).toBeLessThanOrEqual(size.w);
             expect(a.y).toBeGreaterThan(L.word.y);
-            expect(a.y + a.h).toBeLessThan(L.pillY ?? L.footerY);
-            expect(Math.min(a.w, a.h)).toBeGreaterThan(size.w * 0.25);
+            expect(a.y + a.h + a.below).toBeLessThan(L.pillY ?? L.footerY);
+            expect(a.y).toBeGreaterThan(L.stickerY ?? 0);
+            expect(Math.min(a.w, a.h)).toBeGreaterThan(size.w * (L.style.clean && n > 4 ? 0.2 : 0.25)); // the app shows 3 dreams at most
             L.tiles.slice(i + 1).forEach((b) => {
-              expect(a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y).toBe(true);
+              expect(a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h + a.below <= b.y || b.y + b.h + b.below <= a.y).toBe(true);
             });
           });
         }
+  });
+
+  it('gives every caption the same size in the clean look', () => {
+    const list = goals(3).map((g, i) => ({ ...g, title: ['Fit', 'Start a small food business from home this year', 'Top 5,000 in JEE Advanced'][i] }));
+    const L = layoutBoard({ goals: list, styleId: 'chikoo', labels: defaultLabels('Asha'), w: 390, h: boardHeight(390, 3, 'chikoo'), measure });
+    expect(new Set(L.tiles.map((x) => x.caption.size)).size).toBe(1);
+    expect(L.tiles[1].caption.lines.join(' ')).toBe(list[1].title);
+  });
+
+  it('writes the sticker for today', () => {
+    const t = ((text: string, vars?: Record<string, unknown>) => text.replace(/\{(\w+)\}/g, (all, k) => String(vars?.[k] ?? all))) as Parameters<typeof boardWords>[0];
+    expect(boardWords(t, 'Asha', '', { done: 0, total: 3 })).toMatchObject({ progress: '0/3 tasks today', allDone: false, kicker: 'My 2027', title: "Asha's dream board" });
+    expect(boardWords(t, 'Asha', 'Shine', { done: 3, total: 3 })).toMatchObject({ progress: 'All done today · 3/3 tasks', allDone: true, kicker: 'Shine 2027' });
+    expect(boardWords(t, '', '', { done: 0, total: 0 }).progress).toBeUndefined();
+    expect(boardWords(t, '', '').overall).toBe('{percent}% overall');
   });
 
   it('shows at most 6 dreams and survives none', () => {

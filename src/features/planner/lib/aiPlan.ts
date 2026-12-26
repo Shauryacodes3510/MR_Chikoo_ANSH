@@ -44,7 +44,7 @@ function parse(raw: string): any {
 
 /* ── Roadmap ──────────────────────────────────────────────────────────────── */
 
-export interface RoadmapAnswers { title: string; level: GoalLevel; minutes: number; days: number[]; tried: string }
+export interface RoadmapAnswers { title: string; level: GoalLevel; minutes: number; days: number[]; tried: string; deadline?: string | null }
 
 export function roadmapRequest(template: PlannerTemplate, a: RoadmapAnswers): AiRequest {
   const parts = template.steps.flatMap((s) => s.parts
@@ -56,7 +56,7 @@ export function roadmapRequest(template: PlannerTemplate, a: RoadmapAnswers): Ai
       'skip: keys of parts this person has clearly finished already. Beginners skip nothing. ' +
       'Never skip all parts of a step. ' + SAFETY,
     prompt: `<answers>\nGoal: ${quote(a.title)}\nLevel: ${LEVEL_TEXT[a.level]}\nTime: ${a.minutes} minutes a day, ` +
-      `${a.days.length} days a week\nAlready tried: ${quote(a.tried) || 'nothing written'}\n</answers>\n\nParts:\n${JSON.stringify(parts)}`,
+      `${a.days.length} days a week${a.deadline ? `, wants to finish by ${a.deadline}` : ''}\nAlready tried: ${quote(a.tried) || 'nothing written'}\n</answers>\n\nParts:\n${JSON.stringify(parts)}`,
     schema: obj({ parts: list(obj({ key: str, title: str, doneWhen: str })), skip: list(str) }),
   };
 }

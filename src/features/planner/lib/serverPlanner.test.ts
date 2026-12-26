@@ -41,6 +41,8 @@ class FakeDb {
       planner_tasks: { id: randomUUID(), status: 'todo', moves: 0, count_done: 0, done_day: null, done_at: null, is_small: false, count_target: null },
       planner_reports: { id: randomUUID(), status: 'open' },
       planner_wins: { id: randomUUID() },
+      planner_wishes: { id: randomUUID() },
+      planner_notes: { id: randomUUID(), title: '', body: '', takeaway: '', mood: null, saved: false, photo_path: null },
     };
     return { created_at, ...extra[name], ...clone(row) };
   }
@@ -253,7 +255,7 @@ describe('sign-in and errors', () => {
   it.each([
     ['GET', '/home'], ['POST', '/goals'], ['PATCH', `/goals/${ANU}`], ['GET', `/steps/${ANU}`], ['POST', '/week'], ['POST', `/tasks/${ANU}`],
     ['POST', '/more'], ['PATCH', '/settings'], ['GET', '/group'], ['GET', `/group/${ANU}`], ['POST', '/group/join'], ['POST', '/group/leave'],
-    ['POST', '/group/cheer'], ['POST', '/group/report'], ['GET', '/keepsakes'], ['POST', '/wins'], ['POST', `/wins/${ANU}/delete`],
+    ['POST', '/group/cheer'], ['POST', '/group/report'], ['GET', '/keepsakes'], ['GET', '/wishes'], ['POST', '/wishes'], ['POST', `/wishes/${ANU}/delete`], ['GET', '/notes?month=2026-12'], ['POST', '/notes'], ['PATCH', `/notes/${ANU}`], ['POST', `/notes/${ANU}/delete`], ['POST', '/wins'], ['POST', `/wins/${ANU}/delete`],
     ['POST', '/letter'], ['POST', '/letter/unseal'],
   ])('%s %s answers 401 without a valid token', async (method, path) => {
     const body = method === 'GET' ? undefined : { user_id: ANU, userId: ANU };
@@ -304,7 +306,7 @@ describe('creating a goal', () => {
   });
   it.each([
     { type: 'pets' }, { type: '__proto__' }, { title: '' }, { title: 5 }, { title: 'x'.repeat(61) }, { tried: 'y'.repeat(201) }, { level: 'pro' }, { minutes: '30' },
-    { minutes: 25 }, { days: [] }, { days: [1, 1] }, { days: [0] }, { days: [1.5] }, { days: '1' }, { onlyMe: 'yes' },
+    { minutes: 0 }, { minutes: 33 }, { minutes: 605 }, { minutes: 12.5 }, { days: [] }, { days: [1, 1] }, { days: [0] }, { days: [1.5] }, { days: '1' }, { onlyMe: 'yes' },
   ])('rejects %j', async (over) => {
     const r = await api(ANU, 'POST', '/api/planner/goals', { ...goalBody, ...over });
     expect([r.status, r.body.code]).toEqual([400, 'bad_request']);
@@ -325,6 +327,88 @@ describe('creating a goal', () => {
     const [a, b] = await Promise.all([base, await start()].map((h) => api(ANU, 'POST', '/api/planner/goals', goalBody, h)));
     expect([a.status, b.status].sort()).toEqual([200, 403]);
     expect([a, b].find((r) => r.status === 403)!.body.code).toBe('needs_access');
+  });
+});
+
+describe('deadlines', () => {
+  it('is saved, shown, moved and taken away, and the plan follows', async () => {
+    pay();
+    const end = addDays(MON, 6);
+    const r = await api(ANU, 'POST', '/api/planner/goals', { ...goalBody, minutes: 120, days: [1, 2, 3, 4, 5, 6, 7], deadline: end });
+    expect(r.body).toMatchObject({ success: true, tight: expect.any(Boolean) });
+    const id = r.body.goalId;
+    expect((await home()).goals[0].deadline).toBe(end);
+    await week();
+    expect((await home()).tasks.length).toBeGreaterThan(1);
+    const late = addDays(MON, 300);
+    expect((await api(ANU, 'PATCH', `/api/planner/goals/${id}`, { deadline: late })).status).toBe(200);
+    expect((await home()).goals[0].deadline).toBe(late);
+    const ahead = tasksOf(ANU, 'todo').filter((t) => t.day > MON).map((t) => t.day);
+    expect(new Set(ahead).size).toBe(ahead.length); // one a day again
+    await api(ANU, 'PATCH', `/api/planner/goals/${id}`, { deadline: null });
+    expect((await home()).goals[0].deadline).toBe(null);
+  });
+  it.each(['2026-12-28', '2026-01-01', '2027-02-30', '2040-01-01', 'soon', 5])('says no to %j', async (deadline) => {
+    expect((await api(ANU, 'POST', '/api/planner/goals', { ...goalBody, deadline })).status).toBe(400);
+  });
+});
+
+describe('replacing, finishing and wishes', () => {
+  const statusOf = (id: string) => db.rows('planner_goals').find((g) => g.id === id)!.status;
+  const three = async () => { pay(); return [await newGoal({ title: 'One' }), await newGoal({ title: 'Two' }), await newGoal({ title: 'Three' })]; };
+  it('a new dream takes the place of one that is paused, also on a second try', async () => {
+    const [a, b] = await three();
+    await week();
+    const make = (over: object) => api(ANU, 'POST', '/api/planner/goals', { ...goalBody, title: 'Four', ...over });
+    expect((await make({})).body.code).toBe('goal_limit');
+    expect((await make({ replaceGoalId: BEN })).body.code).toBe('goal_limit');
+    expect((await make({ replaceGoalId: 'x' })).body.code).toBe('bad_request');
+    expect(statusOf(a)).toBe('active');
+    expect((await make({ replaceGoalId: a })).status).toBe(200);
+    expect([statusOf(a), statusOf(b)]).toEqual(['paused', 'active']);
+    expect(tasksOf().some((t) => t.goal_id === a && t.status === 'todo' && t.day > MON)).toBe(false);
+    expect((await make({ replaceGoalId: a, title: 'Five' })).body.code).toBe('goal_limit');
+  });
+  it('keeps the old dream running when the new one cannot be saved', async () => {
+    const [a] = await three();
+    const fn = db.fn.bind(db);
+    db.fn = (name, x) => { if (name === 'planner_create_goal') throw new Error('broken'); return fn(name, x); };
+    expect((await api(ANU, 'POST', '/api/planner/goals', { ...goalBody, title: 'Four', replaceGoalId: a })).status).toBeGreaterThanOrEqual(500);
+    expect(statusOf(a)).toBe('active');
+  });
+  it('a finished dream opens a place, gives no more tasks and can come back', async () => {
+    const [a] = await three();
+    await week();
+    expect((await api(ANU, 'PATCH', `/api/planner/goals/${a}`, { status: 'done' })).status).toBe(200);
+    expect((await home()).tasks.some((t: any) => t.goalId === a)).toBe(false);
+    expect(await newGoal({ title: 'Four' })).toBeTruthy();
+    expect((await api(ANU, 'PATCH', `/api/planner/goals/${a}`, { status: 'active' })).body.code).toBe('goal_limit');
+    expect((await api(ANU, 'PATCH', `/api/planner/goals/${a}`, { status: 'gone' })).status).toBe(400);
+  });
+  it('a dream that starts after a full day waits for tomorrow', async () => {
+    const [a] = await three();
+    await week();
+    for (const t of (await home()).tasks) await act(t.id, 'done');
+    await api(ANU, 'PATCH', `/api/planner/goals/${a}`, { status: 'done' });
+    const four = await newGoal({ title: 'Four' });
+    await week();
+    expect((await home()).tasks).toHaveLength(3);
+    expect(tasksOf().find((t) => t.goal_id === four)!.day).toBe(addDays(MON, 1));
+  });
+  it('the wishlist is private, has no doubles and lets go of a wish that starts', async () => {
+    const add = (title: string, user = ANU) => api(user, 'POST', '/api/planner/wishes', { type: 'custom', title });
+    for (let i = 0; i < 12; i += 1) expect((await add(`Wish ${i}`)).status).toBe(200);
+    const again = await add('Wish 3');
+    const list = async (user = ANU) => (await api(user, 'GET', '/api/planner/wishes')).body.wishes as any[];
+    expect(await list()).toHaveLength(12);
+    expect(await list(BEN)).toEqual([]);
+    await api(BEN, 'POST', `/api/planner/wishes/${again.body.wish.id}/delete`, {});
+    expect(await list()).toHaveLength(12);
+    await newGoal({ title: 'Wish 3', wishId: again.body.wish.id });
+    await api(ANU, 'POST', `/api/planner/wishes/${(await add('Wish 4')).body.wish.id}/delete`, {});
+    expect(await list()).toHaveLength(10);
+    expect((await add('Call me on 9876543210')).body.code).toBe('personal_info');
+    expect((await api(ANU, 'POST', '/api/planner/wishes', { type: 'pets', title: 'A dog' })).status).toBe(400);
   });
 });
 
@@ -497,15 +581,33 @@ describe('task actions', () => {
     expect((await act(id, 'delete')).status).toBe(400);
     expect((await act(tasksOf()[2].id, 'done')).status).toBe(400);
   });
-  it('one more: pulls the next task to today, a second tap adds nothing, 3 is the limit', async () => {
+  it('one more: pulls the next task to today, a second tap adds nothing, 5 is the limit', async () => {
     await act(id, 'done');
     const [a, b] = await Promise.all([api(ANU, 'POST', '/api/planner/more', {}), api(ANU, 'POST', '/api/planner/more', {})]);
     expect(a.body.task).toMatchObject({ day: MON, status: 'todo' });
     expect(b.body.task.id).toBe(a.body.task.id);
     await act(a.body.task.id, 'done');
-    await act((await api(ANU, 'POST', '/api/planner/more', {})).body.task.id, 'done');
+    for (let i = 0; i < 3; i += 1) await act((await api(ANU, 'POST', '/api/planner/more', {})).body.task.id, 'done');
     expect((await api(ANU, 'POST', '/api/planner/more', {})).status).toBe(400);
-    expect((await home()).tasks).toHaveLength(3);
+    expect((await home()).tasks).toHaveLength(5);
+  });
+  it('from the Steps page: a planned task of one goal comes to today, up to 5 in a day', async () => {
+    const more = (body: object, who = ANU) => api(who, 'POST', '/api/planner/more', body);
+    const goalId = tasksOf()[0].goal_id;
+    const steps = (await api(ANU, 'GET', `/api/planner/steps/${goalId}`)).body.steps;
+    expect(steps[0].parts[0].tasks[0]).toMatchObject({ id, minutes: tasksOf()[0].minutes });
+    expect((await more({ goalId, taskId: id })).body.task).toMatchObject({ id, day: MON }); // already today
+    const later = tasksOf().filter((t) => t.day > MON).map((t) => t.id);
+    expect((await more({ goalId, taskId: later[1] })).body.task).toMatchObject({ id: later[1], day: MON });
+    expect(tasksOf().find((t) => t.id === later[0])!.day > MON).toBe(true);
+    expect((await more({ goalId, taskId: 'nope' })).status).toBe(404);
+    expect((await more({ goalId: 'nope' })).status).toBe(400);
+    expect((await more({ goalId, taskId: later[0] }, BEN)).status).toBe(400);
+    for (const x of [later[0], later[2], later[3]]) await more({ goalId, taskId: x });
+    expect(tasksOf().filter((t) => t.day === MON)).toHaveLength(5);
+    db.t.planner_tasks.push({ ...tasksOf()[0], id: '00000000-0000-4000-8000-0000000000aa', template_key: 'extra', day: addDays(MON, 1) });
+    const full = await more({ goalId, taskId: '00000000-0000-4000-8000-0000000000aa' });
+    expect([full.status, full.body.error]).toEqual([400, 'Today is full. Finish the tasks in Today first.']);
   });
   it('one more cannot be used to get past the free limit', async () => {
     at(addDays(MON, 8)); // free days over, nothing planned
@@ -536,7 +638,7 @@ describe('another person', () => {
 
 describe('group', () => {
   const join = (user: string) => api(user, 'POST', '/api/planner/group/join', { adult: false, parentOk: true });
-  const MEMBER_KEYS = ['avatarId', 'avatarUrl', 'done', 'goalTitle', 'goalTypes', 'isMe', 'name', 'planned', 'rank', 'streak', 'userId'];
+  const MEMBER_KEYS = ['avatarId', 'avatarUrl', 'cheered', 'done', 'goalTitle', 'goalTypes', 'isMe', 'name', 'planned', 'rank', 'streak', 'userId'];
 
   it('needs an adult or a parent\'s okay, and only members can look', async () => {
     for (const path of ['', `/${BEN}`]) expect((await api(ANU, 'GET', `/api/planner/group${path}`)).body.code).toBe('not_member');
@@ -564,7 +666,7 @@ describe('group', () => {
     expect(Object.keys(profile).sort()).toEqual(['boardStyle', 'cheeredToday', 'goals', 'member', 'stepsDone', 'success']);
     expect(Object.keys(profile.member).sort()).toEqual(MEMBER_KEYS);
     expect(profile.goals).toHaveLength(1);
-    expect(Object.keys(profile.goals[0]).sort()).toEqual(['currentStep', 'partsDone', 'partsTotal', 'title', 'type']);
+    expect(Object.keys(profile.goals[0]).sort()).toEqual(['currentStep', 'partShare', 'partsDone', 'partsTotal', 'title', 'type']);
     expect(profile.stepsDone).toBe(0);
     for (const text of [JSON.stringify(list), JSON.stringify(profile)]) {
       expect(text).not.toMatch(/@|9876543210|Green School|7B|Secret|private note|signed|photo|email|phone|school|age"/i);
@@ -595,6 +697,9 @@ describe('group', () => {
     expect(db.rows('planner_cheers')).toHaveLength(1);
     expect((await home(BEN)).group.cheersToday).toBe(1);
     expect((await api(ANU, 'GET', `/api/planner/group/${BEN}`)).body.cheeredToday).toBe(true);
+    const seen = async (who: string) => (await api(who, 'GET', '/api/planner/group')).body.members.map((m: any) => [m.userId, m.cheered]);
+    expect(Object.fromEntries(await seen(ANU))).toEqual({ [ANU]: false, [BEN]: true });
+    expect(Object.fromEntries(await seen(BEN))).toEqual({ [ANU]: false, [BEN]: false });
     for (let i = 0; i < 2; i++) expect((await api(ANU, 'POST', '/api/planner/group/report', { userId: BEN, reason: 'rude' })).status).toBe(200);
     expect(db.rows('planner_reports')).toHaveLength(1);
     expect((await api(ANU, 'POST', '/api/planner/group/report', { userId: BEN, reason: 'x' })).status).toBe(400);
@@ -680,6 +785,60 @@ describe('photo and settings', () => {
     };
     expect((await deleteUserAccount(client, ANU, '')).ok).toBe(true);
     expect(removed).toEqual([`avatars/${ANU}/x.jpg`, `planner-photos/${ANU}/x.jpg`]);
+  });
+});
+
+describe('task notes and the diary', () => {
+  const add = (body: object, user = ANU) => api(user, 'POST', '/api/planner/notes', body);
+  const month = async (m = '2026-12', user = ANU) => (await api(user, 'GET', `/api/planner/notes?month=${m}`)).body.notes;
+  const jpeg = `data:image/jpeg;base64,${Buffer.from([0xff, 0xd8, 0xff, 0xc0, 0, 3, 1, 0xff, 0xda, 0, 3, 1, 9, 0xff, 0xd9]).toString('base64')}`;
+
+  it('keeps a task note with its dream, for its owner only', async () => {
+    await newGoal();
+    await newGoal({}, BEN);
+    await week();
+    const task = tasksOf()[0];
+    const saved = await add({ kind: 'task', taskId: task.id, title: ' 5 customer\nproblems ', body: 'Late\nCold', takeaway: 'Fees', goalId: 'x', day: MON });
+    expect(saved.status).toBe(200);
+    const { note } = saved.body;
+    expect(note).toMatchObject({ kind: 'task', title: '5 customer problems', body: 'Late\nCold', takeaway: 'Fees', taskId: task.id, goalId: task.goal_id, goalTitle: 'Start a lunch shop', day: MON, photoUrl: null });
+    expect(note).not.toHaveProperty('user_id');
+    expect(await month()).toEqual([note]);
+    expect(await month('2027-01')).toEqual([]);
+    expect(await month('2026-12', BEN)).toEqual([]);
+    expect((await add({ kind: 'task', taskId: task.id, title: 'x' }, BEN)).status).toBe(404);
+    expect((await api(BEN, 'PATCH', `/api/planner/notes/${note.id}`, { title: 'x' })).status).toBe(404);
+    expect((await api(BEN, 'POST', `/api/planner/notes/${note.id}/delete`, {})).status).toBe(404);
+    expect(await month()).toHaveLength(1);
+  });
+  it('writes, finds, changes and deletes diary days with a photo', async () => {
+    await newGoal();
+    const old = (await add({ kind: 'diary', title: 'Evening walk', body: 'The sky turned pink.', mood: 4, day: '2026-12-25' })).body.note;
+    const now = (await add({ kind: 'diary', mood: 5, photo: jpeg })).body.note;
+    expect(now).toMatchObject({ day: MON, mood: 5, title: '', photoUrl: expect.stringMatching(/^https/) });
+    expect((await month()).map((n: any) => n.id)).toEqual([now.id, old.id]);
+    expect((await api(ANU, 'GET', '/api/planner/notes?q=PINK')).body.notes.map((n: any) => n.id)).toEqual([old.id]);
+    expect([...db.files.keys()]).toEqual([`planner-photos/${ANU}/note-${now.id}.jpg`]);
+    const change = (id: string, body: object) => api(ANU, 'PATCH', `/api/planner/notes/${id}`, body);
+    expect((await change(old.id, { saved: true, mood: null })).body.note).toMatchObject({ saved: true, mood: null, title: 'Evening walk' });
+    expect((await api(ANU, 'GET', '/api/planner/notes?saved=1')).body.notes.map((n: any) => n.id)).toEqual([old.id]);
+    expect((await change(now.id, { mood: null, photo: null })).status).toBe(400); // nothing would be left
+    expect((await change(now.id, { body: 'Good day', photo: null })).body.note.photoUrl).toBeNull();
+    expect(db.files.size).toBe(0);
+    await api(ANU, 'POST', `/api/planner/notes/${old.id}/delete`, {});
+    expect((await month()).map((n: any) => n.id)).toEqual([now.id]);
+  });
+  it('refuses empty, wrong and unsafe notes', async () => {
+    expect((await add({ kind: 'diary', body: 'Hi' })).status).toBe(404); // no planner yet
+    await newGoal();
+    for (const wrong of [{}, { kind: 'x', body: 'a' }, { kind: 'diary' }, { kind: 'diary', body: ' ' }, { kind: 'diary', mood: 6 }, { kind: 'diary', body: 'a', day: '2026-12-29' },
+      { kind: 'diary', body: 'a', day: '2026-02-31' }, { kind: 'diary', body: 'x'.repeat(4001) }, { kind: 'diary', title: 'x'.repeat(81) }, { kind: 'diary', body: 'a', photo: 'data:image/png;base64,AA' }]) {
+      expect((await add(wrong)).status, JSON.stringify(wrong)).toBe(400);
+    }
+    expect((await add({ kind: 'task', title: 'a' })).status).toBe(404);
+    expect((await add({ kind: 'diary', body: 'I want to kill myself' })).body.code).toBe('care');
+    expect(db.rows('planner_notes')).toEqual([]);
+    expect((await api(ANU, 'GET', '/api/planner/notes?month=2026-13')).status).toBe(400);
   });
 });
 

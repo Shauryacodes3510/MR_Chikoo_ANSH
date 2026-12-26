@@ -77,7 +77,13 @@ export async function deleteUserAccount(client: any, userId: string, email: stri
     const label = name === 'avatars' ? 'storage' : `storage:${name}`;
     try {
       const bucket = client.storage.from(name);
-      const { data: files, error: listErr } = await bucket.list(userId, { limit: 100 });
+      // A journal can hold many photos, so go on until the folder is empty.
+      let { data: files, error: listErr } = await bucket.list(userId, { limit: 100 });
+      for (let round = 0; round < 50 && !listErr && files?.length === 100; round++) {
+        const { error: pageErr } = await bucket.remove(files.map((f: any) => `${userId}/${f.name}`));
+        if (pageErr) { steps.push({ step: `${label}:remove`, ok: false, error: pageErr.message }); break; }
+        ({ data: files, error: listErr } = await bucket.list(userId, { limit: 100 }));
+      }
       if (listErr && !String(listErr.message || '').toLowerCase().includes('not found')) {
         steps.push({ step: `${label}:list`, ok: false, error: listErr.message });
       } else if (Array.isArray(files) && files.length > 0) {

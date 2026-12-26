@@ -17,3 +17,19 @@ export const weekday = (day: string): number => new Date(toMs(day)).getUTCDay() 
 export const mondayOf = (day: string): string => addDays(day, 1 - weekday(day));
 
 export const monthStart = (day: string): string => `${day.slice(0, 7)}-01`;
+
+/** The same day n months later, or that month's last day. */
+export function addMonths(day: string, n: number): string {
+  const [y, m, d] = day.split('-').map(Number);
+  const last = new Date(Date.UTC(y, m + n, 0)).getUTCDate();
+  return new Date(Date.UTC(y, m - 1 + n, Math.min(d, last))).toISOString().slice(0, 10);
+}
+
+/** How many of these weekdays lie between two days, both included. */
+export function activeDaysBetween(days: number[], from: string, to: string): number {
+  const total = daysBetween(from, to) + 1;
+  if (total <= 0) return 0;
+  let n = Math.floor(total / 7) * days.length;
+  for (let i = 0; i < total % 7; i++) if (days.includes(weekday(addDays(from, i)))) n++;
+  return n;
+}

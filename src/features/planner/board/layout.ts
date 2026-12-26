@@ -13,6 +13,8 @@ export interface BoardTile {
   h: number;
   rot: number;
   caption: FittedText;
+  /** Room below the picture for its caption. 0 when the caption is on the picture. */
+  below: number;
 }
 
 export interface BoardLayout {
@@ -26,9 +28,10 @@ export interface BoardLayout {
   heading: FittedText & { y: number };
   word: FittedText & { y: number };
   tiles: BoardTile[];
-  /** Baseline of the footer and middle of the progress pill. */
+  /** Baseline of the footer and middle of the progress pill. The clean look has the pill under the title, see stickerY. */
   footerY: number;
   pillY: number | null;
+  stickerY: number | null;
 }
 
 /** Column shares, row by row, for 1 to 6 dreams. */
@@ -85,9 +88,10 @@ export function fitText(
 }
 
 /** Height of the live board for a width: more dreams need more room. */
-export function boardHeight(width: number, goals: number): number {
-  const rows = ROWS[Math.min(MAX_TILES, Math.max(1, goals))].length;
-  return Math.round(width * (rows === 1 ? 1.08 : rows === 2 ? 1.42 : 1.72));
+export function boardHeight(width: number, goals: number, styleId = '', sticker = false): number {
+  const rows = ROWS[Math.min(MAX_TILES, Math.max(1, goals))];
+  if (getStyle(styleId).clean && styleId) return Math.round((width * (sticker ? 33 : 20) + rows.reduce((sum, row) => sum + width * (row.length > 1 ? 65 : 63), 0)) / 100);
+  return Math.round(width * ((rows.length === 1 ? 1.08 : rows.length === 2 ? 1.42 : 1.72) + (sticker ? 0.14 : 0)));
 }
 
 export interface LayoutOptions {
@@ -103,8 +107,63 @@ export interface LayoutOptions {
   measure?: Measure;
 }
 
-export function layoutBoard({ goals, styleId, labels, w, h, top = 0.03, bottom = 0, measure }: LayoutOptions): BoardLayout {
-  const id = resolveStyleId(styleId);
+/** The clean look: everything on one left edge, the picture first and its words below. */
+function layoutClean({ goals, labels, w, h, top = 0.01, bottom = 0, measure }: LayoutOptions, id: string, style: BoardStyle): BoardLayout {
+  const u = w / 100;
+  const pad = u * 4.5;
+  const free = w - 2 * pad;
+  const shown = goals.slice(0, MAX_TILES);
+  let y = h * top + u * 5;
+  const word = fitText(style, labels.kicker.toLocaleUpperCase(), free, u * 3.9, u * 3, 1, measure);
+  const wordY = y;
+  const heading = fitText(style, labels.title, free, u * 8, u * 4.6, 1, measure);
+  y += u * 1.6 + heading.size;
+  const headingY = y;
+  let stickerY: number | null = null;
+  if (labels.progress) {
+    stickerY = y + u * 9.5;
+    y = stickerY + u * 4.5;
+  }
+  y += u * 5;
+  // On the live board there is no footer line, so the button below comes sooner.
+  const footerY = labels.footer ? h * (1 - bottom) - u * 2.8 : h * (1 - bottom) + u * 4;
+
+  const rows = shown.length ? ROWS[shown.length] : [];
+  const gap = u * 4;
+  const widths = rows.flatMap((row) => row.map((share) => (free - gap * (row.length - 1)) * share));
+  // One size for every caption, so no dream looks less important.
+  let size = u * 4.8;
+  const fit = () => shown.map((g, i) => fitText(style, g.title, widths[i], size, Math.min(size, u * 4), 3, measure));
+  let captions = fit();
+  size = Math.min(size, ...captions.map((f) => f.size));
+  captions = fit();
+  const below = (n: number, count: number) => u * 3.4 + size * 1.28 * Math.max(...captions.slice(n, n + count).map((f) => f.lines.length));
+
+  const tiles: BoardTile[] = [];
+  let first = 0;
+  const under = rows.map((row) => {
+    const b = below(first, row.length);
+    first += row.length;
+    return b;
+  });
+  const rowH = Math.max(1, (footerY - u * 5 - y - gap * (rows.length - 1) - under.reduce((a, b) => a + b, 0)) / (rows.length || 1));
+  rows.forEach((row, r) => {
+    let x = pad;
+    row.forEach(() => {
+      const n = tiles.length;
+      tiles.push({ goal: shown[n], index: n, x, y, w: widths[n], h: rowH, rot: 0, caption: captions[n], below: under[r] });
+      x += widths[n] + gap;
+    });
+    y += rowH + under[r] + gap;
+  });
+  return { styleId: id, style, labels, w, h, u, heading: { ...heading, y: headingY }, word: { ...word, y: wordY }, tiles, footerY, pillY: null, stickerY };
+}
+
+export function layoutBoard(options: LayoutOptions): BoardLayout {
+  const cleanId = resolveStyleId(options.styleId);
+  if (getStyle(cleanId).clean) return layoutClean(options, cleanId, getStyle(cleanId));
+  const { goals, labels, w, h, top = 0.03, bottom = 0, measure } = options;
+  const id = cleanId;
   const style = getStyle(id);
   const u = w / 100;
   const shown = goals.slice(0, MAX_TILES);
@@ -142,7 +201,7 @@ export function layoutBoard({ goals, styleId, labels, w, h, top = 0.03, bottom =
         tiles.push({
           goal, index: n, x, y: y + r * (rowH + gap), w: tw, h: rowH,
           rot: style.tilt ? TILTS[n] : 0,
-          caption: fitText(style, goal.title, tw * 0.88, u * 5.4, u * 3.5, 2, measure),
+          caption: fitText(style, goal.title, tw * 0.88, u * 5.4, u * 3.5, 2, measure), below: 0,
         });
         x += tw + gap;
         n++;
@@ -152,6 +211,6 @@ export function layoutBoard({ goals, styleId, labels, w, h, top = 0.03, bottom =
   return {
     styleId: id, style, labels, w, h, u,
     heading: { ...heading, y: headingY }, word: { ...word, y: wordY },
-    tiles, footerY, pillY,
+    tiles, footerY, pillY, stickerY: null,
   };
 }

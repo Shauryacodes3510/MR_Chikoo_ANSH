@@ -2,7 +2,6 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Flame, Image as ImageIcon, Plus } from 'lucide-react';
 import ConfettiEffect from '../../../components/ConfettiEffect';
-import { ChikooMascot } from '../../../components/ChikooMascot';
 import { MUTED } from '../../../components/profile/ProfileUi';
 import { useTranslation } from '../../../lib/translation/TranslationContext';
 import { playMoment } from '../lib/plannerSounds';
@@ -10,14 +9,15 @@ import { haptic } from '../../../lib/haptics';
 import GoalPicture from '../board/GoalPicture';
 import type { GoalType } from '../plannerTypes';
 import { usePlannerBack } from '../lib/PlannerContext';
+import ChikooArt from './ChikooArt';
 import { ChunkyButton } from './PlannerTabs';
 
 export interface CelebrationInfo {
-  /** task: one task done. part: a sub part is finished. all: everything for today is done. */
-  kind: 'task' | 'part' | 'all';
+  /** part: a sub part is finished. all: everything for today is done. One task alone has its own page, TaskComplete. */
+  kind: 'part' | 'all';
   streak: number;
   partTitle?: string;
-  goal?: { type: GoalType; level: number; from: number; photoUrl?: string };
+  goal?: { type: GoalType; title: string; level: number; from: number; photoUrl?: string };
   /** The once a day "Post your story" question. */
   askStory: boolean;
   allDone: boolean;
@@ -92,7 +92,7 @@ export default function Celebration({
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
 
-  const title = info.kind === 'part' ? t('Step finished!') : info.allDone ? t('All done for today!') : t('Done!');
+  const title = info.kind === 'part' ? t('Step finished!') : t('All done for today!');
 
   return (
     <motion.div
@@ -119,10 +119,10 @@ export default function Celebration({
       >
         <ConfettiEffect active={burst} onComplete={endBurst} />
         <div className="flex items-end justify-center gap-1">
-          <ChikooMascot pose="celebrating" size="lg" animate={!reduced} />
+          <ChikooArt pose="hype" width={128} />
           {info.goal && (
             <div className="mb-1 rounded-3xl overflow-hidden ring-4 ring-[#8B35E8]/15">
-              <GoalPicture type={info.goal.type} level={level} photoUrl={info.goal.photoUrl} size={136} />
+              <GoalPicture type={info.goal.type} title={info.goal.title} level={level} photoUrl={info.goal.photoUrl} size={136} />
             </div>
           )}
         </div>
@@ -160,8 +160,8 @@ export default function Celebration({
             </>
           )}
           {info.allDone && info.canMore && (
-            <ChunkyButton tone="white" className="w-full" onClick={onMore}>
-              <Plus size={18} aria-hidden /> {t('One more?')}
+            <ChunkyButton tone={info.askStory ? 'white' : 'green'} className="w-full" onClick={onMore}>
+              <Plus size={18} aria-hidden /> {t('Give me one more task')}
             </ChunkyButton>
           )}
           {info.allDone && !info.askStory && !info.canMore && (

@@ -2,10 +2,12 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from '../../../lib/translation/TranslationContext';
 import { isPerfLite, isPerfReduced } from '../../../lib/perfMode';
 import { MAX_TILES, boardHeight, layoutBoard } from './layout';
-import { clamp01, safeFirstName, type BoardGoal } from './boardTypes';
+import { boardWords, type TodayCount } from './boardWords';
+import { clamp01, type BoardGoal } from './boardTypes';
 import { prepareCanvas, useCanvasLoop } from './canvasLoop';
 import { loadBoardFonts } from './fonts';
-import { INTRO_DONE, STILL_TIME, paintBoard } from './paint';
+import { useArt } from './goalArt';
+import { CHIKOO_URL, INTRO_DONE, STILL_TIME, paintBoard } from './paint';
 import { getStyle } from './styles';
 import { usePhotos } from './usePhotos';
 
@@ -24,17 +26,13 @@ export interface VisionBoardProps {
   onOpenGoal?: (goalId: string) => void;
   /** Plays the colour rising on this goal, once per value. */
   riseGoalId?: string | null;
+  /** Today's tasks, for the sticker. */
+  today?: TodayCount;
   className?: string;
 }
 
-/** With an own word the year moves into the small line, so it is never lost. */
-export function boardHeading(t: ReturnType<typeof useTranslation>['t'], name: string, word: string): string {
-  if (word) return name ? t('{name} in 2027', { name }) : t('My 2027');
-  return name ? t("{name}'s dreams", { name }) : t('My dreams');
-}
-
 export default function VisionBoard({
-  goals, styleId, firstName, word = '', mode = 'progress', onOpenGoal, riseGoalId = null, className = '',
+  goals, styleId, firstName, word = '', mode = 'progress', onOpenGoal, riseGoalId = null, today, className = '',
 }: VisionBoardProps) {
   const { t } = useTranslation();
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -49,17 +47,18 @@ export default function VisionBoard({
   const [rising, setRising] = useState(false);
 
   const shown = useMemo(() => goals.slice(0, MAX_TILES), [goals]);
-  const photos = usePhotos(shown.map((g) => g.photoUrl));
-  const name = safeFirstName(firstName);
-  const heading = boardHeading(t, name, word);
-  const footer = t('Made with Mr.Chikoo');
-  const height = width ? boardHeight(width, shown.length) : 0;
+  const photos = usePhotos([getStyle(styleId).clean ? CHIKOO_URL : null, ...shown.map((g) => g.photoUrl)]);
+  useArt(shown);
+  const done = today?.done ?? 0;
+  const total = today?.total ?? 0;
+  const labels = useMemo(() => ({ ...boardWords(t, firstName, word, { done, total }), ...(getStyle(styleId).clean ? { footer: '' } : {}) }), [t, firstName, word, done, total, styleId]);
+  const height = width ? boardHeight(width, shown.length, styleId, !!labels.progress) : 0;
 
   const layout = useMemo(
-    () => (width ? layoutBoard({ goals: shown, styleId, labels: { heading, footer, word }, w: width, h: height }) : null),
+    () => (width ? layoutBoard({ goals: shown, styleId, labels, w: width, h: height }) : null),
     // Text has to be measured again once the fonts are in.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [shown, styleId, heading, footer, word, width, height, fontsFor]
+    [shown, styleId, labels, width, height, fontsFor]
   );
 
   const levels = useRef(new Map<string, number>());
@@ -104,7 +103,7 @@ export default function VisionBoard({
     if (!canvas || !layout) return;
     const c = prepareCanvas(canvas, layout.w, layout.h);
     if (!c) return;
-    paintBoard(c, layout, time, { levels: shown.map((g) => levels.current.get(g.id) ?? 0), photos, intro });
+    paintBoard(c, layout, time, { levels: shown.map((g) => levels.current.get(g.id) ?? 0), photos, intro, badges: mode !== 'dream' });
   };
 
   useCanvasLoop(canvasRef, !!layout && fontsReady && (!lite || rising), (now, dt) => {
@@ -138,9 +137,10 @@ export default function VisionBoard({
     paint(STILL_TIME, INTRO_DONE);
   });
 
-  const label = shown.length
-    ? t('Vision board for 2027: {goals}', { goals: shown.map((g) => g.title).join(', ') })
-    : t('Vision board for 2027');
+  const label = [
+    shown.length ? t('Vision board for 2027: {goals}', { goals: shown.map((g) => (mode === 'dream' ? g.title : `${g.title} (${labels.overall.replace('{percent}', String(Math.round(clamp01(g.level) * 100)))})`)).join(', ') }) : t('Vision board for 2027'),
+    labels.progress,
+  ].filter(Boolean).join('. ');
 
   return (
     <div ref={wrapRef} className={`relative w-full overflow-hidden rounded-2xl ${className}`} style={{ height: height || undefined, aspectRatio: height ? undefined : '1 / 1.2', backgroundColor: getStyle(styleId).bg }}>
@@ -153,7 +153,7 @@ export default function VisionBoard({
             onClick={() => onOpenGoal(tile.goal.id)}
             aria-label={t('Open {goal}', { goal: tile.goal.title })}
             className="absolute min-h-11 min-w-11 cursor-pointer rounded-2xl bg-transparent transition-colors active:bg-white/20 focus:outline-none focus-visible:ring-4 focus-visible:ring-white"
-            style={{ left: tile.x, top: tile.y, width: tile.w, height: tile.h }}
+            style={{ left: tile.x, top: tile.y, width: tile.w, height: tile.h + tile.below }}
           />
         ))}
     </div>

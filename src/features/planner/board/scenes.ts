@@ -1,13 +1,22 @@
+import { examOf, type ExamId } from '../lib/exams';
 import type { GoalType } from '../plannerTypes';
+import { EXAM_SCENES } from './examScenes';
+import { campus, foodBox, shoes } from './heroScenes';
 
-type Ctx = CanvasRenderingContext2D;
+export type Ctx = CanvasRenderingContext2D;
 const { sin, PI, abs, max } = Math;
 
+/** Skies and floors run on past the box, for tiles that are wider than high. */
+const SIDE = 200;
+/** Land from the left edge to the right one: M0 y ... 100 y V101H0z. */
+const LAND = /^M0 (-?[\d.]+).*?(?:([\d.]+)V101H0z|H100V101H0z)$/;
+
 /** Small drawing helpers. Every scene is drawn in a 100 x 100 box. */
-function brush(c: Ctx, t: number) {
+export function brush(c: Ctx, t: number) {
   const rect = (fill: string, x: number, y: number, w: number, h: number) => {
     c.fillStyle = fill;
-    c.fillRect(x, y, w, h);
+    if (x <= 0 && x + w >= 100) c.fillRect(-SIDE, y, SIDE * 2 + 100, h);
+    else c.fillRect(x, y, w, h);
   };
   const circle = (fill: string, x: number, y: number, r: number) => {
     c.fillStyle = fill;
@@ -18,12 +27,18 @@ function brush(c: Ctx, t: number) {
   const path = (fill: string, d: string) => {
     c.fillStyle = fill;
     c.fill(new Path2D(d));
+    const land = LAND.exec(d);
+    if (!land) return;
+    const left = Number(land[1]);
+    const right = Number(land[2] ?? left);
+    c.fillRect(-SIDE, left, SIDE + 0.2, 101 - left);
+    c.fillRect(99.8, right, SIDE, 101 - right);
   };
   const sky = (...stops: string[]) => {
     const g = c.createLinearGradient(0, 0, 0, 100);
     stops.forEach((s, i) => g.addColorStop(i / (stops.length - 1), s));
     c.fillStyle = g;
-    c.fillRect(-2, -2, 104, 104);
+    c.fillRect(-SIDE, -2, SIDE * 2 + 100, 104);
   };
   const at = (x: number, y: number, rot: number, sx: number, draw: () => void, sy = sx) => {
     c.save();
@@ -275,8 +290,8 @@ function climb(c: Ctx, t: number) {
       if ((i * 3 + j + Math.floor(t * 1.2)) % 4) rect('#ffd84a', x + 3 + (j % 2) * 5, y + 5 + (j >> 1) * 8, 2.6, 4);
   });
   for (let i = 0; i < 6; i++) {
-    rect('#4a14c9', 8 + i * 13, 88 - i * 9, 99, 20);
-    rect('#7c4dff', 8 + i * 13, 88 - i * 9, 99, 2.4);
+    rect('#4a14c9', 8 + i * 13, 88 - i * 9, 299, 120);
+    rect('#7c4dff', 8 + i * 13, 88 - i * 9, i < 5 ? 13 : 299, 2.4);
   }
   const q = (t * 0.9) % 6;
   const n = Math.floor(q);
@@ -444,11 +459,12 @@ function rocket(c: Ctx, t: number) {
   });
 }
 
-const SCENES: Record<GoalType, (c: Ctx, t: number) => void> = {
+type Scene = (c: Ctx, t: number, half: number) => void;
+const SCENES: Record<GoalType, Scene> = {
   startup: shop,
   studies: desk,
   content: studio,
-  fitness: run,
+  fitness: shoes,
   money: moneyPlant,
   career: climb,
   travel: mountains,
@@ -460,7 +476,30 @@ const SCENES: Record<GoalType, (c: Ctx, t: number) => void> = {
   custom: rocket,
 };
 
-/** Draws one goal's moving picture in a 100 x 100 box at time t (seconds). */
-export function drawScene(c: Ctx, type: GoalType, t: number): void {
-  (SCENES[type] ?? rocket)(c, t);
+/** examOf for every frame would be a waste: the same few titles come back again and again. */
+const known = new Map<string, ExamId | null>();
+export function examIn(type: GoalType, title: string): ExamId | null {
+  const key = `${type} ${title}`;
+  let id = known.get(key);
+  if (id === undefined) {
+    if (known.size > 200) known.clear();
+    id = examOf(type, title)?.id ?? null;
+    known.set(key, id);
+  }
+  return id;
+}
+
+const FOOD = /\b(food|tiffin|bak(e|es|ing|ery)|cakes?|cook(ie|ies|ing)?|snacks?|restaurant|caf[eé]|kitchen)\b|खाने|खाना|खाण्या|टिफिन|बेकरी|केक/i;
+const RUN = /\b(run|running|marathon|jog|jogging|\d+ ?km)\b|दौड़|धाव/i;
+
+/**
+ * Draws one goal's moving picture at time t (seconds), 100 high. `half` = how far it is seen to each side of the middle.
+ * An exam, food or a run in the title gets its own picture.
+ */
+export function drawScene(c: Ctx, type: GoalType, t: number, title = '', half = 50): void {
+  const exam = title ? examIn(type, title) : null;
+  const scene: Scene = exam === 'jee' ? campus : exam ? EXAM_SCENES[exam]
+    : (type === 'startup' || type === 'custom') && FOOD.test(title) ? foodBox
+      : type === 'fitness' && RUN.test(title) ? run : SCENES[type] ?? rocket;
+  scene(c, t, half);
 }

@@ -15,9 +15,16 @@ export interface BoardLabels {
   heading: string;
   /** The person's own big word. Missing = "2027". */
   word?: string;
+  /** Chikoo's look: the big line, and the small one above it. */
+  title: string;
+  kicker: string;
   footer: string;
-  /** Pill under the board in the story picture. */
+  /** On every picture, with {percent}. */
+  overall: string;
+  /** Today's sticker, or another short line about progress. */
   progress?: string;
+  /** The sticker turns green and gets a tick. */
+  allDone?: boolean;
 }
 
 /** Only the first look is free, it is also the default. */
@@ -42,5 +49,11 @@ export function safeFirstName(name: string): string {
 
 export function defaultLabels(firstName: string): BoardLabels {
   const name = safeFirstName(firstName);
-  return { heading: name ? `${name}'s dreams` : 'My dreams', footer: 'Made with Mr.Chikoo' };
+  return {
+    heading: name ? `${name}'s dreams` : 'My dreams',
+    title: name ? `${name}'s dream board` : 'My dream board',
+    kicker: 'My 2027',
+    footer: 'Made with Mr.Chikoo',
+    overall: '{percent}% overall',
+  };
 }

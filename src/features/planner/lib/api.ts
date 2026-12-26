@@ -1,6 +1,6 @@
 import { supabase, isSupabaseConfigured } from '../../../lib/supabase';
 import type {
-  CreateGoalBody, GoalType, MemberProfile, PlannerError, PlannerGroup, PlannerHome, PlannerKeepsakes, PlannerRoadmap, PlannerTask, PlannerWin,
+  CreateGoalBody, CreateNoteBody, GoalType, MemberProfile, MoreBody, PlannerError, PlannerGroup, PlannerHome, PlannerKeepsakes, PlannerNote, NoteBody, PlannerRoadmap, PlannerTask, PlannerWish, PlannerWin,
   ReportReason, TaskActionBody, TaskActionResult, UpdateGoalBody,
 } from '../plannerTypes';
 
@@ -31,6 +31,17 @@ async function getAccessToken(): Promise<string | null> {
     return session?.access_token ?? null;
   } catch {
     return null;
+  }
+}
+
+/** Only used to keep one draft per person on this device. '' = not known. */
+export async function myId(): Promise<string> {
+  if (!isSupabaseConfigured || !supabase) return '';
+  try {
+    const { data: { session } } = await supabase.auth.getSession();
+    return session?.user?.id ?? '';
+  } catch {
+    return '';
   }
 }
 
@@ -84,16 +95,25 @@ type Ok = { success: true };
 
 export const plannerApi = {
   home: () => call<PlannerHome>('GET', '/home'),
-  createGoal: (body: CreateGoalBody) => call<Ok & { goalId: string }>('POST', '/goals', body, PLAN_TIMEOUT_MS),
+  createGoal: (body: CreateGoalBody) => call<Ok & { goalId: string; tight?: boolean }>('POST', '/goals', body, PLAN_TIMEOUT_MS),
   updateGoal: (goalId: string, body: UpdateGoalBody) => call<Ok>('PATCH', `/goals/${id(goalId)}`, body, 40_000),
   roadmap: (goalId: string) => call<PlannerRoadmap>('GET', `/steps/${id(goalId)}`),
   planWeek: () => call<Ok & { created: number | boolean }>('POST', '/week', {}, PLAN_TIMEOUT_MS),
   taskAction: (taskId: string, body: TaskActionBody) => call<TaskActionResult>('POST', `/tasks/${id(taskId)}`, body),
-  more: () => call<Ok & { task: PlannerTask | null }>('POST', '/more', {}),
+  more: (body: MoreBody = {}) => call<Ok & { task: PlannerTask | null }>('POST', '/more', body),
   settings: (change: { boardStyle?: string; boardWord?: string }) => call<Ok>('PATCH', '/settings', change),
   keepsakes: () => call<PlannerKeepsakes>('GET', '/keepsakes'),
+  wishes: () => call<Ok & { wishes: PlannerWish[] }>('GET', '/wishes'),
+  addWish: (wish: Omit<PlannerWish, 'id'>) => call<Ok & { wish: PlannerWish }>('POST', '/wishes', wish),
+  deleteWish: (wishId: string) => call<Ok>('POST', `/wishes/${id(wishId)}/delete`, {}),
   addWin: (text: string) => call<Ok & { win: PlannerWin }>('POST', '/wins', { text }),
   deleteWin: (winId: string) => call<Ok>('POST', `/wins/${id(winId)}/delete`, {}),
+  notes: (month: string) => call<Ok & { notes: PlannerNote[] }>('GET', `/notes?month=${id(month)}`),
+  searchNotes: (words: string) => call<Ok & { notes: PlannerNote[] }>('GET', `/notes?q=${id(words)}`),
+  savedNotes: () => call<Ok & { notes: PlannerNote[] }>('GET', '/notes?saved=1'),
+  addNote: (body: CreateNoteBody) => call<Ok & { note: PlannerNote }>('POST', '/notes', body, 40_000),
+  updateNote: (noteId: string, body: NoteBody) => call<Ok & { note: PlannerNote }>('PATCH', `/notes/${id(noteId)}`, body, 40_000),
+  deleteNote: (noteId: string) => call<Ok>('POST', `/notes/${id(noteId)}/delete`, {}),
   saveLetter: (text: string, seal: boolean) => call<Ok>('POST', '/letter', { text, seal }),
   unsealLetter: () => call<Ok>('POST', '/letter/unseal', {}),
   group: (goal?: GoalType | null) => call<PlannerGroup>('GET', goal ? `/group?goal=${id(goal)}` : '/group'),

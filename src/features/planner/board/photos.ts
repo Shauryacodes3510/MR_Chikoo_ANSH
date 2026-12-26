@@ -1,4 +1,4 @@
-const MAX_CACHED = 12;
+const MAX_CACHED = 40;
 const cache = new Map<string, Promise<HTMLImageElement | null>>();
 
 /** Loads a dream photo so that the canvas stays exportable. null = draw the scene instead. */

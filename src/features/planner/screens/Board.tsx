@@ -1,167 +1,87 @@
-import { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, Lock, Plus, Share2, Type } from 'lucide-react';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { ArrowRight, Check, Circle, Plus, Share2, SlidersHorizontal } from 'lucide-react';
+import { ChikooMascot } from '../../../components/ChikooMascot';
 import { CARD, MUTED } from '../../../components/profile/ProfileUi';
 import { soundManager } from '../../../lib/sounds';
 import { haptic } from '../../../lib/haptics';
+import { isPerfLite } from '../../../lib/perfMode';
 import { useTranslation } from '../../../lib/translation/TranslationContext';
-import GoalPicture from '../board/GoalPicture';
 import VisionBoard from '../board/VisionBoard';
-import { BOARD_STYLES } from '../board/boardTypes';
-import BoardWord from '../components/BoardWord';
-import { PlannerDialog } from '../components/OfferSheet';
-import { BTN_MAIN, BTN_SOFT, FOCUS } from '../components/Roadmap';
-import { plannerApi } from '../lib/api';
-import { DREAMS } from '../lib/dreams';
+import { boardWords } from '../board/boardWords';
+import CustomiseBoard from '../components/CustomiseBoard';
+import DreamTiles from '../components/DreamTiles';
+import NextTasks, { nextIsTomorrow } from '../components/NextTasks';
+import PageHead from '../components/PageHead';
+import { ChunkyButton } from '../components/PlannerTabs';
+import { BTN_MAIN, BTN_SOFT, FOCUS, PURPLE_TEXT } from '../components/Roadmap';
 import { usePlanner } from '../lib/PlannerContext';
 import { playDream, playMoment } from '../lib/plannerSounds';
-import { goalLevel } from '../plannerTypes';
 
-const messageOf = (e: unknown) => (e instanceof Error && e.message ? e.message : 'Something went wrong. Please try again.');
-
-/** The board: how it looks, how to change it, and the path behind every dream. */
+/** The board: how far every dream is, or how it looks when it comes true. */
 export default function Board({ onBack }: { onBack: () => void }) {
   const { t } = useTranslation();
-  const { home, boardGoals, riseGoalId, reload, notify, openGoal, openSetup, openOffer, openStory } = usePlanner();
+  const { home, boardGoals, riseGoalId, openGoal, openSetup, openStory, goTab } = usePlanner();
   const [mode, setMode] = useState<'progress' | 'dream'>('progress');
-  const [look, setLook] = useState(home.boardStyle);
-  const [saving, setSaving] = useState(false);
-  const [wordOpen, setWordOpen] = useState(false);
-  useEffect(() => { setLook(home.boardStyle); }, [home.boardStyle]);
+  const [changing, setChanging] = useState(false);
+  const [nextOpen, setNextOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => { root.current?.closest('.overflow-y-auto')?.scrollTo({ top: 0 }); }, [changing]);
 
-  const paid = home.access.paid;
-  const chosen = BOARD_STYLES.find((s) => s.id === look) ?? BOARD_STYLES[0];
-  const locked = !!chosen && !chosen.free && !paid;
-  const word = home.boardWord ?? '';
-
-  const save = async (change: { boardStyle?: string; boardWord?: string }, said: string) => {
-    if (saving) return false;
-    setSaving(true);
-    try {
-      await plannerApi.settings(change);
-      try { await reload(); } catch { /* saved */ }
-      notify(said);
-      return true;
-    } catch (e) {
-      notify(t(messageOf(e)));
-      return false;
-    } finally {
-      setSaving(false);
-    }
-  };
-  const pickWord = async (next: string) => {
-    if (await save({ boardWord: next }, t('Your word is on the board'))) {
-      setWordOpen(false);
-      playMoment('alive');
-    }
-  };
-  const pickLook = async (id: string, open: boolean) => {
-    if (saving) return;
-    soundManager.play('click');
-    haptic('tap');
-    setLook(id);
-    if (!open || id === home.boardStyle) return; // a locked look is only a preview
-    if (!(await save({ boardStyle: id }, t('Your board has a new look')))) setLook(home.boardStyle);
-  };
+  const total = home.tasks.length;
+  const done = home.tasks.filter((x) => x.status === 'done').length;
+  const words = boardWords(t, home.firstName, home.boardWord ?? '', { done, total });
+  const shownMode = riseGoalId ? 'progress' : mode;
   const open = (id: string) => {
     const goal = home.goals.find((g) => g.id === id);
     if (goal) playDream(goal.type);
     openGoal(id);
   };
 
+  if (changing) return <div ref={root}><CustomiseBoard onBack={() => setChanging(false)} /></div>;
   return (
-    <div className="space-y-5">
-      <header className="flex items-center justify-between gap-2">
-        <button type="button" onClick={onBack} aria-label={t('Back')} className={`w-11 h-11 shrink-0 flex items-center justify-center cursor-pointer active:scale-95 transition ${CARD} ${FOCUS}`}>
-          <ChevronLeft size={21} aria-hidden />
-        </button>
-        <h1 className="flex-1 min-w-0 text-[21px] font-display font-black tracking-tight leading-tight">{t('My board')}</h1>
-        <div role="group" aria-label={t('What the board shows')} className="shrink-0 flex rounded-full bg-slate-200 dark:bg-[#2c2c2c] p-1">
-          {([['progress', t('Now')], ['dream', t('The dream')]] as const).map(([id, label]) => (
-            <button
-              key={id}
-              type="button"
-              aria-pressed={mode === id}
-              onClick={() => { if (mode !== id) { playMoment(id === 'dream' ? 'alive' : 'task'); setMode(id); } }}
-              className={`min-h-[40px] px-3.5 rounded-full font-display font-extrabold text-[14px] cursor-pointer transition-colors ${FOCUS} ${mode === id ? 'bg-white dark:bg-[#8B35E8] shadow-sm' : MUTED}`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </header>
-
-      {boardGoals.length > 0 && (
-        <section aria-label={t('My board')}>
-          <VisionBoard goals={boardGoals} styleId={look} firstName={home.firstName} word={word} mode={riseGoalId ? 'progress' : mode} onOpenGoal={open} riseGoalId={riseGoalId} className="w-full" />
-          <div role="group" aria-label={t('Board looks')} className="mt-3 -mx-4 px-4 py-1 flex gap-2 overflow-x-auto scrollbar-hide">
-            {BOARD_STYLES.map((s) => {
-              const usable = s.free || paid;
-              const on = s.id === look;
-              return (
-                <button
-                  key={s.id}
-                  type="button"
-                  aria-pressed={on}
-                  aria-label={usable ? t(s.name) : t('{name}, part of the full plan', { name: t(s.name) })}
-                  disabled={saving}
-                  onClick={() => void pickLook(s.id, usable)}
-                  className={`shrink-0 min-h-[44px] px-4 rounded-full border flex items-center gap-1.5 font-display font-extrabold text-[14px] cursor-pointer disabled:cursor-wait ${FOCUS} ${
-                    on ? 'bg-[#8B35E8] border-[#8B35E8] text-white' : 'bg-white dark:bg-[#303030] border-[#E8ECF3] dark:border-slate-700'
-                  }`}
-                >
-                  {!usable && <Lock size={13} aria-hidden />} {t(s.name)}
-                </button>
-              );
-            })}
-          </div>
-          {locked ? (
-            <button type="button" className={`${BTN_MAIN} mt-3`} onClick={openOffer}><Lock size={17} aria-hidden /> {t('See the full plan')}</button>
-          ) : (
-            <div className="mt-3 grid grid-cols-2 gap-3">
-              <button type="button" className={`${BTN_SOFT} !px-2`} onClick={() => setWordOpen(true)}><Type size={18} className="shrink-0" aria-hidden /> {t('Change word')}</button>
-              <button type="button" className={`${BTN_MAIN} !px-2`} onClick={openStory}><Share2 size={18} className="shrink-0" aria-hidden /> {t('Share')}</button>
-            </div>
-          )}
-        </section>
-      )}
-
-      <section>
-        <h2 className="mb-2.5 px-1 font-display font-black text-[18px]">{t('Your path to each dream')}</h2>
-        <ul className="space-y-3">
-          {home.goals.map((g) => {
-            const { colors } = DREAMS[g.type] ?? DREAMS.custom;
-            const pct = Math.round(goalLevel(g) * 100);
-            return (
-              <li key={g.id}>
-                <button
-                  type="button"
-                  onClick={() => open(g.id)}
-                  className={`w-full rounded-3xl p-3 flex items-center gap-3 text-left text-white cursor-pointer active:translate-y-1 active:!shadow-none transition-all ${FOCUS} ${g.status === 'paused' ? 'opacity-60' : ''}`}
-                  style={{ background: `linear-gradient(150deg, ${colors[0]}, ${colors[1]})`, boxShadow: `0 5px 0 ${colors[2]}` }}
-                >
-                  <span aria-hidden className="shrink-0 rounded-2xl ring-2 ring-white/70"><GoalPicture type={g.type} level={1} photoUrl={g.photoUrl} size={64} still /></span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-display font-black text-[17px] leading-tight break-words">{g.title}</span>
-                    <span className="mt-1 block truncate text-[13px] font-bold">{g.status === 'paused' ? t('Paused') : g.status === 'done' ? t('Finished') : g.currentStep}</span>
-                    <span className="mt-2 flex items-center gap-2">
-                      <span aria-hidden className="h-2.5 flex-1 rounded-full bg-white/25 overflow-hidden"><span className="block h-full rounded-full bg-white" style={{ width: `${pct}%` }} /></span>
-                      <span className="text-[13px] font-black tabular-nums">{pct}%</span>
-                    </span>
-                  </span>
-                  <ChevronRight size={20} strokeWidth={3} className="shrink-0" aria-hidden />
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-        {home.goals.filter((g) => g.status === 'active').length < home.access.maxGoals && (
-          <button type="button" className={`${BTN_SOFT} mt-4`} onClick={openSetup}><Plus size={18} aria-hidden /> {t('Add another goal')}</button>
+    <div ref={root} className="space-y-4 font-sans">
+      <PageHead title={t('Dream board')} onBack={onBack} />
+      <div>
+        {home.boardWord && <p className={`font-display font-black text-[16px] leading-tight break-words ${PURPLE_TEXT}`}>{words.kicker}</p>}
+        <h2 className="font-display font-black text-[29px] leading-[1.2] tracking-tight break-words">{home.boardWord ? t('My dreams') : words.heading}</h2>
+        {words.progress && (
+          <p className="mt-2 inline-flex items-center gap-2 rounded-full bg-[#EFE9F8] dark:bg-[#26262b] px-3.5 py-1.5 font-display font-extrabold text-[15px]">
+            {words.allDone ? <Check size={18} strokeWidth={4} className="shrink-0 text-[#047857] dark:text-[#34d399]" aria-hidden /> : <Circle size={18} strokeWidth={3} className={`shrink-0 ${PURPLE_TEXT}`} aria-hidden />} {words.progress}
+          </p>
         )}
-      </section>
+      </div>
 
-      <PlannerDialog open={wordOpen} onClose={() => setWordOpen(false)} title={t('Your word for 2027')} locked={saving}>
-        <BoardWord word={word} busy={saving} onPick={(w) => void pickWord(w)} />
-      </PlannerDialog>
+      {boardGoals.length === 0 ? (
+        <section className={`${CARD} p-6 flex flex-col items-center text-center gap-2`}>
+          <ChikooMascot pose="pointing" size="md" animate={!isPerfLite()} />
+          <p className="font-display font-black text-[18px]">{t('No dream is running')}</p>
+          <button type="button" className={`${BTN_MAIN} mt-2`} onClick={openSetup}><Plus size={18} aria-hidden /> {t('Pick a goal')}</button>
+        </section>
+      ) : (
+        <>
+          <div role="group" aria-label={t('What the board shows')} className="p-1 rounded-2xl border border-[#E8ECF3] dark:border-white/15 bg-white dark:bg-[#242424] grid grid-cols-2">
+            {([['progress', t('Now')], ['dream', t('The dream')]] as const).map(([id, label]) => (
+              <button key={id} type="button" aria-pressed={mode === id} onClick={() => { if (mode !== id) { playMoment(id === 'dream' ? 'alive' : 'task'); haptic('tap'); setMode(id); } }} className={`min-h-[44px] px-2 rounded-xl font-display font-extrabold text-[16px] cursor-pointer transition-colors ${FOCUS} ${mode === id ? 'bg-[#8B35E8] text-white' : ''}`}>{label}</button>
+            ))}
+          </div>
+          {home.boardStyle === 'chikoo'
+            ? <DreamTiles goals={boardGoals} dream={shownMode === 'dream'} chikoo riseId={riseGoalId} onOpen={open} />
+            : <VisionBoard goals={boardGoals} styleId={home.boardStyle} firstName={home.firstName} word={home.boardWord ?? ''} mode={shownMode} onOpenGoal={open} riseGoalId={riseGoalId} />}
+          <p className={`text-center text-[14.5px] font-semibold ${MUTED}`}>{t('Tap a dream to see its path')}</p>
+          {total > done ? (
+            <ChunkyButton tone="green" className="w-full !min-h-[56px] !text-[17px] !bg-[#047857] !shadow-[0_4px_0_#064E3B]" onClick={() => goTab('today')}>{t("See today's tasks")} <ArrowRight size={20} strokeWidth={3} aria-hidden /></ChunkyButton>
+          ) : home.next && (
+            <ChunkyButton tone="green" className="w-full !min-h-[56px] !text-[17px] !bg-[#047857] !shadow-[0_4px_0_#064E3B]" onClick={() => setNextOpen(true)}>
+              {nextIsTomorrow(home) ? t("See tomorrow's tasks") : t('See the next tasks')} <ArrowRight size={20} strokeWidth={3} aria-hidden />
+            </ChunkyButton>
+          )}
+          <div className="grid grid-cols-2 gap-3">
+            <button type="button" className={`${BTN_SOFT} !px-2`} onClick={() => { soundManager.play('click'); setChanging(true); }}><SlidersHorizontal size={19} className="shrink-0" aria-hidden /> {t('Customise')}</button>
+            <button type="button" className={`${BTN_SOFT} !px-2`} onClick={openStory}><Share2 size={19} className="shrink-0" aria-hidden /> {t('Share')}</button>
+          </div>
+        </>
+      )}
+      <NextTasks open={nextOpen} onClose={() => setNextOpen(false)} />
     </div>
   );
 }

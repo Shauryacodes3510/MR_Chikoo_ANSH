@@ -42,6 +42,13 @@ const DREAMS: Record<GoalType, Recipe> = {
   custom: [{ hiss: 300, to: 3000, len: 0.6, vol: 0.5 }, { f: 220, to: 1100, len: 0.55, wave: 'sine' }, ...run([1319, 1568, 2093], 0.07, 0.35, 'sine', 0.55)],
 };
 
+/** The piano of the first design: one soft key after another, going up as more is chosen. */
+const KEYS = [523, 587, 659, 698, 784, 880, 988, 1047];
+const piano = (notes: number[], from = 0): Tone[] => notes.flatMap((f, i): Tone[] => [
+  { f, at: from + i * 0.09, len: 0.55, vol: 1.25 },
+  { f: f * 2, at: from + i * 0.09, len: 0.3, wave: 'sine', vol: 0.3 },
+]);
+
 const MOMENTS = {
   /** One task done. */
   task: run([659, 880], 0.08, 0.35),
@@ -125,4 +132,12 @@ function play(recipe: Recipe): void {
 }
 
 export const playDream = (type: GoalType): void => play(DREAMS[type] ?? DREAMS.custom);
+/** One key for one tap. step 0 is C, every next answer is a key higher. */
+export const playKey = (step: number): void => play(piano([KEYS[Math.max(0, Math.min(KEYS.length - 1, step))]]));
+/** A dream joins the board: 1 key, then 2, and all of them together for the third. */
+export const playPick = (count: number): void => play(piano(count >= 3 ? [523, 659, 784, 1047] : count === 2 ? [659, 784] : [523, 659]));
+/** A dream leaves the board. */
+export const playUnpick = (): void => play(piano([659, 523]));
+/** The plans are ready. */
+export const playReady = (): void => play(piano([523, 659, 784, 1047]));
 export const playMoment = (moment: PlannerMoment): void => play(MOMENTS[moment]);

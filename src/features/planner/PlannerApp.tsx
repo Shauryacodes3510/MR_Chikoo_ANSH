@@ -11,19 +11,26 @@ import { haptic } from '../../lib/haptics';
 import type { BoardGoal } from './board/boardTypes';
 import Celebration, { DONE_LINES, type CelebrationInfo } from './components/Celebration';
 import Focus from './components/Focus';
+import TaskComplete from './components/TaskComplete';
+import type { NoteDraft } from './components/NoteEditor';
 import PlannerTabs, { ChunkyButton } from './components/PlannerTabs';
-import { PlannerApiError, plannerApi, type PlannerErrorCode } from './lib/api';
+import { PlannerApiError, myId, plannerApi, type PlannerErrorCode } from './lib/api';
 import { PlannerContext, plannerBack, usePlannerBack, type PlannerContextValue, type PlannerTab } from './lib/PlannerContext';
 import { playMoment } from './lib/plannerSounds';
-import { MAX_TASKS_PER_DAY, goalLevel, type PlannerHome, type PlannerTask, type TaskActionBody, type TaskActionResult } from './plannerTypes';
+import { MAX_TASKS_WITH_EXTRA, goalLevel, type MoreBody, type PlannerGoal, type PlannerHome, type PlannerTask, type PlannerWish, type TaskActionBody, type TaskActionResult } from './plannerTypes';
 import './plannerI18n';
+import { PlannerDialog } from './components/OfferSheet';
+import WhoWaits from './components/WhoWaits';
 import Setup from './screens/Setup';
 import Home from './screens/Home';
 import Today from './screens/Today';
 
 const Board = lazy(() => import('./screens/Board'));
 const Steps = lazy(() => import('./screens/Steps'));
+const Community = lazy(() => import('./screens/Group'));
 const Me = lazy(() => import('./screens/Me'));
+const Journal = lazy(() => import('./screens/Journal'));
+const NoteEditor = lazy(() => import('./components/NoteEditor'));
 const StorySheet = lazy(() => import('./components/StorySheet'));
 const OfferSheet = lazy(() => import('./components/OfferSheet'));
 
@@ -56,7 +63,11 @@ export default function PlannerApp({ onExit, initialOffer = false }: { onExit: (
   const [tab, setTab] = useState<PlannerTab>('home');
   /** The board page, inside Me. */
   const [boardOpen, setBoardOpen] = useState(false);
+  /** The community page, inside Me too. */
+  const [groupOpen, setGroupOpen] = useState(false);
   const [stepsGoalId, setStepsGoalId] = useState<string | null>(null);
+  /** A tap on the open tab goes back to its first page. */
+  const [tabTaps, setTabTaps] = useState(0);
   /** The task that fills the screen. */
   const [focusTaskId, setFocusTaskId] = useState<string | null>(null);
   const focusRef = useRef<string | null>(null);
@@ -65,6 +76,11 @@ export default function PlannerApp({ onExit, initialOffer = false }: { onExit: (
   const [storyOpen, setStoryOpen] = useState(false);
   const [offerOpen, setOfferOpen] = useState(false);
   const [celebration, setCelebration] = useState<CelebrationInfo | null>(null);
+  /** The page after a task. `then` is the bigger moment that follows it. */
+  const [finished, setFinished] = useState<{ task: PlannerTask; streak: number; then: CelebrationInfo | null } | null>(null);
+  const [journalOpen, setJournalOpen] = useState(false);
+  const [note, setNote] = useState<NoteDraft | null>(null);
+  const [noteVersion, setNoteVersion] = useState(0);
   const [toast, setToast] = useState<{ id: number; text: string } | null>(null);
   const [burst, setBurst] = useState(0);
   // Must keep its identity: ConfettiEffect starts over when onComplete changes.
@@ -74,6 +90,10 @@ export default function PlannerApp({ onExit, initialOffer = false }: { onExit: (
   const [planFailed, setPlanFailed] = useState(false);
   const [addingMore, setAddingMore] = useState(false);
   const [offerSmallerFor, setOfferSmallerFor] = useState<PlannerTask | null>(null);
+
+  /** null = not known yet. Setup waits for it, to find this person's unfinished answers. */
+  const [person, setPerson] = useState<string | null>(null);
+  useEffect(() => { void myId().then(setPerson); }, []);
 
   const alive = useRef(true);
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
@@ -210,16 +230,18 @@ export default function PlannerApp({ onExit, initialOffer = false }: { onExit: (
       return;
     }
     if (askStory) markStoryAsked(h.today);
-    setCelebration({
-      kind: r.partFinished ? 'part' : r.allDoneToday ? 'all' : 'task',
+    const then: CelebrationInfo | null = !r.partFinished && !r.allDoneToday ? null : {
+      kind: r.partFinished ? 'part' : 'all',
       streak: r.streak,
       partTitle: r.partFinished?.partTitle,
-      goal: goal ? { type: goal.type, level: goalLevel(goal), from: levelBefore, photoUrl: goal.photoUrl ?? undefined } : undefined,
+      goal: goal ? { type: goal.type, title: goal.title, level: goalLevel(goal), from: levelBefore, photoUrl: goal.photoUrl ?? undefined } : undefined,
       askStory,
       allDone: r.allDoneToday,
       next: next ? { id: next.id, title: next.title } : null,
-      canMore: h.tasks.filter((x) => x.status === 'done').length < MAX_TASKS_PER_DAY,
-    });
+      canMore: h.tasks.filter((x) => x.status === 'done').length < MAX_TASKS_WITH_EXTRA,
+    };
+    if (inFocus) setFinished({ task: r.task, streak: r.streak, then });
+    else setCelebration(then);
   }, [notify, t]);
 
   const actOnTask = useCallback(async (id: string, body: TaskActionBody): Promise<TaskActionResult | null> => {
@@ -298,12 +320,12 @@ export default function PlannerApp({ onExit, initialOffer = false }: { onExit: (
   }, [notify, offerSmallerFor, reloadSoon, t, tellError, update]);
 
   const moreBusy = useRef(false);
-  const addMore = useCallback(async () => {
+  const pull = useCallback(async (from: MoreBody) => {
     if (moreBusy.current) return;
     moreBusy.current = true;
     setAddingMore(true);
     try {
-      const { task } = await plannerApi.more();
+      const { task } = await plannerApi.more(from);
       if (!task) { notify(t('No more tasks right now. Go and rest.')); return; }
       changes.current += 1;
       update((x) => ({ ...x, tasks: [...x.tasks.filter((y) => y.id !== task.id), task] }));
@@ -320,26 +342,49 @@ export default function PlannerApp({ onExit, initialOffer = false }: { onExit: (
       if (alive.current) setAddingMore(false);
     }
   }, [notify, reloadSoon, t, tellError, update]);
+  const addMore = useCallback(() => pull({}), [pull]);
 
   /* ── Moving around ─────────────────────────────────────────────────────── */
 
   const scroller = useRef<HTMLDivElement>(null);
-  const [groupFirst, setGroupFirst] = useState(false);
   const goTab = useCallback((next: PlannerTab) => {
-    setGroupFirst(false);
+    setGroupOpen(false);
     setFocusTaskId(null);
     setStepsGoalId(null);
     setBoardOpen(false);
+    setTabTaps((n) => n + 1);
     setTab(next);
     scroller.current?.scrollTo({ top: 0 });
   }, []);
-  const openGoal = useCallback((id: string) => { setBoardOpen(false); setStepsGoalId(id); setTab('steps'); }, []);
-  const openGroup = useCallback(() => { setBoardOpen(false); setGroupFirst(true); setTab('me'); }, []);
-  const openBoard = useCallback(() => { setGroupFirst(false); setTab('me'); setBoardOpen(true); }, []);
+  const openGoal = useCallback((id: string) => { setBoardOpen(false); setGroupOpen(false); setStepsGoalId(id); setTab('steps'); }, []);
+  const openGroup = useCallback(() => { setBoardOpen(false); setGroupOpen(true); setTab('me'); }, []);
+  const closeGroup = useCallback(() => setGroupOpen(false), []);
+  const openBoard = useCallback(() => { setGroupOpen(false); setTab('me'); setBoardOpen(true); }, []);
   const closeBoard = useCallback(() => setBoardOpen(false), []);
-  const openTask = useCallback((id: string) => { playMoment('timerStart'); setFocusTaskId(id); }, []);
+  // The page says "< Today", so that is where Back goes.
+  const openTask = useCallback((id: string) => { playMoment('timerStart'); setBoardOpen(false); setGroupOpen(false); setTab('today'); setFocusTaskId(id); }, []);
+  const startTask = useCallback(async (goalId: string, taskId?: string) => {
+    const here = homeRef.current?.tasks.find((x) => x.status === 'todo' && x.goalId === goalId && (!taskId || x.id === taskId));
+    if (here) openTask(here.id);
+    else await pull({ goalId, taskId });
+  }, [openTask, pull]);
+  const openJournal = useCallback(() => setJournalOpen(true), []);
+  const closeJournal = useCallback(() => setJournalOpen(false), []);
+  const noteTask = useCallback((task: PlannerTask) => setNote({ kind: 'task', day: homeRef.current?.today ?? task.day, task }), []);
+  const writeDiary = useCallback(() => { const h = homeRef.current; if (h) setNote({ kind: 'diary', day: h.today }); }, []);
+  const closeNote = useCallback(() => setNote(null), []);
+  const closeFinished = useCallback(() => {
+    if (finished?.then) setCelebration(finished.then);
+    setFinished(null);
+  }, [finished]);
+  const noteSaved = useCallback((change: 'saved' | 'deleted') => {
+    setNote(null);
+    setNoteVersion((n) => n + 1);
+    notify(change === 'saved' ? t('Saved in your journal.') : t('Deleted.'));
+    closeFinished();
+  }, [closeFinished, notify, t]);
   const closeTask = useCallback(() => setFocusTaskId(null), []);
-  useEffect(() => { scroller.current?.scrollTo({ top: 0 }); }, [tab, stepsGoalId, boardOpen]);
+  useEffect(() => { scroller.current?.scrollTo({ top: 0 }); }, [tab, stepsGoalId, boardOpen, groupOpen]);
 
   const leaving = useRef<(() => void) | null>(null);
   const exit = useCallback(() => {
@@ -392,6 +437,7 @@ export default function PlannerApp({ onExit, initialOffer = false }: { onExit: (
   const closeOffer = useCallback(() => setOfferOpen(false), []);
   usePlannerBack(hasGoals && tab !== 'home', () => goTab('home'));
   usePlannerBack(hasGoals && boardOpen, closeBoard);
+  usePlannerBack(hasGoals && groupOpen, closeGroup);
   usePlannerBack(storyOpen, closeStory);
   usePlannerBack(!!offerSmallerFor, () => setOfferSmallerFor(null));
 
@@ -415,7 +461,8 @@ export default function PlannerApp({ onExit, initialOffer = false }: { onExit: (
   /* ── The board ─────────────────────────────────────────────────────────── */
 
   const goals = home?.goals;
-  const boardKey = JSON.stringify((goals ?? []).filter((g) => g.status !== 'paused').map((g) => [g.id, g.type, g.title, goalLevel(g), g.photoUrl]));
+  // Running dreams first. Reached ones fill the places that are left.
+  const boardKey = JSON.stringify([...(goals ?? []).filter((g) => g.status === 'active'), ...(goals ?? []).filter((g) => g.status === 'done').reverse()].slice(0, 3).map((g) => [g.id, g.type, g.title, goalLevel(g), g.photoUrl]));
   // Same array until something on the board really changes, so the drawing does not start over.
   const boardGoals = useMemo<BoardGoal[]>(
     () => (JSON.parse(boardKey) as [string, BoardGoal['type'], string, number, string | null][])
@@ -429,23 +476,43 @@ export default function PlannerApp({ onExit, initialOffer = false }: { onExit: (
     return boardGoals.map((g) => (secret.includes(g.id) ? { id: g.id, type: g.type, level: g.level, title: t('My secret dream') } : g));
   }, [boardGoals, secretKey, t]);
   useEffect(() => {
-    if (!riseGoalId || (tab !== 'home' && !boardOpen) || celebration || storyOpen || offerOpen) return;
+    if (!riseGoalId || (tab !== 'home' && !boardOpen) || celebration || finished || storyOpen || offerOpen) return;
     const id = setTimeout(() => setRiseGoalId(null), RISE_MS);
     return () => clearTimeout(id);
-  }, [riseGoalId, tab, boardOpen, celebration, storyOpen, offerOpen]);
+  }, [riseGoalId, tab, boardOpen, celebration, finished, storyOpen, offerOpen]);
   // Only shown once nothing covers the board.
-  const visibleRise = celebration || storyOpen || focusTaskId ? null : riseGoalId;
+  const visibleRise = celebration || finished || storyOpen || focusTaskId ? null : riseGoalId;
 
-  const openSetup = useCallback(() => {
+  const [setupFrom, setSetupFrom] = useState<{ wish?: PlannerWish; replace?: string }>({});
+  const [whoWaits, setWhoWaits] = useState(false);
+  const startDream = useCallback((from: { wish?: PlannerWish; replace?: string }) => {
     const h = homeRef.current;
     if (!h) return;
-    if (h.goals.filter((g) => g.status === 'active').length >= h.access.maxGoals) {
-      if (!h.access.paid) setOfferOpen(true);
-      else notify(t('You already have {count} goals going. Pause one first.', { count: h.access.maxGoals }));
+    setSetupFrom(from);
+    if (!from.replace && h.goals.filter((g) => g.status === 'active').length >= h.access.maxGoals) {
+      if (h.access.paid) setWhoWaits(true);
+      else setOfferOpen(true);
       return;
     }
     setSetupOpen(true);
-  }, [notify, t]);
+  }, []);
+  const openSetup = useCallback(() => startDream({}), [startDream]);
+
+  const finishDream = useCallback(async (goal: PlannerGoal) => {
+    try {
+      await plannerApi.updateGoal(goal.id, { status: 'done' });
+    } catch (e) {
+      tellError(e);
+      return false;
+    }
+    await load(true);
+    if (!alive.current) return true;
+    playMoment('alive');
+    haptic('complete');
+    setBurst((n) => n + 1);
+    notify(t('You reached your dream! A place is free for the next one.'));
+    return true;
+  }, [load, notify, t, tellError]);
 
   const finishSetup = useCallback(async () => {
     planTriedOn.current = ''; // the new goal needs its tasks now
@@ -460,18 +527,18 @@ export default function PlannerApp({ onExit, initialOffer = false }: { onExit: (
   useEffect(() => { if (noGoals) setSetupOpen(true); }, [noGoals]);
 
   const ctx = useMemo<PlannerContextValue | null>(() => home && ({
-    home, reload, actOnTask, openSetup,
+    home, reload, actOnTask, openSetup, startDream, finishDream,
     openStory: () => setStoryOpen(true),
     openOffer: () => setOfferOpen(true),
-    goTab, exit, riseGoalId: visibleRise, boardGoals, openGoal, openBoard, openGroup, openTask, notify, addMore, addingMore,
+    goTab, exit, riseGoalId: visibleRise, boardGoals, openGoal, openBoard, openGroup, openTask, openJournal, writeDiary, noteTask, notify, addMore, addingMore, startTask,
     planning, planFailed, retryPlan: () => void plan(),
-  }), [home, reload, actOnTask, openSetup, goTab, exit, visibleRise, boardGoals, openGoal, openBoard, openGroup, openTask, notify, addMore, addingMore, planning, planFailed, plan]);
+  }), [home, reload, actOnTask, openSetup, startDream, finishDream, goTab, exit, visibleRise, boardGoals, openGoal, openBoard, openGroup, openTask, openJournal, writeDiary, noteTask, notify, addMore, addingMore, startTask, planning, planFailed, plan]);
 
   /* ── Screens ───────────────────────────────────────────────────────────── */
 
   const root = `relative h-full w-full overflow-hidden font-sans text-left ${PAGE_BG} text-[#172033] dark:text-white`;
 
-  if (!home || !ctx) {
+  if (!home || !ctx || person === null) {
     return (
       <div className={root}>
         {loadError ? <LoadProblem code={loadError} onRetry={() => void load(false)} onExit={exit} /> : <Skeleton />}
@@ -490,7 +557,7 @@ export default function PlannerApp({ onExit, initialOffer = false }: { onExit: (
           <>
             <div ref={scroller} className="h-full overflow-y-auto overscroll-contain scrollbar-hide">
               <div
-                key={`${tab}-${stepsGoalId ?? ''}-${boardOpen}`}
+                key={`${tab}-${stepsGoalId ?? ''}-${boardOpen}-${groupOpen}`}
                 className="w-full max-w-md mx-auto px-4"
                 style={{
                   paddingTop: 'calc(env(safe-area-inset-top, 0px) + 16px)',
@@ -501,7 +568,7 @@ export default function PlannerApp({ onExit, initialOffer = false }: { onExit: (
                 {tab === 'today' && <Today />}
                 {(tab === 'steps' || tab === 'me') && (
                   <Suspense fallback={<TabSkeleton />}>
-                    {tab === 'steps' ? <Steps initialGoalId={stepsGoalId} /> : boardOpen ? <Board onBack={closeBoard} /> : <Me openGroup={groupFirst} />}
+                    {tab === 'steps' ? <Steps initialGoalId={stepsGoalId} taps={tabTaps} /> : boardOpen ? <Board onBack={closeBoard} /> : groupOpen ? <Community onBack={closeGroup} /> : <Me />}
                   </Suspense>
                 )}
               </div>
@@ -514,6 +581,11 @@ export default function PlannerApp({ onExit, initialOffer = false }: { onExit: (
           <Setup
             first={!hasGoals}
             goals={home.goals}
+            maxGoals={home.access.maxGoals}
+            person={person}
+            today={home.today}
+            wish={setupFrom.wish}
+            replace={setupFrom.replace}
             styleId={home.boardStyle}
             firstName={home.firstName}
             word={home.boardWord ?? ''}
@@ -522,6 +594,13 @@ export default function PlannerApp({ onExit, initialOffer = false }: { onExit: (
             onNeedAccess={() => { if (!home.access.paid) setOfferOpen(true); }}
           />
         )}
+
+        <PlannerDialog open={whoWaits && !showSetup} onClose={() => setWhoWaits(false)} title={t('Which dream can wait?')}>
+          <WhoWaits
+            goals={home.goals.filter((g) => g.status === 'active')}
+            onPick={(g) => { haptic('tap'); setWhoWaits(false); startDream({ ...setupFrom, replace: g.id }); }}
+          />
+        </PlannerDialog>
 
         {burst > 0 && <ConfettiEffect key={burst} active onComplete={endBurst} />}
 
@@ -544,7 +623,14 @@ export default function PlannerApp({ onExit, initialOffer = false }: { onExit: (
 
         <AnimatePresence>
           {!showSetup && focusTask && <Focus key={focusTask.id} task={focusTask} onClose={closeTask} />}
+          {finished && <TaskComplete key="finished" task={finished.task} streak={finished.streak} onSkip={closeFinished} onWrite={(kind) => setNote({ kind, day: home.today, ...(kind === 'task' ? { task: finished.task } : {}) })} />}
         </AnimatePresence>
+        <Suspense fallback={null}>
+          <AnimatePresence>
+            {journalOpen && <Journal key="journal" version={noteVersion} onWrite={setNote} onClose={closeJournal} />}
+            {note && <NoteEditor key="note" draft={note} onClose={closeNote} onSaved={noteSaved} />}
+          </AnimatePresence>
+        </Suspense>
 
         <AnimatePresence>
           {celebration && (
@@ -601,6 +687,8 @@ export default function PlannerApp({ onExit, initialOffer = false }: { onExit: (
               firstName={home.firstName}
               word={home.boardWord ?? ''}
               tasksDone={home.totals.tasksDone}
+              todayDone={home.tasks.length - todo}
+              todayTotal={home.tasks.length}
               paid={home.access.paid}
               onNeedAccess={() => { setStoryOpen(false); setOfferOpen(true); }}
             />
