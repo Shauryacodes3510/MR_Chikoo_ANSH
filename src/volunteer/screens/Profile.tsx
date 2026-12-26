@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Lock } from 'lucide-react';
+import { ChevronDown, Lock, Phone } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useApp } from '../state';
 import type { Achievement } from '../backend/types';
 import { Art, Avatar, Button, Money, Page, Problem, Sheet, Skeleton, Sparkles, ViewSwitch, cx } from '../ui';
 import { TargetCard } from './Home';
+import { DetailsForm } from './Details';
 
 const BADGE: Record<string, string> = { first_gift: 'gift', raised_1k: 'badge-1k', raised_5k: 'badge-5k', raised_10k: 'badge-10k', raised_25k: 'badge-25k', daily_target: 'target' };
 
@@ -12,6 +13,7 @@ export default function Profile() {
   const { data, error, refresh, backend } = useApp();
   const [all, setAll] = useState(false);
   const [leaving, setLeaving] = useState(false);
+  const [editing, setEditing] = useState(false);
   const [busy, setBusy] = useState(false);
   if (!data) return <Page nav>{error ? <Problem error={error} onRetry={refresh} /> : <Skeleton className="h-[500px]" />}</Page>;
   const { me, totals, today, achievements } = data;
@@ -21,8 +23,13 @@ export default function Profile() {
       <section className="mt-5 flex items-center gap-[18px] px-1.5">
         <Avatar name={me.name} url={me.avatar_url} size={102} peach />
         <div className="min-w-0"><p className="truncate text-[28px] leading-tight font-extrabold tracking-tight">{me.name}</p>
-          <p className="mt-0.5 text-[17px] font-medium text-soft">Volunteer ID • {me.code}</p></div>
+          <p className="mt-0.5 text-[17px] font-medium text-soft">Volunteer ID • <span className="whitespace-nowrap">{me.code}</span></p></div>
       </section>
+      <button type="button" onClick={() => setEditing(true)} className="mt-4 flex min-h-[50px] items-center gap-3 rounded-[16px] border-[1.5px] border-line bg-white px-4 text-left">
+        <Phone className="size-5 shrink-0" aria-hidden />
+        <span className={cx('min-w-0 flex-1 truncate text-[17px] font-medium', !me.phone && 'text-soft')}>{me.phone ?? 'Add your mobile number'}</span>
+        <span className="text-[15px] font-bold text-brand">Edit details</span>
+      </button>
       <section aria-label="My fundraising" className="mt-5 grid grid-cols-2 gap-2.5 text-center">
         <div className="rounded-[18px] bg-peach py-3"><p className="text-[29px] leading-tight font-extrabold tracking-tight"><Money paise={totals.raised_paise} /></p><p className="text-[17px] font-medium text-[#4a3d66]">Total raised</p></div>
         <div className="rounded-[18px] bg-lav py-3"><p className="text-[29px] leading-tight font-extrabold tracking-tight">{totals.count}</p><p className="text-[17px] font-medium text-[#4a3d66]">Donations</p></div>
@@ -37,6 +44,7 @@ export default function Profile() {
       <ul className="grid grid-cols-3 gap-2">{achievements.slice(0, all ? undefined : 3).map((a) => <Badge key={a.code} a={a} />)}</ul>
       {me.role === 'admin' && <div className="mt-6"><ViewSwitch view="app" /></div>}
       <Button kind="outline" className="mt-6 min-h-[50px]" onClick={() => setLeaving(true)}>Sign out</Button>
+      <Sheet open={editing} onClose={() => setEditing(false)} title="My details"><DetailsForm button="Save" onDone={() => setEditing(false)} /></Sheet>
       <Sheet open={leaving} onClose={() => setLeaving(false)} title="Sign out?">
         <p className="mt-2 font-medium text-soft">You need your email and password to sign in again.</p>
         <div className="mt-5 flex flex-col gap-1">

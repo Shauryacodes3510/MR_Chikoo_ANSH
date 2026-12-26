@@ -58,7 +58,7 @@ export function Login({ backend, notice }: { backend: Backend; notice: string | 
           <p className="text-[14px] font-semibold text-soft">Demo: sample data, no real payments</p>
           <div className="mt-2 flex flex-col gap-2">{backend.demo.accounts.map((a) => <Button key={a.email} kind="outline" className="min-h-11 text-[16px]" onClick={() => backend.auth.signIn(a.email, '')}>{a.label}</Button>)}</div>
         </div>
-      ) : <p className="mt-2 text-center text-[14.5px] font-medium text-soft">Only approved volunteers can sign in. Ask your coordinator to add your email.</p>}
+      ) : <p className="mt-2 text-center text-[14.5px] font-medium text-soft">New here? Continue with Google to become a volunteer. You can also use your Mr Chikoo login.</p>}
     </Page>
   );
 }
