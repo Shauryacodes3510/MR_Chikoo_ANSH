@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>Mr Chikoo Volunteers</title>
+    <meta name="description" content="Educate 100 Girls: the fundraising app for Mr Chikoo volunteers." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#FFFCF8" />
+    <meta name="color-scheme" content="light only" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Volunteers" />
+    <link rel="manifest" href="/volunteer/manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="/volunteer/icon-192.png" />
+    <link rel="apple-touch-icon" href="/volunteer/icon-180.png" />
+    <style>
+      html, body { margin: 0; background: #fffcf8; }
+      .boot { display: grid; place-items: center; min-height: 100dvh; }
+      .boot i { width: 34px; height: 34px; border-radius: 50%; border: 4px solid #dcc5fb; border-top-color: #6d18cc; animation: boot 0.8s linear infinite; }
+      @keyframes boot { to { transform: rotate(1turn); } }
+    </style>
+  </head>
+  <body>
+    <div id="root"><div class="boot" role="status" aria-label="Loading"><i></i></div></div>
+    <script type="module" src="/src/volunteer/main.tsx"></script>
+  </body>
+</html>

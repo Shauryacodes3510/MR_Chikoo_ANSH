@@ -72,6 +72,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // The volunteer app has its own service worker (volunteer-sw.js) and must never end up in this cache
+  if (/^\/(api\/)?volunteers?(\/|$)/.test(requestUrl.pathname)) {
+    return;
+  }
+
   // Strictly bypass development source files, modules, and bundler assets
   if (
     requestUrl.pathname.includes('/src/') ||
