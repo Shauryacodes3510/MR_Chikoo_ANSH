@@ -1,0 +1,18 @@
+{
+  "id": "/volunteers",
+  "name": "Mr Chikoo Volunteers",
+  "short_name": "Volunteers",
+  "description": "Educate 100 Girls: the fundraising app for Mr Chikoo volunteers.",
+  "start_url": "/volunteers",
+  "scope": "/volunteers",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFCF8",
+  "theme_color": "#FFFCF8",
+  "lang": "en-IN",
+  "icons": [
+    { "src": "/volunteer/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/volunteer/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/volunteer/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

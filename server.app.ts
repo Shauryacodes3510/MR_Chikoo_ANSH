@@ -5,6 +5,7 @@ import { registerAccountRoutes } from "./server_account";
 import { registerInvitationRoutes } from "./server_invitations";
 import { registerW2Routes } from "./server_w2";
 import { registerPlannerRoutes } from "./server_planner";
+import { registerVolunteerRoutes, serveVolunteerPage, VOLUNTEER_WEBHOOK_PATH } from "./server_volunteer";
 import crypto from "crypto";
 import path from "path";
 import fs from "fs";
@@ -236,7 +237,7 @@ async function startServer() {
   app.use(async (req, res, next) => {
     const cleanPath = req.path.replace(/\/+$/, '') || '/';
     // Razorpay webhook: the signature is computed over the exact raw bytes, so keep the body as a Buffer
-    if (req.method === 'POST' && cleanPath === '/api/payments/razorpay-webhook') {
+    if (req.method === 'POST' && (cleanPath === '/api/payments/razorpay-webhook' || cleanPath === VOLUNTEER_WEBHOOK_PATH)) {
       return express.raw({ type: '*/*', limit: '200kb' })(req, res, next);
     }
     if (req.method === 'POST' && approvedLargePayloadPaths.has(cleanPath)) {
@@ -486,6 +487,9 @@ async function startServer() {
 
   // Mr.Chikoo Planner (see server_planner.ts, docs/CHIKOO_PLANNER.md)
   registerPlannerRoutes(app, { getSupabase: getSupabaseServer, isAdmin });
+
+  // Mr Chikoo Volunteers: fundraising payments (see server_volunteer.ts, docs/VOLUNTEERS.md)
+  registerVolunteerRoutes(app, getSupabaseServer);
 
   // Admin route protection middleware
   app.use("/api/admin", async (req, res, next) => {
@@ -5454,6 +5458,7 @@ Return your response as a JSON object with a single "messages" field which is an
     const distPath = fs.existsSync(path.join(process.cwd(), 'dist'))
       ? path.join(process.cwd(), 'dist')
       : (typeof __dirname !== 'undefined' ? __dirname : path.join(process.cwd(), 'dist'));
+    serveVolunteerPage(app, distPath);
     app.use(express.static(distPath, {
       maxAge: '1d',
       setHeaders: (res, filePath) => {

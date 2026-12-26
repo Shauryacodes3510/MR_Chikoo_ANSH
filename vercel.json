@@ -29,6 +29,14 @@
       "destination": "/api/index"
     },
     {
+      "source": "/volunteers",
+      "destination": "/volunteer/index.html"
+    },
+    {
+      "source": "/volunteers/((?!.*\\.).*)",
+      "destination": "/volunteer/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
@@ -40,7 +48,7 @@
       "permanent": false
     },
     {
-      "source": "/((?!app$|login$|signup$|api/|.*\\.).+)",
+      "source": "/((?!app$|login$|signup$|volunteers$|volunteers/|api/|.*\\.).+)",
       "destination": "https://learn.mrchikoo.com/",
       "permanent": false
     }
