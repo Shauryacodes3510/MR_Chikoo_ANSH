@@ -3,7 +3,7 @@
 // Routes (registered from server.app.ts):
 //   POST /api/payments/create-order       (Bearer token)  -> creates a Razorpay order + a `payments` row
 //   POST /api/payments/verify             (Bearer token)  -> checks the checkout signature, marks the certificate paid
-//   POST /api/payments/razorpay-webhook   (Razorpay only) -> safety net: marks paid even if the user closed the tab
+//   POST /api/payments/razorpay-webhook   (Razorpay only) -> safety net: collects and marks paid even if the user closed the tab
 //
 // Money rules:
 //   * The amount is decided HERE (CERTIFICATE_AMOUNT_PAISE), never by the browser.
@@ -59,6 +59,41 @@ async function rzp(method: 'GET' | 'POST', path: string, body?: unknown): Promis
     throw err;
   }
   return json;
+}
+
+/**
+ * A Razorpay order whose payment is captured by Razorpay itself, whatever the Dashboard says and even if the
+ * page was closed. An "authorized" payment that nobody captures goes back to the customer after some days.
+ */
+async function createOrder(order: Record<string, unknown>): Promise<any> {
+  try {
+    return await rzp('POST', '/orders', {
+      ...order,
+      payment: { capture: 'automatic', capture_options: { automatic_expiry_period: 1440, refund_speed: 'normal' } }, // minutes
+    });
+  } catch (err: any) {
+    if (err?.status !== 400) throw err;
+    // Selling must not stop if Razorpay refuses the capture option. verify and the webhook still capture.
+    console.error('[Payments] order with automatic capture refused:', err?.message || err);
+    return rzp('POST', '/orders', order);
+  }
+}
+
+/** Razorpay's own record of a payment, captured if it was only authorized. null = not the payment this order asked for. */
+async function collect(paymentId: string, orderId: string, amountPaise: number): Promise<any | null> {
+  const path = `/payments/${encodeURIComponent(paymentId)}`;
+  const payment = await rzp('GET', path);
+  // Checked before capturing, so a wrong payment is never collected
+  if (payment.order_id !== orderId || payment.currency !== 'INR' || Number(payment.amount) !== amountPaise) return null;
+  if (payment.status !== 'authorized') return payment;
+  try {
+    return await rzp('POST', `${path}/capture`, { amount: payment.amount, currency: payment.currency });
+  } catch (err) {
+    // Razorpay or our webhook captured it a moment earlier, or the answer got lost. The payment itself tells.
+    const now = await rzp('GET', path);
+    if (now.status === 'authorized') throw err;
+    return now;
+  }
 }
 
 async function getAuthedUser(req: Request, client: any): Promise<{ id: string; email: string | null } | null> {
@@ -128,7 +163,7 @@ export function registerPaymentRoutes(app: Express, getSupabaseServer: SupabaseG
 
       let orderId: string | null = existing?.gateway_order_id ?? null;
       if (!orderId) {
-        const order = await rzp('POST', '/orders', {
+        const order = await createOrder({
           amount: CERTIFICATE_AMOUNT_PAISE,
           currency: 'INR',
           receipt: `cert_${String(cert.id).replace(/-/g, '').slice(0, 24)}`,
@@ -207,16 +242,11 @@ export function registerPaymentRoutes(app: Express, getSupabaseServer: SupabaseG
         return res.status(400).json({ success: false, error: 'Payment could not be verified.' });
       }
 
-      // Confirm with Razorpay itself (and capture if the account uses manual capture)
-      let payment = await rzp('GET', `/payments/${encodeURIComponent(paymentId)}`);
-      if (payment.order_id !== orderId) {
+      // Confirm with Razorpay itself, and capture if it has not been yet
+      const payment = await collect(paymentId, orderId, pay.amount_paise);
+      if (!payment) {
+        console.error('[Payments] verify: wrong order, amount or currency for order', orderId);
         return res.status(400).json({ success: false, error: 'Payment does not match the order.' });
-      }
-      if (payment.status === 'authorized') {
-        payment = await rzp('POST', `/payments/${encodeURIComponent(paymentId)}/capture`, {
-          amount: payment.amount,
-          currency: payment.currency || 'INR',
-        });
       }
       if (payment.status !== 'captured') {
         return res.status(409).json({ success: false, error: 'Payment is not completed yet.', status: payment.status });
@@ -267,8 +297,20 @@ export function registerPaymentRoutes(app: Express, getSupabaseServer: SupabaseG
     }
 
     try {
-      const entity = event?.payload?.payment?.entity;
-      if (event?.event === 'payment.captured' && entity?.id && entity?.order_id) {
+      let entity = event?.payload?.payment?.entity;
+      const authorized = event?.event === 'payment.authorized';
+      if ((authorized || event?.event === 'payment.captured') && entity?.id && entity?.order_id) {
+        if (authorized) {
+          // Paid, but not collected: the customer may have closed the page before /verify ran.
+          const { data: order, error: orderErr } = await client
+            .from('payments')
+            .select('amount_paise')
+            .eq('gateway_order_id', entity.order_id)
+            .maybeSingle();
+          if (orderErr) throw orderErr;
+          entity = order && (await collect(entity.id, entity.order_id, order.amount_paise));
+          if (entity?.status !== 'captured') return res.status(200).send('ignored');
+        }
         const { error } = await client.rpc('mark_certificate_paid', {
           p_order_id: entity.order_id,
           p_payment_id: entity.id,
