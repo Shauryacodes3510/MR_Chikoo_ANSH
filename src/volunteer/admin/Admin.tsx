@@ -184,7 +184,7 @@ function Chart({ points, unit }: { points: Point[]; unit: 'day' | 'week' | 'mont
 
 /* ── Volunteers ─────────────────────────────────────────────────────────── */
 
-interface PersonRow { id: string; code: string; name: string; email: string; phone: string | null; role: string; is_active: boolean; raised_paise: number; count: number; cash_waiting: number }
+interface PersonRow { id: string; code: string; name: string; email: string; phone: string | null; role: string; is_active: boolean; raised_paise: number; count: number; cash_waiting: number; share_paise?: number }
 type Added = { email: string; ok: boolean; code?: string; password?: string | null; error?: string };
 
 /** The number is stored as 10 Indian digits. */
@@ -213,9 +213,9 @@ function Volunteers() {
     <Card title="Volunteers" right={<Small kind="solid" onClick={() => setAdding(true)}>Add volunteers</Small>}>
       <input type="search" aria-label="Search volunteers" placeholder="Search name, ID, email or phone" value={search} onChange={(e) => { setSearch(e.target.value); setOffset(0); }} className={cx(inputClass, 'mb-2 w-full sm:max-w-sm')} />
       {!value ? (error ? <Problem error={error} onRetry={load} /> : <Skeleton className="h-64" />) : value.rows.length === 0 ? <Empty>No volunteers found.</Empty> : (
-        <Table head={['ID', 'Name', 'Contact', 'Raised', 'Donations', 'Cash awaiting', '']} rows={value.rows.map((v) => ({ key: v.id, cells: [
+        <Table head={['ID', 'Name', 'Contact', 'Raised', 'From permanent QR', 'Donations', 'Cash awaiting', '']} rows={value.rows.map((v) => ({ key: v.id, cells: [
           <span className="whitespace-nowrap">{v.code}</span>, <span className={cx('font-bold', !v.is_active && 'text-soft')}>{v.name}{v.role === 'admin' && ' (admin)'}{!v.is_active && ' (deactivated)'}</span>,
-          <Contact email={v.email} phone={v.phone} />, <b>{inr(v.raised_paise)}</b>, v.count, v.cash_waiting ? inr(v.cash_waiting) : '',
+          <Contact email={v.email} phone={v.phone} />, <b>{inr(v.raised_paise)}</b>, v.share_paise ? inr(v.share_paise) : '', v.count, v.cash_waiting ? inr(v.cash_waiting) : '',
           v.id !== data?.me.id && <Small kind="text" className="-my-2 px-2" disabled={busy} onClick={() => run(async () => { await backend.rpc('volunteer_admin_set_active', { p_volunteer: v.id, p_active: !v.is_active }); await load(); }, v.is_active ? `${v.name} can no longer sign in` : `${v.name} can sign in again`)}>{v.is_active ? 'Deactivate' : 'Activate'}</Small>,
         ] }))} />
       )}
@@ -278,7 +278,7 @@ function Pager({ offset, size, more, onMove }: { offset: number; size: number; m
 
 /* ── Donations ──────────────────────────────────────────────────────────── */
 
-interface DonationRow { id: string; no: string; received_at: string; volunteer_code: string; volunteer: string; donor_name: string | null; donor_phone: string | null; method: Method; status: Donation['status']; amount_paise: number; refunded_paise: number; fee_paise: number; reference: string | null }
+interface DonationRow { id: string; no: string; received_at: string; volunteer_code: string; volunteer: string; donor_name: string | null; donor_phone: string | null; method: Method; status: Donation['status']; amount_paise: number; refunded_paise: number; fee_paise: number; reference: string | null; share_qr?: boolean }
 const STATUS: Record<Donation['status'], string> = { verified: 'Verified', recorded: 'Awaiting verification', rejected: 'Not accepted', partially_refunded: 'Partly refunded', refunded: 'Refunded' };
 
 function download(name: string, text: string) {
@@ -305,15 +305,15 @@ function Donations() {
     await backend.rpc('volunteer_admin_export_log', { p_rows: all.length });
     const rs = (p: number) => (p / 100).toFixed(2);
     download(`donations-${istDay()}.csv`, toCsv([
-      ['Donation ID', 'Date', 'Time', 'Volunteer ID', 'Volunteer', 'Donor', 'Donor phone', 'Method', 'Status', 'Amount (INR)', 'Refunded (INR)', 'Gateway fee (INR)', 'Razorpay payment ID'],
-      ...all.map((d) => [d.no, istDay(d.received_at), timeOf(d.received_at), d.volunteer_code, d.volunteer, d.donor_name || 'Anonymous', d.donor_phone ?? '', d.method.toUpperCase(), STATUS[d.status], rs(d.amount_paise), rs(d.refunded_paise), rs(d.fee_paise), d.reference ?? '']),
+      ['Donation ID', 'Date', 'Time', 'Volunteer ID', 'Volunteer', 'Donor', 'Donor phone', 'Method', 'Permanent QR', 'Status', 'Amount (INR)', 'Refunded (INR)', 'Gateway fee (INR)', 'Razorpay payment ID'],
+      ...all.map((d) => [d.no, istDay(d.received_at), timeOf(d.received_at), d.volunteer_code, d.volunteer, d.donor_name || 'Anonymous', d.donor_phone ?? '', d.method.toUpperCase(), d.share_qr ? 'Yes' : 'No', STATUS[d.status], rs(d.amount_paise), rs(d.refunded_paise), rs(d.fee_paise), d.reference ?? '']),
     ]));
   }, 'CSV saved');
   return (
     <Card title="Donations" right={<Small disabled={busy} onClick={save}>Export CSV</Small>}>
       <div className="mb-2 grid grid-cols-2 gap-2 sm:flex">
         <input type="search" aria-label="Search donations" placeholder="Volunteer, donor, payment ID" value={f.search} onChange={set('search')} className={cx(inputClass, 'col-span-2 sm:flex-1')} />
-        <select aria-label="Method" value={f.method} onChange={set('method')} className={inputClass}><option value="">UPI and cash</option><option value="upi">UPI</option><option value="cash">Cash</option></select>
+        <select aria-label="Method" value={f.method} onChange={set('method')} className={inputClass}><option value="">UPI and cash</option><option value="upi">UPI</option><option value="share">Permanent QR</option><option value="cash">Cash</option></select>
         <select aria-label="Status" value={f.status} onChange={set('status')} className={inputClass}><option value="">Any status</option>{(['verified', 'recorded', 'rejected', 'refunded'] as const).map((s) => <option key={s} value={s}>{STATUS[s]}</option>)}</select>
         <input type="date" aria-label="From date" value={f.from} onChange={set('from')} className={inputClass} /><input type="date" aria-label="To date" value={f.to} onChange={set('to')} className={inputClass} />
       </div>
@@ -321,7 +321,7 @@ function Donations() {
         <Table head={['Date', 'Volunteer', 'Donor', 'Amount', 'Method', 'Status', 'Reference']} rows={value.rows.map((d) => ({ key: d.id, cells: [
           <span className="whitespace-nowrap">{dateOf(d.received_at)}<br /><span className="text-soft">{timeOf(d.received_at)}</span></span>, <>{d.volunteer}<br /><span className="whitespace-nowrap text-soft">{d.volunteer_code}</span></>,
           <>{d.donor_name || 'Anonymous'}{d.donor_phone && <><br /><span className="text-soft">{d.donor_phone}</span></>}</>,
-          <><b>{inr(d.amount_paise)}</b>{d.refunded_paise > 0 && <><br /><span className="whitespace-nowrap text-soft">−{inr(d.refunded_paise)}</span></>}</>, d.method === 'upi' ? 'UPI' : 'Cash', STATUS[d.status],
+          <><b>{inr(d.amount_paise)}</b>{d.refunded_paise > 0 && <><br /><span className="whitespace-nowrap text-soft">−{inr(d.refunded_paise)}</span></>}</>, d.share_qr ? <>UPI<br /><span className="whitespace-nowrap text-soft">Permanent QR</span></> : d.method === 'upi' ? 'UPI' : 'Cash', STATUS[d.status],
           <span className="text-soft">{d.no}{d.reference && <><br />{d.reference}</>}</span>,
         ] }))} />
       )}

@@ -4,6 +4,7 @@ import { PGlite } from '@electric-sql/pglite';
 import migration from '../../../supabase/migrations/20261227_volunteers.sql?raw';
 import details from '../../../supabase/migrations/20261228_volunteer_details.sql?raw';
 import capture from '../../../supabase/migrations/20261230_volunteer_capture.sql?raw';
+import share from '../../../supabase/migrations/20261231_volunteer_share_qr.sql?raw';
 import { FakeRazorpay, LocalDb, localApi } from '../local/localBackend';
 import { AppError, KNOWN_CODES, type Backend, type LiveEvent } from './types';
 
@@ -59,9 +60,10 @@ async function seed(db: LocalDb) {
 
 export async function demoBackend(): Promise<Backend> {
   const db = new LocalDb(await PGlite.create());
-  await db.migrate(migration + details + capture);
+  await db.migrate([migration, details, capture, share].join('\n'));
   await seed(db);
   const razorpay = new FakeRazorpay();
+  razorpay.imageContent = true;
   const local = localApi(db, razorpay);
   const listeners = new Set<(e: LiveEvent) => void>();
   const emit = (...events: LiveEvent[]) => events.forEach((e) => listeners.forEach((l) => l(e)));
@@ -111,6 +113,12 @@ export async function demoBackend(): Promise<Backend> {
           'SELECT q.razorpay_qr_id AS id FROM volunteer_qr_codes q JOIN volunteer_donation_sessions s ON s.qr_code_id = q.id WHERE s.id = $1', [sessionId]);
         await local.credited(razorpay.pay(rows[0].id, paise));
         emit({ type: 'session' }, { type: 'totals' }, { type: 'notification' });
+      },
+      async payShare(paise) {
+        const { rows } = await db.pg.query<{ id: string }>(
+          `SELECT q.razorpay_qr_id AS id FROM volunteer_qr_codes q JOIN volunteer_profiles p ON p.id = q.volunteer_id WHERE q.qr_type = 'share' AND p.auth_user_id = $1`, [await userId()]);
+        await local.credited(razorpay.pay(rows[0].id, paise));
+        emit({ type: 'totals' }, { type: 'notification' });
       },
       async othersDonate() {
         for (const [code, rupees] of [['MCV-005', 250], ['MCV-006', 1000]] as const) {

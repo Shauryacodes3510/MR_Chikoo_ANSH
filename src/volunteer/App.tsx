@@ -13,6 +13,7 @@ import Details from './screens/Details';
 import DailyTarget from './screens/DailyTarget';
 import Collect from './screens/Collect';
 import Qr from './screens/Qr';
+import MyQr from './screens/MyQr';
 import Success, { CashRecorded } from './screens/Success';
 import { Login, NewPassword } from './screens/Login';
 
@@ -66,6 +67,7 @@ function Screens() {
         <Route path="/target" element={<DailyTarget />} />
         <Route path="/collect" element={<Collect />} />
         <Route path="/qr/:id" element={<Qr />} />
+        <Route path="/my-qr" element={<MyQr />} />
         <Route path="/success/:id" element={<Success />} />
         <Route path="/cash-recorded" element={<CashRecorded />} />
         <Route path="*" element={<Navigate to="/" replace />} />

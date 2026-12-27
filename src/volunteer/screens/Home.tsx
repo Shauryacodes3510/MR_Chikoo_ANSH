@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Bell, CirclePlus } from 'lucide-react';
+import { Bell, ChevronRight, CirclePlus, QrCode } from 'lucide-react';
 import { Link } from 'react-router';
 import { useApp } from '../state';
 import type { Dashboard, Notice } from '../backend/types';
@@ -55,6 +55,13 @@ export default function Home() {
 
       <Link to="/collect" className="flex min-h-[54px] items-center justify-center gap-3 rounded-2xl bg-brand text-[19px] font-bold text-white transition duration-150 active:scale-[0.97] active:bg-brand-dark">
         <CirclePlus className="size-[31px]" strokeWidth={1.9} aria-hidden /> Collect donation
+      </Link>
+
+      <Link to="/my-qr" className="flex items-center gap-4 rounded-[20px] border-[1.5px] border-line bg-white px-[18px] py-3.5 transition active:scale-[0.98]">
+        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-lav text-brand"><QrCode className="size-7" strokeWidth={2.1} aria-hidden /></span>
+        <span className="min-w-0 flex-1"><span className="block text-[19px] leading-tight font-bold">My QR code</span>
+          <span className="mt-0.5 block text-[15.5px] leading-snug font-medium text-soft">Share it on your story. Anyone can donate.</span></span>
+        <ChevronRight className="size-6 shrink-0 text-soft" aria-hidden />
       </Link>
 
       <TargetCard today={data.today} />

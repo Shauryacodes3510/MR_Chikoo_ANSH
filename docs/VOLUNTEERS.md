@@ -27,7 +27,7 @@ Do these in order.
 
 ### 2. Database
 
-1. Run `supabase/migrations/20261227_volunteers.sql` in the Supabase SQL editor. It only adds `volunteer_*` tables and functions. Then run `20261228_volunteer_details.sql`, then `20261230_volunteer_capture.sql`. Running all three again, in this order, is safe.
+1. Run `supabase/migrations/20261227_volunteers.sql` in the Supabase SQL editor. It only adds `volunteer_*` tables and functions. Then run `20261228_volunteer_details.sql`, then `20261230_volunteer_capture.sql`, then `20261231_volunteer_share_qr.sql`. Running all four again, in this order, is safe.
 2. Authentication → URL Configuration → add `https://mrchikoo.com/volunteers` and `https://mrchikoo.com/volunteers/**` to the redirect URLs. Google sign-in and "Forgot password" need them. Google itself is already set up for Mr Chikoo.
 
 **Volunteers:** anyone who signs in on /volunteers becomes a volunteer, with Google or an existing Mr Chikoo login. They give their name and mobile number first; admins see these under Volunteers, with Call and WhatsApp. **Deactivate** there keeps a person out.
@@ -67,7 +67,9 @@ Merge to `main`. mrchikoo.com passes `/volunteers` on to the app service, so the
 - [ ] Sign in as admin and add one volunteer.
 - [ ] As the volunteer, make a "Donor chooses amount" QR and pay ₹1 from a phone. The screen must change to **Payment successful, ₹1** by itself.
 - [ ] Do the same with "Enter amount".
-- [ ] Refund both in the Razorpay Dashboard. The totals must go down.
+- [ ] Home → My QR code → Generate. Pay ₹1 to it from **two** phones: both must appear on that screen, and in Admin → Donations as **Permanent QR**.
+- [ ] On an Android phone and an iPhone, share it to a WhatsApp status and an Instagram story, then scan it from there.
+- [ ] Refund all of them in the Razorpay Dashboard. The totals must go down.
 - [ ] Admin → Issues must be empty.
 - [ ] Look at the QR on a small phone. Razorpay's picture may be a tall branded card.
 
@@ -77,12 +79,19 @@ Merge to `main`. mrchikoo.com passes `/volunteers` on to the app service, so the
 - A payment that Razorpay shows as **authorized** is not collected yet, and Razorpay sends it back to the donor after a few days. The server captures it by itself (from the webhook, the volunteer's screen or the admin sync), but only if it was paid to one of our QRs and, for **Enter amount**, for exactly that amount. Razorpay's capture settings cover only payments made with its Orders API, so do not count on them for QR payments.
 - The same payment is counted once, however many times it is reported.
 - **Donor chooses amount** uses one reusable QR per volunteer. **Enter amount** uses a new QR that works once and closes after 5 minutes.
+- **My QR code** is a separate, permanent QR per volunteer for stories, print or sending to anyone: any amount, any number of people, no end date. Every payment counts for that volunteer, without a donor name. See it in Admin → Volunteers (**From permanent QR**) and Admin → Donations (filter **Permanent QR**, also in the CSV). It keeps receiving money while the campaign is paused or the volunteer is deactivated. To stop one, close it in the Razorpay Dashboard; the volunteer can then make a new one.
 - If a payment is late, extra, or cannot be matched to one donor visit, it goes to **Admin → Issues**. It is never dropped.
 - Cash is counted only when an admin verifies the handover. Admins cannot verify their own cash.
 - Refunds are made in the Razorpay Dashboard. The app follows them.
 - Days start at midnight in India.
 
 If a webhook was missed, use **Admin → Issues → Sync with Razorpay**.
+
+## Design of the shared QR picture
+
+The design is `public/volunteer/qr-story.webp`. `src/volunteer/lib/qrCard.ts` puts the volunteer's QR in its white box and makes one 1080×1920 PNG, used for stories, download and sending. The words “100 Girls” are part of the picture, so a new campaign needs a new picture. The QR needs the text inside Razorpay's QR. If Razorpay has switched on **qr_image_content** for the account, they send it; otherwise the app reads it out of their picture. If that fails too, their picture itself is shared instead of the design.
+
+A web page cannot open a WhatsApp status or an Instagram story directly. The buttons open the phone's share list, which offers both. Browsers without a share list download the picture.
 
 ## Good to know
 
@@ -112,7 +121,7 @@ Set the step 3 values with `supabase secrets set`, build the site with `VITE_VOL
 | What | Where |
 |---|---|
 | Screens, admin | `src/volunteer/` |
-| Tables, rules, totals, security | `supabase/migrations/20261227_volunteers.sql`, then `20261228_volunteer_details.sql`, `20261230_volunteer_capture.sql` |
+| Tables, rules, totals, security | `supabase/migrations/20261227_volunteers.sql`, then `20261228_volunteer_details.sql`, `20261230_volunteer_capture.sql`, `20261231_volunteer_share_qr.sql` |
 | QR, webhook, status check | `supabase/functions/_shared/volunteer/core.ts` |
 | Express routes | `server_volunteer.ts` |
 | Pictures, app icon, manifest | `public/volunteer/` |

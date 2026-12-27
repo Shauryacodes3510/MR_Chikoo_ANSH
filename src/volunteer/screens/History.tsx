@@ -85,7 +85,7 @@ export default function History() {
                   <Avatar name={d.donor_name} size={46} peach={i % 2 === 1} />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[18px] leading-tight font-bold">{d.donor_name || 'Anonymous'}</span>
-                    <span className="mt-1 flex items-center gap-2 text-[15.5px] font-medium text-[#4a3d66]"><MethodIcon method={d.method} className="size-5" />{d.method === 'upi' ? 'UPI' : 'Cash'} • {timeOf(d.received_at)}</span>
+                    <span className="mt-1 flex items-center gap-2 text-[15.5px] font-medium text-[#4a3d66]"><MethodIcon method={d.method} className="size-5" />{d.share_qr ? 'My QR code' : d.method === 'upi' ? 'UPI' : 'Cash'} • {timeOf(d.received_at)}</span>
                     {d.status !== 'verified' && <span className="mt-0.5 block text-[14px] font-semibold text-soft">{STATUS[d.status]}</span>}
                   </span>
                   <span className={cx('text-[19px] font-extrabold', (d.status === 'rejected' || d.status === 'refunded') && 'text-soft line-through')}>{inr(d.amount_paise)}</span>
@@ -102,7 +102,7 @@ export default function History() {
           <p className="my-3 text-center text-[42px] leading-tight font-extrabold tracking-tight">{inr(receipt.amount_paise)}</p>
           <Receipt rows={[
             ['Donor', receipt.donor_name || 'Anonymous'], ['Donation ID', receipt.no], ['Date', `${dateOf(receipt.received_at)}, ${timeOf(receipt.received_at)}`],
-            ['Method', receipt.method === 'upi' ? 'UPI' : 'Cash'], ['Status', STATUS[receipt.status]],
+            ['Method', receipt.share_qr ? 'UPI, my QR code' : receipt.method === 'upi' ? 'UPI' : 'Cash'], ['Status', STATUS[receipt.status]],
             ...(receipt.refunded_paise ? [['Refunded', inr(receipt.refunded_paise)] as [string, string]] : []),
             ...(receipt.reference ? [['Razorpay ID', <span className="text-[14.5px] break-all">{receipt.reference}</span>] as [string, any]] : []),
             ['Volunteer ID', receipt.volunteer_code], ['Campaign', receipt.campaign],
