@@ -8,6 +8,7 @@
 // Rules:
 //   * Who the volunteer is comes from the bearer token only.
 //   * A donation is created only by volunteer_srv_credit(), with values read from Razorpay's own payment record.
+//   * An authorized payment is captured only when it was made to a QR in our database, and for that QR's amount.
 //   * Secrets are never logged or returned.
 
 export interface VolunteerDeps {
@@ -97,10 +98,39 @@ export function createVolunteerHandler(deps: VolunteerDeps) {
 
   /* ── Crediting ───────────────────────────────────────────────────────── */
 
-  /** `payment` must come from the Razorpay API. Returns what the database did with it. */
+  const isOurs = (payment: any) => payment.notes?.app === APP_NOTE;
+
+  /**
+   * Collects an authorized payment, which Razorpay would otherwise send back to the donor after some days.
+   * Returns Razorpay's newest record of it, or null when it must not be collected.
+   */
+  async function capture(payment: any, qr: { fixed: boolean; amount_paise: number | null }): Promise<any> {
+    const { id, amount, currency } = payment;
+    if (currency !== 'INR' || !Number.isInteger(amount) || amount <= 0 || (qr.fixed && amount !== qr.amount_paise)) {
+      console.error('[Volunteer] not capturing, wrong amount or currency:', id);
+      return null;
+    }
+    const path = `/payments/${encodeURIComponent(id)}`;
+    try {
+      return await razorpay('POST', `${path}/capture`, { amount, currency });
+    } catch (err) {
+      // Someone else captured it first, or Razorpay's answer got lost. The payment itself tells.
+      const now = await razorpay('GET', path);
+      if (now.status === 'authorized') throw err;
+      return now;
+    }
+  }
+
+  /** `payment` must come from the Razorpay API. Captures it if needed. Returns what the database did with it. */
   async function credit(payment: any, qrId: string): Promise<{ result: string }> {
+    if (payment?.status === 'authorized') {
+      const qr = await deps.rpc('volunteer_srv_qr', { p_qr_id: qrId });
+      if (!qr && !isOurs(payment)) return { result: 'ignored' };
+      payment = qr ? await capture(payment, qr) : null;
+    }
     // `captured` stays true after a refund, so a refunded payment is still recorded first and then reduced.
-    if (payment?.captured !== true || payment.currency !== 'INR' || !Number.isInteger(payment.amount)) return { result: 'ignored' };
+    if (payment?.captured !== true) return { result: 'not_captured' };
+    if (payment.currency !== 'INR' || !Number.isInteger(payment.amount)) return { result: 'ignored' };
     const done = await deps.rpc('volunteer_srv_credit', {
       p_payment_id: payment.id,
       p_qr_id: qrId,
@@ -108,7 +138,7 @@ export function createVolunteerHandler(deps: VolunteerDeps) {
       p_fee_paise: payment.fee ?? 0,
       p_tax_paise: payment.tax ?? 0,
       p_paid_at: new Date(payment.created_at * 1000).toISOString(),
-      p_ours: payment.notes?.app === APP_NOTE,
+      p_ours: isOurs(payment),
     });
     if (payment.amount_refunded > 0 && (done.result === 'credited' || done.result === 'duplicate')) {
       const refunds = await razorpay('GET', `/payments/${encodeURIComponent(payment.id)}/refunds`);
@@ -125,15 +155,40 @@ export function createVolunteerHandler(deps: VolunteerDeps) {
       p_refunded_at: new Date(r.created_at * 1000).toISOString(),
     });
 
-  /** Asks Razorpay which payments a QR received. The safety net when a webhook is late or lost. */
-  async function creditFromQr(qrId: string, sinceMs: number): Promise<number> {
+  /**
+   * Asks Razorpay which payments a QR received. The safety net when a webhook is late or lost.
+   * A payment that cannot be captured or saved now is counted in `failed` and does not hold up the others.
+   */
+  async function creditFromQr(qrId: string, sinceMs: number): Promise<{ credited: number; failed: number }> {
     let credited = 0;
+    let failed = 0;
     for (let skip = 0; ; skip += 100) {
       const page = await razorpay('GET', `/payments/qr_codes/${encodeURIComponent(qrId)}/payments?count=100&skip=${skip}&from=${Math.floor(sinceMs / 1000) - 1}`);
       const items: any[] = page.items ?? [];
-      for (const p of items) if ((await credit(p, qrId)).result === 'credited') credited++;
-      if (items.length < 100) return credited;
+      for (const p of items) {
+        try {
+          if ((await credit(p, qrId)).result === 'credited') credited++;
+        } catch (err: any) {
+          failed++;
+          console.error('[Volunteer] payment not credited yet:', p?.id, err?.message || err);
+        }
+      }
+      if (items.length < 100) return { credited, failed };
     }
+  }
+
+  /** The QR a payment was made to, or null. The payment record itself does not name it. */
+  async function qrOfPayment(payment: any): Promise<string | null> {
+    if (payment.order_id || (payment.method && payment.method !== 'upi')) return null;      // certificate, planner, ...
+    try {
+      const { items } = await razorpay('GET', `/payments/qr_codes?payment_id=${encodeURIComponent(payment.id)}`);
+      if (items?.length === 1 && items[0].id) return items[0].id;
+    } catch (err) {
+      // Razorpay refuses the question when the payment has no QR.
+      if (!(err instanceof ApiError) || err.code !== 'razorpay_refused') throw err;
+    }
+    if (isOurs(payment)) throw new Error('QR of payment not found yet');
+    return null;
   }
 
   /* ── Collecting ──────────────────────────────────────────────────────── */
@@ -234,14 +289,18 @@ export function createVolunteerHandler(deps: VolunteerDeps) {
       deps.rpc('volunteer_srv_event_end', { p_event_id: eventId, p_status: status, p_error: error });
     try {
       let handled = false;
-      const paymentId = event.payload?.payment?.entity?.id;
+      const paid = event.payload?.payment?.entity;
+      const paymentId = paid?.id;
       const qrId = event.payload?.qr_code?.entity?.id;
       const refunded = event.payload?.refund?.entity;
-      if (type === 'qr_code.credited' && paymentId && qrId) {
-        // Read the payment back from Razorpay: proves it is on our merchant account, captured, and for how much.
+      if (paymentId && ((type === 'qr_code.credited' && qrId) || (type === 'payment.authorized' && !paid.order_id))) {
+        // Read the payment back from Razorpay: proves it is on our merchant account, its status, and for how much.
         const payment = await razorpay('GET', `/payments/${encodeURIComponent(paymentId)}`);
-        if (payment.id !== paymentId || payment.captured !== true) throw new Error('payment not captured yet');
-        handled = (await credit(payment, qrId)).result !== 'ignored';
+        if (payment.id !== paymentId) throw new Error('wrong payment');
+        const paidQr = type === 'qr_code.credited' ? qrId : await qrOfPayment(payment);
+        const result = paidQr ? (await credit(payment, paidQr)).result : 'ignored';
+        if (result === 'not_captured') throw new Error('payment not captured yet');
+        handled = result !== 'ignored';
       } else if (type === 'refund.processed' && refunded?.id && refunded.payment_id) {
         handled = await refund(refunded);
       } else if (type === 'qr_code.closed' && qrId) {
@@ -312,7 +371,11 @@ export function createVolunteerHandler(deps: VolunteerDeps) {
     const queue = [...ids];
     await Promise.all(Array.from({ length: 5 }, async () => {
       for (let id = queue.shift(); id; id = queue.shift()) {
-        try { credited += await creditFromQr(id, since); } catch { failed++; }
+        try {
+          const r = await creditFromQr(id, since);
+          credited += r.credited;
+          if (r.failed) failed++;
+        } catch { failed++; }
       }
     }));
     return json(200, { checked: ids.length, credited, failed });

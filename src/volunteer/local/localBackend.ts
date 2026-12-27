@@ -54,6 +54,9 @@ export class FakeRazorpay {
   refunds: any[] = [];
   requests: { method: string; path: string; body: any }[] = [];
   openQrAllowed = true;
+  captureDown = false;
+  /** Runs when a capture arrives, before it is answered. For tests where somebody else is faster. */
+  beforeCapture: ((payment: any) => void) | null = null;
   down = false;
   private n = 1000;
   constructor(private qrImage: (id: string) => string = (id) => `https://rzp.io/i/${id}`) {}
@@ -67,6 +70,10 @@ export class FakeRazorpay {
     const refuse = (description: string) => answer(400, { error: { code: 'BAD_REQUEST_ERROR', description } });
     if (this.down) throw new TypeError('network error');
 
+    if (path === '/payments/qr_codes' && init?.method === 'GET') {
+      const qr = this.qrs.get(this.payments.get(url.searchParams.get('payment_id') || '')?.qr);
+      return qr ? answer(200, { entity: 'collection', count: 1, items: [qr] }) : refuse('No QR code found for this payment');
+    }
     if (path === '/payments/qr_codes') {
       if (body.usage === 'single_use' && !body.fixed_amount) return refuse('single_use needs fixed_amount');
       if (body.usage === 'multiple_use' && body.close_by) return refuse('close_by is not allowed for multiple_use');
@@ -87,6 +94,16 @@ export class FakeRazorpay {
     if (m) { this.qrs.get(m[1]).status = 'closed'; return answer(200, this.qrs.get(m[1])); }
     m = path.match(/^\/payments\/([^/]+)\/refunds$/);
     if (m) return answer(200, { items: this.refunds.filter((r) => r.payment_id === m![1]) });
+    m = path.match(/^\/payments\/([^/]+)\/capture$/);
+    if (m && this.payments.has(m[1])) {
+      const p = this.payments.get(m[1]);
+      this.beforeCapture?.(p);
+      if (this.captureDown) return answer(500, { error: { code: 'SERVER_ERROR', description: 'Try again' } });
+      if (p.status !== 'authorized') return refuse('This payment has already been captured');
+      if (body.amount !== p.amount) return refuse('Capture amount must be equal to the amount authorized');
+      if (body.currency !== p.currency) return refuse('Capture request currency must be same as payment currency');
+      return answer(200, this.capture(p.id));
+    }
     m = path.match(/^\/payments\/([^/]+)$/);
     if (m && this.payments.has(m[1])) return answer(200, this.payments.get(m[1]));
     return refuse('The id provided does not exist');
@@ -102,6 +119,19 @@ export class FakeRazorpay {
     };
     this.payments.set(payment.id, payment);
     return payment;
+  }
+
+  /** A donor pays, but Razorpay has not collected the money yet. */
+  authorize(qrId: string, amountPaise: number, over: Record<string, unknown> = {}) {
+    return this.pay(qrId, amountPaise, { status: 'authorized', captured: false, fee: null, tax: null, order_id: null, ...over });
+  }
+
+  capture(paymentId: string) {
+    const p = this.payments.get(paymentId);
+    const fee = Math.round(p.amount * 0.0236);
+    const done = { ...p, status: 'captured', captured: true, fee, tax: Math.round(fee * 0.1525) };
+    this.payments.set(paymentId, done);
+    return done;
   }
 
   refund(paymentId: string, amountPaise: number) {

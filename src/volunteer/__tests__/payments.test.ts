@@ -145,6 +145,120 @@ describe('verified payments', () => {
   });
 });
 
+describe('authorized payments', () => {
+  const captures = () => w.razorpay.requests.filter((r) => r.path.endsWith('/capture'));
+  const authorized = (payment: any, opts = {}) => w.api.webhook('payment.authorized', { payment }, opts);
+  const statusOf = (id: string) => w.razorpay.payments.get(id).status;
+  const allowCheck = () => w.db.pg.query(`UPDATE volunteer_donation_sessions SET checked_at = now() - interval '9 seconds'`);
+
+  it('are captured for the exact amount and credited once, also when the webhook is sent again', async () => {
+    const s = (await w.start(w.akshat, { mode: 'open', donor_name: 'Neha S.' })).body;
+    const p = w.razorpay.authorize(await w.qrOf(s.id), 34700);
+    expect((await w.api.credited(p, { id: 'evt_1' })).status).toBe(200);
+    expect((await w.api.credited(p, { id: 'evt_1' })).body.status).toBe('already_done');
+    expect((await w.api.credited(p)).status).toBe(200);
+    expect((await authorized(p)).status).toBe(200);
+    expect(captures()).toMatchObject([{ method: 'POST', path: `/payments/${p.id}/capture`, body: { amount: 34700, currency: 'INR' } }]);
+    expect(statusOf(p.id)).toBe('captured');
+    expect(await raised()).toBe(34700);
+    const row = await w.one('SELECT fee_paise::int AS fee, donor_name FROM volunteer_donations');
+    expect(row).toEqual({ fee: w.razorpay.payments.get(p.id).fee, donor_name: 'Neha S.' });
+  });
+
+  it('are found from payment.authorized alone, for both kinds of QR', async () => {
+    const a = (await w.start(w.akshat, { mode: 'open' })).body;
+    const b = (await w.start(w.rahul, { mode: 'fixed', amount_paise: 50000 })).body;
+    expect((await authorized(w.razorpay.authorize(await w.qrOf(a.id), 20000, { notes: [] }))).status).toBe(200);
+    expect((await authorized(w.razorpay.authorize(await w.qrOf(b.id), 50000, { notes: [] }))).status).toBe(200);
+    expect((await w.home(w.akshat)).totals.raised_paise).toBe(20000);
+    expect((await w.home(w.rahul)).totals.raised_paise).toBe(50000);
+  });
+
+  it('are captured by the status check and by the admin sync', async () => {
+    const s = (await w.start(w.akshat, { mode: 'fixed', amount_paise: 50000 })).body;
+    w.razorpay.authorize(await w.qrOf(s.id), 50000);
+    expect((await w.api.call(w.akshat, `/sessions/${s.id}/check`)).body).toMatchObject({ status: 'completed', donation: { amount_paise: 50000 } });
+    const open = (await w.start(w.rahul, { mode: 'open' })).body;
+    w.razorpay.authorize(await w.qrOf(open.id), 20000);
+    expect((await w.api.call(w.admin, '/admin/sync')).body).toEqual({ checked: 1, credited: 1, failed: 0 });
+    expect(await raised()).toBe(70000);
+  });
+
+  it('are tried again when the capture fails', async () => {
+    const s = (await w.start(w.akshat, { mode: 'open' })).body;
+    const qr = await w.qrOf(s.id);
+    const p = w.razorpay.authorize(qr, 20000);
+    w.razorpay.captureDown = true;
+    expect((await w.api.credited(p, { id: 'evt_1' })).status).toBe(500);
+    expect((await w.api.call(w.akshat, `/sessions/${s.id}/check`)).body.status).toBe('active');
+    expect((await w.api.call(w.admin, '/admin/sync')).body).toEqual({ checked: 1, credited: 0, failed: 1 });
+    expect(await raised()).toBe(0);
+    w.razorpay.captureDown = false;
+    expect((await w.api.credited(p, { id: 'evt_1' })).status).toBe(200);
+    expect(await raised()).toBe(20000);
+  });
+
+  it('do not hold up other payments to the same QR', async () => {
+    const s = (await w.start(w.akshat, { mode: 'open' })).body;
+    const qr = await w.qrOf(s.id);
+    w.razorpay.authorize(qr, 20000);
+    w.razorpay.pay(qr, 30000);
+    w.razorpay.captureDown = true;
+    await allowCheck();
+    expect((await w.api.call(w.akshat, `/sessions/${s.id}/check`)).body).toMatchObject({ status: 'completed', donation: { amount_paise: 30000 } });
+  });
+
+  it('are credited once when two captures race, or when the answer to a capture is lost', async () => {
+    const s = (await w.start(w.akshat, { mode: 'open' })).body;
+    const qr = await w.qrOf(s.id);
+    const p = w.razorpay.authorize(qr, 20000);
+    w.razorpay.beforeCapture = (x) => { if (x.status === 'authorized') w.razorpay.capture(x.id); };
+    const all = await Promise.all([w.api.credited(p), authorized(p), w.api.call(w.akshat, `/sessions/${s.id}/check`)]);
+    expect(all.map((r) => r.status)).toEqual([200, 200, 200]);
+    expect(await raised()).toBe(20000);
+    w.razorpay.captureDown = true;                       // captured at Razorpay, but we get an error
+    expect((await w.api.credited(w.razorpay.authorize(qr, 30000))).status).toBe(200);
+    expect(await raised()).toBe(50000);
+    expect((await w.home(w.akshat)).totals.count).toBe(2);
+  });
+
+  it('are never captured for a QR we do not know, or for other products', async () => {
+    w.razorpay.qrs.set('qr_Shop', { id: 'qr_Shop' });
+    const shop = w.razorpay.authorize('qr_Shop', 70000);
+    expect((await w.api.credited(shop)).status).toBe(200);
+    expect((await authorized(shop)).status).toBe(200);
+    expect((await authorized(w.razorpay.authorize('no_qr', 70000))).status).toBe(200);
+    const lost = w.razorpay.authorize('qr_Lost', 70000, { notes: { app: 'mr-chikoo-volunteers' } });
+    expect((await w.api.credited(lost)).status).toBe(500);
+    expect((await authorized(lost)).status).toBe(500);
+    const before = w.razorpay.requests.length;
+    expect((await authorized(w.razorpay.authorize('no_qr', 9900, { order_id: 'order_Certificate' }))).status).toBe(200);
+    expect(w.razorpay.requests.length).toBe(before);     // not even looked up
+    expect(captures()).toHaveLength(0);
+    expect(await raised()).toBe(0);
+  });
+
+  it('wait safely while the database does not have volunteer_srv_qr yet, and captured payments still count', async () => {
+    const s = (await w.start(w.akshat, { mode: 'open' })).body;
+    const qr = await w.qrOf(s.id);
+    await w.db.pg.exec('DROP FUNCTION volunteer_srv_qr(text)');      // the next test's migration run puts it back
+    const p = w.razorpay.authorize(qr, 20000);
+    expect((await w.api.credited(p)).status).toBe(500);
+    expect((await w.api.credited(w.razorpay.pay(qr, 30000))).status).toBe(200);
+    expect(captures()).toHaveLength(0);
+    expect(await raised()).toBe(30000);
+  });
+
+  it('are never captured for a wrong amount or currency', async () => {
+    const s = (await w.start(w.akshat, { mode: 'fixed', amount_paise: 50000 })).body;
+    const qr = await w.qrOf(s.id);
+    expect((await w.api.credited(w.razorpay.authorize(qr, 40000))).status).toBe(500);
+    expect((await w.api.credited(w.razorpay.authorize(qr, 50000, { currency: 'USD' }))).status).toBe(500);
+    expect(captures()).toHaveLength(0);
+    expect(await raised()).toBe(0);
+  });
+});
+
 describe('late and unclear payments', () => {
   const issues = async () => (await w.rpc(w.admin, 'volunteer_admin_issues')).queue;
 
