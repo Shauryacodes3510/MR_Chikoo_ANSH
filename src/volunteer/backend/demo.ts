@@ -3,6 +3,7 @@
 import { PGlite } from '@electric-sql/pglite';
 import migration from '../../../supabase/migrations/20261227_volunteers.sql?raw';
 import details from '../../../supabase/migrations/20261228_volunteer_details.sql?raw';
+import capture from '../../../supabase/migrations/20261230_volunteer_capture.sql?raw';
 import { FakeRazorpay, LocalDb, localApi } from '../local/localBackend';
 import { AppError, KNOWN_CODES, type Backend, type LiveEvent } from './types';
 
@@ -58,7 +59,7 @@ async function seed(db: LocalDb) {
 
 export async function demoBackend(): Promise<Backend> {
   const db = new LocalDb(await PGlite.create());
-  await db.migrate(migration + details);
+  await db.migrate(migration + details + capture);
   await seed(db);
   const razorpay = new FakeRazorpay();
   const local = localApi(db, razorpay);

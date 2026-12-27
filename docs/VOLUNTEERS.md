@@ -27,7 +27,7 @@ Do these in order.
 
 ### 2. Database
 
-1. Run `supabase/migrations/20261227_volunteers.sql` in the Supabase SQL editor. It only adds `volunteer_*` tables and functions. Then run `20261228_volunteer_details.sql`. Running both again, in this order, is safe.
+1. Run `supabase/migrations/20261227_volunteers.sql` in the Supabase SQL editor. It only adds `volunteer_*` tables and functions. Then run `20261228_volunteer_details.sql`, then `20261230_volunteer_capture.sql`. Running all three again, in this order, is safe.
 2. Authentication → URL Configuration → add `https://mrchikoo.com/volunteers` and `https://mrchikoo.com/volunteers/**` to the redirect URLs. Google sign-in and "Forgot password" need them. Google itself is already set up for Mr Chikoo.
 
 **Volunteers:** anyone who signs in on /volunteers becomes a volunteer, with Google or an existing Mr Chikoo login. They give their name and mobile number first; admins see these under Volunteers, with Call and WhatsApp. **Deactivate** there keeps a person out.
@@ -56,7 +56,9 @@ Razorpay Dashboard → Webhooks → Add:
 
 - URL: `https://mrchikoo.com/api/volunteer/webhook`
 - Secret: the value of `VOLUNTEER_RAZORPAY_WEBHOOK_SECRET`
-- Events: `qr_code.credited`, `qr_code.closed`, `refund.processed`
+- Events: `qr_code.credited`, `qr_code.closed`, `refund.processed`, `payment.authorized`
+
+`payment.authorized` matters: a payment can wait at "authorized" with nobody's screen open, and this event tells the server to collect it.
 
 ### 5. Deploy and make one real payment
 
@@ -72,6 +74,7 @@ Merge to `main`. mrchikoo.com passes `/volunteers` on to the app service, so the
 ## How money is counted
 
 - A UPI donation is counted only after Razorpay confirms it, by signed webhook or by asking Razorpay from the server. The amount shown is the amount Razorpay received. A button in the app can never mark something as paid.
+- A payment that Razorpay shows as **authorized** is not collected yet, and Razorpay sends it back to the donor after a few days. The server captures it by itself (from the webhook, the volunteer's screen or the admin sync), but only if it was paid to one of our QRs and, for **Enter amount**, for exactly that amount. Razorpay's capture settings cover only payments made with its Orders API, so do not count on them for QR payments.
 - The same payment is counted once, however many times it is reported.
 - **Donor chooses amount** uses one reusable QR per volunteer. **Enter amount** uses a new QR that works once and closes after 5 minutes.
 - If a payment is late, extra, or cannot be matched to one donor visit, it goes to **Admin → Issues**. It is never dropped.
@@ -109,7 +112,7 @@ Set the step 3 values with `supabase secrets set`, build the site with `VITE_VOL
 | What | Where |
 |---|---|
 | Screens, admin | `src/volunteer/` |
-| Tables, rules, totals, security | `supabase/migrations/20261227_volunteers.sql`, then `20261228_volunteer_details.sql` |
+| Tables, rules, totals, security | `supabase/migrations/20261227_volunteers.sql`, then `20261228_volunteer_details.sql`, `20261230_volunteer_capture.sql` |
 | QR, webhook, status check | `supabase/functions/_shared/volunteer/core.ts` |
 | Express routes | `server_volunteer.ts` |
 | Pictures, app icon, manifest | `public/volunteer/` |
