@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { HOLIDAY_THEME } from "@/lib/holiday";
 import { BRAND } from "@/lib/site";
 import HeadingAccent from "./HeadingAccent";
 import Icon from "./icons";
+import { Ornament, SnowEdge } from "./winter/Decor";
 
 const GROUPS = [
   {
@@ -84,6 +86,25 @@ export default function LandingFooter() {
           </a>
         </div>
       </div>
+      {HOLIDAY_THEME && <WinterLandscape />}
     </footer>
+  );
+}
+
+/** Snowy hills and trees under the footer. */
+function WinterLandscape() {
+  return (
+    <div aria-hidden="true" className="relative h-[150px] overflow-hidden bg-[linear-gradient(#fff,#D3E9FC)] md:h-[230px]">
+      <svg viewBox="0 0 1200 200" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-full w-full">
+        <path d="M0 150 170 82 300 128 470 48 640 126 790 66 960 132 1080 88 1200 126V200H0Z" fill="#B5D6F5" />
+        <path d="M470 48 420 72l34 4 18 14 22-12 36 14ZM790 66l-44 20 32 2 16 12 20-10 34 10ZM170 82l-40 16 30 2 16 10 20-8 26 6Z" fill="#F4FAFF" />
+        <path d="M0 176Q200 128 430 164T840 156 1200 150V200H0Z" fill="#DCEEFF" />
+      </svg>
+      <Ornament name="tree" w={307} h={380} className="absolute -left-4 bottom-5 w-[92px] md:left-[3%] md:bottom-8 md:w-[142px]" />
+      <Ornament name="tree" w={307} h={380} className="absolute bottom-7 left-[18%] w-[46px] md:bottom-11 md:left-[17%] md:w-[72px]" />
+      <Ornament name="tree" w={307} h={380} className="absolute bottom-7 right-[18%] w-[46px] md:bottom-11 md:right-[17%] md:w-[72px]" />
+      <Ornament name="tree" w={307} h={380} className="absolute -right-4 bottom-5 w-[92px] md:right-[3%] md:bottom-8 md:w-[142px]" />
+      <SnowEdge color="#fff" className="bottom-0" />
+    </div>
   );
 }

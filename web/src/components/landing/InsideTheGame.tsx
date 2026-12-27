@@ -1,8 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { HOLIDAY_THEME } from "@/lib/holiday";
 import CtaButton from "./CtaButton";
 import css from "./InsideTheGame.module.css";
+import { Ornament, SnowEdge } from "./winter/Decor";
+import { Snow } from "./winter/Moving";
 
 const SLIDES = [
   {
@@ -130,11 +133,18 @@ export default function InsideTheGame() {
       ref={sectionRef}
       id="inside"
       aria-labelledby="inside-heading"
-      className="scroll-mt-14 overflow-hidden md:scroll-mt-20 bg-[#E0F5FF] font-rounded text-[#081438]"
+      className={`scroll-mt-14 overflow-hidden md:scroll-mt-20 font-rounded text-[#081438] ${HOLIDAY_THEME ? "relative bg-[linear-gradient(#C4E2FB,#E3F2FE_45%,#C9E4FB)]" : "bg-[#E0F5FF]"}`}
       onFocus={(e) => setFocused(e.target.matches(":focus-visible"))}
       onBlur={() => setFocused(false)}
     >
-      <div className="mx-auto max-w-[1200px] px-4 pb-8 pt-7 lg:grid lg:grid-cols-[42%_58%] lg:grid-rows-[1fr_auto_auto_1fr] lg:px-6 lg:pb-9 lg:pt-10 xl:px-0">
+      {HOLIDAY_THEME && (
+        <>
+          <Snow />
+          <SnowEdge color="#fff" hanging className="-top-px" />
+          <SnowEdge color="#fff" className="-bottom-px" />
+        </>
+      )}
+      <div className={`${HOLIDAY_THEME ? "relative !pb-[max(56px,8vw)] !pt-[max(48px,7vw)] " : ""}mx-auto max-w-[1200px] px-4 pb-8 pt-7 lg:grid lg:grid-cols-[42%_58%] lg:grid-rows-[1fr_auto_auto_1fr] lg:px-6 lg:pb-9 lg:pt-10 xl:px-0`}>
         <div className="lg:col-start-1 lg:row-start-2">
           <h2
             id="inside-heading"
@@ -222,6 +232,7 @@ export default function InsideTheGame() {
                       if (!swiped.current) setActive(i);
                     }}
                   >
+                    <Ornament name="card-cap" w={1024} h={64} className="drop-shadow-[0_1.5px_1px_rgba(60,120,190,0.45)] absolute -left-[3%] -top-[5px] z-10 w-[106%] max-w-none" />
                     <div className={css.screen}>
                       <div className={css.status} style={{ background: s.bar }} aria-hidden="true">
                         <span>9:41</span>

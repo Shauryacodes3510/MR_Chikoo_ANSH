@@ -1,0 +1,128 @@
+/* Christmas and New Year 2027 look of the home page. Only used while HOLIDAY_THEME (src/lib/holiday.ts) is on. */
+
+/* ── Snow ── */
+.snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.snow::before,
+.snow::after {
+  content: "";
+  position: absolute;
+  inset: -100% -4% 0;
+  background: url("/winter/far.webp") repeat;
+  background-size: auto 50%;
+  opacity: 0.65;
+  animation: fall 30s linear infinite;
+}
+.snow::after { background-image: url("/winter/near.webp"); animation-duration: 18s; animation-delay: -8s; opacity: 0.52; }
+.paused::before,
+.paused::after { animation-play-state: paused; }
+@keyframes fall {
+  50% { transform: translate3d(2%, 25%, 0); }
+  100% { transform: translate3d(0, 50%, 0); }
+}
+
+/* A snow bank between two sections, in the colour of the section it belongs to. */
+.edge {
+  position: absolute;
+  inset-inline: 0;
+  height: clamp(26px, 6vw, 64px);
+  pointer-events: none;
+  -webkit-mask: url("/winter/bank.webp") top / 100% 175% no-repeat;
+  mask: url("/winter/bank.webp") top / 100% 175% no-repeat;
+}
+.hanging { transform: scaleY(-1); }
+
+/* ── The gift: percentages of the kit's 941 x 634 scene, as in the planner. ── */
+.stage { position: relative; width: 100%; aspect-ratio: 415 / 402; container-type: inline-size; }
+.rig { position: absolute; left: 0; top: -13cqw; width: 100%; aspect-ratio: 941 / 634; opacity: 0; transition: opacity 0.35s; }
+.ready { opacity: 1; }
+.rig img { position: absolute; height: auto; max-width: none; }
+.sg-head { position: absolute; inset: 0; }
+.sg-body { left: 21.25%; top: 62.3%; width: 47.82%; }
+
+.sg-arm { left: 65.89%; top: 66.25%; width: 16.47%; transform-origin: 12.9% 81%; }
+.sg-glow { left: 39.5%; top: 63%; width: 34%; height: 28% !important; }
+.sg-head { transform: rotate(-1.5deg); transform-origin: 36.24% 62.6%; }
+.sg-face { left: 9.56%; top: 22.08%; width: 48.88%; }
+.sg-down, .sg-blink { left: 32.94%; top: 37.07%; width: 20.72%; opacity: 0; }
+.sg-sparks { left: 52.5%; top: 39%; width: 16%; }
+.sg-atom { left: 57.5%; top: 25%; width: 14.5%; }
+.sg-lid { left: 45.06%; top: 64.67%; width: 24.65%; transform-origin: 46.55% 37.5%; transform: translate(88.8%, -78.3%) rotate(62deg); }
+
+/* No end frame is given anywhere: every part ends on the still picture above. */
+.playing .sg-head { animation: sg-head 8s ease-in-out; }
+.playing .sg-down { animation: sg-down 8s linear; }
+.playing .sg-blink { animation: sg-blink 8s linear; }
+.playing .sg-lid { animation: sg-lid 8s ease-in-out; }
+.playing .sg-arm { animation: sg-arm 8s ease-in-out; }
+.playing .sg-glow { animation: sg-glow 8s ease-out; }
+.playing .sg-sparks { animation: sg-sparks 8s ease-out; }
+.playing .sg-atom { animation: sg-atom 8s ease-in-out; }
+@keyframes sg-head {
+  0% { transform: rotate(4.5deg); }
+  12% { transform: rotate(6deg); }
+  20% { transform: rotate(4.5deg); }
+  28% { transform: rotate(2.5deg); }
+  40% { transform: rotate(-0.5deg); }
+  54% { transform: rotate(-2.6deg); }
+  70% { transform: rotate(-0.8deg); }
+  86% { transform: rotate(-2.2deg); }
+}
+@keyframes sg-down { 0%, 34% { opacity: 1; } 34.1% { opacity: 0; } }
+@keyframes sg-blink {
+  0%, 5.9% { opacity: 0; } 6%, 7.8% { opacity: 1; } 7.9%, 19.9% { opacity: 0; } 20%, 21.8% { opacity: 1; }
+  21.9%, 32.9% { opacity: 0; } 33%, 35% { opacity: 1; } 35.1%, 63.9% { opacity: 0; } 64%, 65.8% { opacity: 1; } 65.9% { opacity: 0; }
+}
+@keyframes sg-lid {
+  0%, 18% { transform: translate(0, 0) rotate(0); }
+  21% { transform: translate(0, -33%) rotate(3deg); }
+  25% { transform: translate(28%, -78%) rotate(22deg); }
+  29% { transform: translate(60%, -82%) rotate(46deg); }
+  34% { transform: translate(90%, -82%) rotate(65deg); }
+  38% { transform: translate(88.8%, -78.3%) rotate(62deg); }
+}
+@keyframes sg-arm {
+  0%, 19% { opacity: 0; transform: rotate(-62deg) scale(0.4); }
+  21% { opacity: 1; transform: rotate(-58deg) scale(0.55); }
+  25% { transform: rotate(-42deg) scale(0.82); }
+  29% { transform: rotate(-20deg) scale(0.9); }
+  34% { transform: rotate(1deg) scale(1.01); }
+  38% { transform: none; }
+}
+@keyframes sg-glow { 0%, 20% { opacity: 0; } 34% { opacity: 1; } 60% { opacity: 0.85; } }
+@keyframes sg-sparks { 0%, 27% { opacity: 0; transform: translateY(38%) scale(0.5); } 46% { opacity: 1; transform: none; } }
+@keyframes sg-atom {
+  0%, 27% { opacity: 0; transform: translate(-45%, 185%) scale(0.12); }
+  32% { opacity: 1; }
+  46% { transform: translate(0, 0) scale(1); }
+  60% { transform: translate(0, -5%) scale(1.03); }
+  76% { transform: translate(0, 3%) scale(1); }
+}
+
+
+.playing .firework { animation: firework 7s ease-out; }
+.playing .late { animation-delay: 0.9s; animation-fill-mode: backwards; }
+@keyframes firework { 0%, 40% { opacity: 0; transform: scale(0.2); } 50% { opacity: 1; transform: scale(1.05); } }
+
+/* ── The prizes on their snowy platform ── */
+.podiumFront {
+  position: absolute; left: 7cqw; right: 7cqw; top: 66.5cqw; height: 27cqw;
+  border-radius: 0 0 50% 50% / 0 0 9cqw 9cqw;
+  background: linear-gradient(90deg, #0a2f8f, #2a6fe6 28%, #3f86f2 50%, #2a6fe6 72%, #0a2f8f);
+  box-shadow: 0 3cqw 0 -0.4cqw #123a96, 0 5cqw 7cqw rgba(3, 10, 50, 0.6);
+}
+.podiumTop {
+  position: absolute; left: 7cqw; right: 7cqw; top: 60.5cqw; height: 12cqw; border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 30%, #fff 20%, #cfe4ff 75%, #a9cdfb);
+  box-shadow: 0 0.9cqw 0 #eaf4ff, 0 1.6cqw 1.6cqw rgba(4, 22, 90, 0.35);
+}
+.prize { position: absolute; height: auto; filter: drop-shadow(0 1.2cqw 1.2cqw rgba(8, 20, 70, 0.4)); }
+.logos { position: absolute; left: 12cqw; right: 12cqw; top: 75.5cqw; display: flex; justify-content: center; gap: 2.4cqw; }
+.logos li {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.6cqw; padding: 1.5cqw 0 1.2cqw;
+  border-radius: 3cqw; background: #fff; box-shadow: 0 0.9cqw 0 #c6dcfb; font-size: max(11px, 3.4cqw); font-weight: 800; line-height: 1.2;
+}
+.logos img { width: 7cqw; height: 7cqw; border-radius: 1.6cqw; }
+
+@media (prefers-reduced-motion: reduce) {
+  .snow::before, .snow::after, .rig *, .firework { animation: none !important; }
+}

@@ -1,4 +1,5 @@
 import { CERT } from "@/lib/site";
+import { HOLIDAY_THEME } from "@/lib/holiday";
 import CtaButton from "./CtaButton";
 
 const STEPS = [
@@ -28,7 +29,7 @@ export default function HowToPlay() {
   return (
     <section id="how" className="relative scroll-mt-14 bg-white font-rounded text-[#040C3E] md:scroll-mt-20">
       {/* Desktop: cloud edge over the bottom of the hero (on phones the banner already ends in clouds). */}
-      <svg aria-hidden="true" className="absolute inset-x-0 bottom-[calc(100%-1px)] hidden h-[18px] w-full text-white md:block">
+      {!HOLIDAY_THEME && <svg aria-hidden="true" className="absolute inset-x-0 bottom-[calc(100%-1px)] hidden h-[18px] w-full text-white md:block">
         <defs>
           <pattern id="cloud-edge" width="420" height="18" patternUnits="userSpaceOnUse">
             <g fill="currentColor">
@@ -41,7 +42,7 @@ export default function HowToPlay() {
           </pattern>
         </defs>
         <rect width="100%" height="18" fill="url(#cloud-edge)" />
-      </svg>
+      </svg>}
       <div className="mx-auto max-w-[1240px] px-4 pb-10 pt-4 md:px-8 md:pb-11 md:pt-5">
         <h2 className="flex items-center justify-center gap-[0.4em] text-[28px] font-extrabold leading-tight tracking-[-0.035em] [-webkit-text-stroke:0.02em_currentColor] md:text-[clamp(34px,3.4vw,50px)]">
           <Strokes />
