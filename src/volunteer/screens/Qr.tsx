@@ -2,15 +2,17 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { Clock3 } from 'lucide-react';
 import { useLocation, useNavigate, useParams } from 'react-router';
 import { useApp } from '../state';
-import { codeOf, errorText, type Session } from '../backend/types';
+import { codeOf, type Session } from '../backend/types';
+import { backGuard, isPending, within } from '../lib/exitGuard';
 import { inr } from '../lib/format';
-import { Button, ErrorLine, Page, Skeleton, TopBar } from '../ui';
+import { Button, Page, Sheet, Skeleton, TopBar } from '../ui';
 
 // The condition is a build-time constant, so a live build contains no demo code at all.
 const DemoQr = import.meta.env.VITE_VOLUNTEER_MODE === 'demo' ? lazy(() => import('./DemoQr')) : null;
 
 const LOOK_MS = 4000;       // our own database
 const ASK_MS = 15000;       // Razorpay itself, through the backend: only matters if realtime and the webhook are both late
+const WAIT_MS = 6000;       // longest wait for the server when leaving or coming back
 
 export default function Qr() {
   const { id = '' } = useParams();
@@ -23,18 +25,22 @@ export default function Qr() {
   const [broken, setBroken] = useState(false);
   const [busy, setBusy] = useState(false);
   const [offline, setOffline] = useState(false);
-  const [error, setError] = useState<unknown>(null);
+  const [popup, setPopup] = useState<'exit' | 'return' | null>(null);
   const clock = useRef(0);                                 // server time - phone time
+  const latest = useRef(session);
+  const guard = useRef<ReturnType<typeof backGuard> | null>(null);
+  guard.current ??= backGuard(window, () => setPopup('exit'));
 
   const take = useCallback((s: Session) => {
     clock.current = Date.parse(s.now) - Date.now();
+    latest.current = s;
+    setSession(s);
     // Only a donation the backend verified opens the success screen.
-    if (s.status === 'completed' && s.donation) navigate(`/success/${s.id}`, { replace: true, state: { session: s } });
-    else setSession(s);
+    if (s.status === 'completed' && s.donation) void guard.current!.release().then(() => navigate(`/success/${s.id}`, { replace: true, state: { session: s } }));
   }, [navigate]);
   const look = useCallback(async () => {
     try { take(await backend.rpc<Session>('volunteer_session', { p_session: id })); setOffline(false); } catch (err) {
-      if (codeOf(err) === 'not_found') navigate('/', { replace: true });
+      if (codeOf(err) === 'not_found') void guard.current!.release().then(() => navigate('/', { replace: true }));
       else setOffline(codeOf(err) === 'offline');
     }
   }, [backend, id, navigate, take]);
@@ -43,13 +49,19 @@ export default function Qr() {
   }, [backend, id, take]);
 
   useEffect(() => {
+    let gone = false;
     void look();
     const stop = onLive((e) => { if (e.type === 'session' || e.type === 'connected') void look(); });
     const a = window.setInterval(() => { if (document.visibilityState === 'visible') void look(); }, LOOK_MS);
     const b = window.setInterval(() => { if (document.visibilityState === 'visible') void ask(); }, ASK_MS);
-    const awake = () => { if (document.visibilityState === 'visible') { void look(); void ask(); } };
+    // A browser cannot stop anyone from switching tab or app. So on return: check first, then remind only if it is still unpaid.
+    const awake = async () => {
+      if (document.visibilityState !== 'visible') return;
+      await within(WAIT_MS, Promise.all([look(), ask()]));
+      if (!gone && document.visibilityState === 'visible' && isPending(latest.current, Date.now() + clock.current)) setPopup((p) => p ?? 'return');
+    };
     document.addEventListener('visibilitychange', awake);
-    return () => { stop(); window.clearInterval(a); window.clearInterval(b); document.removeEventListener('visibilitychange', awake); };
+    return () => { gone = true; stop(); window.clearInterval(a); window.clearInterval(b); document.removeEventListener('visibilitychange', awake); };
   }, [look, ask, onLive]);
 
   // The screen must not go dark while the donor is scanning.
@@ -77,13 +89,27 @@ export default function Qr() {
     return () => window.clearInterval(t);
   }, [expires, ask]);
 
-  const cancel = async () => {
+  const pending = isPending(session, Date.now() + clock.current) && left !== 0;
+  const known = session !== null;
+  useEffect(() => {
+    if (!known) return;                                    // after a reload: wait for the first answer
+    if (!pending) { setPopup(null); void guard.current!.release(); return; }
+    guard.current!.arm();
+    // F5, closing the tab, typing another address. The browser shows its own words here.
+    const unload = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = true; };
+    window.addEventListener('beforeunload', unload);
+    return () => window.removeEventListener('beforeunload', unload);
+  }, [known, pending]);
+  useEffect(() => () => guard.current!.stop(), []);
+
+  const askExit = () => { setPopup('exit'); void ask(); };
+  const exit = async () => {
     setBusy(true);
-    try {
-      const s = await backend.api<Session>(`/sessions/${id}/cancel`);
-      if (s.status === 'completed' && s.donation) take(s);
-      else navigate('/collect', { replace: true });
-    } catch (err) { setError(err); setBusy(false); }
+    // If this fails (no internet) the person still gets out. A payment made meanwhile is counted by the webhook.
+    const s = await within(WAIT_MS, backend.api<Session>(`/sessions/${id}/cancel`)).catch(() => undefined);
+    if (s?.status === 'completed' && s.donation) { take(s); return; }
+    await guard.current!.release();
+    navigate('/collect', { replace: true });
   };
 
   const open = session?.mode === 'open';
@@ -92,7 +118,7 @@ export default function Qr() {
 
   return (
     <Page className="items-center">
-      <div className="w-full"><TopBar title="QR payment" back={over ? '/collect' : cancel} /></div>
+      <div className="w-full"><TopBar title="QR payment" back={over || !known ? '/collect' : askExit} /></div>
       <p className="mt-3 rounded-full bg-lav-deep/80 px-7 py-1.5 font-serif text-[21px] font-bold text-[#3f0e94] italic">{data?.campaign.name ?? ' '}</p>
       {open ? (
         <div className="mt-3 text-center"><h2 className="text-[32px] leading-tight font-extrabold tracking-tight">Donate any amount</h2>
@@ -133,11 +159,19 @@ export default function Qr() {
             </p>
           )}
           <div className="mt-auto w-full space-y-2 pt-4">
-            {error ? <ErrorLine>{errorText(error)}</ErrorLine> : null}
-            <Button kind="outline" busy={busy} onClick={cancel}>{open ? 'End session' : 'Cancel payment'}</Button>
+            <Button kind="outline" busy={busy} onClick={askExit}>{open ? 'End session' : 'Cancel payment'}</Button>
           </div>
         </>
       )}
+      <Sheet open={pending && popup !== null} onClose={() => { if (!busy) setPopup(null); }} title={popup === 'return' ? 'Payment not confirmed yet' : 'Are you sure you want to exit?'}>
+        <p className="mt-2 text-[16.5px] font-medium text-soft">
+          {popup === 'return' ? 'Please stay on this page until the payment is confirmed. If you leave now, it may not be completed.' : 'The payment is not confirmed yet. If you leave now, it may not be completed.'}
+        </p>
+        <div className="mt-5 space-y-2">
+          <Button disabled={busy} onClick={() => setPopup(null)}>Stay</Button>
+          <Button kind="text" busy={busy} onClick={exit}>Exit</Button>
+        </div>
+      </Sheet>
       {import.meta.env.VITE_VOLUNTEER_MODE === 'demo' && backend.demo && session && !over && (
         <div className="mt-3 flex w-full flex-wrap items-center justify-center gap-2 rounded-2xl border border-dashed border-[#b9a6d4] p-2 text-[13px] font-semibold text-soft">
           Demo:
