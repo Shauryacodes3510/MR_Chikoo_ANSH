@@ -1,5 +1,5 @@
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { sharePicture } from '../lib/share';
+import { saveFile, sharePicture } from '../lib/share';
 import { bootDb, world } from './setup';
 
 let w: Awaited<ReturnType<typeof world>>;
@@ -134,12 +134,26 @@ describe('permanent QR', () => {
 
 describe('sharing the picture', () => {
   const file = new File(['x'], 'qr.png', { type: 'image/png' });
-  const run = async (nav: any) => { const saved: File[] = []; return [await sharePicture(file, nav, (f) => { saved.push(f); }), saved.length]; };
+  const run = async (nav: any) => { const saved: File[] = []; return [await sharePicture(file, 'any', nav, async (f) => { saved.push(f); return true; }), saved.length]; };
   it('uses the share list, and downloads where there is none', async () => {
     expect(await run({ canShare: () => true, share: async () => {} })).toEqual(['shared', 0]);
     expect(await run({ canShare: () => true, share: async () => { throw new DOMException('', 'AbortError'); } })).toEqual(['closed', 0]);
     expect(await run({ canShare: () => true, share: async () => { throw new DOMException('', 'NotAllowedError'); } })).toEqual(['saved', 1]);
     expect(await run({ canShare: () => false })).toEqual(['saved', 1]);
     expect(await run({})).toEqual(['saved', 1]);
+  });
+  it('opens the chosen app directly inside the Android app', async () => {
+    const calls: string[][] = [];
+    const inApp = async (answer: string, saveWorks = true) => sharePicture(file, 'instagram_story', {} as any, async () => saveWorks,
+      { share: (...a: string[]) => { calls.push(a); return answer; }, save: () => 'saved' });
+    expect(await inApp('opened')).toBe('shared');
+    expect(calls[0]).toEqual(['instagram_story', 'qr.png', 'image/png', btoa('x')]);
+    expect(await inApp('missing')).toBe('missing');
+    expect(await inApp('error')).toBe('saved');
+    await expect(inApp('error', false)).rejects.toThrow();
+    const csv = new File(['a,b'], 'x.csv', { type: 'text/csv;charset=utf-8' });
+    const saved: string[][] = [];
+    expect(await saveFile(csv, { share: () => 'error', save: (...a) => { saved.push(a); return 'saved'; } })).toBe(true);
+    expect(saved[0]).toEqual(['x.csv', 'text/csv', btoa('a,b')]);
   });
 });

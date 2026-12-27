@@ -5,7 +5,7 @@ import { errorText, type ShareQr } from '../backend/types';
 import { celebrate } from '../lib/feel';
 import { dayLabel, inr, timeOf } from '../lib/format';
 import { drawStory, readQr, type QrSource } from '../lib/qrCard';
-import { savePicture, sharePicture } from '../lib/share';
+import { saveFile, sharePicture, sharesDirectly, type ShareTarget } from '../lib/share';
 import { Art, Button, ErrorLine, Money, Page, Problem, Skeleton, Sparkles, TopBar } from '../ui';
 
 const CHECK_MS = 30_000;
@@ -78,8 +78,16 @@ export default function MyQr() {
     setError(null);
     try { await backend.api('/share-qr'); await load(); } catch (err) { setError(err); } finally { setBusy(false); }
   };
-  const share = async (file: File, savedText: string) => {
-    if ((await sharePicture(file)) === 'saved') toast(savedText);
+  const share = async (file: File, target: ShareTarget, savedText: string) => {
+    try {
+      const result = await sharePicture(file, target);
+      if (result === 'saved') toast(savedText);
+      if (result === 'missing') toast(`${target === 'whatsapp' ? 'WhatsApp' : 'Instagram'} is not on this phone.`);
+    } catch { toast('That did not work. Please try again.'); }
+  };
+  const download = async (file: File) => {
+    const ok = await saveFile(file).catch(() => false);
+    toast(ok ? 'QR code saved' : 'That did not work. Please try again.');
   };
 
   if (!mine) return <Page><TopBar title="My QR code" back="/" />{error ? <Problem error={error} onRetry={load} /> : <Skeleton className="mt-6 h-96" />}</Page>;
@@ -109,17 +117,17 @@ export default function MyQr() {
       ) : <Skeleton className="mx-auto aspect-[9/16] w-full max-w-[270px]" />}
 
       <div className="grid grid-cols-3 gap-2.5">
-        {([['WhatsApp story', MessageCircle, () => share(picture!.file, 'Saved. Add it to your WhatsApp status.')],
-          ['Instagram story', Instagram, () => share(picture!.file, 'Saved. Add it to your Instagram story.')],
-          ['Download PNG', Download, () => { savePicture(picture!.file); toast('QR code saved'); }]] as const).map(([label, Icon, run]) => (
+        {([['WhatsApp story', MessageCircle, () => share(picture!.file, 'whatsapp', 'Saved. Add it to your WhatsApp status.')],
+          ['Instagram story', Instagram, () => share(picture!.file, 'instagram_story', 'Saved. Add it to your Instagram story.')],
+          ['Download PNG', Download, () => download(picture!.file)]] as const).map(([label, Icon, run]) => (
           <button key={label} type="button" disabled={!picture} onClick={run}
             className="flex min-h-[88px] flex-col items-center justify-center gap-1.5 rounded-[18px] bg-lav px-1 text-center text-[14.5px] leading-tight font-bold text-brand-dark transition duration-150 active:scale-[0.97] disabled:opacity-55">
             <Icon className="size-7" strokeWidth={2} aria-hidden />{label}
           </button>
         ))}
       </div>
-      <p className="-mt-1 text-center text-[14px] font-medium text-soft">In the list that opens, choose WhatsApp and “My status”, or Instagram and “Story”.</p>
-      <Button kind="outline" icon={Send} disabled={!picture} onClick={() => share(picture!.file, 'QR code saved. You can send it to anyone.')}>Send to someone</Button>
+      <p className="-mt-1 text-center text-[14px] font-medium text-soft">{sharesDirectly() ? 'In WhatsApp, choose “My status” and send.' : 'In the list that opens, choose WhatsApp and “My status”, or Instagram and “Story”.'}</p>
+      <Button kind="outline" icon={Send} disabled={!picture} onClick={() => share(picture!.file, 'any', 'QR code saved. You can send it to anyone.')}>Send to someone</Button>
 
       <section aria-label="Raised with this QR code" className="grid grid-cols-2 gap-3">
         <div className="rounded-[18px] bg-peach px-5 py-3"><p className="text-[16px] font-medium">Raised with this</p>

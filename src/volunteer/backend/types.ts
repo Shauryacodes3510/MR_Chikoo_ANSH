@@ -36,8 +36,8 @@ export interface Backend {
   auth: {
     signedIn(): Promise<boolean>;
     signIn(email: string, password: string): Promise<void>;
-    /** Leaves the page for Google and comes back signed in. */
-    google(): Promise<void>;
+    /** Leaves the page for Google and comes back signed in. In the Android app: the phone's account list, false if closed. */
+    google(): Promise<void | false>;
     signOut(): Promise<void>;
     sendReset(email: string): Promise<void>;
     setPassword(password: string): Promise<void>;
@@ -62,6 +62,7 @@ const TEXT: Record<string, string> = {
   offline: 'No internet connection. Please try again.',
   signed_out: 'Please sign in again.',
   bad_login: 'Wrong email or password. Please try again.',
+  no_google_account: 'There is no Google account on this phone. Please use email and password.',
   google_failed: 'Google sign-in did not work. Please try again, or use email and password.',
   not_volunteer: 'This account is not active. Please contact the Mr Chikoo team.',
   not_admin: 'Only administrators can do this.',

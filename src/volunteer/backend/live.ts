@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { forgetNativeGoogleAccount, hasNativeGoogleSignIn, requestNativeGoogleSignIn } from '../../lib/nativeGoogleSignIn';
 import { AppError, KNOWN_CODES, type Backend } from './types';
 
 const url = (process.env.VITE_SUPABASE_URL as string) || '';
@@ -15,7 +16,7 @@ export function liveBackend(): Backend {
   // The recovery event can fire before the app has mounted.
   let recovery = /[#&]type=recovery/.test(window.location.hash);
 
-  const fail = (code: string) => { throw new AppError(code); };
+  const fail = (code: string): never => { throw new AppError(code); };
   const network = (err: any) => !navigator.onLine || err?.status === 0 || /fetch|network|load failed/i.test(err?.message || '');
 
   return {
@@ -66,13 +67,22 @@ export function liveBackend(): Backend {
         fail(network(error) ? 'offline' : error.status === 429 ? 'too_many' : error.status === 400 ? 'bad_login' : 'unknown');
       },
       async google() {
+        // Google blocks its login page inside apps.
+        if (hasNativeGoogleSignIn()) {
+          const picked = await requestNativeGoogleSignIn();
+          if (picked.status === 'cancelled') return false;
+          if (picked.status !== 'success') return fail(picked.reason === 'no_account' ? 'no_google_account' : 'google_failed');
+          const { error } = await sb.auth.signInWithIdToken({ provider: 'google', token: picked.idToken, nonce: picked.nonce });
+          if (error) fail(network(error) ? 'offline' : 'google_failed');
+          return;
+        }
         const { error } = await sb.auth.signInWithOAuth({
           provider: 'google',
           options: { redirectTo: `${window.location.origin}/volunteers`, queryParams: { prompt: 'select_account' } },
         });
         if (error) fail(network(error) ? 'offline' : 'google_failed');
       },
-      async signOut() { await sb.auth.signOut({ scope: 'local' }); },
+      async signOut() { await sb.auth.signOut({ scope: 'local' }); forgetNativeGoogleAccount(); },
       async sendReset(email) {
         const { error } = await sb.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/volunteers/new-password` });
         if (error) fail(network(error) ? 'offline' : error.status === 429 ? 'too_many' : 'unknown');
