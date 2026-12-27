@@ -6,16 +6,16 @@ import { cx } from '../ui';
 
 const TILES = import.meta.env.VITE_VOLUNTEER_TILE_URL || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
-export type PinColor = 'brand' | 'orange' | 'grey' | 'red' | 'me';
+export type PinColor = 'brand' | 'orange' | 'grey' | 'me';
 export interface Pin { id: string; lat: number; lng: number; label: string; text: string; color: PinColor; accuracy?: number | null }
-const COLOR: Record<PinColor, string> = { brand: '#6d18cc', orange: '#b45309', grey: '#6b7280', red: '#b3261e', me: '#1d4ed8' };
-const RANK: PinColor[] = ['red', 'brand', 'orange', 'grey', 'me'];
+const COLOR: Record<PinColor, string> = { brand: '#6d18cc', orange: '#b45309', grey: '#6b7280', me: '#1d4ed8' };
+const RANK: PinColor[] = ['brand', 'orange', 'grey', 'me'];
 const NEAR_PX = 42;
 
 const icon = (text: string, color: PinColor, big: boolean) => {
   const size = color === 'me' ? 22 : big ? 48 : 42;
   const dot = document.createElement('span');
-  dot.className = cx('volunteer-pin', color === 'red' && 'volunteer-pin-sos');
+  dot.className = 'volunteer-pin';
   dot.style.background = COLOR[color];
   dot.textContent = color === 'me' ? '' : text;
   return L.divIcon({ html: dot, className: '', iconSize: [size, size], iconAnchor: [size / 2, size / 2] });
@@ -50,7 +50,7 @@ export default function MapView({ pins, focus, cluster, onPick, className }:
         continue;
       }
       if (p.accuracy) L.circle([p.lat, p.lng], { radius: p.accuracy, color: COLOR[p.color], weight: 1, opacity: 0.5, fillOpacity: 0.09, interactive: false }).addTo(layer.current);
-      L.marker([p.lat, p.lng], { icon: icon(p.text, p.color, false), title: p.label, alt: p.label, keyboard: !!pick, interactive: !!pick, zIndexOffset: p.color === 'red' ? 1000 : 0 })
+      L.marker([p.lat, p.lng], { icon: icon(p.text, p.color, false), title: p.label, alt: p.label, keyboard: !!pick, interactive: !!pick })
         .on('click', () => pick?.(p.id)).addTo(layer.current);
     }
   });

@@ -35,16 +35,3 @@ export function ContactList({ list }: { list: SupportContact[] | null }) {
     </ul>
   );
 }
-
-/** The people to call in an emergency, and 112, India's emergency number. */
-export function EmergencyCalls({ list }: { list: SupportContact[] | null }) {
-  const chosen = (list ?? []).filter((c) => c.role).sort((a, b) => (a.role === b.role ? 0 : a.role === 'primary' ? -1 : 1));
-  return (
-    <div className="flex flex-col gap-2.5">
-      <a href="tel:112" className={cx(callClass, 'min-h-[54px] bg-warn text-[18px] text-white')}><Phone className="size-5" strokeWidth={2.3} aria-hidden />Call 112 (police, ambulance)</a>
-      {(chosen.length ? chosen : list ?? []).slice(0, 4).map((c) => (
-        <a key={c.id} href={`tel:+91${c.phone}`} className={cx(callClass, 'min-h-[54px] border-[1.5px] border-warn bg-white text-[17px] text-warn')}><Phone className="size-5 shrink-0" strokeWidth={2.3} aria-hidden /><span className="truncate">Call {c.name}, {c.designation}</span></a>
-      ))}
-    </div>
-  );
-}

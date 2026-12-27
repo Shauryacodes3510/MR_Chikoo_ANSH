@@ -6,6 +6,7 @@ import details from '../../../supabase/migrations/20261228_volunteer_details.sql
 import capture from '../../../supabase/migrations/20261230_volunteer_capture.sql?raw';
 import share from '../../../supabase/migrations/20261231_volunteer_share_qr.sql?raw';
 import safety from '../../../supabase/migrations/20270101_volunteer_safety.sql?raw';
+import sharing from '../../../supabase/migrations/20270102_volunteer_sharing.sql?raw';
 import { leaveDevice } from '../safety/device';
 import { FakeRazorpay, LocalDb, localApi } from '../local/localBackend';
 import { AppError, KNOWN_CODES, type Backend, type LiveEvent } from './types';
@@ -69,16 +70,13 @@ async function seed(db: LocalDb) {
 }
 
 /** Puts other demo volunteers around the person who tries the demo: 50, 150 and 350 metres away, one too far, one with an old position. */
-const AROUND: [code: string, north: number, east: number, age: number][] = [['MCV-002', 150, 0, 0], ['MCV-003', 0, 50, 0], ['MCV-001', -280, -210, 0], ['MCV-005', 900, 300, 0], ['MCV-006', -600, 500, 170]];
+const AROUND: [code: string, north: number, east: number, age: number][] = [['MCV-002', 150, 0, 240], ['MCV-003', 0, 50, 0], ['MCV-001', -280, -210, 0], ['MCV-005', 900, 300, 0], ['MCV-006', -600, 500, 5400]];
 async function placeOthers(db: LocalDb, lat: number, lng: number) {
   for (const [code, north, east, age] of AROUND) {
-    await db.pg.query(`WITH p AS (SELECT p.id, c.id AS campaign FROM volunteer_profiles p, volunteer_campaigns c WHERE volunteer_code = $1),
-        s AS (INSERT INTO volunteer_shifts (volunteer_id, campaign_id, started_at, location_consent, nearby_visibility)
-              SELECT id, campaign, now() - interval '95 minutes', true, true FROM p ON CONFLICT DO NOTHING)
-      SELECT 1`, [code]);
-    await db.pg.query(`INSERT INTO volunteer_locations (volunteer_id, shift_id, campaign_id, lat, lng, accuracy_metres, captured_at)
-      SELECT s.volunteer_id, s.id, s.campaign_id, $2, $3, 14, now() - $4::int * interval '1 second' FROM volunteer_shifts s JOIN volunteer_profiles p ON p.id = s.volunteer_id
-       WHERE p.volunteer_code = $1 AND s.status = 'active'
+    await db.pg.query(`UPDATE volunteer_profiles SET share_location = true, share_nearby = true, sharing_since = coalesce(sharing_since, now() - interval '95 minutes') WHERE volunteer_code = $1`, [code]);
+    await db.pg.query(`INSERT INTO volunteer_locations (volunteer_id, campaign_id, lat, lng, accuracy_metres, captured_at)
+      SELECT p.id, c.id, $2, $3, 14, now() - $4::int * interval '1 second' FROM volunteer_profiles p, volunteer_campaigns c
+       WHERE p.volunteer_code = $1 AND c.is_current
       ON CONFLICT (volunteer_id) DO UPDATE SET lat = excluded.lat, lng = excluded.lng, captured_at = excluded.captured_at, updated_at = now()`,
       [code, lat + north / 111_195, lng + east / (111_195 * Math.cos((lat * Math.PI) / 180)), age]);
   }
@@ -86,7 +84,7 @@ async function placeOthers(db: LocalDb, lat: number, lng: number) {
 
 export async function demoBackend(): Promise<Backend> {
   const db = new LocalDb(await PGlite.create());
-  await db.migrate([migration, details, capture, share, safety].join('\n'));
+  await db.migrate([migration, details, capture, share, safety, sharing].join('\n'));
   await seed(db);
   const razorpay = new FakeRazorpay();
   razorpay.imageContent = true;
@@ -105,8 +103,7 @@ export async function demoBackend(): Promise<Backend> {
     async rpc(name, args = {}) {
       if (name === 'volunteer_location_save') await placeOthers(db, args.p_lat as number, args.p_lng as number);
       const out = await db.rpc('authenticated', await userId(), name, args).catch(known);
-      if (/^volunteer_(sos_|admin_sos_set)/.test(name)) emit({ type: 'sos' });
-      if (name.startsWith('volunteer_admin_') && !/overview|people|donations|audit|issues|_cash$|sos|map|push|contact/.test(name) || /(verify|reject)_cash$/.test(name)) emit({ type: 'totals' }, { type: 'notification' });
+      if (name.startsWith('volunteer_admin_') && !/overview|people|donations|audit|issues|_cash$|map|contact/.test(name) || /(verify|reject)_cash$/.test(name)) emit({ type: 'totals' }, { type: 'notification' });
       return out as any;
     },
     async api(path, body = {}) {
@@ -130,7 +127,7 @@ export async function demoBackend(): Promise<Backend> {
         await db.pg.query(`INSERT INTO auth.users (email, raw_user_meta_data) VALUES ('neha@demo.local', '{"full_name": "Neha Sharma"}') ON CONFLICT DO NOTHING`);
         await this.signIn('neha@demo.local', '');
       },
-      async signOut() { await leaveDevice(async (p_endpoint) => db.rpc('authenticated', await userId(), 'volunteer_sign_out', { p_endpoint })); user = null; sessionStorage.removeItem(USER_KEY); authListeners.forEach((l) => l('out')); },
+      async signOut() { await leaveDevice(async () => db.rpc('authenticated', await userId(), 'volunteer_sign_out', { p_endpoint: null })); user = null; sessionStorage.removeItem(USER_KEY); authListeners.forEach((l) => l('out')); },
       async sendReset() {},
       async setPassword() {},
       onChange(cb) { authListeners.add(cb); return () => { authListeners.delete(cb); }; },

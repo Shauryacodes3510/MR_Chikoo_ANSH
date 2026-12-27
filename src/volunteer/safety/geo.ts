@@ -44,11 +44,6 @@ export function ago(iso: string, now: number): string {
   const say = (n: number, unit: string) => `${n} ${unit}${n === 1 ? '' : 's'} ago`;
   return s < 5 ? 'just now' : s < 60 ? say(s, 'second') : s < 3600 ? say(Math.floor(s / 60), 'minute') : s < 86_400 ? say(Math.floor(s / 3600), 'hour') : say(Math.floor(s / 86_400), 'day');
 }
-/** "2 h 5 min" */
-export function howLong(fromIso: string, now: number): string {
-  const min = Math.max(0, Math.floor((now - Date.parse(fromIso)) / 60_000));
-  return min < 60 ? `${min} min` : `${Math.floor(min / 60)} h ${min % 60} min`;
-}
 
 export type Freshness = 'recent' | 'stale' | 'offline';
 /** Up to 90 seconds old = recent, up to 5 minutes = stale, then only the last known position. */

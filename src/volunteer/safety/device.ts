@@ -10,17 +10,10 @@ export function saveContacts(list: SupportContact[]) {
   try { localStorage.setItem(CONTACTS, JSON.stringify(list)); } catch { /* private mode */ }
 }
 
-export async function pushSubscription(): Promise<PushSubscription | null> {
-  try { return (await (await navigator.serviceWorker?.getRegistration('/volunteers'))?.pushManager?.getSubscription()) ?? null; } catch { return null; }
-}
-
-/** Before signing out: no position, no emergency alerts and no phone numbers of other people stay behind. */
-export async function leaveDevice(tellServer: (endpoint: string | null) => Promise<unknown>) {
-  try { [CONTACTS, 'volunteer-alarm', 'volunteer-location-granted'].forEach((k) => localStorage.removeItem(k)); } catch { /* private mode */ }
-  const work = (async () => {
-    const sub = await pushSubscription();
-    await Promise.allSettled([tellServer(sub?.endpoint ?? null), sub?.unsubscribe()]);
-  })().catch(() => {});
+/** Before signing out: the shift ends, and no phone numbers of other people stay behind. */
+export async function leaveDevice(tellServer: () => Promise<unknown>) {
+  try { [CONTACTS, 'volunteer-location-granted'].forEach((k) => localStorage.removeItem(k)); } catch { /* private mode */ }
+  const work = tellServer().catch(() => {});
   // Without internet the person must still be able to sign out.
   await Promise.race([work, new Promise((r) => setTimeout(r, 3000))]);
 }

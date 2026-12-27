@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
 import { FakeRazorpay, LocalDb, localApi } from '../local/localBackend';
 
-export const MIGRATION = ['20261227_volunteers', '20261228_volunteer_details', '20261230_volunteer_capture', '20261231_volunteer_share_qr', '20270101_volunteer_safety']
+export const MIGRATION = ['20261227_volunteers', '20261228_volunteer_details', '20261230_volunteer_capture', '20261231_volunteer_share_qr', '20270101_volunteer_safety', '20270102_volunteer_sharing']
   .map((f) => fs.readFileSync(new URL(`../../../supabase/migrations/${f}.sql`, import.meta.url), 'utf8')).join('\n');
 
 let shared: LocalDb | null = null;

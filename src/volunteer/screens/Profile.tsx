@@ -35,12 +35,12 @@ export default function Profile() {
       <Link to="/help" className="mt-2.5 flex min-h-[50px] items-center gap-3 rounded-[16px] border-[1.5px] border-line bg-white px-4">
         <LifeBuoy className="size-5 shrink-0 text-warn" aria-hidden /><span className="flex-1 text-[17px] font-bold">Help & Support</span><ChevronRight className="size-5 text-soft" aria-hidden />
       </Link>
+      <div className="mt-2.5"><ShiftCard /></div>
       <section aria-label="My fundraising" className="mt-5 grid grid-cols-2 gap-2.5 text-center">
         <div className="rounded-[18px] bg-peach py-3"><p className="text-[29px] leading-tight font-extrabold tracking-tight"><Money paise={totals.raised_paise} /></p><p className="text-[17px] font-medium text-[#4a3d66]">Total raised</p></div>
         <div className="rounded-[18px] bg-lav py-3"><p className="text-[29px] leading-tight font-extrabold tracking-tight">{totals.count}</p><p className="text-[17px] font-medium text-[#4a3d66]">Donations</p></div>
       </section>
       <div className="mt-4"><TargetCard today={today} plain /></div>
-      <div className="mt-3"><ShiftCard /></div>
       <div className="mt-3 mb-2 flex items-center justify-between">
         <h2 className="text-[20px] font-bold tracking-tight">Achievements</h2>
         <button type="button" aria-expanded={all} onClick={() => setAll(!all)} className="-my-2 flex min-h-11 items-center gap-1 px-1 text-[15px] font-bold text-brand">

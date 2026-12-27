@@ -4,9 +4,9 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { LocateFixed, Radar, X } from 'lucide-react';
 import { codeOf, errorText } from '../backend/types';
 import { useApp } from '../state';
-import { Avatar, Button, Sheet, Skeleton, cx } from '../ui';
+import { Avatar, Button, Sheet, Skeleton } from '../ui';
 import { initials } from '../lib/format';
-import { BLOCKED, StartShift } from './ShiftCard';
+import { BLOCKED, ShiftSheet } from './ShiftCard';
 import { ago } from './geo';
 import { useSafety, useServerNow } from './state';
 import type { NearbyMapData, NearPerson } from './types';
@@ -16,7 +16,8 @@ const MapView = lazy(() => import('./Map'));
 const metres = (n: number) => `${n} metres away`;
 
 export function NearbySection() {
-  const { info, permission, nearby, setSharing, allowLocation } = useSafety();
+  const { info, permission, nearby, setSharing, allowLocation, skew } = useSafety();
+  const now = useServerNow(15_000, skew);
   const { toast } = useApp();
   const [start, setStart] = useState(false);
   const [blocked, setBlocked] = useState(false);
@@ -24,7 +25,6 @@ export function NearbySection() {
   const [busy, setBusy] = useState(false);
   const [onMap, setOnMap] = useState<NearPerson | null>(null);
   if (!info) return <Skeleton className="h-[130px]" />;
-  const { shift } = info;
 
   const run = async (work: () => Promise<unknown>) => { setBusy(true); try { await work(); } catch (err) { toast(errorText(err)); } setBusy(false); };
   const enable = () => run(async () => {
@@ -34,25 +34,26 @@ export function NearbySection() {
   });
   // What stands between this person and the list, first things first
   const step: { text: string; button?: string; act?: () => void } | null =
-    !shift ? { text: info.may_share || info.adult === null ? 'Start your shift and share your location to see volunteers around you.' : 'An admin has to confirm your guardian’s permission first.', button: info.may_share || info.adult === null ? 'Enable location' : undefined, act: () => setStart(true) }
-      : !info.may_share ? { text: 'An admin has to confirm your guardian’s permission first.' }
-        : !shift.location || permission !== 'granted' ? { text: permission === 'denied' && shift.location ? BLOCKED : 'Share your location to see volunteers within 400 metres. They can then see you too.', button: 'Enable location', act: enable }
-          : !shift.nearby ? { text: 'You are hidden from other volunteers, so you cannot see them either.', button: 'Show me to nearby volunteers', act: () => run(() => setSharing(true, true)) }
+    info.adult !== null && !info.may_share ? { text: 'An admin has to confirm your guardian’s permission first.' }
+      : info.paused ? { text: 'The campaign is paused.' }
+        : !info.on ? { text: 'Start your shift to see volunteers within 400 metres. They can then see you too.', button: 'Start shift', act: () => setStart(true) }
+          : permission !== 'granted' ? { text: permission === 'denied' ? BLOCKED : 'Allow location to see volunteers within 400 metres.', button: 'Enable location', act: enable }
+          : !info.nearby ? { text: 'You are hidden from other volunteers, so you cannot see them either.', button: 'Show me to nearby volunteers', act: () => run(() => setSharing(true, true)) }
             : !info.may_meet ? { text: 'An admin has to approve you before you and other volunteers can see each other.' }
               : !nearby || nearby.state === 'no_position' ? { text: 'Finding your position…' }
                 : nearby.state === 'weak_gps' ? { text: 'Your position is not exact enough here. Try near a window or outside.' } : null;
   const people = step ? [] : nearby!.people;
-  const row = (p: NearPerson) => <Row key={p.id} p={p} onMap={() => { setAll(false); setOnMap(p); }} />;
+  const row = (p: NearPerson) => <Row key={p.id} p={p} now={now} onMap={() => { setAll(false); setOnMap(p); }} />;
   return (
     <section aria-label="Nearby volunteers" className="rounded-[20px] border-[1.5px] border-line bg-white px-[18px] py-3.5">
       <h2 className="flex items-center gap-2.5 text-[19px] font-bold tracking-tight"><Radar className="size-6 text-brand" strokeWidth={2.2} aria-hidden />Nearby Volunteers
         {!step && <span aria-label={`${people.length} nearby`} className="ml-auto min-w-8 rounded-full bg-lav px-2.5 py-0.5 text-center text-[16px] text-brand-dark">{people.length}</span>}</h2>
       {step ? <><p className="mt-1.5 text-[15.5px] leading-snug font-medium text-soft">{step.text}</p>
         {step.button && <Button kind="outline" className="mt-3 min-h-12 text-[17px]" busy={busy} onClick={step.act}>{step.button}</Button>}</>
-        : people.length === 0 ? <p className="mt-1.5 text-[16px] font-medium text-soft">No active volunteers nearby.</p>
+        : people.length === 0 ? <p className="mt-1.5 text-[16px] font-medium text-soft">Nobody else on shift within 400 metres right now.</p>
           : <><ul className="mt-1 divide-y divide-line">{people.slice(0, 3).map(row)}</ul>
             {people.length > 3 && <Button kind="text" className="-mb-2 min-h-12 text-[16px]" onClick={() => setAll(true)}>View All Nearby</Button>}</>}
-      <Sheet open={start} onClose={() => setStart(false)} title="Start your shift"><StartShift onDone={() => setStart(false)} /></Sheet>
+      <ShiftSheet open={start} onClose={() => setStart(false)} />
       <Sheet open={blocked} onClose={() => setBlocked(false)} title="Location is blocked"><p className="mt-2 font-medium text-soft">{BLOCKED}</p><Button className="mt-5" onClick={() => setBlocked(false)}>OK</Button></Sheet>
       <Sheet open={all && people.length > 0} onClose={() => setAll(false)} title={`${people.length} nearby`}><ul className="mt-2 divide-y divide-line">{people.map(row)}</ul></Sheet>
       {onMap && <NearbyMap id={onMap.id} name={onMap.name} onClose={() => setOnMap(null)} />}
@@ -60,11 +61,11 @@ export function NearbySection() {
   );
 }
 
-function Row({ p, onMap }: { p: NearPerson; onMap: () => void }) {
+function Row({ p, now, onMap }: { p: NearPerson; now: number; onMap: () => void }) {
   return (
     <li className="flex items-center gap-3 py-2.5">
       <Avatar name={p.name} url={p.avatar_url} size={44} />
-      <span className="min-w-0 flex-1"><span className="block truncate text-[17px] font-bold">{p.name}</span><span className="block text-[15px] font-medium text-soft">About {p.metres} m away</span></span>
+      <span className="min-w-0 flex-1"><span className="block truncate text-[17px] font-bold">{p.name}</span><span className="block text-[15px] font-medium text-soft">About {p.metres} m away{p.at && now - Date.parse(p.at) > 90_000 && `, seen ${ago(p.at, now)}`}</span></span>
       <button type="button" aria-label={`View ${p.name} on the map`} onClick={onMap} className="min-h-11 shrink-0 rounded-xl bg-lav px-3.5 text-[15px] font-bold text-brand-dark transition active:scale-[0.97]">View Map</button>
     </li>
   );
@@ -105,8 +106,8 @@ export function NearbyMap({ id, name, onClose }: { id: string; name: string; onC
     return () => { document.removeEventListener('keydown', key); document.body.style.overflow = overflow; opener?.focus?.(); };
   }, []);
 
-  // Without internet the last answer may be shown for 90 seconds, not longer.
-  const old = !!d && now - Date.parse(d.person.at) > 90_000;
+  // Without internet the last answer may be shown for 10 minutes, not longer.
+  const old = !!d && now - Date.parse(d.person.at) > 600_000;
   const pins = useMemo<Pin[]>(() => (!d || old ? [] : [
     { id: 'me', lat: d.me.lat, lng: d.me.lng, label: 'You', text: '', color: 'me', accuracy: d.me.accuracy },
     { id: d.person.id, lat: d.person.lat, lng: d.person.lng, label: d.person.name, text: initials(d.person.name), color: 'brand', accuracy: d.person.accuracy },
@@ -130,17 +131,16 @@ export function NearbyMap({ id, name, onClose }: { id: string; name: string; onC
       </div>
     </div>, document.body);
 }
-/** "Rahul is nearby." A tap opens the map, which asks the server again first. */
+/** "Rahul is nearby." A tap opens the map, which asks the server again first. At the bottom, so it never covers the SOS button. */
 export function NearbyNotice() {
   const { arrived, clearArrived } = useSafety();
-  const { toastText } = useApp();
   const [onMap, setOnMap] = useState<{ id: string; name: string } | null>(null);
   return (
     <>
       <AnimatePresence>
         {arrived && (
-          <motion.div role="status" initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.25 }}
-            className={cx('fixed inset-x-0 z-30 mx-auto flex w-[calc(100%-1.5rem)] max-w-[406px] items-center rounded-[20px] border-[1.5px] border-line bg-white shadow-[0_8px_28px_rgb(25_11_61/0.18)] top-[max(0.75rem,env(safe-area-inset-top))]', toastText && 'mt-14')}>
+          <motion.div role="status" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }} transition={{ duration: 0.25 }}
+            className="fixed inset-x-0 z-30 mx-auto flex w-[calc(100%-1.5rem)] max-w-[406px] items-center rounded-[20px] border-[1.5px] border-line bg-white shadow-[0_8px_28px_rgb(25_11_61/0.18)] bottom-[calc(5.25rem+env(safe-area-inset-bottom))]">
             <button type="button" onClick={() => { setOnMap(arrived); clearArrived(); }} className="flex min-w-0 flex-1 items-center gap-3 py-3 pl-3.5 text-left">
               <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-lav text-brand"><Radar className="size-6" strokeWidth={2.2} aria-hidden /></span>
               <span className="min-w-0"><span className="block truncate text-[17px] font-bold">{arrived.name} is nearby.</span><span className="block text-[15px] font-medium text-soft">Approximately {metres(arrived.metres)}.</span></span>

@@ -49,9 +49,6 @@ export async function hmacHex(secret: string, body: Uint8Array): Promise<string>
   return hex(await crypto.subtle.sign('HMAC', key, body as BufferSource));
 }
 
-const b64url = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-const fromB64url = (text: string) => Uint8Array.from(atob(text.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
-
 function sameText(a: string, b: string): boolean {
   if (a.length !== b.length) return false;
   let diff = 0;
@@ -440,78 +437,6 @@ export function createVolunteerHandler(deps: VolunteerDeps) {
     return json(200, { checked: ids.length, credited, failed });
   }
 
-  /* ── Emergency push (Web Push, RFC 8030 and 8292) ────────────────────── */
-
-  let vapid: Promise<{ pub: string; key: CryptoKey }> | null = null;
-
-  /** The key pair that identifies this server to the push services: from the settings, or made once and kept in the database. */
-  async function loadVapid() {
-    let pub = env('VOLUNTEER_VAPID_PUBLIC_KEY');
-    let priv = env('VOLUNTEER_VAPID_PRIVATE_KEY');
-    if (!pub || !priv) {
-      let saved: string | null = await deps.rpc('volunteer_srv_setting', { p_key: 'vapid' });
-      if (!saved) {
-        const pair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']) as CryptoKeyPair;
-        const raw = new Uint8Array(await crypto.subtle.exportKey('raw', pair.publicKey) as ArrayBuffer);
-        const { d } = await crypto.subtle.exportKey('jwk', pair.privateKey) as JsonWebKey;
-        // Two servers at the same moment: the first pair stays.
-        saved = await deps.rpc('volunteer_srv_setting', { p_key: 'vapid', p_value: JSON.stringify({ pub: b64url(raw), priv: d }) });
-      }
-      ({ pub, priv } = JSON.parse(saved!));
-    }
-    const point = fromB64url(pub);
-    const jwk = { kty: 'EC', crv: 'P-256', x: b64url(point.slice(1, 33)), y: b64url(point.slice(33, 65)), d: priv };
-    return { pub, key: await crypto.subtle.importKey('jwk', jwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']) };
-  }
-  const vapidKeys = () => (vapid ??= loadVapid().catch((err) => { vapid = null; throw err; }));
-
-  /** Wakes the devices. The message has no content at all: the text is fixed in public/volunteer-sw.js, so nothing private leaves. */
-  async function push(to: { id: string; endpoint: string }[]): Promise<number> {
-    if (!to.length) return 0;
-    const { pub, key } = await vapidKeys();
-    const text = (value: unknown) => b64url(new TextEncoder().encode(JSON.stringify(value)));
-    const ok: string[] = [];
-    const gone: string[] = [];
-    await Promise.all(to.map(async ({ id, endpoint }) => {
-      try {
-        const claim = `${text({ typ: 'JWT', alg: 'ES256' })}.${text({ aud: new URL(endpoint).origin, exp: Math.floor(Date.now() / 1000) + 3600, sub: 'https://mrchikoo.com' })}`;
-        const signature = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, new TextEncoder().encode(claim));
-        const res = await http(endpoint, {
-          method: 'POST',
-          headers: { Authorization: `vapid t=${claim}.${b64url(new Uint8Array(signature))}, k=${pub}`, TTL: '600', Urgency: 'high' },
-          signal: AbortSignal.timeout(6000),
-        });
-        if (res.ok) ok.push(id);
-        else if (res.status === 404 || res.status === 410) gone.push(id);
-        else console.error('[Volunteer] push refused:', new URL(endpoint).host, res.status);
-      } catch (err: any) { console.error('[Volunteer] push failed:', err?.message || err); }
-    }));
-    await deps.rpc('volunteer_srv_push_done', { p_ok: ok, p_gone: gone });
-    return ok.length;
-  }
-
-  /** Called by the database's scheduler, and by the app of the person who needs help. Sends only what is due, each step once. */
-  async function dispatchSos(req: Request) {
-    const given = req.headers.get('x-volunteer-cron');
-    if (given) {
-      if (!sameText(given, (await deps.rpc('volunteer_srv_setting', { p_key: 'cron_secret' })) || '')) throw new ApiError(401, 'signed_out');
-    } else await caller(req);
-    await push(await deps.rpc('volunteer_srv_sos_claim', {}));
-    // Nobody in the app is told that a push arrived: only an admin's answer proves that.
-    return json(200, { status: 'ok' });
-  }
-
-  async function pushKey(req: Request) {
-    await caller(req);
-    return json(200, { key: (await vapidKeys()).pub });
-  }
-
-  async function pushTest(req: Request) {
-    const auth = await caller(req);
-    const body: any = await req.json().catch(() => ({}));
-    return json(200, { sent: await push(await deps.rpc('volunteer_srv_push_test', { p_admin_auth: auth, p_endpoint: String(body.endpoint ?? '') })) });
-  }
-
   /** `path` starts after /api/volunteer (or after the Edge Function's name). */
   return async function handle(req: Request, path: string): Promise<Response> {
     try {
@@ -524,9 +449,6 @@ export function createVolunteerHandler(deps: VolunteerDeps) {
       if (clean === '/share-qr/check') return await shareQrCheck(req);
       if (clean === '/admin/volunteers') return await addVolunteers(req);
       if (clean === '/admin/sync') return await sync(req);
-      if (clean === '/sos/dispatch') return await dispatchSos(req);
-      if (clean === '/push/key') return await pushKey(req);
-      if (clean === '/admin/push-test') return await pushTest(req);
       const m = clean.match(/^\/sessions\/([0-9a-f-]{36})\/(check|cancel)$/i);
       if (m) return await (m[2] === 'check' ? checkSession : cancelSession)(req, m[1]);
       return json(404, { error: 'not_found' });

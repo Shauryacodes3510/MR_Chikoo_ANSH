@@ -2,7 +2,7 @@
 
 The fundraising app at **mrchikoo.com/volunteers** (admin: **/volunteers/admin**). It has its own page, database tables, login storage and service worker. It shares the server, the Supabase project and the Razorpay account with Mr Chikoo.
 
-Shifts, location, nearby volunteers, SOS and support contacts: [VOLUNTEERS_SAFETY.md](VOLUNTEERS_SAFETY.md).
+Shifts, location, nearby volunteers and support contacts: [VOLUNTEERS_SAFETY.md](VOLUNTEERS_SAFETY.md).
 
 ## Try it without any setup
 
@@ -29,7 +29,7 @@ Do these in order.
 
 ### 2. Database
 
-1. Run `supabase/migrations/20261227_volunteers.sql` in the Supabase SQL editor. It only adds `volunteer_*` tables and functions. Then run `20261228_volunteer_details.sql`, then `20261230_volunteer_capture.sql`, then `20261231_volunteer_share_qr.sql`, then `20270101_volunteer_safety.sql`. Running all five again, in this order, is safe.
+1. Run `supabase/migrations/20261227_volunteers.sql` in the Supabase SQL editor. It only adds `volunteer_*` tables and functions. Then run `20261228_volunteer_details.sql`, then `20261230_volunteer_capture.sql`, then `20261231_volunteer_share_qr.sql`, then `20270101_volunteer_safety.sql`, then `20270102_volunteer_sharing.sql`. Running all six again, in this order, is safe.
 2. Authentication → URL Configuration → add `https://mrchikoo.com/volunteers` and `https://mrchikoo.com/volunteers/**` to the redirect URLs. Google sign-in and "Forgot password" need them. Google itself is already set up for Mr Chikoo.
 
 **Volunteers:** anyone who signs in on /volunteers becomes a volunteer, with Google or an existing Mr Chikoo login. They give their name and mobile number first; admins see these under Volunteers, with Call and WhatsApp. **Deactivate** there keeps a person out.
@@ -123,7 +123,7 @@ Set the step 3 values with `supabase secrets set`, build the site with `VITE_VOL
 | What | Where |
 |---|---|
 | Screens, admin | `src/volunteer/` |
-| Tables, rules, totals, security | `supabase/migrations/20261227_volunteers.sql`, then `20261228_volunteer_details.sql`, `20261230_volunteer_capture.sql`, `20261231_volunteer_share_qr.sql`, `20270101_volunteer_safety.sql` |
+| Tables, rules, totals, security | `supabase/migrations/20261227_volunteers.sql`, then `20261228_volunteer_details.sql`, `20261230_volunteer_capture.sql`, `20261231_volunteer_share_qr.sql`, `20270101_volunteer_safety.sql`, `20270102_volunteer_sharing.sql` |
 | QR, webhook, status check | `supabase/functions/_shared/volunteer/core.ts` |
 | Express routes | `server_volunteer.ts` |
 | Pictures, app icon, manifest | `public/volunteer/` |

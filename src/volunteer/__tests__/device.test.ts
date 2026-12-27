@@ -1,4 +1,3 @@
-import fs from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { freshness, metresBetween } from '../safety/geo';
 import { startTracker } from '../safety/tracker';
@@ -71,25 +70,4 @@ it('labels old positions', () => {
   expect([0, 90, 91, 300, 301].map((s) => freshness(at(s), now))).toEqual(['recent', 'recent', 'stale', 'stale', 'offline']);
   expect(freshness(null, now)).toBe('offline');
   expect(metresBetween({ lat: 18.52, lng: 73.85 }, { lat: 18.521, lng: 73.85 })).toBeCloseTo(111, 0);
-});
-
-describe('service worker', () => {
-  it('shows a fixed text without any detail, and marks a test as a test only once', async () => {
-    const handlers: Record<string, (e: any) => void> = {};
-    const shown: any[] = [];
-    let flag: Response | undefined;
-    const caches = { open: async () => ({ match: async () => flag, delete: async () => { flag = undefined; } }) };
-    const self = {
-      addEventListener: (n: string, f: any) => { handlers[n] = f; }, location: { origin: 'https://mrchikoo.com' },
-      registration: { showNotification: async (title: string, o: any) => { shown.push([title, o.body, o.data]); } }, clients: { matchAll: async () => [] },
-    };
-    new Function('self', 'caches', fs.readFileSync(new URL('../../../public/volunteer-sw.js', import.meta.url), 'utf8'))(self, caches);
-    const push = async () => { let work: any; handlers.push({ waitUntil: (p: any) => { work = p; } }); await work; };
-    flag = new Response(String(Date.now()));
-    await push(); await push();
-    flag = new Response(String(Date.now() - 60_000));
-    await push();
-    const real = ['URGENT: Volunteer needs assistance', 'Open Mr Chikoo Volunteers immediately.', '/volunteers/admin?tab=emergency'];
-    expect(shown).toEqual([['Test alarm', 'Emergency alerts work on this device.', '/volunteers/admin?tab=emergency'], real, real]);
-  });
 });

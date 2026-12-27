@@ -8,7 +8,7 @@ self.addEventListener('install', (event) => {
 });
 self.addEventListener('activate', (event) => {
   event.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((k) => /^volunteer-v\d+$/.test(k) && k !== CACHE).map((k) => caches.delete(k))))
+    .then((keys) => Promise.all(keys.filter((k) => k.startsWith('volunteer-') && k !== CACHE).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', (event) => {
@@ -32,29 +32,4 @@ self.addEventListener('fetch', (event) => {
     }
     return res;
   })));
-});
-
-// Emergency push. The message is empty on purpose: this text is all a lock screen ever shows.
-self.addEventListener('push', (event) => {
-  event.waitUntil((async () => {
-    const cache = await caches.open('volunteer-alarm');
-    const test = await cache.match('/test');
-    if (test) await cache.delete('/test');
-    const isTest = test && Date.now() - Number(await test.text()) < 30000;
-    await self.registration.showNotification(isTest ? 'Test alarm' : 'URGENT: Volunteer needs assistance', {
-      body: isTest ? 'Emergency alerts work on this device.' : 'Open Mr Chikoo Volunteers immediately.',
-      icon: '/volunteer/icon-192.png', tag: isTest ? 'sos-test' : 'sos', renotify: true, requireInteraction: !isTest,
-      vibrate: [400, 150, 400, 150, 800], data: '/volunteers/admin?tab=emergency',
-    });
-    for (const page of await self.clients.matchAll({ type: 'window' })) page.postMessage('sos');
-  })());
-});
-self.addEventListener('notificationclick', (event) => {
-  event.notification.close();
-  event.waitUntil((async () => {
-    const pages = await self.clients.matchAll({ type: 'window' });
-    const open = pages.find((p) => new URL(p.url).pathname.startsWith('/volunteers'));
-    try { if (open) { await open.focus(); await open.navigate(event.notification.data); return; } } catch { /* open a new page */ }
-    await self.clients.openWindow(event.notification.data);
-  })());
 });

@@ -164,9 +164,9 @@ export function localApi(db: LocalDb, razorpay: FakeRazorpay, env: Record<string
     ...over,
   });
 
-  async function call(userId: string | null, path: string, body: unknown = {}, headers: Record<string, string> = {}): Promise<{ status: number; body: any }> {
+  async function call(userId: string | null, path: string, body: unknown = {}): Promise<{ status: number; body: any }> {
     const res = await handle(new Request('http://local', {
-      method: 'POST', headers: { ...headers, ...(userId ? { authorization: `Bearer ${userId}` } : {}) }, body: JSON.stringify(body),
+      method: 'POST', headers: userId ? { authorization: `Bearer ${userId}` } : {}, body: JSON.stringify(body),
     }), path);
     return { status: res.status, body: await res.json() };
   }

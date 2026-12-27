@@ -6,10 +6,10 @@ import { dateOf, inr, istDay, percent1, progress, timeOf } from '../lib/format';
 import { Bar, Money, Problem, Sheet, Skeleton, ViewSwitch, cx } from '../ui';
 import { saveFile } from '../lib/share';
 import { Card, Empty, Small, Table, inputClass, useAction, useAdmin } from './parts';
-import { Contacts, Emergency, LiveMap } from './Safety';
+import { Contacts, LiveMap } from './Safety';
 import { parsePeople, toCsv, type Person } from './csv';
 
-const TABS = ['Overview', 'Emergency', 'Map', 'Volunteers', 'Donations', 'Cash', 'Issues', 'Contacts', 'Activity'] as const;
+const TABS = ['Overview', 'Map', 'Volunteers', 'Donations', 'Cash', 'Issues', 'Contacts', 'Activity'] as const;
 
 export default function Admin() {
   const { data, error, refresh, backend, toastText } = useApp();
@@ -17,7 +17,7 @@ export default function Admin() {
   const tab = TABS.find((t) => t.toLowerCase() === params.get('tab')) ?? 'Overview';
   if (!data) return <div className="mx-auto max-w-5xl p-6">{error ? <Problem error={error} onRetry={refresh} /> : <Skeleton className="h-96" />}</div>;
   if (data.me.role !== 'admin') return <Navigate to="/" replace />;
-  const View = { Overview, Emergency, Map: LiveMap, Volunteers, Donations, Cash, Issues, Contacts, Activity }[tab];
+  const View = { Overview, Map: LiveMap, Volunteers, Donations, Cash, Issues, Contacts, Activity }[tab];
   return (
     <div className="min-h-dvh bg-paper pb-16">
       <header className="sticky top-0 z-20 border-b border-line bg-paper pt-[env(safe-area-inset-top)]">
