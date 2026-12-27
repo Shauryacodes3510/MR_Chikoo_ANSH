@@ -1,4 +1,6 @@
 import { signupUrl } from "@/lib/cta";
+import { HOLIDAY_THEME } from "@/lib/holiday";
+import WinterHero from "./winter/WinterHero";
 
 /** Three short yellow strokes, like the ones around Chikoo in the banner. */
 function Sparks({ className }: { className?: string }) {
@@ -15,6 +17,7 @@ function Sparks({ className }: { className?: string }) {
  * to the banner on every screen. The wider banners are the same art with more sky on the left.
  */
 export default function LandingHero() {
+  if (HOLIDAY_THEME) return <WinterHero />;
   return (
     <section
       id="home"

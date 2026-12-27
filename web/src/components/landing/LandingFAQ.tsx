@@ -3,8 +3,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { LANDING_FAQS } from "@/data/landingFaqs";
+import { HOLIDAY_THEME } from "@/lib/holiday";
 import HeadingAccent from "./HeadingAccent";
 import Icon from "./icons";
+import { Ornament, winterArt } from "./winter/Decor";
 
 /** Phones start with this many questions; larger screens always show all of them. */
 const MOBILE_COUNT = 6;
@@ -62,8 +64,10 @@ export default function LandingFAQ() {
   };
 
   return (
-    <section id="faq" aria-labelledby="faq-heading" className="scroll-mt-14 bg-[#E1F5FE] font-rounded text-[#0B153D] [overflow-anchor:none] md:scroll-mt-20">
-      <div className="mx-auto max-w-[1040px] px-5 py-8 md:grid md:grid-cols-[32%_1fr] md:items-start md:gap-8 md:px-6 md:py-14 lg:gap-12 lg:px-8">
+    <section id="faq" aria-labelledby="faq-heading" className={`scroll-mt-14 font-rounded text-[#0B153D] [overflow-anchor:none] md:scroll-mt-20 ${HOLIDAY_THEME ? "relative overflow-x-clip bg-[linear-gradient(#CFE8FD,#E4F3FE)]" : "bg-[#E1F5FE]"}`}>
+      <Ornament name="garland" w={355} h={192} className="absolute -left-6 -top-2 w-[112px] rotate-[-14deg] md:w-[210px]" />
+      <Ornament name="garland" w={355} h={192} className="absolute -right-6 -top-2 w-[112px] rotate-[14deg] md:w-[210px]" />
+      <div className={`${HOLIDAY_THEME ? "relative !pb-14 !pt-14 md:!pb-24 md:!pt-24 " : ""}mx-auto max-w-[1040px] px-5 py-8 md:grid md:grid-cols-[32%_1fr] md:items-start md:gap-8 md:px-6 md:py-14 lg:gap-12 lg:px-8`}>
         <div className="flex items-center justify-between gap-3 pr-2 md:block md:pr-0">
           <h2 id="faq-heading" className="relative w-fit text-[24px] font-extrabold leading-[1.2] tracking-[-0.03em] [-webkit-text-stroke:0.02em_currentColor] md:text-[28px] lg:text-[34px]">
             Common <br className="hidden md:block" />
@@ -72,16 +76,17 @@ export default function LandingFAQ() {
           </h2>
           {/* eslint-disable-next-line @next/next/no-img-element -- small, already optimised WebP */}
           <img
-            src="/landing/practice/chikoo-wave.webp"
+            src={HOLIDAY_THEME ? winterArt("chikoo-gift") : "/landing/practice/chikoo-wave.webp"}
             alt=""
-            width={348}
-            height={396}
+            width={HOLIDAY_THEME ? 395 : 348}
+            height={HOLIDAY_THEME ? 400 : 396}
             loading="lazy"
-            className="h-auto w-[80px] origin-bottom object-contain transition-transform duration-300 hover:rotate-3 hover:scale-105 motion-reduce:transition-none md:mt-6 md:w-[172px]"
+            className={`h-auto origin-bottom object-contain transition-transform duration-300 hover:rotate-3 hover:scale-105 motion-reduce:transition-none md:mt-6 ${HOLIDAY_THEME ? "-mb-[18px] w-[112px] md:mb-0 md:w-[210px]" : "w-[80px] md:w-[172px]"}`}
           />
         </div>
 
-        <div className="mt-[18px] md:mt-0">
+        <div className="relative mt-[18px] md:mt-0">
+          <Ornament name="card-cap" w={1024} h={64} className="drop-shadow-[0_1.5px_1px_rgba(60,120,190,0.45)] absolute -top-[8px] right-2 z-10 w-[60%] max-w-[380px]" />
           <div className="overflow-hidden rounded-[16px] border border-[#D6E8FA] bg-white shadow-[0_3px_12px_rgba(20,60,120,0.06)] md:rounded-[18px] md:border-[#C7DEFA]">
             {LANDING_FAQS.map((item, i) => {
               const open = i === active;

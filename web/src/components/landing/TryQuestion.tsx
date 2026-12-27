@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { HOLIDAY_THEME } from "@/lib/holiday";
 import CtaButton from "./CtaButton";
 import HeadingAccent from "./HeadingAccent";
 import Icon from "./icons";
 import css from "./TryQuestion.module.css";
+import { Ornament, winterArt } from "./winter/Decor";
 
 type OptionId = "A" | "B" | "C";
 
@@ -40,12 +42,12 @@ const buttonSize = "h-[46px] w-full rounded-[14px] text-[15px] md:mx-auto md:max
 function Mascot({ happy }: { happy: boolean }) {
   const image = "absolute inset-0 h-full w-full object-contain transition-opacity duration-[180ms] motion-reduce:transition-none";
   return (
-    <div className="relative aspect-[340/452] w-[78px] shrink-0 md:mt-6 md:w-[146px]" aria-hidden="true">
+    <div className={`relative shrink-0 md:mt-6 ${HOLIDAY_THEME ? "-mb-[18px] aspect-square w-[118px] md:mb-0 md:w-[200px]" : "aspect-[340/452] w-[78px] md:w-[146px]"}`} aria-hidden="true">
       <div className="absolute -bottom-[2.5%] left-[4%] h-[6%] w-[92%] rounded-[50%] bg-[#D3E3FA]" />
       <div className={`absolute inset-0 ${happy ? css.cheer : ""}`}>
         {/* eslint-disable @next/next/no-img-element -- small, already optimised WebP */}
-        <img src="/landing/practice/chikoo-think.webp" alt="" width={340} height={452} loading="lazy" className={`${image} ${happy ? "opacity-0" : ""}`} />
-        <img src="/landing/practice/chikoo-thumbs-up.webp" alt="" width={340} height={452} loading="lazy" className={`${image} ${happy ? "" : "opacity-0"}`} />
+        <img src={HOLIDAY_THEME ? winterArt("chikoo-think") : "/landing/practice/chikoo-think.webp"} alt="" width={340} height={452} loading="lazy" className={`${image} ${happy ? "opacity-0" : ""}`} />
+        <img src={HOLIDAY_THEME ? winterArt("chikoo-celebrate") : "/landing/practice/chikoo-thumbs-up.webp"} alt="" width={340} height={452} loading="lazy" className={`${image} ${happy ? "" : "opacity-0"}`} />
         {/* eslint-enable @next/next/no-img-element */}
       </div>
       {happy ? (
@@ -55,7 +57,7 @@ function Mascot({ happy }: { happy: boolean }) {
           ))}
         </svg>
       ) : (
-        <svg viewBox="0 0 48 48" className="absolute -right-[20%] -top-[6%] w-[36%]" strokeLinecap="round" strokeLinejoin="round">
+        <svg viewBox="0 0 48 48" className={`absolute ${HOLIDAY_THEME ? "-right-[4%] -top-[4%] w-[26%]" : "-right-[20%] -top-[6%] w-[36%]"}`} strokeLinecap="round" strokeLinejoin="round">
           <path d="M24 3v5M7 12l4 3M41 12l-4 3M3 27h5M45 27h-5" stroke="#FFD21F" strokeWidth={3.5} />
           <path d="M24 13a11 11 0 0 0-6 20c1 1 1.500 2 1.500 3h9c0-1 .5-2 1.500-3a11 11 0 0 0-6-20Z" fill="#FFD21F" stroke="#0B153D" strokeWidth={2} />
           <path d="M20 40h8M21.500 44h5" stroke="#0B153D" strokeWidth={2.500} />
@@ -98,7 +100,8 @@ export default function TryQuestion() {
           <Mascot happy={correct} />
         </div>
 
-        <div className="rounded-[18px] border border-[#D8B4FE] bg-[linear-gradient(135deg,#F5F0FF,#EDE9FE)] p-4 shadow-[0_4px_14px_rgba(99,68,180,0.06)] md:rounded-[22px] md:p-6">
+        <div className="relative rounded-[18px] border border-[#D8B4FE] bg-[linear-gradient(135deg,#F5F0FF,#EDE9FE)] p-4 shadow-[0_4px_14px_rgba(99,68,180,0.06)] md:rounded-[22px] md:p-6">
+          <Ornament name="card-cap" w={1024} h={64} className="drop-shadow-[0_1.5px_1px_rgba(60,120,190,0.45)] absolute -top-[9px] right-3 w-[46%] max-w-[260px]" />
           <p className="flex w-fit items-center gap-1.5 rounded-[20px] bg-[#7C3AED] px-2.5 py-[5px] text-[10px] font-extrabold leading-none tracking-wide text-white md:text-[11px]">
             <Icon name="brain" className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
             AI TRAINING
