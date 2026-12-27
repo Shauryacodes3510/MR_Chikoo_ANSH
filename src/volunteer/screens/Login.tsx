@@ -24,7 +24,7 @@ export function Login({ backend, notice }: { backend: Backend; notice: string | 
   };
   const google = async () => {
     setGoing(true); setError(null);
-    try { await backend.auth.google(); } catch (err) { setError(err); setGoing(false); }
+    try { if ((await backend.auth.google()) === false) setGoing(false); } catch (err) { setError(err); setGoing(false); }
   };
   const flip = () => { setForgot(!forgot); setSent(false); setError(null); };
 

@@ -4,6 +4,7 @@ import { useApp } from '../state';
 import { AppError, errorText, type Donation, type Method } from '../backend/types';
 import { dateOf, inr, istDay, percent1, progress, timeOf } from '../lib/format';
 import { Bar, Money, Problem, Sheet, Skeleton, ViewSwitch, cx } from '../ui';
+import { saveFile } from '../lib/share';
 import { parsePeople, toCsv, type Person } from './csv';
 
 const TABS = ['Overview', 'Volunteers', 'Donations', 'Cash', 'Issues', 'Activity'] as const;
@@ -282,9 +283,8 @@ interface DonationRow { id: string; no: string; received_at: string; volunteer_c
 const STATUS: Record<Donation['status'], string> = { verified: 'Verified', recorded: 'Awaiting verification', rejected: 'Not accepted', partially_refunded: 'Partly refunded', refunded: 'Refunded' };
 
 function download(name: string, text: string) {
-  const url = URL.createObjectURL(new Blob(['\ufeff', text], { type: 'text/csv;charset=utf-8' }));
-  Object.assign(document.createElement('a'), { href: url, download: name }).click();
-  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  void saveFile(new File(['\ufeff', text], name, { type: 'text/csv;charset=utf-8' })).catch(() => false)
+    .then((ok) => { if (!ok) window.alert('The file could not be saved. Please try again.'); });
 }
 
 function Donations() {

@@ -3,6 +3,10 @@ import { createRoot } from 'react-dom/client';
 import { MotionConfig } from 'framer-motion';
 import './volunteer.css';
 import App from './App';
+import { initAppPlatform } from '../lib/appPlatform';
+
+// The Android app opens the page with ?source=android.
+initAppPlatform();
 
 const root = createRoot(document.getElementById('root')!);
 
