@@ -242,6 +242,62 @@ export function createVolunteerHandler(deps: VolunteerDeps) {
     }));
   }
 
+  /* ── The permanent QR ────────────────────────────────────────────────── */
+
+  /** Makes the volunteer's permanent QR, or keeps the one they have. */
+  async function shareQr(req: Request) {
+    const auth = await caller(req);
+    const have = await deps.rpc('volunteer_srv_share_qr', { p_auth: auth, p_check: false });
+    if (have.qr) return json(200, { created: false });
+    requirePayments();
+    const qr = await razorpay('POST', '/payments/qr_codes', {
+      type: 'upi_qr',
+      name: 'Mr Chikoo Volunteers',
+      description: 'Donation of any amount',
+      usage: 'multiple_use',
+      fixed_amount: false,
+      notes: { app: APP_NOTE, volunteer_id: have.volunteer_code, kind: 'permanent' },
+    });
+    if (!qr.id || !/^https:\/\//.test(qr.image_url || '')) throw new ApiError(502, 'razorpay_refused');
+    const created = await deps.rpc('volunteer_srv_share_qr_save', {
+      p_auth: auth,
+      p_qr_id: qr.id,
+      p_image_url: qr.image_url,
+      // Only on accounts where Razorpay has switched on "qr_image_content".
+      p_upi_text: /^upi:\/\/pay\?/i.test(qr.image_content || '') ? qr.image_content : null,
+    });
+    // Two taps at the same moment: the other one won, and nobody has seen this QR.
+    if (!created) await razorpay('POST', `/payments/qr_codes/${encodeURIComponent(qr.id)}/close`).catch(() => {});
+    return json(200, { created });
+  }
+
+  /** Razorpay's picture of the permanent QR. A web page may not read the pixels of another site's picture, so it comes through here. */
+  async function shareQrImage(req: Request) {
+    const { qr } = await deps.rpc('volunteer_srv_share_qr', { p_auth: await caller(req), p_check: false });
+    if (!qr) throw new ApiError(404, 'not_found');
+    try {
+      const res = await http(qr.image_url, { signal: AbortSignal.timeout(RZP_TIMEOUT_MS) });
+      const type = (res.headers.get('content-type') || '').split(';')[0];
+      const bytes = new Uint8Array(await res.arrayBuffer());
+      if (!res.ok || !/^image\/(png|jpeg|webp)$/.test(type) || bytes.length > 5_000_000) throw new Error(`${res.status} ${type}`);
+      let text = '';
+      for (let i = 0; i < bytes.length; i += 8192) text += String.fromCharCode(...bytes.subarray(i, i + 8192));
+      return json(200, { image: `data:${type};base64,${btoa(text)}` });
+    } catch (err: any) {
+      console.error('[Volunteer] QR picture:', err?.message || err);
+      throw new ApiError(502, 'razorpay_down');
+    }
+  }
+
+  /** Safety net for a late or lost webhook, while the volunteer looks at the permanent QR. */
+  async function shareQrCheck(req: Request) {
+    const { qr, ask_razorpay } = await deps.rpc('volunteer_srv_share_qr', { p_auth: await caller(req), p_check: true });
+    if (!qr || !ask_razorpay) return json(200, { credited: 0 });
+    requirePayments();
+    const { credited } = await creditFromQr(qr.id, Math.max(Date.parse(qr.created_at), Date.now() - 3 * 86_400_000));
+    return json(200, { credited });
+  }
+
   async function checkSession(req: Request, id: string) {
     const auth = await caller(req);
     const state = await deps.rpc('volunteer_srv_session_check', { p_auth: auth, p_session: id });
@@ -388,6 +444,9 @@ export function createVolunteerHandler(deps: VolunteerDeps) {
       const clean = path.replace(/\/+$/, '');
       if (clean === '/webhook') return await webhook(req);
       if (clean === '/sessions') return await startSession(req);
+      if (clean === '/share-qr') return await shareQr(req);
+      if (clean === '/share-qr/image') return await shareQrImage(req);
+      if (clean === '/share-qr/check') return await shareQrCheck(req);
       if (clean === '/admin/volunteers') return await addVolunteers(req);
       if (clean === '/admin/sync') return await sync(req);
       const m = clean.match(/^\/sessions\/([0-9a-f-]{36})\/(check|cancel)$/i);

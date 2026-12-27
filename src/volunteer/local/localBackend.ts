@@ -58,6 +58,9 @@ export class FakeRazorpay {
   /** Runs when a capture arrives, before it is answered. For tests where somebody else is faster. */
   beforeCapture: ((payment: any) => void) | null = null;
   down = false;
+  /** Razorpay's optional "qr_image_content" feature: the text inside the QR comes with the answer. */
+  imageContent = false;
+  image: { type: string; bytes: Uint8Array } = { type: 'image/png', bytes: new Uint8Array([137, 80, 78, 71]) };
   private n = 1000;
   constructor(private qrImage: (id: string) => string = (id) => `https://rzp.io/i/${id}`) {}
 
@@ -70,6 +73,7 @@ export class FakeRazorpay {
     const refuse = (description: string) => answer(400, { error: { code: 'BAD_REQUEST_ERROR', description } });
     if (this.down) throw new TypeError('network error');
 
+    if (url.hostname === 'rzp.io') return new Response(this.image.bytes as BodyInit, { headers: { 'Content-Type': this.image.type } });
     if (path === '/payments/qr_codes' && init?.method === 'GET') {
       const qr = this.qrs.get(this.payments.get(url.searchParams.get('payment_id') || '')?.qr);
       return qr ? answer(200, { entity: 'collection', count: 1, items: [qr] }) : refuse('No QR code found for this payment');
@@ -79,7 +83,7 @@ export class FakeRazorpay {
       if (body.usage === 'multiple_use' && body.close_by) return refuse('close_by is not allowed for multiple_use');
       if (body.usage === 'multiple_use' && !this.openQrAllowed) return refuse('This feature is not enabled for your account');
       const id = `qr_Fake${this.n++}`;
-      const qr = { id, entity: 'qr_code', status: 'active', image_url: this.qrImage(id), ...body };
+      const qr = { id, entity: 'qr_code', status: 'active', image_url: this.qrImage(id), ...(this.imageContent ? { image_content: `upi://pay?pa=${id}@fake&pn=MrChikoo` } : {}), ...body };
       this.qrs.set(id, qr);
       return answer(200, qr);
     }

@@ -4,7 +4,10 @@ export type DonationStatus = 'recorded' | 'verified' | 'rejected' | 'partially_r
 export interface Donation {
   id: string; no: string; donor_name: string | null; amount_paise: number; refunded_paise: number;
   method: Method; status: DonationStatus; reference: string | null; received_at: string; volunteer_code: string; campaign: string;
+  /** Paid to the volunteer's permanent QR. */
+  share_qr?: boolean;
 }
+export interface ShareQr { qr: { upi_text: string | null; created_at: string } | null; raised_paise: number; count: number; recent: Donation[] }
 export interface Achievement { code: string; title: string; unlocked: boolean }
 export interface Dashboard {
   me: { id: string; code: string; name: string; avatar_url: string | null; role: 'volunteer' | 'admin'; email: string; phone: string | null };
@@ -45,6 +48,8 @@ export interface Backend {
   demo?: {
     accounts: { label: string; email: string }[];
     pay(sessionId: string, paise: number): Promise<void>;
+    /** Somebody pays the permanent QR. */
+    payShare(paise: number): Promise<void>;
     othersDonate(): Promise<void>;
   };
 }
