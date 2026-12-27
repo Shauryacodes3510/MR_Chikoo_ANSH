@@ -72,7 +72,7 @@ const activeDays = (rows: UserDailyActivityRecord[]) =>
 // NOTE: rewardXp below is what the UI shows. The server is authoritative: the XP actually
 // granted comes from the quest_ branch of public.weekly_xp_for_claim (see
 // supabase/migrations/20261126_quest_xp_and_unverified_cap.sql). Keep both tables in sync.
-// XP budget: daily quests = 130 XP (incl. Perfect Day), weekly quests = 260 XP (daily cap 1000, weekly cap 5000).
+// XP budget: daily quests = 130 XP (incl. Perfect Day), weekly quests = 260 XP (daily cap 1000: levels 500, practice 200, bonus incl. quests 300; weekly cap 5000).
 export const DAILY_QUESTS: QuestDefinition[] = [
   {
     id: 'lesson_1', period: 'daily', title: 'Warm Up', description: 'Complete 1 lesson today',

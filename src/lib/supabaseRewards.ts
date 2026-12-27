@@ -1,6 +1,7 @@
 import { supabase, isSupabaseConfigured, getProfile, updateProfile, SupabaseUserProfile, isValidUuid } from './supabase';
 import { progressService } from './progressService';
 import { syncVerifiedStreakData } from './streakCalendarStorage';
+import { notifyXpCap, reportGrantedXp } from './xpCapNotice';
 
 export interface CompleteChallengeRpcResult {
   granted: boolean;
@@ -370,6 +371,8 @@ export async function rpcCompleteChallenge(
       if (!rpcRes.error && rpcRes.data !== null && rpcRes.data !== undefined) {
         rpcSucceeded = true;
         const resData: any = rpcRes.data;
+        notifyXpCap(resData?.xp_capped);
+        reportGrantedXp(cleanId, resData?.weekly_xp_gained);
 
         // Check if server indicated duplicate
         if (typeof resData === 'object' && (resData.already_completed || resData.already_claimed || resData.granted === false)) {
