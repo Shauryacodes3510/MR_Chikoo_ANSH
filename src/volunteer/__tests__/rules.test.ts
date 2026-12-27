@@ -173,7 +173,7 @@ describe('what a browser cannot do', () => {
       has_function_privilege('anon', p.oid, 'EXECUTE') AS anon FROM pg_proc p WHERE proname LIKE 'volunteer\\_%'`);
     expect(fns.rows.length).toBeGreaterThan(40);
     expect(fns.rows.filter((r) => r.anon)).toEqual([]);
-    expect(fns.rows.filter((r) => r.auth && /^volunteer_(srv_|_)/.test(r.proname)).map((r) => r.proname)).toEqual(['volunteer__my_id']);
+    expect(fns.rows.filter((r) => r.auth && /^volunteer_(srv_|_)/.test(r.proname)).map((r) => r.proname)).toEqual(['volunteer__i_am_admin', 'volunteer__my_id']);
     const admin = fns.rows.filter((r) => r.proname.startsWith('volunteer_admin_'));
     for (const f of admin) {
       const nulls = f.f.replace(/^.*\(|\)$/g, '').split(',').filter(Boolean).map((t: string) => `NULL::${t}`).join(',');

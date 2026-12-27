@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { forgetNativeGoogleAccount, hasNativeGoogleSignIn, requestNativeGoogleSignIn } from '../../lib/nativeGoogleSignIn';
+import { leaveDevice } from '../safety/device';
 import { AppError, KNOWN_CODES, type Backend } from './types';
 
 const url = (process.env.VITE_SUPABASE_URL as string) || '';
@@ -56,6 +57,15 @@ export function liveBackend(): Backend {
         .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'volunteer_donation_sessions' }, () => cb({ type: 'session' }))
         .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'volunteer_notifications' }, () => cb({ type: 'notification' }))
         .subscribe((status) => { if (status === 'SUBSCRIBED') cb({ type: 'connected' }); });
+      // Its own channel, so a problem here can never stop the donation updates.
+      const alerts = sb.channel('volunteer-sos')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'volunteer_emergency_alerts' }, () => cb({ type: 'sos' }))
+        .subscribe((status) => { if (status === 'SUBSCRIBED') cb({ type: 'sos' }); });
+      return () => { void sb.removeChannel(channel); void sb.removeChannel(alerts); };
+    },
+    subscribeLocations(cb) {
+      const channel = sb.channel('volunteer-positions')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'volunteer_locations' }, cb).subscribe();
       return () => { void sb.removeChannel(channel); };
     },
 
@@ -82,7 +92,7 @@ export function liveBackend(): Backend {
         });
         if (error) fail(network(error) ? 'offline' : 'google_failed');
       },
-      async signOut() { await sb.auth.signOut({ scope: 'local' }); forgetNativeGoogleAccount(); },
+      async signOut() { await leaveDevice(async (p_endpoint) => sb.rpc('volunteer_sign_out', { p_endpoint })); await sb.auth.signOut({ scope: 'local' }); forgetNativeGoogleAccount(); },
       async sendReset(email) {
         const { error } = await sb.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/volunteers/new-password` });
         if (error) fail(network(error) ? 'offline' : error.status === 429 ? 'too_many' : 'unknown');

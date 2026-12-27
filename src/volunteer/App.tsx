@@ -5,6 +5,10 @@ import { BrowserRouter, Navigate, NavLink, Route, Routes, useLocation } from 're
 import { AppError, errorText, type Backend } from './backend/types';
 import { AppProvider, useApp } from './state';
 import { Skeleton, cx } from './ui';
+import { SafetyProvider } from './safety/state';
+import { NearbyNotice } from './safety/Nearby';
+import Help from './safety/Help';
+import SosStatus from './safety/SosStatus';
 import Home from './screens/Home';
 import History from './screens/History';
 import Ranks from './screens/Ranks';
@@ -18,6 +22,7 @@ import Success, { CashRecorded } from './screens/Success';
 import { Login, NewPassword } from './screens/Login';
 
 const Admin = lazy(() => import('./admin/Admin'));
+const EmergencyWatch = lazy(() => import('./admin/EmergencyWatch'));
 
 export default function App({ backend }: { backend: Backend }) {
   const [state, setState] = useState<'loading' | 'in' | 'out' | 'recovery'>('loading');
@@ -39,7 +44,7 @@ export default function App({ backend }: { backend: Backend }) {
       {state === 'loading' ? null
         : state === 'recovery' ? <Phone><NewPassword backend={backend} onDone={() => { window.history.replaceState(null, '', '/volunteers'); void backend.auth.signedIn().then((yes) => setState(yes ? 'in' : 'out')); }} /></Phone>
         : state === 'out' ? <Phone><Navigate to="/" replace /><Login backend={backend} notice={notice} /></Phone>
-        : <AppProvider backend={backend} onRejected={rejected}><Screens /></AppProvider>}
+        : <AppProvider backend={backend} onRejected={rejected}><SafetyProvider><Screens /><Alarm /></SafetyProvider></AppProvider>}
     </BrowserRouter>
   );
 }
@@ -49,13 +54,19 @@ const Phone = ({ children }: { children: React.ReactNode }) => <div className="r
 
 const TABS = [['/', 'Home', House], ['/history', 'History', Clock3], ['/ranks', 'Ranks', Trophy], ['/profile', 'Profile', UserRound]] as const;
 
+/** An SOS reaches an administrator on every screen. */
+function Alarm() {
+  const { data } = useApp();
+  return data?.me.role === 'admin' ? <Suspense fallback={null}><EmergencyWatch /></Suspense> : null;
+}
+
 function Screens() {
   const { pathname } = useLocation();
   const { toastText, data } = useApp();
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
   if (pathname.startsWith('/admin')) return <Suspense fallback={<Skeleton className="m-6 h-96" />}><Admin /></Suspense>;
   // null = the database has no number for this volunteer yet
-  if (data?.me.role === 'volunteer' && data.me.phone === null) return <Phone><Details /></Phone>;
+  if (data?.me.role === 'volunteer' && data.me.phone === null && pathname !== '/help' && pathname !== '/sos') return <Phone><Details /></Phone>;
   const tab = TABS.some(([to]) => to === pathname);
   return (
     <Phone>
@@ -70,8 +81,11 @@ function Screens() {
         <Route path="/my-qr" element={<MyQr />} />
         <Route path="/success/:id" element={<Success />} />
         <Route path="/cash-recorded" element={<CashRecorded />} />
+        <Route path="/help" element={<Help />} />
+        <Route path="/sos" element={<SosStatus />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      {pathname !== '/sos' && <NearbyNotice />}
       {tab && (
         <nav aria-label="Main" className="fixed bottom-0 left-1/2 z-20 flex w-full max-w-[430px] -translate-x-1/2 rounded-t-[22px] border-t-[1.5px] border-line bg-paper px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
           {TABS.map(([to, label, Icon]) => (

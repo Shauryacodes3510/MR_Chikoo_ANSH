@@ -18,7 +18,7 @@ export function registerVolunteerRoutes(app: Express, getSupabase: () => any) {
 
   app.use('/api/volunteer', async (req: ExpressRequest, res: ExpressResponse) => {
     const headers = new Headers();
-    for (const name of ['authorization', 'x-razorpay-signature', 'x-razorpay-event-id']) {
+    for (const name of ['authorization', 'x-razorpay-signature', 'x-razorpay-event-id', 'x-volunteer-cron']) {
       const value = req.headers[name];
       if (typeof value === 'string') headers.set(name, value);
     }
@@ -36,6 +36,9 @@ export function serveVolunteerPage(app: Express, distPath: string) {
   app.get(/^\/volunteer\/?$/, (_req, res) => { res.redirect(302, '/volunteers'); });
   app.get(/^\/volunteers(\/[^.]*)?$/, (_req, res) => {
     res.setHeader('Cache-Control', 'no-cache');
+    // Shifts, nearby volunteers and SOS need the phone's location. Every other page of the site keeps it off.
+    const policy = String(res.getHeader('Permissions-Policy') ?? '');
+    res.setHeader('Permissions-Policy', policy.includes('geolocation=()') ? policy.replace('geolocation=()', 'geolocation=(self)') : 'geolocation=(self)');
     res.sendFile(path.join(distPath, 'volunteer', 'index.html'));
   });
 }

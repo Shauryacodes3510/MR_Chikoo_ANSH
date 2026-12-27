@@ -25,7 +25,9 @@ export interface Session {
 export interface Rank { rank: number; name: string; avatar_url: string | null; raised_paise: number; you: boolean }
 export interface Notice { id: string; kind: 'payment' | 'target' | 'achievement' | 'milestone' | 'announcement'; message: string; at: string; unread: boolean }
 
-export type LiveEvent = { type: 'totals'; raised_paise?: number } | { type: 'session' } | { type: 'notification' } | { type: 'connected' };
+export type LiveEvent = { type: 'totals'; raised_paise?: number } | { type: 'session' } | { type: 'notification' } | { type: 'connected' }
+  /** An emergency alert changed. */
+  | { type: 'sos' };
 
 export interface Backend {
   /** Database function as the signed-in volunteer. */
@@ -33,6 +35,8 @@ export interface Backend {
   /** Payment backend (/api/volunteer...). */
   api<T = any>(path: string, body?: unknown): Promise<T>;
   subscribe(cb: (e: LiveEvent) => void): () => void;
+  /** Administrators only: somebody's position changed. Carries no position. */
+  subscribeLocations(cb: () => void): () => void;
   auth: {
     signedIn(): Promise<boolean>;
     signIn(email: string, password: string): Promise<void>;
@@ -87,6 +91,10 @@ const TEXT: Record<string, string> = {
   already_counted: 'This payment is already counted.',
   not_yourself: 'You cannot deactivate your own account.',
   reason_needed: 'Please write a reason.',
+  age_needed: 'Please choose your age first.',
+  no_shift: 'Your shift has ended or sharing is off.',
+  not_nearby: 'This person is no longer nearby.',
+  alert_changed: 'This alert was already updated. Please look again.',
 };
 export const codeOf = (err: unknown) => (err instanceof AppError ? err.code : 'unknown');
 export const errorText = (err: unknown) => TEXT[codeOf(err)] || 'Something went wrong. Please try again.';

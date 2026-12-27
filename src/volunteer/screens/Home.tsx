@@ -4,13 +4,16 @@ import { Link } from 'react-router';
 import { useApp } from '../state';
 import type { Dashboard, Notice } from '../backend/types';
 import { inr, percent1, progress, timeOf, dayLabel } from '../lib/format';
+import { SosShortcut } from '../safety/Help';
+import { ShiftCard } from '../safety/ShiftCard';
+import { NearbySection } from '../safety/Nearby';
 import { Art, Avatar, Bar, EditTarget, Money, Page, Problem, Ring, Sheet, Skeleton, Sparkles, ViewSwitch, cx } from '../ui';
 
 export default function Home() {
   const { data, error, refresh, backend } = useApp();
   const [inbox, setInbox] = useState<Notice[] | null>(null);
   const [open, setOpen] = useState(false);
-  if (!data) return <Page nav>{error ? <Problem error={error} onRetry={refresh} /> : <Loading />}</Page>;
+  if (!data) return <Page nav>{error ? <><div className="flex justify-end"><SosShortcut /></div><Problem error={error} onRetry={refresh} /></> : <Loading />}</Page>;
 
   const { me, campaign, totals } = data;
   const first = me.name.split(' ')[0];
@@ -28,7 +31,8 @@ export default function Home() {
           <p className="text-[16px] leading-tight font-medium">Mr Chikoo Volunteers</p>
           <h1 className="truncate text-[28px] leading-[1.15] font-extrabold tracking-tight">Hi, {first}!</h1>
         </div>
-        <button type="button" onClick={showInbox} aria-label={data.unread ? `Notifications, ${data.unread} new` : 'Notifications'} className="relative -mr-2 grid size-12 place-items-center rounded-full active:bg-lav">
+        <SosShortcut />
+        <button type="button" onClick={showInbox} aria-label={data.unread ? `Notifications, ${data.unread} new` : 'Notifications'} className="relative -mr-2 -ml-3 grid size-12 place-items-center rounded-full active:bg-lav">
           <Bell className="size-[29px]" strokeWidth={2} />
           {data.unread > 0 && <span className="absolute top-[9px] right-[10px] size-3 rounded-full border-2 border-paper bg-brand" />}
         </button>
@@ -76,6 +80,9 @@ export default function Home() {
           <p className="text-[26px] leading-tight font-extrabold tracking-tight">{totals.count}</p>
         </div>
       </section>
+
+      <ShiftCard />
+      <NearbySection />
 
       <Sheet open={open} onClose={() => setOpen(false)} title="Notifications">
         {!inbox ? <Skeleton className="my-4 h-40" /> : inbox.length === 0 ? <p className="py-8 text-center font-medium text-soft">Nothing new yet.</p> : (
