@@ -799,7 +799,7 @@ export const MainLessonCompletionScreen: React.FC<MainLessonCompletionScreenProp
                 <div className="flex items-center gap-1.5">
                   <Sparkles size={18} className="text-indigo-500 fill-indigo-500/20" />
                   <span className="text-base sm:text-lg font-black text-[#202536] dark:text-white tabular-nums">
-                    +{earnedXp || earnedCookies}
+                    +{earnedXp ?? earnedCookies}
                   </span>
                 </div>
                 <span className="text-[10px] font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mt-0.5">

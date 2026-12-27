@@ -1,3 +1,4 @@
+import { XP_GRANTED_EVENT, isClaimForLesson, type XpGranted } from '../lib/xpCapNotice';
 import { useState, useEffect, useMemo, memo, useCallback, useRef } from 'react';
 import { motion, AnimatePresence, useReducedMotion, useAnimationControls, type Variants } from 'framer-motion';
 import { haptic } from '../lib/haptics';
@@ -376,6 +377,17 @@ export default function LessonSession({
     [adaptiveChallenges]
   );
   const [xpEarned, setXpEarned] = useState(0);
+  // XP the server really gave for this level (a daily/weekly cap can make it less than the level's XP).
+  const [grantedXp, setGrantedXp] = useState<number | null>(null);
+  useEffect(() => {
+    setGrantedXp(null);
+    const onGranted = (e: Event) => {
+      const { claimId, xp } = (e as CustomEvent<XpGranted>).detail;
+      if (isClaimForLesson(claimId, String(lesson.id))) setGrantedXp(xp);
+    };
+    window.addEventListener(XP_GRANTED_EVENT, onGranted);
+    return () => window.removeEventListener(XP_GRANTED_EVENT, onGranted);
+  }, [lesson.id]);
   const [correctCount, setCorrectCount] = useState(0);
   const [attempts, setAttempts] = useState<{ [index: number]: number }>({});
   const [sessionStreak, setSessionStreak] = useState(0);
@@ -2101,7 +2113,7 @@ export default function LessonSession({
         correctCount={correctCount}
         totalQuestions={totalQuestionCount}
         earnedCookies={displayCookies || Number(lesson.xpReward || (lesson as any).xp_reward || 100)}
-        earnedXp={Number(lesson.xpReward || (lesson as any).xp_reward || 100)}
+        earnedXp={grantedXp ?? Number(lesson.xpReward || (lesson as any).xp_reward || 100)}
         streak={maxSessionStreak || 1}
         requiredAccuracy={adminSkipped ? 0 : PASS_ACCURACY}
         userRating={userRating}

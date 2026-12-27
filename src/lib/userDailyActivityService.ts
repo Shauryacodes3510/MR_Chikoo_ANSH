@@ -45,7 +45,6 @@ export async function recordUserDailyActivity(deltas: {
   battlesWonDelta?: number;
   questsDelta?: number;
   cookiesDelta?: number;
-  xpDelta?: number;
   timeSpentDelta?: number;
   activityDate?: string; // YYYY-MM-DD
   userId?: string;
@@ -76,7 +75,6 @@ export async function recordUserDailyActivity(deltas: {
       p_battles_won_delta: deltas.battlesWonDelta ?? 0,
       p_quests_delta: deltas.questsDelta ?? 0,
       p_cookies_delta: deltas.cookiesDelta ?? 0,
-      p_xp_delta: deltas.xpDelta ?? 0,
       p_time_spent_delta: deltas.timeSpentDelta ?? 0,
       // The RPC takes the user from auth.uid(); it has no p_user_id parameter. Sending one made
       // PostgREST reject every call, and the fallback below never wrote battles, so the arena
@@ -110,7 +108,6 @@ async function fallbackUpsertDailyActivity(userId: string, deltas: {
   battlesPlayedDelta?: number;
   battlesWonDelta?: number;
   cookiesDelta?: number;
-  xpDelta?: number;
   activityDate?: string;
 }): Promise<UserDailyActivityRecord | null> {
   if (!supabase) return null;
@@ -128,7 +125,7 @@ async function fallbackUpsertDailyActivity(userId: string, deltas: {
     const newLessons = (existing?.lessons_completed || 0) + (deltas.lessonsDelta || 0);
     const newChallenges = (existing?.challenges_completed || 0) + (deltas.challengesDelta || 0);
     const newCookies = (existing?.cookies_earned || 0) + (deltas.cookiesDelta || 0);
-    const newXp = (existing?.xp_earned || 0) + (deltas.xpDelta || 0);
+    // xp_earned is written by the server when it grants XP (trigger on reward_claims).
     const newBattles = (existing?.battles_played || 0) + (deltas.battlesPlayedDelta || 0);
     const newWins = (existing?.battles_won || 0) + (deltas.battlesWonDelta || 0);
 
@@ -140,7 +137,6 @@ async function fallbackUpsertDailyActivity(userId: string, deltas: {
         lessons_completed: Math.max(0, newLessons),
         challenges_completed: Math.max(0, newChallenges),
         cookies_earned: Math.max(0, newCookies),
-        xp_earned: Math.max(0, newXp),
         battles_played: Math.max(0, newBattles),
         battles_won: Math.max(0, newWins),
         streak_counted: true,

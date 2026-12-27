@@ -479,7 +479,6 @@ class ProgressService {
         await recordUserDailyActivity({
           lessonsDelta: 1,
           cookiesDelta: practiceCookies,
-          xpDelta: practiceXp,
           userId: current.id
         });
       } catch (_) {}
@@ -578,7 +577,6 @@ class ProgressService {
     await recordUserDailyActivity({
       lessonsDelta: 1,
       cookiesDelta: cookiesReward,
-      xpDelta: finalXpReward,
       userId: current.id
     });
 
@@ -694,7 +692,6 @@ class ProgressService {
     await recordUserDailyActivity({
       challengesDelta: 1,
       cookiesDelta: cookiesReward,
-      xpDelta: effectiveXp,
       userId: current.id
     });
 
@@ -765,7 +762,6 @@ class ProgressService {
       battlesPlayedDelta: 1,
       battlesWonDelta: 1,
       cookiesDelta: cookiesEarned,
-      xpDelta: effectiveXp,
       userId: current.id
     });
 

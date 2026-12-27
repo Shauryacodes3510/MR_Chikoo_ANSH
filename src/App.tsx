@@ -146,6 +146,10 @@ import homeIcon from '@/home_icon.webp';
 import practiceIcon from '@/practice_icon.webp';
 import questIcon from '@/Quest.webp';
 import ranksIcon from '@/leaderboard_icon.webp';
+import XpCapNotice from './components/XpCapNotice';
+import DailyLessonLimitModal from './components/DailyLessonLimitModal';
+import { countsAsNewLesson, isDailyLessonLimitReached } from './lib/dailyLessonLimit';
+import { XP_GRANTED_EVENT, isClaimForLesson, type XpGranted } from './lib/xpCapNotice';
 import rewardsIcon from '@/chest1.webp';
 import avatarIcon from '@/avatar.webp';
 import { getActiveLessonIdx } from './lib/lessonProgress';
@@ -697,6 +701,10 @@ function AppContent() {
     }
   }, [activeLesson]);
 
+  // Daily limit on new lessons. App admins skip it so they can test.
+  const lessonGateRef = useRef<{ completed: string[]; bypass: boolean }>({ completed: [], bypass: false });
+  const lessonLimitCheckRef = useRef(false);
+  const [showLessonLimitModal, setShowLessonLimitModal] = useState(false);
   const openLessonWithPreload = useCallback((lesson: Lesson | null) => {
     if (!lesson) {
       console.log("[openLessonWithPreload] Resetting active/loading lesson to null");
@@ -705,7 +713,17 @@ function AppContent() {
       return;
     }
     console.log(`[openLessonWithPreload] Initiating lesson load: ID="${lesson.id}", Title="${lesson.title}", ChallengesCount=${lesson.challenges?.length || 0}`);
-    setLoadingLesson(lesson);
+    const { completed, bypass } = lessonGateRef.current;
+    if (bypass || !countsAsNewLesson(lesson, completed)) {
+      setLoadingLesson(lesson);
+      return;
+    }
+    if (lessonLimitCheckRef.current) return;
+    lessonLimitCheckRef.current = true;
+    isDailyLessonLimitReached().then((reached) => {
+      if (reached) setShowLessonLimitModal(true);
+      else setLoadingLesson(lesson);
+    }).finally(() => { lessonLimitCheckRef.current = false; });
   }, []);
   const [adventureLauncher, setAdventureLauncher] = useState<{
     type: 'challenge' | 'treasure' | 'guardian';
@@ -776,6 +794,16 @@ function AppContent() {
   }, [triggerXpCollect]);
   // Cookies / weekly XP granted by a lesson's auto-save; they fly into the HUD when the kid taps Continue.
   const pendingLessonCookiesRef = useRef<{ attemptKey: string; amount: number; xpAmount: number } | null>(null);
+  // Fly only the XP the server really gave (the daily/weekly cap can trim it).
+  useEffect(() => {
+    const onGranted = (e: Event) => {
+      const { claimId, xp: granted } = (e as CustomEvent<XpGranted>).detail;
+      const pending = pendingLessonCookiesRef.current;
+      if (pending && isClaimForLesson(claimId, pending.attemptKey.replace(/_\d+$/, ''))) pending.xpAmount = granted;
+    };
+    window.addEventListener(XP_GRANTED_EVENT, onGranted);
+    return () => window.removeEventListener(XP_GRANTED_EVENT, onGranted);
+  }, []);
 
   // Daily streak celebration: queued when the streak goes up after a lesson, played once the
   // kid is back on the home screen (after the lesson completion flow).
@@ -847,6 +875,7 @@ function AppContent() {
 
   // App admins (fixed email list or profiles.is_admin) can open every world, unit and lesson.
   const canBypassLocks = isDbAdmin || isAppAdminEmail(sessionUser);
+  lessonGateRef.current = { completed: completedLessons, bypass: canBypassLocks };
   // Worlds still being built have status 'draft' in the DB: only app admins see them.
   // (The DB's RLS also hides draft worlds from non-admin accounts.)
   const visibleWorlds = useMemo<World[]>(
@@ -4626,6 +4655,7 @@ function AppContent() {
 
         {/* PWA 1-Tap Install Banner for Android / Desktop / Safari */}
         <PWAInstallPrompt />
+        <XpCapNotice />
 
         {/* Post-Signup Fullscreen Chikoo Cinematic Moment */}
         <AnimatePresence>
@@ -4728,6 +4758,15 @@ function AppContent() {
               </Suspense>
             </motion.div>
           </motion.div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {showLessonLimitModal && (
+          <DailyLessonLimitModal
+            onClose={() => setShowLessonLimitModal(false)}
+            onPractice={() => { setShowLessonLimitModal(false); setView('practice'); }}
+          />
         )}
       </AnimatePresence>
 
