@@ -10,6 +10,7 @@ import { useTranslation } from '../../../lib/translation/TranslationContext';
 import GoalPicture from '../board/GoalPicture';
 import Keepsakes from '../components/Keepsakes';
 import { MyAvatar } from '../components/PageHead';
+import { TitleGarland } from '../winter/Winter';
 import Wishlist from '../components/Wishlist';
 import { PlannerDialog, canOfferPlan } from '../components/OfferSheet';
 import { BTN_MAIN, BTN_SOFT, Bar, FOCUS, GREEN_TEXT, PURPLE_TEXT, formatDay } from '../components/Roadmap';
@@ -464,7 +465,7 @@ export default function Me() {
     <div className="space-y-4 font-sans">
       <header>
         <div className="flex items-center justify-between">
-          <h1 className="text-[28px] font-display font-black tracking-tight leading-tight">{t('Me')}</h1>
+          <h1 className="text-[28px] font-display font-black tracking-tight leading-tight">{t('Me')}<TitleGarland /></h1>
           <button type="button" aria-label={t('Settings')} onClick={() => { soundManager.play('click'); setSettings(true); }} className={`w-11 h-11 -mr-2 rounded-full flex items-center justify-center cursor-pointer active:scale-90 transition ${PURPLE_TEXT} ${FOCUS}`}><SettingsIcon size={27} aria-hidden /></button>
         </div>
         <div className="mt-2 flex items-center gap-4">

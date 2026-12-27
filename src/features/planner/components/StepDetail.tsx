@@ -7,6 +7,7 @@ import { soundManager } from '../../../lib/sounds';
 import { useTranslation } from '../../../lib/translation/TranslationContext';
 import { usePlanner, usePlannerBack } from '../lib/PlannerContext';
 import type { PlannerRoadmap, RoadmapPart } from '../plannerTypes';
+import { Ornament } from '../winter/Winter';
 import { PageTop } from './Focus';
 import { ChunkyButton } from './PlannerTabs';
 import { Bar, FOCUS, PURPLE_TEXT, goalShortName } from './Roadmap';
@@ -132,6 +133,7 @@ export default function StepDetail({ roadmap, stepId, partId, onBack }: { roadma
           />
         ))}
       </ul>
+      <Ornament name="present" width={62} className="self-end mr-3" />
 
       {canStart ? (
         <ChunkyButton busy={addingMore} className={`mt-auto ${STICKY_BUTTON}`} style={STICKY_PLACE} onClick={() => void startTask(goal.id, picked?.id)}>

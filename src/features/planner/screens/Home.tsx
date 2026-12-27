@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useReducedMotion } from 'framer-motion';
-import { ChevronRight, Clock, Flame, Plus, RotateCcw, Sparkles, Users, Video } from 'lucide-react';
+import { ArrowRight, ChevronRight, Clock, Flame, Plus, RotateCcw, Sparkles, Users, Video } from 'lucide-react';
 import { FriendAvatar } from '../../../components/profile/FriendsPage';
 import { CARD, MUTED } from '../../../components/profile/ProfileUi';
 import { REWARDS_ENABLED } from '../../../lib/features';
 import { haptic } from '../../../lib/haptics';
+import { HOLIDAY_THEME } from '../../../lib/holiday';
 import { isLearnHostWeb } from '../../../lib/mainSite';
 import { soundManager } from '../../../lib/sounds';
 import { useTranslation } from '../../../lib/translation/TranslationContext';
@@ -18,6 +19,7 @@ import { ChunkyButton } from '../components/PlannerTabs';
 import { plannerApi } from '../lib/api';
 import { canBuyPlannerHere } from '../lib/payment';
 import { usePlanner } from '../lib/PlannerContext';
+import { Ornament, SantaGift } from '../winter/Winter';
 import { FREE_WEEKLY_TASKS, MAX_TASKS_WITH_EXTRA, type GroupMember, type PlannerTask } from '../plannerTypes';
 
 const LOCALES: Record<string, string> = { hi: 'hi-IN', mr: 'mr-IN' };
@@ -116,6 +118,27 @@ function StreakCard({ doneToday }: { doneToday: boolean }) {
   );
 }
 
+/** Winter Home: the greeting and the streak over Santa Chikoo, who opens a gift. */
+function WinterHero({ greeting }: { greeting: string }) {
+  const { t } = useTranslation();
+  const { home: { streak } } = usePlanner();
+  return (
+    <header className={`winter-hero ${greeting.length > 14 ? 'is-long' : ''}`}>
+      <SantaGift />
+      <div className="winter-hero-words">
+        <div className="min-w-0 text-white">
+          <p className="font-display font-black text-[13px] leading-tight tracking-wide uppercase">{t('My 2027')}</p>
+          <h1 className={`font-display font-black tracking-tight leading-[1.1] line-clamp-2 break-words ${greeting.length > 14 ? 'text-[23px]' : 'text-[28px]'}`}>{greeting}</h1>
+        </div>
+        <p className="winter-streak shrink-0 min-h-[36px] rounded-full pl-2 pr-3 flex items-center gap-1 text-white font-display font-extrabold text-[14px]">
+          <Flame size={20} className="fill-[#FBBF24] text-[#F97316]" aria-hidden />
+          <span className="text-[19px] font-black text-amber-400 tabular-nums">{streak}</span> {t('day streak')}
+        </p>
+      </div>
+    </header>
+  );
+}
+
 /** For free users near or past the end of the free week, while the plan is on sale. */
 function FreeWeekNote() {
   const { t } = useTranslation();
@@ -168,11 +191,12 @@ export function PlanningCard() {
 }
 
 /** The one thing to do now. */
-function NowCard({ task, done, total }: { task: PlannerTask; done: number; total: number }) {
+function NowCard({ task, done, total, children }: { task: PlannerTask; done: number; total: number; children?: ReactNode }) {
   const { t } = useTranslation();
   const { openTask } = usePlanner();
   return (
-    <section className={`${CARD} !rounded-[28px] p-5`}>
+    <section className={`${CARD} !rounded-[28px] p-5 ${HOLIDAY_THEME ? 'winter-task !pb-1.5' : ''}`}>
+      {HOLIDAY_THEME && <><span aria-hidden className="winter-task-snow" /><span aria-hidden className="winter-task-snow" /></>}
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="font-display font-black text-[18px] text-[#7A28D3] dark:text-purple-300">{t("Today's task")}</h2>
         <span className={`shrink-0 text-[14px] font-bold tabular-nums ${MUTED}`}>{t('{done} of {total} done', { done, total })}</span>
@@ -183,7 +207,8 @@ function NowCard({ task, done, total }: { task: PlannerTask; done: number; total
         <Clock size={18} className="shrink-0" aria-hidden /> <span className="shrink-0">{t('{count} min', { count: task.minutes })}</span>
         <span className="min-w-0 truncate">· {task.goalTitle}</span>
       </p>
-      <ChunkyButton className={`${BIG} mt-4 mb-1`} onClick={() => openTask(task.id)}>{t('Start now')}</ChunkyButton>
+      <ChunkyButton className={`${BIG} mt-4 mb-1`} onClick={() => openTask(task.id)}>{t('Start now')}{HOLIDAY_THEME && <ArrowRight size={21} strokeWidth={3} aria-hidden />}</ChunkyButton>
+      {children}
     </section>
   );
 }
@@ -250,10 +275,10 @@ function BoardStrip() {
   const name = safeFirstName(home.firstName);
   const tile = `min-w-0 rounded-2xl p-1.5 flex flex-col text-center cursor-pointer active:scale-[0.97] transition ${RING}`;
   return (
-    <div className="rounded-[24px] bg-[#DCCBFA] dark:bg-[#35214F] p-3">
-      <button type="button" onClick={openBoard} className={`w-full min-h-[44px] px-1 pb-1 text-left font-display font-black text-[18px] leading-snug break-words cursor-pointer rounded-xl ${RING}`}>
+    <div className="rounded-[24px] bg-[#DCCBFA] dark:bg-[#35214F] p-3 winter-board">
+      {!HOLIDAY_THEME && <button type="button" onClick={openBoard} className={`w-full min-h-[44px] px-1 pb-1 text-left font-display font-black text-[18px] leading-snug break-words cursor-pointer rounded-xl ${RING}`}>
         {name ? t("{name}'s dreams", { name }) : t('My dreams')} {home.boardWord || '2027'}
-      </button>
+      </button>}
       <div className="grid grid-cols-3 gap-2">
         {(free ? boardGoals.slice(0, 2) : boardGoals).map((g) => (
           <button
@@ -261,7 +286,7 @@ function BoardStrip() {
             type="button"
             onClick={() => openGoal(g.id)}
             aria-label={`${g.title}. ${t('{count}% of this dream is done', { count: Math.round(g.level * 100) })}`}
-            className={`${tile} bg-white dark:bg-[#242424] ${riseGoalId === g.id ? 'ring-4 ring-[#F59E0B]' : ''}`}
+            className={`${tile} winter-tile bg-white dark:bg-[#242424] ${riseGoalId === g.id ? 'ring-4 ring-[#F59E0B]' : ''}`}
           >
             <FitPicture type={g.type} title={g.title} level={g.level} photoUrl={g.photoUrl} />
             <span className="flex-1 w-full px-0.5 py-1.5 flex items-center justify-center font-display font-extrabold text-[13px] leading-tight"><span className="line-clamp-2 break-words min-w-0">{g.title}</span></span>
@@ -421,7 +446,7 @@ function Rewards() {
   const label = 'mt-2 block text-[12.5px] font-bold leading-tight break-words';
   return (
     <section className={SECTION}>
-      <h2 className={HEADING}>{t('Rewards')}</h2>
+      <h2 className={`${HEADING} flex items-center gap-2`}>{t('Rewards')}<Ornament name="present" width={26} /></h2>
       <ul className="mt-3 grid grid-cols-4 gap-1.5 text-center">
         <li>
           <span aria-hidden className="h-[52px] flex items-center justify-center"><Video size={42} strokeWidth={2} className="fill-[#C9A7F7] text-[#8B35E8]" /></span>
@@ -462,25 +487,31 @@ export default function Home() {
     if (riseGoalId) board.current?.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
   }, [riseGoalId, reduced]);
 
+  const greeting = home.firstName
+    ? home.welcomeBack
+      ? t('Welcome back, {name}!', { name: home.firstName })
+      : t('Hi, {name}!', { name: home.firstName })
+    : home.welcomeBack ? t('Welcome back!') : t('Hi there!');
+  const leftRow = left > 0 && <Row onClick={() => goTab('today')}>{left === 1 ? t('1 task left today') : t('{count} tasks left today', { count: left })}</Row>;
+
   return (
     <div className="space-y-5">
-      <h1 className="pt-1 truncate text-[30px] font-display font-black tracking-tight">
-        {home.firstName
-          ? home.welcomeBack
-            ? t('Welcome back, {name}!', { name: home.firstName })
-            : t('Hi, {name}!', { name: home.firstName })
-          : home.welcomeBack ? t('Welcome back!') : t('Hi there!')}
-      </h1>
-      <StreakCard doneToday={doneCount > 0} />
+      {HOLIDAY_THEME ? <WinterHero greeting={greeting} /> : (
+        <>
+          <h1 className="pt-1 truncate text-[30px] font-display font-black tracking-tight">{greeting}</h1>
+          <StreakCard doneToday={doneCount > 0} />
+        </>
+      )}
 
       {(planning || planFailed) && <PlanningCard />}
       <DeadlineOver />
 
       <div>
-        {now ? <NowCard task={now} done={doneCount} total={tasks.length} />
+        {now ? <NowCard task={now} done={doneCount} total={tasks.length}>{HOLIDAY_THEME && leftRow && <div className="mt-3 border-t border-white/20 [&>button]:border-b-0">{leftRow}</div>}</NowCard>
           : tasks.length > 0 ? <AllDoneCard canMore={doneCount < MAX_TASKS_WITH_EXTRA} />
             : !planning && !planFailed && <RestCard />}
-        {left > 0 && <div className="mt-2"><Row onClick={() => goTab('today')}>{left === 1 ? t('1 task left today') : t('{count} tasks left today', { count: left })}</Row></div>}
+        {!HOLIDAY_THEME && leftRow && <div className="mt-2">{leftRow}</div>}
+        {HOLIDAY_THEME && home.welcomeBack && !doneCount && <p className={`mt-3 text-center text-[14px] font-semibold leading-snug ${MUTED}`}>{t('Good to see you. One small task today, that is all.')}</p>}
       </div>
 
       {boardGoals.length > 0 && (

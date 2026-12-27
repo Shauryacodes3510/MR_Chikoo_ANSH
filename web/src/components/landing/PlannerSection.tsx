@@ -1,5 +1,7 @@
+import { HOLIDAY_THEME } from "@/lib/holiday";
 import CtaButton from "./CtaButton";
 import HeadingAccent from "./HeadingAccent";
+import { SnowEdge, winterArt } from "./winter/Decor";
 
 const STEPS = [
   { title: "Pick your goal", text: "Studies, startup, travel, your dream job, or any dream of your own." },
@@ -10,7 +12,8 @@ const STEPS = [
 /** Mr.Chikoo Planner: what it does. Free for everyone. */
 export default function PlannerSection() {
   return (
-    <section id="planner" aria-labelledby="planner-heading" className="scroll-mt-14 bg-[#F5F0FF] font-rounded text-[#0B153D] md:scroll-mt-20">
+    <section id="planner" aria-labelledby="planner-heading" className="relative scroll-mt-14 bg-[#F5F0FF] font-rounded text-[#0B153D] md:scroll-mt-20">
+      <SnowEdge color="#F5F0FF" className="bottom-[calc(100%-1px)] !h-[clamp(14px,3vw,34px)]" />
       <div className="mx-auto max-w-[480px] px-5 py-8 md:max-w-[1040px] md:px-6 md:py-14 lg:px-8">
         <div className="flex items-end justify-between gap-3 md:justify-center md:gap-6">
           <div className="min-w-0 pb-2 md:text-center">
@@ -24,7 +27,7 @@ export default function PlannerSection() {
             <p className="mt-1.5 text-[14px] font-medium leading-snug text-[#475569] md:text-[17px]">One goal. Small daily tasks. A board that shows how far you have come.</p>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element -- small, already optimised WebP */}
-          <img src="/landing/practice/chikoo-thumbs-up.webp" alt="" width={340} height={452} loading="lazy" className="h-auto w-[84px] shrink-0 md:w-[104px]" />
+          <img src={HOLIDAY_THEME ? winterArt("chikoo-journal") : "/landing/practice/chikoo-thumbs-up.webp"} alt="" width={HOLIDAY_THEME ? 430 : 340} height={HOLIDAY_THEME ? 480 : 452} loading="lazy" className={`h-auto shrink-0 ${HOLIDAY_THEME ? "w-[112px] md:w-[150px]" : "w-[84px] md:w-[104px]"}`} />
         </div>
 
         <ol className="grid gap-3 md:grid-cols-3 md:gap-4">

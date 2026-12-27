@@ -10,6 +10,7 @@ import { usePlanner } from '../lib/PlannerContext';
 import { playMoment } from '../lib/plannerSounds';
 import { CARE_MESSAGE } from '../lib/textChecks';
 import { LETTER_MAX, LETTER_OPENS, WIN_MAX, type PlannerKeepsakes, type PlannerWin } from '../plannerTypes';
+import { Ornament } from '../winter/Winter';
 import { PlannerDialog } from './OfferSheet';
 import { BTN_MAIN, BTN_SOFT, FOCUS, PURPLE_TEXT, formatDay } from './Roadmap';
 
@@ -335,6 +336,7 @@ export default function Keepsakes() {
         : !data ? <div className={`${CARD} h-48 ${isPerfLite() ? '' : 'animate-pulse'}`} aria-hidden />
           : <><WinsJar first={data.wins} /><Letter first={data.letter} /></>}
       <p className={`px-2 flex items-center gap-2.5 text-[14px] font-semibold ${MUTED}`}><Lock size={18} className="shrink-0" aria-hidden /> {t('Only you can see these entries.')}</p>
+      <Ornament name="snowman" width={92} className="ml-auto mr-4" />
       {data && <YearDots days={data.yearDays} />}
     </div>
   );

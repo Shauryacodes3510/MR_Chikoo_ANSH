@@ -10,6 +10,7 @@ import { ChunkyButton } from '../components/PlannerTabs';
 import { formatDay } from '../components/Roadmap';
 import { usePlanner } from '../lib/PlannerContext';
 import { MAX_TASKS_WITH_EXTRA, type PlannerTask } from '../plannerTypes';
+import { TitleGarland } from '../winter/Winter';
 import { AllDoneCard, PlanningCard, RING, RestCard } from './Home';
 
 /** One task inside an open dream. A tap picks it for Start now, a finished one can be taken back. */
@@ -138,7 +139,7 @@ export default function Today() {
   return (
     <div className="space-y-5">
       <header>
-        <h1 className="text-[28px] font-display font-black tracking-tight leading-tight">{t('Today')}</h1>
+        <h1 className="text-[28px] font-display font-black tracking-tight leading-tight">{t('Today')}<TitleGarland /></h1>
         <p className={`text-[14.5px] font-semibold ${MUTED}`}>{formatDay(home.today, language, { weekday: 'short', day: 'numeric', month: 'short' })}</p>
         {total > 0 && (
           <>
@@ -156,7 +157,7 @@ export default function Today() {
       {total === 0 && !planning && !planFailed && <RestCard />}
 
       {total > 0 && (
-        <ul className="space-y-3">
+        <ul className="space-y-3 winter-cap">
           {goalIds.map((id) => (
             <DreamCard
               key={id}

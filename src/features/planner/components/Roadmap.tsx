@@ -9,7 +9,7 @@ export type TFn = ReturnType<typeof useTranslation>['t'];
 
 export const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B35E8]';
 /** Chunky main button with a solid bottom edge. */
-export const BTN_MAIN = `min-h-[48px] w-full px-5 py-3 rounded-2xl bg-[#8B35E8] text-white font-display font-black text-[15px] shadow-[0_4px_0_#6420ae] active:translate-y-1 active:shadow-none transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed ${FOCUS}`;
+export const BTN_MAIN = `pl-chunky min-h-[48px] w-full px-5 py-3 rounded-2xl bg-[#8B35E8] text-white font-display font-black text-[15px] shadow-[0_4px_0_#6420ae] active:translate-y-1 active:shadow-none transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed ${FOCUS}`;
 export const BTN_SOFT = `min-h-[48px] w-full px-5 py-3 rounded-2xl bg-white dark:bg-[#303030] border border-[#E8ECF3] dark:border-slate-700 text-[#172033] dark:text-white font-display font-black text-[15px] shadow-[0_4px_0_#dfe4ee] dark:shadow-[0_4px_0_#111111] active:translate-y-1 active:shadow-none transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed ${FOCUS}`;
 export const PURPLE_TEXT = 'text-[#7A28D3] dark:text-[#C79BFA]';
 export const GREEN_TEXT = 'text-[#047857] dark:text-[#34d399]';

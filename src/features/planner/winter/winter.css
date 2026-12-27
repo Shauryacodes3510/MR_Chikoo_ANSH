@@ -1,0 +1,181 @@
+/*
+ * Christmas and New Year 2027 look of the planner. Every rule needs the .winter class, which PlannerApp only sets
+ * while HOLIDAY_THEME (src/lib/holiday.ts) is on. The page is the app's own dark mode, colours included: the rules
+ * below only add the snow, Santa Chikoo and small ornaments. Not in a @layer on purpose, so they win over Tailwind's utilities.
+ */
+
+.winter {
+  color-scheme: dark;
+  /* The greys of html.dark (src/index.css), for students whose app is in light mode. */
+  --color-slate-300: #e5e5e5;
+  --color-slate-400: #c4c4c4;
+  --color-slate-500: #9b9b9b;
+  --color-slate-600: #5a5a5a;
+  --color-slate-700: #3b3b3b;
+  --color-slate-800: #2b2b2b;
+  --color-slate-900: #212121;
+}
+
+/* html.perf-lite lays a white tint over glass while the app itself is in light mode. */
+html.perf-lite .winter.winter [class*='backdrop-blur'][class*='dark:bg-'][class] { background-image: none !important; }
+
+/* The tab bar in the same black as the page. */
+.winter nav[class*='backdrop-blur'] { background-color: rgba(36, 36, 36, 0.96); }
+
+/* The first questions stand on the planner's own background, with its snow. */
+.winter .winter-clear { background: none; }
+
+/* The purple focus ring needs a lighter tone on the dark page. */
+.winter :focus-visible { --tw-ring-color: #d3b1ff; }
+
+/* ── Snow ─────────────────────────────────────────────────────────────── */
+
+.winter-snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.winter-snow::before,
+.winter-snow::after {
+  content: '';
+  position: absolute;
+  inset: -100% -4% 0;
+  background: url('/winter/far.webp') repeat;
+  background-size: auto 50%;
+  opacity: 0.6;
+  animation: winter-fall 30s linear infinite;
+}
+.winter-snow::after { background-image: url('/winter/near.webp'); animation-duration: 18s; animation-delay: -8s; opacity: 0.6; }
+.winter-snow.is-light::after { content: none; }
+.winter-snow.is-paused::before,
+.winter-snow.is-paused::after { animation-play-state: paused; }
+@keyframes winter-fall {
+  50% { transform: translate3d(2%, 25%, 0); }
+  100% { transform: translate3d(0, 50%, 0); }
+}
+
+/* Snow on top edges: always above the words. */
+@layer components {
+  .winter .pl-chunky:not(:disabled) { position: relative; }
+}
+.winter .pl-chunky:not(:disabled)::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: -6px;
+  width: min(34%, 130px);
+  height: 9px;
+  background: url('/winter/button-cap.webp') center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.winter .winter-cap { position: relative; }
+.winter .winter-cap::before {
+  content: '';
+  position: absolute;
+  left: 18px;
+  top: -6px;
+  z-index: 1;
+  width: 124px;
+  height: 9px;
+  background: url('/winter/card-cap.webp') center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+/* ── Home ─────────────────────────────────────────────────────────────── */
+
+.winter-hero { margin: calc(-1 * (env(safe-area-inset-top, 0px) + 16px)) -16px -10px; padding-top: env(safe-area-inset-top, 0px); position: relative; }
+/* A long greeting takes two lines: he moves down a little. */
+.winter-hero.is-long .santa-gift { margin-top: 26px; }
+.winter-hero-words { position: absolute; left: 20px; right: 16px; top: calc(env(safe-area-inset-top, 0px) + 14px); display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.winter-streak { background: #2c2c2c; }
+
+.winter .winter-task { position: relative; }
+.winter-task-snow { position: absolute; top: -9px; width: 104px; height: 21px; background: url('/winter/button-cap.webp') center / 100% 100% no-repeat; pointer-events: none; }
+.winter-task-snow:first-child { left: -5px; transform: rotate(-9deg); }
+.winter-task-snow:nth-child(2) { right: -5px; transform: scaleX(-1) rotate(-9deg); }
+.winter .winter-task .pl-chunky::before { content: none; }
+
+.winter .winter-board { background: none; padding: 0; }
+
+/* ── The gift. Percentages of a 941 x 634 frame. ────────────────────── */
+
+.santa-gift {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 941 / 634;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+.santa-gift img { position: absolute; height: auto; max-width: none; }
+.sg-head { position: absolute; inset: 0; }
+.sg-single { left: 50%; bottom: 0; height: 74% !important; transform: translateX(-50%); }
+
+.sg-body { left: 21.25%; top: 62.3%; width: 47.82%; }
+.sg-fw1 { left: 45%; top: 4%; width: 11%; opacity: 0.6; }
+.sg-fw2 { left: 82%; top: 25%; width: 13%; opacity: 0.7; }
+.sg-arm { left: 65.89%; top: 66.25%; width: 16.47%; transform-origin: 12.9% 81%; }
+.sg-glow { left: 39.5%; top: 63%; width: 34%; height: 28% !important; }
+.sg-head { transform: rotate(-1.5deg); transform-origin: 36.24% 62.6%; }
+.sg-face { left: 9.56%; top: 22.08%; width: 48.88%; }
+.sg-down, .sg-blink { left: 32.94%; top: 37.07%; width: 20.72%; opacity: 0; }
+.sg-sparks { left: 52.5%; top: 39%; width: 16%; }
+.sg-atom { left: 57.5%; top: 25%; width: 14.5%; }
+.sg-lid { left: 45.06%; top: 64.67%; width: 24.65%; transform-origin: 46.55% 37.5%; transform: translate(88.8%, -78.3%) rotate(62deg); }
+
+/* No end frame is given anywhere: every part ends on the still picture above. */
+.is-playing .sg-head { animation: sg-head 8s ease-in-out; }
+.is-playing .sg-down { animation: sg-down 8s linear; }
+.is-playing .sg-blink { animation: sg-blink 8s linear; }
+.is-playing .sg-lid { animation: sg-lid 8s ease-in-out; }
+.is-playing .sg-arm { animation: sg-arm 8s ease-in-out; }
+.is-playing .sg-glow { animation: sg-glow 8s ease-out; }
+.is-playing .sg-sparks { animation: sg-sparks 8s ease-out; }
+.is-playing .sg-atom { animation: sg-atom 8s ease-in-out; }
+.is-playing .sg-fw1 { animation: sg-firework 8s ease-out; }
+.is-playing .sg-fw2 { animation: sg-firework 8s ease-out; animation-delay: 0.9s; animation-fill-mode: backwards; }
+
+@keyframes sg-head {
+  0% { transform: rotate(4.5deg); }
+  12% { transform: rotate(6deg); }
+  20% { transform: rotate(4.5deg); }
+  28% { transform: rotate(2.5deg); }
+  40% { transform: rotate(-0.5deg); }
+  54% { transform: rotate(-2.6deg); }
+  70% { transform: rotate(-0.8deg); }
+  86% { transform: rotate(-2.2deg); }
+}
+@keyframes sg-down { 0%, 34% { opacity: 1; } 34.1% { opacity: 0; } }
+@keyframes sg-blink {
+  0%, 5.9% { opacity: 0; } 6%, 7.8% { opacity: 1; } 7.9%, 19.9% { opacity: 0; } 20%, 21.8% { opacity: 1; }
+  21.9%, 32.9% { opacity: 0; } 33%, 35% { opacity: 1; } 35.1%, 63.9% { opacity: 0; } 64%, 65.8% { opacity: 1; } 65.9% { opacity: 0; }
+}
+@keyframes sg-lid {
+  0%, 18% { transform: translate(0, 0) rotate(0); }
+  21% { transform: translate(0, -33%) rotate(3deg); }
+  25% { transform: translate(28%, -78%) rotate(22deg); }
+  29% { transform: translate(60%, -82%) rotate(46deg); }
+  34% { transform: translate(90%, -82%) rotate(65deg); }
+  38% { transform: translate(88.8%, -78.3%) rotate(62deg); }
+}
+@keyframes sg-arm {
+  0%, 19% { opacity: 0; transform: rotate(-62deg) scale(0.4); }
+  21% { opacity: 1; transform: rotate(-58deg) scale(0.55); }
+  25% { transform: rotate(-42deg) scale(0.82); }
+  29% { transform: rotate(-20deg) scale(0.9); }
+  34% { transform: rotate(1deg) scale(1.01); }
+  38% { transform: none; }
+}
+@keyframes sg-glow { 0%, 20% { opacity: 0; } 34% { opacity: 1; } 60% { opacity: 0.85; } }
+@keyframes sg-sparks { 0%, 27% { opacity: 0; transform: translateY(38%) scale(0.5); } 46% { opacity: 1; transform: none; } }
+@keyframes sg-atom {
+  0%, 27% { opacity: 0; transform: translate(-45%, 185%) scale(0.12); }
+  32% { opacity: 1; }
+  46% { transform: translate(0, 0) scale(1); }
+  60% { transform: translate(0, -5%) scale(1.03); }
+  76% { transform: translate(0, 3%) scale(1); }
+}
+@keyframes sg-firework { 0%, 38% { opacity: 0; transform: scale(0.2); } 47% { opacity: 1; transform: scale(1.05); } }
+
+html.perf-reduced .winter-snow::before,
+html.perf-reduced .winter-snow::after,
+html.perf-reduced .santa-gift * { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .winter-snow::before, .winter-snow::after, .santa-gift * { animation: none !important; }
+}

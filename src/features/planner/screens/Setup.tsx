@@ -18,6 +18,7 @@ import { type PlannerGoal, type PlannerRoadmap, type PlannerWish } from '../plan
 import DreamPicker from './DreamPicker';
 import { DreamChips, DateQuestion, LevelQuestion, RoutineQuestion, TitleQuestion } from './DreamQuestions';
 import ChikooArt from '../components/ChikooArt';
+import { Ornament } from '../winter/Winter';
 import { ChunkyButton } from '../components/PlannerTabs';
 
 const VisionBoard = lazy(() => import('../board/VisionBoard'));
@@ -320,7 +321,7 @@ export default function Setup({
   ];
 
   return (
-    <div className={`absolute inset-0 z-40 flex flex-col ${PAGE_BG} text-[#172033] dark:text-white`}>
+    <div className={`absolute inset-0 z-40 flex flex-col winter-clear ${PAGE_BG} text-[#172033] dark:text-white`}>
       {asking && (
         <div className="w-full max-w-md mx-auto px-4 flex items-center gap-3" style={{ paddingTop: 'calc(env(safe-area-inset-top, 0px) + 14px)' }}>
           <button
@@ -341,6 +342,7 @@ export default function Setup({
           >
             <div className="h-full rounded-full bg-[#8B35E8] transition-[width] duration-300 motion-reduce:transition-none" style={{ width: `${at === 0 ? 10 : ((at + 1) / ORDER.length) * 100}%` }} />
           </div>
+          <Ornament name="bells" width={40} className="-my-1" />
         </div>
       )}
 

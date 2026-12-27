@@ -8,6 +8,7 @@ import { useTranslation } from '../../../lib/translation/TranslationContext';
 import type { BoardGoal, BoardLabels } from '../board/boardTypes';
 import { boardWords } from '../board/boardWords';
 import { a4PdfBlob, canMakeVideo, storyBlob, videoBlob, wallpaperBlob, type BoardExportInput } from '../board/exports';
+import { WINTER_ROOT } from '../winter/Winter';
 import { CONTEST, buildStoryCaption, contestOpen, istToday } from '../contest';
 
 export interface StorySheetProps {
@@ -39,6 +40,7 @@ export default function StorySheet({ open, onClose, ...rest }: StorySheetProps) 
       titleId="planner-story-title"
       closeLabel={t('Close')}
       backIcon={<ChevronLeft size={24} />}
+      className={WINTER_ROOT}
     >
       <StoryBody onClose={onClose} {...rest} />
     </ProfileFullScreenSheet>

@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { ArrowRight, Check, Circle, Plus, Share2, SlidersHorizontal } from 'lucide-react';
-import { ChikooMascot } from '../../../components/ChikooMascot';
+import { ChikooMascot } from '../winter/Winter';
 import { CARD, MUTED } from '../../../components/profile/ProfileUi';
 import { soundManager } from '../../../lib/sounds';
 import { haptic } from '../../../lib/haptics';

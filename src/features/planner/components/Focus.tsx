@@ -4,11 +4,13 @@ import { CalendarArrowDown, Check, ChevronLeft, Feather, Minus, Plus } from 'luc
 import { MUTED, PAGE_BG } from '../../../components/profile/ProfileUi';
 import { useTranslation } from '../../../lib/translation/TranslationContext';
 import { haptic } from '../../../lib/haptics';
+import { HOLIDAY_THEME } from '../../../lib/holiday';
 import { soundManager } from '../../../lib/sounds';
 import { playMoment } from '../lib/plannerSounds';
 import { usePlanner, usePlannerBack } from '../lib/PlannerContext';
 import type { PlannerTask } from '../plannerTypes';
 import FocusTimer from './FocusTimer';
+import { Ornament } from '../winter/Winter';
 import { ChunkyButton } from './PlannerTabs';
 
 /** Wait this long after the last + or - before saving the number. */
@@ -103,7 +105,7 @@ export default function Focus({ task, onClose }: { task: PlannerTask; onClose: (
     >
       <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
         <div className="w-full max-w-md mx-auto px-4 pb-4" style={{ paddingTop: 'calc(env(safe-area-inset-top, 0px) + 12px)' }}>
-          <PageTop label={t('Today')} onBack={onClose} />
+          <PageTop label={t('Today')} onBack={onClose} ornament="bells" />
 
           <div className="mt-1 text-center">
             <p className="text-[15px] font-display font-extrabold text-[#8B35E8] dark:text-[#C08BFF] break-words">{task.goalTitle}</p>
@@ -155,10 +157,17 @@ export default function Focus({ task, onClose }: { task: PlannerTask; onClose: (
 }
 
 /** "< Today" on top of a whole-screen page. */
-export function PageTop({ label, onBack }: { label: string; onBack: () => void }) {
-  return (
+export function PageTop({ label, onBack, ornament = 'garland' }: { label: string; onBack: () => void; ornament?: 'garland' | 'bells' }) {
+  const button = (
     <button type="button" onClick={() => { soundManager.play('click'); onBack(); }} className="-ml-2 min-h-[44px] pr-3 rounded-xl flex items-center gap-1.5 font-display font-black text-[18px] cursor-pointer active:scale-95 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B35E8]">
       <ChevronLeft size={27} strokeWidth={2.75} aria-hidden /> {label}
     </button>
+  );
+  if (!HOLIDAY_THEME) return button;
+  return (
+    <span className="flex items-center justify-between gap-2">
+      <span className="shrink-0 max-w-full">{button}</span>
+      <Ornament name={ornament} width={ornament === 'bells' ? 46 : 92} className="mr-10 -my-2 max-[339px]:hidden" />
+    </span>
   );
 }

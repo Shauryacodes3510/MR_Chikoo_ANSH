@@ -122,7 +122,8 @@ export function ProfileFullScreenSheet({
   backIcon,
   id,
   children,
-}: SheetProps) {
+  className = '',
+}: SheetProps & { /** Added to the outermost element. */ className?: string }) {
   const { target, inFrame } = useOverlayTarget();
   const reduced = !!useReducedMotion();
   useEscape(open, onClose);
@@ -142,7 +143,7 @@ export function ProfileFullScreenSheet({
           animate={reduced ? { opacity: 1 } : { y: 0 }}
           exit={reduced ? { opacity: 0 } : { y: '100%' }}
           transition={reduced ? { duration: 0.15 } : { type: 'spring', damping: 32, stiffness: 320, mass: 0.9 }}
-          className={`${inFrame ? 'absolute' : 'fixed'} inset-0 z-[600] flex flex-col bg-[#F2F2F7] dark:bg-[#191919] text-[#172033] dark:text-white text-left`}
+          className={`${inFrame ? 'absolute' : 'fixed'} inset-0 z-[600] flex flex-col bg-[#F2F2F7] dark:bg-[#191919] text-[#172033] dark:text-white text-left ${className}`}
         >
           {/* Sticky top bar */}
           <div

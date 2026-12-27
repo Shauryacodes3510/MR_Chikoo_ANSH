@@ -4,6 +4,8 @@ import { Home, ListChecks, Loader2, Route, UserRound, type LucideIcon } from 'lu
 import { useTranslation } from '../../../lib/translation/TranslationContext';
 import { soundManager } from '../../../lib/sounds';
 import { haptic } from '../../../lib/haptics';
+import { HOLIDAY_THEME } from '../../../lib/holiday';
+import { winterArt } from '../winter/Winter';
 import type { PlannerTab } from '../lib/PlannerContext';
 
 type Tab = { id: PlannerTab; label: string; Icon: LucideIcon };
@@ -92,7 +94,7 @@ export default function PlannerTabs({
             aria-label={t('Back to the Mr.Chikoo app')}
             className="w-[54px] h-[54px] self-center rounded-[18px] cursor-pointer active:scale-90 transition-transform duration-150 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#8B35E8]/60"
           >
-            <img src="/logo.webp" alt="" width={54} height={54} draggable={false} className="w-full h-full rounded-[18px] shadow-[0_3px_0_#1e4fb8]" />
+            <img src={HOLIDAY_THEME ? winterArt('chikoo-nav') : '/logo.webp'} alt="" width={54} height={54} draggable={false} className={`w-full h-full rounded-[18px] ${HOLIDAY_THEME ? 'object-contain p-0.5 bg-[#8B45EA] border-2 border-[#E9B8FF]' : 'shadow-[0_3px_0_#1e4fb8]'}`} />
           </button>
           {RIGHT.map(button)}
         </div>
@@ -124,7 +126,7 @@ export function ChunkyButton({
       {...rest}
       disabled={disabled || busy}
       aria-busy={busy || undefined}
-      className={`min-h-[50px] px-5 py-2.5 rounded-2xl font-display font-black text-[15px] leading-tight inline-flex items-center justify-center gap-2 select-none cursor-pointer transition-all duration-100 active:translate-y-1 active:shadow-none disabled:opacity-55 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#8B35E8] dark:focus-visible:ring-offset-[#191919] ${TONES[tone]} ${className}`}
+      className={`pl-chunky min-h-[50px] px-5 py-2.5 rounded-2xl font-display font-black text-[15px] leading-tight inline-flex items-center justify-center gap-2 select-none cursor-pointer transition-all duration-100 active:translate-y-1 active:shadow-none disabled:opacity-55 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#8B35E8] dark:focus-visible:ring-offset-[#191919] ${TONES[tone]} ${className}`}
     >
       {busy && <Loader2 size={18} className="animate-spin shrink-0" aria-hidden />}
       {children}

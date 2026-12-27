@@ -9,6 +9,8 @@ import { useTranslation } from '../../../lib/translation/TranslationContext';
 import { playMoment } from '../lib/plannerSounds';
 import { usePlanner, usePlannerBack } from '../lib/PlannerContext';
 import type { NoteKind, PlannerTask } from '../plannerTypes';
+import { HOLIDAY_THEME } from '../../../lib/holiday';
+import { Ornament, winterArt } from '../winter/Winter';
 import { PageTop } from './Focus';
 import { ChunkyButton } from './PlannerTabs';
 
@@ -54,7 +56,9 @@ export default function TaskComplete({ task, streak, onWrite, onSkip }: { task: 
       <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
         <div className="w-full max-w-md mx-auto px-4 pb-3" style={{ paddingTop: 'calc(env(safe-area-inset-top, 0px) + 12px)' }}>
           <PageTop label={t('Today')} onBack={onSkip} />
-          <div className="text-center">
+          <div className="relative text-center">
+            <Ornament name="firework" width={84} className="absolute left-0 -top-1" />
+            <Ornament name="firework" width={84} className="absolute right-0 -top-1" />
             <motion.span
               aria-hidden
               initial={reduced ? false : { scale: 0 }}
@@ -81,7 +85,7 @@ export default function TaskComplete({ task, streak, onWrite, onSkip }: { task: 
           )}
 
           <div aria-hidden className="mt-4 relative mx-auto w-[220px]">
-            <img src="/mascot/talk/write.webp" alt="" draggable={false} width={720} height={655} className="relative z-[1] w-full h-auto select-none" />
+            <img src={HOLIDAY_THEME ? winterArt('chikoo-journal') : '/mascot/talk/write.webp'} alt="" draggable={false} width={HOLIDAY_THEME ? 430 : 720} height={HOLIDAY_THEME ? 480 : 655} className="relative z-[1] w-full h-auto select-none" />
             {/* His desk. */}
             <span className="absolute inset-x-[-28px] top-[88%] h-6 rounded-[50%] bg-[#8A5A33]/35 dark:bg-[#8A5A33]/45 blur-[6px]" />
           </div>

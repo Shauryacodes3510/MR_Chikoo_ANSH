@@ -6,6 +6,8 @@ import { haptic } from '../../../lib/haptics';
 import { soundManager } from '../../../lib/sounds';
 import { useTranslation } from '../../../lib/translation/TranslationContext';
 import { PageTop } from '../components/Focus';
+import { HOLIDAY_THEME } from '../../../lib/holiday';
+import { winterArt } from '../winter/Winter';
 import type { NoteDraft } from '../components/NoteEditor';
 import { ChunkyButton } from '../components/PlannerTabs';
 import { formatDay } from '../components/Roadmap';
@@ -175,7 +177,7 @@ export default function Journal({ version, onWrite, onClose }: { version: number
             <div aria-label={t('Loading')} role="status" className="mt-5 space-y-3">{[0, 1, 2].map((i) => <div key={i} className="h-16 rounded-2xl bg-slate-200/70 dark:bg-white/5 motion-safe:animate-pulse" />)}</div>
           ) : !shown.length ? (
             <div className="mt-6 text-center">
-              <img src="/mascot/talk/write.webp" alt="" width={720} height={655} className="mx-auto w-[150px] h-auto" />
+              <img src={HOLIDAY_THEME ? winterArt('chikoo-journal') : '/mascot/talk/write.webp'} alt="" width={HOLIDAY_THEME ? 430 : 720} height={HOLIDAY_THEME ? 480 : 655} className="mx-auto w-[150px] h-auto" />
               <p className="mt-3 font-display font-black text-[17px]">{asked ? t('Nothing found') : tab === 'saved' ? t('No bookmarks yet') : t('Nothing written here yet')}</p>
               <p className={`mt-1 text-[14px] font-semibold ${MUTED}`}>{asked ? t('Try another word.') : tab === 'saved' ? t('Tap the bookmark in a note to keep it here.') : t('Two lines are enough. Chikoo has a pencil ready.')}</p>
             </div>

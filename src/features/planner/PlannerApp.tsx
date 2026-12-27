@@ -2,7 +2,6 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, RotateCcw } from 'lucide-react';
 import ConfettiEffect from '../../components/ConfettiEffect';
-import { ChikooMascot } from '../../components/ChikooMascot';
 import { CARD, MUTED, PAGE_BG } from '../../components/profile/ProfileUi';
 import { useTranslation } from '../../lib/translation/TranslationContext';
 import { getISTDateString } from '../../lib/questConfig';
@@ -21,6 +20,7 @@ import { MAX_TASKS_WITH_EXTRA, goalLevel, type MoreBody, type PlannerGoal, type 
 import './plannerI18n';
 import { PlannerDialog } from './components/OfferSheet';
 import WhoWaits from './components/WhoWaits';
+import { ChikooMascot, WINTER_ROOT, WinterSnow } from './winter/Winter';
 import Setup from './screens/Setup';
 import Home from './screens/Home';
 import Today from './screens/Today';
@@ -536,7 +536,7 @@ export default function PlannerApp({ onExit, initialOffer = false }: { onExit: (
 
   /* ── Screens ───────────────────────────────────────────────────────────── */
 
-  const root = `relative h-full w-full overflow-hidden font-sans text-left ${PAGE_BG} text-[#172033] dark:text-white`;
+  const root = `relative h-full w-full overflow-hidden font-sans text-left ${WINTER_ROOT} ${PAGE_BG} text-[#172033] dark:text-white`;
 
   if (!home || !ctx || person === null) {
     return (
@@ -553,9 +553,10 @@ export default function PlannerApp({ onExit, initialOffer = false }: { onExit: (
   return (
     <PlannerContext.Provider value={ctx}>
       <div className={root}>
+        <WinterSnow paused={!!(focusTask || finished || journalOpen || note || celebration || storyOpen || offerOpen)} />
         {!showSetup && (
           <>
-            <div ref={scroller} className="h-full overflow-y-auto overscroll-contain scrollbar-hide">
+            <div ref={scroller} className="relative z-[1] h-full overflow-y-auto overscroll-contain scrollbar-hide">
               <div
                 key={`${tab}-${stepsGoalId ?? ''}-${boardOpen}-${groupOpen}`}
                 className="w-full max-w-md mx-auto px-4"

@@ -5,6 +5,7 @@ import { CARD } from '../../../components/profile/ProfileUi';
 import { useProfileProgress } from '../../../hooks/useProfileProgress';
 import { soundManager } from '../../../lib/sounds';
 import { useTranslation } from '../../../lib/translation/TranslationContext';
+import { Ornament } from '../winter/Winter';
 import { usePlanner } from '../lib/PlannerContext';
 import { FOCUS } from './Roadmap';
 
@@ -17,6 +18,7 @@ export default function PageHead({ title, onBack, right }: { title: string; onBa
         <ChevronLeft size={24} strokeWidth={2.5} aria-hidden />
       </button>
       <h1 className="flex-1 min-w-0 font-display font-black text-[21px] leading-tight break-words">{title}</h1>
+      <Ornament name="garland" width={88} className="-mt-6 max-[359px]:hidden" />
       {right}
     </header>
   );

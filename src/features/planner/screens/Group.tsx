@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Check, ChevronDown, ChevronRight, Crown, Eye, EyeOff, Flame, Loader2, LogOut, PartyPopper, RotateCcw } from 'lucide-react';
-import { ChikooMascot } from '../../../components/ChikooMascot';
+import { ChikooMascot } from '../winter/Winter';
 import { CARD, MUTED } from '../../../components/profile/ProfileUi';
 import { soundManager } from '../../../lib/sounds';
 import { haptic } from '../../../lib/haptics';

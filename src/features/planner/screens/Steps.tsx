@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowRight, Pause, Plus, RotateCcw, Trophy } from 'lucide-react';
-import { ChikooMascot } from '../../../components/ChikooMascot';
+import { ChikooMascot, TitleGarland } from '../winter/Winter';
 import { CARD, MUTED } from '../../../components/profile/ProfileUi';
 import { soundManager } from '../../../lib/sounds';
 import { haptic } from '../../../lib/haptics';
@@ -121,7 +121,7 @@ export default function Steps({ initialGoalId = null, taps = 0 }: { initialGoalI
 
   return (
     <div ref={root} className="space-y-4 font-sans">
-      <h1 className="text-[28px] font-display font-black tracking-tight leading-tight">{t('Steps')}</h1>
+      <h1 className="text-[28px] font-display font-black tracking-tight leading-tight">{t('Steps')}<TitleGarland /></h1>
 
       {goals.length > 1 && (
         <div role="group" aria-label={t('Choose a goal')} className="-mx-4 px-4 py-1 flex gap-2 overflow-x-auto scrollbar-hide">

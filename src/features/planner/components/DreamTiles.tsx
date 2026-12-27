@@ -3,6 +3,8 @@ import { isPerfLite } from '../../../lib/perfMode';
 import { useTranslation } from '../../../lib/translation/TranslationContext';
 import type { GoalType } from '../plannerTypes';
 import { CHIKOO_URL } from '../board/paint';
+import { HOLIDAY_THEME } from '../../../lib/holiday';
+import { winterArt } from '../winter/Winter';
 import FitPicture from './FitPicture';
 import { FOCUS } from './Roadmap';
 
@@ -32,7 +34,7 @@ export default function DreamTiles({ goals, dream = false, plain = false, chikoo
             <span className="relative block">
               <FitPicture key={riseId === g.id ? 'rise' : 'still'} from={riseId === g.id ? 0 : undefined} type={g.type} title={g.title} level={dream ? 1 : g.level} photoUrl={g.photoUrl} ratio={wide(i) ? (goals.length === 2 ? 2.5 : 2.1) : 1.24} corners={plain ? '!rounded-2xl' : '!rounded-none'} still={isPerfLite()} />
               {!plain && !dream && <span className="absolute left-2 top-2 max-w-[calc(100%-16px)] rounded-full bg-[#17171c]/90 text-white px-3 py-1 font-display font-extrabold text-[13.5px] leading-tight">{overall}</span>}
-              {last && <img src={CHIKOO_URL} alt="" draggable={false} className={`absolute bottom-0 -right-1 h-auto max-w-none select-none pointer-events-none ${wide(i) ? 'w-[96px]' : 'w-[50%] max-w-[110px]'}`} />}
+              {last && <img src={HOLIDAY_THEME ? winterArt('chikoo-gift') : CHIKOO_URL} alt="" draggable={false} className={`absolute bottom-0 -right-1 h-auto max-w-none select-none pointer-events-none ${wide(i) ? 'w-[96px]' : 'w-[50%] max-w-[110px]'}`} />}
             </span>
             {!plain && (
               <span className="flex-1 px-3 py-2.5 flex items-center gap-1 font-display font-extrabold leading-tight">

@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Check, ChevronLeft, Clock, Loader2, ShieldCheck, X } from 'lucide-react';
 import { CARD, MUTED, PAGE_BG } from '../../../components/profile/ProfileUi';
-import { ChikooMascot } from '../../../components/ChikooMascot';
+import { ChikooMascot, WINTER_ROOT } from '../winter/Winter';
 import ConfettiEffect from '../../../components/ConfettiEffect';
 import { soundManager } from '../../../lib/sounds';
 import { haptic } from '../../../lib/haptics';
@@ -102,7 +102,7 @@ export function PlannerDialog({
         <motion.div
           key="planner-dialog"
           exit={{ opacity: 1, transition: { duration: 0.25 } }}
-          className={`${pos} inset-0 ${page ? 'z-[590]' : 'z-[600]'} flex flex-col justify-end overflow-hidden`}
+          className={`${WINTER_ROOT} ${pos} inset-0 ${page ? 'z-[590]' : 'z-[600]'} flex flex-col justify-end overflow-hidden`}
         >
           {!page && (
             <motion.div

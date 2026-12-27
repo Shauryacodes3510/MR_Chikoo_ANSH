@@ -10,6 +10,8 @@
     "clean": "rm -rf dist dist-server build",
     "lint": "tsc --noEmit",
     "test": "vitest run",
+    "holiday:on": "node scripts/holiday.mjs on",
+    "holiday:off": "node scripts/holiday.mjs off",
     "build:api": "esbuild server.vercel.ts --bundle --platform=node --packages=external --format=esm --outfile=api/index.js"
   },
   "dependencies": {
