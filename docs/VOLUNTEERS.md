@@ -29,7 +29,7 @@ Do these in order.
 
 ### 2. Database
 
-1. Run `supabase/migrations/20261227_volunteers.sql` in the Supabase SQL editor. It only adds `volunteer_*` tables and functions. Then run `20261228_volunteer_details.sql`, then `20261230_volunteer_capture.sql`, then `20261231_volunteer_share_qr.sql`, then `20270101_volunteer_safety.sql`, then `20270102_volunteer_sharing.sql`. Running all six again, in this order, is safe.
+1. Run `supabase/migrations/20261227_volunteers.sql` in the Supabase SQL editor. It only adds `volunteer_*` tables and functions. Then run `20261228_volunteer_details.sql`, then `20261230_volunteer_capture.sql`, then `20261231_volunteer_share_qr.sql`, then `20270101_volunteer_safety.sql`, then `20270102_volunteer_sharing.sql`, then `20270103_volunteer_admin_cash.sql`. Running all seven again, in this order, is safe.
 2. Authentication → URL Configuration → add `https://mrchikoo.com/volunteers` and `https://mrchikoo.com/volunteers/**` to the redirect URLs. Google sign-in and "Forgot password" need them. Google itself is already set up for Mr Chikoo.
 
 **Volunteers:** anyone who signs in on /volunteers becomes a volunteer, with Google or an existing Mr Chikoo login. They give their name and mobile number first; admins see these under Volunteers, with Call and WhatsApp. **Deactivate** there keeps a person out.
@@ -83,7 +83,8 @@ Merge to `main`. mrchikoo.com passes `/volunteers` on to the app service, so the
 - **Donor chooses amount** uses one reusable QR per volunteer. **Enter amount** uses a new QR that works once and closes after 5 minutes.
 - **My QR code** is a separate, permanent QR per volunteer for stories, print or sending to anyone: any amount, any number of people, no end date. Every payment counts for that volunteer, without a donor name. See it in Admin → Volunteers (**From permanent QR**) and Admin → Donations (filter **Permanent QR**, also in the CSV). It keeps receiving money while the campaign is paused or the volunteer is deactivated. To stop one, close it in the Razorpay Dashboard; the volunteer can then make a new one.
 - If a payment is late, extra, or cannot be matched to one donor visit, it goes to **Admin → Issues**. It is never dropped.
-- Cash is counted only when an admin verifies the handover. Admins cannot verify their own cash.
+- Cash a volunteer collects is counted only when an admin verifies the handover. Any admin can do it.
+- Cash an admin collects is counted at once, without a check by anyone else. Activity shows every entry.
 - Refunds are made in the Razorpay Dashboard. The app follows them.
 - Days start at midnight in India.
 
@@ -123,7 +124,7 @@ Set the step 3 values with `supabase secrets set`, build the site with `VITE_VOL
 | What | Where |
 |---|---|
 | Screens, admin | `src/volunteer/` |
-| Tables, rules, totals, security | `supabase/migrations/20261227_volunteers.sql`, then `20261228_volunteer_details.sql`, `20261230_volunteer_capture.sql`, `20261231_volunteer_share_qr.sql`, `20270101_volunteer_safety.sql`, `20270102_volunteer_sharing.sql` |
+| Tables, rules, totals, security | `supabase/migrations/20261227_volunteers.sql`, then `20261228_volunteer_details.sql`, `20261230_volunteer_capture.sql`, `20261231_volunteer_share_qr.sql`, `20270101_volunteer_safety.sql`, `20270102_volunteer_sharing.sql`, `20270103_volunteer_admin_cash.sql` |
 | QR, webhook, status check | `supabase/functions/_shared/volunteer/core.ts` |
 | Express routes | `server_volunteer.ts` |
 | Pictures, app icon, manifest | `public/volunteer/` |

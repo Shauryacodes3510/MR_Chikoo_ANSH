@@ -56,18 +56,19 @@ export default function Success() {
   );
 }
 
-/** Cash is recorded, not verified: it says so, and does not add to any total yet. */
+/** A volunteer's cash does not add to any total until an admin verifies it, and this says so. An admin's own cash counts at once. */
 export function CashRecorded() {
   const donation = (useLocation().state as { donation?: Donation } | null)?.donation;
   useEffect(() => { if (donation) buzz([15, 40, 20]); }, [donation]);
   if (!donation) return <Navigate to="/" replace />;
+  const counted = donation.status === 'verified';
   return (
     <Page>
       <Tick quiet />
-      <h1 className="mt-3 text-center text-[30px] leading-tight font-extrabold tracking-tight">Cash recorded</h1>
+      <h1 className="mt-3 text-center text-[30px] leading-tight font-extrabold tracking-tight">{counted ? 'Cash added' : 'Cash recorded'}</h1>
       <p className="mx-auto mt-1 min-w-[180px] border-b-4 border-[#c3a2f0] px-2 text-center text-[52px] leading-[1.2] font-extrabold tracking-tight">{inr(donation.amount_paise)}</p>
       <div className="mt-4"><Receipt rows={[['Donor', donation.donor_name || 'Anonymous'], ['Method', 'Cash'], ['Time', timeOf(donation.received_at)], ['Donation ID', donation.no]]} /></div>
-      <p className="mt-4 rounded-[18px] bg-lav px-5 py-4 text-center font-medium text-[#3d2f5c]">It is added to your total after you hand over the cash and it is verified.</p>
+      <p className="mt-4 rounded-[18px] bg-lav px-5 py-4 text-center font-medium text-[#3d2f5c]">{counted ? 'It is already in your total.' : 'It is added to your total after you hand over the cash and an admin verifies it.'}</p>
       <Next again={{ method: 'cash' }} />
     </Page>
   );

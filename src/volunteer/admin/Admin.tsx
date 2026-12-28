@@ -319,7 +319,7 @@ function Handover({ w, reload }: { w: CashData['waiting'][number]; reload: () =>
           {!w.own && <Small kind="text" className="px-2 text-[14px]" onClick={() => setReject({ id: r.id, label: `${inr(r.amount_paise)}, ${r.no}` })}>Reject</Small>}
         </li>
       ))}</ul>
-      {w.own ? <p className="mt-3 font-semibold text-soft">You collected this cash, so another administrator must verify it.</p>
+      {w.own ? <p className="mt-3 font-semibold text-soft">You collected this cash before you became an admin, so another admin must verify it.</p>
         : <Small kind="solid" className="mt-3 w-full" disabled={busy || !picked.length} onClick={() => setSure(true)}>Verify {inr(sum)} received</Small>}
       <Sheet open={sure} onClose={() => setSure(false)} title={`Did you receive ${inr(sum)} in cash?`}>
         <p className="mt-2 font-medium text-soft">From {w.name}, {picked.length} {picked.length === 1 ? 'donation' : 'donations'}. This adds it to the campaign total and cannot be undone here.</p>

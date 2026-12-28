@@ -1,5 +1,5 @@
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { bootDb, world } from './setup';
+import { ADMIN_CASH, bootDb, MIGRATION, world } from './setup';
 
 let w: Awaited<ReturnType<typeof world>>;
 beforeAll(bootDb, 90_000);
@@ -25,10 +25,36 @@ describe('cash', () => {
     expect([h.totals.raised_paise, h.campaign.raised_paise, h.today.raised_paise]).toEqual([50000, 50000, 50000]);
   });
 
-  it('an admin cannot verify cash they collected themselves', async () => {
-    const d = await cash(w.admin, 50000);
+  it('an admin’s own cash counts at once, and only once', async () => {
+    const key = crypto.randomUUID();
+    const d = await cash(w.admin, 50000, { p_client_key: key });
+    expect(d.status).toBe('verified');
+    expect((await cash(w.admin, 50000, { p_client_key: key })).id).toBe(d.id);
+    const h = await w.home(w.admin);
+    expect([h.totals.raised_paise, h.campaign.raised_paise]).toEqual([50000, 50000]);
+    expect((await w.rpc(w.admin, 'volunteer_admin_cash')).waiting).toEqual([]);
+  });
+
+  it('a new admin cannot verify the cash they collected as a volunteer', async () => {
+    const d = await cash(w.akshat, 50000);
+    await w.db.pg.query(`UPDATE volunteer_profiles SET role = 'admin' WHERE id = $1`, [w.akshatId]);
+    await w.db.pg.exec(MIGRATION);   // running all files again changes nothing
+    expect((await w.home(w.akshat)).totals.raised_paise).toBe(0);
+    await expect(w.rpc(w.akshat, 'volunteer_admin_verify_cash', { p_volunteer: w.akshatId, p_donations: [d.id] })).rejects.toThrow('own_cash');
+    await w.rpc(w.admin, 'volunteer_admin_verify_cash', { p_volunteer: w.akshatId, p_donations: [d.id] });
+    expect((await w.home(w.akshat)).totals.raised_paise).toBe(50000);
+  });
+
+  it('the update counts cash of admins that was still waiting, and leaves volunteers’ cash waiting', async () => {
     const me = (await w.home(w.admin)).me.id;
-    await expect(w.rpc(w.admin, 'volunteer_admin_verify_cash', { p_volunteer: me, p_donations: [d.id] })).rejects.toThrow('own_cash');
+    await cash(w.akshat, 30000);
+    await w.db.pg.query(`INSERT INTO volunteer_donations (volunteer_id, campaign_id, actual_amount_paise, payment_method, payment_status, received_at)
+      SELECT $1, id, 20000, 'cash', 'recorded', now() FROM volunteer_campaigns`, [me]);
+    await w.db.pg.exec(`DELETE FROM volunteer_private_settings WHERE key = 'admin_cash_counted'`);
+    await w.db.pg.exec(ADMIN_CASH);
+    const h = await w.home(w.admin);
+    expect([h.totals.raised_paise, h.campaign.raised_paise]).toEqual([20000, 20000]);
+    expect((await w.rpc(w.admin, 'volunteer_admin_cash')).waiting.map((x: any) => x.total_paise)).toEqual([30000]);
   });
 
   it('rejected cash never counts, and bad amounts are refused', async () => {

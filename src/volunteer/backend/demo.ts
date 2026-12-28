@@ -7,6 +7,7 @@ import capture from '../../../supabase/migrations/20261230_volunteer_capture.sql
 import share from '../../../supabase/migrations/20261231_volunteer_share_qr.sql?raw';
 import safety from '../../../supabase/migrations/20270101_volunteer_safety.sql?raw';
 import sharing from '../../../supabase/migrations/20270102_volunteer_sharing.sql?raw';
+import adminCash from '../../../supabase/migrations/20270103_volunteer_admin_cash.sql?raw';
 import { leaveDevice } from '../safety/device';
 import { FakeRazorpay, LocalDb, localApi } from '../local/localBackend';
 import { AppError, KNOWN_CODES, type Backend, type LiveEvent } from './types';
@@ -84,7 +85,7 @@ async function placeOthers(db: LocalDb, lat: number, lng: number) {
 
 export async function demoBackend(): Promise<Backend> {
   const db = new LocalDb(await PGlite.create());
-  await db.migrate([migration, details, capture, share, safety, sharing].join('\n'));
+  await db.migrate([migration, details, capture, share, safety, sharing, adminCash].join('\n'));
   await seed(db);
   const razorpay = new FakeRazorpay();
   razorpay.imageContent = true;
