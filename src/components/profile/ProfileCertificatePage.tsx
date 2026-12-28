@@ -200,6 +200,11 @@ function UnlockedCertificate({ cert, email }: { cert: CertificateRecord; email: 
     issuedAtIso: cert.issuedAtIso,
   };
 
+  // A new profile photo means the images prepared earlier are out of date.
+  useEffect(() => {
+    cache.current = {};
+  }, [cert.holderPhotoUrl]);
+
   useEffect(() => {
     if (!toast) return;
     const t = window.setTimeout(() => setToast(null), 3000);
