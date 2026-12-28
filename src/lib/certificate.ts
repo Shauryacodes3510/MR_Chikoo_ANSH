@@ -200,6 +200,31 @@ export async function saveCertificateDraft(input: DraftInput): Promise<Certifica
   }
 }
 
+/**
+ * Keeps the certificate photo in step with the profile photo. The certificate stores its own copy of the
+ * photo URL, so without this a photo changed after the test never reached the certificate.
+ * Never throws: a failure here must not undo the profile photo change. Resolves to false if nothing was updated.
+ */
+export async function syncCertificatePhoto(email: string, photoUrl: string | null): Promise<boolean> {
+  const uid = await getAuthUid();
+  if (!uid || !supabase) return false;
+  try {
+    const { data, error } = await supabase
+      .from('certificates')
+      .update({ holder_photo_url: photoUrl })
+      .eq('user_id', uid)
+      .select('*')
+      .maybeSingle();
+    if (error) throw error;
+    if (!data) return false; // no certificate yet
+    writeLocal(email, fromRow(data));
+    return true;
+  } catch (err) {
+    console.warn('[Certificate] Could not update the certificate photo:', err);
+    return false;
+  }
+}
+
 /** Loads the user's certificate (DB first, then local cache). */
 export async function getMyCertificate(email: string): Promise<CertificateRecord | null> {
   const uid = await getAuthUid();
