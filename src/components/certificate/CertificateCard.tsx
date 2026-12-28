@@ -96,19 +96,15 @@ const Sparkle: React.FC<{ size: number; style: React.CSSProperties }> = ({ size,
   </svg>
 );
 
-const BoltLogo: React.FC<{ size: number }> = ({ size }) => (
-  <svg width={size} height={size * 0.96} viewBox="0 0 48 46" aria-hidden="true">
-    <defs>
-      <linearGradient id="boltG" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stopColor="#A66BFF" />
-        <stop offset="1" stopColor="#5B2BE0" />
-      </linearGradient>
-    </defs>
-    <path
-      fill="url(#boltG)"
-      d="M25.946 44.938c-.664.845-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.287c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.497 0-3.578-1.842-3.578H1.237c-.92 0-1.456-1.04-.92-1.788L10.013.474c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.579 1.842 3.579h11.377c.943 0 1.473 1.088.89 1.83L25.947 44.94z"
-    />
-  </svg>
+/** The real Chikoo logo (same file as the app header). Same-origin, so the PNG export includes it. */
+const ChikooLogo: React.FC<{ size: number }> = ({ size }) => (
+  <img
+    src="/logo.webp"
+    alt=""
+    width={size}
+    height={size}
+    style={{ width: size, height: size, borderRadius: size * 0.22, objectFit: 'cover', display: 'block', flexShrink: 0 }}
+  />
 );
 
 /* ── the certificate ────────────────────────────────────────────────────────── */
@@ -171,7 +167,7 @@ export const CertificateCard = forwardRef<HTMLDivElement, { data: CertificateCar
 
       {/* logo */}
       <div style={{ position: 'absolute', left: 66, top: 56, display: 'flex', alignItems: 'center', gap: 22 }}>
-        <BoltLogo size={70} />
+        <ChikooLogo size={76} />
         <span style={{ fontSize: 56, fontWeight: 800, letterSpacing: -1.5, lineHeight: 1 }}>Chikoo</span>
       </div>
 
@@ -391,7 +387,7 @@ export const CertificateCard = forwardRef<HTMLDivElement, { data: CertificateCar
             justifyContent: 'center',
           }}
         >
-          <BoltLogo size={30} />
+          <ChikooLogo size={44} />
         </div>
       </div>
 
