@@ -15,6 +15,7 @@ import { useTranslation } from '../lib/translation/TranslationContext';
 import { NARRATION_LANGUAGES } from '../lib/translation/languages';
 import type { NarrationPreference } from '../lib/translation/TranslationContext';
 import { uploadCertificatePhoto, removeProfilePhoto } from '../lib/certificateIdentity';
+import { syncCertificatePhoto } from '../lib/certificate';
 import { getEffectiveXp, getLevelInfo } from '../lib/level';
 import {
   SHOP_AVATAR_FRAMES,
@@ -342,7 +343,7 @@ export default function PlayerProfile({
   // Day-by-day activity (Supabase user_daily_activity, live) for streak "today" and the stats page.
   const { rows: activityRows, loaded: activityLoaded } = useActivityHistory(liveProfile?.id, liveProfile?.created_at);
   const activityStats = useActivityStats(activityRows, liveProfile?.created_at);
-  const { state: certState } = useMyCertificate(sessionUser);
+  const { state: certState, refresh: refreshCertificate } = useMyCertificate(sessionUser);
   const friendNotes = useFriendNotifications(liveProfile?.id);
   const friendRequestCount = friendNotes.items.filter((n) => n.kind === 'friend_request' && n.relation === 'incoming').length;
   // Someone's friend link (/app?friend=CODE): open Friends with the "Accept" card on top.
@@ -412,6 +413,7 @@ export default function PlayerProfile({
       setPhotoBroken(false);
       setPhotoOverride(url);
       saveProfileUpdates({ avatar_url: url });
+      if (await syncCertificatePhoto(sessionUser, url)) void refreshCertificate();
       soundManager.play('cheer');
       setShowAvatarPicker(false);
     } catch (err: any) {
@@ -429,6 +431,7 @@ export default function PlayerProfile({
       setPhotoOverride(null);
       setPhotoBroken(false);
       saveProfileUpdates({ avatar_url: null });
+      if (await syncCertificatePhoto(sessionUser, null)) void refreshCertificate();
       soundManager.play('click');
       setShowAvatarPicker(false);
     } catch (err: any) {

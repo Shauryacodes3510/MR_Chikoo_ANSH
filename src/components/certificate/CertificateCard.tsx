@@ -8,11 +8,14 @@ import '@fontsource/nunito/latin-800.css';
 import '@fontsource/nunito/latin-900.css';
 import '@fontsource/dancing-script/latin-700.css';
 import { ChikooBffTag } from '../ChikooBffTag';
-import { CERTIFICATE_VERIFY_BASE, formatIssueDate, roleInfoForScore } from '../../lib/certificate';
+import { formatIssueDate, roleInfoForScore } from '../../lib/certificate';
 
 /** Design canvas. Everything inside is positioned in these pixels, then scaled to fit. */
 export const CERT_W = 1224;
 export const CERT_H = 1284;
+
+/** The QR invites whoever scans it to the website (it is not a verify link). */
+const CERT_QR_URL = 'https://mrchikoo.com';
 
 export interface CertificateCardData {
   name: string;
@@ -116,7 +119,7 @@ export const CertificateCard = forwardRef<HTMLDivElement, { data: CertificateCar
 
   useEffect(() => {
     let alive = true;
-    QRCode.toDataURL(`${CERTIFICATE_VERIFY_BASE}/verify/${encodeURIComponent(data.certCode)}`, {
+    QRCode.toDataURL(CERT_QR_URL, {
       margin: 0,
       width: 320,
       errorCorrectionLevel: 'H', // high, so the centre logo can sit on top
@@ -127,7 +130,10 @@ export const CertificateCard = forwardRef<HTMLDivElement, { data: CertificateCar
     return () => {
       alive = false;
     };
-  }, [data.certCode]);
+  }, []);
+
+  // One photo failing must not hide the next one.
+  useEffect(() => setPhotoBroken(false), [data.photoUrl]);
 
   const nameFont = useMemo(() => {
     const len = data.name.length;
