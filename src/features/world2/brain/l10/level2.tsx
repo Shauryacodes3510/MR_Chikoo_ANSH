@@ -17,19 +17,23 @@ export function S4({ id, isChecked, done }: BrainScreenProps) {
     : { clues: ['It works, but it still costs too much.', 'Does a sports chat help find an exam date?'], worked: 'Take out the cricket chat and the football chat.' });
   const won = ran && r.ok;
   usePassAgain(won, isChecked, done);
-  return (
-    <Stage step="pack">
+  // The reply takes the place of the tiles, so there is one picture at a time.
+  if (ran) return (
+    <Stage step="reply">
       <Coins n={r.cost} />
       <ChatBox title="Exam helper">
         <Bubble from="me">When is the science test?</Bubble>
-        {ran && <Bubble from="chikoo">{r.answer}{r.source && <span className="mt-1 block text-[12.5px]">📎 {r.source}</span>}</Bubble>}
+        <Bubble from="chikoo">{r.answer}{r.source && <span className="mt-1 block text-[12.5px]">📎 {r.source}</span>}</Bubble>
       </ChatBox>
-      {won ? <Win>Same answer, fewer coins!</Win> : <>
-        <InOutTiles name="What goes with the question" on={kept} onToggle={k => { tapSound(); setRan(false); setKept(kept.includes(k as PackId) ? kept.filter(x => x !== k) : [...kept, k as PackId]); }}
-          items={PACK.filter(p => p.id !== 'question').map(p => ({ id: p.id, emoji: p.emoji, label: p.name }))} />
-        {ran && <Clue m={m} />}
-        <Main checked={isChecked} label="Ask" onPress={() => { setRan(true); if (r.ok) { good(); done(); } else m.miss(); }} />
-      </>}
+      {won ? <Win>Same answer, fewer coins!</Win> : <><Clue m={m} /><Main checked={isChecked} label="Pack again" onPress={() => { tapSound(); setRan(false); }} /></>}
+    </Stage>
+  );
+  return (
+    <Stage step="pack" ask="“When is the science test?”">
+      <Coins n={r.cost} />
+      <InOutTiles name="What goes with the question" on={kept} onToggle={k => { tapSound(); setKept(kept.includes(k as PackId) ? kept.filter(x => x !== k) : [...kept, k as PackId]); }}
+        items={PACK.filter(p => p.id !== 'question').map(p => ({ id: p.id, emoji: p.emoji, label: p.name }))} />
+      <Main checked={isChecked} label="Ask" onPress={() => { setRan(true); if (r.ok) { good(); done(); } else m.miss(); }} />
     </Stage>
   );
 }
@@ -106,7 +110,7 @@ export function S6({ id, isChecked, done }: BrainScreenProps) {
     </Stage>
   );
   return (
-    <Stage step="test" ask={tested ? undefined : 'Do both passes behave?'}>
+    <Stage step="test" ask={tested ? undefined : 'Which pass still works?'}>
       <ul role="status" className="grid grid-cols-2 gap-3">
         {[{ k: 'old', e: '🚫', name: 'Old pass', says: r.old === 401 ? 'Rejected' : 'Still works' }, { k: 'new', e: '🔒', name: 'New pass', says: r.backend === 200 ? 'Works' : 'Rejected' }].map(x => (
           <li key={x.k} className="flex flex-col items-center gap-2 rounded-3xl bg-violet-50 px-2 py-6 text-[15px] font-extrabold text-slate-800 dark:bg-slate-800 dark:text-white">
@@ -171,7 +175,7 @@ export function S8({ id, isChecked, done }: BrainScreenProps) {
         <div role="group" aria-label="Lines on the page" className="grid gap-2.5">
           {PAPER.map((line, i) => (
             <button key={line} type="button" disabled={found} aria-pressed={found ? i === FAKE : wrong === i} onClick={() => { if (i === FAKE) { good(); setStep('found'); } else { setWrong(i); m.miss(); } }}
-              className={`min-h-[52px] rounded-xl px-3 py-2 text-left text-[16px] font-bold leading-snug focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-sky-500 ${found ? (i === FAKE ? 'bg-yellow-300' : 'opacity-40') : wrong === i ? 'bg-amber-100' : 'bg-amber-50'}`}>{line}</button>
+              className={`min-h-[52px] rounded-xl px-3 py-2 text-left text-[16px] font-bold leading-snug focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-sky-500 ${found ? (i === FAKE ? 'bg-yellow-300' : 'opacity-40') : wrong === i ? 'bg-amber-100' : 'border border-amber-200 bg-white shadow-[0_2px_0_#fde68a]'}`}>{line}</button>
           ))}
         </div>
       </div>

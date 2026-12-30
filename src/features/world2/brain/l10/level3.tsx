@@ -8,11 +8,11 @@ import { FULL_PROTECTION } from '../engine/limits';
 /* ---------- S9 ---------- */
 
 const PAIRS: Pair[] = [
-  { left: '401', right: 'Check the key', emoji: '🔑' },
-  { left: '429', right: 'Wait, then retry', emoji: '🚦' },
+  { left: '401: key rejected', right: 'Check the key', emoji: '🔑' },
+  { left: '429: too fast', right: 'Wait, then retry', emoji: '🚦' },
   { left: 'Offline', right: 'Check the internet', emoji: '📡' },
 ];
-const PAIR_HELP: Help = { clues: ['A red light means wait.', '401 is a key problem.'], worked: '401: key. 429: wait. Offline: internet.' };
+const PAIR_HELP: Help = { clues: ['Too fast? Then slow down.', '401 is a key problem.'], worked: '401: key. 429: wait. Offline: internet.' };
 export function S9({ id, isChecked, done }: BrainScreenProps) {
   const [got] = useDraft<string[]>(`${id}#match`, []);
   usePassAgain(got.length === PAIRS.length, isChecked, done);

@@ -6,7 +6,7 @@ export default defineLesson({
   description: 'Pack this chat’s backpack, and save a preference in the drawer.',
   tryPrompt: 'Add an opt-in, editable language preference on this device and a Forget button. Prove forgotten data is not used in the next request.',
   screens: [
-    { level: 1, q: 'Oh no, I forgot your nickname! Tap the reason.', why: 'A new chat starts blank. Chikoo only sees what the app sends him this time.' },
+    { level: 1, q: 'Oh no, I forgot your nickname! Tap the reason.', why: 'A new chat starts blank. I only see what the app sends me this time.' },
     { level: 1, q: 'Tell me your nickname, then test my memory!', why: 'In Chat 1 your earlier message was sent along. Chat 2 did not have it.' },
     { level: 1, q: 'Ask me your nickname! Pack the 2 cards I need.', why: 'A chat has limited room, called a context window. It is measured in small text pieces called tokens.' },
     { level: 2, q: 'Tap the old message that helps me answer.', why: 'Chat history helps only when it is sent with the question.' },

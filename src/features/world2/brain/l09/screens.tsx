@@ -17,7 +17,7 @@ const EXAM_LINE = CHUNKS.E.line.examDate!;
 /* ---------- S1: does the page agree? ---------- */
 
 const VERDICT: TileItem[] = [{ id: 'same', emoji: '👍', label: 'It matches' }, { id: 'wrong', emoji: '🚩', label: 'It is wrong' }];
-const VERDICT_HELP: Help = { clues: ['Read the date on the page again.', 'He said 18. What does the page say?'], worked: 'The page says 15 March. Tap It is wrong.' };
+const VERDICT_HELP: Help = { clues: ['Read the date on the page again.', 'I said 18. What does the page say?'], worked: 'The page says 15 March. Tap It is wrong.' };
 
 function S1({ id, isChecked, done }: BrainScreenProps) {
   const [ok, setOk] = useState(false);
@@ -29,7 +29,7 @@ function S1({ id, isChecked, done }: BrainScreenProps) {
     ]}>
       <Stage step="check">
         <SourcePage doc="timetable" highlight={ok || isChecked ? EXAM_LINE : null} />
-        <PickTile id={id} name="Is he right?" items={VERDICT} answer="wrong" help={VERDICT_HELP} solved={isChecked} onRight={() => { setOk(true); done(); }} win="Good catch! It is 15 March." />
+        <PickTile id={id} name="Am I right?" items={VERDICT} answer="wrong" help={VERDICT_HELP} solved={isChecked} onRight={() => { setOk(true); done(); }} win="Good catch! It is 15 March." />
       </Stage>
     </Story>
   );
@@ -140,12 +140,12 @@ function S6({ id, isChecked, done }: BrainScreenProps) {
   };
   if (isPacked(parts, BUS_ASK, shelf)) return (
     <Stage step="packed">
-      <ul aria-label="What Chikoo gets" className="grid gap-3">
+      <ul aria-label="What I get" className="grid gap-3">
         {[['❓', BUS_ASK], ['🚌', CHUNKS.T.text], ['📏', RULE]].map(([e, t]) => (
           <li key={e} className="flex min-h-[64px] items-center gap-4 rounded-2xl bg-violet-50 px-4 py-3 text-[15px] font-bold leading-snug text-violet-950 dark:bg-violet-950 dark:text-violet-50"><span aria-hidden className="text-[28px]">{e}</span>{t}</li>
         ))}
       </ul>
-      <Win>All of this goes to Chikoo together!</Win>
+      <Win>I get all of this together!</Win>
     </Stage>
   );
   return (
@@ -225,12 +225,17 @@ function S9(p: BrainScreenProps) {
 type Claim = 'time' | 'gate' | 'source';
 const CLAIMS: Record<Claim, { ask: string; items: TileItem[]; help: Help; next: Claim | 'end'; set: (r: Repair, x: string) => Repair }> = {
   time: { ask: 'Which time is right?', items: TIMES, help: TIME_HELP, next: 'gate', set: (r, time) => ({ ...r, time }) },
-  gate: { ask: 'And “from Gate 2”?', items: [{ id: 'keep', emoji: '👍', label: 'Keep it' }, { id: 'cut', emoji: '✂️', label: 'Take it out' }], next: 'source', set: (r, x) => ({ ...r, gate: x === 'keep' }),
+  gate: { ask: 'Does the note say this?', items: [{ id: 'keep', emoji: '👍', label: 'Keep it' }, { id: 'cut', emoji: '✂️', label: 'Take it out' }], next: 'source', set: (r, x) => ({ ...r, gate: x === 'keep' }),
     help: { clues: ['Read the note. Do you see a gate?', 'No proof means it must go.'], worked: 'The note has no gate. Tap Take it out.' } },
   source: { ask: 'Which page proves it?', items: PROOF_ORDER, help: PROOF_HELP, next: 'end', set: (r, x) => ({ ...r, source: x as DocId }) },
 };
 const FIXED: Repair = { time: '8:00 am', gate: false, source: 'picnic' };
 
+/** My answer in big words. The part to check is marked. */
+function Doubt({ text, part }: { text: string; part: string | null }) {
+  const [a, b] = part && text.includes(part) ? text.split(part) : [text, null];
+  return <p className="text-center text-[20px] font-extrabold leading-relaxed text-slate-800 dark:text-white">{a}{b !== null && <mark className="rounded-lg bg-amber-200 px-1.5 py-0.5 text-slate-900">{part}</mark>}{b}</p>;
+}
 function S10(p: BrainScreenProps) {
   const shelf = useShelf(['T']);
   const [step, setStep] = useStep<Claim | 'end'>(p, 'time', 'end');
@@ -246,7 +251,7 @@ function S10(p: BrainScreenProps) {
   const answer = c.items.find(x => !repairProblems(c.set(r, x.id), shelf).includes(step))!.id;
   return (
     <Stage step={step} ask={c.ask}>
-      <Bubble from="chikoo">{repairText(r)}</Bubble>
+      <Doubt text={repairText(r)} part={step === 'time' ? r.time : step === 'gate' ? 'from Gate 2' : null} />
       {step !== 'source' && <Piece id="T" stamp={false} />}
       <PickTile id={`${p.id}#${step}`} name={c.ask} items={c.items} answer={answer} help={c.help} onRight={() => { setR(c.set(r, answer)); setStep(c.next); if (c.next === 'end') p.done(); }} />
     </Stage>

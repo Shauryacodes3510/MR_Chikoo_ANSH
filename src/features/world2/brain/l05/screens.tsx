@@ -169,7 +169,7 @@ const S7: BrainScreen = ({ id, isChecked, done }) => {
 };
 
 /* 8. Two styles, one changed line. */
-const LINES: TileItem[] = [{ id: 'language', label: 'Language', emoji: '💬' }, { id: 'role', label: 'Job', emoji: '🎒' }, { id: 'rule', label: 'Rule', emoji: '📏' }, { id: 'tone', label: 'Mood', emoji: '🎉' }];
+const LINES: TileItem[] = [{ id: 'language', label: 'Language', emoji: '💬' }, { id: 'role', label: 'Job', emoji: '🎒' }, { id: 'rule', label: 'Rule', emoji: '📏' }];
 const S8: BrainScreen = ({ id, isChecked, done }) => {
   const [style] = useStyle();
   const a = useMemo(() => assemble(style), [style]);

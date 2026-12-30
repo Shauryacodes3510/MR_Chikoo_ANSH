@@ -32,7 +32,7 @@ export function ChatPanel({ chat, title, footer, draft }: { chat: Chat; title?: 
   useEffect(() => { const b = box.current; if (b) b.scrollTop = b.scrollHeight; }, [chat]);
   return (
     <ChatBox title={title} footer={footer}>
-      <div ref={box} tabIndex={0} aria-label="Messages" role="group" className={`grid max-h-[210px] min-h-[110px] content-start gap-2.5 overflow-y-auto ${FOCUS}`}>
+      <div ref={box} tabIndex={0} aria-label="Messages" role="group" className={`grid max-h-[290px] min-h-[110px] content-start gap-2.5 overflow-y-auto ${FOCUS}`}>
         {draft && !chat.msgs.length && <Bubble from="me">{draft}</Bubble>}
         {chat.msgs.map(m => <Bubble key={m.id} from={m.from}>{m.text}</Bubble>)}
         {p && (p.shown === 0 ? <Waiting /> : <Bubble from="chikoo">{p.parts.slice(0, p.shown).join('')}<span aria-hidden> ▍</span></Bubble>)}

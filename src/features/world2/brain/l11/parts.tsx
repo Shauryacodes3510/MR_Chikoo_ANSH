@@ -1,10 +1,9 @@
 import { useMemo, useState } from 'react';
 import { useW2FooterAction } from '../../../../components/exercises/w2/w2Footer';
-import { CATEGORIES, runBuild, startBoss, trackOf, type BossProject, type Citation, type Draft, type OutputId, type Run } from '../engine/boss';
+import { CATEGORIES, startBoss, trackOf, type BossProject, type Citation, type Draft, type OutputId, type Run } from '../engine/boss';
 import { noteText } from '../engine/diary';
 import { patchBrain, useBrain } from '../engine/store';
 import { Btn, Bubble, ChatBox, Sheet, SourcePage, tapSound } from '../kit';
-import { briefOf } from './help';
 
 /** The saved Boss project. Opening a later screen without one starts a copy. */
 export function useBoss(): [BossProject, (p: BossProject) => void] {
@@ -74,25 +73,4 @@ export function RunView({ p, run, onOpen }: { p: BossProject; run: Run; onOpen?:
       {run.citation && <button type="button" onClick={() => { tapSound(); setOpen(true); onOpen?.(); }} className="min-h-[46px] justify-self-start rounded-2xl border-2 border-violet-300 px-3 text-[14px] font-extrabold text-violet-800 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-sky-500 dark:border-violet-600 dark:text-violet-200">📎 {run.citation.label}</button>}
     </ChatBox>
   );
-}
-
-/* ---------- one quiet link on every build screen ---------- */
-export function MissionLink({ p }: { p: BossProject }) {
-  const [view, setView] = useState<'brief' | 'try' | null>(null);
-  const t = trackOf(p);
-  if (!t) return null;
-  return (
-    <div className="mt-3 text-center">
-      <Quiet label={`📋 ${t.name}`} onClick={() => setView('brief')} />
-      <Sheet open={!!view} title={`${t.emoji} ${t.name}`} onClose={() => setView(null)}>
-        <div className="grid gap-4">
-          {view === 'try' ? <RunView p={p} run={runBuild(p)} /> : <Brief p={p} />}
-          <Btn full tone="plain" onClick={() => setView(view === 'try' ? 'brief' : 'try')}>{view === 'try' ? 'Back to my mission' : '▶ Try my app'}</Btn>
-        </div>
-      </Sheet>
-    </div>
-  );
-}
-function Brief({ p }: { p: BossProject }) {
-  return <ul className="grid gap-3">{briefOf(trackOf(p)!).map(([e, x]) => <li key={x} className="flex items-center gap-3 text-[16px] font-extrabold"><span aria-hidden className="text-2xl">{e}</span>{x}</li>)}</ul>;
 }

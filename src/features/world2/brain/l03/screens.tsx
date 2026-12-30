@@ -277,7 +277,7 @@ const S11: BrainScreen = ({ id, isChecked, done }) => {
   };
   return (
     <Stage step="place">
-      <Hero size={110} caption={`“${answer}”`}>📥</Hero>
+      <Hero size={110} caption={`“${answer.split('. ')[0]}.”`}>📥</Hero>
       <Tiles name="Places in your app" items={SPOTS} wrong={wrong} onPick={drop} />
       <Clue m={m} />
     </Stage>

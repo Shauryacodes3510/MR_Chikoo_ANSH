@@ -83,7 +83,7 @@ export function RequestForm({ form, onChange }: { form: Form; onChange: (f: Form
 /** Three stops with the message above the one it has reached. */
 export function Route({ stops, at, stuck }: { stops: { label: string; emoji: string }[]; at: number; stuck: boolean }) {
   return (
-    <ol aria-label="Message path" className="relative grid grid-cols-3">
+    <ol aria-label="Message path" className="relative mt-4 grid grid-cols-3">
       <li aria-hidden className="absolute left-[17%] right-[17%] top-[84px] border-t-[3px] border-dashed border-slate-300 dark:border-slate-600" />
       {stops.map((s, i) => (
         <li key={s.label} className="relative flex flex-col items-center gap-2 text-[14px] font-extrabold text-slate-700 dark:text-slate-100">

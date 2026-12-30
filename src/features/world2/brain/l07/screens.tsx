@@ -6,7 +6,7 @@ import type { BrainScreenProps, BrainScreens } from '../types';
 import { Main } from '../l01/shared';
 import { PickTile, useStep, withReplay } from './parts';
 import {
-  ASK_SPORT, BAG_CARDS, BAG_SLOTS, bagReply, factText, knowsAce, NICK_ASK, NICK_LINE, nickReply,
+  ASK_SPORT, BAG_CARDS, BAG_SLOTS, bagReply, knowsAce, NICK_ASK, NICK_LINE, nickReply,
   picnicReply, retrieve, SPORT_ASK, sportReply, toggleCard, type BagCard, type Drawer,
 } from './memory';
 
@@ -17,18 +17,18 @@ const useStyle = () => { const p = useBrain().persona ?? DEFAULT_PERSONA; return
 /* ---------- S1: why did he forget? ---------- */
 
 const REASONS: TileItem[] = [
-  { id: 'angry', emoji: '😤', label: 'He is angry' },
+  { id: 'angry', emoji: '😤', label: 'I am angry' },
   { id: 'blank', emoji: '📄', label: 'New chat is blank' },
-  { id: 'broken', emoji: '🔧', label: 'He is broken' },
+  { id: 'broken', emoji: '🔧', label: 'I am broken' },
 ];
 const REASON_HELP: Help = { clues: ['Look at this chat. Is your nickname in it?', 'You typed it in the old chat, not here.'], worked: 'This chat never got your nickname. Tap New chat is blank.' };
 
 function S1({ id, isChecked, done }: BrainScreenProps) {
   return (
     <Story id={id} beats={[
-      { art: <Chikoo pose="wave" size={200} />, text: 'You say, “Call me Ace!” He says, “Hi Ace!”' },
+      { art: <Chikoo pose="wave" size={200} />, text: 'You say, “Call me Ace!” I say, “Hi Ace!”' },
       { art: <Hero size={180}>💬</Hero>, text: 'Next day, you open a new chat.' },
-      { art: <Chikoo pose="think" size={200} />, text: 'He forgot your name! Why?' },
+      { art: <Chikoo pose="think" size={200} />, text: 'I forgot your name! Why?' },
     ]}>
       <Stage step="why">
         <ChatBox title="New chat"><Bubble from="me">{NICK_ASK}</Bubble><Bubble from="chikoo">{nickReply([NICK_ASK])}</Bubble></ChatBox>
@@ -45,12 +45,12 @@ function S2(p: BrainScreenProps) {
   const go = (s: typeof step) => { tapSound(); setStep(s); };
   const second = step === 'fresh' || step === 'end';
   if (second) return (
-    <Stage step="two" ask={step === 'fresh' ? 'New chat! Does he still know?' : undefined}>
+    <Stage step="two" ask={step === 'fresh' ? 'New chat! Do I still know?' : undefined}>
       <ChatBox title="Chat 2">
         {step === 'end' && <><Bubble from="me">{NICK_ASK}</Bubble><Bubble from="chikoo">{nickReply([NICK_ASK])}</Bubble></>}
       </ChatBox>
       {step === 'fresh' ? <Main checked={p.isChecked} label="Ask my nickname" onPress={() => { good(); setStep('end'); p.done(); }} />
-        : <Win>He never saw your nickname in this chat.</Win>}
+        : <Win>I never saw your nickname in this chat.</Win>}
     </Stage>
   );
   return (
@@ -73,7 +73,7 @@ const BAG_TILES: TileItem[] = [
   { id: 'nick', emoji: BAG_CARDS.nick.emoji, label: NICK_LINE },
   { id: 'question', emoji: BAG_CARDS.question.emoji, label: NICK_ASK },
 ];
-const BAG_HELP: Help = { clues: ['He can’t see a card you leave out.', 'He needs the question and your nickname.'], worked: 'Pack “Call me Ace” and “What is my nickname?”' };
+const BAG_HELP: Help = { clues: ['I can’t see a card you leave out.', 'I need the question and your nickname.'], worked: 'Pack “Call me Ace” and “What is my nickname?”' };
 
 function S3(p: BrainScreenProps) {
   const [step, setStep] = useStep<'pack' | 'reply' | 'end'>(p, 'pack', 'end');
@@ -98,7 +98,7 @@ function S3(p: BrainScreenProps) {
       <Hero caption={over ? 'Too full! Take one out.' : bag.length ? <span className="text-[26px] tracking-widest">{bag.map(c => BAG_CARDS[c].emoji).join(' ')}</span> : 'Empty'}>🎒</Hero>
       <Tiles name="Cards to pack" items={BAG_TILES} done={bag} onPick={c => { tapSound(); setBag(toggleCard(bag, c as BagCard)); }} />
       <Clue m={m} />
-      <Main checked={p.isChecked} label="Ask Chikoo" disabled={over || !bag.length} onPress={ask} />
+      <Main checked={p.isChecked} label="Ask me" disabled={over || !bag.length} onPress={ask} />
     </Stage>
   );
 }
@@ -107,7 +107,7 @@ function S3(p: BrainScreenProps) {
 
 const OLD: Record<string, string> = { sport: 'I like cricket', nick: NICK_LINE, lunch: 'Idli for lunch' };
 const OLD_TILES: TileItem[] = [{ id: 'sport', emoji: '🏏', label: OLD.sport }, { id: 'nick', emoji: '🏷️', label: OLD.nick }, { id: 'lunch', emoji: '🍛', label: OLD.lunch }];
-const OLD_HELP: Help = { clues: ['He still can’t tell. Which message has a name?', 'You asked for your nickname.'], worked: '“Call me Ace” has your nickname. Tap it.' };
+const OLD_HELP: Help = { clues: ['I still can’t tell. Which message has a name?', 'You asked for your nickname.'], worked: '“Call me Ace” has your nickname. Tap it.' };
 
 function S4({ id, isChecked, done }: BrainScreenProps) {
   const [sent, setSent] = useState<string | null>(null);
@@ -116,7 +116,7 @@ function S4({ id, isChecked, done }: BrainScreenProps) {
   return (
     <Stage step="clue">
       <ChatBox>{lines.map(l => <Bubble key={l} from="me">{l}</Bubble>)}<Bubble from="chikoo">{nickReply(lines)}</Bubble></ChatBox>
-      <PickTile id={id} name="Old messages" items={OLD_TILES} answer="nick" help={OLD_HELP} solved={isChecked} onTry={setSent} onRight={done} win="The clue went along, so he knew!" />
+      <PickTile id={id} name="Old messages" items={OLD_TILES} answer="nick" help={OLD_HELP} solved={isChecked} onTry={setSent} onRight={done} win="The clue went along, so I knew!" />
     </Stage>
   );
 }
@@ -144,12 +144,12 @@ function S5({ id, isChecked, done }: BrainScreenProps) {
 /* ---------- S6: one table row ---------- */
 
 const COLS = [
-  { name: 'Who', ask: 'Who is this about?', want: 'P01' },
-  { name: 'What', ask: 'What do we know about P01?', want: 'sport' },
+  { name: 'Who', ask: 'Who is this about?', want: 'You' },
+  { name: 'What', ask: 'What do we know about you?', want: 'sport' },
   { name: 'Value', ask: 'Which sport?', want: 'cricket' },
 ];
-const CELLS: TileItem[] = [{ id: 'cricket', emoji: '🏏', label: 'cricket' }, { id: 'P01', emoji: '🧒', label: 'P01', sub: 'Learner' }, { id: 'sport', emoji: '🏅', label: 'sport' }];
-const ROW_HELP: Help = { clues: ['Who is a person. Value is the exact thing.', 'P01 is the learner. Cricket is a sport.'], worked: 'Who: P01. What: sport. Value: cricket.' };
+const CELLS: TileItem[] = [{ id: 'cricket', emoji: '🏏', label: 'cricket' }, { id: 'You', emoji: '🧒', label: 'You' }, { id: 'sport', emoji: '🏅', label: 'sport' }];
+const ROW_HELP: Help = { clues: ['Who is a person. Value is the exact thing.', 'The person is you. Cricket is a sport.'], worked: 'Who: you. What: sport. Value: cricket.' };
 
 function S6({ id, isChecked, done }: BrainScreenProps) {
   const [n, setN] = useDraft<number>(`${id}#cells`, isChecked ? COLS.length : 0);
@@ -172,7 +172,7 @@ function S6({ id, isChecked, done }: BrainScreenProps) {
           {COLS.map((c, i) => <span key={c.name} role="cell" className={`flex min-h-[56px] items-center justify-center rounded-2xl ${i < n ? 'bg-emerald-50 dark:bg-emerald-950' : i === n ? 'border-2 border-dashed border-violet-400 text-violet-500' : 'border-2 border-dashed border-slate-200 dark:border-slate-700'}`}>{i < n ? c.want : i === n ? '?' : ''}</span>)}
         </div>
       </div>
-      {all ? <Win>One neat row: P01 likes cricket.</Win> : <div><Tiles name="Cards" items={CELLS} done={COLS.slice(0, n).map(c => c.want)} wrong={wrong} onPick={pick} /><Clue m={m} /></div>}
+      {all ? <Win>One neat row: you like cricket.</Win> : <div><Tiles name="Cards" items={CELLS} done={COLS.slice(0, n).map(c => c.want)} wrong={wrong} onPick={pick} /><Clue m={m} /></div>}
     </Stage>
   );
 }
@@ -216,7 +216,7 @@ function S8({ id, isChecked, done }: BrainScreenProps) {
       <ChatBox title="New chat"><Bubble from="me">{SPORT_ASK}</Bubble>{sent && <Bubble from="chikoo">{sportReply(style, fact)}</Bubble>}</ChatBox>
       {sent !== 'card' ? <Tiles name="What to send" picked={sent} items={[{ id: 'none', emoji: '✉️', label: 'Only the question' }, { id: 'card', emoji: SPORT_EMOJI[sport ?? 'cricket'], label: 'My sport card' }]}
         onPick={x => { if (x === 'card') { good(); setSent('card'); done(); } else { tapSound(); setSent('none'); } }} />
-        : <Win>Fact he used: {fact && factText(fact)}</Win>}
+        : <Win>I used your card: {fact?.value}.</Win>}
     </Stage>
   );
 }
@@ -262,7 +262,7 @@ function S9(p: BrainScreenProps) {
 /* ---------- S10: what may be saved? ---------- */
 
 const DETAILS: TileItem[] = [{ id: 'password', emoji: '🔑', label: 'Password' }, { id: 'otp', emoji: '📲', label: 'OTP code' }, { id: 'language', emoji: '💬', label: 'Your language' }];
-const DETAIL_HELP: Help = { clues: ['That one is a secret! Which helps him talk?', 'Secrets open your accounts. Never share them.'], worked: 'Only language helps him choose words. Tap Your language.' };
+const DETAIL_HELP: Help = { clues: ['That one is a secret! Which helps me talk?', 'Secrets open your accounts. Never share them.'], worked: 'Only language helps me choose words. Tap Your language.' };
 
 const S10 = ({ id, isChecked, done }: BrainScreenProps) => (
   <Stage step="detail">
@@ -300,7 +300,7 @@ function S11(p: BrainScreenProps) {
     <Stage step="chat" ask={now ? undefined : 'Saved! Try both questions.'}>
       <ChatBox title="New chat">{now && <><Bubble from="me">{ASK_TEXT[now]}</Bubble><Bubble from="chikoo">{now === 'gravity' ? gravityReply({ language, tone }) : picnicReply(language)}</Bubble></>}</ChatBox>
       <Tiles name="Questions" done={asked} items={[{ id: 'gravity', emoji: '🍎', label: 'Gravity?' }, { id: 'picnic', emoji: '🧺', label: 'Picnic time?' }]} onPick={ask} />
-      {all && <Win>He knows your language, not school news.</Win>}
+      {all && <Win>I know your language, not school news.</Win>}
     </Stage>
   );
 }

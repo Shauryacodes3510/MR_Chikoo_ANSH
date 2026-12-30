@@ -9,7 +9,7 @@ import type { BrainScreen, BrainScreenProps, BrainScreens } from '../types';
 import { briefOf } from './help';
 import { NEEDS } from './needs';
 import { claim, GATE_SAYS, PANELS, RepairSheet } from './panels';
-import { MissionLink, Quiet, RunBar, RunView, useBoss } from './parts';
+import { Quiet, RunBar, RunView, useBoss } from './parts';
 
 /* ---------- S1 ---------- */
 const TOOLS = [['🧠', 'Brain'], ['🎭', 'Personality'], ['🎒', 'Memory'], ['📚', 'Library'], ['🔎', 'Search'], ['🛡️', 'Protection']];
@@ -89,7 +89,6 @@ const build = (cat: CategoryId): BrainScreen => function BuildScreen({ id, isChe
   return (
     <div>
       <Panel key={p.track} id={id} inline={isChecked} onPass={done} onFix={setFix} />
-      {!isChecked && <MissionLink p={p} />}
       <RepairSheet id={id} cat={fix} onCat={setFix} />
     </div>
   );
@@ -121,6 +120,7 @@ function S13({ id, isChecked, done }: BrainScreenProps) {
     if (p.results[c.id] && !g) return [];
     return [{ cat: c.id, emoji: c.emoji, text: p.results[c.id] && g ? GATE_SAYS[g.id][1] : SHORT[c.id] }];
   });
+  const next = rows[0];
   if (lit) return (
     <Stage step="lit">
       <motion.div initial={ms ? { scale: 0.8 } : false} animate={{ scale: 1 }} transition={{ duration: ms / 1000 }}>
@@ -133,18 +133,12 @@ function S13({ id, isChecked, done }: BrainScreenProps) {
   );
   return (
     <Stage step="dark">
-      <Hero size={rows.length ? 120 : 170} caption={<span role="status" className="text-[26px]">{v.score} / 100</span>}><span className={v.passed ? '' : 'opacity-60 grayscale'}>🧠</span></Hero>
-      {rows.length > 0 && (
-        <ul aria-label="To repair" className="grid gap-3">
-          {rows.slice(0, 3).map(r => (
-            <li key={r.cat} className="flex min-h-[60px] items-center gap-3 rounded-2xl border-2 border-slate-200 bg-white py-1 pl-4 pr-2 text-[15.5px] font-extrabold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
-              <span aria-hidden className="text-2xl">{r.emoji}</span><span className="min-w-0 flex-1 leading-snug">{r.text}</span><Btn tone="amber" label={`Fix: ${r.text}`} onClick={() => { tapSound(); setFix(r.cat); }}>Fix</Btn>
-            </li>
-          ))}
-        </ul>
-      )}
-      {rows.length > 3 && <Note>and {rows.length - 3} more</Note>}
+      <Hero size={170} caption={<span role="status" className="text-[26px]">{v.score} / 100</span>}><span className={v.passed ? '' : 'opacity-60 grayscale'}>🧠</span></Hero>
+      {/* One repair at a time, in building order. */}
+      {next && !v.passed && <p className="flex items-center justify-center gap-3 text-[17px] font-extrabold text-slate-700 dark:text-slate-100"><span aria-hidden className="text-[28px]">{next.emoji}</span>{next.text}</p>}
+      {next && !v.passed && <RunBar inline={isChecked} label="🔧 Fix it" onPress={() => { tapSound(); setFix(next.cat); }} />}
       {v.passed && <RunBar inline={isChecked} label="🚀 Launch practice preview" onPress={go} />}
+      {next && v.passed && <div className="text-center"><Quiet label={`🔧 ${next.text}`} onClick={() => setFix(next.cat)} /></div>}
       <RepairSheet id={id} cat={fix} onCat={setFix} />
     </Stage>
   );

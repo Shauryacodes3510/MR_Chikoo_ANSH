@@ -22,7 +22,7 @@ function S1({ id, isChecked, done }: BrainScreenProps) {
   return (
     <Story id={id} beats={[
       { art: <Hero size={180}>🚌</Hero>, text: 'Picnic day! When does the bus leave?' },
-      { art: <Hero size={180}>🗄️</Hero>, text: 'Chikoo’s drawer only knows what you like.' },
+      { art: <Hero size={180}>🗄️</Hero>, text: 'My drawer only knows what you like.' },
       { art: <Chikoo pose="think" size={200} />, text: 'He won’t guess. Where is the answer?' },
     ]}>
       <Stage step="where">
@@ -303,7 +303,7 @@ function S11(p: BrainScreenProps) {
     </Stage>
   );
   if (step === 'pin') return (
-    <Stage step="pin" ask="Tap the piece to pin.">
+    <Stage step="pin" ask="Tap the best match.">
       <SearchBar>{text}</SearchBar>
       <div><Results hits={found.hits} wrong={wrong} onOpen={pin} /><Clue m={m} /></div>
     </Stage>

@@ -108,20 +108,20 @@ export function DiaryLab(p: BrainScreenProps) {
   if (step === 'end' || !cricket) return (
     <Stage step="end">
       <Hero size={190} caption="Your diary helper is ready!"><Chikoo pose="jump" size={165} /></Hero>
-      <Win>🏫 3 school tests ✅ 📔 3 diary tests ✅</Win>
+      <Win>I read your notes. No guessing!</Win>
     </Stage>
   );
   if (step === 'check') {
     const to = freePlaces(notes)[0];
     return (
-      <Stage step="check" ask="He is right! But the match moved.">
+      <Stage step="check" ask="I was right! But the match moved.">
         <Page n={cricket} mark={answer?.value} />
         {main(`Change to ${to}`, () => { setNotes(editNote(notes, cricket.id, { place: to })); go('changed'); })}
       </Stage>
     );
   }
   if (step === 'changed') return (
-    <Stage step="changed" ask="New note! Will his answer change?">
+    <Stage step="changed" ask="New note! Will my answer change?">
       <Page n={cricket} />
       {main('Ask again', () => go('moved'))}
     </Stage>
