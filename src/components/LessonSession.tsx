@@ -118,10 +118,12 @@ import W2ProjectMaker from './exercises/w2/W2ProjectMaker';
 import W2Publish from './exercises/w2/W2Publish';
 import W2AgentSim from './exercises/w2/W2AgentSim';
 import W2HomeBuilder from './exercises/w2/W2HomeBuilder';
+import W2Brain from '../features/world2/brain/W2Brain';
+import type { LessonResume } from '../features/world2/brain/resume';
 import { W2FooterContext, type W2FooterSlot } from './exercises/w2/w2Footer';
 import { correctAnswerFor } from '../features/world2/correctAnswer';
 /** World 2 screens: each reports `true` (or false) itself once the kid finishes it. */
-const W2_SELF_CHECK_TYPES = ['w2_page_builder', 'w2_layer_reveal', 'w2_code_peek', 'w2_robot_boot', 'w2_code_fix', 'w2_live_edit', 'w2_prompt_ladder', 'w2_prompt_fix', 'w2_logo_maker', 'w2_spot_problems', 'w2_mockup_match', 'w2_prompt_write', 'w2_mockup_draw', 'w2_mockup_send', 'w2_tap_game', 'w2_quiz_app', 'w2_bug_hunt', 'w2_project_maker', 'w2_publish', 'w2_agent_sim', 'w2_home_builder'];
+const W2_SELF_CHECK_TYPES = ['w2_brain', 'w2_page_builder', 'w2_layer_reveal', 'w2_code_peek', 'w2_robot_boot', 'w2_code_fix', 'w2_live_edit', 'w2_prompt_ladder', 'w2_prompt_fix', 'w2_logo_maker', 'w2_spot_problems', 'w2_mockup_match', 'w2_prompt_write', 'w2_mockup_draw', 'w2_mockup_send', 'w2_tap_game', 'w2_quiz_app', 'w2_bug_hunt', 'w2_project_maker', 'w2_publish', 'w2_agent_sim', 'w2_home_builder'];
 import { generateAdaptiveSession, UserPerformance } from '../lib/sessionGenerator';
 import { soundManager, enterFullscreen, exitFullscreen, isStorylineLesson } from '../lib/sounds';
 import ChikooExplanationOverlay from './ChikooExplanationOverlay';
@@ -170,6 +172,9 @@ interface LessonSessionProps {
   onRetryLesson?: () => void;
   /** App admins: skip videos, questions or the whole lesson. */
   canSkip?: boolean;
+  /** Continue from here (refresh or re-open). Without it a lesson starts at the first screen, as always. */
+  resumeFrom?: LessonResume | null;
+  onPlaceChange?: (place: LessonResume) => void;
 }
 
 /** Challenge and guardian lessons need this share of right answers. An admin's skip counts as a pass. */
@@ -284,7 +289,9 @@ export default function LessonSession({
   energy = 25,
   nextEnergyIn = null,
   onRetryLesson,
-  canSkip = false
+  canSkip = false,
+  resumeFrom = null,
+  onPlaceChange
 }: LessonSessionProps) {
   // Generate challenges once when the session starts to prevent re-shuffling on every render
   const [adaptiveChallenges] = useState(() => {
@@ -340,10 +347,10 @@ export default function LessonSession({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [currentIndex, setCurrentIndex] = useState(resumeFrom?.index ?? 0);
   const [selectedOption, setSelectedOption] = useState<any>(null);
-  const [isChecked, setIsChecked] = useState(false);
-  const [isCorrect, setIsCorrect] = useState(false);
+  const [isChecked, setIsChecked] = useState(!!resumeFrom?.history[resumeFrom.index]?.isChecked);
+  const [isCorrect, setIsCorrect] = useState(!!resumeFrom?.history[resumeFrom.index]?.isCorrect);
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [positiveFeedback, setPositiveFeedback] = useState('Well Done!');
   /** XP earned by the last correct answer, shown as a small "+N XP" pill in the feedback bar. */
@@ -376,7 +383,7 @@ export default function LessonSession({
     () => adaptiveChallenges.filter((c: any) => !isReadingChallenge(c)).length,
     [adaptiveChallenges]
   );
-  const [xpEarned, setXpEarned] = useState(0);
+  const [xpEarned, setXpEarned] = useState(resumeFrom?.xp ?? 0);
   // XP the server really gave for this level (a daily/weekly cap can make it less than the level's XP).
   const [grantedXp, setGrantedXp] = useState<number | null>(null);
   useEffect(() => {
@@ -388,7 +395,7 @@ export default function LessonSession({
     window.addEventListener(XP_GRANTED_EVENT, onGranted);
     return () => window.removeEventListener(XP_GRANTED_EVENT, onGranted);
   }, [lesson.id]);
-  const [correctCount, setCorrectCount] = useState(0);
+  const [correctCount, setCorrectCount] = useState(resumeFrom?.correct ?? 0);
   const [attempts, setAttempts] = useState<{ [index: number]: number }>({});
   const [sessionStreak, setSessionStreak] = useState(0);
   const [maxSessionStreak, setMaxSessionStreak] = useState(0);
@@ -503,7 +510,7 @@ export default function LessonSession({
 
   // Lesson history and navigation state for reviewing previous screens and quit confirmation
   const isReplayLevel = Boolean(isReplay || skipHeartCheck);
-  const [highestReachedIndex, setHighestReachedIndex] = useState(0);
+  const [highestReachedIndex, setHighestReachedIndex] = useState(resumeFrom?.highest ?? 0);
   const [showQuitConfirm, setShowQuitConfirm] = useState(false);
   const [screenHistory, setScreenHistory] = useState<{
     [index: number]: {
@@ -512,9 +519,15 @@ export default function LessonSession({
       isCorrect: boolean;
       feedback?: 'correct' | 'incorrect' | null;
     };
-  }>({});
+  }>(resumeFrom?.history ?? {});
   const screenHistoryRef = useRef(screenHistory);
   screenHistoryRef.current = screenHistory;
+  const onPlaceChangeRef = useRef(onPlaceChange);
+  onPlaceChangeRef.current = onPlaceChange;
+  useEffect(() => {
+    if (isSessionFinished) return;
+    onPlaceChangeRef.current?.({ index: currentIndex, highest: highestReachedIndex, history: screenHistory, xp: xpEarned, correct: correctCount });
+  }, [currentIndex, highestReachedIndex, screenHistory, xpEarned, correctCount, isSessionFinished]);
 
   // Listen to Android hardware back button and browser back arrow
   useEffect(() => {
@@ -1156,6 +1169,7 @@ export default function LessonSession({
       case 'c4_concept_matcher':
       case 'c14_memory_flip_cards':
       case 'c16_eliminate_wrong':
+      case 'w2_brain':
       case 'w2_page_builder':
       case 'w2_layer_reveal':
       case 'w2_code_peek':
@@ -2042,6 +2056,8 @@ export default function LessonSession({
             selectedOption={selectedOption}
           />
         );
+      case 'w2_brain':
+        return <W2Brain key={currentChallenge.id} config={(currentChallenge as any).brain} isChecked={isChecked} onSelect={handleSelect} />;
       case 'w2_page_builder':
         return <W2PageBuilder key={currentChallenge.id} config={(currentChallenge as any).pageBuilder} isChecked={isChecked} onSelect={handleSelect} />;
       case 'w2_layer_reveal':

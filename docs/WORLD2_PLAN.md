@@ -117,6 +117,12 @@ Tags used below: **[V]** video · **[C]** concept card · **[B]** build · **[F]
 
 ### UNIT 2: Chikoo's Brain (ML, LLMs & RAG)
 
+> **Replaced (31 Dec 2026).** Unit 2 now follows `docs/world2-unit2/SPEC_V2.md`: 11 lessons, 120 screens, one assistant built step by step
+> (Meet the LLM, Tiny Chikoo-GPT, Connect Your First AI, Chatbot, Personality, Control, Memory, Knowledge Base, RAG, Fix & Protect, Boss).
+> How to build a lesson: `docs/world2-unit2/BUILD_GUIDE.md`. Code: `src/features/world2/brain/`. Played from `/test` only; not in the database.
+> **Still to place:** training vs testing, biased data, neurons and weights from the old list below. The spec leaves them for "Unit 3", which is Senses here.
+> The old 10-lesson list is kept for reference.
+
 **After this unit the kid can:** know when to use rules vs learning · train and test a model · spot bad and biased data · see how LLMs pick the next word · train a tiny language model · build a brain that answers from notes (RAG).
 
 | # | Lesson | What they learn | How they learn it | What we use |
