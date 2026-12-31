@@ -49,7 +49,7 @@ export function DiaryLab(p: BrainScreenProps) {
   const chat = <ChatBox title="My Diary"><Bubble from="me">{WHERE_ASK}</Bubble><Bubble from="chikoo">{answer?.answer}</Bubble></ChatBox>;
 
   if (step === 'start') return (
-    <Stage step="start" ask="First, test your school helper.">
+    <Stage step="start">
       <Hero size={150}>🏫</Hero>
       {main('Run 3 tests', () => go('tested'))}
     </Stage>

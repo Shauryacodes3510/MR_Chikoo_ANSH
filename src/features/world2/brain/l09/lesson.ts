@@ -16,6 +16,6 @@ export default defineLesson({
     { level: 2, q: 'Prove my answer! Tap the page it came from.', why: 'A citation names the source, so anyone can open the page and check.' },
     { level: 3, q: 'What colour is the bus? Use only this note.', why: 'The note is about the bus, but it never says a colour. “I don’t know” is the honest answer.' },
     { level: 3, q: 'I made some of this up. Fix my answer!', why: 'Check each part by itself. The time was wrong and no page mentions a gate.' },
-    { level: 3, q: 'Let’s build a diary helper from what you made!', why: 'I read the newest note each time. Change the note and the answer changes, with no training.' },
+    { level: 3, q: 'Next we make a diary helper! First, test the school one.', why: 'I read the newest note each time. Change the note and the answer changes, with no training.' },
   ],
 });
