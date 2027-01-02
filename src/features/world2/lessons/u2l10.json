@@ -1,0 +1,338 @@
+{
+ "id": "les_w4u2l10",
+ "module_id": "w4_u2_brain",
+ "title": "Answers From My Diary 📖",
+ "description": "An open-book exam for AI.",
+ "difficulty": "Easy",
+ "xp_reward": 100,
+ "order_index": 9,
+ "challenges": [
+  {
+   "id": "w4u2l10_s01",
+   "type": "w2_library",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "Help me answer from my diary! Find the right note. 📖",
+   "library": {
+    "mode": "rag",
+    "levelTag": "LEVEL 1 · GET IT",
+    "notes": [
+     "I ate mango ice cream on Sunday",
+     "My best friend is Momo the cat",
+     "I lost my red sock at school"
+    ],
+    "rounds": [
+     {
+      "ask": "Who is your best friend?",
+      "note": 1,
+      "answer": "My best friend is Momo the cat! 🐱"
+     }
+    ],
+    "win": "Find, add, answer. That is RAG!"
+   },
+   "explanation": {
+    "text": "Find the note, add it to the question, then answer. This is called RAG. It is like an open-book exam!",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l10_s02",
+   "type": "c4_concept_matcher",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "RAG has three steps. Match them! 🧩",
+   "pairs": [
+    {
+     "left": "Find 🔍",
+     "right": "Pick the right note"
+    },
+    {
+     "left": "Add ➕",
+     "right": "Put it with the question"
+    },
+    {
+     "left": "Answer 💬",
+     "right": "Reply from the note"
+    }
+   ],
+   "explanation": {
+    "text": "RAG = Retrieval (find), Augmented (add), Generation (answer).",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l10_s03",
+   "type": "c1_multiple_choice",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "Why does the AI show “From Note 2”? 📄",
+   "options": [
+    "To look cool",
+    "So you can check it",
+    "To use more space"
+   ],
+   "correctAnswer": "So you can check it",
+   "explanation": {
+    "text": "The source lets you check the answer yourself.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l10_s04",
+   "type": "c9_true_false",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "If the answer is not in the notes, the AI should make one up.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correctAnswer": "false",
+   "explanation": {
+    "text": "False! A good AI says: I do not know.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l10_s05",
+   "type": "w2_library",
+   "xpValue": 15,
+   "difficulty": "easy",
+   "question": "Your AI read YOUR notes. Ask it everything! 💬",
+   "library": {
+    "mode": "ask",
+    "levelTag": "LEVEL 2 · BUILD IT",
+    "win": "It knows your notes, and it is honest! 💙"
+   },
+   "explanation": {
+    "text": "It answers from your notes and shows the source. No note? Then it says so.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l10_s06",
+   "type": "w2_verdict",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "Check the source! Does the answer match the note? 🔎",
+   "verdict": {
+    "buttons": [
+     "✅ Matches",
+     "🚩 Made up"
+    ],
+    "items": [
+     {
+      "right": 0,
+      "why": "Yes, the note says Sunday.",
+      "ask": "📄 Note: The match is on Sunday.",
+      "say": "The match is on Sunday!"
+     },
+     {
+      "right": 1,
+      "why": "The note says one cat, not three dogs!",
+      "ask": "📄 Note: Riya has a cat.",
+      "say": "Riya has three dogs!"
+     },
+     {
+      "right": 1,
+      "why": "The note never says who won.",
+      "ask": "📄 Note: We played chess.",
+      "say": "You won the chess game!",
+      "hint": "Does the note say who won?"
+     }
+    ],
+    "win": "Sharp eyes! Always check the source. 🔎"
+   },
+   "explanation": {
+    "text": "Always compare the answer with its note.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l10_s07",
+   "type": "w2_live_edit",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "I answer without my notes! Add them to my prompt. ➕",
+   "liveEdit": {
+    "base": {
+     "html": "<div class=\"p\" id=\"o\"></div>",
+     "css": ".p{min-height:100vh;box-sizing:border-box;padding:18px 14px;background:#ede9fe;font-weight:700}.u,.a{border-radius:16px;padding:9px 12px;margin:0 0 10px;font-size:17px;line-height:1.35}.u{background:#7c3aed;color:#fff;margin-left:34px;border-bottom-right-radius:4px}.a{background:#fff;color:#1e293b;margin-right:22px;border-bottom-left-radius:4px}.c{background:#fff;color:#1e293b;border-radius:14px;padding:10px 12px;margin:0 0 9px;font-size:16px}.ok{background:#dcfce7;color:#166534}.bad{background:#fee2e2;color:#b91c1c}.mid{text-align:center;font-size:46px;margin:6px 0}.off{opacity:.35}",
+     "js": "var question='Where is my sock? ',notes='The sock is under the bed.',prompt='';addEventListener('load',function(){document.getElementById('o').innerHTML=(function(){var n=prompt.indexOf('bed')>0;return '<div class=\"u\">'+question+'</div>'+(n?'<div class=\"c\">📄 '+notes+'</div><div class=\"a\">Under the bed! 🧦</div>':'<div class=\"a\">Umm… on the moon? 🌙</div>');})();});"
+    },
+    "lines": [
+     {
+      "kind": "js",
+      "code": "prompt = question;",
+      "note": "what the AI reads"
+     }
+    ],
+    "edits": [
+     {
+      "line": 0,
+      "token": "question",
+      "label": "prompt",
+      "choices": [
+       "question",
+       "question + notes"
+      ]
+     }
+    ],
+    "goalText": "Find the sock",
+    "goals": [
+     {
+      "line": 0,
+      "anyOf": [
+       "question + notes"
+      ]
+     }
+    ],
+    "hint": "The AI must read the notes too!",
+    "maxMisses": 2
+   },
+   "explanation": {
+    "text": "RAG is one small plus sign: question + notes.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l10_s08",
+   "type": "c4_concept_matcher",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "Three ways to make an AI know more. Match them! 🧠",
+   "pairs": [
+    {
+     "left": "Training 🏋️",
+     "right": "Teaches it to talk"
+    },
+    {
+     "left": "Memory 🗄️",
+     "right": "Things about you"
+    },
+    {
+     "left": "RAG 📖",
+     "right": "Facts from notes"
+    }
+   ],
+   "explanation": {
+    "text": "Training changes the brain and is slow. Memory keeps things about you. RAG reads notes that you can change any time.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l10_s09",
+   "type": "c1_multiple_choice",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "Your school timetable changes every week. What is best? 📅",
+   "options": [
+    "Train a new AI every week",
+    "RAG: change the note",
+    "Hope it guesses right"
+   ],
+   "correctAnswer": "RAG: change the note",
+   "explanation": {
+    "text": "Notes are easy to change. Training again every week would be slow and costly.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l10_s10",
+   "type": "w2_library",
+   "xpValue": 15,
+   "difficulty": "easy",
+   "question": "Two questions, no help. Be my brain! 🏆",
+   "library": {
+    "mode": "rag",
+    "levelTag": "LEVEL 3 · CHALLENGE",
+    "notes": [
+     "The school fair is on Saturday",
+     "Our class sells lemonade",
+     "The bus leaves at 9"
+    ],
+    "rounds": [
+     {
+      "ask": "What can I drink at the fair?",
+      "note": 1,
+      "answer": "Lemonade! Your class sells it. 🍋"
+     },
+     {
+      "ask": "Who won the fair last year?",
+      "note": -1,
+      "answer": "I do not know. It is not in my notes."
+     }
+    ],
+    "win": "You did it like a pro! 🏆"
+   },
+   "explanation": {
+    "text": "One answer was in the notes. The other was not, and you were honest.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l10_s11",
+   "type": "c7_sequence_builder",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "An AI answers from a diary. Put it in order! 📖",
+   "steps": [
+    {
+     "id": "t0",
+     "text": "❓ You ask a question"
+    },
+    {
+     "id": "t1",
+     "text": "🔍 It finds the right note"
+    },
+    {
+     "id": "t2",
+     "text": "➕ It adds the note"
+    },
+    {
+     "id": "t3",
+     "text": "💬 It answers with the source"
+    }
+   ],
+   "correctOrder": [
+    "t0",
+    "t1",
+    "t2",
+    "t3"
+   ],
+   "explanation": {
+    "text": "Question, find, add, answer with the source.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l10_s12",
+   "type": "w2_robot_boot",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "I can use a diary now! Power up my brain. ⚡",
+   "robotBoot": {
+    "part": "brain",
+    "step": 10,
+    "total": 11,
+    "message": "I answer from your notes! 📖"
+   },
+   "explanation": {
+    "text": "Chikoo answers from real notes. One lesson left: the BOSS!",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  }
+ ]
+}

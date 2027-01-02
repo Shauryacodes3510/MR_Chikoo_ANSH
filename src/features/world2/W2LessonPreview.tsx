@@ -13,6 +13,15 @@ import u1l9 from './lessons/u1l9.json';
 import u1l10 from './lessons/u1l10.json';
 import u2l1 from './lessons/u2l1.json';
 import u2l2 from './lessons/u2l2.json';
+import u2l3 from './lessons/u2l3.json';
+import u2l4 from './lessons/u2l4.json';
+import u2l5 from './lessons/u2l5.json';
+import u2l6 from './lessons/u2l6.json';
+import u2l7 from './lessons/u2l7.json';
+import u2l8 from './lessons/u2l8.json';
+import u2l9 from './lessons/u2l9.json';
+import u2l10 from './lessons/u2l10.json';
+import u2l11 from './lessons/u2l11.json';
 
 const LessonSession = React.lazy(() => import('../../components/LessonSession'));
 
@@ -30,6 +39,15 @@ const LESSONS: { label: string; data: any }[] = [
   { label: "Unit 1 · Lesson 10: BOSS Chikoo's Home", data: u1l10 },
   { label: 'Unit 2 · Lesson 1: How an LLM Talks 🧠', data: u2l1 },
   { label: 'Unit 2 · Lesson 2: Train Your Tiny GPT 🏋️', data: u2l2 },
+  { label: 'Unit 2 · Lesson 3: Fix Your GPT 🔧', data: u2l3 },
+  { label: 'Unit 2 · Lesson 4: Big Brain, Secret Key 🔑', data: u2l4 },
+  { label: 'Unit 2 · Lesson 5: Connect the API 🔌', data: u2l5 },
+  { label: 'Unit 2 · Lesson 6: Build Your Chatbot 💬', data: u2l6 },
+  { label: 'Unit 2 · Lesson 7: Your Own Rules 📜', data: u2l7 },
+  { label: 'Unit 2 · Lesson 8: Chikoo Remembers 🎒', data: u2l8 },
+  { label: 'Unit 2 · Lesson 9: The Notes Library 📚', data: u2l9 },
+  { label: 'Unit 2 · Lesson 10: Answers From My Diary 📖', data: u2l10 },
+  { label: 'Unit 2 · Lesson 11: BOSS: Launch Your AI 🚀', data: u2l11 },
 ];
 
 export default function W2LessonPreview() {

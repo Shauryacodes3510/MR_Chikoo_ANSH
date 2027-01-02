@@ -20,15 +20,29 @@ export function useGame({ isChecked, onSelect }: { isChecked: boolean; onSelect:
   };
 }
 
+export const CARD = 'rounded-2xl border-2 bg-white font-display font-extrabold text-slate-800 dark:bg-slate-800 dark:text-slate-100';
+export const IDLE = 'border-slate-200 shadow-[0_3px_0_#e2e8f0] dark:border-slate-600 dark:shadow-[0_3px_0_#0f172a]';
+/** A sentence as words for `ChikooBubble`; words starting with `hot` are marked. */
+export const say = (s: string, hot?: string) => s.split(' ').map(text => ({ text, hot: !!hot && text.startsWith(hot) }));
+
+/** A white card to tap. `state` colours it after the tap. */
+export function PickCard({ children, onClick, disabled, state = 'idle', className = '' }: { children: ReactNode; onClick?: () => void; disabled?: boolean; state?: 'idle' | 'on' | 'right' | 'wrong'; className?: string }) {
+  const tone = { idle: IDLE, on: 'border-violet-500 shadow-[0_4px_0_#7c3aed]', right: 'border-emerald-500 !bg-emerald-50 dark:!bg-emerald-900', wrong: 'border-amber-400 opacity-70' }[state];
+  return (
+    <motion.button type="button" disabled={disabled} onClick={onClick} whileTap={disabled ? undefined : { scale: 0.96 }} animate={state === 'wrong' ? { x: [0, -6, 6, -4, 4, 0] } : { x: 0 }} transition={{ duration: 0.35 }}
+      className={`min-h-[50px] w-full px-3 py-2 text-[14.5px] leading-tight ${CARD} ${tone} ${className}`}>{children}</motion.button>
+  );
+}
+
 /** Chikoo's chat inside a phone. Same dark frame as `W2Phone`, drawn in React so words can pop in one by one. */
-export function ChatPhone({ children, width = 172, height = 262, glow }: { children: ReactNode; width?: number; height?: number; glow?: string }) {
+export function ChatPhone({ children, width = 172, height = 262, glow, title = 'Chikoo' }: { children: ReactNode; width?: number; height?: number; glow?: string; title?: string }) {
   return (
     <div className="relative shrink-0 rounded-[28px] bg-slate-900 p-[7px] font-display" style={{ width: width + 14, boxShadow: `${glow ? `0 0 0 3px ${glow}, ` : ''}0 12px 30px rgba(0,0,0,.25)` }}>
       <div className="absolute left-1/2 top-[3px] h-[4px] w-10 -translate-x-1/2 rounded-full bg-slate-700" />
       <div className="flex flex-col overflow-hidden rounded-[22px] bg-gradient-to-b from-sky-50 to-violet-100" style={{ width, height }}>
         <div className="flex items-center gap-1.5 bg-gradient-to-r from-violet-600 to-fuchsia-500 px-2.5 py-2">
           <img src="/logo.webp" alt="" className="h-6 w-6 rounded-full bg-white object-cover" />
-          <span className="text-[13px] font-extrabold text-white">Chikoo</span>
+          <span className="truncate text-[13px] font-extrabold text-white">{title}</span>
           <span className="ml-auto h-2 w-2 rounded-full bg-emerald-300" />
         </div>
         <div className="flex min-h-0 flex-1 flex-col gap-2 p-2.5">{children}</div>

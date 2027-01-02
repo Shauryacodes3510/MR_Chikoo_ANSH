@@ -1,0 +1,363 @@
+{
+ "id": "les_w4u2l4",
+ "module_id": "w4_u2_brain",
+ "title": "Big Brain, Secret Key 🔑",
+ "description": "Call a giant AI, and keep your key safe.",
+ "difficulty": "Easy",
+ "xp_reward": 100,
+ "order_index": 3,
+ "challenges": [
+  {
+   "id": "w4u2l4_s01",
+   "type": "w2_api_flow",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "My tiny brain is small. Big AIs live far away! Send the waiter. 🍽️",
+   "apiFlow": {
+    "mode": "path",
+    "levelTag": "LEVEL 1 · GET IT",
+    "stops": [
+     {
+      "emoji": "🧒",
+      "label": "You"
+     },
+     {
+      "emoji": "🤵",
+      "label": "Waiter"
+     },
+     {
+      "emoji": "👨‍🍳",
+      "label": "Kitchen"
+     }
+    ],
+    "path": [
+     {
+      "to": 0,
+      "carry": "1 dosa please!",
+      "say": "Tap the glowing stop."
+     },
+     {
+      "to": 1,
+      "carry": "📝 1 dosa",
+      "say": "The waiter takes your order."
+     },
+     {
+      "to": 2,
+      "carry": "📝 1 dosa",
+      "say": "The kitchen makes it."
+     },
+     {
+      "to": 1,
+      "carry": "🥞 Dosa",
+      "say": "The waiter carries it back."
+     },
+     {
+      "to": 0,
+      "carry": "🥞 Yum!",
+      "say": ""
+     }
+    ],
+    "win": "An API is a waiter for apps!"
+   },
+   "explanation": {
+    "text": "An API carries a question from your app to another computer and brings the answer back. Just like a waiter!",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l4_s02",
+   "type": "c4_concept_matcher",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "These are big AIs. Who makes each one? 🧠",
+   "pairs": [
+    {
+     "left": "GPT",
+     "right": "OpenAI"
+    },
+    {
+     "left": "Gemini",
+     "right": "Google"
+    },
+    {
+     "left": "Claude",
+     "right": "Anthropic"
+    }
+   ],
+   "explanation": {
+    "text": "GPT comes from OpenAI, Gemini from Google and Claude from Anthropic. An app can choose any of them.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l4_s03",
+   "type": "w2_verdict",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "Tiny GPT or big AI? Pick the right brain! 🧠",
+   "verdict": {
+    "buttons": [
+     "🐣 Tiny GPT",
+     "🐘 Big AI"
+    ],
+    "items": [
+     {
+      "right": 0,
+      "why": "One next word is easy for a tiny brain.",
+      "ask": "Guess my next word: I love…",
+      "hint": "That is only one small word!"
+     },
+     {
+      "right": 1,
+      "why": "Long stories need a big brain.",
+      "ask": "Write a long story about a dragon.",
+      "hint": "Tiny GPT knows only a few lines."
+     },
+     {
+      "right": 1,
+      "why": "That needs a lot of knowledge.",
+      "ask": "Explain black holes to me.",
+      "hint": "Did Tiny GPT ever read about space?"
+     }
+    ],
+    "win": "Small job, small brain. Big job, big brain!"
+   },
+   "explanation": {
+    "text": "Small jobs need a small brain: it is fast and free. Big jobs need a big AI, and that costs money.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l4_s04",
+   "type": "c1_multiple_choice",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "What does an API do? 🤵",
+   "options": [
+    "Charges your phone",
+    "Carries messages to the AI and back",
+    "Draws the buttons"
+   ],
+   "correctAnswer": "Carries messages to the AI and back",
+   "explanation": {
+    "text": "The API is the waiter between your app and the AI.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l4_s05",
+   "type": "w2_key_trap",
+   "xpValue": 15,
+   "difficulty": "easy",
+   "question": "A big AI needs an API key. Let us make a test one! 🔑",
+   "keyTrap": {
+    "mode": "trap",
+    "levelTag": "LEVEL 2 · BUILD IT",
+    "win": "A key lives only in the backend! 🔒"
+   },
+   "explanation": {
+    "text": "Anyone with your key can use it, and you pay. Never paste a key in a chat. If it leaks, revoke it and make a new one.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l4_s06",
+   "type": "c1_multiple_choice",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "Your key leaked in a chat! What do you do first? 🚨",
+   "options": [
+    "Delete the chat",
+    "Revoke it, then make a new one",
+    "Wait and see"
+   ],
+   "correctAnswer": "Revoke it, then make a new one",
+   "explanation": {
+    "text": "Deleting the chat is too late: someone may have copied the key. Revoke it, so it stops working.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l4_s07",
+   "type": "w2_verdict",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "Is this a safe home for a key? 🏠",
+   "verdict": {
+    "buttons": [
+     "✅ Safe",
+     "🚫 Not safe"
+    ],
+    "items": [
+     {
+      "right": 1,
+      "why": "Everyone in the group can copy it.",
+      "ask": "Key in a WhatsApp group"
+     },
+     {
+      "right": 0,
+      "why": "People cannot see inside the backend.",
+      "ask": "Key in the backend safe",
+      "hint": "Can people look inside the backend?"
+     },
+     {
+      "right": 1,
+      "why": "Anyone can pause the video and read it.",
+      "ask": "Key in a YouTube video"
+     }
+    ],
+    "title": "Where is the key?",
+    "win": "Keys live in the backend. Only there!"
+   },
+   "explanation": {
+    "text": "Only the backend is hidden from people. Everything else can be seen or copied.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l4_s08",
+   "type": "w2_key_trap",
+   "xpValue": 15,
+   "difficulty": "easy",
+   "question": "Somebody wants your key again. What do you do? 😏",
+   "keyTrap": {
+    "mode": "again",
+    "title": "Support Team",
+    "ask": "I am from support. Send your API key and I will fix your app! 🛠️",
+    "win": "Waah, smart! Real helpers never ask. 🎉"
+   },
+   "explanation": {
+    "text": "Real helpers never ask for your key. If someone asks, it is a trick.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l4_s09",
+   "type": "c9_true_false",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "It is okay to give your API key to your best friend.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correctAnswer": "false",
+   "explanation": {
+    "text": "False! A key is only for your backend. Even a good friend can lose it by mistake.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l4_s10",
+   "type": "w2_live_edit",
+   "xpValue": 20,
+   "difficulty": "medium",
+   "question": "My key is written in the app! Hide it. 🙈",
+   "liveEdit": {
+    "base": {
+     "html": "<div class=\"p\" id=\"o\"></div>",
+     "css": ".p{min-height:100vh;box-sizing:border-box;padding:18px 14px;background:#ede9fe;font-weight:700}.u,.a{border-radius:16px;padding:9px 12px;margin:0 0 10px;font-size:17px;line-height:1.35}.u{background:#7c3aed;color:#fff;margin-left:34px;border-bottom-right-radius:4px}.a{background:#fff;color:#1e293b;margin-right:22px;border-bottom-left-radius:4px}.c{background:#fff;color:#1e293b;border-radius:14px;padding:10px 12px;margin:0 0 9px;font-size:16px}.ok{background:#dcfce7;color:#166534}.bad{background:#fee2e2;color:#b91c1c}.mid{text-align:center;font-size:46px;margin:6px 0}.off{opacity:.35}",
+     "js": "var process={env:{AI_KEY:'hidden'}},apiKey='';addEventListener('load',function(){document.getElementById('o').innerHTML=(function(){var h=apiKey==='hidden';return '<div class=\"mid\">🦹</div><div class=\"c\">What the thief sees:</div><div class=\"c '+(h?'ok':'bad')+'\">'+(h?'🔒 Nothing!':'🔑 '+apiKey)+'</div>';})();});"
+    },
+    "lines": [
+     {
+      "kind": "js",
+      "code": "apiKey = \"CHIKOO-TEST-7K2P\";",
+      "note": "where my key comes from"
+     }
+    ],
+    "edits": [
+     {
+      "line": 0,
+      "token": "\"CHIKOO-TEST-7K2P\"",
+      "label": "key",
+      "choices": [
+       "\"CHIKOO-TEST-7K2P\"",
+       "process.env.AI_KEY"
+      ]
+     }
+    ],
+    "levelTag": "LEVEL 3 · CHALLENGE",
+    "goalText": "The thief sees nothing",
+    "goals": [
+     {
+      "line": 0,
+      "anyOf": [
+       "process.env.AI_KEY"
+      ]
+     }
+    ],
+    "hint": "process.env is the hidden drawer!",
+    "maxMisses": 2
+   },
+   "explanation": {
+    "text": "process.env is a hidden drawer on the backend. The code uses the key, but nobody can read it.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l4_s11",
+   "type": "c7_sequence_builder",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "How does an app use a key the safe way? 🔐",
+   "steps": [
+    {
+     "id": "t0",
+     "text": "🔑 Make a key"
+    },
+    {
+     "id": "t1",
+     "text": "🔒 Put it in the backend"
+    },
+    {
+     "id": "t2",
+     "text": "📞 Backend calls the AI"
+    },
+    {
+     "id": "t3",
+     "text": "💬 App shows the answer"
+    }
+   ],
+   "correctOrder": [
+    "t0",
+    "t1",
+    "t2",
+    "t3"
+   ],
+   "explanation": {
+    "text": "Make the key, lock it in the backend, and let the backend call the AI.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l4_s12",
+   "type": "w2_robot_boot",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "Your key is safe! Power up my brain. ⚡",
+   "robotBoot": {
+    "part": "brain",
+    "step": 4,
+    "total": 11,
+    "message": "I can call a big brain now! 📞"
+   },
+   "explanation": {
+    "text": "Chikoo can call a big AI safely. Next, you will connect it to an app!",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  }
+ ]
+}

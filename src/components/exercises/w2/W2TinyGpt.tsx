@@ -4,7 +4,7 @@ import { soundManager } from '../../../lib/sounds';
 import { haptic } from '../../../lib/haptics';
 import { cleanTyped, getMyLines, guessNext, isNewLine, setMyLines, trainTiny, winner } from '../../../features/world2/tinyGpt';
 import { W2LevelTag } from './W2Parts';
-import { ChatPhone, ChikooBubble, KidBubble, Say, useGame } from './W2BrainParts';
+import { CARD, ChatPhone, ChikooBubble, IDLE, KidBubble, PickCard, Say, say, useGame } from './W2BrainParts';
 import { useW2FooterAction } from './w2Footer';
 
 /**
@@ -13,10 +13,11 @@ import { useW2FooterAction } from './w2Footer';
  *   count:    the kid trains by hand, tapping each word that comes after `after`.
  *   teach:    the kid types a word into each line, then trains a brain on them.
  *   keyboard: a smart keyboard that suggests words from the kid's own lines.
- *   balance:  add lines and train again until `want` wins.
+ *   balance:  add lines and train again until `want` wins (or, with `fair`, until both are equal).
+ *   clean:    throw out the `bad` lines and train again.
  */
 export interface W2TinyGptConfig {
-  mode: 'feed' | 'count' | 'teach' | 'keyboard' | 'balance';
+  mode: 'feed' | 'count' | 'teach' | 'keyboard' | 'balance' | 'clean';
   levelTag?: string;
   /** feed, count, balance: the training lines. teach: lines with ___ where the kid types. */
   lines?: string[];
@@ -25,19 +26,22 @@ export interface W2TinyGptConfig {
   /** balance: the two words, and the one that must win. */
   words?: { word: string; emoji: string }[];
   want?: string;
+  fair?: boolean;
+  /** balance, clean: what the kid asks, and how the answer starts. */
+  ask?: string;
+  start?: string;
+  /** clean: the silly lines. With `mine` they are mixed into the kid's own lines. */
+  bad?: string[];
+  mine?: boolean;
   win?: string;
 }
 
 interface Props { config?: W2TinyGptConfig; isChecked: boolean; onSelect: (ok: boolean) => void }
 type ModeProps = Props & { config: W2TinyGptConfig };
 
-const CARD = 'rounded-2xl border-2 bg-white font-display font-extrabold text-slate-800 dark:bg-slate-800 dark:text-slate-100';
-const IDLE = 'border-slate-200 shadow-[0_3px_0_#e2e8f0] dark:border-slate-600 dark:shadow-[0_3px_0_#0f172a]';
-const say = (s: string, hot?: string) => s.split(' ').map(text => ({ text, hot: !!hot && text.startsWith(hot) }));
-
 export default function W2TinyGpt(p: Props) {
   if (!p.config) return null;
-  const Mode = { feed: Feed, count: Count, teach: Teach, keyboard: Keyboard, balance: Balance }[p.config.mode];
+  const Mode = { feed: Feed, count: Count, teach: Teach, keyboard: Keyboard, balance: Balance, clean: Clean }[p.config.mode];
   return (
     <div className="mx-auto w-full max-w-[400px] select-none">
       <W2LevelTag text={p.config.levelTag} />
@@ -139,10 +143,14 @@ function Count(p: ModeProps) {
   );
 }
 
-function Teach(p: ModeProps) {
-  const forms = p.config.lines || [];
+const Teach = (p: ModeProps) => <LineMaker isChecked={p.isChecked} onSelect={p.onSelect} forms={p.config.lines || []} saved={getMyLines} save={setMyLines} win={p.config.win} />;
+
+/** The kid types a word into each line (___), then presses `go`. Also used for the kid's notes in lesson 2.9. */
+export function LineMaker({ forms, saved, save, win, add: addLabel = '➕ Teach this line', go = '🏋️ Train my GPT', busy = '🏋️ Training…', ...p }: {
+  isChecked: boolean; onSelect: (ok: boolean) => void; forms: string[]; saved: () => string[]; save: (lines: string[]) => void; win?: string; add?: string; go?: string; busy?: string;
+}) {
   const g = useGame(p);
-  const [lines, setLines] = useState<string[]>(p.isChecked ? getMyLines() : []);
+  const [lines, setLines] = useState<string[]>(p.isChecked ? saved() : []);
   const [text, setText] = useState('');
   const [state, setState] = useState<'type' | 'training' | 'done'>(p.isChecked ? 'done' : 'type');
   const typing = lines.length < forms.length;
@@ -155,13 +163,13 @@ function Teach(p: ModeProps) {
   };
   const train = () => {
     soundManager.play('charge'); haptic('tap');
-    setMyLines(lines);
+    save(lines);
     setState('training');
     g.later(() => { setState('done'); g.pass(); }, 1600);
   };
   useW2FooterAction(state === 'done' ? null
-    : typing ? { label: '➕ Teach this line', onPress: add, disabled: !text.trim() }
-      : { label: state === 'training' ? '🏋️ Training…' : '🏋️ Train my GPT', onPress: train, disabled: state === 'training' });
+    : typing ? { label: addLabel, onPress: add, disabled: !text.trim() }
+      : { label: state === 'training' ? busy : go, onPress: train, disabled: state === 'training' });
   return (
     <>
       <div className="grid gap-2.5 rounded-[28px] bg-gradient-to-b from-violet-100 to-sky-50 p-4 dark:from-violet-950 dark:to-slate-800">
@@ -179,7 +187,7 @@ function Teach(p: ModeProps) {
           </label>
         )}
       </div>
-      <Say tone={state === 'done' ? 'win' : 'plain'}>{state === 'done' ? p.config.win : typing ? `Line ${lines.length + 1} of ${forms.length}` : ''}</Say>
+      <Say tone={state === 'done' ? 'win' : 'plain'}>{state === 'done' ? win : typing ? `Line ${lines.length + 1} of ${forms.length}` : ''}</Say>
     </>
   );
 }
@@ -219,26 +227,27 @@ function Keyboard(p: ModeProps) {
 }
 
 function Balance(p: ModeProps) {
-  const { after = 'love', words = [], want = '' } = p.config;
+  const { after = 'love', words = [], want = '', fair, start = 'I love', ask = 'What do you love?' } = p.config;
+  const good = (ls: string[]) => winner(guessNext(trainTiny(ls), after)) === (fair ? null : want);
   const g = useGame(p);
   const [lines, setLines] = useState(p.config.lines || []);
   const [trained, setTrained] = useState(p.config.lines || []);
   const [tries, setTries] = useState(0);
   const [busy, setBusy] = useState(false);
-  const top = p.isChecked ? want : winner(guessNext(trainTiny(trained), after));
-  const over = p.isChecked || (tries > 0 && top === want);
+  const top = p.isChecked ? want || null : winner(guessNext(trainTiny(trained), after));
+  const over = p.isChecked || (tries > 0 && good(trained));
   const countOf = (w: string) => lines.filter(l => l.endsWith(` ${w}`)).length;
   const add = (w: string) => {
     if (over || busy || lines.length >= 12) return;
     soundManager.play('pop'); haptic('tap');
-    setLines([...lines, `I ${after} ${w}`]);
+    setLines([...lines, `${start} ${w}`]);
   };
   const train = () => {
     soundManager.play('charge'); haptic('tap');
     setBusy(true);
     g.later(() => {
       setBusy(false); setTrained(lines); setTries(tries + 1);
-      if (winner(guessNext(trainTiny(lines), after)) === want) g.pass();
+      if (good(lines)) g.pass();
       // 12 full lines and still no win: start again.
       else { soundManager.play('incorrect'); haptic('wrong'); if (lines.length >= 12) { setLines(p.config.lines || []); } }
     }, 1000);
@@ -249,14 +258,14 @@ function Balance(p: ModeProps) {
     <>
       <div className="flex items-center gap-3">
         <ChatPhone glow={over ? '#34d399' : undefined}>
-          <KidBubble>What do you love?</KidBubble>
-          <ChikooBubble key={`${tries}${busy}`} words={say(busy ? 'Reading…' : top ? `I ${after} ${top}!` : 'Umm… both?', top ?? undefined)} />
+          <KidBubble>{ask}</KidBubble>
+          <ChikooBubble key={`${tries}${busy}`} words={say(busy ? 'Reading…' : top ? `${start} ${top}!` : fair ? `${start} ${words.map(w => w.word).join(' or ')}!` : 'Umm… both?', top ?? undefined)} />
           <img src={over ? '/w2/jump.webp' : '/w2/think.webp'} alt="" className="mx-auto mt-auto h-[100px] object-contain" />
         </ChatPhone>
         <div className="grid min-w-0 flex-1 gap-3">
           {words.map(w => (
             <motion.button key={w.word} type="button" disabled={over || busy} onClick={() => add(w.word)} whileTap={{ scale: 0.95 }}
-              className={`px-2.5 py-2.5 text-left ${CARD} ${over && w.word === want ? 'border-emerald-500' : IDLE}`}>
+              className={`px-2.5 py-2.5 text-left ${CARD} ${over && (fair || w.word === want) ? 'border-emerald-500' : IDLE}`}>
               <span className="flex items-center justify-between text-[15px]"><span>{w.emoji} {w.word}</span>{!over && <span className="text-[20px] leading-none text-violet-600 dark:text-violet-300">+</span>}</span>
               <span aria-label={`${countOf(w.word)} lines`} className="mt-2 flex min-h-[26px] flex-wrap content-start gap-1">
                 {Array.from({ length: countOf(w.word) }, (_, i) => <motion.span key={i} initial={{ scale: 0 }} animate={{ scale: 1 }} className="h-[11px] w-[18px] rounded bg-violet-400" />)}
@@ -265,7 +274,53 @@ function Balance(p: ModeProps) {
           ))}
         </div>
       </div>
-      <Say tone={over ? 'win' : tries && !changed ? 'hint' : 'plain'}>{over ? p.config.win : changed ? 'New lines! Now train again.' : tries ? `Not yet! Add more ${want} lines.` : 'Tap + to add a line.'}</Say>
+      <Say tone={over ? 'win' : tries && !changed ? 'hint' : 'plain'}>{over ? p.config.win : changed ? 'New lines! Now train again.' : tries ? fair ? 'Not fair yet! Make both equal.' : `Not yet! Add more ${want} lines.` : 'Tap + to add a line.'}</Say>
+    </>
+  );
+}
+
+function Clean(p: ModeProps) {
+  const { bad = [], start = '', ask, mine } = p.config;
+  const g = useGame(p);
+  // The silly lines sit between the good ones.
+  const [lines] = useState(() => {
+    const good = mine ? getMyLines() : p.config.lines || [];
+    return Array.from({ length: Math.max(good.length, bad.length) }, (_, i) => [good[i], bad[i]]).flat().filter(Boolean) as string[];
+  });
+  const isBad = (l: string) => bad.includes(l);
+  const [out, setOut] = useState<number[]>(p.isChecked ? lines.flatMap((l, i) => (isBad(l) ? [i] : [])) : []);
+  const [fine, setFine] = useState(false);
+  const [step, setStep] = useState<'pick' | 'train' | 'done'>(p.isChecked ? 'done' : 'pick');
+  const left = lines.filter((l, i) => isBad(l) && !out.includes(i)).length;
+  const after = start.split(' ').pop() || '';
+  const word = guessNext(trainTiny(step === 'done' ? lines.filter(l => !isBad(l)) : lines), after)[0]?.word ?? '…';
+  const tap = (i: number) => {
+    if (step !== 'pick' || out.includes(i)) return;
+    if (!isBad(lines[i])) { soundManager.play('incorrect'); haptic('wrong'); setFine(true); return; }
+    soundManager.play('whoosh'); haptic('tap');
+    setFine(false); setOut([...out, i]);
+  };
+  const train = () => {
+    soundManager.play('charge'); haptic('tap');
+    setStep('train');
+    g.later(() => { setStep('done'); g.pass(); }, 1300);
+  };
+  useW2FooterAction(step === 'done' ? null : step === 'train' ? { label: '🏋️ Training…', onPress: train, disabled: true } : left === 0 ? { label: '🏋️ Train again', onPress: train } : null);
+  return (
+    <>
+      <div className="mb-4 flex items-end gap-2">
+        <img src={step === 'done' ? '/w2/thumbs.webp' : '/w2/think.webp'} alt="" className="h-[92px] object-contain" />
+        <div className="grid flex-1 gap-2 rounded-2xl bg-violet-100 p-2.5 font-display dark:bg-violet-950">
+          <KidBubble>{ask}</KidBubble>
+          <ChikooBubble key={step} words={step === 'train' ? say('Reading…') : [...say(start), { text: `${word}!`, hot: true }]} />
+        </div>
+      </div>
+      <div className="grid gap-2">
+        {lines.map((l, i) => out.includes(i)
+          ? <motion.p key={i} initial={{ opacity: 1 }} animate={{ opacity: 0.45 }} className={`flex min-h-[44px] items-center px-3 text-[15px] line-through ${CARD} border-dashed border-slate-300 dark:border-slate-600`}>🗑️ {l}</motion.p>
+          : <PickCard key={i} disabled={step !== 'pick'} onClick={() => tap(i)} state={step === 'done' ? 'right' : 'idle'} className="!min-h-[44px] text-left">📄 {l}</PickCard>)}
+      </div>
+      <Say tone={step === 'done' ? 'win' : fine ? 'hint' : 'plain'}>{step === 'done' ? p.config.win : fine ? 'This line is fine. Find the silly ones!' : left ? `${left} silly ${left === 1 ? 'line' : 'lines'} left` : 'All clean! Now train again.'}</Say>
     </>
   );
 }

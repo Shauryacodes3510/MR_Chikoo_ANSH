@@ -1,0 +1,345 @@
+{
+ "id": "les_w4u2l9",
+ "module_id": "w4_u2_brain",
+ "title": "The Notes Library 📚",
+ "description": "Cut notes. Find them by meaning.",
+ "difficulty": "Easy",
+ "xp_reward": 100,
+ "order_index": 8,
+ "challenges": [
+  {
+   "id": "w4u2l9_s01",
+   "type": "w2_library",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "This note is too long for me! Cut it into small ones. ✂️",
+   "library": {
+    "mode": "chunk",
+    "levelTag": "LEVEL 1 · GET IT",
+    "notes": [
+     "The match is on Sunday at 5.",
+     "Samosas are in the blue box.",
+     "Dadi comes home on Friday."
+    ],
+    "win": "Small pieces are called chunks! 🧩"
+   },
+   "explanation": {
+    "text": "Small pieces of text are called chunks. The AI can pick just the one it needs.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l9_s02",
+   "type": "c1_multiple_choice",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "Why do we cut notes into small pieces? ✂️",
+   "options": [
+    "To save paper",
+    "To find the right bit fast",
+    "To make them look cute"
+   ],
+   "correctAnswer": "To find the right bit fast",
+   "explanation": {
+    "text": "The AI should read only the piece it needs, not the whole book.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l9_s03",
+   "type": "w2_library",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "Words with a similar meaning live close. Put each word at home! 🗺️",
+   "library": {
+    "mode": "map",
+    "groups": [
+     {
+      "emoji": "🐾",
+      "words": [
+       "dog",
+       "cat"
+      ]
+     },
+     {
+      "emoji": "🍽️",
+      "words": [
+       "dosa",
+       "pizza"
+      ]
+     },
+     {
+      "emoji": "🏆",
+      "words": [
+       "cricket",
+       "chess"
+      ]
+     }
+    ],
+    "place": [
+     {
+      "word": "puppy",
+      "group": 0
+     },
+     {
+      "word": "football",
+      "group": 2
+     },
+     {
+      "word": "samosa",
+      "group": 1
+     }
+    ],
+    "win": "Close on the map = close in meaning!"
+   },
+   "explanation": {
+    "text": "A computer gives every word a place on a map. This place is called an embedding. Close = similar meaning.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l9_s04",
+   "type": "c4_concept_matcher",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "Three library words. Match them! 🧩",
+   "pairs": [
+    {
+     "left": "Chunk ✂️",
+     "right": "Small piece"
+    },
+    {
+     "left": "Embedding 🗺️",
+     "right": "Place on the map"
+    },
+    {
+     "left": "Search 🔍",
+     "right": "Find the closest"
+    }
+   ],
+   "explanation": {
+    "text": "Chunk, embedding, search: that is how an AI library works.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l9_s05",
+   "type": "w2_library",
+   "xpValue": 15,
+   "difficulty": "easy",
+   "question": "Search two ways! Which one finds the food? 🔍",
+   "library": {
+    "mode": "search",
+    "levelTag": "LEVEL 2 · BUILD IT",
+    "ask": "I am hungry",
+    "notes": [
+     "The match is on Sunday",
+     "Samosas are in the box",
+     "Dadi comes on Friday"
+    ],
+    "closest": 1,
+    "win": "Meaning search understands you! 💡"
+   },
+   "explanation": {
+    "text": "Word search needs the same word. Meaning search knows that hungry and samosa belong together.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l9_s06",
+   "type": "w2_verdict",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "Close or far on the meaning map? 🗺️",
+   "verdict": {
+    "buttons": [
+     "🧲 Close",
+     "↔️ Far"
+    ],
+    "items": [
+     {
+      "right": 0,
+      "why": "Both are baby animals.",
+      "ask": "puppy 🐶 and kitten 🐱"
+     },
+     {
+      "right": 1,
+      "why": "They have nothing in common.",
+      "ask": "rain 🌧️ and homework 📓"
+     },
+     {
+      "right": 0,
+      "why": "Different words, same feeling!",
+      "ask": "happy 😀 and glad 😊"
+     }
+    ],
+    "title": "Meaning map",
+    "win": "You think in meanings! 🗺️"
+   },
+   "explanation": {
+    "text": "Similar things sit close, even when the words look different.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l9_s07",
+   "type": "w2_library",
+   "xpValue": 15,
+   "difficulty": "easy",
+   "question": "Build YOUR library! Write three notes. ✍️",
+   "library": {
+    "mode": "write",
+    "win": "Your library is ready! 📚"
+   },
+   "explanation": {
+    "text": "Three chunks are in your library. Next lesson, your AI will answer from them. They stay only on this phone.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l9_s08",
+   "type": "c9_true_false",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "“Happy” and “glad” sit close on the meaning map.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correctAnswer": "true",
+   "explanation": {
+    "text": "True! They look different but mean almost the same.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l9_s09",
+   "type": "c1_multiple_choice",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "You search “I feel cold”. What does meaning search find? 🧥",
+   "options": [
+    "My sweater is in the cupboard",
+    "The match is on Sunday",
+    "I like maths"
+   ],
+   "correctAnswer": "My sweater is in the cupboard",
+   "explanation": {
+    "text": "No word is the same, but cold and sweater belong together.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l9_s10",
+   "type": "w2_live_edit",
+   "xpValue": 20,
+   "difficulty": "medium",
+   "question": "My search finds nothing! Change how I search. 🔍",
+   "liveEdit": {
+    "base": {
+     "html": "<div class=\"p\" id=\"o\"></div>",
+     "css": ".p{min-height:100vh;box-sizing:border-box;padding:18px 14px;background:#ede9fe;font-weight:700}.u,.a{border-radius:16px;padding:9px 12px;margin:0 0 10px;font-size:17px;line-height:1.35}.u{background:#7c3aed;color:#fff;margin-left:34px;border-bottom-right-radius:4px}.a{background:#fff;color:#1e293b;margin-right:22px;border-bottom-left-radius:4px}.c{background:#fff;color:#1e293b;border-radius:14px;padding:10px 12px;margin:0 0 9px;font-size:16px}.ok{background:#dcfce7;color:#166534}.bad{background:#fee2e2;color:#b91c1c}.mid{text-align:center;font-size:46px;margin:6px 0}.off{opacity:.35}",
+     "js": "var searchBy='words';addEventListener('load',function(){document.getElementById('o').innerHTML=(function(){var m=searchBy==='meaning';return '<div class=\"c\">🔍 I am thirsty</div>'+(m?'<div class=\"c ok\">📄 Cold water is in the fridge</div><div class=\"mid\">💧</div>':'<div class=\"c bad\">0 notes found</div><div class=\"mid\">🤷</div>');})();});"
+    },
+    "lines": [
+     {
+      "kind": "js",
+      "code": "searchBy = \"words\";",
+      "note": "how I look for notes"
+     }
+    ],
+    "edits": [
+     {
+      "line": 0,
+      "token": "\"words\"",
+      "label": "search",
+      "choices": [
+       "\"words\"",
+       "\"meaning\""
+      ]
+     }
+    ],
+    "levelTag": "LEVEL 3 · CHALLENGE",
+    "goalText": "Find the water note",
+    "goals": [
+     {
+      "line": 0,
+      "anyOf": [
+       "\"meaning\""
+      ]
+     }
+    ],
+    "hint": "“Thirsty” is not written in the note!",
+    "maxMisses": 2
+   },
+   "explanation": {
+    "text": "Searching by meaning compares places on the map, not letters.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l9_s11",
+   "type": "c7_sequence_builder",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "Build a smart library in order! 📚",
+   "steps": [
+    {
+     "id": "t0",
+     "text": "✂️ Cut notes into chunks"
+    },
+    {
+     "id": "t1",
+     "text": "🗺️ Place them on the map"
+    },
+    {
+     "id": "t2",
+     "text": "❓ Ask a question"
+    },
+    {
+     "id": "t3",
+     "text": "🔍 Find the closest chunk"
+    }
+   ],
+   "correctOrder": [
+    "t0",
+    "t1",
+    "t2",
+    "t3"
+   ],
+   "explanation": {
+    "text": "Cut, place, ask, find.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l9_s12",
+   "type": "w2_robot_boot",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "The library is open! Power up my brain. ⚡",
+   "robotBoot": {
+    "part": "brain",
+    "step": 9,
+    "total": 11,
+    "message": "I have my own library! 📚"
+   },
+   "explanation": {
+    "text": "Chikoo can search by meaning. Next, he will answer from your notes!",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  }
+ ]
+}

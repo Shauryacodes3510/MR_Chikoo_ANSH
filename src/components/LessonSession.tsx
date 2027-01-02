@@ -121,10 +121,17 @@ import W2HomeBuilder from './exercises/w2/W2HomeBuilder';
 import W2NextWord from './exercises/w2/W2NextWord';
 import W2TokenCut from './exercises/w2/W2TokenCut';
 import W2TinyGpt from './exercises/w2/W2TinyGpt';
+import W2Verdict from './exercises/w2/W2Verdict';
+import W2KeyTrap from './exercises/w2/W2KeyTrap';
+import W2ApiFlow from './exercises/w2/W2ApiFlow';
+import W2BotLab from './exercises/w2/W2BotLab';
+import W2Memory from './exercises/w2/W2Memory';
+import W2Library from './exercises/w2/W2Library';
+import W2BrainBoss from './exercises/w2/W2BrainBoss';
 import { W2FooterContext, type W2FooterSlot } from './exercises/w2/w2Footer';
 import { correctAnswerFor } from '../features/world2/correctAnswer';
 /** World 2 screens: each reports `true` (or false) itself once the kid finishes it. */
-const W2_SELF_CHECK_TYPES = ['w2_next_word', 'w2_token_cut', 'w2_tiny_gpt', 'w2_page_builder', 'w2_layer_reveal', 'w2_code_peek', 'w2_robot_boot', 'w2_code_fix', 'w2_live_edit', 'w2_prompt_ladder', 'w2_prompt_fix', 'w2_logo_maker', 'w2_spot_problems', 'w2_mockup_match', 'w2_prompt_write', 'w2_mockup_draw', 'w2_mockup_send', 'w2_tap_game', 'w2_quiz_app', 'w2_bug_hunt', 'w2_project_maker', 'w2_publish', 'w2_agent_sim', 'w2_home_builder'];
+const W2_SELF_CHECK_TYPES = ['w2_next_word', 'w2_token_cut', 'w2_tiny_gpt', 'w2_verdict', 'w2_key_trap', 'w2_api_flow', 'w2_bot_lab', 'w2_memory', 'w2_library', 'w2_brain_boss', 'w2_page_builder', 'w2_layer_reveal', 'w2_code_peek', 'w2_robot_boot', 'w2_code_fix', 'w2_live_edit', 'w2_prompt_ladder', 'w2_prompt_fix', 'w2_logo_maker', 'w2_spot_problems', 'w2_mockup_match', 'w2_prompt_write', 'w2_mockup_draw', 'w2_mockup_send', 'w2_tap_game', 'w2_quiz_app', 'w2_bug_hunt', 'w2_project_maker', 'w2_publish', 'w2_agent_sim', 'w2_home_builder'];
 import { generateAdaptiveSession, UserPerformance } from '../lib/sessionGenerator';
 import { soundManager, enterFullscreen, exitFullscreen, isStorylineLesson } from '../lib/sounds';
 import ChikooExplanationOverlay from './ChikooExplanationOverlay';
@@ -1162,6 +1169,13 @@ export default function LessonSession({
       case 'w2_next_word':
       case 'w2_token_cut':
       case 'w2_tiny_gpt':
+      case 'w2_verdict':
+      case 'w2_key_trap':
+      case 'w2_api_flow':
+      case 'w2_bot_lab':
+      case 'w2_memory':
+      case 'w2_library':
+      case 'w2_brain_boss':
       case 'w2_page_builder':
       case 'w2_layer_reveal':
       case 'w2_code_peek':
@@ -2054,6 +2068,20 @@ export default function LessonSession({
         return <W2TokenCut key={currentChallenge.id} config={(currentChallenge as any).tokenCut} isChecked={isChecked} onSelect={handleSelect} />;
       case 'w2_tiny_gpt':
         return <W2TinyGpt key={currentChallenge.id} config={(currentChallenge as any).tinyGpt} isChecked={isChecked} onSelect={handleSelect} />;
+      case 'w2_verdict':
+        return <W2Verdict key={currentChallenge.id} config={(currentChallenge as any).verdict} isChecked={isChecked} onSelect={handleSelect} />;
+      case 'w2_key_trap':
+        return <W2KeyTrap key={currentChallenge.id} config={(currentChallenge as any).keyTrap} isChecked={isChecked} onSelect={handleSelect} />;
+      case 'w2_api_flow':
+        return <W2ApiFlow key={currentChallenge.id} config={(currentChallenge as any).apiFlow} isChecked={isChecked} onSelect={handleSelect} />;
+      case 'w2_bot_lab':
+        return <W2BotLab key={currentChallenge.id} config={(currentChallenge as any).botLab} isChecked={isChecked} onSelect={handleSelect} />;
+      case 'w2_memory':
+        return <W2Memory key={currentChallenge.id} config={(currentChallenge as any).memory} isChecked={isChecked} onSelect={handleSelect} />;
+      case 'w2_library':
+        return <W2Library key={currentChallenge.id} config={(currentChallenge as any).library} isChecked={isChecked} onSelect={handleSelect} />;
+      case 'w2_brain_boss':
+        return <W2BrainBoss key={currentChallenge.id} config={(currentChallenge as any).brainBoss} isChecked={isChecked} onSelect={handleSelect} />;
       case 'w2_page_builder':
         return <W2PageBuilder key={currentChallenge.id} config={(currentChallenge as any).pageBuilder} isChecked={isChecked} onSelect={handleSelect} />;
       case 'w2_layer_reveal':

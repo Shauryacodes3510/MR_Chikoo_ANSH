@@ -12,6 +12,15 @@ export function drawWord(words: WordChance[], rng: () => number = Math.random): 
 
 export const likeliest = (words: WordChance[]): WordChance => words.reduce((a, w) => (w.chance > a.chance ? w : a));
 
+/** The creativity knob (temperature): low = the top word almost always, high = every word gets a real chance. Adds up to 100. */
+export function heated(words: WordChance[], temperature: number): WordChance[] {
+  const p = words.map(w => Math.pow(w.chance, 1 / temperature));
+  const total = p.reduce((a, b) => a + b, 0);
+  const out = words.map((w, i) => ({ ...w, chance: Math.round((p[i] / total) * 100) }));
+  likeliest(out).chance += 100 - out.reduce((a, w) => a + w.chance, 0);
+  return out;
+}
+
 /** The same question was asked enough: two different answers after 3 asks, or 6 asks in all. */
 export const askedEnough = (answers: string[]): boolean => answers.length >= 6 || (answers.length >= 3 && new Set(answers).size > 1);
 

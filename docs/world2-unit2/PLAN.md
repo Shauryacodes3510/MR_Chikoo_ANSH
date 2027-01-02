@@ -33,3 +33,6 @@ Refusing the first time: "Waah, smart!", then show what would have happened. No 
 
 - 2.1 built on `/test` (`src/features/world2/lessons/u2l1.json`, screens `w2_next_word` and `w2_token_cut`). Its Chikoo video does not exist yet: screen 1 is a live chat instead. Ansh said yes, go on to 2.2.
 - 2.2 built on `/test` (`u2l2.json`, screen `w2_tiny_gpt`; the real counting brain is `src/features/world2/tinyGpt.ts`). No video yet either.
+- 2.3 to 2.11 built on `/test` (`u2l3.json` to `u2l11.json`). New screens: `w2_verdict`, `w2_key_trap`, `w2_api_flow`, `w2_bot_lab`, `w2_memory`, `w2_library`, `w2_brain_boss`; chatbot replies and notes are in `src/features/world2/brainBots.ts`. All content is checked by `unit2.test.ts`.
+- Nothing calls a real AI: replies are practice ones and the key is a fake. The Brain Maker badge is shown on screen only, not saved to a profile.
+- Still to do: Chikoo videos for all 11 lessons; putting Unit 2 on the live map.

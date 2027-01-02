@@ -3,9 +3,9 @@ import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { soundManager } from '../../../lib/sounds';
 import { haptic } from '../../../lib/haptics';
-import { askedEnough, drawWord, likeliest, type WordChance } from '../../../features/world2/nextWord';
+import { askedEnough, drawWord, heated, likeliest, type WordChance } from '../../../features/world2/nextWord';
 import { W2LevelTag } from './W2Parts';
-import { ChatPhone, ChikooBubble, KidBubble, Say, WordCards, useGame } from './W2BrainParts';
+import { ChatPhone, ChikooBubble, KidBubble, PickCard, Say, WordCards, useGame } from './W2BrainParts';
 import { useW2FooterAction } from './w2Footer';
 
 /**
@@ -14,9 +14,10 @@ import { useW2FooterAction } from './w2Footer';
  *   guess: the kid guesses the hidden word, then sees the chance of each word.
  *   story: the kid picks every next word and writes a story.
  *   spin:  the same question, asked again and again, can get different words.
+ *   heat:  the creativity knob. The kid asks with cold and with hot.
  */
 export interface W2NextWordConfig {
-  mode: 'watch' | 'guess' | 'story' | 'spin';
+  mode: 'watch' | 'guess' | 'story' | 'spin' | 'heat';
   levelTag?: string;
   /** What the kid asks in the chat. */
   ask?: string;
@@ -32,7 +33,7 @@ const wordsOf = (s = '') => s.split(' ').filter(Boolean).map(text => ({ text }))
 
 export default function W2NextWord(p: Props) {
   if (!p.config) return null;
-  const Mode = { watch: Watch, guess: Guess, story: Story, spin: Spin }[p.config.mode];
+  const Mode = { watch: Watch, guess: Guess, story: Story, spin: Spin, heat: Heat }[p.config.mode];
   return (
     <div className="mx-auto w-full max-w-[400px] select-none">
       <W2LevelTag text={p.config.levelTag} />
@@ -164,6 +165,43 @@ function Spin(p: ModeProps) {
         {answers.map((a, i) => <motion.span key={i} initial={{ scale: 0 }} animate={{ scale: 1 }} className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-100 text-[22px] dark:bg-violet-900">{words.find(w => w.word === a)?.emoji}<span className="sr-only">{a}</span></motion.span>)}
       </div>
       {over && <div className="-mt-2"><Say tone="win">{p.config.win}</Say></div>}
+    </>
+  );
+}
+
+const HEATS = [{ id: 'cold', label: '❄️ Cold', t: 0.3 }, { id: 'warm', label: '🙂 Warm', t: 1 }, { id: 'hot', label: '🔥 Hot', t: 4 }];
+
+function Heat(p: ModeProps) {
+  const g = useGame(p);
+  const [at, setAt] = useState(1);
+  const [word, setWord] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [tried, setTried] = useState<string[]>([]);
+  const words = heated(p.config.rounds?.[0]?.words || [], HEATS[at].t);
+  const over = p.isChecked || (tried.includes('cold') && tried.includes('hot'));
+  const ask = () => {
+    soundManager.play('whoosh'); haptic('tap');
+    setBusy(true);
+    g.later(() => {
+      const now = [...tried, HEATS[at].id];
+      setWord(drawWord(words).word); setBusy(false); setTried(now);
+      if (now.includes('cold') && now.includes('hot')) g.pass(); else soundManager.play('pop');
+    }, 650);
+  };
+  useW2FooterAction(over ? null : { label: '💬 Ask Chikoo', onPress: ask, disabled: busy });
+  return (
+    <>
+      <div className="mb-3 grid grid-cols-3 gap-2">
+        {HEATS.map((h, i) => <PickCard key={h.id} disabled={over || busy} state={i === at ? 'on' : 'idle'} onClick={() => { soundManager.play('click'); setAt(i); setWord(null); }} className="!px-1 text-center">{h.label}</PickCard>)}
+      </div>
+      <div className="flex items-center gap-3">
+        <ChatPhone height={210} glow={over ? '#34d399' : undefined}>
+          <KidBubble>{p.config.ask}</KidBubble>
+          <ChikooBubble key={`${tried.length}${busy}${at}`} words={[...wordsOf(p.config.start), ...(word && !busy ? [{ text: `${word}!`, hot: true }] : [])]} waiting={busy || !word} />
+        </ChatPhone>
+        <div className="min-w-0 flex-1"><WordCards words={words} open picked={busy ? null : word} /></div>
+      </div>
+      <Say tone={over ? 'win' : 'plain'}>{over ? p.config.win : tried.includes('cold') ? 'Now try hot 🔥' : tried.includes('hot') ? 'Now try cold ❄️' : 'Move the knob, then ask.'}</Say>
     </>
   );
 }

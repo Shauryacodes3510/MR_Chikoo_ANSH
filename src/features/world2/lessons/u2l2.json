@@ -214,7 +214,7 @@
     "base": {
      "html": "<div class=\"p\"><div class=\"d\">I love <b>chai</b><br>I love <b>chai</b><br>I love <b>mango</b></div><div id=\"bars\"></div><div class=\"a\">I love <b id=\"w\">???</b></div></div>",
      "css": ".p{min-height:100vh;box-sizing:border-box;padding:18px 14px;background:#ede9fe}.d{background:#fff;border-radius:14px;padding:10px 12px;font-size:17px;line-height:1.5;font-weight:600}.d b,#w{color:#c026d3}.r{display:flex;align-items:center;gap:8px;margin:12px 0;font-size:22px}.t{flex:1;height:18px;background:#fff;border-radius:9px;overflow:hidden}.f{height:100%;background:#8b5cf6}.n{width:22px;font-size:20px;font-weight:800}.a{background:#fff;border-radius:16px 16px 16px 4px;padding:10px 12px;margin-top:16px;font-size:20px;font-weight:700}",
-     "js": "var nextWords=['chai','chai','mango'],count={chai:0,mango:0},E={chai:'☕',mango:'🥭'},word;setTimeout(function(){var B=document.getElementById('bars');for(var k in E){B.innerHTML+='<div class=\"r\">'+E[k]+'<div class=\"t\"><div class=\"f\" style=\"width:'+Math.min(100,count[k]*33)+'%\"></div></div><div class=\"n\">'+count[k]+'</div></div>';}if(count.chai>count.mango)document.getElementById('w').textContent='chai ☕';},0);"
+     "js": "var nextWords=['chai','chai','mango'],count={chai:0,mango:0},E={chai:'☕',mango:'🥭'},word;addEventListener('load',function(){var B=document.getElementById('bars');for(var k in E){B.innerHTML+='<div class=\"r\">'+E[k]+'<div class=\"t\"><div class=\"f\" style=\"width:'+Math.min(100,count[k]*33)+'%\"></div></div><div class=\"n\">'+count[k]+'</div></div>';}if(count.chai>count.mango)document.getElementById('w').textContent='chai ☕';});"
     },
     "lines": [
      {

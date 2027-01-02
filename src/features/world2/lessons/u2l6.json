@@ -1,0 +1,334 @@
+{
+ "id": "les_w4u2l6",
+ "module_id": "w4_u2_brain",
+ "title": "Build Your Chatbot 💬",
+ "description": "Bubbles, dots, and a bot that talks.",
+ "difficulty": "Easy",
+ "xp_reward": 100,
+ "order_index": 5,
+ "challenges": [
+  {
+   "id": "w4u2l6_s01",
+   "type": "w2_verdict",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "Every chat has two sides. Who said this? 💬",
+   "verdict": {
+    "buttons": [
+     "🧒 You",
+     "🤖 The bot"
+    ],
+    "items": [
+     {
+      "right": 0,
+      "why": "A question from you!",
+      "ask": "Why do cats sleep so much?"
+     },
+     {
+      "right": 1,
+      "why": "An answer from the bot!",
+      "say": "Cats sleep to save energy."
+     },
+     {
+      "right": 0,
+      "why": "You are asking for more.",
+      "ask": "Tell me more, please!"
+     }
+    ],
+    "sides": true,
+    "levelTag": "LEVEL 1 · GET IT",
+    "title": "My Bot",
+    "win": "You on the right, the bot on the left!"
+   },
+   "explanation": {
+    "text": "Your messages are called user messages. The bot's messages are called assistant messages.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l6_s02",
+   "type": "c4_concept_matcher",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "Match the parts of a chat! 🧩",
+   "pairs": [
+    {
+     "left": "User 🧒",
+     "right": "What you type"
+    },
+    {
+     "left": "Assistant 🤖",
+     "right": "What the AI says"
+    },
+    {
+     "left": "History 📜",
+     "right": "The chat so far"
+    }
+   ],
+   "explanation": {
+    "text": "User messages come from you. Assistant messages come from the AI. History is the whole chat so far.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l6_s03",
+   "type": "c7_sequence_builder",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "What happens in a chatbot? Put it in order! 🔄",
+   "steps": [
+    {
+     "id": "t0",
+     "text": "⌨️ You type a message"
+    },
+    {
+     "id": "t1",
+     "text": "📞 It goes to the AI"
+    },
+    {
+     "id": "t2",
+     "text": "⏳ Dots show it is thinking"
+    },
+    {
+     "id": "t3",
+     "text": "💬 The reply appears"
+    }
+   ],
+   "correctOrder": [
+    "t0",
+    "t1",
+    "t2",
+    "t3"
+   ],
+   "explanation": {
+    "text": "You type, it travels, the dots show it is thinking, and the reply appears.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l6_s04",
+   "type": "c1_multiple_choice",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "Why does a chatbot show “…” dots? ⏳",
+   "options": [
+    "It is angry",
+    "It is still thinking",
+    "Your phone is off"
+   ],
+   "correctAnswer": "It is still thinking",
+   "explanation": {
+    "text": "The AI needs a moment. The dots tell you it is working, not broken.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l6_s05",
+   "type": "w2_bot_lab",
+   "xpValue": 15,
+   "difficulty": "easy",
+   "question": "Build the chatbot! Add its parts one by one. 🔨",
+   "botLab": {
+    "mode": "parts",
+    "levelTag": "LEVEL 2 · BUILD IT",
+    "win": "Your chatbot has all its parts! 🎉"
+   },
+   "explanation": {
+    "text": "Dots show it is thinking. Regenerate asks again. New Chat starts clean.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l6_s06",
+   "type": "c1_multiple_choice",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "The joke was boring. You want another one. What do you tap? 🔁",
+   "options": [
+    "✨ New Chat",
+    "🔁 Regenerate",
+    "❌ Close"
+   ],
+   "correctAnswer": "🔁 Regenerate",
+   "explanation": {
+    "text": "Regenerate sends the same question again. Chance gives you a new answer.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l6_s07",
+   "type": "w2_live_edit",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "Make it YOUR bot! Change the name and the colour. 🎨",
+   "liveEdit": {
+    "base": {
+     "html": "<div class=\"top\">%LINES%</div><div class=\"p\"><div class=\"u\">Hello!</div><div class=\"a\">Hi! Ask me anything. 😊</div></div>",
+     "css": ".p{min-height:100vh;box-sizing:border-box;padding:18px 14px;background:#ede9fe;font-weight:700}.u,.a{border-radius:16px;padding:9px 12px;margin:0 0 10px;font-size:17px;line-height:1.35}.u{background:#7c3aed;color:#fff;margin-left:34px;border-bottom-right-radius:4px}.a{background:#fff;color:#1e293b;margin-right:22px;border-bottom-left-radius:4px}.c{background:#fff;color:#1e293b;border-radius:14px;padding:10px 12px;margin:0 0 9px;font-size:16px}.ok{background:#dcfce7;color:#166534}.bad{background:#fee2e2;color:#b91c1c}.mid{text-align:center;font-size:46px;margin:6px 0}.off{opacity:.35}.top{padding:14px;color:#fff;text-align:center}h1{margin:0;font-size:24px}",
+     "js": ""
+    },
+    "lines": [
+     {
+      "kind": "html",
+      "code": "<h1>My Bot</h1>",
+      "note": "your bot's name"
+     },
+     {
+      "kind": "css",
+      "code": ".top { background: purple; }",
+      "note": "the top colour"
+     }
+    ],
+    "edits": [
+     {
+      "line": 0,
+      "token": "My Bot",
+      "label": "name",
+      "input": "text",
+      "max": 14
+     },
+     {
+      "line": 1,
+      "token": "purple",
+      "label": "colour",
+      "input": "color"
+     }
+    ]
+   },
+   "explanation": {
+    "text": "You changed the real code of a chat page.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l6_s08",
+   "type": "w2_bot_lab",
+   "xpValue": 15,
+   "difficulty": "easy",
+   "question": "Your chatbot works! Ask it two things. 💬",
+   "botLab": {
+    "mode": "play",
+    "win": "You built a chatbot! 🤖"
+   },
+   "explanation": {
+    "text": "These replies are practice ones. In a real app the big AI would write them.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l6_s09",
+   "type": "c9_true_false",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "New Chat keeps all the old messages.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correctAnswer": "false",
+   "explanation": {
+    "text": "False! New Chat starts empty.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l6_s10",
+   "type": "w2_live_edit",
+   "xpValue": 20,
+   "difficulty": "medium",
+   "question": "The bot's reply is on MY side! Fix the code. 🔧",
+   "liveEdit": {
+    "base": {
+     "html": "<div class=\"p\" id=\"o\"></div>",
+     "css": ".p{min-height:100vh;box-sizing:border-box;padding:18px 14px;background:#ede9fe;font-weight:700}.u,.a{border-radius:16px;padding:9px 12px;margin:0 0 10px;font-size:17px;line-height:1.35}.u{background:#7c3aed;color:#fff;margin-left:34px;border-bottom-right-radius:4px}.a{background:#fff;color:#1e293b;margin-right:22px;border-bottom-left-radius:4px}.c{background:#fff;color:#1e293b;border-radius:14px;padding:10px 12px;margin:0 0 9px;font-size:16px}.ok{background:#dcfce7;color:#166534}.bad{background:#fee2e2;color:#b91c1c}.mid{text-align:center;font-size:46px;margin:6px 0}.off{opacity:.35}",
+     "js": "var M=[];function addMessage(r,t){M.push([r,t]);}addEventListener('load',function(){document.getElementById('o').innerHTML=(function(){return M.map(function(m){return '<div class=\"'+(m[0]==='user'?'u':'a')+'\">'+m[1]+'</div>';}).join('')+'<div class=\"mid\">'+(M[1]&&M[1][0]==='assistant'?'🤝':'🤨')+'</div>';})();});"
+    },
+    "lines": [
+     {
+      "kind": "js",
+      "code": "addMessage(\"user\", \"Hi!\");",
+      "note": "your message"
+     },
+     {
+      "kind": "js",
+      "code": "addMessage(\"user\", \"Hello, I am a bot!\");",
+      "note": "the bot's message"
+     }
+    ],
+    "edits": [
+     {
+      "line": 1,
+      "token": "\"user\"",
+      "label": "role",
+      "choices": [
+       "\"user\"",
+       "\"assistant\""
+      ]
+     }
+    ],
+    "levelTag": "LEVEL 3 · CHALLENGE",
+    "goalText": "Move the bot to the left side",
+    "goals": [
+     {
+      "line": 1,
+      "anyOf": [
+       "\"assistant\""
+      ]
+     }
+    ],
+    "hint": "The AI is called the assistant!",
+    "maxMisses": 2
+   },
+   "explanation": {
+    "text": "Every message has a role: user or assistant. The role decides the side.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l6_s11",
+   "type": "c1_multiple_choice",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "You ask “Tell me more”. What must the AI get to answer well? 📜",
+   "options": [
+    "Only the word “more”",
+    "The chat so far",
+    "Your photos"
+   ],
+   "correctAnswer": "The chat so far",
+   "explanation": {
+    "text": "The AI needs the chat so far. Without it, “more” means nothing!",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l6_s12",
+   "type": "w2_robot_boot",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "Your chatbot is alive! Power up my brain. ⚡",
+   "robotBoot": {
+    "part": "brain",
+    "step": 6,
+    "total": 11,
+    "message": "I am a real chatbot now! 💬"
+   },
+   "explanation": {
+    "text": "Chikoo can chat. Next, you will give him his own rules!",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  }
+ ]
+}

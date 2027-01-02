@@ -1,0 +1,366 @@
+{
+ "id": "les_w4u2l5",
+ "module_id": "w4_u2_brain",
+ "title": "Connect the API 🔌",
+ "description": "Send a question. Get your first reply.",
+ "difficulty": "Easy",
+ "xp_reward": 100,
+ "order_index": 4,
+ "challenges": [
+  {
+   "id": "w4u2l5_s01",
+   "type": "w2_api_flow",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "Send a question to the big AI! Tap the glowing stop. ✉️",
+   "apiFlow": {
+    "mode": "path",
+    "levelTag": "LEVEL 1 · GET IT",
+    "stops": [
+     {
+      "emoji": "📱",
+      "label": "App"
+     },
+     {
+      "emoji": "🏢",
+      "label": "Backend"
+     },
+     {
+      "emoji": "🧠",
+      "label": "Big AI"
+     }
+    ],
+    "path": [
+     {
+      "to": 0,
+      "carry": "Tell me a joke!",
+      "say": "Your question starts here."
+     },
+     {
+      "to": 1,
+      "carry": "Joke? + 🔑",
+      "say": "The backend adds the secret key."
+     },
+     {
+      "to": 2,
+      "carry": "Joke? + 🔑",
+      "say": "The AI writes an answer."
+     },
+     {
+      "to": 1,
+      "carry": "😂 A joke!",
+      "say": "The answer comes back. No key inside!"
+     },
+     {
+      "to": 0,
+      "carry": "😂 A joke!",
+      "say": ""
+     }
+    ],
+    "win": "Question out, answer back!"
+   },
+   "explanation": {
+    "text": "The app sends a request. The backend adds the secret key and calls the AI. The response comes back the same way.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l5_s02",
+   "type": "c4_concept_matcher",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "Now the real names. Match them! 🧩",
+   "pairs": [
+    {
+     "left": "Request ➡️",
+     "right": "Question going out"
+    },
+    {
+     "left": "Response ⬅️",
+     "right": "Answer coming back"
+    },
+    {
+     "left": "Backend 🏢",
+     "right": "Hides the key"
+    }
+   ],
+   "explanation": {
+    "text": "Request = question going out. Response = answer coming back. Backend = the hidden helper.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l5_s03",
+   "type": "c1_multiple_choice",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "Why does the app not call the AI by itself? 🤔",
+   "options": [
+    "The app is too slow",
+    "People could see the key",
+    "The AI is sleeping"
+   ],
+   "correctAnswer": "People could see the key",
+   "explanation": {
+    "text": "Anyone can open an app and read its code. So the key stays in the backend.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l5_s04",
+   "type": "c9_true_false",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "The answer that comes back is called the request.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correctAnswer": "false",
+   "explanation": {
+    "text": "False! The request goes out. The response comes back.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l5_s05",
+   "type": "w2_api_flow",
+   "xpValue": 15,
+   "difficulty": "easy",
+   "question": "Big AIs charge for every token. Tap and count the coins! 💰",
+   "apiFlow": {
+    "mode": "cost",
+    "levelTag": "LEVEL 2 · BUILD IT",
+    "messages": [
+     "Hi!",
+     "Tell me a short joke",
+     "Please write a long story about a tiger who wants to play cricket on the moon"
+    ],
+    "win": "Longer message = more tokens = more cost!"
+   },
+   "explanation": {
+    "text": "More words = more tokens = more money. The answer has tokens too! Real prices are much smaller than 1 coin.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l5_s06",
+   "type": "c1_multiple_choice",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "Which message costs the least? 💰",
+   "options": [
+    "Explain rain with ten examples and a poem",
+    "Explain rain in one line",
+    "Write a whole book about rain"
+   ],
+   "correctAnswer": "Explain rain in one line",
+   "explanation": {
+    "text": "Short messages have fewer tokens, so they cost less.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l5_s07",
+   "type": "w2_live_edit",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "Send your first message! Change the words. 💬",
+   "liveEdit": {
+    "base": {
+     "html": "<div class=\"p\" id=\"o\"></div>",
+     "css": ".p{min-height:100vh;box-sizing:border-box;padding:18px 14px;background:#ede9fe;font-weight:700}.u,.a{border-radius:16px;padding:9px 12px;margin:0 0 10px;font-size:17px;line-height:1.35}.u{background:#7c3aed;color:#fff;margin-left:34px;border-bottom-right-radius:4px}.a{background:#fff;color:#1e293b;margin-right:22px;border-bottom-left-radius:4px}.c{background:#fff;color:#1e293b;border-radius:14px;padding:10px 12px;margin:0 0 9px;font-size:16px}.ok{background:#dcfce7;color:#166534}.bad{background:#fee2e2;color:#b91c1c}.mid{text-align:center;font-size:46px;margin:6px 0}.off{opacity:.35}",
+     "js": "var M='';function ask(m){M=m;}addEventListener('load',function(){document.getElementById('o').innerHTML=(function(){var safe=M.replace(/&/g,'&amp;');return '<div class=\"u\">'+safe+'</div><div class=\"a\">Hi! You said “'+safe+'”. I can hear you! 🎉</div><div class=\"c ok\">✅ 200 OK</div>';})();});"
+    },
+    "lines": [
+     {
+      "kind": "js",
+      "code": "ask(\"Hello\");",
+      "note": "your message"
+     }
+    ],
+    "edits": [
+     {
+      "line": 0,
+      "token": "Hello",
+      "label": "message",
+      "input": "text",
+      "max": 18
+     }
+    ]
+   },
+   "explanation": {
+    "text": "Your words went out as a request, and a response came back. This one is a practice reply.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l5_s08",
+   "type": "w2_verdict",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "The API sends a number back. Did the call work? 🚦",
+   "verdict": {
+    "buttons": [
+     "✅ It worked",
+     "❌ It broke"
+    ],
+    "items": [
+     {
+      "right": 0,
+      "why": "200 = OK, here is your answer!",
+      "ask": "Did it work?",
+      "say": "200 · OK"
+     },
+     {
+      "right": 1,
+      "why": "401 = the key is wrong or missing.",
+      "ask": "Did it work?",
+      "say": "401 · Wrong key"
+     },
+     {
+      "right": 1,
+      "why": "429 = too fast! Wait a little.",
+      "ask": "Did it work?",
+      "say": "429 · Too many requests"
+     }
+    ],
+    "title": "API",
+    "win": "Now you can read API signs! 🚦"
+   },
+   "explanation": {
+    "text": "200 means OK. 401 means the key is wrong. 429 means you asked too many times: wait a little.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l5_s09",
+   "type": "c1_multiple_choice",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "You see 401. What do you check? 🔎",
+   "options": [
+    "The internet speed",
+    "The API key",
+    "The phone colour"
+   ],
+   "correctAnswer": "The API key",
+   "explanation": {
+    "text": "401 is always about the key: it is missing, wrong or revoked.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l5_s10",
+   "type": "w2_live_edit",
+   "xpValue": 20,
+   "difficulty": "medium",
+   "question": "Help! My app says 401. Give it the hidden key. 🔧",
+   "liveEdit": {
+    "base": {
+     "html": "<div class=\"p\" id=\"o\"></div>",
+     "css": ".p{min-height:100vh;box-sizing:border-box;padding:18px 14px;background:#ede9fe;font-weight:700}.u,.a{border-radius:16px;padding:9px 12px;margin:0 0 10px;font-size:17px;line-height:1.35}.u{background:#7c3aed;color:#fff;margin-left:34px;border-bottom-right-radius:4px}.a{background:#fff;color:#1e293b;margin-right:22px;border-bottom-left-radius:4px}.c{background:#fff;color:#1e293b;border-radius:14px;padding:10px 12px;margin:0 0 9px;font-size:16px}.ok{background:#dcfce7;color:#166534}.bad{background:#fee2e2;color:#b91c1c}.mid{text-align:center;font-size:46px;margin:6px 0}.off{opacity:.35}",
+     "js": "var nothing='',process={env:{AI_KEY:'hidden'}},request={key:''};addEventListener('load',function(){document.getElementById('o').innerHTML=(function(){var k=request.key;return '<div class=\"u\">Hello AI!</div>'+(k?'<div class=\"a\">Hello! I am here. 👋</div><div class=\"c ok\">✅ 200 OK</div>':'<div class=\"c bad\">❌ 401 Wrong key</div><div class=\"mid\">😵</div>');})();});"
+    },
+    "lines": [
+     {
+      "kind": "js",
+      "code": "request.key = nothing;",
+      "note": "the key we send"
+     }
+    ],
+    "edits": [
+     {
+      "line": 0,
+      "token": "nothing",
+      "label": "key",
+      "choices": [
+       "nothing",
+       "process.env.AI_KEY"
+      ]
+     }
+    ],
+    "levelTag": "LEVEL 3 · CHALLENGE",
+    "goalText": "Get 200 OK",
+    "goals": [
+     {
+      "line": 0,
+      "anyOf": [
+       "process.env.AI_KEY"
+      ]
+     }
+    ],
+    "hint": "The key is in process.env!",
+    "maxMisses": 2
+   },
+   "explanation": {
+    "text": "The request had no key, so the AI said no. Now the backend sends the key from its hidden drawer.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l5_s11",
+   "type": "c7_sequence_builder",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "What happens when you press Send? Put it in order! ✉️",
+   "steps": [
+    {
+     "id": "t0",
+     "text": "📱 App sends the question"
+    },
+    {
+     "id": "t1",
+     "text": "🔑 Backend adds the key"
+    },
+    {
+     "id": "t2",
+     "text": "🧠 AI writes the answer"
+    },
+    {
+     "id": "t3",
+     "text": "💬 App shows the answer"
+    }
+   ],
+   "correctOrder": [
+    "t0",
+    "t1",
+    "t2",
+    "t3"
+   ],
+   "explanation": {
+    "text": "App, backend, AI, and back again.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l5_s12",
+   "type": "w2_robot_boot",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "Your app is connected! Power up my brain. ⚡",
+   "robotBoot": {
+    "part": "brain",
+    "step": 5,
+    "total": 11,
+    "message": "I got my first reply! 💬"
+   },
+   "explanation": {
+    "text": "Chikoo can talk to a big AI through a backend. Next, you will build a real chatbot!",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  }
+ ]
+}
