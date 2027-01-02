@@ -74,7 +74,7 @@ export default function W2RobotBoot({ config, isChecked, onSelect }: { config?: 
               {phase === 'booting' && (
                 <motion.div key="boot" initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 0.3, 1] }} exit={{ opacity: 0 }} transition={{ duration: 1.2 }}
                   className="absolute inset-0 flex flex-col items-center justify-center font-mono text-[11px] text-emerald-400">
-                  <p>BOOTING FACE.EXE…</p>
+                  <p>BOOTING {part.toUpperCase()}.EXE…</p>
                   <div className="mt-2 h-1.5 w-32 overflow-hidden rounded bg-emerald-950">
                     <motion.div initial={{ width: 0 }} animate={{ width: '100%' }} transition={{ duration: 1.3 }} className="h-full bg-emerald-400" />
                   </div>

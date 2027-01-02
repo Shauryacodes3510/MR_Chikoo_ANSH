@@ -1,0 +1,448 @@
+{
+ "id": "les_w4u2l1",
+ "module_id": "w4_u2_brain",
+ "title": "How an LLM Talks 🧠",
+ "description": "See how AI writes: one small piece at a time.",
+ "difficulty": "Easy",
+ "xp_reward": 100,
+ "order_index": 0,
+ "challenges": [
+  {
+   "id": "w4u2l1_s01",
+   "type": "w2_next_word",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "My face works. Now I need a brain! Ask me something. 🧠",
+   "nextWord": {
+    "mode": "watch",
+    "levelTag": "LEVEL 1 · GET IT",
+    "ask": "What do otters do?",
+    "start": "Otters hold hands when they sleep! 🦦",
+    "win": "Did you see? One word at a time!"
+   },
+   "explanation": {
+    "text": "An LLM does not write the whole answer at once. It writes one small piece, then the next, then the next.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l1_s02",
+   "type": "w2_next_word",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "Be my brain! Guess the next word. 🔮",
+   "nextWord": {
+    "mode": "guess",
+    "win": "You think like an AI brain!",
+    "rounds": [
+     {
+      "before": "The sun rises in the",
+      "words": [
+       {
+        "word": "sock",
+        "emoji": "🧦",
+        "chance": 1
+       },
+       {
+        "word": "east",
+        "emoji": "🌅",
+        "chance": 93
+       },
+       {
+        "word": "bag",
+        "emoji": "🎒",
+        "chance": 6
+       }
+      ]
+     },
+     {
+      "before": "Virat Kohli plays",
+      "words": [
+       {
+        "word": "cricket",
+        "emoji": "🏏",
+        "chance": 91
+       },
+       {
+        "word": "piano",
+        "emoji": "🎹",
+        "chance": 2
+       },
+       {
+        "word": "chess",
+        "emoji": "♟️",
+        "chance": 7
+       }
+      ]
+     },
+     {
+      "before": "I drink hot",
+      "words": [
+       {
+        "word": "ice",
+        "emoji": "🧊",
+        "chance": 3
+       },
+       {
+        "word": "shoes",
+        "emoji": "👟",
+        "chance": 1
+       },
+       {
+        "word": "chai",
+        "emoji": "☕",
+        "chance": 96
+       }
+      ]
+     }
+    ]
+   },
+   "explanation": {
+    "text": "You used the words before to guess the next one. An LLM does the same, with a chance for every word.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l1_s03",
+   "type": "c4_concept_matcher",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "My brain is called an LLM. Match each letter! 🧩",
+   "pairs": [
+    {
+     "left": "L = Large 🐘",
+     "right": "Very, very big"
+    },
+    {
+     "left": "L = Language 💬",
+     "right": "Words we use"
+    },
+    {
+     "left": "M = Model 🧠",
+     "right": "A trained brain"
+    }
+   ],
+   "explanation": {
+    "text": "LLM = Large Language Model. It learned from a huge amount of text, so it can guess words.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l1_s04",
+   "type": "c1_multiple_choice",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "How does an LLM write an answer?",
+   "options": [
+    "It copies one page from Google",
+    "It guesses the next word, again and again",
+    "A person types it very fast"
+   ],
+   "correctAnswer": "It guesses the next word, again and again",
+   "explanation": {
+    "text": "It guesses the next piece again and again until the answer is complete. It is not copying a page.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l1_s05",
+   "type": "w2_token_cut",
+   "xpValue": 15,
+   "difficulty": "easy",
+   "question": "I read in tiny pieces. Cut the words for me! ✂️",
+   "tokenCut": {
+    "levelTag": "LEVEL 2 · BUILD IT",
+    "cards": [
+     [
+      "I",
+      " love",
+      " chai"
+     ],
+     [
+      "un",
+      "believ",
+      "able"
+     ]
+    ],
+    "win": "Each piece is called a token! 🧩"
+   },
+   "explanation": {
+    "text": "These pieces are called tokens. A short word is often one token, a long word can be many. Each real AI cuts a little differently.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l1_s06",
+   "type": "c9_true_false",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "One word is always one token.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correctAnswer": "false",
+   "explanation": {
+    "text": "False! A long word like unbelievable can be cut into 3 tokens: un + believ + able.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l1_s07",
+   "type": "w2_next_word",
+   "xpValue": 15,
+   "difficulty": "easy",
+   "question": "Now YOU pick every next word. Write my story! 📖",
+   "nextWord": {
+    "mode": "story",
+    "start": "One day a",
+    "rounds": [
+     {
+      "words": [
+       {
+        "word": "tiger",
+        "emoji": "🐯",
+        "chance": 60
+       },
+       {
+        "word": "robot",
+        "emoji": "🤖",
+        "chance": 30
+       },
+       {
+        "word": "samosa",
+        "emoji": "🥟",
+        "chance": 10
+       }
+      ]
+     },
+     {
+      "before": "went to",
+      "words": [
+       {
+        "word": "school",
+        "emoji": "🏫",
+        "chance": 65
+       },
+       {
+        "word": "the beach",
+        "emoji": "🏖️",
+        "chance": 25
+       },
+       {
+        "word": "space",
+        "emoji": "🚀",
+        "chance": 10
+       }
+      ]
+     },
+     {
+      "before": "and ate",
+      "words": [
+       {
+        "word": "lunch",
+        "emoji": "🍱",
+        "chance": 70
+       },
+       {
+        "word": "a cake",
+        "emoji": "🎂",
+        "chance": 25
+       },
+       {
+        "word": "the moon",
+        "emoji": "🌙",
+        "chance": 5
+       }
+      ]
+     }
+    ]
+   },
+   "explanation": {
+    "text": "You picked one word at a time. Likely words make a normal story. Rare words make a wild one!",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l1_s08",
+   "type": "w2_next_word",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "Ask me the same thing again and again. What happens? 🎲",
+   "nextWord": {
+    "mode": "spin",
+    "ask": "Best fruit?",
+    "start": "It is",
+    "win": "Same question, new answer!",
+    "rounds": [
+     {
+      "words": [
+       {
+        "word": "mango",
+        "emoji": "🥭",
+        "chance": 50
+       },
+       {
+        "word": "banana",
+        "emoji": "🍌",
+        "chance": 30
+       },
+       {
+        "word": "apple",
+        "emoji": "🍎",
+        "chance": 20
+       }
+      ]
+     }
+    ]
+   },
+   "explanation": {
+    "text": "The chances stay the same, but the word is picked by chance each time. So the same question can get a different answer.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l1_s09",
+   "type": "c1_multiple_choice",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "You and your friend ask an AI the same question. Your answers are different. Why? 🤔",
+   "options": [
+    "The AI picks words by chance",
+    "Your phone is broken",
+    "The AI is angry with your friend"
+   ],
+   "correctAnswer": "The AI picks words by chance",
+   "explanation": {
+    "text": "Every word has a chance, and the AI picks by chance. So two answers can be different.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l1_s10",
+   "type": "w2_live_edit",
+   "xpValue": 20,
+   "difficulty": "medium",
+   "question": "I keep saying pizza! Change my code so I say mango. 🥭",
+   "liveEdit": {
+    "levelTag": "LEVEL 3 · CHALLENGE",
+    "goalText": "mango 80 or more  ·  pizza 20 or less",
+    "base": {
+     "html": "<div class=\"p\"><div class=\"q\">What do you love?</div><div class=\"a\">I love <b id=\"w\">___</b></div><div id=\"bars\"></div><button id=\"ask\">Ask 🎲</button></div>",
+     "css": ".p{min-height:100vh;box-sizing:border-box;padding:18px 14px;background:#ede9fe;text-align:center}.q{background:#7c3aed;color:#fff;font-weight:700;border-radius:16px 16px 4px 16px;padding:8px 12px;margin-left:36px;font-size:15px}.a{background:#fff;border-radius:16px 16px 16px 4px;padding:10px 12px;margin:12px 20px 16px 0;font-size:19px;font-weight:700}#w{color:#c026d3}.r{display:flex;align-items:center;gap:6px;margin:8px 0;font-size:20px}.t{flex:1;height:16px;background:#fff;border-radius:9px;overflow:hidden}.f{height:100%;background:#8b5cf6}.n{width:38px;font-size:13px;font-weight:700}button{width:100%;margin-top:10px;border:0;border-radius:16px;background:#f97316;color:#fff;font:700 17px system-ui;padding:12px;box-shadow:0 4px 0 #c2410c}",
+     "js": "var chance={pizza:0,mango:0},E={pizza:'🍕',mango:'🥭'};setTimeout(function(){var T=chance.pizza+chance.mango,B=document.getElementById('bars');for(var k in E){var p=T?Math.round(chance[k]/T*100):0;B.innerHTML+='<div class=\"r\">'+E[k]+'<div class=\"t\"><div class=\"f\" style=\"width:'+p+'%\"></div></div><div class=\"n\">'+p+'%</div></div>';}document.getElementById('ask').onclick=function(){if(!T)return;document.getElementById('w').textContent=(Math.random()*T<chance.pizza?'pizza 🍕':'mango 🥭');};},0);"
+    },
+    "lines": [
+     {
+      "kind": "js",
+      "code": "chance.pizza = 90;",
+      "note": "how often I say pizza"
+     },
+     {
+      "kind": "js",
+      "code": "chance.mango = 10;",
+      "note": "how often I say mango"
+     }
+    ],
+    "edits": [
+     {
+      "line": 0,
+      "token": "90",
+      "label": "pizza chance",
+      "input": "number",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "line": 1,
+      "token": "10",
+      "label": "mango chance",
+      "input": "number",
+      "min": 0,
+      "max": 100
+     }
+    ],
+    "goals": [
+     {
+      "edit": 0,
+      "max": 20
+     },
+     {
+      "edit": 1,
+      "min": 80
+     }
+    ],
+    "hint": "Big number = I say it more. Try mango 90 and pizza 10!",
+    "maxMisses": 2
+   },
+   "explanation": {
+    "text": "You changed the chances, so the answers changed. That is what really happens inside an AI's brain!",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l1_s11",
+   "type": "c7_sequence_builder",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "Someone asks me a question. What does my brain do? Put it in order! 🧠",
+   "steps": [
+    {
+     "id": "t0",
+     "text": "✂️ Cut the question into tokens"
+    },
+    {
+     "id": "t1",
+     "text": "🔮 Guess the next token"
+    },
+    {
+     "id": "t2",
+     "text": "➕ Add it to the answer"
+    },
+    {
+     "id": "t3",
+     "text": "🔁 Do it again until it is done"
+    }
+   ],
+   "correctOrder": [
+    "t0",
+    "t1",
+    "t2",
+    "t3"
+   ],
+   "explanation": {
+    "text": "Cut, guess, add, repeat. That is how every LLM talks.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l1_s12",
+   "type": "w2_robot_boot",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "You built my first brain part. Power it on! ⚡",
+   "robotBoot": {
+    "part": "brain",
+    "step": 1,
+    "total": 11,
+    "message": "I can guess the next word! 🔮"
+   },
+   "explanation": {
+    "text": "Chikoo can guess words now. Next, you will train your own tiny GPT!",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  }
+ ]
+}

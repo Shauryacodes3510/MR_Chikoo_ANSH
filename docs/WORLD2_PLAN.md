@@ -119,7 +119,7 @@ Tags used below: **[V]** video · **[C]** concept card · **[B]** build · **[F]
 
 > **Being rebuilt from scratch (2 Jan 2027).** The first 11-lesson build was removed from `/test`. It is still in Git at commit `aa43f7c`
 > (`src/features/world2/brain/`), and its spec is `docs/world2-unit2/SPEC_V2.md`.
-> The old 10-lesson list is kept for reference.
+> **The agreed new plan (11 lessons) is `docs/world2-unit2/PLAN.md`.** The old 10-lesson list is kept for reference.
 
 **After this unit the kid can:** know when to use rules vs learning · train and test a model · spot bad and biased data · see how LLMs pick the next word · train a tiny language model · build a brain that answers from notes (RAG).
 
