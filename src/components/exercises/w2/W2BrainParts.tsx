@@ -1,6 +1,24 @@
 import { motion } from 'framer-motion';
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { soundManager } from '../../../lib/sounds';
+import { haptic } from '../../../lib/haptics';
 import type { WordChance } from '../../../features/world2/nextWord';
+
+/** Timers that stop when the screen closes, and a `pass` that can only fire once. */
+export function useGame({ isChecked, onSelect }: { isChecked: boolean; onSelect: (ok: boolean) => void }) {
+  const timers = useRef<number[]>([]);
+  const passed = useRef(isChecked);
+  useEffect(() => () => timers.current.forEach(t => window.clearTimeout(t)), []);
+  return {
+    later: (fn: () => void, ms: number) => { timers.current.push(window.setTimeout(fn, ms)); },
+    pass: () => {
+      if (passed.current) return;
+      passed.current = true;
+      soundManager.play('correct'); haptic('correct');
+      onSelect(true);
+    },
+  };
+}
 
 /** Chikoo's chat inside a phone. Same dark frame as `W2Phone`, drawn in React so words can pop in one by one. */
 export function ChatPhone({ children, width = 172, height = 262, glow }: { children: ReactNode; width?: number; height?: number; glow?: string }) {

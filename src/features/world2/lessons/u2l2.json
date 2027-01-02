@@ -1,0 +1,312 @@
+{
+ "id": "les_w4u2l2",
+ "module_id": "w4_u2_brain",
+ "title": "Train Your Tiny GPT 🏋️",
+ "description": "Teach a tiny brain with your own lines.",
+ "difficulty": "Easy",
+ "xp_reward": 100,
+ "order_index": 1,
+ "challenges": [
+  {
+   "id": "w4u2l2_s01",
+   "type": "w2_tiny_gpt",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "I have a new tiny brain. Ask it something! 🧠",
+   "tinyGpt": {
+    "mode": "feed",
+    "levelTag": "LEVEL 1 · GET IT",
+    "lines": [
+     "I love chai",
+     "I love cricket",
+     "I love chai"
+    ],
+    "win": "It read your lines, so now it can talk!"
+   },
+   "explanation": {
+    "text": "An AI knows nothing at first. It must read lines before it can talk. These lines are called training data.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l2_s02",
+   "type": "w2_tiny_gpt",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "How did it learn? Tap the word after “love” in every line. 👆",
+   "tinyGpt": {
+    "mode": "count",
+    "after": "love",
+    "lines": [
+     "I love chai",
+     "I love cricket",
+     "I love chai",
+     "I love chai"
+    ],
+    "win": "You just trained a brain by counting! 🎉"
+   },
+   "explanation": {
+    "text": "You counted which word comes after love. Counting like this is how a tiny GPT trains. Big AIs learn in a harder way, but they also learn what comes next.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l2_s03",
+   "type": "c4_concept_matcher",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "Now learn the real names. Match them! 🧩",
+   "pairs": [
+    {
+     "left": "Training data 📄",
+     "right": "Lines it reads"
+    },
+    {
+     "left": "Training 🏋️",
+     "right": "Count next words"
+    },
+    {
+     "left": "Prediction 🔮",
+     "right": "Guess next word"
+    }
+   ],
+   "explanation": {
+    "text": "Training data is the lines. Training is learning from them. Prediction is guessing the next word.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l2_s04",
+   "type": "c1_multiple_choice",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "My brain read: eat mango, eat mango, eat dosa. What will it guess after “eat”? 🔮",
+   "options": [
+    "dosa",
+    "mango",
+    "pizza"
+   ],
+   "correctAnswer": "mango",
+   "explanation": {
+    "text": "Mango came 2 times and dosa only 1 time. The bigger count wins.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l2_s05",
+   "type": "w2_tiny_gpt",
+   "xpValue": 15,
+   "difficulty": "easy",
+   "question": "Now make YOUR tiny GPT! Put your own words in. ✍️",
+   "tinyGpt": {
+    "mode": "teach",
+    "levelTag": "LEVEL 2 · BUILD IT",
+    "lines": [
+     "I love ___ with my friends",
+     "I eat ___ every day",
+     "I play ___ with my family"
+    ],
+    "win": "Your own tiny GPT is ready! 🧠"
+   },
+   "explanation": {
+    "text": "These 3 lines are your training data. Your tiny GPT read them and counted every next word.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l2_s06",
+   "type": "w2_tiny_gpt",
+   "xpValue": 15,
+   "difficulty": "easy",
+   "question": "Your GPT is now a smart keyboard! Write a message with it. 📱",
+   "tinyGpt": {
+    "mode": "keyboard"
+   },
+   "explanation": {
+    "text": "After every word, your keyboard looks at its counts and shows the next words. Phone keyboards also guess your next word.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l2_s07",
+   "type": "c9_true_false",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "Your tiny GPT can say a word that was never in its lines.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correctAnswer": "false",
+   "explanation": {
+    "text": "False! It only knows the words it read. New words need new lines.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l2_s08",
+   "type": "w2_tiny_gpt",
+   "xpValue": 15,
+   "difficulty": "easy",
+   "question": "My brain only says pizza! Make it say cricket. 🏏",
+   "tinyGpt": {
+    "mode": "balance",
+    "after": "love",
+    "want": "cricket",
+    "words": [
+     {
+      "word": "pizza",
+      "emoji": "🍕"
+     },
+     {
+      "word": "cricket",
+      "emoji": "🏏"
+     }
+    ],
+    "lines": [
+     "I love pizza",
+     "I love pizza",
+     "I love pizza",
+     "I love cricket"
+    ],
+    "win": "New lines + training = new answer! 🏏"
+   },
+   "explanation": {
+    "text": "You added more cricket lines and trained again. More lines means a bigger count, so cricket wins.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l2_s09",
+   "type": "c1_multiple_choice",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "You added new lines but did not train again. What will your GPT say? 🤔",
+   "options": [
+    "The new answer",
+    "Nothing at all",
+    "The same old answer"
+   ],
+   "correctAnswer": "The same old answer",
+   "explanation": {
+    "text": "New lines do nothing until it trains again. Only training changes the counts.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l2_s10",
+   "type": "w2_live_edit",
+   "xpValue": 20,
+   "difficulty": "medium",
+   "question": "Oh no! I read every word, but my counts stay 0. Fix my code! 🔧",
+   "liveEdit": {
+    "levelTag": "LEVEL 3 · CHALLENGE",
+    "goalText": "chai 2  ·  mango 1",
+    "base": {
+     "html": "<div class=\"p\"><div class=\"d\">I love <b>chai</b><br>I love <b>chai</b><br>I love <b>mango</b></div><div id=\"bars\"></div><div class=\"a\">I love <b id=\"w\">???</b></div></div>",
+     "css": ".p{min-height:100vh;box-sizing:border-box;padding:18px 14px;background:#ede9fe}.d{background:#fff;border-radius:14px;padding:10px 12px;font-size:17px;line-height:1.5;font-weight:600}.d b,#w{color:#c026d3}.r{display:flex;align-items:center;gap:8px;margin:12px 0;font-size:22px}.t{flex:1;height:18px;background:#fff;border-radius:9px;overflow:hidden}.f{height:100%;background:#8b5cf6}.n{width:22px;font-size:20px;font-weight:800}.a{background:#fff;border-radius:16px 16px 16px 4px;padding:10px 12px;margin-top:16px;font-size:20px;font-weight:700}",
+     "js": "var nextWords=['chai','chai','mango'],count={chai:0,mango:0},E={chai:'☕',mango:'🥭'},word;setTimeout(function(){var B=document.getElementById('bars');for(var k in E){B.innerHTML+='<div class=\"r\">'+E[k]+'<div class=\"t\"><div class=\"f\" style=\"width:'+Math.min(100,count[k]*33)+'%\"></div></div><div class=\"n\">'+count[k]+'</div></div>';}if(count.chai>count.mango)document.getElementById('w').textContent='chai ☕';},0);"
+    },
+    "lines": [
+     {
+      "kind": "js",
+      "code": "for (word of nextWords)",
+      "note": "read every next word"
+     },
+     {
+      "kind": "js",
+      "code": "count[word] = count[word] + 0;",
+      "note": "add this to its count"
+     }
+    ],
+    "edits": [
+     {
+      "line": 1,
+      "token": "0",
+      "label": "number to add",
+      "input": "number",
+      "min": 0,
+      "max": 9
+     }
+    ],
+    "goals": [
+     {
+      "edit": 0,
+      "min": 1,
+      "max": 1
+     }
+    ],
+    "hint": "One word read = count goes up by one. Try 1!",
+    "maxMisses": 2
+   },
+   "explanation": {
+    "text": "Every time the brain reads a word, its count goes up by 1. That one line of code is the training!",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l2_s11",
+   "type": "c7_sequence_builder",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "How do you make a tiny GPT? Put it in order! 🧠",
+   "steps": [
+    {
+     "id": "t0",
+     "text": "📄 Collect lines"
+    },
+    {
+     "id": "t1",
+     "text": "🏋️ Train: count next words"
+    },
+    {
+     "id": "t2",
+     "text": "🔮 Guess the biggest count"
+    },
+    {
+     "id": "t3",
+     "text": "➕ Add it to the sentence"
+    }
+   ],
+   "correctOrder": [
+    "t0",
+    "t1",
+    "t2",
+    "t3"
+   ],
+   "explanation": {
+    "text": "Collect lines, train by counting, guess the next word, and add it to the sentence.",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  },
+  {
+   "id": "w4u2l2_s12",
+   "type": "w2_robot_boot",
+   "xpValue": 10,
+   "difficulty": "easy",
+   "question": "You trained your first GPT! Power up my brain. ⚡",
+   "robotBoot": {
+    "part": "brain",
+    "step": 2,
+    "total": 11,
+    "message": "I can learn from your lines! 📄"
+   },
+   "explanation": {
+    "text": "Chikoo can learn from lines now. Next, you will fix a GPT that learned bad things!",
+    "audioUrl": "",
+    "audioDuration": 0
+   }
+  }
+ ]
+}

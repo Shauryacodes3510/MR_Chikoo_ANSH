@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { soundManager } from '../../../lib/sounds';
 import { haptic } from '../../../lib/haptics';
 import { askedEnough, drawWord, likeliest, type WordChance } from '../../../features/world2/nextWord';
 import { W2LevelTag } from './W2Parts';
-import { ChatPhone, ChikooBubble, KidBubble, Say, WordCards } from './W2BrainParts';
+import { ChatPhone, ChikooBubble, KidBubble, Say, WordCards, useGame } from './W2BrainParts';
 import { useW2FooterAction } from './w2Footer';
 
 /**
@@ -41,22 +41,6 @@ export default function W2NextWord(p: Props) {
   );
 }
 type ModeProps = Props & { config: W2NextWordConfig };
-
-/** Timers that stop when the screen closes, and a `pass` that can only fire once. */
-function useGame({ isChecked, onSelect }: Props) {
-  const timers = useRef<number[]>([]);
-  const passed = useRef(isChecked);
-  useEffect(() => () => timers.current.forEach(t => window.clearTimeout(t)), []);
-  return {
-    later: (fn: () => void, ms: number) => { timers.current.push(window.setTimeout(fn, ms)); },
-    pass: () => {
-      if (passed.current) return;
-      passed.current = true;
-      soundManager.play('correct'); haptic('correct');
-      onSelect(true);
-    },
-  };
-}
 
 function Watch(p: ModeProps) {
   const all = wordsOf(p.config.start);

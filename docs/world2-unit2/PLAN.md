@@ -31,4 +31,5 @@ Refusing the first time: "Waah, smart!", then show what would have happened. No 
 
 ## Status
 
-- 2.1 built on `/test` (`src/features/world2/lessons/u2l1.json`, screens `w2_next_word` and `w2_token_cut`). Its Chikoo video does not exist yet: screen 1 is a live chat instead.
+- 2.1 built on `/test` (`src/features/world2/lessons/u2l1.json`, screens `w2_next_word` and `w2_token_cut`). Its Chikoo video does not exist yet: screen 1 is a live chat instead. Ansh said yes, go on to 2.2.
+- 2.2 built on `/test` (`u2l2.json`, screen `w2_tiny_gpt`; the real counting brain is `src/features/world2/tinyGpt.ts`). No video yet either.

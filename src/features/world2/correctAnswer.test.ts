@@ -14,7 +14,7 @@ const canFail = ({ c }: any) =>
   || (c.type === 'w2_agent_sim' && c.agentSim?.mode === 'safety');
 
 describe('World 2 right answers', () => {
-  it('finds the lessons', () => expect(lessons.length).toBe(11));
+  it('finds the lessons', () => expect(lessons.length).toBe(12));
 
   it.each(all.filter(canFail).map(x => [x.at, x.c]))('%s shows a right answer', (_at, c) => {
     const a = correctAnswerFor(c);

@@ -120,10 +120,11 @@ import W2AgentSim from './exercises/w2/W2AgentSim';
 import W2HomeBuilder from './exercises/w2/W2HomeBuilder';
 import W2NextWord from './exercises/w2/W2NextWord';
 import W2TokenCut from './exercises/w2/W2TokenCut';
+import W2TinyGpt from './exercises/w2/W2TinyGpt';
 import { W2FooterContext, type W2FooterSlot } from './exercises/w2/w2Footer';
 import { correctAnswerFor } from '../features/world2/correctAnswer';
 /** World 2 screens: each reports `true` (or false) itself once the kid finishes it. */
-const W2_SELF_CHECK_TYPES = ['w2_next_word', 'w2_token_cut', 'w2_page_builder', 'w2_layer_reveal', 'w2_code_peek', 'w2_robot_boot', 'w2_code_fix', 'w2_live_edit', 'w2_prompt_ladder', 'w2_prompt_fix', 'w2_logo_maker', 'w2_spot_problems', 'w2_mockup_match', 'w2_prompt_write', 'w2_mockup_draw', 'w2_mockup_send', 'w2_tap_game', 'w2_quiz_app', 'w2_bug_hunt', 'w2_project_maker', 'w2_publish', 'w2_agent_sim', 'w2_home_builder'];
+const W2_SELF_CHECK_TYPES = ['w2_next_word', 'w2_token_cut', 'w2_tiny_gpt', 'w2_page_builder', 'w2_layer_reveal', 'w2_code_peek', 'w2_robot_boot', 'w2_code_fix', 'w2_live_edit', 'w2_prompt_ladder', 'w2_prompt_fix', 'w2_logo_maker', 'w2_spot_problems', 'w2_mockup_match', 'w2_prompt_write', 'w2_mockup_draw', 'w2_mockup_send', 'w2_tap_game', 'w2_quiz_app', 'w2_bug_hunt', 'w2_project_maker', 'w2_publish', 'w2_agent_sim', 'w2_home_builder'];
 import { generateAdaptiveSession, UserPerformance } from '../lib/sessionGenerator';
 import { soundManager, enterFullscreen, exitFullscreen, isStorylineLesson } from '../lib/sounds';
 import ChikooExplanationOverlay from './ChikooExplanationOverlay';
@@ -1160,6 +1161,7 @@ export default function LessonSession({
       case 'c16_eliminate_wrong':
       case 'w2_next_word':
       case 'w2_token_cut':
+      case 'w2_tiny_gpt':
       case 'w2_page_builder':
       case 'w2_layer_reveal':
       case 'w2_code_peek':
@@ -2050,6 +2052,8 @@ export default function LessonSession({
         return <W2NextWord key={currentChallenge.id} config={(currentChallenge as any).nextWord} isChecked={isChecked} onSelect={handleSelect} />;
       case 'w2_token_cut':
         return <W2TokenCut key={currentChallenge.id} config={(currentChallenge as any).tokenCut} isChecked={isChecked} onSelect={handleSelect} />;
+      case 'w2_tiny_gpt':
+        return <W2TinyGpt key={currentChallenge.id} config={(currentChallenge as any).tinyGpt} isChecked={isChecked} onSelect={handleSelect} />;
       case 'w2_page_builder':
         return <W2PageBuilder key={currentChallenge.id} config={(currentChallenge as any).pageBuilder} isChecked={isChecked} onSelect={handleSelect} />;
       case 'w2_layer_reveal':
